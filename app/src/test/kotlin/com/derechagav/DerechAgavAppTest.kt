@@ -11,7 +11,6 @@ import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
-import androidx.compose.ui.test.performScrollTo
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -34,7 +33,7 @@ class DerechAgavAppTest {
     fun `starts on onboarding`() {
         composeRule.setContent { DerechAgavApp(map = standInMap) }
 
-        composeRule.onNodeWithText("Get started").performScrollTo().assertIsDisplayed()
+        composeRule.onNodeWithText("Get started").assertIsDisplayed()
         composeRule.onAllNodesWithTag("map").assertCountEquals(0)
     }
 
@@ -42,7 +41,7 @@ class DerechAgavAppTest {
     fun `get started opens the map`() {
         composeRule.setContent { DerechAgavApp(map = standInMap) }
 
-        composeRule.onNodeWithText("Get started").performScrollTo().performClick()
+        composeRule.onNodeWithText("Get started").performClick()
 
         composeRule.onNodeWithTag("map").assertIsDisplayed()
         composeRule.onAllNodesWithText("Get started").assertCountEquals(0)
@@ -52,7 +51,7 @@ class DerechAgavAppTest {
     fun `the map credits OpenStreetMap`() {
         composeRule.setContent { DerechAgavApp(map = standInMap) }
 
-        composeRule.onNodeWithText("Get started").performScrollTo().performClick()
+        composeRule.onNodeWithText("Get started").performClick()
 
         composeRule.onNodeWithText("© OpenStreetMap contributors").assertIsDisplayed()
     }
