@@ -4,11 +4,11 @@ Date: 2026-11-28
 
 ## Context
 
-The budget is very low. The app needs somewhere to serve the content database, manifest, audio bundle, portraits and map tiles. All of these are static files, rebuilt by the content pipeline. There's no user backend ([0010](0010-no-accounts-progress-on-the-phone.md)).
+The budget is very low. The app needs somewhere to serve content updates, the manifest, the audio bundle and portraits. All of these are static files, rebuilt by the content pipeline. There's no user backend ([0010](0010-no-accounts-progress-on-the-phone.md)).
 
 ## Decision
 
-- Serve all content from **Cloudflare R2**: `manifest.json`, the content database, the audio and portrait bundles, and the PMTiles map file.
+- Serve from **Cloudflare R2**: `manifest.json`, content updates ([0016](0016-publish-content-as-versioned-json.md)), and the audio and portrait bundles. The map ships inside the app ([0004](0004-maplibre-with-offline-openstreetmap-tiles.md)).
 - Host any web pages, such as the privacy policy the Play Store requires, on **Cloudflare Pages**.
 
 ## Alternatives considered

@@ -4,7 +4,7 @@ Date: 2026-11-28
 
 ## Context
 
-Content is built offline on a developer machine, not in the app. The pipeline parses the municipal street guide, matches entries to OpenStreetMap streets, translates them and writes teasers and full stories, generates audio and portraits, and builds the content database and bundles. Its only contract with the app is its output ([0016](0016-publish-content-as-one-versioned-sqlite-database.md)), so its language doesn't affect the app.
+Content is built offline on a developer machine, not in the app. The pipeline parses the municipal street guide, matches entries to OpenStreetMap streets, translates them and writes teasers and full stories, generates audio and portraits, and builds the content files and bundles. Its only contract with the app is its output ([0016](0016-publish-content-as-versioned-json.md)), so its language doesn't affect the app.
 
 ## Decision
 
@@ -12,7 +12,7 @@ Write the pipeline in **Python**, in `pipeline/`:
 
 - `uv` for the environment and dependencies, and `pyproject.toml`.
 - `ruff` to lint and format, a type checker (`pyright` or `mypy`), and `pytest`.
-- Likely libraries: `pyosmium` or `osmnx` for the OpenStreetMap extract, `shapely` and `pyproj` for geometry, `requests` for the Wikisource API, the standard `sqlite3` module to build the database, and `pydantic` for content models.
+- Likely libraries: `pyosmium` or `osmnx` for the OpenStreetMap extract, `shapely` and `pyproj` for geometry, `requests` for the Wikisource API, and `pydantic` for content models, which also export the JSON Schema in `schema/`.
 
 ## Alternatives considered
 

@@ -9,7 +9,7 @@ The app is free, with no ads and no paid tier. The only per-user data is progres
 ## Decision
 
 - No sign-up, login or user accounts.
-- Progress is stored on the phone in a Room database, keyed by permanent street and person IDs ([0016](0016-publish-content-as-one-versioned-sqlite-database.md)).
+- Progress is stored on the phone in a Room database, keyed by permanent street and person IDs ([0016](0016-publish-content-as-versioned-json.md)).
 - Android's Auto Backup carries progress to a new phone.
 
 ## Alternatives considered

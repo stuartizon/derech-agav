@@ -12,7 +12,7 @@ The app is for tourists and locals. English is the priority, but Hebrew will be 
 - It's built so Hebrew can be added without a rewrite:
   - All interface text lives in Android string resources.
   - Layouts use start and end, not left and right, so Compose mirrors them for right-to-left.
-  - Every piece of text and audio in the content database carries a language tag.
+  - Every piece of text and audio in the content carries a language tag.
   - The original Hebrew guide text is kept in the database, though v1 doesn't show it.
 - Street signs on screen still show the street's Hebrew name, because that's what's on the physical sign.
 

@@ -19,6 +19,6 @@ One file per decision, numbered in sequence. See [0001](0001-record-architecture
 | [0013](0013-build-the-content-pipeline-in-python.md) | Build the content pipeline in Python |
 | [0014](0014-english-only-in-v1-built-for-hebrew.md) | English only in v1, built so Hebrew can be added later |
 | [0015](0015-no-analytics-crash-data-from-android-vitals.md) | No analytics; crash data from Android vitals only |
-| [0016](0016-publish-content-as-one-versioned-sqlite-database.md) | Publish content as one versioned SQLite database with permanent IDs |
+| [0016](0016-publish-content-as-versioned-json.md) | Publish content as versioned JSON files with permanent IDs |
 | [0017](0017-ai-portraits-from-photos-where-possible.md) | Generate portraits with AI, from photos where possible |
 | [0018](0018-content-sources-and-credits.md) | Source content from the municipal street guide and OpenStreetMap |

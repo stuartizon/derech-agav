@@ -11,7 +11,7 @@ Each person needs a portrait for the person screen, the street teaser and the co
 - Generate portraits with an AI image model, in one locked house style: a fixed prompt template, a reference image set and the app's palette.
 - Where a suitable public-domain photo exists, the portrait is **based on that photo**, for a real likeness.
 - Where there's no photo, use a **symbolic** illustration (a silhouette, objects, their town or era) or a known traditional portrait, rather than an invented face. Invented likenesses are labelled "artist's impression".
-- Each person has a **tone** in the content ([0016](0016-publish-content-as-one-versioned-sqlite-database.md)): sombre subjects get a restrained variant of the style.
+- Each person has a **tone** in the content ([0016](0016-publish-content-as-versioned-json.md)): sombre subjects get a restrained variant of the style.
 - Every portrait is reviewed by hand before publishing.
 - Which image model to use is still open. Its terms must allow use in a published app.
 
