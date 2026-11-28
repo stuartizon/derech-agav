@@ -28,7 +28,7 @@ jobs:
         run: docker compose build pipeline
 
       - name: Download the OpenStreetMap extract
-        run: curl -fsSL -o pipeline/israel.osm.pbf https://download.geofabrik.de/asia/israel-and-palestine-latest.osm.pbf
+        run: curl -fsSL --retry 5 --retry-all-errors --retry-delay 15 -o pipeline/israel.osm.pbf https://download.geofabrik.de/asia/israel-and-palestine-latest.osm.pbf
 
       - name: Build the map
         run: docker compose run --rm pipeline uv run --locked build-map israel.osm.pbf out/tel-aviv.pmtiles
