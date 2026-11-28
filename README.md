@@ -8,7 +8,22 @@ It covers Tel Aviv only, and is likely to stay that way.
 
 ## Status
 
-Early design. Nothing is built yet. The first milestone is a throwaway test app with a MapLibre map of Tel Aviv, live street detection on real walks, and on-phone speech reading a few hand-written stories.
+Early days. The app shows its onboarding screen and nothing else yet. The first milestone is a throwaway test app with a MapLibre map of Tel Aviv, live street detection on real walks, and on-phone speech reading a few hand-written stories.
+
+## Running the app
+
+The app is in `app/`, a Gradle project (Kotlin, Jetpack Compose). It needs Android 10 or later.
+
+**Without installing anything:** every pull request that touches `app/` is built by the **App** workflow in GitHub Actions. Open the run from the pull request's checks, download the `derech-agav-debug-apk` artifact, unzip it, and open the APK on your phone. The first time, Android asks you to allow installing apps from that source.
+
+**With the Android SDK** (Android Studio, or just the command-line tools and JDK 17), from `app/`:
+
+```sh
+./gradlew assembleDebug        # build the debug APK
+./gradlew testDebugUnitTest    # run unit tests (Robolectric, no device needed)
+./gradlew lintDebug            # run Android lint
+./gradlew installDebug         # install on a phone connected with USB debugging
+```
 
 ## Repo layout
 

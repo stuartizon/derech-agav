@@ -1,0 +1,17 @@
+# Gradle and Android
+.gradle/
+build/
+local.properties
+*.apk
+*.aab
+
+# IDEs
+.idea/
+*.iml
+.vscode/
+
+# OS
+.DS_Store
+
+# Content pipeline output (published to R2, never committed)
+pipeline/out/
