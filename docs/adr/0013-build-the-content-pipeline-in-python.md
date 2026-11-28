@@ -11,7 +11,8 @@ Content is built by an offline pipeline, not in the app. It runs in CI ([0019](0
 Write the pipeline in **Python**, in `pipeline/`:
 
 - `uv` for the environment and dependencies, and `pyproject.toml`.
-- `ruff` to lint and format, a type checker (`pyright` or `mypy`), and `pytest`.
+- `ruff` to lint and format, `pyright` to type check, and `pytest`.
+- It runs in **Docker**, locally and in CI: a `pipeline/Dockerfile` pins Python, uv, Java and external tools such as Planetiler ([0004](0004-maplibre-with-offline-openstreetmap-tiles.md)), and `docker-compose.yml` at the root of the repo runs it with the repo mounted. Developers need only Docker.
 - Likely libraries: `pyosmium` or `osmnx` for the OpenStreetMap extract, `shapely` and `pyproj` for geometry, `requests` for the Wikisource API, and `pydantic` for content models, which also export the JSON Schema in `schema/`.
 
 ## Alternatives considered
@@ -23,3 +24,4 @@ Write the pipeline in **Python**, in `pipeline/`:
 - The best-supported libraries are available for each pipeline step.
 - There's a learning curve, contained to an offline tool where mistakes are cheap.
 - The repo has two toolchains, Gradle and uv, each with its own CI ([0002](0002-one-monorepo.md)).
+- Local runs and CI use the same environment, so there are no "works on my machine" differences. Running the pipeline needs Docker, and the app is built outside it, with Gradle as usual.
