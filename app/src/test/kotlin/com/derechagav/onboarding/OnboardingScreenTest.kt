@@ -5,6 +5,7 @@ import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
 import com.derechagav.ui.theme.DerechAgavTheme
 import org.junit.Assert.assertTrue
 import org.junit.Rule
@@ -27,8 +28,8 @@ class OnboardingScreenTest {
         composeRule.onNodeWithText("Derech Agav").assertIsDisplayed()
         composeRule.onNodeWithText("Tel Aviv's streets are named after people. Meet them as you walk.")
             .assertIsDisplayed()
-        composeRule.onNodeWithText("Auto-play while you walk, or tap to listen").assertIsDisplayed()
-        composeRule.onNodeWithText("Location is used only while you're using the app").assertIsDisplayed()
+        composeRule.onNodeWithText("Auto-play while you walk, or tap to listen").performScrollTo().assertIsDisplayed()
+        composeRule.onNodeWithText("Location is used only while you're using the app").performScrollTo().assertIsDisplayed()
     }
 
     @Test
