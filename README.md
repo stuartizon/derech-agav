@@ -33,9 +33,10 @@ The app is in `app/`, a Gradle project (Kotlin, Jetpack Compose). It needs Andro
 | `pipeline/` | Offline content pipeline (Python) |
 | `schema/` | Shared contract: content JSON Schema and manifest format |
 | `map-style/` | MapLibre style |
+| `docs/product.md` | Product and design: screens, look, gamification, copy rules |
 | `docs/adr/` | Architecture decision records |
 
-See [docs/adr](docs/adr/README.md) for why things are the way they are, and [CONTRIBUTING.md](CONTRIBUTING.md) for how we work.
+See [docs/product.md](docs/product.md) for the screens, look and product decisions, [docs/adr](docs/adr/README.md) for why things are built the way they are, and [CONTRIBUTING.md](CONTRIBUTING.md) for how we work.
 
 ## Not in v1
 

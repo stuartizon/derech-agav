@@ -1,0 +1,91 @@
+# Product and design
+
+What the app is for, how it looks, and how a user moves through it. The architecture decisions behind it are in the [ADRs](adr/README.md).
+
+The screens are drawn on the design canvas, the claude.ai artifact [Tel Aviv street names app — first screens](https://claude.ai/artifact/Tq7wh3tJyBrSZinFEC99yL). It isn't finished. Where it and this file differ, this file wins.
+
+## Audience
+
+Tourists and locals walking in Tel Aviv. English first, with Hebrew later ([0014](adr/0014-english-only-in-v1-built-for-hebrew.md)).
+
+## Name
+
+**Derech Agav** (דרך אגב, "by the way"). It works as a pun in both languages, because דרך means "road" or "way". It's spelled "Derech", not "Derekh".
+
+The store tagline is "The stories behind the street names". "By the Way" alone is too generic to find in a store search.
+
+## Look
+
+Bright and playful, drawing on Tel Aviv itself: an illustrated travel map style, and the circles and half-circles of the White City's Bauhaus buildings.
+
+| Colour | Hex |
+| --- | --- |
+| Sand | `#F7EEDC` |
+| Sea blue | `#1D5FA8` |
+| Light sea | `#7FB8E6` |
+| Bougainvillea pink | `#E0408A` |
+| Sunshine | `#F5C242` |
+| Ink | `#1E2A3A` |
+
+Walked streets on the map are a light pink, around `#FADAE9`.
+
+The font is [Rubik](https://fonts.google.com/specimen/Rubik) (Regular, Medium, Bold and ExtraBold), which also covers Hebrew.
+
+**Logo and app icon:** not designed yet. The canvas shows a placeholder (a rounded sign-blue tile with a winding white road, a pink centre line and a yellow sun), which is not the final mark.
+
+**Portraits** are illustrated with AI ([0017](adr/0017-ai-portraits-from-photos-where-possible.md)): restrained styling for sombre subjects, symbolic images where there's no photo, and no invented faces for revered rabbis.
+
+## Screens and journey
+
+Numbered as on the design canvas.
+
+1. **Onboarding:** a welcome screen. The bottom half holds the name, the pitch and the feature lines, with a single "Get started" button and "No account needed" underneath. There's no login ([0010](adr/0010-no-accounts-progress-on-the-phone.md)). The illustrated hero on the canvas (buildings and a Bialik Street sign) isn't final, so for now the top half is plain sand.
+2. **Map:** the home screen, with no bottom navigation bar. At the top right are a "centre on me" button and a **My Tel Aviv** button. There's no search in v1.
+   - **2a, before permission:** a blue banner reading "Unlock stories as you walk", with the small print "Only while you're using the app", an **Allow** button and a small **×** (accessible label "Not now"). There's no panel and no Start button yet.
+   - **2b, declined (×):** a floating "Start a walk" button with "Walks need your location" underneath. Tapping it asks for permission again.
+   - **2c, allowed:** the pink "you're here" dot and a floating "Start a walk" button.
+   - **2d, returning user:** walked streets are drawn light pink and unwalked streets white. All street labels are plain white, with no highlighted or starred streets. The pink dot is the only location marker.
+3. **Ready to walk:** a panel saying "Put your headphones in", with an auto-play switch, a note that Android will ask for notification permission next, and **Let's go** and Cancel buttons. It probably only needs showing before the first walk.
+4. **Walk mode:** full screen. At the top left, a minimise arrow and "Walk in progress · time · streets"; at the top right, the auto-play switch. Below them, a street-sign card with the street's Hebrew name, the person's portrait, name and one-line intro, a progress bar and playback controls, and a "crossing next" card. **End walk** is at the bottom.
+   - **4b, a story finishes:** an "Added to your collection" card showing the person, the street coloured in, and the neighbourhood count.
+   - Not drawn yet: a slim "walk in progress" bar on the map after minimising.
+5. **Street tapped on the map** ([0007](adr/0007-teaser-from-anywhere-full-story-on-the-street.md)):
+   - **5a, not walked:** a teaser (portrait, name, dates, intro), a lock note, and "Walk there to hear it · N min".
+   - **5b, walked:** "In your collection · walked [date]", with **Listen** and **Read story** buttons.
+6. **Person screen:** only for people you've unlocked, with an "In your collection" tick. The text credits the municipal street guide, and the portrait is credited as an artist's impression ([0018](adr/0018-content-sources-and-credits.md)).
+7. **My Tel Aviv:** a back arrow, totals ("people met", "streets coloured in"), and two tabs:
+   - **Places:** a pink progress bar for each neighbourhood.
+   - **People:** an album of portrait cards. People you haven't met yet show as "?" cards labelled with their street.
+
+### Removed from the design, and why
+
+- **A "stories near you" panel on the map:** tapping street labels does the same job.
+- **A paler pink for walked streets:** it was too subtle to see.
+
+## Gamification
+
+v1 has two mechanics: **colouring in the map** and **collecting the people**.
+
+- Rewards arrive by audio or notification during a walk, so nobody needs to look at the phone.
+- Out for now: themed walks or trails (maybe later) and "on this day" (later).
+- Rejected: street-corner "connection" stories, leaderboards and daily streaks.
+
+## Copy rules
+
+- Location copy says "Location is used only while you're using the app" ([0011](adr/0011-location-only-while-using-the-app.md)). Don't claim that location never leaves the phone.
+- Show the Hebrew street name on the street-sign card, even in the English-only v1.
+
+## Money
+
+The app is fully free, perhaps with a "buy me a coffee" link. Sponsorship by the municipality or tourism bodies is possible later. Freemium was considered and rejected.
+
+## Later, not in v1
+
+- Search, as a magnifier button that opens a search screen
+- Themed walks
+- "On this day"
+- Hebrew text and narration
+- iOS
+- AR: first a portrait anchored in the street, then perhaps a walking companion
+
+Other cities are unlikely.
