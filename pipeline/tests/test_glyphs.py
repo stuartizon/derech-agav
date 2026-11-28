@@ -68,3 +68,13 @@ def test_a_space_has_an_advance_but_no_bitmap(glyphs_dir: Path) -> None:
     assert space.bitmap == b""
     assert (space.width, space.height) == (0, 0)
     assert space.advance > 0
+
+
+def test_the_committed_glyphs_are_up_to_date(glyphs_dir: Path) -> None:
+    committed = Path(__file__).parents[2] / "map-style/glyphs/Rubik-Medium"
+
+    assert sorted(p.name for p in committed.iterdir()) == sorted(
+        p.name for p in glyphs_dir.iterdir()
+    )
+    for path in glyphs_dir.iterdir():
+        assert (committed / path.name).read_bytes() == path.read_bytes(), path.name
