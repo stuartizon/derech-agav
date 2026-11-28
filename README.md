@@ -18,9 +18,10 @@ Early design. Nothing is built yet. The first milestone is a throwaway test app 
 | `pipeline/` | Offline content pipeline (Python) |
 | `schema/` | Shared contract: content JSON Schema and manifest format |
 | `map-style/` | MapLibre style |
+| `docs/product.md` | Product and design: screens, look, gamification, copy rules |
 | `docs/adr/` | Architecture decision records |
 
-See [docs/adr](docs/adr/README.md) for why things are the way they are, and [CONTRIBUTING.md](CONTRIBUTING.md) for how we work.
+See [docs/product.md](docs/product.md) for the screens, look and product decisions, [docs/adr](docs/adr/README.md) for why things are built the way they are, and [CONTRIBUTING.md](CONTRIBUTING.md) for how we work.
 
 ## Not in v1
 
