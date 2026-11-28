@@ -6,6 +6,7 @@ on:
       - "pipeline/**"
       - "schema/**"
       - "app/src/main/assets/map/**"
+      - "map-style/**"
       - ".github/workflows/pipeline.yml"
   push:
     branches: [main]
@@ -13,6 +14,7 @@ on:
       - "pipeline/**"
       - "schema/**"
       - "app/src/main/assets/map/**"
+      - "map-style/**"
       - ".github/workflows/pipeline.yml"
 
 concurrency:
@@ -47,3 +49,6 @@ jobs:
       - run: uv run ruff format --check
       - run: uv run pyright
       - run: uv run pytest
+
+      - name: Validate the map style
+        run: npx --yes --package @maplibre/maplibre-gl-style-spec@26.5.1 gl-style-validate ../map-style/style.json
