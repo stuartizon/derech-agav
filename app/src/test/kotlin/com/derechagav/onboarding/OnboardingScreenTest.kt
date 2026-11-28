@@ -27,6 +27,7 @@ class OnboardingScreenTest {
 
         composeRule.onNodeWithText("Derech Agav").assertIsDisplayed()
         composeRule.onNodeWithText("Tel Aviv's streets are named after people. Meet them as you walk.")
+            .performScrollTo()
             .assertIsDisplayed()
         composeRule.onNodeWithText("Auto-play while you walk, or tap to listen").performScrollTo().assertIsDisplayed()
         composeRule.onNodeWithText("Location is used only while you're using the app").performScrollTo().assertIsDisplayed()
