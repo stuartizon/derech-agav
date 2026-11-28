@@ -1,0 +1,66 @@
+# Shortcuts for working on Derech Agav. Run `just` to list them.
+# The pipeline runs in Docker (see pipeline/README.md); the app builds with Gradle.
+
+pipeline := "docker compose run --rm pipeline"
+
+[private]
+default:
+    @just --list
+
+# --- Pipeline, in Docker ---
+
+# Build the pipeline's Docker image, after changing its Dockerfile or dependencies
+[group('pipeline')]
+pipeline-image:
+    docker compose build pipeline
+
+# Lint, format-check, type-check and test the pipeline, as CI does
+[group('pipeline')]
+check: lint typecheck test
+
+# Lint the pipeline and check its formatting
+[group('pipeline')]
+lint:
+    {{pipeline}} sh -c "uv run --locked ruff check && uv run --locked ruff format --check"
+
+# Format the pipeline's code
+[group('pipeline')]
+format:
+    {{pipeline}} uv run --locked ruff format
+
+# Type-check the pipeline
+[group('pipeline')]
+typecheck:
+    {{pipeline}} uv run --locked pyright
+
+# Run the pipeline's tests, passing any arguments on to pytest
+[group('pipeline')]
+test *args:
+    {{pipeline}} uv run --locked pytest {{args}}
+
+# Download the latest OpenStreetMap extract for Israel, which the map is built from
+[group('map')]
+download-osm:
+    curl -fsSL --retry 5 --retry-all-errors --retry-delay 15 -o pipeline/israel.osm.pbf https://download.geofabrik.de/asia/israel-and-palestine-latest.osm.pbf
+
+# Build the Tel Aviv map into pipeline/out/tel-aviv.pmtiles
+[group('map')]
+build-map:
+    {{pipeline}} uv run --locked build-map israel.osm.pbf out/tel-aviv.pmtiles
+
+# --- App, with Gradle ---
+
+# Build the debug APK
+[group('app')]
+app-build:
+    cd app && ./gradlew assembleDebug
+
+# Build, lint and run the app's unit tests, as CI does
+[group('app')]
+app-check:
+    cd app && ./gradlew assembleDebug lintDebug testDebugUnitTest
+
+# Install the debug build on a phone connected with USB debugging
+[group('app')]
+app-install:
+    cd app && ./gradlew installDebug
