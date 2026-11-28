@@ -53,15 +53,15 @@ download-osm:
 [group('map')]
 build-map: (_map "israel.osm.pbf" "out")
 
-# Build a map in three steps: the sea (Python), the tiles (Planetiler, in Java), then check them (Python).
+# Build a map in three steps, each in its own container: the sea (Python), the tiles (Planetiler), then check them (Python).
 # Paths are relative to pipeline/.
 [private]
 _map osm out:
     {{pipeline}} uv run --locked build-sea {{osm}} {{out}}/sea.geojson
-    {{pipeline}} sh -c 'java -jar "$PLANETILER_JAR" generate-custom \
+    docker compose run --rm planetiler generate-custom \
         --schema=src/derech_agav_pipeline/map/planetiler.yml \
         --osm_path={{osm}} --sea_path={{out}}/sea.geojson \
-        --output={{out}}/tel-aviv.pmtiles --tmpdir={{out}}/planetiler --force'
+        --output={{out}}/tel-aviv.pmtiles --tmpdir={{out}}/planetiler --force
     {{pipeline}} uv run --locked check-map {{out}}/tel-aviv.pmtiles
 
 # --- App, with Gradle ---
