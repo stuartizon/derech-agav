@@ -21,14 +21,16 @@ INLAND = (34.840, 32.120)
 
 def write_fixture(path: Path) -> None:
     """Write the fixture extract to `path` as an .osm.pbf file."""
-    writer = osmium.SimpleWriter(str(path))
+    # Planetiler needs nodes before ways, so collect both and write them at the end.
+    node_list: list[Node] = []
+    way_list: list[Way] = []
     next_id = 1
 
     def nodes(*points: tuple[float, float]) -> list[int]:
         nonlocal next_id
         ids = []
         for lon, lat in points:
-            writer.add_node(Node(id=next_id, location=(lon, lat), version=1))
+            node_list.append(Node(id=next_id, location=(lon, lat), version=1))
             ids.append(next_id)
             next_id += 1
         return ids
@@ -47,7 +49,7 @@ def write_fixture(path: Path) -> None:
     def way(node_ids: list[int], **tags: str) -> int:
         nonlocal way_id
         way_id += 1
-        writer.add_way(Way(id=way_id, nodes=node_ids, tags=tags, version=1))
+        way_list.append(Way(id=way_id, nodes=node_ids, tags=tags, version=1))
         return way_id
 
     way(nodes((COAST_LON, 32.30), (COAST_LON, 31.90)), natural="coastline")
@@ -72,4 +74,9 @@ def write_fixture(path: Path) -> None:
     way(ring(*POND, 0.001), natural="water")
     # Not drawn on the map, so it should be left out.
     way(nodes((34.800, 32.060), (34.810, 32.060)), power="line")
+    writer = osmium.SimpleWriter(str(path))
+    for node in node_list:
+        writer.add_node(node)
+    for item in way_list:
+        writer.add_way(item)
     writer.close()
