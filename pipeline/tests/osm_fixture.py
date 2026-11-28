@@ -87,5 +87,6 @@ if __name__ == "__main__":
 
     out = Path(sys.argv[1])
     out.parent.mkdir(parents=True, exist_ok=True)
+    out.unlink(missing_ok=True)
     write_fixture(out)
     print(f"Wrote {out}")
