@@ -80,3 +80,13 @@ def write_fixture(path: Path) -> None:
     for item in way_list:
         writer.add_way(item)
     writer.close()
+
+
+if __name__ == "__main__":
+    import sys
+
+    out = Path(sys.argv[1])
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.unlink(missing_ok=True)
+    write_fixture(out)
+    print(f"Wrote {out}")

@@ -1,6 +1,9 @@
 """The area the map covers, and its zoom range."""
 
 from dataclasses import dataclass
+from pathlib import Path
+
+import yaml
 
 
 @dataclass(frozen=True)
@@ -27,10 +30,8 @@ class Bounds:
 # The bounding box of the Tel Aviv-Yafo municipal boundary in OpenStreetMap.
 TEL_AVIV_YAFO = Bounds(west=34.7425, south=32.0293, east=34.8516, north=32.1469)
 
-# The city plus about 1 km on every side, so the map doesn't stop dead at its edge.
-MAP_BOUNDS = Bounds(west=34.73, south=32.02, east=34.87, north=32.16)
-
-# Zoom 10 shows the whole city on a phone; 15 shows every footpath and building.
-# The app overzooms beyond 15.
-MIN_ZOOM = 10
-MAX_ZOOM = 15
+# The map's bounds and zooms are set in the Planetiler schema, which builds it.
+_SCHEMA_ARGS = yaml.safe_load(Path(__file__).with_name("planetiler.yml").read_text())["args"]
+MAP_BOUNDS = Bounds(*(float(n) for n in str(_SCHEMA_ARGS["bounds"]).split(",")))
+MIN_ZOOM: int = _SCHEMA_ARGS["minzoom"]
+MAX_ZOOM: int = _SCHEMA_ARGS["maxzoom"]

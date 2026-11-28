@@ -1,51 +1,22 @@
-"""Build the offline Tel Aviv map."""
+"""The pipeline's steps either side of Planetiler: build the sea before, check the map after."""
 
 import math
-import subprocess
-import tempfile
 from pathlib import Path
 
 from shapely.geometry import Polygon, box
 
 from .area import MAP_BOUNDS, MAX_ZOOM, MIN_ZOOM, Bounds
-from .planetiler import planetiler_jar
 from .sea import read_coastlines, sea_from_coastlines, write_geojson
 from .tiles import MapFile
 
-SCHEMA = Path(__file__).with_name("planetiler.yml")
 LAYERS = {"sea", "water", "green", "roads", "buildings"}
 
 
-def build_map(osm_path: Path, out_path: Path) -> None:
-    """Build the map from an OpenStreetMap extract, and check it."""
+def build_sea(osm_path: Path, out_path: Path) -> None:
+    """Build the sea from the extract's coastline, as GeoJSON for Planetiler."""
     out_path.parent.mkdir(parents=True, exist_ok=True)
-    with tempfile.TemporaryDirectory() as tmp:
-        workdir = Path(tmp)
-        sea_path = workdir / "sea.geojson"
-        sea = sea_from_coastlines(read_coastlines(osm_path), _tiles_covering(MAP_BOUNDS, MIN_ZOOM))
-        write_geojson(sea, sea_path)
-        subprocess.run(
-            [
-                "java",
-                "-jar",
-                str(planetiler_jar()),
-                "generate-custom",
-                f"--schema={SCHEMA}",
-                f"--osm_path={osm_path.resolve()}",
-                f"--sea_path={sea_path}",
-                f"--output={out_path.resolve()}",
-                f"--bounds={MAP_BOUNDS.as_arg()}",
-                f"--minzoom={MIN_ZOOM}",
-                f"--maxzoom={MAX_ZOOM}",
-                f"--tmpdir={workdir / 'planetiler'}",
-                "--force",
-            ],
-            cwd=workdir,
-            check=True,
-        )
-    problems = check_map(out_path)
-    if problems:
-        raise ValueError("The map failed its checks:\n" + "\n".join(problems))
+    area = _tiles_covering(MAP_BOUNDS, MIN_ZOOM)
+    write_geojson(sea_from_coastlines(read_coastlines(osm_path), area), out_path)
 
 
 def check_map(path: Path) -> list[str]:

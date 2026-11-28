@@ -11,6 +11,8 @@ just format              # format the code
 just test -k sea         # run some tests; arguments go to pytest
 ```
 
+`just test` first builds a small test map from the hand-made extract in `tests/osm_fixture.py`, through the same three steps, and the tests check it. Running pytest on its own needs that map, so use `just test`.
+
 For anything else, `docker compose run --rm pipeline <command>` runs it in the image. They run in `pipeline/`, so paths are relative to it.
 
 ## The map
@@ -22,7 +24,7 @@ just download-osm        # the latest Geofabrik extract for Israel, to pipeline/
 just build-map           # writes pipeline/out/tel-aviv.pmtiles
 ```
 
-It builds the sea from the coastline, runs Planetiler with the schema in `src/derech_agav_pipeline/map/planetiler.yml`, and checks the result. To upgrade Planetiler, change its version and checksum in the `Dockerfile`.
+`just build-map` runs three steps in the image: `build-sea` (Python) builds the sea from the coastline, Planetiler (Java) builds the tiles with the schema in `src/derech_agav_pipeline/map/planetiler.yml`, which also sets the map's bounds and zooms, and `check-map` (Python) checks the result. Python never runs Java itself. To upgrade Planetiler, change its version and checksum in the `Dockerfile`.
 
 The map ships inside the app, at `app/src/main/assets/map/tel-aviv.pmtiles`. To update it, run the **Map** workflow from the Actions tab (it also runs on pull requests that change the map build). It builds the map from the latest extract and attaches it to the [Map build](https://github.com/stuartizon/derech-agav/releases/tag/map) pre-release. Download it from there, commit it to the app's assets in a pull request, and say in the description what changed and the new size. The pipeline's tests check the committed file.
 
