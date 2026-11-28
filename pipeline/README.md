@@ -2,7 +2,7 @@
 
 The offline content pipeline, in Python ([ADR 0013](../docs/adr/0013-build-the-content-pipeline-in-python.md)). It runs in CI ([ADR 0019](../docs/adr/0019-build-and-publish-content-in-ci.md)), and can be run locally while developing.
 
-It runs in Docker, so the only things to install are [Docker](https://docs.docker.com/get-docker/) and [just](https://just.systems). `Dockerfile` pins the whole environment: Python, [uv](https://docs.astral.sh/uv/), Java and Planetiler. `docker-compose.yml` at the root of the repo runs it with the repo mounted, and the `justfile` wraps the commands. CI runs the same recipes. From anywhere in the repo:
+It runs in Docker, so the only things to install are [Docker](https://docs.docker.com/get-docker/) and [just](https://just.systems). `Dockerfile` pins the Python environment: Python, [uv](https://docs.astral.sh/uv/) and the locked dependencies. Planetiler runs in its own container, from its official image pinned in `docker-compose.yml` at the root of the repo. Both mount the repo, and the `justfile` wraps the commands. CI runs the same recipes. From anywhere in the repo:
 
 ```sh
 just pipeline-image      # build the image, after changing the Dockerfile or dependencies
@@ -24,6 +24,6 @@ just download-osm        # the latest Geofabrik extract for Israel, to pipeline/
 just build-map           # writes pipeline/out/tel-aviv.pmtiles
 ```
 
-`just build-map` runs three steps in the image: `build-sea` (Python) builds the sea from the coastline, Planetiler (Java) builds the tiles with the schema in `src/derech_agav_pipeline/map/planetiler.yml`, which also sets the map's bounds and zooms, and `check-map` (Python) checks the result. Python never runs Java itself. To upgrade Planetiler, change its version and checksum in the `Dockerfile`.
+`just build-map` runs three steps, each in its own container: `build-sea` (Python) builds the sea from the coastline, Planetiler builds the tiles with the schema in `src/derech_agav_pipeline/map/planetiler.yml`, which also sets the map's bounds and zooms, and `check-map` (Python) checks the result. They share files through the mounted repo. To upgrade Planetiler, change its image version and digest in `docker-compose.yml`.
 
 The map ships inside the app, at `app/src/main/assets/map/tel-aviv.pmtiles`. To update it, run the **Map** workflow from the Actions tab (it also runs on pull requests that change the map build). It builds the map from the latest extract and attaches it to the [Map build](https://github.com/stuartizon/derech-agav/releases/tag/map) pre-release. Download it from there, commit it to the app's assets in a pull request, and say in the description what changed and the new size. The pipeline's tests check the committed file.
