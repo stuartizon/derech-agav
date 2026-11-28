@@ -1,0 +1,49 @@
+name: Pipeline
+
+on:
+  pull_request:
+    paths:
+      - "pipeline/**"
+      - "schema/**"
+      - "app/src/main/assets/map/**"
+      - ".github/workflows/pipeline.yml"
+  push:
+    branches: [main]
+    paths:
+      - "pipeline/**"
+      - "schema/**"
+      - "app/src/main/assets/map/**"
+      - ".github/workflows/pipeline.yml"
+
+concurrency:
+  group: pipeline-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    name: Lint, type check and test
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: pipeline
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: astral-sh/setup-uv@v7
+
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: "21"
+
+      - name: Cache Planetiler
+        uses: actions/cache@v5
+        with:
+          path: ~/.cache/derech-agav
+          key: planetiler-${{ hashFiles('pipeline/src/derech_agav_pipeline/map/planetiler.py') }}
+
+      - run: uv sync --locked
+      - run: uv run ruff check
+      - run: uv run ruff format --check
+      - run: uv run pyright
+      - run: uv run pytest
