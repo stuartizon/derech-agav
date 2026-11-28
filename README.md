@@ -20,7 +20,7 @@ Early design. Nothing is built yet. The first milestone is a throwaway test app 
 | `map-style/` | MapLibre style |
 | `docs/adr/` | Architecture decision records |
 
-See [docs/adr](docs/adr/README.md) for why things are the way they are.
+See [docs/adr](docs/adr/README.md) for why things are the way they are, and [CONTRIBUTING.md](CONTRIBUTING.md) for how we work.
 
 ## Not in v1
 
