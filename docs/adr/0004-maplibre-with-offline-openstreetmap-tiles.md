@@ -10,7 +10,7 @@ The design calls for a bright, illustrated-map look inspired by Tel Aviv: sand, 
 
 - Render the map with **MapLibre Native** for Android, using a custom style kept in `map-style/`.
 - Build map data from an **OpenStreetMap** extract of Tel Aviv, packaged as a single **PMTiles** file **bundled in the app**. It changes only with app releases; street layouts rarely change. If the measured file turns out too large to bundle comfortably, host it on R2 ([0012](0012-host-content-on-cloudflare-r2.md)) and download it instead.
-- Build the tiles with **Planetiler**, run by the Python pipeline ([0013](0013-build-the-content-pipeline-in-python.md)) on the Geofabrik Israel extract, with our own small schema holding only the layers the style draws. The tiles cover the Tel Aviv-Yafo municipal boundary plus about 1 km, at zooms 10 to 15; the app overzooms beyond that. The sea is built from the OpenStreetMap coastline, rather than from the worldwide water polygons download of nearly 1 GB.
+- Build the tiles with **Planetiler**, run as a step of the pipeline ([0013](0013-build-the-content-pipeline-in-python.md)) on the Geofabrik Israel extract, between Python steps that build the sea and check the result, with our own small schema holding only the layers the style draws. The tiles cover the Tel Aviv-Yafo municipal boundary plus about 1 km, at zooms 10 to 15; the app overzooms beyond that. The sea is built from the OpenStreetMap coastline, rather than from the worldwide water polygons download of nearly 1 GB.
 - The map file is **committed to the repo** in the app's assets. A CI workflow builds it from the latest extract, and updating it is a pull request that commits the new file.
 - Walked streets and the location dot are drawn as layers on top of the base style.
 
