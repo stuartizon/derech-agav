@@ -4,7 +4,7 @@ Date: 2026-11-28
 
 ## Context
 
-Content is built offline on a developer machine, not in the app. The pipeline parses the municipal street guide, matches entries to OpenStreetMap streets, translates them and writes teasers and full stories, generates audio and portraits, and builds the content files and bundles. Its only contract with the app is its output ([0016](0016-publish-content-as-versioned-json.md)), so its language doesn't affect the app.
+Content is built by an offline pipeline, not in the app. It runs in CI ([0019](0019-build-and-publish-content-in-ci.md)). The pipeline parses the municipal street guide, matches entries to OpenStreetMap streets, translates them and writes teasers and full stories, generates audio and portraits, and builds the content files and bundles. Its only contract with the app is its output ([0016](0016-publish-content-as-versioned-json.md)), so its language doesn't affect the app.
 
 ## Decision
 

@@ -22,3 +22,4 @@ One file per decision, numbered in sequence. See [0001](0001-record-architecture
 | [0016](0016-publish-content-as-versioned-json.md) | Publish content as versioned JSON files with permanent IDs |
 | [0017](0017-ai-portraits-from-photos-where-possible.md) | Generate portraits with AI, from photos where possible |
 | [0018](0018-content-sources-and-credits.md) | Source content from the municipal street guide and OpenStreetMap |
+| [0019](0019-build-and-publish-content-in-ci.md) | Build and publish content in CI |
