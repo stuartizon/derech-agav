@@ -25,11 +25,11 @@ def test_covers_the_whole_city() -> None:
 def test_has_real_streets_with_english_names() -> None:
     tiles = MapFile(COMMITTED_MAP)
 
-    # Dizengoff Square, Rothschild Boulevard and Yefet Street in Jaffa.
+    # Points on Dizengoff Street, Rothschild Boulevard and Yefet Street in Jaffa.
     for (lon, lat), hebrew in [
-        ((34.7742, 32.0779), "דיזנגוף"),
-        ((34.7743, 32.0636), "שדרות רוטשילד"),
-        ((34.7535, 32.0505), "יפת"),
+        ((34.77428, 32.08449), "דיזנגוף"),
+        ((34.76876, 32.06266), "שדרות רוטשילד"),
+        ((34.75603, 32.05467), "יפת"),
     ]:
         names = {road.get("name") for road in tiles.features_at(lon, lat, zoom=15)["roads"]}
         assert hebrew in names, f"{hebrew} not found near {lon}, {lat}: {names}"
