@@ -1,0 +1,26 @@
+package com.derechagav.ui.theme
+
+import androidx.compose.ui.graphics.Color
+
+// The Tel Aviv palette: sand, sea, bougainvillea and sunshine.
+val Sand = Color(0xFFF7EEDC)
+val SandDeep = Color(0xFFF3E4C4)
+val SandEdge = Color(0xFFE2CC9F)
+val Beach = Color(0xFFF9D98A)
+
+val Sea = Color(0xFF1D5FA8)
+val SeaDark = Color(0xFF14457C)
+val SeaLight = Color(0xFF7FB8E6)
+val SeaMist = Color(0xFFCDE3F5)
+
+val Bougainvillea = Color(0xFFE0408A)
+val BougainvilleaDark = Color(0xFFA8256A)
+val BougainvilleaMist = Color(0xFFFCE3EF)
+
+val Sunshine = Color(0xFFF5C242)
+val SunshineDark = Color(0xFF8A6410)
+val SunshineMist = Color(0xFFFFF1C7)
+
+val Ink = Color(0xFF1E2A3A)
+val InkMuted = Color(0xFF4A5568)
+val InkSubtle = Color(0xFF5A6472)
