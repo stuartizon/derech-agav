@@ -23,4 +23,5 @@ One file per decision, numbered in sequence. See [0001](0001-record-architecture
 | [0017](0017-ai-portraits-from-photos-where-possible.md) | Generate portraits with AI, from photos where possible |
 | [0018](0018-content-sources-and-credits.md) | Source content from the municipal street guide and OpenStreetMap |
 | [0019](0019-build-and-publish-content-in-ci.md) | Build and publish content in CI |
-| [0020](0020-app-id-and-minimum-android-version.md) | App ID `com.derechagav`, minimum Android 10 |
+| [0020](0020-app-id-and-minimum-android-version.md) | App ID `com.derechagav`, minimum Android 10 (superseded by 0021) |
+| [0021](0021-compile-against-the-latest-android-sdk.md) | App ID `com.derechagav`, minimum Android 10, compile against the latest SDK |

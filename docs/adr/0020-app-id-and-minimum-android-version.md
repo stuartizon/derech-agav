@@ -2,6 +2,8 @@
 
 Date: 2026-11-28
 
+Superseded by [0021](0021-compile-against-the-latest-android-sdk.md).
+
 ## Context
 
 The Android app ([0003](0003-android-first-in-kotlin-and-compose.md)) needs an application ID, which can never change once the app is on Google Play, and a minimum Android version, which decides which phones can install it and which platform behaviour the code can rely on. The project's domain is `derechagav.com`.
