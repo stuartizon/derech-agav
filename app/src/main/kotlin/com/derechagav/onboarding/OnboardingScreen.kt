@@ -2,17 +2,14 @@ package com.derechagav.onboarding
 
 import androidx.annotation.DrawableRes
 import androidx.annotation.StringRes
-import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.BoxScope
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
@@ -34,13 +31,10 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import com.derechagav.R
-import com.derechagav.ui.theme.Beach
 import com.derechagav.ui.theme.Bougainvillea
 import com.derechagav.ui.theme.BougainvilleaDark
 import com.derechagav.ui.theme.BougainvilleaMist
@@ -50,46 +44,46 @@ import com.derechagav.ui.theme.InkMuted
 import com.derechagav.ui.theme.InkSubtle
 import com.derechagav.ui.theme.Sand
 import com.derechagav.ui.theme.Sea
-import com.derechagav.ui.theme.SeaDark
-import com.derechagav.ui.theme.SeaLight
 import com.derechagav.ui.theme.SeaMist
-import com.derechagav.ui.theme.Sunshine
 import com.derechagav.ui.theme.SunshineDark
 import com.derechagav.ui.theme.SunshineMist
 
 @Composable
 fun OnboardingScreen(onGetStarted: () -> Unit, modifier: Modifier = Modifier) {
     Column(modifier = modifier.fillMaxSize().background(Sand)) {
-        Column(
-            modifier = Modifier
-                .weight(1f)
-                .verticalScroll(rememberScrollState()),
-        ) {
-            OnboardingHero()
-
+        // The top of the screen is plain sand until the illustration is designed. The text sits at the bottom
+        // and scrolls if the screen is too short for it.
+        BoxWithConstraints(modifier = Modifier.weight(1f).statusBarsPadding()) {
             Column(
-                modifier = Modifier.padding(start = 24.dp, end = 24.dp, top = 24.dp),
-                verticalArrangement = Arrangement.spacedBy(10.dp),
+                modifier = Modifier
+                    .verticalScroll(rememberScrollState())
+                    .heightIn(min = maxHeight),
+                verticalArrangement = Arrangement.Bottom,
             ) {
-                Text(
-                    text = stringResource(R.string.onboarding_title),
-                    style = MaterialTheme.typography.headlineMedium,
-                    color = Ink,
-                )
-                Text(
-                    text = stringResource(R.string.onboarding_body),
-                    style = MaterialTheme.typography.bodyLarge,
-                    color = InkMuted,
-                )
-            }
+                Column(
+                    modifier = Modifier.padding(start = 24.dp, end = 24.dp, top = 24.dp),
+                    verticalArrangement = Arrangement.spacedBy(10.dp),
+                ) {
+                    Text(
+                        text = stringResource(R.string.onboarding_title),
+                        style = MaterialTheme.typography.headlineMedium,
+                        color = Ink,
+                    )
+                    Text(
+                        text = stringResource(R.string.onboarding_body),
+                        style = MaterialTheme.typography.bodyLarge,
+                        color = InkMuted,
+                    )
+                }
 
-            Column(
-                modifier = Modifier.padding(start = 24.dp, end = 24.dp, top = 18.dp, bottom = 16.dp),
-                verticalArrangement = Arrangement.spacedBy(12.dp),
-            ) {
-                FeatureRow(R.drawable.ic_headphones, BougainvilleaDark, BougainvilleaMist, R.string.onboarding_feature_autoplay)
-                FeatureRow(R.drawable.ic_location, Sea, SeaMist, R.string.onboarding_feature_location)
-                FeatureRow(R.drawable.ic_download, SunshineDark, SunshineMist, R.string.onboarding_feature_offline)
+                Column(
+                    modifier = Modifier.padding(start = 24.dp, end = 24.dp, top = 18.dp, bottom = 16.dp),
+                    verticalArrangement = Arrangement.spacedBy(12.dp),
+                ) {
+                    FeatureRow(R.drawable.ic_headphones, BougainvilleaDark, BougainvilleaMist, R.string.onboarding_feature_autoplay)
+                    FeatureRow(R.drawable.ic_location, Sea, SeaMist, R.string.onboarding_feature_location)
+                    FeatureRow(R.drawable.ic_download, SunshineDark, SunshineMist, R.string.onboarding_feature_offline)
+                }
             }
         }
 
@@ -156,147 +150,6 @@ private fun FeatureRow(
             style = MaterialTheme.typography.bodyMedium,
             color = Ink,
         )
-    }
-}
-
-/** An illustrated Bauhaus street scene: sea, sun, beach, white buildings and a street sign. Decorative. */
-@Composable
-private fun OnboardingHero() {
-    Box(
-        modifier = Modifier
-            .fillMaxWidth()
-            .height(320.dp)
-            .background(SeaLight),
-    ) {
-        // Sun
-        Box(
-            Modifier
-                .align(Alignment.TopEnd)
-                .padding(top = 70.dp, end = 36.dp)
-                .size(96.dp)
-                .clip(CircleShape)
-                .background(Sunshine),
-        )
-        // Beach
-        Box(
-            Modifier
-                .align(Alignment.BottomStart)
-                .fillMaxWidth()
-                .height(110.dp)
-                .background(Beach),
-        )
-        // Buildings
-        Row(
-            modifier = Modifier
-                .align(Alignment.BottomStart)
-                .padding(start = 34.dp, bottom = 96.dp),
-            horizontalArrangement = Arrangement.spacedBy(20.dp),
-            verticalAlignment = Alignment.Bottom,
-        ) {
-            Building(width = 110, height = 120) { BandedWindows() }
-            Building(width = 78, height = 150, archTop = true) {
-                Box(
-                    Modifier
-                        .align(Alignment.TopCenter)
-                        .padding(top = 22.dp)
-                        .size(36.dp)
-                        .clip(CircleShape)
-                        .background(Bougainvillea),
-                )
-            }
-            Building(width = 96, height = 90) {
-                Box(
-                    Modifier
-                        .align(Alignment.TopCenter)
-                        .padding(top = 24.dp)
-                        .size(width = 72.dp, height = 24.dp)
-                        .clip(RoundedCornerShape(4.dp))
-                        .background(SeaMist),
-                )
-            }
-        }
-        // Street sign
-        Box(
-            modifier = Modifier
-                .align(Alignment.BottomCenter)
-                .padding(bottom = 30.dp)
-                .clip(RoundedCornerShape(10.dp))
-                .background(Sea)
-                .padding(horizontal = 14.dp, vertical = 8.dp),
-        ) {
-            Text(
-                text = stringResource(R.string.onboarding_street_sign),
-                color = Color.White,
-                fontSize = 12.sp,
-                fontWeight = FontWeight.ExtraBold,
-            )
-        }
-        // Brand
-        Row(
-            modifier = Modifier
-                .statusBarsPadding()
-                .padding(start = 16.dp, top = 14.dp),
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(10.dp),
-        ) {
-            Image(
-                painter = painterResource(R.drawable.ic_logo),
-                contentDescription = null,
-                modifier = Modifier.size(40.dp),
-            )
-            Column {
-                Text(
-                    text = stringResource(R.string.app_name),
-                    style = MaterialTheme.typography.titleMedium,
-                    color = SeaDark,
-                )
-                Text(
-                    text = stringResource(R.string.brand_tagline),
-                    style = MaterialTheme.typography.bodySmall,
-                    color = SeaDark,
-                )
-            }
-        }
-    }
-}
-
-@Composable
-private fun Building(
-    width: Int,
-    height: Int,
-    archTop: Boolean = false,
-    content: @Composable BoxScope.() -> Unit,
-) {
-    val shape = if (archTop) {
-        RoundedCornerShape(topStart = (width / 2).dp, topEnd = (width / 2).dp)
-    } else {
-        RoundedCornerShape(topStart = 6.dp, topEnd = 6.dp)
-    }
-    Box(
-        modifier = Modifier
-            .size(width = width.dp, height = height.dp)
-            .clip(shape)
-            .background(Color.White),
-        content = content,
-    )
-}
-
-@Composable
-private fun BoxScope.BandedWindows() {
-    Column(
-        modifier = Modifier
-            .align(Alignment.Center)
-            .padding(horizontal = 12.dp),
-        verticalArrangement = Arrangement.spacedBy(16.dp),
-    ) {
-        repeat(3) {
-            Spacer(
-                Modifier
-                    .fillMaxWidth()
-                    .height(8.dp)
-                    .background(Sea),
-            )
-        }
     }
 }
 
