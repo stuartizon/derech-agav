@@ -12,7 +12,7 @@ Write the pipeline in **Python**, in `pipeline/`:
 
 - `uv` for the environment and dependencies, and `pyproject.toml`.
 - `ruff` to lint and format, `pyright` to type check, and `pytest`.
-- It runs in **Docker**, locally and in CI: a `pipeline/Dockerfile` pins Python, uv, Java and external tools such as Planetiler ([0004](0004-maplibre-with-offline-openstreetmap-tiles.md)), and `docker-compose.yml` at the root of the repo runs it with the repo mounted. Developers need only Docker.
+- It runs in **Docker**, locally and in CI: a `pipeline/Dockerfile` pins Python, uv, Java and external tools such as Planetiler ([0004](0004-maplibre-with-offline-openstreetmap-tiles.md)), and `docker-compose.yml` at the root of the repo runs it with the repo mounted. A root `justfile` holds shortcuts that developers and CI both use. Developers need only Docker and just.
 - Likely libraries: `pyosmium` or `osmnx` for the OpenStreetMap extract, `shapely` and `pyproj` for geometry, `requests` for the Wikisource API, and `pydantic` for content models, which also export the JSON Schema in `schema/`.
 
 ## Alternatives considered
