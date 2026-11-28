@@ -1,0 +1,25 @@
+# 0013. Build the content pipeline in Python
+
+Date: 2026-11-28
+
+## Context
+
+Content is built offline on a developer machine, not in the app. The pipeline parses the municipal street guide, matches entries to OpenStreetMap streets, translates them and writes teasers and full stories, generates audio and portraits, and builds the content database and bundles. Its only contract with the app is its output ([0016](0016-publish-content-as-one-versioned-sqlite-database.md)), so its language doesn't affect the app.
+
+## Decision
+
+Write the pipeline in **Python**, in `pipeline/`:
+
+- `uv` for the environment and dependencies, and `pyproject.toml`.
+- `ruff` to lint and format, a type checker (`pyright` or `mypy`), and `pytest`.
+- Likely libraries: `pyosmium` or `osmnx` for the OpenStreetMap extract, `shapely` and `pyproj` for geometry, `requests` for the Wikisource API, the standard `sqlite3` module to build the database, and `pydantic` for content models.
+
+## Alternatives considered
+
+- **TypeScript on Node.** Already fluent and perfectly capable at this scale. Rejected because Python has the strongest libraries for map data, text processing and the AI and speech services, and the pipeline is a deliberate chance to build Python skills.
+
+## Consequences
+
+- The best-supported libraries are available for each pipeline step.
+- There's a learning curve, contained to an offline tool where mistakes are cheap.
+- The repo has two toolchains, Gradle and uv, each with its own CI ([0002](0002-one-monorepo.md)).

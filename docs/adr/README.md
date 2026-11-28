@@ -1,0 +1,24 @@
+# Architecture decision records
+
+One file per decision, numbered in sequence. See [0001](0001-record-architecture-decisions.md) for how these work, and copy [template.md](template.md) to add one. A superseded record is marked "(superseded by NNNN)" in this list.
+
+| # | Decision |
+| --- | --- |
+| [0001](0001-record-architecture-decisions.md) | Record architecture decisions |
+| [0002](0002-one-monorepo.md) | Keep the app, content pipeline and shared schema in one repo |
+| [0003](0003-android-first-in-kotlin-and-compose.md) | Build for Android first, in Kotlin with Jetpack Compose |
+| [0004](0004-maplibre-with-offline-openstreetmap-tiles.md) | Draw the map with MapLibre from an offline OpenStreetMap extract |
+| [0005](0005-detect-the-current-street-on-the-phone.md) | Detect the current street on the phone, with a short confidence window |
+| [0006](0006-unlock-a-story-when-it-starts-playing.md) | Unlock a street when its story starts playing |
+| [0007](0007-teaser-from-anywhere-full-story-on-the-street.md) | Show a teaser from anywhere and the full story only on the street |
+| [0008](0008-narrate-with-pre-generated-cloud-tts.md) | Narrate with pre-generated cloud text-to-speech |
+| [0009](0009-download-the-whole-citys-audio.md) | Download the whole city's audio, falling back to on-phone speech |
+| [0010](0010-no-accounts-progress-on-the-phone.md) | No accounts; keep progress on the phone |
+| [0011](0011-location-only-while-using-the-app.md) | Ask for location only while the app is in use |
+| [0012](0012-host-content-on-cloudflare-r2.md) | Host content on Cloudflare R2, and any web pages on Cloudflare Pages |
+| [0013](0013-build-the-content-pipeline-in-python.md) | Build the content pipeline in Python |
+| [0014](0014-english-only-in-v1-built-for-hebrew.md) | English only in v1, built so Hebrew can be added later |
+| [0015](0015-no-analytics-crash-data-from-android-vitals.md) | No analytics; crash data from Android vitals only |
+| [0016](0016-publish-content-as-one-versioned-sqlite-database.md) | Publish content as one versioned SQLite database with permanent IDs |
+| [0017](0017-ai-portraits-from-photos-where-possible.md) | Generate portraits with AI, from photos where possible |
+| [0018](0018-content-sources-and-credits.md) | Source content from the municipal street guide and OpenStreetMap |
