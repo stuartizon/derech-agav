@@ -8,7 +8,7 @@ The core of the app is knowing which street you're on so it can play that street
 
 ## Decision
 
-- Match location fixes to street segments on the phone, using the street geometry and spatial index in the content database ([0016](0016-publish-content-as-one-versioned-sqlite-database.md)), weighted by direction of travel.
+- Match location fixes to street segments on the phone, using the street geometry from the content ([0016](0016-publish-content-as-versioned-json.md)) in an in-memory spatial index built at startup, weighted by direction of travel.
 - Declare a new current street only after it has been the best match for a short window of a few seconds. The exact window is tuned on real walks.
 - There is no minimum walking distance on a street.
 - Streets not named after people are still detected, so the app knows you've moved on, but have no story.

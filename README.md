@@ -4,6 +4,8 @@
 
 An Android app that works out which street you're walking down and tells you about the person it's named after, as audio, text and an illustrated portrait. Walk a street to unlock its full story, colour it in on the map and add its namesake to your collection.
 
+It covers Tel Aviv only, and is likely to stay that way.
+
 ## Status
 
 Early design. Nothing is built yet. The first milestone is a throwaway test app with a MapLibre map of Tel Aviv, live street detection on real walks, and on-phone speech reading a few hand-written stories.
@@ -14,7 +16,7 @@ Early design. Nothing is built yet. The first milestone is a throwaway test app 
 | --- | --- |
 | `app/` | Android app (Kotlin, Jetpack Compose) |
 | `pipeline/` | Offline content pipeline (Python) |
-| `schema/` | Shared contract: content database layout and manifest format |
+| `schema/` | Shared contract: content JSON Schema and manifest format |
 | `map-style/` | MapLibre style |
 | `docs/adr/` | Architecture decision records |
 

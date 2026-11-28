@@ -19,6 +19,6 @@ If any story can be heard from anywhere, there's little reason to walk a street 
 
 ## Consequences
 
-- Every person needs both a teaser and a full story ([0016](0016-publish-content-as-one-versioned-sqlite-database.md)).
+- Every person needs both a teaser and a full story ([0016](0016-publish-content-as-versioned-json.md)).
 - The street panel has two states: teaser (not walked) and unlocked.
 - The person screen is only reachable for unlocked people.
