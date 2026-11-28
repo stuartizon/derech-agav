@@ -35,8 +35,14 @@ typecheck:
 
 # Run the pipeline's tests, passing any arguments on to pytest
 [group('pipeline')]
-test *args:
+test *args: test-map
     {{pipeline}} uv run --locked pytest {{args}}
+
+# Build the test map from the hand-made extract in tests/osm_fixture.py
+[group('pipeline')]
+test-map:
+    {{pipeline}} uv run --locked python -m tests.osm_fixture out/test/fixture.osm.pbf
+    @just _map out/test/fixture.osm.pbf out/test
 
 # Download the latest OpenStreetMap extract for Israel, which the map is built from
 [group('map')]
@@ -45,8 +51,18 @@ download-osm:
 
 # Build the Tel Aviv map into pipeline/out/tel-aviv.pmtiles
 [group('map')]
-build-map:
-    {{pipeline}} uv run --locked build-map israel.osm.pbf out/tel-aviv.pmtiles
+build-map: (_map "israel.osm.pbf" "out")
+
+# Build a map in three steps: the sea (Python), the tiles (Planetiler, in Java), then check them (Python).
+# Paths are relative to pipeline/.
+[private]
+_map osm out:
+    {{pipeline}} uv run --locked build-sea {{osm}} {{out}}/sea.geojson
+    {{pipeline}} sh -c 'java -jar "$PLANETILER_JAR" generate-custom \
+        --schema=src/derech_agav_pipeline/map/planetiler.yml \
+        --osm_path={{osm}} --sea_path={{out}}/sea.geojson \
+        --output={{out}}/tel-aviv.pmtiles --tmpdir={{out}}/planetiler --force'
+    {{pipeline}} uv run --locked check-map {{out}}/tel-aviv.pmtiles
 
 # --- App, with Gradle ---
 

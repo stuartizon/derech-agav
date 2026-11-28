@@ -1,9 +1,16 @@
 # Planetiler schema for the Tel Aviv map: only the layers the map style draws.
-# The pipeline passes the paths, bounds and zooms on the command line.
+# `just build-map` runs it with Planetiler, after the pipeline has built the sea.
+# The pipeline also reads the bounds and zooms from here, to check the map.
 schema_name: Derech Agav Tel Aviv
 schema_description: Offline map of Tel Aviv-Yafo for Derech Agav
 attribution: <a href="https://www.openstreetmap.org/copyright">&copy; OpenStreetMap contributors</a>
 args:
+  # Tel Aviv-Yafo plus about 1 km on every side, so the map doesn't stop dead at the city's edge.
+  bounds: 34.73,32.02,34.87,32.16
+  # Zoom 10 shows the whole city on a phone; 15 shows every footpath and building.
+  # The app overzooms beyond 15.
+  minzoom: 10
+  maxzoom: 15
   osm_path:
     default: tel-aviv.osm.pbf
   sea_path:

@@ -2,17 +2,14 @@ from pathlib import Path
 
 import pytest
 
-from derech_agav_pipeline.map.build import build_map
-
-from .osm_fixture import write_fixture
+# `just test` builds this from the fixture extract in tests/osm_fixture.py, through the
+# same sea, Planetiler and check steps as the real map, before running the tests.
+FIXTURE_MAP = Path(__file__).parents[1] / "out/test/tel-aviv.pmtiles"
 
 
 @pytest.fixture(scope="session")
-def fixture_map(tmp_path_factory: pytest.TempPathFactory) -> Path:
+def fixture_map() -> Path:
     """The map built from the fixture extract."""
-    workdir = tmp_path_factory.mktemp("map")
-    osm = workdir / "fixture.osm.pbf"
-    write_fixture(osm)
-    out = workdir / "tel-aviv.pmtiles"
-    build_map(osm, out)
-    return out
+    if not FIXTURE_MAP.exists():
+        pytest.fail(f"{FIXTURE_MAP} is missing. Run the tests with `just test`, which builds it.")
+    return FIXTURE_MAP
