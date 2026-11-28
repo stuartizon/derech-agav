@@ -2,25 +2,24 @@
 
 The offline content pipeline, in Python ([ADR 0013](../docs/adr/0013-build-the-content-pipeline-in-python.md)). It runs in CI ([ADR 0019](../docs/adr/0019-build-and-publish-content-in-ci.md)), and can be run locally while developing.
 
-It runs in Docker, so the only thing to install is [Docker](https://docs.docker.com/get-docker/). `Dockerfile` pins the whole environment: Python, [uv](https://docs.astral.sh/uv/), Java and Planetiler. `docker-compose.yml` at the root of the repo runs it with the repo mounted, and CI runs the same commands. From the root of the repo:
+It runs in Docker, so the only things to install are [Docker](https://docs.docker.com/get-docker/) and [just](https://just.systems). `Dockerfile` pins the whole environment: Python, [uv](https://docs.astral.sh/uv/), Java and Planetiler. `docker-compose.yml` at the root of the repo runs it with the repo mounted, and the `justfile` wraps the commands. CI runs the same recipes. From anywhere in the repo:
 
 ```sh
-docker compose build pipeline                              # build the image, after changing the Dockerfile or dependencies
-docker compose run --rm pipeline uv run ruff check         # lint
-docker compose run --rm pipeline uv run ruff format        # format
-docker compose run --rm pipeline uv run pyright            # type check
-docker compose run --rm pipeline uv run pytest             # run tests
+just pipeline-image      # build the image, after changing the Dockerfile or dependencies
+just check               # lint, check formatting, type check and test, as CI does
+just format              # format the code
+just test -k sea         # run some tests; arguments go to pytest
 ```
 
-Commands run in `pipeline/`, so paths in them are relative to it.
+For anything else, `docker compose run --rm pipeline <command>` runs it in the image. They run in `pipeline/`, so paths are relative to it.
 
 ## The map
 
 `build-map` builds the offline Tel Aviv map, `tel-aviv.pmtiles`, from an OpenStreetMap extract with [Planetiler](https://github.com/onthegomap/planetiler) ([ADR 0004](../docs/adr/0004-maplibre-with-offline-openstreetmap-tiles.md)):
 
 ```sh
-curl -L -o pipeline/israel.osm.pbf https://download.geofabrik.de/asia/israel-and-palestine-latest.osm.pbf
-docker compose run --rm pipeline uv run build-map israel.osm.pbf out/tel-aviv.pmtiles
+just download-osm        # the latest Geofabrik extract for Israel, to pipeline/israel.osm.pbf
+just build-map           # writes pipeline/out/tel-aviv.pmtiles
 ```
 
 It builds the sea from the coastline, runs Planetiler with the schema in `src/derech_agav_pipeline/map/planetiler.yml`, and checks the result. To upgrade Planetiler, change its version and checksum in the `Dockerfile`.
@@ -32,7 +31,7 @@ The map ships inside the app, at `app/src/main/assets/map/tel-aviv.pmtiles`. To 
 MapLibre draws labels from pre-rendered glyphs, which ship in the app for offline use. `build-glyphs` makes them from the Rubik font in the app's resources:
 
 ```sh
-docker compose run --rm pipeline uv run build-glyphs ../app/src/main/res/font/rubik_medium.ttf Rubik-Medium ../map-style/glyphs
+just build-glyphs
 ```
 
 Run it again if the font changes; a test checks the committed glyphs match.

@@ -24,14 +24,17 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
+      - name: Install just
+        run: pipx install rust-just==1.59.0
+
       - name: Build the pipeline image
-        run: docker compose build pipeline
+        run: just pipeline-image
 
       - name: Download the OpenStreetMap extract
-        run: curl -fsSL --retry 5 --retry-all-errors --retry-delay 15 -o pipeline/israel.osm.pbf https://download.geofabrik.de/asia/israel-and-palestine-latest.osm.pbf
+        run: just download-osm
 
       - name: Build the map
-        run: docker compose run --rm pipeline uv run --locked build-map israel.osm.pbf out/tel-aviv.pmtiles
+        run: just build-map
 
       - name: Report the size
         run: |
