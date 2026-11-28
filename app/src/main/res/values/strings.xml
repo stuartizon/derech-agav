@@ -1,4 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">Derech Agav</string>
+    <string name="brand_tagline">by the way · דרך אגב</string>
+
+    <string name="onboarding_title">Tel Aviv\'s streets are named after people. Meet them as you walk.</string>
+    <string name="onboarding_body">Pop your headphones in and we\'ll tell you who each street is named after as you turn onto it.</string>
+    <string name="onboarding_feature_autoplay">Auto-play while you walk, or tap to listen</string>
+    <string name="onboarding_feature_location">Location is used only while you\'re using the app</string>
+    <string name="onboarding_feature_offline">Works offline once the city\'s stories are downloaded</string>
+    <string name="onboarding_get_started">Get started</string>
+    <string name="onboarding_no_account">No account needed</string>
+    <string name="onboarding_street_sign">BIALIK ST</string>
 </resources>
