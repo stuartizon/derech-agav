@@ -1,0 +1,8 @@
+# Development environments that need nothing installed but Docker.
+#   docker compose run --rm pipeline uv run pytest
+services:
+  pipeline:
+    build: pipeline
+    volumes:
+      - .:/repo
+    working_dir: /repo/pipeline

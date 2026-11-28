@@ -5,14 +5,18 @@ on:
     paths:
       - "pipeline/**"
       - "schema/**"
+      - "map-style/**"
       - "app/src/main/assets/map/**"
+      - "docker-compose.yml"
       - ".github/workflows/pipeline.yml"
   push:
     branches: [main]
     paths:
       - "pipeline/**"
       - "schema/**"
+      - "map-style/**"
       - "app/src/main/assets/map/**"
+      - "docker-compose.yml"
       - ".github/workflows/pipeline.yml"
 
 concurrency:
@@ -23,27 +27,16 @@ jobs:
   check:
     name: Lint, type check and test
     runs-on: ubuntu-latest
-    defaults:
-      run:
-        working-directory: pipeline
     steps:
       - uses: actions/checkout@v7
 
-      - uses: astral-sh/setup-uv@v7
+      - name: Build the pipeline image
+        run: docker compose build pipeline
 
-      - uses: actions/setup-java@v6
-        with:
-          distribution: temurin
-          java-version: "21"
-
-      - name: Cache Planetiler
-        uses: actions/cache@v5
-        with:
-          path: ~/.cache/derech-agav
-          key: planetiler-${{ hashFiles('pipeline/src/derech_agav_pipeline/map/planetiler.py') }}
-
-      - run: uv sync --locked
-      - run: uv run ruff check
-      - run: uv run ruff format --check
-      - run: uv run pyright
-      - run: uv run pytest
+      - name: Lint, type check and test
+        run: >-
+          docker compose run --rm pipeline sh -c
+          "uv run --locked ruff check
+          && uv run --locked ruff format --check
+          && uv run --locked pyright
+          && uv run --locked pytest"
