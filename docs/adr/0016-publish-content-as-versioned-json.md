@@ -36,4 +36,4 @@ The app covers Tel Aviv only, probably for good. All of its content (streets, pe
 - If the app ever covered more cities, it would need one set of files per city, loading only the current one. SQLite would then be worth reconsidering.
 - Renumbering IDs would wipe users' collections, so the pipeline must keep a stable ID mapping and check it at build time.
 - Changes to the content format need a matching app change. Old app versions must keep working with the files they have.
-- User progress is the app's own changing data, so it still lives in Room ([0010](0010-no-accounts-progress-on-the-phone.md)).
+- User progress is the app's own changing data, so it's stored separately, in DataStore ([0010](0010-no-accounts-progress-on-the-phone.md)).
