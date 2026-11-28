@@ -23,3 +23,7 @@ One file per decision, numbered in sequence. See [0001](0001-record-architecture
 | [0017](0017-ai-portraits-from-photos-where-possible.md) | Generate portraits with AI, from photos where possible |
 | [0018](0018-content-sources-and-credits.md) | Source content from the municipal street guide and OpenStreetMap |
 | [0019](0019-build-and-publish-content-in-ci.md) | Build and publish content in CI |
+| [0020](0020-test-driven-development.md) | Test-driven development with red, green, refactor |
+| [0021](0021-pull-requests-and-squash-merge.md) | All changes through pull requests, squash merged |
+| [0022](0022-github-issues-for-work-tracking.md) | Track all work in GitHub issues |
+| [0023](0023-gitmoji-commit-messages.md) | Gitmoji commit messages and pull request titles |
