@@ -15,3 +15,10 @@ local.properties
 
 # Content pipeline output (published to R2, never committed)
 pipeline/out/
+
+# Python
+__pycache__/
+.venv/
+.pytest_cache/
+.ruff_cache/
+*.osm.pbf
