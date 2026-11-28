@@ -31,7 +31,7 @@ Walked streets on the map are a light pink, around `#FADAE9`.
 
 The font is [Rubik](https://fonts.google.com/specimen/Rubik) (Regular, Medium, Bold and ExtraBold), which also covers Hebrew.
 
-**Logo mark:** a rounded sign-blue tile with a winding white road, a pink centre line and a yellow sun.
+**Logo and app icon:** not designed yet. The canvas shows a placeholder (a rounded sign-blue tile with a winding white road, a pink centre line and a yellow sun), which is not the final mark.
 
 **Portraits** are illustrated with AI ([0017](adr/0017-ai-portraits-from-photos-where-possible.md)): restrained styling for sombre subjects, symbolic images where there's no photo, and no invented faces for revered rabbis.
 
@@ -39,7 +39,7 @@ The font is [Rubik](https://fonts.google.com/specimen/Rubik) (Regular, Medium, B
 
 Numbered as on the design canvas.
 
-1. **Onboarding:** a welcome screen with a single "Get started" button and "No account needed" underneath. There's no login ([0010](adr/0010-no-accounts-progress-on-the-phone.md)).
+1. **Onboarding:** a welcome screen. The bottom half holds the name, the pitch and the feature lines, with a single "Get started" button and "No account needed" underneath. There's no login ([0010](adr/0010-no-accounts-progress-on-the-phone.md)). The illustrated hero on the canvas (buildings and a Bialik Street sign) isn't final, so for now the top half is plain sand.
 2. **Map:** the home screen, with no bottom navigation bar. At the top right are a "centre on me" button and a **My Tel Aviv** button. There's no search in v1.
    - **2a, before permission:** a blue banner reading "Unlock stories as you walk", with the small print "Only while you're using the app", an **Allow** button and a small **×** (accessible label "Not now"). There's no panel and no Start button yet.
    - **2b, declined (×):** a floating "Start a walk" button with "Walks need your location" underneath. Tapping it asks for permission again.
