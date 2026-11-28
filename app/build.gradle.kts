@@ -39,6 +39,16 @@ android {
         targetCompatibility = JavaVersion.VERSION_17
     }
 
+    sourceSets {
+        // The map style and its glyphs live in map-style/ at the root of the repo.
+        getByName("main").assets.directories.add("../map-style")
+    }
+
+    androidResources {
+        // MapLibre reads the map file in small pieces, which needs it stored uncompressed.
+        noCompress += listOf("pmtiles", "pbf")
+    }
+
     buildFeatures {
         compose = true
     }
@@ -68,6 +78,7 @@ dependencies {
     implementation(libs.androidx.compose.ui)
     implementation(libs.androidx.compose.ui.tooling.preview)
     implementation(libs.androidx.compose.material3)
+    implementation(libs.maplibre.android)
     debugImplementation(libs.androidx.compose.ui.tooling)
     debugImplementation(libs.androidx.compose.ui.test.manifest)
 
