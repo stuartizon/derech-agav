@@ -14,7 +14,9 @@ Early days. The app shows its onboarding screen and nothing else yet. The first 
 
 The app is in `app/`, a Gradle project (Kotlin, Jetpack Compose). It needs Android 10 or later.
 
-**Without installing anything:** every pull request that touches `app/` is built by the **App** workflow in GitHub Actions. Open the run from the pull request's checks, download the `derech-agav-debug-apk` artifact, unzip it, and open the APK on your phone. The first time, Android asks you to allow installing apps from that source.
+**Without installing anything:** every build of `main` that touches `app/` replaces `derech-agav-debug.apk` on the [Latest debug build](https://github.com/stuartizon/derech-agav/releases/tag/latest) pre-release. Open that page on your phone and tap the APK to install it. The first time, Android asks you to allow installing apps from your browser. Builds are all signed with the same debug key in `app/debug.keystore`, so each one installs over the last.
+
+To try a pull request before it merges, open the **App** workflow run from its checks and download the `derech-agav-debug-apk` artifact, which is a zip of the APK.
 
 **With the Android SDK** (Android Studio, or just the command-line tools and JDK 17), from `app/`:
 

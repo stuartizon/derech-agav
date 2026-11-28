@@ -53,3 +53,35 @@ jobs:
           path: |
             app/build/reports/
             app/build/test-results/
+
+  publish:
+    name: Publish debug APK
+    needs: build
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          name: derech-agav-debug-apk
+          path: apk
+
+      - name: Point the latest tag at this commit
+        run: |
+          gh api -X PATCH "repos/$GH_REPO/git/refs/tags/latest" -f sha="$GITHUB_SHA" -F force=true \
+            || gh api "repos/$GH_REPO/git/refs" -f ref=refs/tags/latest -f sha="$GITHUB_SHA"
+
+      - name: Replace the APK on the latest pre-release
+        run: |
+          cp apk/*.apk derech-agav-debug.apk
+          notes="Debug build of ${GITHUB_SHA::7} from main. Replaced on every build of main."
+          if gh release view latest > /dev/null 2>&1; then
+            gh release edit latest --prerelease --title "Latest debug build" --notes "$notes"
+          else
+            gh release create latest --prerelease --title "Latest debug build" --notes "$notes" --verify-tag
+          fi
+          gh release upload latest derech-agav-debug.apk --clobber
