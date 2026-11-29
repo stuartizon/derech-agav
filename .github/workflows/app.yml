@@ -5,12 +5,14 @@ on:
     paths:
       - "app/**"
       - "schema/**"
+      - "go"
       - ".github/workflows/app.yml"
   push:
     branches: [main]
     paths:
       - "app/**"
       - "schema/**"
+      - "go"
       - ".github/workflows/app.yml"
 
 concurrency:
@@ -21,9 +23,6 @@ jobs:
   build:
     name: Build, lint and test
     runs-on: ubuntu-latest
-    defaults:
-      run:
-        working-directory: app
     steps:
       - uses: actions/checkout@v7
 
@@ -35,7 +34,7 @@ jobs:
       - uses: gradle/actions/setup-gradle@v6
 
       - name: Build, lint and run unit tests
-        run: ./gradlew --no-daemon assembleDebug lintDebug testDebugUnitTest
+        run: ./go app-check
 
       - name: Upload debug APK
         if: success()

@@ -1,0 +1,90 @@
+name: Pipeline
+
+# check: lint, type check and test the pipeline on a small fixture map, on every change.
+# publish-map: build the real map from OpenStreetMap, check it and publish it as a release,
+# when the map build changes on main, or when run by hand from the Actions tab on any branch.
+
+on:
+  pull_request:
+    paths: &pipeline
+      - "pipeline/**"
+      - "schema/**"
+      - "map-style/**"
+      - "docker-compose.yml"
+      - "go"
+      - ".github/workflows/pipeline.yml"
+  push:
+    branches: [main]
+    paths: *pipeline
+  workflow_dispatch:
+
+jobs:
+  check:
+    name: Lint, type check and test
+    runs-on: ubuntu-latest
+    concurrency:
+      group: pipeline-check-${{ github.ref }}
+      cancel-in-progress: true
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Lint, type check and test
+        run: ./go check
+
+  publish-map:
+    name: Build and publish the Tel Aviv map
+    needs: check
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    concurrency:
+      group: publish-map
+      cancel-in-progress: false
+    permissions:
+      contents: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 2
+
+      - name: Check whether the map build changed
+        id: changed
+        run: |
+          if [ "$GITHUB_EVENT_NAME" = workflow_dispatch ] || ! git diff --quiet HEAD^ HEAD -- \
+              pipeline/src/derech_agav_pipeline/map pipeline/map_checks pipeline/Dockerfile \
+              pipeline/uv.lock docker-compose.yml; then
+            echo "map=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "The map build didn't change, so there's no new map to publish." >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+      - name: Download the OpenStreetMap extract
+        if: steps.changed.outputs.map
+        run: ./go download-osm
+
+      - name: Build and check the map
+        if: steps.changed.outputs.map
+        run: ./go build-map
+
+      - name: Publish the map as a versioned release
+        if: steps.changed.outputs.map
+        run: |
+          # Each build is its own release, so the app can pin one. GitHub releases are a
+          # stopgap until the map moves to R2 (ADR 0004).
+          tag="map-$(date -u +%F)-$GITHUB_RUN_NUMBER"
+          file=pipeline/out/tel-aviv.pmtiles
+          size=$(stat -c %s "$file")
+          {
+            echo "tel-aviv.pmtiles, $(numfmt --to=si --suffix=B "$size") ($size bytes), built from the latest Geofabrik Israel extract by run $GITHUB_RUN_ID on $GITHUB_REF_NAME."
+            echo
+            echo "To ship it, put these lines in app/map.properties:"
+            echo
+            echo '```'
+            echo "url=https://github.com/$GH_REPO/releases/download/$tag/tel-aviv.pmtiles"
+            echo "sha256=$(sha256sum "$file" | cut -d' ' -f1)"
+            echo '```'
+          } > notes.md
+          gh release create "$tag" "$file" --prerelease --target "$GITHUB_SHA" --title "Map $tag" --notes-file notes.md
+          cat notes.md >> "$GITHUB_STEP_SUMMARY"

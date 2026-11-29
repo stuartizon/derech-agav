@@ -18,14 +18,19 @@ The app is in `app/`, a Gradle project (Kotlin, Jetpack Compose). It needs Andro
 
 To try a pull request before it merges, open the **App** workflow run from its checks and download the `derech-agav-debug-apk` artifact, which is a zip of the APK.
 
-**With the Android SDK** (Android Studio, or just the command-line tools and JDK 17), from `app/`:
+**With the Android SDK** (Android Studio, or the command-line tools and JDK 17), from the root of the repo:
 
 ```sh
-./gradlew assembleDebug        # build the debug APK
-./gradlew testDebugUnitTest    # run unit tests (Robolectric, no device needed)
-./gradlew lintDebug            # run Android lint
-./gradlew installDebug         # install on a phone connected with USB debugging
+./go app-build       # build the debug APK
+./go app-check       # build, run Android lint and the unit tests (Robolectric, no device needed), as CI does
+./go app-install     # install on a phone connected with USB debugging
 ```
+
+These run Gradle in `app/`, so `./gradlew` works there too.
+
+## Developer commands
+
+`./go` at the root of the repo is a small bash script of shortcuts for everything: run it with no arguments to list them. The pipeline runs in Docker, so it needs [Docker](https://docs.docker.com/get-docker/); see [pipeline/README.md](pipeline/README.md). CI runs the same commands.
 
 ## Repo layout
 

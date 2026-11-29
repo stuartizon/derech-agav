@@ -1,0 +1,125 @@
+# Planetiler schema for the Tel Aviv map: only the layers the map style draws.
+# `./go build-map` runs it with Planetiler, after the pipeline has built the sea.
+# The pipeline also reads the bounds and zooms from here, to check the map.
+schema_name: Derech Agav Tel Aviv
+schema_description: Offline map of Tel Aviv-Yafo for Derech Agav
+attribution: <a href="https://www.openstreetmap.org/copyright">&copy; OpenStreetMap contributors</a>
+args:
+  # Tel Aviv-Yafo plus about 1 km on every side, so the map doesn't stop dead at the city's edge.
+  bounds: 34.73,32.02,34.87,32.16
+  # Zoom 10 shows the whole city on a phone; 15 shows every footpath and building.
+  # The app overzooms beyond 15.
+  minzoom: 10
+  maxzoom: 15
+  osm_path:
+    default: tel-aviv.osm.pbf
+  sea_path:
+    default: sea.geojson
+sources:
+  osm:
+    type: osm
+    local_path: "${ args.osm_path }"
+  sea:
+    type: geojson
+    local_path: "${ args.sea_path }"
+layers:
+  # Built by the pipeline from the coastline.
+  - id: sea
+    features:
+      - source: sea
+        geometry: polygon
+
+  - id: water
+    features:
+      - source: osm
+        geometry: polygon
+        include_when:
+          natural: water
+          waterway: riverbank
+          landuse: [reservoir, basin]
+      - source: osm
+        geometry: line
+        min_zoom: 12
+        include_when:
+          waterway: [river, stream, canal]
+
+  - id: beaches
+    features:
+      - source: osm
+        geometry: polygon
+        include_when:
+          natural: [beach, sand]
+
+  - id: parks
+    features:
+      - source: osm
+        geometry: polygon
+        include_when:
+          leisure: [park, garden, nature_reserve, playground, pitch]
+        attributes:
+          - key: class
+            tag_value: leisure
+      - source: osm
+        geometry: polygon
+        include_when:
+          landuse: [grass, forest, meadow, recreation_ground, village_green, cemetery]
+        attributes:
+          - key: class
+            tag_value: landuse
+      - source: osm
+        geometry: polygon
+        include_when:
+          natural: [wood, scrub, grassland]
+        attributes:
+          - key: class
+            tag_value: natural
+
+  - id: roads
+    features:
+      - source: osm
+        geometry: line
+        include_when:
+          highway:
+            - motorway
+            - motorway_link
+            - trunk
+            - trunk_link
+            - primary
+            - primary_link
+            - secondary
+            - secondary_link
+            - tertiary
+            - tertiary_link
+            - residential
+            - unclassified
+            - living_street
+            - pedestrian
+            - service
+            - footway
+            - path
+            - cycleway
+            - steps
+            - track
+        min_zoom:
+          10:
+            highway: [motorway, motorway_link, trunk, trunk_link, primary, primary_link]
+          11:
+            highway: [secondary, secondary_link, tertiary, tertiary_link]
+          12:
+            highway: [residential, unclassified, living_street, pedestrian]
+          14:
+            highway: [service, footway, path, cycleway, steps, track]
+        attributes:
+          - key: class
+            tag_value: highway
+          - key: name
+          - key: name_en
+            tag_value: name:en
+
+  - id: buildings
+    features:
+      - source: osm
+        geometry: polygon
+        min_zoom: 14
+        include_when:
+          building:
