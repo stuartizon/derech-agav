@@ -2,12 +2,17 @@ package com.derechagav.map
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -19,23 +24,49 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.derechagav.R
+import com.derechagav.location.LocationPermission
 import com.derechagav.ui.theme.Ink
 import com.derechagav.ui.theme.Sand
+import com.derechagav.ui.theme.Sea
+import com.derechagav.ui.theme.SeaMist
 
 /**
  * The home screen: the map of Tel Aviv. OpenStreetMap's credit sits behind a small info button
  * on the map, which OpenStreetMap's attribution guidelines allow on small screens.
+ *
+ * Until the user allows [location], a banner asks for it. Dismissing the banner, or declining
+ * the system's prompt, hides it until the app next starts.
  */
 @Composable
-fun MapScreen(map: @Composable (Modifier) -> Unit, modifier: Modifier = Modifier) {
+fun MapScreen(
+    map: @Composable (Modifier, showMyLocation: Boolean) -> Unit,
+    location: LocationPermission,
+    modifier: Modifier = Modifier,
+) {
     var showCredits by rememberSaveable { mutableStateOf(false) }
+    var showLocationBanner by rememberSaveable { mutableStateOf(true) }
 
     Box(modifier.fillMaxSize()) {
-        map(Modifier.fillMaxSize())
+        map(Modifier.fillMaxSize(), location.granted)
+        if (showLocationBanner && !location.granted) {
+            LocationBanner(
+                onAllow = {
+                    showLocationBanner = false
+                    location.request()
+                },
+                onNotNow = { showLocationBanner = false },
+                modifier = Modifier
+                    .align(Alignment.TopCenter)
+                    .statusBarsPadding()
+                    .padding(12.dp),
+            )
+        }
         Row(
             verticalAlignment = Alignment.CenterVertically,
             modifier = Modifier
@@ -61,6 +92,48 @@ fun MapScreen(map: @Composable (Modifier) -> Unit, modifier: Modifier = Modifier
                     modifier = Modifier.size(20.dp),
                 )
             }
+        }
+    }
+}
+
+/** Asks for location in context, explaining why, before the system's prompt (ADR 0011). */
+@Composable
+private fun LocationBanner(onAllow: () -> Unit, onNotNow: () -> Unit, modifier: Modifier = Modifier) {
+    Row(
+        verticalAlignment = Alignment.CenterVertically,
+        modifier = modifier
+            .fillMaxWidth()
+            .background(Sea, RoundedCornerShape(16.dp))
+            .padding(start = 16.dp, top = 12.dp, bottom = 12.dp, end = 4.dp),
+    ) {
+        Column(Modifier.weight(1f)) {
+            Text(
+                text = stringResource(R.string.location_banner_title),
+                style = MaterialTheme.typography.titleSmall,
+                fontWeight = FontWeight.Bold,
+                color = Color.White,
+            )
+            Text(
+                text = stringResource(R.string.location_banner_body),
+                style = MaterialTheme.typography.bodySmall,
+                color = SeaMist,
+            )
+        }
+        Button(
+            onClick = onAllow,
+            shape = RoundedCornerShape(12.dp),
+            colors = ButtonDefaults.buttonColors(containerColor = Color.White, contentColor = Sea),
+            modifier = Modifier.padding(start = 8.dp),
+        ) {
+            Text(stringResource(R.string.location_banner_allow), fontWeight = FontWeight.Bold)
+        }
+        IconButton(onClick = onNotNow) {
+            Icon(
+                painter = painterResource(R.drawable.ic_close),
+                contentDescription = stringResource(R.string.location_banner_not_now),
+                tint = SeaMist,
+                modifier = Modifier.size(20.dp),
+            )
         }
     }
 }

@@ -1,6 +1,8 @@
 package com.derechagav.map
 
+import android.annotation.SuppressLint
 import android.content.Context
+import androidx.compose.ui.graphics.toArgb
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.remember
@@ -10,10 +12,16 @@ import androidx.compose.ui.viewinterop.AndroidView
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.compose.LocalLifecycleOwner
+import com.derechagav.location.hasLocationPermission
+import com.derechagav.ui.theme.Bougainvillea
 import org.maplibre.android.MapLibre
 import org.maplibre.android.camera.CameraPosition
 import org.maplibre.android.geometry.LatLng
 import org.maplibre.android.geometry.LatLngBounds
+import org.maplibre.android.location.LocationComponentActivationOptions
+import org.maplibre.android.location.LocationComponentOptions
+import org.maplibre.android.location.modes.CameraMode
+import org.maplibre.android.location.modes.RenderMode
 import org.maplibre.android.maps.MapLibreMap
 import org.maplibre.android.maps.MapView
 import org.maplibre.android.maps.Style
@@ -26,9 +34,13 @@ import kotlin.math.max
 import kotlin.math.pow
 import kotlin.math.tan
 
-/** The offline map of Tel Aviv, drawn by MapLibre from the bundled map file and style. */
+/**
+ * The offline map of Tel Aviv, drawn by MapLibre from the bundled map file and style. With
+ * [showMyLocation], a pink dot shows where the user is. MapLibre stops following location when
+ * the map stops, so it's used only while the app is on screen.
+ */
 @Composable
-fun TelAvivMap(modifier: Modifier = Modifier) {
+fun TelAvivMap(modifier: Modifier = Modifier, showMyLocation: Boolean = false) {
     val context = LocalContext.current
     val mapView = remember { createMapView(context) }
     val lifecycle = LocalLifecycleOwner.current.lifecycle
@@ -50,7 +62,46 @@ fun TelAvivMap(modifier: Modifier = Modifier) {
         }
     }
 
-    AndroidView(factory = { mapView }, modifier = modifier)
+    AndroidView(factory = { mapView }, modifier = modifier, update = { it.showMyLocation(showMyLocation) })
+}
+
+/** Shows or hides the "you're here" dot, once the style has loaded. The map doesn't follow it. */
+@SuppressLint("MissingPermission") // Lint can't see through hasLocationPermission().
+private fun MapView.showMyLocation(show: Boolean) {
+    getMapAsync { map ->
+        map.getStyle { style ->
+            val dot = map.locationComponent
+            if (show && context.hasLocationPermission()) {
+                if (!dot.isLocationComponentActivated) {
+                    dot.activateLocationComponent(
+                        LocationComponentActivationOptions.builder(context, style)
+                            .locationComponentOptions(youAreHere(context))
+                            .useDefaultLocationEngine(true)
+                            .build(),
+                    )
+                    dot.renderMode = RenderMode.NORMAL
+                    dot.cameraMode = CameraMode.NONE
+                }
+                dot.isLocationComponentEnabled = true
+            } else if (dot.isLocationComponentActivated) {
+                dot.isLocationComponentEnabled = false
+            }
+        }
+    }
+}
+
+/** The pink "you're here" dot, with a white ring and a faint circle for how accurate it is. */
+private fun youAreHere(context: Context): LocationComponentOptions {
+    val pink = Bougainvillea.toArgb()
+    val white = android.graphics.Color.WHITE
+    return LocationComponentOptions.builder(context)
+        .foregroundTintColor(pink)
+        .foregroundStaleTintColor(pink)
+        .backgroundTintColor(white)
+        .backgroundStaleTintColor(white)
+        .accuracyColor(pink)
+        .accuracyAlpha(0.15f)
+        .build()
 }
 
 private fun createMapView(context: Context): MapView {

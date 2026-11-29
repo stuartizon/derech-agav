@@ -51,6 +51,7 @@ class DerechAgavAppTest {
     private fun openMap() {
         composeRule.setContent { DerechAgavApp(map = standInMap) }
         composeRule.onNodeWithText("Get started").performClick()
+        composeRule.waitForIdle()
     }
 
     /** Answers the system's location prompt, as the user would. */
