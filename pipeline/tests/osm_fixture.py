@@ -15,6 +15,7 @@ FOOTPATH = (34.781, 32.071)
 PARK = (34.786, 32.086)
 BUILDING = (34.778, 32.082)
 POND = (34.792, 32.090)
+BEACH = (34.767, 32.074)
 SEA = (34.755, 32.080)
 INLAND = (34.840, 32.120)
 
@@ -72,6 +73,7 @@ def write_fixture(path: Path) -> None:
     way(ring(*PARK, 0.003), leisure="park", name="גן מאיר")
     way(ring(*BUILDING, 0.0002), building="yes")
     way(ring(*POND, 0.001), natural="water")
+    way(ring(*BEACH, 0.001), natural="beach")
     # Not drawn on the map, so it should be left out.
     way(nodes((34.800, 32.060), (34.810, 32.060)), power="line")
     writer = osmium.SimpleWriter(str(path))
