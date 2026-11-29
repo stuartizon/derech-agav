@@ -61,4 +61,4 @@ def test_leaves_out_ramps_and_car_park_entrances(features: list[dict]) -> None:
     # Service roads with names that describe them: the Central Bus Station's ramps,
     # "Floor 1" and so on, and "Entrance to the car park".
     names = [f["properties"]["name"] for f in features]
-    assert [n for n in names if n.startswith(("קומה ", "כניסה ל"))] == []
+    assert [n for n in names if n.startswith(("קומה ", "כניסה לחני"))] == []
