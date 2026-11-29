@@ -480,6 +480,47 @@
         "text-halo-width": 1.5,
         "text-halo-blur": 0.5
       }
+    },
+    {
+      "id": "outside-city",
+      "source": "tel-aviv",
+      "source-layer": "outside_city",
+      "type": "fill",
+      "paint": {
+        "fill-color": "#F7EEDC",
+        "fill-opacity": 0.55
+      }
+    },
+    {
+      "id": "city-limit-halo",
+      "source": "tel-aviv",
+      "source-layer": "city_limit",
+      "type": "line",
+      "layout": {
+        "line-join": "round"
+      },
+      "paint": {
+        "line-color": "#FFFFFF",
+        "line-opacity": 0.9,
+        "line-width": 6
+      }
+    },
+    {
+      "id": "city-limit",
+      "source": "tel-aviv",
+      "source-layer": "city_limit",
+      "type": "line",
+      "layout": {
+        "line-join": "round"
+      },
+      "paint": {
+        "line-color": "#E0408A",
+        "line-width": 3,
+        "line-dasharray": [
+          3,
+          2
+        ]
+      }
     }
   ]
 }
