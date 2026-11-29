@@ -87,5 +87,7 @@ def test_draws_sea_then_land_cover_then_streets_then_labels(style: dict[str, Any
     order = [item["id"] for item in style["layers"]]
 
     assert order[0] == "background"
-    assert order.index("sea") < order.index("beaches") < order.index("parks") < order.index("streets")
+    land_cover = [order.index("sea"), order.index("beaches"), order.index("parks")]
+    assert land_cover == sorted(land_cover)
+    assert land_cover[-1] < order.index("streets")
     assert order[-1] == "street-labels"
