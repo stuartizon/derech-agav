@@ -5,14 +5,14 @@ on:
     paths:
       - "app/**"
       - "schema/**"
-      - "justfile"
+      - "go"
       - ".github/workflows/app.yml"
   push:
     branches: [main]
     paths:
       - "app/**"
       - "schema/**"
-      - "justfile"
+      - "go"
       - ".github/workflows/app.yml"
 
 concurrency:
@@ -33,11 +33,8 @@ jobs:
 
       - uses: gradle/actions/setup-gradle@v6
 
-      - name: Install just
-        run: pipx install rust-just==1.59.0
-
       - name: Build, lint and run unit tests
-        run: just app-check
+        run: ./go app-check
 
       - name: Upload debug APK
         if: success()

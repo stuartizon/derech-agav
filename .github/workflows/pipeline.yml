@@ -8,7 +8,7 @@ on:
       - "map-style/**"
       - "app/src/main/assets/map/**"
       - "docker-compose.yml"
-      - "justfile"
+      - "go"
       - ".github/workflows/pipeline.yml"
   push:
     branches: [main]
@@ -18,7 +18,7 @@ on:
       - "map-style/**"
       - "app/src/main/assets/map/**"
       - "docker-compose.yml"
-      - "justfile"
+      - "go"
       - ".github/workflows/pipeline.yml"
 
 concurrency:
@@ -32,14 +32,8 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
-      - name: Install just
-        run: pipx install rust-just==1.59.0
-
-      - name: Build the pipeline image
-        run: just pipeline-image
-
       - name: Lint, type check and test
-        run: just check
+        run: ./go check
 
       - name: Validate the map style
-        run: just validate-style
+        run: ./go validate-style
