@@ -27,9 +27,18 @@
       }
     },
     {
-      "id": "green",
+      "id": "beaches",
       "source": "tel-aviv",
-      "source-layer": "green",
+      "source-layer": "beaches",
+      "type": "fill",
+      "paint": {
+        "fill-color": "#F9D98A"
+      }
+    },
+    {
+      "id": "parks",
+      "source": "tel-aviv",
+      "source-layer": "parks",
       "type": "fill",
       "paint": {
         "fill-color": "#A9D59A"
