@@ -14,7 +14,7 @@
       "id": "background",
       "type": "background",
       "paint": {
-        "background-color": "#F7EEDC"
+        "background-color": "#F3E4C4"
       }
     },
     {
@@ -32,7 +32,7 @@
       "source-layer": "green",
       "type": "fill",
       "paint": {
-        "fill-color": "#EEDFC2"
+        "fill-color": "#A9D59A"
       }
     },
     {
@@ -87,7 +87,7 @@
       "type": "fill",
       "minzoom": 14,
       "paint": {
-        "fill-color": "#EFE3CC",
+        "fill-color": "#EAD8B4",
         "fill-opacity": [
           "interpolate",
           [
@@ -191,7 +191,7 @@
         "line-join": "round"
       },
       "paint": {
-        "line-color": "#E5D3B1",
+        "line-color": "#E2CC9F",
         "line-width": [
           "interpolate",
           [

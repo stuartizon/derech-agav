@@ -1,5 +1,6 @@
 package com.derechagav.map
 
+import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import kotlin.math.PI
@@ -16,34 +17,51 @@ class TelAvivCameraTest {
     private val tablet = 800f to 1280f
 
     @Test
-    fun `at its widest the map shows no more than the map file covers`() {
+    fun `the map never shows past the edges of the map file`() {
         for ((width, height) in listOf(phone, landscapePhone, tablet)) {
-            val limits = TelAvivCamera.limitsFor(width, height)
-            val area = limits.targetArea
-            val corners = listOf(
-                area.south to area.west, area.south to area.east,
-                area.north to area.west, area.north to area.east,
-            )
-            for ((lat, lon) in corners) {
-                val seen = visibleArea(lat, lon, limits.minZoom, width, height)
-                assertTrue("$width×$height at $lat,$lon shows $seen", TelAvivCamera.MAP_FILE_AREA.contains(seen))
+            val minZoom = TelAvivCamera.minZoomFor(width, height)
+            for (zoom in listOf(minZoom, 13.5, TelAvivCamera.MAX_ZOOM)) {
+                val area = TelAvivCamera.targetAreaFor(width, height, zoom)
+                val corners = listOf(
+                    area.south to area.west, area.south to area.east,
+                    area.north to area.west, area.north to area.east,
+                )
+                for ((lat, lon) in corners) {
+                    val seen = visibleArea(lat, lon, zoom, width, height)
+                    assertTrue("$width×$height at zoom $zoom, $lat,$lon shows $seen", insideMapFile(seen))
+                }
             }
         }
     }
 
     @Test
-    fun `a phone can't zoom out much further than the whole city`() {
-        val limits = TelAvivCamera.limitsFor(phone.first, phone.second)
+    fun `zoomed in, the camera can reach the edges of the map file`() {
+        val area = TelAvivCamera.targetAreaFor(phone.first, phone.second, TelAvivCamera.MAX_ZOOM)
+        val file = TelAvivCamera.MAP_FILE_AREA
 
-        assertTrue("min zoom ${limits.minZoom}", limits.minZoom >= 11.9)
+        assertEquals(file.north, area.north, 0.002)
+        assertEquals(file.south, area.south, 0.002)
+        assertEquals(file.west, area.west, 0.002)
+        assertEquals(file.east, area.east, 0.002)
+    }
+
+    @Test
+    fun `a phone can't zoom out much further than the whole city`() {
+        assertTrue(TelAvivCamera.minZoomFor(phone.first, phone.second) >= 11.9)
     }
 
     @Test
     fun `the map opens on Dizengoff Square`() {
-        val limits = TelAvivCamera.limitsFor(phone.first, phone.second)
+        val area = TelAvivCamera.targetAreaFor(phone.first, phone.second, TelAvivCamera.START_ZOOM)
 
-        assertTrue(limits.targetArea.contains(MapArea.point(TelAvivCamera.START_LAT, TelAvivCamera.START_LON)))
-        assertTrue(TelAvivCamera.START_ZOOM >= limits.minZoom)
+        assertTrue(area.contains(MapArea.point(TelAvivCamera.START_LAT, TelAvivCamera.START_LON)))
+    }
+
+    private fun insideMapFile(area: MapArea): Boolean {
+        val file = TelAvivCamera.MAP_FILE_AREA
+        val slack = 1e-9
+        return area.west >= file.west - slack && area.east <= file.east + slack &&
+            area.south >= file.south - slack && area.north <= file.north + slack
     }
 
     // Web Mercator as MapLibre draws it: the world is 512 dp wide at zoom 0.

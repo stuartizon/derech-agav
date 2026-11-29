@@ -27,7 +27,16 @@ Bright and playful, drawing on Tel Aviv itself: an illustrated travel map style,
 | Sunshine | `#F5C242` |
 | Ink | `#1E2A3A` |
 
-Walked streets on the map are a light pink, around `#FADAE9`.
+The map has its own colours, from the design canvas:
+
+| Map | Hex |
+| --- | --- |
+| Land | `#F3E4C4` |
+| Sea and water | `#7FB8E6` (light sea) |
+| Beaches | `#F9D98A` |
+| Parks | `#A9D59A`, with trees in `#6FAE5E` |
+| Streets | `#FFFFFF`, cased in `#E2CC9F` |
+| Walked streets | `#FADAE9` (light pink) |
 
 The font is [Rubik](https://fonts.google.com/specimen/Rubik) (Regular, Medium, Bold and ExtraBold), which also covers Hebrew.
 

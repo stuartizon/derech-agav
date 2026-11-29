@@ -9,5 +9,6 @@
     <string name="onboarding_feature_offline">Works offline once the city\'s stories are downloaded</string>
     <string name="onboarding_get_started">Get started</string>
     <string name="onboarding_no_account">No account needed</string>
+    <string name="map_credits">Map credits</string>
     <string name="map_attribution">© OpenStreetMap contributors</string>
 </resources>
