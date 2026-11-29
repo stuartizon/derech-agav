@@ -23,3 +23,6 @@ __pycache__/
 .pytest_cache/
 .ruff_cache/
 *.osm.pbf
+
+# The map, downloaded by ./go download-map
+app/downloads/

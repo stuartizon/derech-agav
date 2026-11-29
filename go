@@ -20,12 +20,34 @@ usage() {
     echo "  build-map        Build pipeline/out/tel-aviv.pmtiles from that extract, and check it"
     echo
     echo "App, with Gradle:"
+    echo "  download-map     Download the map that app/map.properties pins (the app-* commands do this too)"
     echo "  app-build        Build the debug APK"
     echo "  app-check        Build, lint and run the unit tests, as CI does"
     echo "  app-install      Install the debug build on a phone connected with USB debugging"
 }
 
 # Runs a command in the pipeline's Python container, in pipeline/.
+# The map the app bundles, pinned in app/map.properties and downloaded rather than committed.
+MAP_FILE=app/downloads/map/tel-aviv.pmtiles
+pinned() { sed -n "s/^$1=//p" app/map.properties; }
+sha256_of() { shasum -a 256 "$1" | cut -d' ' -f1; }
+
+download_map() {
+    local sha256
+    sha256=$(pinned sha256)
+    if [ -f "$MAP_FILE" ] && [ "$(sha256_of "$MAP_FILE")" = "$sha256" ]; then
+        return
+    fi
+    mkdir -p "$(dirname "$MAP_FILE")"
+    curl -fsSL --retry 3 -o "$MAP_FILE.part" "$(pinned url)"
+    if [ "$(sha256_of "$MAP_FILE.part")" != "$sha256" ]; then
+        rm "$MAP_FILE.part"
+        echo "error: the map at $(pinned url) doesn't match the SHA-256 in app/map.properties" >&2
+        exit 1
+    fi
+    mv "$MAP_FILE.part" "$MAP_FILE"
+}
+
 pipeline() {
     docker compose --progress quiet run --build --rm pipeline "$@"
 }
@@ -94,13 +116,19 @@ case "$command" in
         build_map israel.osm.pbf out
         pipeline uv run --locked pytest map_checks
         ;;
+    download-map)
+        download_map
+        ;;
     app-build)
+        download_map
         (cd app && ./gradlew assembleDebug)
         ;;
     app-check)
+        download_map
         (cd app && ./gradlew assembleDebug lintDebug testDebugUnitTest)
         ;;
     app-install)
+        download_map
         (cd app && ./gradlew installDebug)
         ;;
     *)

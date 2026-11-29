@@ -1,4 +1,3 @@
-import java.net.URI
 import java.security.MessageDigest
 import java.util.Properties
 
@@ -47,6 +46,11 @@ android {
         compose = true
     }
 
+    // The map file, downloaded by ./go download-map rather than committed (ADR 0004).
+    sourceSets {
+        getByName("main").assets.directories.add("downloads")
+    }
+
     testOptions {
         unitTests {
             isIncludeAndroidResources = true
@@ -59,29 +63,24 @@ kotlin {
 }
 
 /**
- * Downloads the map file that app/map.properties pins, and checks its SHA-256, into
- * generated assets at map/tel-aviv.pmtiles. Gradle skips it while the pin is unchanged.
+ * Checks that the map file `./go download-map` puts in downloads/ is the one app/map.properties
+ * pins. Gradle doesn't download it, so a build without it fails here rather than shipping no map.
  */
-abstract class DownloadMap : DefaultTask() {
-    @get:Input
-    abstract val url: Property<String>
-
+abstract class CheckMap : DefaultTask() {
     @get:Input
     abstract val sha256: Property<String>
 
-    @get:OutputDirectory
-    abstract val assetsDir: DirectoryProperty
+    @get:Internal
+    abstract val mapFile: RegularFileProperty
 
     @TaskAction
-    fun download() {
-        val file = assetsDir.file("map/tel-aviv.pmtiles").get().asFile
-        file.parentFile.mkdirs()
-        val part = File(file.path + ".part")
-        URI(url.get()).toURL().openStream().use { input ->
-            part.outputStream().use { input.copyTo(it) }
+    fun check() {
+        val file = mapFile.get().asFile
+        if (!file.exists()) {
+            throw GradleException("$file is missing. Run ./go download-map at the root of the repo.")
         }
         val digest = MessageDigest.getInstance("SHA-256")
-        part.inputStream().use { input ->
+        file.inputStream().use { input ->
             val buffer = ByteArray(64 * 1024)
             while (true) {
                 val read = input.read(buffer)
@@ -91,27 +90,17 @@ abstract class DownloadMap : DefaultTask() {
         }
         val actual = digest.digest().joinToString("") { "%02x".format(it) }
         if (actual != sha256.get()) {
-            part.delete()
-            throw GradleException("${url.get()} has SHA-256 $actual, but app/map.properties expects ${sha256.get()}")
+            throw GradleException("$file isn't the map app/map.properties pins. Run ./go download-map at the root of the repo.")
         }
-        file.delete()
-        check(part.renameTo(file)) { "Couldn't move the map into $file" }
     }
 }
 
-val mapPin = Properties().apply { file("map.properties").reader().use(::load) }
-
-val downloadMap = tasks.register<DownloadMap>("downloadMap") {
-    url = mapPin.getProperty("url")
-    sha256 = mapPin.getProperty("sha256")
-    assetsDir = layout.buildDirectory.dir("generated/map-assets")
+val checkMap = tasks.register<CheckMap>("checkMap") {
+    sha256 = Properties().apply { file("map.properties").reader().use(::load) }.getProperty("sha256")
+    mapFile = layout.projectDirectory.file("downloads/map/tel-aviv.pmtiles")
 }
 
-androidComponents {
-    onVariants { variant ->
-        variant.sources.assets?.addGeneratedSourceDirectory(downloadMap, DownloadMap::assetsDir)
-    }
-}
+tasks.named("preBuild") { dependsOn(checkMap) }
 
 tasks.withType<Test>().configureEach {
     testLogging {

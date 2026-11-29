@@ -26,7 +26,7 @@ To try a pull request before it merges, open the **App** workflow run from its c
 ./go app-install     # install on a phone connected with USB debugging
 ```
 
-These run Gradle in `app/`, so `./gradlew` works there too.
+These download the map the app bundles, then run Gradle in `app/`. To build with `./gradlew` or Android Studio instead, run `./go download-map` first, and again whenever `app/map.properties` changes; the build stops and says so if the map is missing or out of date.
 
 ## Developer commands
 
