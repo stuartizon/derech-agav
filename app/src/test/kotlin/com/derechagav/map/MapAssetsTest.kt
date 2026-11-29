@@ -31,6 +31,21 @@ class MapAssetsTest {
     }
 
     @Test
+    fun `the camera knows the area the map file covers`() {
+        val header = ByteArray(127)
+        assets.open("map/tel-aviv.pmtiles").use { it.read(header) }
+        val bytes = java.nio.ByteBuffer.wrap(header).order(java.nio.ByteOrder.LITTLE_ENDIAN)
+        // PMTiles v3 header: min lon, min lat, max lon, max lat as degrees × 10⁷ from byte 102.
+        fun degrees(offset: Int) = bytes.getInt(offset) / 1e7
+
+        val area = TelAvivCamera.MAP_FILE_AREA
+        assertEquals(area.west, degrees(102), 1e-6)
+        assertEquals(area.south, degrees(106), 1e-6)
+        assertEquals(area.east, degrees(110), 1e-6)
+        assertEquals(area.north, degrees(114), 1e-6)
+    }
+
+    @Test
     fun `glyphs are bundled for every font the style uses`() {
         val layers = style().getJSONArray("layers")
         val fonts = (0 until layers.length())

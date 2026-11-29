@@ -8,6 +8,7 @@ import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onAllNodesWithText
+import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
@@ -48,10 +49,12 @@ class DerechAgavAppTest {
     }
 
     @Test
-    fun `the map credits OpenStreetMap`() {
+    fun `the map credits OpenStreetMap behind an info button`() {
         composeRule.setContent { DerechAgavApp(map = standInMap) }
-
         composeRule.onNodeWithText("Get started").performClick()
+        composeRule.onAllNodesWithText("© OpenStreetMap contributors").assertCountEquals(0)
+
+        composeRule.onNodeWithContentDescription("Map credits").performClick()
 
         composeRule.onNodeWithText("© OpenStreetMap contributors").assertIsDisplayed()
     }

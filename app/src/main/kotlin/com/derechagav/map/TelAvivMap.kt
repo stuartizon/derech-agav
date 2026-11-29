@@ -56,11 +56,12 @@ private fun createMapView(context: Context): MapView {
                 isRotateGesturesEnabled = false
                 isTiltGesturesEnabled = false
             }
-            map.setLatLngBoundsForCameraTarget(TelAvivCamera.bounds)
-            map.setMinZoomPreference(TelAvivCamera.MIN_ZOOM)
+            val limits = TelAvivCamera.limitsFor(width / resources.displayMetrics.density, height / resources.displayMetrics.density)
+            map.setLatLngBoundsForCameraTarget(limits.targetArea.let { LatLngBounds.from(it.north, it.east, it.south, it.west) })
+            map.setMinZoomPreference(limits.minZoom)
             map.setMaxZoomPreference(TelAvivCamera.MAX_ZOOM)
             map.cameraPosition = CameraPosition.Builder()
-                .target(TelAvivCamera.start)
+                .target(LatLng(TelAvivCamera.START_LAT, TelAvivCamera.START_LON))
                 .zoom(TelAvivCamera.START_ZOOM)
                 .build()
             map.setStyle(Style.Builder().fromUri("asset://${MapAssets.STYLE}"))
@@ -68,16 +69,22 @@ private fun createMapView(context: Context): MapView {
     }
 }
 
+/** How far the camera can zoom out, and where its middle can go. */
+data class CameraLimits(val minZoom: Double, val targetArea: MapArea)
+
 /** Where the map opens, and how far it can move. */
 object TelAvivCamera {
-    /** The middle of the map can't leave Tel Aviv-Yafo, so the map's edges stay out of view. */
-    val bounds: LatLngBounds = LatLngBounds.from(32.1469, 34.8516, 32.0293, 34.7425)
+    /** The area the bundled map file covers, as set in the pipeline's planetiler.yml. */
+    val MAP_FILE_AREA = MapArea(west = 34.73, south = 32.02, east = 34.87, north = 32.16)
 
     /** Dizengoff Square. */
-    val start = LatLng(32.0779, 34.7742)
+    const val START_LAT = 32.0779
+    const val START_LON = 34.7742
     const val START_ZOOM = 13.5
-    const val MIN_ZOOM = 11.0
 
     // The map file goes up to zoom 15; MapLibre draws closer zooms from it.
     const val MAX_ZOOM = 18.0
+
+    fun limitsFor(widthDp: Float, heightDp: Float): CameraLimits =
+        CameraLimits(11.0, MapArea(west = 34.7425, south = 32.0293, east = 34.8516, north = 32.1469))
 }
