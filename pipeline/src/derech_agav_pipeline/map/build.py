@@ -9,7 +9,7 @@ from .area import MAP_BOUNDS, MAX_ZOOM, MIN_ZOOM, Bounds
 from .sea import read_coastlines, sea_from_coastlines, write_geojson
 from .tiles import MapFile
 
-LAYERS = {"sea", "water", "green", "roads", "buildings"}
+LAYERS = {"sea", "water", "beaches", "parks", "roads", "buildings"}
 
 
 def build_sea(osm_path: Path, out_path: Path) -> None:

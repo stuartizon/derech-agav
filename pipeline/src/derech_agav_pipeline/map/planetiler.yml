@@ -43,7 +43,14 @@ layers:
         include_when:
           waterway: [river, stream, canal]
 
-  - id: green
+  - id: beaches
+    features:
+      - source: osm
+        geometry: polygon
+        include_when:
+          natural: [beach, sand]
+
+  - id: parks
     features:
       - source: osm
         geometry: polygon
