@@ -4,9 +4,9 @@ from derech_agav_pipeline.map.area import MAP_BOUNDS, MAX_ZOOM, MIN_ZOOM
 from derech_agav_pipeline.map.build import check_map
 from derech_agav_pipeline.map.tiles import MapFile
 
-from .osm_fixture import BUILDING, DIZENGOFF, FOOTPATH, INLAND, PARK, POND, SEA
+from .osm_fixture import BEACH, BUILDING, DIZENGOFF, FOOTPATH, INLAND, PARK, POND, SEA
 
-LAYERS = {"sea", "water", "green", "roads", "buildings"}
+LAYERS = {"sea", "water", "beaches", "parks", "roads", "buildings"}
 
 
 def test_covers_the_map_area_at_the_planned_zooms(fixture_map: Path) -> None:
@@ -43,10 +43,11 @@ def test_footpaths_and_buildings_show_only_close_up(fixture_map: Path) -> None:
     assert len(tiles.features_at(*BUILDING, zoom=14)["buildings"]) == 1
 
 
-def test_parks_water_and_sea(fixture_map: Path) -> None:
+def test_parks_beaches_water_and_sea(fixture_map: Path) -> None:
     tiles = MapFile(fixture_map)
 
-    assert [g["class"] for g in tiles.features_at(*PARK, zoom=15)["green"]] == ["park"]
+    assert [p["class"] for p in tiles.features_at(*PARK, zoom=15)["parks"]] == ["park"]
+    assert len(tiles.features_at(*BEACH, zoom=15)["beaches"]) == 1
     assert len(tiles.features_at(*POND, zoom=15)["water"]) == 1
     assert len(tiles.features_at(*SEA, zoom=15)["sea"]) == 1
     assert tiles.features_at(*INLAND, zoom=15)["sea"] == []
