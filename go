@@ -17,7 +17,7 @@ usage() {
     echo
     echo "Map, in Docker:"
     echo "  download-osm     Download the latest OpenStreetMap extract for Israel"
-    echo "  build-map        Build pipeline/out/tel-aviv.pmtiles from that extract"
+    echo "  build-map        Build pipeline/out/tel-aviv.pmtiles from that extract, and check it"
     echo "  build-glyphs     Rebuild the label glyphs in map-style/glyphs from the Rubik font"
     echo "  validate-style   Check map-style/style.json against the MapLibre style spec (needs Node)"
     echo
@@ -94,6 +94,7 @@ case "$command" in
             exit 1
         fi
         build_map israel.osm.pbf out
+        pipeline uv run --locked pytest map_checks
         ;;
     build-glyphs)
         pipeline uv run --locked build-glyphs \

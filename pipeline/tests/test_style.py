@@ -6,11 +6,10 @@ from typing import Any
 
 import pytest
 
-from derech_agav_pipeline.map.tiles import MapFile
+from derech_agav_pipeline.map.build import LAYERS
 
 REPO = Path(__file__).parents[2]
 STYLE_DIR = REPO / "map-style"
-COMMITTED_MAP = REPO / "app/src/main/assets/map/tel-aviv.pmtiles"
 
 # The map's colours, from the design canvas and listed in docs/product.md.
 LAND = "#F3E4C4"
@@ -45,11 +44,10 @@ def test_reads_the_bundled_map_and_glyphs(style: dict[str, Any]) -> None:
 
 
 def test_every_layer_draws_a_layer_in_the_map(style: dict[str, Any]) -> None:
-    map_layers = MapFile(COMMITTED_MAP).layers
     for item in style["layers"]:
         if item["type"] != "background":
             assert item["source"] == "tel-aviv"
-            assert item["source-layer"] in map_layers, item["id"]
+            assert item["source-layer"] in LAYERS, item["id"]
 
 
 def test_every_font_has_glyphs(style: dict[str, Any]) -> None:

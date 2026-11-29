@@ -37,7 +37,7 @@ line-length = 100
 select = ["E", "F", "I", "UP", "B", "SIM"]
 
 [tool.pyright]
-include = ["src", "tests"]
+include = ["src", "tests", "map_checks"]
 typeCheckingMode = "standard"
 
 [tool.pytest.ini_options]

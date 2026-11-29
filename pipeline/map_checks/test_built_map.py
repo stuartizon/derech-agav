@@ -1,4 +1,4 @@
-"""Checks on the map that ships in the app, built from the real OpenStreetMap extract."""
+"""Checks on the real map, built from the OpenStreetMap extract, before it is published."""
 
 from pathlib import Path
 
@@ -6,24 +6,23 @@ from derech_agav_pipeline.map.area import TEL_AVIV_YAFO
 from derech_agav_pipeline.map.build import check_map
 from derech_agav_pipeline.map.tiles import MapFile
 
-COMMITTED_MAP = Path(__file__).parents[2] / "app/src/main/assets/map/tel-aviv.pmtiles"
 SIZE_BUDGET = 20_000_000
 
 
-def test_passes_the_checks() -> None:
-    assert check_map(COMMITTED_MAP) == []
+def test_passes_the_checks(built_map: Path) -> None:
+    assert check_map(built_map) == []
 
 
-def test_fits_the_size_budget() -> None:
-    assert COMMITTED_MAP.stat().st_size < SIZE_BUDGET
+def test_fits_the_size_budget(built_map: Path) -> None:
+    assert built_map.stat().st_size < SIZE_BUDGET
 
 
-def test_covers_the_whole_city() -> None:
-    assert MapFile(COMMITTED_MAP).bounds.contains(TEL_AVIV_YAFO)
+def test_covers_the_whole_city(built_map: Path) -> None:
+    assert MapFile(built_map).bounds.contains(TEL_AVIV_YAFO)
 
 
-def test_has_real_streets_with_english_names() -> None:
-    tiles = MapFile(COMMITTED_MAP)
+def test_has_real_streets_with_english_names(built_map: Path) -> None:
+    tiles = MapFile(built_map)
 
     # Points on Dizengoff Street, Rothschild Boulevard and Yefet Street in Jaffa.
     for (lon, lat), hebrew in [
@@ -41,15 +40,15 @@ def test_has_real_streets_with_english_names() -> None:
         assert any(english), f"{hebrew} has no English name"
 
 
-def test_the_sea_is_west_of_the_beach() -> None:
-    tiles = MapFile(COMMITTED_MAP)
+def test_the_sea_is_west_of_the_beach(built_map: Path) -> None:
+    tiles = MapFile(built_map)
 
     assert tiles.features_at(34.760, 32.080, zoom=15)["sea"] != []
     assert tiles.features_at(34.775, 32.080, zoom=15)["sea"] == []
 
 
-def test_has_the_city_beaches() -> None:
-    tiles = MapFile(COMMITTED_MAP)
+def test_has_the_city_beaches(built_map: Path) -> None:
+    tiles = MapFile(built_map)
 
     # Frishman Beach.
     assert tiles.features_at(34.7665, 32.078, zoom=15, radius_m=80)["beaches"] != []

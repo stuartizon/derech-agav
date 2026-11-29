@@ -24,8 +24,15 @@ Location-dependent behaviour, such as street detection and unlocking, should be 
 - Pull requests are squash merged, so the title becomes the commit on `main` and follows the commit style below. The description says what changed, why, how it was tested, and `Closes #<issue>`.
 - The repository settings should enforce this: allow only squash merging, require a pull request on `main` (and passing checks, once CI exists), and delete branches on merge.
 - Keep pull requests small enough to review in one sitting. Split large issues into several.
-- CI must pass. The app and the pipeline each have their own checks, which run only when their folders or `schema/` change.
+- CI must pass. See [CI](#ci) below.
 - Update the README, this file and the ADRs in the same pull request as the change they describe.
+
+## CI
+
+GitHub Actions runs two workflows, each only when its own files change. Both call the same `./go` commands you run locally.
+
+- **App** (`app/`): builds the debug APK, runs Android lint and the unit tests. On `main` it also replaces the APK on the [Latest debug build](https://github.com/stuartizon/derech-agav/releases/tag/latest) pre-release.
+- **Pipeline** (`pipeline/`, `schema/`, `map-style/`): the **check** job lints, type checks and tests the pipeline on a small hand-made map, and validates the map style. Then, on `main` when the map build changed, or when run by hand from the Actions tab, the **publish-map** job builds the real Tel Aviv map from OpenStreetMap, checks it and publishes it as a release for the app to pin (see [pipeline/README.md](pipeline/README.md#the-map)).
 
 ## Commit messages
 
