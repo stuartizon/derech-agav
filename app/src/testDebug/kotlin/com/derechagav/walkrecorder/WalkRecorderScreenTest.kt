@@ -52,7 +52,7 @@ class WalkRecorderScreenTest {
     fun `stops recording`() {
         show(recording = true)
 
-        composeRule.onNodeWithText("Recording…").assertExists()
+        composeRule.onNodeWithText("Recording…", substring = true).assertExists()
         composeRule.onNodeWithText("Stop recording").performClick()
 
         assertTrue(stopped)

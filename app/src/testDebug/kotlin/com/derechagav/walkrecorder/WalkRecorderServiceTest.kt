@@ -7,6 +7,8 @@ import android.location.Location
 import android.location.LocationManager
 import android.location.LocationManager.GPS_PROVIDER
 import android.os.Looper
+import android.os.SystemClock
+import java.time.Duration
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -52,11 +54,14 @@ class WalkRecorderServiceTest {
     }
 
     private fun walkPast(latitude: Double, longitude: Double, timeMillis: Long) {
+        // A second passes between fixes, as the recorder asks for.
+        shadowOf(Looper.getMainLooper()).idleFor(Duration.ofSeconds(1))
         shadowOf(locationManager).simulateLocation(
             Location(GPS_PROVIDER).apply {
                 this.latitude = latitude
                 this.longitude = longitude
                 time = timeMillis
+                elapsedRealtimeNanos = SystemClock.elapsedRealtimeNanos()
                 accuracy = 5f
             },
         )

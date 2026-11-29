@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Debug builds only: the walk recorder, a tool for recording test tracks. -->
+<resources>
+    <string name="walk_recorder_name">Walk recorder</string>
+    <string name="walk_recorder_start">Start recording</string>
+    <string name="walk_recorder_stop">Stop recording</string>
+    <string name="walk_recorder_recording">Recording… You can lock the phone.</string>
+    <string name="walk_recorder_needs_precise_location">Recording a walk needs precise location. Allow it, or turn on Precise in the app\'s location settings.</string>
+    <string name="walk_recorder_no_walks">No walks recorded yet</string>
+    <string name="walk_recorder_share">Share</string>
+    <string name="walk_recorder_channel">Walk recorder</string>
+    <string name="walk_recorder_notification_title">Recording a walk</string>
+    <string name="walk_recorder_notification_text">A GPS fix every second, saved on the phone</string>
+    <string name="walk_recorder_notification_stop">Stop</string>
+</resources>

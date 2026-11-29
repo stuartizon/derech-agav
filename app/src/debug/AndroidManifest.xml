@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Debug builds only, merged into the main manifest: the walk recorder (ADR 0021). -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- A foreground service that uses location while the app is in use (ADR 0011). Fine
+         location is in the main manifest too; it's repeated here because lint checks this file
+         on its own. -->
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_LOCATION" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+
+    <application>
+        <!-- Its own launcher icon, in its own task, so it doesn't mix with the app's screens. -->
+        <activity
+            android:name=".walkrecorder.WalkRecorderActivity"
+            android:exported="true"
+            android:label="@string/walk_recorder_name"
+            android:launchMode="singleTask"
+            android:taskAffinity="com.derechagav.walkrecorder">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <service
+            android:name=".walkrecorder.WalkRecorderService"
+            android:exported="false"
+            android:foregroundServiceType="location" />
+
+        <provider
+            android:name="androidx.core.content.FileProvider"
+            android:authorities="${applicationId}.walks"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/walk_paths" />
+        </provider>
+    </application>
+</manifest>

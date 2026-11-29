@@ -69,17 +69,20 @@ class WalkRecorderActivityTest {
     }
 
     @Test
-    fun `records without notifications, but not without precise location`() {
+    fun `records without notifications`() {
+        composeRule.onNodeWithText("Start recording").performClick()
+        answerPermissionPrompt(ACCESS_FINE_LOCATION, ACCESS_COARSE_LOCATION)
+
+        assertEquals(WalkRecorderService::class.java.name, startedService()?.component?.className)
+    }
+
+    @Test
+    fun `doesn't record with only approximate location`() {
         composeRule.onNodeWithText("Start recording").performClick()
         answerPermissionPrompt(ACCESS_COARSE_LOCATION)
 
         assertNull(startedService())
         composeRule.onNodeWithText("Recording a walk needs precise location.", substring = true).assertExists()
-
-        composeRule.onNodeWithText("Start recording").performClick()
-        answerPermissionPrompt(ACCESS_FINE_LOCATION, ACCESS_COARSE_LOCATION)
-
-        assertEquals(WalkRecorderService::class.java.name, startedService()?.component?.className)
     }
 
     @Test
