@@ -1,5 +1,5 @@
 # Planetiler schema for the Tel Aviv map: only the layers the map style draws.
-# `just build-map` runs it with Planetiler, after the pipeline has built the sea.
+# `./go build-map` runs it with Planetiler, after the pipeline has built the sea.
 # The pipeline also reads the bounds and zooms from here, to check the map.
 schema_name: Derech Agav Tel Aviv
 schema_description: Offline map of Tel Aviv-Yafo for Derech Agav

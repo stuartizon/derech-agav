@@ -24,17 +24,11 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
-      - name: Install just
-        run: pipx install rust-just==1.59.0
-
-      - name: Build the pipeline image
-        run: just pipeline-image
-
       - name: Download the OpenStreetMap extract
-        run: just download-osm
+        run: ./go download-osm
 
       - name: Build the map
-        run: just build-map
+        run: ./go build-map
 
       - name: Report the size
         run: |

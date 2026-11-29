@@ -1,4 +1,4 @@
-"""Command-line entry points for the map steps that `just build-map` chains together."""
+"""Command-line entry points for the map steps that `./go build-map` chains together."""
 
 import argparse
 import sys

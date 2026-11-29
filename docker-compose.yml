@@ -1,5 +1,5 @@
 # Development environments that need nothing installed but Docker.
-# The justfile at the root of the repo runs them; run `just` to list the recipes.
+# ./go at the root of the repo runs them; run it with no arguments to list its commands.
 services:
   # The pipeline's Python steps.
   pipeline:
