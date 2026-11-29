@@ -18,19 +18,19 @@ The app is in `app/`, a Gradle project (Kotlin, Jetpack Compose). It needs Andro
 
 To try a pull request before it merges, open the **App** workflow run from its checks and download the `derech-agav-debug-apk` artifact, which is a zip of the APK.
 
-**With the Android SDK** (Android Studio, or the command-line tools and JDK 17), using [just](https://just.systems) from the root of the repo:
+**With the Android SDK** (Android Studio, or the command-line tools and JDK 17), from the root of the repo:
 
 ```sh
-just app-build       # build the debug APK
-just app-check       # build, run Android lint and the unit tests (Robolectric, no device needed), as CI does
-just app-install     # install on a phone connected with USB debugging
+./go app-build       # build the debug APK
+./go app-check       # build, run Android lint and the unit tests (Robolectric, no device needed), as CI does
+./go app-install     # install on a phone connected with USB debugging
 ```
 
 These run Gradle in `app/`, so `./gradlew` works there too.
 
 ## Developer commands
 
-The `justfile` at the root of the repo holds shortcuts for everything: run `just` to list them. Install [just](https://just.systems/man/en/packages.html) with, for example, `brew install just`. The pipeline runs in Docker, so it also needs [Docker](https://docs.docker.com/get-docker/); see [pipeline/README.md](pipeline/README.md). CI runs the same recipes.
+`./go` at the root of the repo is a small bash script of shortcuts for everything: run it with no arguments to list them. The pipeline runs in Docker, so it needs [Docker](https://docs.docker.com/get-docker/); see [pipeline/README.md](pipeline/README.md). CI runs the same commands.
 
 ## Repo layout
 
