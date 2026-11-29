@@ -99,6 +99,8 @@ def write_fixture(path: Path) -> None:
     )
     # A motorway through the city, which nobody walks along.
     way(nodes((34.790, 32.060), (34.790, 32.100)), highway="motorway", name="איילון")
+    # A ramp in a bus station, mapped as a named service road.
+    way(nodes((34.778, 32.056), (34.779, 32.056)), highway="service", name="קומה 1")
     # A street that's only planned.
     way(nodes((34.780, 32.060), (34.784, 32.060)), highway="proposed", name="רחוב עתידי")
 
