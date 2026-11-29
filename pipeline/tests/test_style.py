@@ -19,6 +19,8 @@ PARK = "#A9D59A"
 STREET_CASING = "#E2CC9F"
 INK = "#1E2A3A"
 WHITE = "#FFFFFF"
+SAND = "#F7EEDC"
+PINK = "#E0408A"
 
 
 @pytest.fixture(scope="module")
@@ -82,11 +84,39 @@ def test_labels_streets_in_english_falling_back_to_hebrew(style: dict[str, Any])
     assert labels["layout"]["symbol-placement"] == "line"
 
 
+def test_fades_the_land_outside_the_city(style: dict[str, Any]) -> None:
+    outside = layer(style, "outside-city")
+
+    assert outside["source-layer"] == "outside_city"
+    assert outside["type"] == "fill"
+    assert outside["paint"]["fill-color"] == SAND
+    assert 0.4 <= outside["paint"]["fill-opacity"] <= 0.7
+
+
+def test_draws_the_city_limit_in_dashed_pink_on_white(style: dict[str, Any]) -> None:
+    halo = layer(style, "city-limit-halo")
+    limit = layer(style, "city-limit")
+
+    assert halo["source-layer"] == limit["source-layer"] == "city_limit"
+    assert halo["paint"]["line-color"] == WHITE
+    assert limit["paint"]["line-color"] == PINK
+    assert "line-dasharray" in limit["paint"]
+    assert halo["paint"]["line-width"] > limit["paint"]["line-width"]
+
+
 def test_draws_sea_then_land_cover_then_streets_then_labels(style: dict[str, Any]) -> None:
     order = [item["id"] for item in style["layers"]]
 
     assert order[0] == "background"
     land_cover = [order.index("sea"), order.index("beaches"), order.index("parks")]
     assert land_cover == sorted(land_cover)
-    assert land_cover[-1] < order.index("streets")
-    assert order[-1] == "street-labels"
+    assert land_cover[-1] < order.index("streets") < order.index("street-labels")
+
+
+def test_fades_everything_outside_the_city_then_draws_its_limit_on_top(
+    style: dict[str, Any],
+) -> None:
+    order = [item["id"] for item in style["layers"]]
+
+    # The fade goes over the street names too, so names outside the city fade as well.
+    assert order[-4:] == ["street-labels", "outside-city", "city-limit-halo", "city-limit"]

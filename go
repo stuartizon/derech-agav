@@ -39,14 +39,16 @@ planetiler() {
     docker compose --progress quiet run --rm planetiler "$@"
 }
 
-# Builds a map in three steps, each in its own container: the sea (Python),
-# the tiles (Planetiler), then the checks (Python). Paths are relative to pipeline/.
+# Builds a map in four steps, each in its own container: the sea, then the city's edge
+# (Python), the tiles (Planetiler), then the checks (Python). Paths are relative to pipeline/.
 build_map() {
     local osm=$1 out=$2
     pipeline uv run --locked build-sea "$osm" "$out/sea.geojson"
+    pipeline uv run --locked build-city-edge "$osm" "$out/sea.geojson" "$out"
     planetiler generate-custom \
         --schema=src/derech_agav_pipeline/map/planetiler.yml \
         --osm_path="$osm" --sea_path="$out/sea.geojson" \
+        --outside_city_path="$out/outside-city.geojson" --city_limit_path="$out/city-limit.geojson" \
         --output="$out/tel-aviv.pmtiles" --tmpdir="$out/planetiler" --force
     pipeline uv run --locked check-map "$out/tel-aviv.pmtiles"
 }

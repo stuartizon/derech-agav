@@ -4,7 +4,7 @@ import argparse
 import sys
 from pathlib import Path
 
-from .build import build_sea, check_map
+from .build import build_city_edge, build_sea, check_map
 
 
 def sea_main() -> None:
@@ -14,6 +14,18 @@ def sea_main() -> None:
     args = parser.parse_args()
     build_sea(args.osm, args.out)
     print(f"Wrote {args.out}")
+
+
+def city_edge_main() -> None:
+    parser = argparse.ArgumentParser(
+        description="Build the land outside Tel Aviv-Yafo and the city limit."
+    )
+    parser.add_argument("osm", type=Path, help="OpenStreetMap extract (.osm.pbf)")
+    parser.add_argument("sea", type=Path, help="the sea, as built by build-sea")
+    parser.add_argument("out", type=Path, help="folder to write the GeoJSON files to")
+    args = parser.parse_args()
+    build_city_edge(args.osm, args.sea, args.out)
+    print(f"Wrote {args.out / 'outside-city.geojson'} and {args.out / 'city-limit.geojson'}")
 
 
 def check_main() -> None:

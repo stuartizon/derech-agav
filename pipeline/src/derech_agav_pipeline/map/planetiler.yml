@@ -1,5 +1,6 @@
 # Planetiler schema for the Tel Aviv map: only the layers the map style draws.
-# `./go build-map` runs it with Planetiler, after the pipeline has built the sea.
+# `./go build-map` runs it with Planetiler, after the pipeline has built the sea and the
+# city's edge.
 # The pipeline also reads the bounds and zooms from here, to check the map.
 schema_name: Derech Agav Tel Aviv
 schema_description: Offline map of Tel Aviv-Yafo for Derech Agav
@@ -15,6 +16,10 @@ args:
     default: tel-aviv.osm.pbf
   sea_path:
     default: sea.geojson
+  outside_city_path:
+    default: outside-city.geojson
+  city_limit_path:
+    default: city-limit.geojson
 sources:
   osm:
     type: osm
@@ -22,12 +27,29 @@ sources:
   sea:
     type: geojson
     local_path: "${ args.sea_path }"
+  outside_city:
+    type: geojson
+    local_path: "${ args.outside_city_path }"
+  city_limit:
+    type: geojson
+    local_path: "${ args.city_limit_path }"
 layers:
   # Built by the pipeline from the coastline.
   - id: sea
     features:
       - source: sea
         geometry: polygon
+
+  # Built by the pipeline from Tel Aviv-Yafo's boundary, so the style can set the city apart.
+  - id: outside_city
+    features:
+      - source: outside_city
+        geometry: polygon
+
+  - id: city_limit
+    features:
+      - source: city_limit
+        geometry: line
 
   - id: water
     features:

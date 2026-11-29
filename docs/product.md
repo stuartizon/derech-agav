@@ -27,7 +27,7 @@ Bright and playful, drawing on Tel Aviv itself: an illustrated travel map style,
 | Sunshine | `#F5C242` |
 | Ink | `#1E2A3A` |
 
-The map has its own colours, from the design canvas:
+The map has its own colours, from the design canvas. The map also shows the edges of Ramat Gan, Givatayim, Bat Yam and Holon, so the land outside the city is faded and the city limit is drawn in pink, to keep the focus on Tel Aviv:
 
 | Map | Hex |
 | --- | --- |
@@ -37,6 +37,8 @@ The map has its own colours, from the design canvas:
 | Parks | `#A9D59A`, with trees in `#6FAE5E` |
 | Streets | `#FFFFFF`, cased in `#E2CC9F` |
 | Walked streets | `#FADAE9` (light pink) |
+| Outside Tel Aviv-Yafo | Sand `#F7EEDC` at 55% over everything, street names included |
+| City limit | Dashed pink `#E0408A` on a white halo |
 
 The font is [Rubik](https://fonts.google.com/specimen/Rubik) (Regular, Medium, Bold and ExtraBold), which also covers Hebrew.
 
