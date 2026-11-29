@@ -8,7 +8,9 @@
       "attribution": "© OpenStreetMap contributors"
     }
   },
-  "glyphs": "asset://glyphs/{fontstack}/{range}.pbf",
+  "font-faces": {
+    "Rubik-Medium": "asset://fonts/Rubik-Medium.ttf"
+  },
   "layers": [
     {
       "id": "background",

@@ -44,13 +44,13 @@ android {
     }
 
     sourceSets {
-        // The map style and its glyphs live in map-style/ at the root of the repo.
+        // The map style and its font live in map-style/ at the root of the repo.
         getByName("main").assets.directories.add("../map-style")
     }
 
     androidResources {
         // MapLibre reads the map file in small pieces, which needs it stored uncompressed.
-        noCompress += listOf("pmtiles", "pbf")
+        noCompress += listOf("pmtiles")
     }
 
     buildFeatures {

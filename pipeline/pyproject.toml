@@ -5,7 +5,6 @@ description = "Offline content pipeline for Derech Agav: builds the map and the 
 readme = "README.md"
 requires-python = ">=3.13"
 dependencies = [
-    "freetype-py>=2.5.1",
     "mapbox-vector-tile>=2.2.0",
     "osmium>=4.3.2",
     "pmtiles>=3.8.1",
@@ -16,7 +15,6 @@ dependencies = [
 [project.scripts]
 build-sea = "derech_agav_pipeline.map.cli:sea_main"
 check-map = "derech_agav_pipeline.map.cli:check_main"
-build-glyphs = "derech_agav_pipeline.map.cli:glyphs_main"
 
 [build-system]
 requires = ["uv_build>=0.11.32,<0.12.0"]
