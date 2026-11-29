@@ -20,6 +20,9 @@ usage() {
     echo "  build-map        Build pipeline/out/tel-aviv.pmtiles from that extract, and check it"
     echo "  validate-style   Check map-style/style.json against the MapLibre style spec (needs Node)"
     echo
+    echo "Streets, in Docker:"
+    echo "  build-streets    Build pipeline/out/streets.geojson from that extract, and check it"
+    echo
     echo "App, with Gradle:"
     echo "  app-build        Build the debug APK"
     echo "  app-check        Build, lint and run the unit tests, as CI does"
@@ -46,6 +49,13 @@ build_map() {
         --osm_path="$osm" --sea_path="$out/sea.geojson" \
         --output="$out/tel-aviv.pmtiles" --tmpdir="$out/planetiler" --force
     pipeline uv run --locked check-map "$out/tel-aviv.pmtiles"
+}
+
+need_osm() {
+    if [ ! -f pipeline/israel.osm.pbf ]; then
+        echo "error: pipeline/israel.osm.pbf not found. Run ./go download-osm first." >&2
+        exit 1
+    fi
 }
 
 lint() {
@@ -88,12 +98,14 @@ case "$command" in
             https://download.geofabrik.de/asia/israel-and-palestine-latest.osm.pbf
         ;;
     build-map)
-        if [ ! -f pipeline/israel.osm.pbf ]; then
-            echo "error: pipeline/israel.osm.pbf not found. Run ./go download-osm first." >&2
-            exit 1
-        fi
+        need_osm
         build_map israel.osm.pbf out
         pipeline uv run --locked pytest map_checks
+        ;;
+    build-streets)
+        need_osm
+        pipeline uv run --locked build-streets israel.osm.pbf out/streets.geojson
+        pipeline uv run --locked pytest streets_checks
         ;;
     validate-style)
         npx --yes --package @maplibre/maplibre-gl-style-spec@26.5.1 gl-style-validate map-style/style.json
