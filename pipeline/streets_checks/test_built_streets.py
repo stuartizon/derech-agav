@@ -55,3 +55,10 @@ def test_every_street_has_its_ways_and_a_shape(features: list[dict]) -> None:
     for feature in features:
         assert feature["properties"]["osm_way_ids"], feature["properties"]["name"]
         assert feature["geometry"]["type"] == "MultiLineString"
+
+
+def test_leaves_out_ramps_and_car_park_entrances(features: list[dict]) -> None:
+    # Service roads with names that describe them: the Central Bus Station's ramps,
+    # "Floor 1" and so on, and "Entrance to the car park".
+    names = [f["properties"]["name"] for f in features]
+    assert [n for n in names if n.startswith(("קומה ", "כניסה לחני"))] == []

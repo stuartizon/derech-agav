@@ -42,6 +42,12 @@ WALKABLE = frozenset(
     }
 )
 
+# Service roads are mostly driveways, car park aisles and ramps, but some of the city's
+# real streets are mapped as service roads too. The ones that aren't streets have names
+# that describe them, starting with these words: "floor" (the Central Bus Station's
+# ramps), "entrance", "exit" and "service road".
+_NOT_STREET_NAMES = ("קומה ", "כניסה ", "יציאה ", "דרך שירות")
+
 # Coordinates are written to 6 decimal places, about 10 cm, which is plenty for GPS.
 _PRECISION = 6
 
@@ -90,6 +96,8 @@ def read_streets(osm_path: Path, city: BaseGeometry) -> list[Street]:
         name = obj.tags.get("name")
         points = [(node.lon, node.lat) for node in obj.nodes]
         if not name or len(points) < 2:
+            continue
+        if obj.tags.get("highway") == "service" and name.startswith(_NOT_STREET_NAMES):
             continue
         line = LineString(points)
         if city.intersects(line):
