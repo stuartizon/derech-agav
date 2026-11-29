@@ -23,9 +23,7 @@ from shapely.ops import linemerge, unary_union
 TEL_AVIV_YAFO_WIKIDATA = "Q33935"
 
 # The kinds of OpenStreetMap highway you can walk along. Motorways and trunk roads,
-# their slip roads, and roads being built or only planned are left out. So are service
-# roads, which are driveways, car park aisles and ramps: their names describe them,
-# such as "Floor 2" or "Entrance to the car park", rather than name a street.
+# their slip roads, and roads being built or only planned are left out.
 WALKABLE = frozenset(
     {
         "primary",
@@ -35,6 +33,7 @@ WALKABLE = frozenset(
         "residential",
         "living_street",
         "pedestrian",
+        "service",
         "footway",
         "path",
         "steps",
@@ -42,6 +41,12 @@ WALKABLE = frozenset(
         "track",
     }
 )
+
+# Service roads are mostly driveways, car park aisles and ramps, but some of the city's
+# real streets are mapped as service roads too. The ones that aren't streets have names
+# that describe them, starting with these words: "floor" (the Central Bus Station's
+# ramps), "entrance", "exit" and "service road".
+_NOT_STREET_NAMES = ("קומה ", "כניסה ", "יציאה ", "דרך שירות")
 
 # Coordinates are written to 6 decimal places, about 10 cm, which is plenty for GPS.
 _PRECISION = 6
@@ -91,6 +96,8 @@ def read_streets(osm_path: Path, city: BaseGeometry) -> list[Street]:
         name = obj.tags.get("name")
         points = [(node.lon, node.lat) for node in obj.nodes]
         if not name or len(points) < 2:
+            continue
+        if obj.tags.get("highway") == "service" and name.startswith(_NOT_STREET_NAMES):
             continue
         line = LineString(points)
         if city.intersects(line):
