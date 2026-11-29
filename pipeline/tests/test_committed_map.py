@@ -46,3 +46,10 @@ def test_the_sea_is_west_of_the_beach() -> None:
 
     assert tiles.features_at(34.760, 32.080, zoom=15)["sea"] != []
     assert tiles.features_at(34.775, 32.080, zoom=15)["sea"] == []
+
+
+def test_has_the_city_beaches() -> None:
+    tiles = MapFile(COMMITTED_MAP)
+
+    # Frishman Beach.
+    assert tiles.features_at(34.7665, 32.078, zoom=15, radius_m=80)["beaches"] != []
