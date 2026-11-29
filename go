@@ -18,6 +18,7 @@ usage() {
     echo "Map, in Docker:"
     echo "  download-osm     Download the latest OpenStreetMap extract for Israel"
     echo "  build-map        Build pipeline/out/tel-aviv.pmtiles from that extract, and check it"
+    echo "  validate-style   Check map-style/style.json against the MapLibre style spec (needs Node)"
     echo
     echo "App, with Gradle:"
     echo "  app-build        Build the debug APK"
@@ -93,6 +94,9 @@ case "$command" in
         fi
         build_map israel.osm.pbf out
         pipeline uv run --locked pytest map_checks
+        ;;
+    validate-style)
+        npx --yes --package @maplibre/maplibre-gl-style-spec@26.5.1 gl-style-validate map-style/style.json
         ;;
     app-build)
         (cd app && ./gradlew assembleDebug)

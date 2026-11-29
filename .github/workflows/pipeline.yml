@@ -31,6 +31,9 @@ jobs:
       - name: Lint, type check and test
         run: ./go check
 
+      - name: Validate the map style
+        run: ./go validate-style
+
   publish-map:
     name: Build and publish the Tel Aviv map
     needs: check

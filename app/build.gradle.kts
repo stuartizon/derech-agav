@@ -43,6 +43,16 @@ android {
         targetCompatibility = JavaVersion.VERSION_17
     }
 
+    sourceSets {
+        // The map style lives in map-style/ at the root of the repo.
+        getByName("main").assets.directories.add("../map-style")
+    }
+
+    androidResources {
+        // MapLibre reads the map file in small pieces, which needs it stored uncompressed.
+        noCompress += listOf("pmtiles")
+    }
+
     buildFeatures {
         compose = true
     }
@@ -107,9 +117,32 @@ val downloadMap = tasks.register<DownloadMap>("downloadMap") {
     assetsDir = layout.buildDirectory.dir("generated/map-assets")
 }
 
+/**
+ * Copies the app's Rubik Medium into assets at fonts/Rubik-Medium.ttf, where the map style's
+ * font-faces reads it for labels, so the font lives in the repo only once, in res/font.
+ */
+abstract class CopyMapFont : DefaultTask() {
+    @get:InputFile
+    abstract val font: RegularFileProperty
+
+    @get:OutputDirectory
+    abstract val assetsDir: DirectoryProperty
+
+    @TaskAction
+    fun copy() {
+        font.get().asFile.copyTo(assetsDir.file("fonts/Rubik-Medium.ttf").get().asFile, overwrite = true)
+    }
+}
+
+val copyMapFont = tasks.register<CopyMapFont>("copyMapFont") {
+    font = layout.projectDirectory.file("src/main/res/font/rubik_medium.ttf")
+    assetsDir = layout.buildDirectory.dir("generated/map-font-assets")
+}
+
 androidComponents {
     onVariants { variant ->
         variant.sources.assets?.addGeneratedSourceDirectory(downloadMap, DownloadMap::assetsDir)
+        variant.sources.assets?.addGeneratedSourceDirectory(copyMapFont, CopyMapFont::assetsDir)
     }
 }
 
@@ -127,6 +160,7 @@ dependencies {
     implementation(libs.androidx.compose.ui)
     implementation(libs.androidx.compose.ui.tooling.preview)
     implementation(libs.androidx.compose.material3)
+    implementation(libs.maplibre.android)
     debugImplementation(libs.androidx.compose.ui.tooling)
     debugImplementation(libs.androidx.compose.ui.test.manifest)
 

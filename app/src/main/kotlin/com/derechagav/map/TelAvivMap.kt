@@ -1,0 +1,152 @@
+package com.derechagav.map
+
+import android.content.Context
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.remember
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.viewinterop.AndroidView
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.LifecycleEventObserver
+import androidx.lifecycle.compose.LocalLifecycleOwner
+import org.maplibre.android.MapLibre
+import org.maplibre.android.camera.CameraPosition
+import org.maplibre.android.geometry.LatLng
+import org.maplibre.android.geometry.LatLngBounds
+import org.maplibre.android.maps.MapLibreMap
+import org.maplibre.android.maps.MapView
+import org.maplibre.android.maps.Style
+import kotlin.math.PI
+import kotlin.math.atan
+import kotlin.math.exp
+import kotlin.math.ln
+import kotlin.math.log2
+import kotlin.math.max
+import kotlin.math.pow
+import kotlin.math.tan
+
+/** The offline map of Tel Aviv, drawn by MapLibre from the bundled map file and style. */
+@Composable
+fun TelAvivMap(modifier: Modifier = Modifier) {
+    val context = LocalContext.current
+    val mapView = remember { createMapView(context) }
+    val lifecycle = LocalLifecycleOwner.current.lifecycle
+
+    DisposableEffect(lifecycle, mapView) {
+        val observer = LifecycleEventObserver { _, event ->
+            when (event) {
+                Lifecycle.Event.ON_START -> mapView.onStart()
+                Lifecycle.Event.ON_RESUME -> mapView.onResume()
+                Lifecycle.Event.ON_PAUSE -> mapView.onPause()
+                Lifecycle.Event.ON_STOP -> mapView.onStop()
+                else -> Unit
+            }
+        }
+        lifecycle.addObserver(observer)
+        onDispose {
+            lifecycle.removeObserver(observer)
+            mapView.onDestroy()
+        }
+    }
+
+    AndroidView(factory = { mapView }, modifier = modifier)
+}
+
+private fun createMapView(context: Context): MapView {
+    MapLibre.getInstance(context)
+    return MapView(context).apply {
+        onCreate(null)
+        getMapAsync { map ->
+            map.uiSettings.apply {
+                // The screen has its own OpenStreetMap credit, behind an info button.
+                isLogoEnabled = false
+                isAttributionEnabled = false
+                isRotateGesturesEnabled = false
+                isTiltGesturesEnabled = false
+            }
+            val limitCamera = { map.limitCamera(width, height, resources.displayMetrics.density) }
+            addOnLayoutChangeListener { _, _, _, _, _, _, _, _, _ -> limitCamera() }
+            map.addOnCameraMoveListener { limitCamera() }
+            map.setMaxZoomPreference(TelAvivCamera.MAX_ZOOM)
+            map.cameraPosition = CameraPosition.Builder()
+                .target(LatLng(TelAvivCamera.START_LAT, TelAvivCamera.START_LON))
+                .zoom(TelAvivCamera.START_ZOOM)
+                .build()
+            limitCamera()
+            map.setStyle(Style.Builder().fromUri("asset://${MapAssets.STYLE}"))
+        }
+    }
+}
+
+/** Keeps the map file's edges out of view, at the camera's current zoom. */
+private fun MapLibreMap.limitCamera(widthPx: Int, heightPx: Int, density: Float) {
+    if (widthPx == 0 || heightPx == 0) return
+    val width = widthPx / density
+    val height = heightPx / density
+    setMinZoomPreference(TelAvivCamera.minZoomFor(width, height))
+    val area = TelAvivCamera.targetAreaFor(width, height, cameraPosition.zoom)
+    setLatLngBoundsForCameraTarget(LatLngBounds.from(area.north, area.east, area.south, area.west))
+}
+
+/** Where the map opens, and how far it can move. */
+object TelAvivCamera {
+    /** The area the bundled map file covers, as set in the pipeline's planetiler.yml. */
+    val MAP_FILE_AREA = MapArea(west = 34.73, south = 32.02, east = 34.87, north = 32.16)
+
+    /** Dizengoff Square. */
+    const val START_LAT = 32.0779
+    const val START_LON = 34.7742
+    const val START_ZOOM = 13.5
+
+    // The map file goes up to zoom 15; MapLibre draws closer zooms from it.
+    const val MAX_ZOOM = 18.0
+
+    /**
+     * The furthest a map of this size can zoom out and still fit inside the map file, so the
+     * file's blank edges never show. Nudged in a little so the camera has room to move.
+     */
+    fun minZoomFor(widthDp: Float, heightDp: Float): Double {
+        val (left, top, right, bottom) = mapFileExtent()
+        return log2(max(widthDp / (right - left), heightDp / (bottom - top)) / WebMercator.TILE_SIZE) + ZOOM_MARGIN
+    }
+
+    /**
+     * Where the middle of the camera can go at this zoom, so a map of this size stays inside
+     * the map file. MapLibre only bounds the middle of the camera, so this is the map file's
+     * area shrunk by half a screen, and it changes as the map zooms.
+     */
+    fun targetAreaFor(widthDp: Float, heightDp: Float, zoom: Double): MapArea {
+        val (left, top, right, bottom) = mapFileExtent()
+        val zoomFits = max(zoom, minZoomFor(widthDp, heightDp))
+        val halfWidth = widthDp / 2 / WebMercator.worldSize(zoomFits)
+        val halfHeight = heightDp / 2 / WebMercator.worldSize(zoomFits)
+        return MapArea(
+            west = WebMercator.lon(left + halfWidth),
+            east = WebMercator.lon(right - halfWidth),
+            north = WebMercator.lat(top + halfHeight),
+            south = WebMercator.lat(bottom - halfHeight),
+        )
+    }
+
+    private fun mapFileExtent() = listOf(
+        WebMercator.x(MAP_FILE_AREA.west),
+        WebMercator.y(MAP_FILE_AREA.north),
+        WebMercator.x(MAP_FILE_AREA.east),
+        WebMercator.y(MAP_FILE_AREA.south),
+    )
+
+    private const val ZOOM_MARGIN = 0.05
+}
+
+/** Web Mercator as MapLibre draws it, with x and y running from 0 to 1 across the world. */
+private object WebMercator {
+    /** MapLibre's world is 512 dp wide at zoom 0. */
+    const val TILE_SIZE = 512.0
+
+    fun worldSize(zoom: Double) = TILE_SIZE * 2.0.pow(zoom)
+    fun x(lon: Double) = (lon + 180) / 360
+    fun y(lat: Double) = (1 - ln(tan(PI / 4 + Math.toRadians(lat) / 2)) / PI) / 2
+    fun lon(x: Double) = x * 360 - 180
+    fun lat(y: Double) = Math.toDegrees(2 * atan(exp(PI * (1 - 2 * y))) - PI / 2)
+}
