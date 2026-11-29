@@ -30,7 +30,7 @@ fun rememberLocationPermission(): LocationPermission {
     val context = LocalContext.current
     var granted by remember { mutableStateOf(context.hasLocationPermission()) }
     val launcher = rememberLauncherForActivityResult(RequestMultiplePermissions()) { results ->
-        granted = results.values.any { it }
+        granted = results[ACCESS_FINE_LOCATION] == true
     }
     LifecycleResumeEffect(context) {
         granted = context.hasLocationPermission()
@@ -41,7 +41,6 @@ fun rememberLocationPermission(): LocationPermission {
     }
 }
 
-/** True if the app has precise or approximate location. */
+/** True if the app has precise location. */
 fun Context.hasLocationPermission() =
-    listOf(ACCESS_FINE_LOCATION, ACCESS_COARSE_LOCATION)
-        .any { ContextCompat.checkSelfPermission(this, it) == PERMISSION_GRANTED }
+    ContextCompat.checkSelfPermission(this, ACCESS_FINE_LOCATION) == PERMISSION_GRANTED

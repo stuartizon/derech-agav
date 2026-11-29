@@ -12,6 +12,7 @@ import androidx.compose.ui.viewinterop.AndroidView
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.compose.LocalLifecycleOwner
+import com.derechagav.R
 import com.derechagav.location.hasLocationPermission
 import com.derechagav.ui.theme.Bougainvillea
 import org.maplibre.android.MapLibre
@@ -90,16 +91,21 @@ private fun MapView.showMyLocation(show: Boolean) {
     }
 }
 
-/** The pink "you're here" dot, with a white ring and a faint circle for how accurate it is. */
+/**
+ * The "you're here" dot as drawn in the design: pink, with a white ring and a soft pink glow.
+ * The same drawable stands in for MapLibre's background and stale-location drawables, with no
+ * tint and no shadow, so the dot always looks the same.
+ */
 private fun youAreHere(context: Context): LocationComponentOptions {
-    val pink = Bougainvillea.toArgb()
-    val white = android.graphics.Color.WHITE
+    val dot = R.drawable.you_are_here
+    val nothing = R.drawable.nothing
     return LocationComponentOptions.builder(context)
-        .foregroundTintColor(pink)
-        .foregroundStaleTintColor(pink)
-        .backgroundTintColor(white)
-        .backgroundStaleTintColor(white)
-        .accuracyColor(pink)
+        .foregroundDrawable(dot)
+        .foregroundDrawableStale(dot)
+        .backgroundDrawable(nothing)
+        .backgroundDrawableStale(nothing)
+        .elevation(0f)
+        .accuracyColor(Bougainvillea.toArgb())
         .accuracyAlpha(0.15f)
         .build()
 }
