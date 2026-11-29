@@ -127,11 +127,22 @@ class DerechAgavAppTest {
     }
 
     @Test
-    fun `approximate location is enough to show where you are`() {
+    fun `approximate location shows no dot, because it could be in the wrong neighbourhood`() {
         openMap()
         composeRule.onNodeWithText("Allow").performClick()
 
         answerLocationPrompt(ACCESS_COARSE_LOCATION)
+
+        assertFalse(mapShowsLocation)
+    }
+
+    @Test
+    fun `with approximate location from before, the banner asks again for precise`() {
+        shadowOf(app).grantPermissions(ACCESS_COARSE_LOCATION)
+        openMap()
+
+        composeRule.onNodeWithText("Allow").performClick()
+        answerLocationPrompt(ACCESS_FINE_LOCATION, ACCESS_COARSE_LOCATION)
 
         assertTrue(mapShowsLocation)
     }
