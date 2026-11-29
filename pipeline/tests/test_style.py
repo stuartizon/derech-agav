@@ -51,15 +51,14 @@ def test_every_layer_draws_a_layer_in_the_map(style: dict[str, Any]) -> None:
             assert item["source-layer"] in LAYERS, item["id"]
 
 
-def test_every_font_is_a_bundled_font_file(style: dict[str, Any]) -> None:
+def test_every_font_is_read_from_a_font_file(style: dict[str, Any]) -> None:
     fonts = {
         font for item in style["layers"] for font in item.get("layout", {}).get("text-font", [])
     }
     assert fonts
     for font in fonts:
-        url = style["font-faces"][font]
-        assert url == f"asset://fonts/{font}.ttf"
-        assert (STYLE_DIR / "fonts" / f"{font}.ttf").exists(), font
+        # The app's build copies the font into its assets, and MapAssetsTest checks it's there.
+        assert style["font-faces"][font] == f"asset://fonts/{font}.ttf"
 
 
 def test_uses_the_palette(style: dict[str, Any]) -> None:
