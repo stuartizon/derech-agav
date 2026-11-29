@@ -1,15 +1,23 @@
-"""The pipeline's steps either side of Planetiler: build the sea before, check the map after."""
+"""The pipeline's steps either side of Planetiler.
 
+Before it, build the sea and the city's edge; after it, check the map.
+"""
+
+import json
 import math
 from pathlib import Path
 
-from shapely.geometry import Polygon, box
+from shapely.geometry import Polygon, box, shape
+from shapely.geometry.base import BaseGeometry
+from shapely.ops import unary_union
 
+from ..streets.build import read_city
 from .area import MAP_BOUNDS, MAX_ZOOM, MIN_ZOOM, Bounds
+from .city_edge import city_limit, outside_city
 from .sea import read_coastlines, sea_from_coastlines, write_geojson
 from .tiles import MapFile
 
-LAYERS = {"sea", "water", "beaches", "parks", "roads", "buildings"}
+LAYERS = {"sea", "water", "beaches", "parks", "roads", "buildings", "outside_city", "city_limit"}
 
 
 def build_sea(osm_path: Path, out_path: Path) -> None:
@@ -17,6 +25,19 @@ def build_sea(osm_path: Path, out_path: Path) -> None:
     out_path.parent.mkdir(parents=True, exist_ok=True)
     area = _tiles_covering(MAP_BOUNDS, MIN_ZOOM)
     write_geojson(sea_from_coastlines(read_coastlines(osm_path), area), out_path)
+
+
+def build_city_edge(osm_path: Path, sea_path: Path, out_dir: Path) -> None:
+    """Build the land outside the city and the city limit, as GeoJSON for Planetiler.
+
+    Writes outside-city.geojson and city-limit.geojson to `out_dir`.
+    """
+    out_dir.mkdir(parents=True, exist_ok=True)
+    city = read_city(osm_path)
+    sea = _read_geojson(sea_path)
+    area = _tiles_covering(MAP_BOUNDS, MIN_ZOOM)
+    write_geojson(outside_city(area, city, sea), out_dir / "outside-city.geojson")
+    write_geojson(city_limit(city, sea), out_dir / "city-limit.geojson")
 
 
 def check_map(path: Path) -> list[str]:
@@ -32,6 +53,11 @@ def check_map(path: Path) -> list[str]:
     if tiles.layers != LAYERS:
         problems.append(f"layers are {sorted(tiles.layers)}, expected {sorted(LAYERS)}")
     return problems
+
+
+def _read_geojson(path: Path) -> BaseGeometry:
+    features = json.loads(path.read_text())["features"]
+    return unary_union([shape(feature["geometry"]) for feature in features])
 
 
 def _tiles_covering(bounds: Bounds, zoom: int) -> Polygon:

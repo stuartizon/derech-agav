@@ -14,6 +14,7 @@ dependencies = [
 
 [project.scripts]
 build-sea = "derech_agav_pipeline.map.cli:sea_main"
+build-city-edge = "derech_agav_pipeline.map.cli:city_edge_main"
 check-map = "derech_agav_pipeline.map.cli:check_main"
 build-streets = "derech_agav_pipeline.streets.cli:streets_main"
 
