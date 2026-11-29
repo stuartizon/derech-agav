@@ -5,6 +5,7 @@ on:
   pull_request:
     paths:
       - "pipeline/src/derech_agav_pipeline/map/**"
+      - "pipeline/map_checks/**"
       - "pipeline/Dockerfile"
       - ".github/workflows/map.yml"
 
@@ -30,18 +31,25 @@ jobs:
       - name: Build the map
         run: ./go build-map
 
-      - name: Report the size
-        run: |
-          size=$(stat -c %s pipeline/out/tel-aviv.pmtiles)
-          echo "tel-aviv.pmtiles is $(numfmt --to=si --suffix=B "$size") ($size bytes)" >> "$GITHUB_STEP_SUMMARY"
-
-      - name: Attach the map to the Map build pre-release
+      - name: Publish the map as a versioned release
         if: github.event_name == 'workflow_dispatch' || github.event.pull_request.head.repo.full_name == github.repository
+        env:
+          HEAD_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
         run: |
-          notes="tel-aviv.pmtiles built from the latest Geofabrik Israel extract by run $GITHUB_RUN_ID on ${GITHUB_HEAD_REF:-$GITHUB_REF_NAME}. Commit it to app/src/main/assets/map/ to ship it."
-          if gh release view map > /dev/null 2>&1; then
-            gh release edit map --prerelease --title "Map build" --notes "$notes"
-          else
-            gh release create map --prerelease --title "Map build" --notes "$notes" --target "$GITHUB_SHA"
-          fi
-          gh release upload map pipeline/out/tel-aviv.pmtiles --clobber
+          # Each build is its own release, so the app can pin one. GitHub releases are a
+          # stopgap until the map moves to R2 (ADR 0004).
+          tag="map-$(date -u +%F)-$GITHUB_RUN_NUMBER"
+          file=pipeline/out/tel-aviv.pmtiles
+          size=$(stat -c %s "$file")
+          {
+            echo "tel-aviv.pmtiles, $(numfmt --to=si --suffix=B "$size") ($size bytes), built from the latest Geofabrik Israel extract by run $GITHUB_RUN_ID on ${GITHUB_HEAD_REF:-$GITHUB_REF_NAME}."
+            echo
+            echo "To ship it, put these lines in app/map.properties:"
+            echo
+            echo '```'
+            echo "url=https://github.com/$GH_REPO/releases/download/$tag/tel-aviv.pmtiles"
+            echo "sha256=$(sha256sum "$file" | cut -d' ' -f1)"
+            echo '```'
+          } > notes.md
+          gh release create "$tag" "$file" --prerelease --target "$HEAD_SHA" --title "Map $tag" --notes-file notes.md
+          cat notes.md >> "$GITHUB_STEP_SUMMARY"

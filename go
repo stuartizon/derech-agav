@@ -17,7 +17,7 @@ usage() {
     echo
     echo "Map, in Docker:"
     echo "  download-osm     Download the latest OpenStreetMap extract for Israel"
-    echo "  build-map        Build pipeline/out/tel-aviv.pmtiles from that extract"
+    echo "  build-map        Build pipeline/out/tel-aviv.pmtiles from that extract, and check it"
     echo
     echo "App, with Gradle:"
     echo "  app-build        Build the debug APK"
@@ -92,6 +92,7 @@ case "$command" in
             exit 1
         fi
         build_map israel.osm.pbf out
+        pipeline uv run --locked pytest map_checks
         ;;
     app-build)
         (cd app && ./gradlew assembleDebug)
