@@ -23,7 +23,9 @@ from shapely.ops import linemerge, unary_union
 TEL_AVIV_YAFO_WIKIDATA = "Q33935"
 
 # The kinds of OpenStreetMap highway you can walk along. Motorways and trunk roads,
-# their slip roads, and roads being built or only planned are left out.
+# their slip roads, and roads being built or only planned are left out. So are service
+# roads, which are driveways, car park aisles and ramps: their names describe them,
+# such as "Floor 2" or "Entrance to the car park", rather than name a street.
 WALKABLE = frozenset(
     {
         "primary",
@@ -33,7 +35,6 @@ WALKABLE = frozenset(
         "residential",
         "living_street",
         "pedestrian",
-        "service",
         "footway",
         "path",
         "steps",
