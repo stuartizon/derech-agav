@@ -12,8 +12,12 @@ REPO = Path(__file__).parents[2]
 STYLE_DIR = REPO / "map-style"
 COMMITTED_MAP = REPO / "app/src/main/assets/map/tel-aviv.pmtiles"
 
-SAND = "#F7EEDC"
+# The map's colours, from the design canvas and listed in docs/product.md.
+LAND = "#F3E4C4"
 LIGHT_SEA = "#7FB8E6"
+BEACH = "#F9D98A"
+PARK = "#A9D59A"
+STREET_CASING = "#E2CC9F"
 INK = "#1E2A3A"
 WHITE = "#FFFFFF"
 
@@ -59,10 +63,13 @@ def test_every_font_has_glyphs(style: dict[str, Any]) -> None:
 
 
 def test_uses_the_palette(style: dict[str, Any]) -> None:
-    assert layer(style, "background")["paint"]["background-color"] == SAND
+    assert layer(style, "background")["paint"]["background-color"] == LAND
     assert layer(style, "sea")["paint"]["fill-color"] == LIGHT_SEA
     assert layer(style, "water")["paint"]["fill-color"] == LIGHT_SEA
+    assert layer(style, "beaches")["paint"]["fill-color"] == BEACH
+    assert layer(style, "parks")["paint"]["fill-color"] == PARK
     assert layer(style, "streets")["paint"]["line-color"] == WHITE
+    assert layer(style, "street-casings")["paint"]["line-color"] == STREET_CASING
     labels = layer(style, "street-labels")["paint"]
     assert labels["text-color"] == INK
     assert labels["text-halo-color"] == WHITE
@@ -80,5 +87,5 @@ def test_draws_sea_then_land_cover_then_streets_then_labels(style: dict[str, Any
     order = [item["id"] for item in style["layers"]]
 
     assert order[0] == "background"
-    assert order.index("sea") < order.index("green") < order.index("streets")
+    assert order.index("sea") < order.index("beaches") < order.index("parks") < order.index("streets")
     assert order[-1] == "street-labels"
