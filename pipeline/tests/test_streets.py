@@ -49,7 +49,7 @@ def test_streets_have_hebrew_and_english_names(streets: dict[str, Street]) -> No
 def test_has_only_named_streets_people_walk_along(streets: dict[str, Street]) -> None:
     # Not the unnamed footpath, the motorway, the bus station ramp, the planned street or
     # the park.
-    assert set(streets) == {"דיזנגוף", "נמיר", "ביאליק", "ז'בוטינסקי"}
+    assert set(streets) == {"דיזנגוף", "נמיר", "ביאליק", "ז'בוטינסקי", "ההשכלה"}
 
 
 def test_leaves_out_ways_outside_the_city(streets: dict[str, Street]) -> None:
