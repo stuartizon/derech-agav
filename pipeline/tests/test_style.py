@@ -30,7 +30,7 @@ def layer(style: dict[str, Any], layer_id: str) -> dict[str, Any]:
     return next(item for item in style["layers"] if item["id"] == layer_id)
 
 
-def test_reads_the_bundled_map_and_glyphs(style: dict[str, Any]) -> None:
+def test_reads_the_bundled_map(style: dict[str, Any]) -> None:
     assert style["version"] == 8
     assert style["sources"] == {
         "tel-aviv": {
@@ -39,7 +39,8 @@ def test_reads_the_bundled_map_and_glyphs(style: dict[str, Any]) -> None:
             "attribution": "© OpenStreetMap contributors",
         }
     }
-    assert style["glyphs"] == "asset://glyphs/{fontstack}/{range}.pbf"
+    # Labels are drawn from the font files in font-faces, so there are no pre-built glyphs.
+    assert "glyphs" not in style
     assert "sprite" not in style
 
 
@@ -50,14 +51,15 @@ def test_every_layer_draws_a_layer_in_the_map(style: dict[str, Any]) -> None:
             assert item["source-layer"] in LAYERS, item["id"]
 
 
-def test_every_font_has_glyphs(style: dict[str, Any]) -> None:
+def test_every_font_is_a_bundled_font_file(style: dict[str, Any]) -> None:
     fonts = {
         font for item in style["layers"] for font in item.get("layout", {}).get("text-font", [])
     }
     assert fonts
     for font in fonts:
-        assert (STYLE_DIR / "glyphs" / font / "0-255.pbf").exists(), font
-        assert (STYLE_DIR / "glyphs" / font / "1280-1535.pbf").exists(), font
+        url = style["font-faces"][font]
+        assert url == f"asset://fonts/{font}.ttf"
+        assert (STYLE_DIR / "fonts" / f"{font}.ttf").exists(), font
 
 
 def test_uses_the_palette(style: dict[str, Any]) -> None:

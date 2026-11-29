@@ -46,7 +46,7 @@ class MapAssetsTest {
     }
 
     @Test
-    fun `glyphs are bundled for every font the style uses`() {
+    fun `a font file is bundled for every font the style uses`() {
         val layers = style().getJSONArray("layers")
         val fonts = (0 until layers.length())
             .mapNotNull { layers.getJSONObject(it).optJSONObject("layout")?.optJSONArray("text-font") }
@@ -54,10 +54,10 @@ class MapAssetsTest {
             .toSet()
 
         assertTrue(fonts.isNotEmpty())
+        val fontFaces = style().getJSONObject("font-faces")
         for (font in fonts) {
-            val ranges = assets.list("glyphs/$font").orEmpty().toSet()
-            assertTrue("$font has no Latin glyphs", "0-255.pbf" in ranges)
-            assertTrue("$font has no Hebrew glyphs", "1280-1535.pbf" in ranges)
+            val path = fontFaces.getString(font).removePrefix("asset://")
+            assets.open(path).use { assertTrue("$font has no font file", it.read() >= 0) }
         }
     }
 }
