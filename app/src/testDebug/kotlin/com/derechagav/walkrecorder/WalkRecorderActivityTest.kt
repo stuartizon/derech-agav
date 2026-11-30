@@ -122,7 +122,8 @@ class WalkRecorderActivityTest {
         @Suppress("DEPRECATION")
         val send = chooser.getParcelableExtra<Intent>(Intent.EXTRA_INTENT)!!
         assertEquals(Intent.ACTION_SEND, send.action)
-        assertEquals("application/gpx+xml", send.type)
+        // text/xml rather than application/gpx+xml, which few apps, the Claude app among them, accept.
+        assertEquals("text/xml", send.type)
         assertTrue(send.flags and Intent.FLAG_GRANT_READ_URI_PERMISSION != 0)
         @Suppress("DEPRECATION")
         val uri = send.getParcelableExtra<Uri>(Intent.EXTRA_STREAM)!!
