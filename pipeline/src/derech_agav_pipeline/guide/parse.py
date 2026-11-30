@@ -91,7 +91,6 @@ class Heading:
 class Entry:
     """One entry in the guide, with the page revision it came from."""
 
-    heading: str
     name: str
     other_names: list[str]
     street_type: str | None
@@ -184,7 +183,6 @@ def parse_page(wikitext: str, letter: str, revision: int) -> list[Entry]:
         seen.add(heading_text)
         entries.append(
             Entry(
-                heading=heading_text,
                 name=heading.name,
                 other_names=heading.other_names,
                 street_type=heading.street_type,
