@@ -1,5 +1,6 @@
 package com.derechagav.map
 
+import com.derechagav.streets.StreetShapes
 import org.json.JSONObject
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
@@ -43,6 +44,14 @@ class MapAssetsTest {
         assertEquals(area.south, degrees(106), 1e-6)
         assertEquals(area.east, degrees(110), 1e-6)
         assertEquals(area.north, degrees(114), 1e-6)
+    }
+
+    @Test
+    fun `the street shapes are bundled`() {
+        val streets = StreetShapes.fromGeoJson(assets.open(MapAssets.STREET_SHAPES).bufferedReader().readText())
+
+        assertTrue(streets.size > 2000)
+        assertTrue(streets.any { it.name == "דיזנגוף" })
     }
 
     @Test

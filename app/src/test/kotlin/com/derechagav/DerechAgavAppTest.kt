@@ -18,6 +18,7 @@ import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
+import com.derechagav.streets.Street
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
@@ -45,11 +46,22 @@ class DerechAgavAppTest {
         Box(modifier.testTag("map"))
     }
 
+    /** Whether the app last asked for the street you're on. */
+    private var streetAskedFor = false
+
+    /** The street a stand-in for the street detector says you're on. */
+    private var streetYoureOn: Street? = null
+
+    private val standInStreet = @Composable { enabled: Boolean ->
+        streetAskedFor = enabled
+        streetYoureOn.takeIf { enabled }
+    }
+
     private val activity get() = composeRule.activity
     private val app get() = activity.application
 
     private fun openMap() {
-        composeRule.setContent { DerechAgavApp(map = standInMap) }
+        composeRule.setContent { DerechAgavApp(map = standInMap, currentStreet = standInStreet) }
         composeRule.onNodeWithText("Get started").performClick()
         composeRule.waitForIdle()
     }
@@ -68,7 +80,7 @@ class DerechAgavAppTest {
 
     @Test
     fun `starts on onboarding`() {
-        composeRule.setContent { DerechAgavApp(map = standInMap) }
+        composeRule.setContent { DerechAgavApp(map = standInMap, currentStreet = standInStreet) }
 
         composeRule.onNodeWithText("Get started").assertIsDisplayed()
         composeRule.onAllNodesWithTag("map").assertCountEquals(0)
@@ -76,7 +88,7 @@ class DerechAgavAppTest {
 
     @Test
     fun `get started opens the map`() {
-        composeRule.setContent { DerechAgavApp(map = standInMap) }
+        composeRule.setContent { DerechAgavApp(map = standInMap, currentStreet = standInStreet) }
 
         composeRule.onNodeWithText("Get started").performClick()
 
@@ -86,7 +98,7 @@ class DerechAgavAppTest {
 
     @Test
     fun `the map credits OpenStreetMap behind an info button`() {
-        composeRule.setContent { DerechAgavApp(map = standInMap) }
+        composeRule.setContent { DerechAgavApp(map = standInMap, currentStreet = standInStreet) }
         composeRule.onNodeWithText("Get started").performClick()
         composeRule.onAllNodesWithText("© OpenStreetMap contributors").assertCountEquals(0)
 
@@ -177,6 +189,37 @@ class DerechAgavAppTest {
 
         assertTrue(mapShowsLocation)
         composeRule.onAllNodesWithText("Unlock stories as you walk").assertCountEquals(0)
+    }
+
+    @Test
+    fun `once location is allowed, the map shows the street you're on`() {
+        shadowOf(app).grantPermissions(ACCESS_FINE_LOCATION, ACCESS_COARSE_LOCATION)
+        streetYoureOn = Street(name = "דיזנגוף", nameEn = "Dizengoff", lines = emptyList())
+
+        openMap()
+
+        assertTrue(streetAskedFor)
+        composeRule.onNodeWithText("Dizengoff").assertIsDisplayed()
+    }
+
+    @Test
+    fun `a street with no English name shows its Hebrew name`() {
+        shadowOf(app).grantPermissions(ACCESS_FINE_LOCATION, ACCESS_COARSE_LOCATION)
+        streetYoureOn = Street(name = "1063", nameEn = null, lines = emptyList())
+
+        openMap()
+
+        composeRule.onNodeWithText("1063").assertIsDisplayed()
+    }
+
+    @Test
+    fun `without location, the app doesn't look for the street you're on`() {
+        streetYoureOn = Street(name = "דיזנגוף", nameEn = "Dizengoff", lines = emptyList())
+
+        openMap()
+
+        assertFalse(streetAskedFor)
+        composeRule.onAllNodesWithText("Dizengoff").assertCountEquals(0)
     }
 
     @Test
