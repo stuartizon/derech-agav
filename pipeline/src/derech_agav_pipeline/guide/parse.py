@@ -48,7 +48,8 @@ STREET_TYPES = frozenset(
     }
 )
 
-_HEADING = re.compile(r"^==([^=].*?)==\s*$", re.MULTILINE)
+# A heading at the start of a line. A few have their text straight after them on the line.
+_HEADING = re.compile(r"^==([^=\n][^\n]*?)==", re.MULTILINE)
 # A heading that points to another entry: "Name – see [[...|Other]]".
 _SEE = re.compile(r"\s*[-–—]*\s*\bראו\b\s*")
 # A span of years, written either way round once the direction marks are gone.
@@ -151,12 +152,23 @@ def parse_page(wikitext: str, letter: str, revision: int) -> list[Entry]:
     """Read every entry on one letter's page, in order."""
     parts = _HEADING.split(wikitext)
     entries = []
+    seen: set[str] = set()
     # Text before the first heading is Wikisource's banners, so it's skipped.
     for raw_heading, body in zip(parts[1::2], parts[2::2], strict=True):
         heading_text = _DIRECTION_MARKS.sub("", raw_heading).strip()
         if heading_text == _FOOTNOTES:
             continue
         heading = parse_heading(heading_text)
+        text = clean_wikitext(body)
+        see = heading.see
+        if not text and not see:
+            # A heading with no text is a stray copy of an entry on the page, or an alley
+            # or square whose story is told under the street it's named with.
+            if heading_text in seen:
+                continue
+            if heading.street_type:
+                see = heading.name
+        seen.add(heading_text)
         entries.append(
             Entry(
                 heading=heading_text,
@@ -165,8 +177,8 @@ def parse_page(wikitext: str, letter: str, revision: int) -> list[Entry]:
                 street_type=heading.street_type,
                 born=heading.born,
                 died=heading.died,
-                see=heading.see,
-                text=clean_wikitext(body),
+                see=see,
+                text=text,
                 letter=letter,
                 revision=revision,
             )
