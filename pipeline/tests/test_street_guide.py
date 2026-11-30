@@ -20,7 +20,7 @@ RLE, PDF, LRE, RLM = "\u202b", "\u202c", "\u202a", "\u200f"
 
 class TestCleanWikitext:
     def test_keeps_plain_text(self) -> None:
-        assert clean_wikitext('מפקד האצ"ל* באירופה.') == 'מפקד האצ"ל* באירופה.'
+        assert clean_wikitext('מפקד האצ"ל באירופה.') == 'מפקד האצ"ל באירופה.'
 
     def test_removes_hidden_direction_marks(self) -> None:
         assert clean_wikitext(f"{RLE}{RLE}שם ספרו{PDF} של {LRE}1829{PDF}{RLM}") == "שם ספרו של 1829"
@@ -64,6 +64,48 @@ class TestCleanWikitext:
 
     def test_joins_a_line_that_breaks_after_a_hyphen_without_a_space(self) -> None:
         assert clean_wikitext("ועלה ארצה ב־\n1905; גר ביפו") == "ועלה ארצה ב־1905; גר ביפו"
+
+    def test_drops_the_markers_of_cross_references(self) -> None:
+        text = 'מפקד האצ"ל* באירופה, עם הרצל*. ובאחוזת בית*'
+        assert clean_wikitext(text) == 'מפקד האצ"ל באירופה, עם הרצל. ובאחוזת בית'
+
+    def test_keeps_a_bullet(self) -> None:
+        assert clean_wikitext("סמל העיר.\n\n* אבוקה במוזיאון") == "סמל העיר.\n\n* אבוקה במוזיאון"
+
+    def test_moves_a_space_from_before_a_comma_or_full_stop_to_after_it(self) -> None:
+        text = '"הנדיב הידוע" ,מוכר בתוארו :הברון רוטשילד .בן למשפחת בנקאים'
+        assert clean_wikitext(text) == '"הנדיב הידוע", מוכר בתוארו: הברון רוטשילד. בן למשפחת בנקאים'
+
+    def test_keeps_an_ellipsis_at_the_start_of_a_quotation(self) -> None:
+        assert clean_wikitext("בתנך: ...מבני יהודה") == "בתנך: ...מבני יהודה"
+
+    def test_moves_a_space_from_before_a_number_to_after_it(self) -> None:
+        text = "ב־ 1947ברח ללבנון, ורכשו 10 דונמים מ־ 100דונם"
+        assert clean_wikitext(text) == "ב־1947 ברח ללבנון, ורכשו 10 דונמים מ־100 דונם"
+
+    def test_moves_a_comma_or_full_stop_from_before_a_number_to_after_it(self) -> None:
+        text = "שהוקמה ב־ ,1954לא הרחק. כבר ב־ .1912יזמת הבנייה"
+        assert clean_wikitext(text) == "שהוקמה ב־1954, לא הרחק. כבר ב־1912. יזמת הבנייה"
+
+    def test_joins_a_number_to_the_hyphen_before_it(self) -> None:
+        assert clean_wikitext("מסתבר שב־ 1954 נדרשו") == "מסתבר שב־1954 נדרשו"
+
+    def test_puts_a_range_of_years_in_order(self) -> None:
+        text = "גר בפאריז ב־1914–1880, ובלונדון ב־1920–1923; הקים ב־ 1932–1927את התחנה"
+        assert clean_wikitext(text) == (
+            "גר בפאריז ב־1880–1914, ובלונדון ב־1920–1923; הקים ב־1927–1932 את התחנה"
+        )
+
+    def test_drops_an_aside_that_links_to_wikipedia(self) -> None:
+        text = 'ניסח את "תכנית באזל" ([[w:תכנית באזל|תכנית באזל בויקיפדיה]]), והחלפת המושג'
+        assert clean_wikitext(text) == 'ניסח את "תכנית באזל", והחלפת המושג'
+
+    def test_keeps_the_label_of_a_link_to_wikipedia_in_a_sentence(self) -> None:
+        assert clean_wikitext("בזכריה. [[w:גלגל המזלות#דלי|מזלו דלי]].") == "בזכריה. מזלו דלי."
+
+    def test_drops_a_line_that_links_to_wikipedia(self) -> None:
+        text = "בויקיפדיה עברי :[[w:כהן, אלי|כהן, אלי]]\nאיש מודיעין ישראלי"
+        assert clean_wikitext(text) == "איש מודיעין ישראלי"
 
 
 class TestParseHeading:
