@@ -27,7 +27,7 @@ import org.robolectric.annotation.GraphicsMode
 
 /**
  * Screenshots of the app's screens, committed in app/src/test/screenshots/ so a pull request
- * shows how it changes them without a phone (ADR 0022). `./go app-screenshots` records them, and
+ * shows how it changes them without a phone. `./go app-screenshots` records them, and
  * `./go app-check` fails if a screen no longer matches its screenshot.
  */
 @RunWith(RobolectricTestRunner::class)

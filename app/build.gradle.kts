@@ -69,7 +69,7 @@ kotlin {
     jvmToolchain(17)
 }
 
-// Screenshots of the screens are committed beside the tests, and the tests check them (ADR 0022).
+// Screenshots of the screens are committed beside the tests, and the tests check them.
 roborazzi {
     outputDir.set(file("src/test/screenshots"))
 }
