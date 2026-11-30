@@ -165,8 +165,11 @@ class TestParsePage:
             revision=707410,
         )
 
-    def test_reads_a_heading_behind_a_hidden_mark_with_text_after_it(self) -> None:
-        page = f"== נחליאל ==\nשכונה ליד חדרה*.\n\n{RLE}==נחלת בנימין== על שם שכונה בתל־אביב.\n"
+    def test_reads_a_heading_after_a_line_break_template(self) -> None:
+        page = (
+            "== נחליאל ==\nשכונה ליד חדרה*.{{ש}}{{ש}}"
+            f"{RLE}==נחלת בנימין== על שם שכונה בתל־אביב.\n"
+        )
         entries = parse_page(page, letter="נ", revision=707920)
         assert [(e.name, e.text) for e in entries] == [
             ("נחליאל", "שכונה ליד חדרה*."),
