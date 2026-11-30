@@ -56,8 +56,8 @@ Each entry is one heading in the guide, with:
 
 - `name`: who or what the entry is about, as the guide writes it, usually "surname, first name". The guide isn't consistent: the א page puts first names first, and ב and ג leave out the comma.
 - `other_names`: anything in brackets, such as a birth name, and `street_type`: the kind of street when the heading says, such as סמטה or שדרות.
-- `born` and `died`: the years in the heading, or `null`.
-- `see`: for a heading that only points to another entry ("– ראו"), the entry it points to. Pointers have no text. An alley or square with no text of its own, like "שמעון בר יוחאי [סמטה]", points to the street it's named with, and empty copies of a heading are left out.
+- `born` and `died`: the years in the heading, or `null`. A heading that gives a century instead, as in "המאה ה־17", has neither, and the century is left out of the name.
+- `see`: for a heading that only points to another entry ("– ראו"), the entry it points to. Pointers have no text. An alley or square with no text of its own, like "שמעון בר יוחאי [סמטה]", points to the street it's named with, and an entry whose only text is "ראו לעיל" (see above) points to the entry before it, and empty copies of a heading are left out.
 - `text`: the entry as plain Hebrew paragraphs, without wiki markup. The printed guide's asterisks, which mark a word with an entry of its own, are left out.
 - `letter` and `revision`: the page and revision it came from.
 

@@ -76,9 +76,7 @@
     },
     {
       "name": "אבְטליון",
-      "other_names": [
-        "המאה ה־1 לפנה\"ס"
-      ],
+      "other_names": [],
       "street_type": null,
       "born": null,
       "died": null,
@@ -144,9 +142,7 @@
     },
     {
       "name": "אבימלך",
-      "other_names": [
-        "המאה ה-11 לפנה\"ס"
-      ],
+      "other_names": [],
       "street_type": null,
       "born": null,
       "died": null,
@@ -190,9 +186,7 @@
     },
     {
       "name": "שלמה אִבְּן גַּבִּירוֹל",
-      "other_names": [
-        "המאה ה-11 לספירה"
-      ],
+      "other_names": [],
       "street_type": null,
       "born": null,
       "died": null,
@@ -511,10 +505,8 @@
       "revision": 2850621
     },
     {
-      "name": "אוּנקלוֹס",
-      "other_names": [
-        "המאה ה־1 ותחילת ה־2 לספירה"
-      ],
+      "name": "אוּנקלוֹס ותחילת ה־2 לספירה",
+      "other_names": [],
       "street_type": null,
       "born": null,
       "died": null,
@@ -1009,7 +1001,6 @@
     {
       "name": "עבד אל ראוף אלביטאר",
       "other_names": [
-        "נפטר ב־26",
         "1941"
       ],
       "street_type": null,
@@ -1033,9 +1024,7 @@
     },
     {
       "name": "אלדד הדני",
-      "other_names": [
-        "המאה ה־5"
-      ],
+      "other_names": [],
       "street_type": null,
       "born": null,
       "died": null,
@@ -1140,9 +1129,7 @@
     },
     {
       "name": "אליהו מפֵרֶרָה",
-      "other_names": [
-        "המאה ה־5"
-      ],
+      "other_names": [],
       "street_type": null,
       "born": null,
       "died": null,
@@ -1175,9 +1162,7 @@
     },
     {
       "name": "רבי אליעזר בן הורקנוס",
-      "other_names": [
-        "המאה ה־1 לספירה"
-      ],
+      "other_names": [],
       "street_type": null,
       "born": null,
       "died": null,
@@ -1325,9 +1310,7 @@
     },
     {
       "name": "אלעזר בן יוסֵי",
-      "other_names": [
-        "המאה ה־2 לספירה"
-      ],
+      "other_names": [],
       "street_type": null,
       "born": null,
       "died": null,
@@ -1338,9 +1321,7 @@
     },
     {
       "name": "רבי אלעזר בן עזריה",
-      "other_names": [
-        "המאה ה־2 לספירה"
-      ],
+      "other_names": [],
       "street_type": null,
       "born": null,
       "died": null,
@@ -1351,9 +1332,7 @@
     },
     {
       "name": "רבי אלעזר בן צדוק",
-      "other_names": [
-        "המאה ה־1 לספירה"
-      ],
+      "other_names": [],
       "street_type": null,
       "born": null,
       "died": null,
@@ -1375,9 +1354,7 @@
     },
     {
       "name": "אלעזר החורני",
-      "other_names": [
-        "המאה ה־2 לפנה\"ס"
-      ],
+      "other_names": [],
       "street_type": null,
       "born": null,
       "died": null,
@@ -1421,9 +1398,7 @@
     },
     {
       "name": "דוד אלרואי",
-      "other_names": [
-        "המאה ה־12 לספירה"
-      ],
+      "other_names": [],
       "street_type": null,
       "born": null,
       "died": null,
@@ -1839,9 +1814,7 @@
     },
     {
       "name": "אריסטובולוס",
-      "other_names": [
-        "המאה ה־2 לפנה\"ס"
-      ],
+      "other_names": [],
       "street_type": null,
       "born": null,
       "died": null,
@@ -2212,9 +2185,7 @@
     },
     {
       "name": "בּוֹס תָנאי",
-      "other_names": [
-        "המאה ה־7 לספירה"
-      ],
+      "other_names": [],
       "street_type": null,
       "born": null,
       "died": null,
@@ -2224,10 +2195,9 @@
       "revision": 2816652
     },
     {
-      "name": "בועז",
+      "name": "בועז לפנהס",
       "other_names": [
-        "בֹּעַז",
-        "המאה ה־11 לפנהס"
+        "בֹּעַז"
       ],
       "street_type": null,
       "born": null,
@@ -2770,10 +2740,8 @@
       "revision": 2816652
     },
     {
-      "name": "בן אשר אהרן",
-      "other_names": [
-        "המאה ה־2-1"
-      ],
+      "name": "בן אשר אהרן -1",
+      "other_names": [],
       "street_type": null,
       "born": null,
       "died": null,
@@ -3053,10 +3021,9 @@
       "revision": 2816652
     },
     {
-      "name": "בניהו",
+      "name": "בניהו לפנהס",
       "other_names": [
-        "בן יהוידע",
-        "המאה ה־10 לפנהס"
+        "בן יהוידע"
       ],
       "street_type": null,
       "born": null,
@@ -3068,9 +3035,7 @@
     },
     {
       "name": "בנימין מטוּדֶלָה",
-      "other_names": [
-        "המאה ה־5"
-      ],
+      "other_names": [],
       "street_type": null,
       "born": null,
       "died": null,
@@ -3215,9 +3180,7 @@
     },
     {
       "name": "בר כוכבא שמעון",
-      "other_names": [
-        "המאה ה־2 לספירה"
-      ],
+      "other_names": [],
       "street_type": null,
       "born": null,
       "died": null,
@@ -3439,9 +3402,7 @@
     },
     {
       "name": "ברכיה",
-      "other_names": [
-        "המאה ה־4 לספירה"
-      ],
+      "other_names": [],
       "street_type": null,
       "born": null,
       "died": null,
@@ -3561,10 +3522,9 @@
       "revision": 2816652
     },
     {
-      "name": "ברק",
+      "name": "ברק לפנהס",
       "other_names": [
-        "בן אבינעם",
-        "המאה ה־11 לפנהס"
+        "בן אבינעם"
       ],
       "street_type": null,
       "born": null,
@@ -3854,10 +3814,9 @@
       "revision": 2830454
     },
     {
-      "name": "גדעון",
+      "name": "גדעון לפנהס",
       "other_names": [
-        "בן יואש",
-        "המאה ה־11 לפנהס"
+        "בן יואש"
       ],
       "street_type": null,
       "born": null,
@@ -4655,9 +4614,7 @@
     },
     {
       "name": "דבורה הנביאה",
-      "other_names": [
-        "המאה ה־11 לפנה\"ס"
-      ],
+      "other_names": [],
       "street_type": null,
       "born": null,
       "died": null,
@@ -4734,9 +4691,7 @@
     },
     {
       "name": "דוד המלך",
-      "other_names": [
-        "המאה ה־10 לפנה\"ס"
-      ],
+      "other_names": [],
       "street_type": null,
       "born": null,
       "died": null,
@@ -4747,9 +4702,7 @@
     },
     {
       "name": "דוד הראובני",
-      "other_names": [
-        "המאה ה־16 לספירה"
-      ],
+      "other_names": [],
       "street_type": null,
       "born": null,
       "died": null,
@@ -4894,9 +4847,7 @@
     },
     {
       "name": "די לה רֵיינה, יוסף",
-      "other_names": [
-        "המאה ה־15 לספירה"
-      ],
+      "other_names": [],
       "street_type": null,
       "born": null,
       "died": null,
@@ -5736,9 +5687,7 @@
     },
     {
       "name": "הונא, רב",
-      "other_names": [
-        "המאה ה־3 לספירה"
-      ],
+      "other_names": [],
       "street_type": null,
       "born": null,
       "died": null,
@@ -5772,8 +5721,7 @@
     {
       "name": "הושע",
       "other_names": [
-        "הנביא, בן בארי",
-        "המאה ה־8 לפנה\"ס"
+        "הנביא, בן בארי"
       ],
       "street_type": null,
       "born": null,
@@ -5976,8 +5924,8 @@
       "street_type": null,
       "born": null,
       "died": null,
-      "see": null,
-      "text": "ראו לעיל.",
+      "see": "החרמון",
+      "text": "",
       "letter": "ה",
       "revision": 900011
     },
@@ -6995,9 +6943,7 @@
     },
     {
       "name": "הסבוראים",
-      "other_names": [
-        "המאה ה־8"
-      ],
+      "other_names": [],
       "street_type": null,
       "born": null,
       "died": null,
@@ -7133,8 +7079,8 @@
       "street_type": null,
       "born": null,
       "died": null,
-      "see": null,
-      "text": "ראו לעיל.",
+      "see": "העלייה",
+      "text": "",
       "letter": "ה",
       "revision": 900011
     },
@@ -7448,9 +7394,7 @@
     },
     {
       "name": "הקליר, אלעזר",
-      "other_names": [
-        "המאה ה־7 לספירה"
-      ],
+      "other_names": [],
       "street_type": null,
       "born": null,
       "died": null,
@@ -7542,8 +7486,8 @@
       "street_type": null,
       "born": null,
       "died": null,
-      "see": null,
-      "text": "ראו לעיל.",
+      "see": "הר ציון",
+      "text": "",
       "letter": "ה",
       "revision": 900011
     },
@@ -7953,8 +7897,8 @@
       "street_type": null,
       "born": null,
       "died": null,
-      "see": null,
-      "text": "ראו לעיל.",
+      "see": "השוק",
+      "text": "",
       "letter": "ה",
       "revision": 900011
     },
@@ -8074,8 +8018,8 @@
       "street_type": null,
       "born": null,
       "died": null,
-      "see": null,
-      "text": "ראו לעיל.",
+      "see": "הש\"ך",
+      "text": "",
       "letter": "ה",
       "revision": 900011
     },
@@ -8228,8 +8172,8 @@
       "street_type": null,
       "born": null,
       "died": null,
-      "see": null,
-      "text": "ראו לעיל.",
+      "see": "התבור",
+      "text": "",
       "letter": "ה",
       "revision": 900011
     },
@@ -8828,9 +8772,7 @@
     },
     {
       "name": "זבארה, יוסף",
-      "other_names": [
-        "המאה ה־12 לספירה"
-      ],
+      "other_names": [],
       "street_type": null,
       "born": null,
       "died": null,
@@ -9130,8 +9072,7 @@
     {
       "name": "זרובבל",
       "other_names": [
-        "בן שאלתיאל",
-        "המאה ה־6 לפנה\"ס"
+        "בן שאלתיאל"
       ],
       "street_type": null,
       "born": null,
@@ -9310,9 +9251,7 @@
     },
     {
       "name": "חגי הנביא",
-      "other_names": [
-        "המאה ה־6 לפנה\"ס"
-      ],
+      "other_names": [],
       "street_type": null,
       "born": null,
       "died": null,
@@ -9378,9 +9317,7 @@
     },
     {
       "name": "חוֹני הַמְּ עַ גֵל",
-      "other_names": [
-        "המאה ה־1 לפנה\"ס"
-      ],
+      "other_names": [],
       "street_type": null,
       "born": null,
       "died": null,
@@ -9435,9 +9372,7 @@
     },
     {
       "name": "חזקיהו המלך",
-      "other_names": [
-        "המאה ה־8 לפנה\"ס"
-      ],
+      "other_names": [],
       "street_type": null,
       "born": null,
       "died": null,
@@ -9448,9 +9383,7 @@
     },
     {
       "name": "חי בן אחיטוב",
-      "other_names": [
-        "המאה ה־26"
-      ],
+      "other_names": [],
       "street_type": null,
       "born": null,
       "died": null,
@@ -9472,9 +9405,7 @@
     },
     {
       "name": "חיוג', יהודה בן דוד",
-      "other_names": [
-        "המאה ה־10 לספירה"
-      ],
+      "other_names": [],
       "street_type": null,
       "born": null,
       "died": null,
@@ -9562,9 +9493,7 @@
     },
     {
       "name": "חילו, יצחק",
-      "other_names": [
-        "המאה ה־14 לספירה"
-      ],
+      "other_names": [],
       "street_type": null,
       "born": null,
       "died": null,
@@ -9667,8 +9596,8 @@
       "street_type": null,
       "born": null,
       "died": null,
-      "see": null,
-      "text": "ראו לעיל.",
+      "see": "חכמי ישראל",
+      "text": "",
       "letter": "ח",
       "revision": 862592
     },
@@ -9784,9 +9713,7 @@
     },
     {
       "name": "חסדאי אבן שפרוט",
-      "other_names": [
-        "המאה ה־16"
-      ],
+      "other_names": [],
       "street_type": null,
       "born": null,
       "died": null,
@@ -10410,9 +10337,7 @@
     },
     {
       "name": "יהודה המכבי",
-      "other_names": [
-        "המאה ה־2 לפנה\"ס"
-      ],
+      "other_names": [],
       "street_type": null,
       "born": null,
       "died": null,
@@ -10482,9 +10407,7 @@
     },
     {
       "name": "יהושע בן פרחיה",
-      "other_names": [
-        "המאה ה־2 לפנה\"ס"
-      ],
+      "other_names": [],
       "street_type": null,
       "born": null,
       "died": null,
@@ -10543,9 +10466,7 @@
     },
     {
       "name": "יוחנן בן זכאי",
-      "other_names": [
-        "המאה ה־1 לספירה"
-      ],
+      "other_names": [],
       "street_type": null,
       "born": null,
       "died": null,
@@ -10556,9 +10477,7 @@
     },
     {
       "name": "יוחנן הגדי",
-      "other_names": [
-        "המאה ה־2 לפנה\"ס"
-      ],
+      "other_names": [],
       "street_type": null,
       "born": null,
       "died": null,
@@ -10569,9 +10488,7 @@
     },
     {
       "name": "יוחנן הורקנוס",
-      "other_names": [
-        "המאה ה־2 לפנה\"ס"
-      ],
+      "other_names": [],
       "street_type": null,
       "born": null,
       "died": null,
@@ -10648,9 +10565,7 @@
     },
     {
       "name": "יונתן הוַּפסי",
-      "other_names": [
-        "המאה ה־2 לפנה\"ס"
-      ],
+      "other_names": [],
       "street_type": null,
       "born": null,
       "died": null,
@@ -10673,10 +10588,8 @@
       "revision": 931921
     },
     {
-      "name": "יוסי בן יוסי",
-      "other_names": [
-        "המאה ה־4 או ה־5 לספירה"
-      ],
+      "name": "יוסי בן יוסי או ה־5 לספירה",
+      "other_names": [],
       "street_type": null,
       "born": null,
       "died": null,
@@ -10720,9 +10633,7 @@
     },
     {
       "name": "יועזר איש הבירה",
-      "other_names": [
-        "המאה ה־1 לספירה"
-      ],
+      "other_names": [],
       "street_type": null,
       "born": null,
       "died": null,
@@ -10767,8 +10678,7 @@
     {
       "name": "יורם",
       "other_names": [
-        "יהורם",
-        "המאה ה־9 לפנה\"ס"
+        "יהורם"
       ],
       "street_type": null,
       "born": null,
@@ -10814,8 +10724,7 @@
     {
       "name": "יחזקאל",
       "other_names": [
-        "הנביא, בן בוזי הכהן",
-        "המאה ה־6 לפנה\"ס"
+        "הנביא, בן בוזי הכהן"
       ],
       "street_type": null,
       "born": null,
@@ -11124,9 +11033,7 @@
     },
     {
       "name": "יצחק נפחא",
-      "other_names": [
-        "המאה ה־3 לספירה"
-      ],
+      "other_names": [],
       "street_type": null,
       "born": null,
       "died": null,
@@ -11391,8 +11298,8 @@
       "street_type": null,
       "born": null,
       "died": null,
-      "see": null,
-      "text": "ראו לעיל.",
+      "see": "כביר",
+      "text": "",
       "letter": "כ",
       "revision": 678779
     },
@@ -11499,9 +11406,7 @@
     },
     {
       "name": "כורש, המלך",
-      "other_names": [
-        "המאה ה־6 לפנה\"ס"
-      ],
+      "other_names": [],
       "street_type": null,
       "born": null,
       "died": null,
@@ -11599,7 +11504,7 @@
       "revision": 678779
     },
     {
-      "name": "כ\"ץ, יעקב יוסף המאה ה־26",
+      "name": "כ\"ץ, יעקב יוסף",
       "other_names": [],
       "street_type": null,
       "born": null,
@@ -12394,10 +12299,8 @@
       "revision": 906373
     },
     {
-      "name": "מאיר בעל הנס, רבי",
-      "other_names": [
-        "המאה ה־2 או ה־13 לספירה"
-      ],
+      "name": "מאיר בעל הנס, רבי או ה־13 לספירה",
+      "other_names": [],
       "street_type": null,
       "born": null,
       "died": null,
@@ -13173,9 +13076,7 @@
     },
     {
       "name": "מיכה הנביא",
-      "other_names": [
-        "המאה ה־8 לפנה\"ס"
-      ],
+      "other_names": [],
       "street_type": null,
       "born": null,
       "died": null,
@@ -13190,8 +13091,8 @@
       "street_type": null,
       "born": null,
       "died": null,
-      "see": null,
-      "text": "ראו לעיל.",
+      "see": "מיכה הנביא",
+      "text": "",
       "letter": "מ",
       "revision": 906373
     },
@@ -13318,9 +13219,7 @@
     },
     {
       "name": "מלאכי הנביא",
-      "other_names": [
-        "המאה ה־5 לפנה\"ס"
-      ],
+      "other_names": [],
       "street_type": null,
       "born": null,
       "died": null,
@@ -13528,9 +13427,7 @@
     },
     {
       "name": "מנחם בן סרוק",
-      "other_names": [
-        "המאה ה־16"
-      ],
+      "other_names": [],
       "street_type": null,
       "born": null,
       "died": null,
@@ -13589,8 +13486,8 @@
       "street_type": null,
       "born": null,
       "died": null,
-      "see": null,
-      "text": "ראו לעיל.",
+      "see": "מסילה א'",
+      "text": "",
       "letter": "מ",
       "revision": 906373
     },
@@ -13937,9 +13834,7 @@
     },
     {
       "name": "מרים החשמונאית",
-      "other_names": [
-        "המאה הראשונה לפנה\"ס"
-      ],
+      "other_names": [],
       "street_type": null,
       "born": null,
       "died": null,
@@ -14099,8 +13994,8 @@
       "street_type": null,
       "born": null,
       "died": null,
-      "see": null,
-      "text": "ראו לעיל.",
+      "see": "משמר הירדן",
+      "text": "",
       "letter": "מ",
       "revision": 906373
     },
@@ -14275,8 +14170,8 @@
       "street_type": "סמטה",
       "born": null,
       "died": null,
-      "see": null,
-      "text": "ראו לעיל.",
+      "see": "נוה צדק",
+      "text": "",
       "letter": "נ",
       "revision": 707920
     },
@@ -14343,8 +14238,8 @@
       "street_type": "סמטה",
       "born": null,
       "died": null,
-      "see": null,
-      "text": "ראו לעיל.",
+      "see": "נורדאו, מקס, ד\"ר",
+      "text": "",
       "letter": "נ",
       "revision": 707920
     },
@@ -14527,8 +14422,7 @@
     {
       "name": "נחמיה",
       "other_names": [
-        "בן חכליה",
-        "המאה ה־5 לפנה\"ס"
+        "בן חכליה"
       ],
       "street_type": null,
       "born": null,
@@ -14788,8 +14682,8 @@
       "street_type": "סמטה",
       "born": null,
       "died": null,
-      "see": null,
-      "text": "ראו לעיל.",
+      "see": "נֵס צִיּוֹנָה",
+      "text": "",
       "letter": "נ",
       "revision": 707920
     },
@@ -15574,10 +15468,8 @@
       "revision": 927455
     },
     {
-      "name": "עובדיה מברטנורה",
-      "other_names": [
-        "המאה ה–15 ותחילת ה–16"
-      ],
+      "name": "עובדיה מברטנורה ותחילת ה–16",
+      "other_names": [],
       "street_type": null,
       "born": null,
       "died": null,
@@ -15676,9 +15568,7 @@
     },
     {
       "name": "עזרא הסופר",
-      "other_names": [
-        "המאה ה–5 לפנה\"ס"
-      ],
+      "other_names": [],
       "street_type": null,
       "born": null,
       "died": null,
@@ -15909,9 +15799,7 @@
     },
     {
       "name": "עמוס הנביא",
-      "other_names": [
-        "המאה ה–8 לפנה\"ס"
-      ],
+      "other_names": [],
       "street_type": null,
       "born": null,
       "died": null,
@@ -15922,14 +15810,12 @@
     },
     {
       "name": "עמוס הנביא",
-      "other_names": [
-        "המאה ה–8 לפנה\"ס"
-      ],
+      "other_names": [],
       "street_type": "סמטה",
       "born": null,
       "died": null,
-      "see": null,
-      "text": "ראו לעיל.",
+      "see": "עמוס הנביא",
+      "text": "",
       "letter": "ע",
       "revision": 927455
     },
@@ -16056,9 +15942,7 @@
     },
     {
       "name": "עמרי",
-      "other_names": [
-        "המאה ה–9 לפנה\"ס"
-      ],
+      "other_names": [],
       "street_type": null,
       "born": null,
       "died": null,
@@ -16070,8 +15954,7 @@
     {
       "name": "עמרם גאון",
       "other_names": [
-        "בן ששנא",
-        "המאה ה–9 לסה\"נ"
+        "בן ששנא"
       ],
       "street_type": null,
       "born": null,
@@ -16098,8 +15981,8 @@
       "street_type": "סמטה",
       "born": 1869,
       "died": 1919,
-      "see": null,
-      "text": "ראו לעיל.",
+      "see": "ַעַנְתֶּבי, אברהם אלברט",
+      "text": "",
       "letter": "ע",
       "revision": 927455
     },
@@ -16428,9 +16311,7 @@
     },
     {
       "name": "פילון",
-      "other_names": [
-        "המאה ה־1 לספירה"
-      ],
+      "other_names": [],
       "street_type": null,
       "born": null,
       "died": null,
@@ -16598,10 +16479,8 @@
       "revision": 685712
     },
     {
-      "name": "פלטיאל הנגיד המאה ה־",
-      "other_names": [
-        "10"
-      ],
+      "name": "פלטיאל הנגיד",
+      "other_names": [],
       "street_type": null,
       "born": null,
       "died": null,
@@ -16952,13 +16831,11 @@
       "revision": 685712
     },
     {
-      "name": "פרלוק, משה נפטר ב־",
-      "other_names": [
-        "1980"
-      ],
+      "name": "פרלוק, משה",
+      "other_names": [],
       "street_type": null,
       "born": null,
-      "died": null,
+      "died": 1980,
       "see": null,
       "text": "נולד בפולין והיה מראשי בית\"ר בארץ זו. עלה לארץ־ישראל ב־1935, עסק במסחר והיה יו\"ר התאחדות הסוחרים בארץ. פעל רבות לטיפוח הפעילות המסחרית בתל־אביב, יזם תקנות בתחום המסחר שהתקבלו במועצת העירייה וייצג את ציבור העצמאים בעיר.",
       "letter": "פ",
@@ -17034,9 +16911,7 @@
     },
     {
       "name": "פתחיה מרגנשבורג",
-      "other_names": [
-        "המאה ה־12"
-      ],
+      "other_names": [],
       "street_type": null,
       "born": null,
       "died": null,
@@ -17301,8 +17176,7 @@
     {
       "name": "צפניה",
       "other_names": [
-        "הנביא, בן גדליה",
-        "המאה ה־7 לפנה\"ס"
+        "הנביא, בן גדליה"
       ],
       "street_type": null,
       "born": null,
@@ -17841,12 +17715,10 @@
       "revision": 884571
     },
     {
-      "name": "קוץ', אד נולד ב־",
-      "other_names": [
-        "1924"
-      ],
+      "name": "קוץ', אד",
+      "other_names": [],
       "street_type": null,
-      "born": null,
+      "born": 1924,
       "died": null,
       "see": null,
       "text": "ראש עיריית ניו יורק בשנים 1978–1989. נולד בברונקס, ניו יורק, למד בסיטי קולג' של ניו יורק בשנים 1941–1943, ואז גויס לצבא ארצות־הברית ולחם במלחמת העולם השנייה. בשובו למד משפטים בניו יורק ועבד כעורך דין מ־1948. מאמצע שנות ה־60 היה חבר מועצת עירו, חבר הקונגרס מטעם מדינת ניו יורק ( 9 שנים). נבחר לראש העיר ה־105 ב־1977, הצליח לצמצם את חובות העיר ולהחזיר לניו יורק את יציבותה הכלכלית ולאחר מכן החל בפעולות פיתוח מרשימות. כיהן כראש העיר שלוש כהונות רצופות. שם הרחוב ניתן לו בחייו כהוקרה על תמיכתו בישראל.",
@@ -18395,8 +18267,8 @@
       "street_type": "סמטה",
       "born": null,
       "died": null,
-      "see": null,
-      "text": "ראה לעיל.",
+      "see": "ראב\"ד",
+      "text": "",
       "letter": "ר",
       "revision": 708399
     },
@@ -18474,16 +18346,14 @@
       "street_type": "סמטה",
       "born": null,
       "died": null,
-      "see": null,
-      "text": "ראו לעיל.",
+      "see": "ראשית חכמה",
+      "text": "",
       "letter": "ר",
       "revision": 708399
     },
     {
-      "name": "רב אׁשֵי המאה ה־",
-      "other_names": [
-        "5"
-      ],
+      "name": "רב אׁשֵי",
+      "other_names": [],
       "street_type": null,
       "born": null,
       "died": null,
@@ -18537,10 +18407,8 @@
       "revision": 708399
     },
     {
-      "name": "רבי אדא המאה ה־",
-      "other_names": [
-        "3"
-      ],
+      "name": "רבי אדא",
+      "other_names": [],
       "street_type": null,
       "born": null,
       "died": null,
@@ -18550,10 +18418,8 @@
       "revision": 708399
     },
     {
-      "name": "רבי אחא המאה ה־",
-      "other_names": [
-        "4"
-      ],
+      "name": "רבי אחא",
+      "other_names": [],
       "street_type": null,
       "born": null,
       "died": null,
@@ -18564,9 +18430,7 @@
     },
     {
       "name": "רבי חנינא",
-      "other_names": [
-        "נולד במאה ה־,3 נפטר במאה ה־4"
-      ],
+      "other_names": [],
       "street_type": null,
       "born": null,
       "died": null,
@@ -18576,10 +18440,8 @@
       "revision": 708399
     },
     {
-      "name": "רבי יהודה חסיד המאה ה־",
-      "other_names": [
-        "17"
-      ],
+      "name": "רבי יהודה חסיד",
+      "other_names": [],
       "street_type": null,
       "born": null,
       "died": null,
@@ -18589,10 +18451,8 @@
       "revision": 708399
     },
     {
-      "name": "רבי יהודה נשיא",
-      "other_names": [
-        "המאה ה־2 ותחילת ה־3"
-      ],
+      "name": "רבי יהודה נשיא ותחילת ה־3",
+      "other_names": [],
       "street_type": null,
       "born": null,
       "died": null,
@@ -18602,10 +18462,8 @@
       "revision": 708399
     },
     {
-      "name": "רבי יוחנן המאה ה־",
-      "other_names": [
-        "3"
-      ],
+      "name": "רבי יוחנן",
+      "other_names": [],
       "street_type": null,
       "born": null,
       "died": null,
@@ -18616,9 +18474,7 @@
     },
     {
       "name": "רבי מאיר",
-      "other_names": [
-        "המאה ה־2"
-      ],
+      "other_names": [],
       "street_type": null,
       "born": null,
       "died": null,
@@ -18640,9 +18496,7 @@
     },
     {
       "name": "רבי נחמן",
-      "other_names": [
-        "המאה ה־3"
-      ],
+      "other_names": [],
       "street_type": null,
       "born": null,
       "died": null,
@@ -18652,10 +18506,9 @@
       "revision": 708399
     },
     {
-      "name": "רבי עקיבא המאה ה־",
+      "name": "רבי עקיבא",
       "other_names": [
-        "בן יוסף",
-        "2"
+        "בן יוסף"
       ],
       "street_type": null,
       "born": null,
@@ -18666,10 +18519,9 @@
       "revision": 708399
     },
     {
-      "name": "רבי פנחס המאה ה־",
+      "name": "רבי פנחס",
       "other_names": [
-        "בן יאיר",
-        "2"
+        "בן יאיר"
       ],
       "street_type": null,
       "born": null,
@@ -18716,12 +18568,10 @@
     },
     {
       "name": "רבינא",
-      "other_names": [
-        "נפטר ב־422"
-      ],
+      "other_names": [],
       "street_type": null,
       "born": null,
-      "died": null,
+      "died": 422,
       "see": null,
       "text": "לפי מחקרים חדשים היה זה שמם של אישים שונים בבבל. לפי מה שהיה מקובל, ועדיין נכון, היה מהאמוראים בבבל, תלמידו של רבא ובן זמנו של רב אשי (בסמוך), ונראה שחתם את התלמוד. כן היה זה שמו של אמורא שנפטר ב־499, יורשו של רבא תוספא כראש ישיבת סורא, ועמו תמו ימי האמוראים והחלו ימי הסבוראים, ועוד.",
       "letter": "ר",
@@ -18751,9 +18601,7 @@
     },
     {
       "name": "רבן גמליאל",
-      "other_names": [
-        "המאה ה־1 לספירה"
-      ],
+      "other_names": [],
       "street_type": null,
       "born": null,
       "died": null,
@@ -18777,9 +18625,7 @@
     },
     {
       "name": "רבנו ירוחם בר' משולם",
-      "other_names": [
-        "המאה ה־14"
-      ],
+      "other_names": [],
       "street_type": null,
       "born": null,
       "died": null,
@@ -19554,10 +19400,8 @@
       "revision": 1067759
     },
     {
-      "name": "שבזי, שלום המאה ה־",
-      "other_names": [
-        "17"
-      ],
+      "name": "שבזי, שלום",
+      "other_names": [],
       "street_type": null,
       "born": null,
       "died": null,
@@ -19567,15 +19411,13 @@
       "revision": 1067759
     },
     {
-      "name": "שבזי, שלום המאה ה־",
-      "other_names": [
-        "17"
-      ],
+      "name": "שבזי, שלום",
+      "other_names": [],
       "street_type": "סמטה",
       "born": null,
       "died": null,
-      "see": null,
-      "text": "ראו לעיל.",
+      "see": "שבזי, שלום",
+      "text": "",
       "letter": "ש",
       "revision": 1067759
     },
@@ -20284,8 +20126,8 @@
       "street_type": "סמטה",
       "born": 1829,
       "died": 1920,
-      "see": null,
-      "text": "ראו לעיל.",
+      "see": "שלוש, אהרן",
+      "text": "",
       "letter": "ש",
       "revision": 1067759
     },
@@ -20346,9 +20188,7 @@
     },
     {
       "name": "שְׁלֹמֹה המלך",
-      "other_names": [
-        "המאה ה־10 לפנה\"ס"
-      ],
+      "other_names": [],
       "street_type": null,
       "born": null,
       "died": null,
@@ -20359,9 +20199,7 @@
     },
     {
       "name": "שַׂלְמון",
-      "other_names": [
-        "המאה ה־11 לפנה\"ס"
-      ],
+      "other_names": [],
       "street_type": null,
       "born": null,
       "died": null,
@@ -20395,8 +20233,7 @@
     {
       "name": "שמגר",
       "other_names": [
-        "בן ענת",
-        "המאה ה־12 לפנה\"ס"
+        "בן ענת"
       ],
       "street_type": null,
       "born": null,
@@ -20407,10 +20244,8 @@
       "revision": 1067759
     },
     {
-      "name": "שמואל בן עדיה המאה ה־",
-      "other_names": [
-        "6"
-      ],
+      "name": "שמואל בן עדיה",
+      "other_names": [],
       "street_type": null,
       "born": null,
       "died": null,
@@ -20467,9 +20302,7 @@
     },
     {
       "name": "שמעון בן גמליאל",
-      "other_names": [
-        "המאה ה־1"
-      ],
+      "other_names": [],
       "street_type": null,
       "born": null,
       "died": null,
@@ -20480,9 +20313,7 @@
     },
     {
       "name": "שמעון בן זומא",
-      "other_names": [
-        "המאה ה־2 לספירה"
-      ],
+      "other_names": [],
       "street_type": null,
       "born": null,
       "died": null,
@@ -20493,9 +20324,7 @@
     },
     {
       "name": "שמעון בן סירא",
-      "other_names": [
-        "המאה ה־3 לפנה\"ס"
-      ],
+      "other_names": [],
       "street_type": null,
       "born": null,
       "died": null,
@@ -20506,9 +20335,7 @@
     },
     {
       "name": "שמעון בן עזאי",
-      "other_names": [
-        "המאה ה־2 לספירה"
-      ],
+      "other_names": [],
       "street_type": null,
       "born": null,
       "died": null,
@@ -20519,9 +20346,7 @@
     },
     {
       "name": "שמעון בן שטח",
-      "other_names": [
-        "המאה ה־1 לפנה\"ס"
-      ],
+      "other_names": [],
       "street_type": null,
       "born": null,
       "died": null,
@@ -20532,9 +20357,7 @@
     },
     {
       "name": "שמעון בר גיורא",
-      "other_names": [
-        "המאה ה־1 לספירה"
-      ],
+      "other_names": [],
       "street_type": null,
       "born": null,
       "died": null,
@@ -20545,9 +20368,7 @@
     },
     {
       "name": "שמעון בר יוחאי",
-      "other_names": [
-        "המאה ה־2 לספירה"
-      ],
+      "other_names": [],
       "street_type": null,
       "born": null,
       "died": null,
@@ -20580,9 +20401,7 @@
     },
     {
       "name": "שמעון הצדיק",
-      "other_names": [
-        "המאה ה־3 לפנה\"ס"
-      ],
+      "other_names": [],
       "street_type": null,
       "born": null,
       "died": null,
@@ -20593,9 +20412,7 @@
     },
     {
       "name": "שמעון התרסי",
-      "other_names": [
-        "המאה ה־2 לפנה\"ס"
-      ],
+      "other_names": [],
       "street_type": null,
       "born": null,
       "died": null,
@@ -20617,9 +20434,7 @@
     },
     {
       "name": "שמעיה",
-      "other_names": [
-        "המאה ה־1 לפנה\"ס"
-      ],
+      "other_names": [],
       "street_type": null,
       "born": null,
       "died": null,
@@ -20641,9 +20456,7 @@
     },
     {
       "name": "שמשון הגיבור",
-      "other_names": [
-        "המאה ה־11 לפנה\"ס"
-      ],
+      "other_names": [],
       "street_type": null,
       "born": null,
       "died": null,
@@ -20775,9 +20588,7 @@
     },
     {
       "name": "שפירא, ישראל",
-      "other_names": [
-        "המאה ה־17"
-      ],
+      "other_names": [],
       "street_type": null,
       "born": null,
       "died": null,
@@ -20911,9 +20722,7 @@
     },
     {
       "name": "שרירא גאון",
-      "other_names": [
-        "המאה ה־10"
-      ],
+      "other_names": [],
       "street_type": null,
       "born": null,
       "died": null,
@@ -20923,15 +20732,13 @@
       "revision": 1067759
     },
     {
-      "name": "שרירא המאה ה־",
-      "other_names": [
-        "10"
-      ],
+      "name": "שרירא",
+      "other_names": [],
       "street_type": "סמטה",
       "born": null,
       "died": null,
-      "see": null,
-      "text": "ראו לעיל.",
+      "see": "שרירא גאון",
+      "text": "",
       "letter": "ש",
       "revision": 1067759
     },
@@ -21119,8 +20926,8 @@
       "street_type": "סמטה",
       "born": null,
       "died": null,
-      "see": null,
-      "text": "ראו לעיל.",
+      "see": "תחכמוני",
+      "text": "",
       "letter": "ת",
       "revision": 707410
     },
