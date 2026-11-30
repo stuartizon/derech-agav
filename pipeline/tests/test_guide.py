@@ -47,6 +47,14 @@ class TestCleanWikitext:
         text = "{{הק|אבנר}} בן נר ודון {{מח|יצחק אברבנאל|אַבְּרָבַּנאל}}{{כ}}"
         assert clean_wikitext(text) == "אבנר בן נר ודון אַבְּרָבַּנאל"
 
+    def test_keeps_a_link_label_with_brackets_in_it(self) -> None:
+        text = "ראו [[מדריך רחובות תל אביב יפו/ר#רבי פנחס|רבי פנחס [בן יאיר]]]"
+        assert clean_wikitext(text) == "ראו רבי פנחס [בן יאיר]"
+
+    def test_drops_the_markup_of_an_unclosed_link_or_template(self) -> None:
+        text = "לפי [[… תכנית בניין־ערים. רוני ורצון.{{הערה|בספר של העירייה"
+        assert clean_wikitext(text) == "לפי … תכנית בניין־ערים. רוני ורצון.בספר של העירייה"
+
     def test_removes_bold(self) -> None:
         assert clean_wikitext("'''ר'''אשי '''ת'''יבות") == "ראשי תיבות"
 
@@ -190,6 +198,18 @@ class TestParsePage:
         assert [(e.name, e.text) for e in entries] == [
             ("נחליאל", "שכונה ליד חדרה*."),
             ("נחלת בנימין", "על שם שכונה."),
+        ]
+
+    def test_reads_a_heading_with_a_note_over_several_lines(self) -> None:
+        page = (
+            "== נמל תל־אביב{{הערה|\nהערה: במקור יש כאן תמונה — 1936}} ==\nהוקם ב־1936.\n\n"
+            "== שלוש, אהרן ((1920–1829{{הערה|בית אהרן שלוש{{ש}}\n{{ציטוטון|עוד לא יוסר}} בית הבושת}}==\n"
+            "בעל הקרקע.\n"
+        )
+        entries = parse_page(page, letter="נ", revision=707920)
+        assert [(e.name, e.text) for e in entries] == [
+            ("נמל תל־אביב", "הוקם ב־1936."),
+            ("שלוש, אהרן", "בעל הקרקע."),
         ]
 
     def test_leaves_out_an_empty_copy_of_a_heading(self) -> None:
