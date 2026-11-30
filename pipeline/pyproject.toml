@@ -5,6 +5,7 @@ description = "Offline content pipeline for Derech Agav: builds the map and the 
 readme = "README.md"
 requires-python = ">=3.13"
 dependencies = [
+    "anthropic>=2.14.0",
     "mapbox-vector-tile>=2.2.0",
     "osmium>=4.3.2",
     "pmtiles>=3.8.1",
