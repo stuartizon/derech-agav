@@ -28,6 +28,10 @@ _LINK = re.compile(r"\[\[([^\[\]|]*)(?:\|((?:[^\[\]]|\[[^\[\]]*\])*))?\]\]")
 # An external link, [url] or [url label].
 _EXTERNAL_LINK = re.compile(r"\[(?:https?:)?//[^\s\]]+(?: ([^\]]*))?\]")
 _TAG = re.compile(r"<[^>]*>")
+# Asides that Wikisource's editors added, linking to Wikipedia: a line like
+# "בויקיפדיה עברי :[[w:...]]", or a bracketed link like "([[w:...|... בויקיפדיה]])".
+_WIKIPEDIA_LINE = re.compile(r"^[^\n]*בויקיפדיה עברי\s*:\s*\[\[w:[^\]]*\]\][^\n]*\n?", re.MULTILINE)
+_WIKIPEDIA_ASIDE = re.compile(r"\s*\(\s*\[\[w:[^\]]*\]\]\s*\)")
 _UNCLOSED = re.compile(r"\[\[|\]\]|\{\{(?:[^{}|\n]*\|)?|\}\}")
 _NOTE = "{{הערה"
 
@@ -71,6 +75,19 @@ _PARENTHESES = re.compile(r"\(([^()]*)(?:\)|$)")
 _COMMAS = re.compile(r"\s*(?:,\s*)+")
 _SPACES = re.compile(r"[ \t]+")
 
+# A "*" after a word marks it as having an entry of its own. A "*" at the start of a line is
+# a bullet, and stays.
+_CROSS_REFERENCE = re.compile(r"(?<=\S)\*")
+# The PDF copy of the later pages moved spaces and punctuation to the wrong side of a number
+# after a maqaf, as in "ב־ 1947ברח" or "ב־ ,1954לא" for "ב־1947 ברח" and "ב־1954, לא".
+_NUMBER_AFTER_MAQAF = re.compile(r"־ ([,.]?)(\d(?:[\d–-]*\d)?)(?=[\u05d0-\u05ea])")
+_SPACE_AFTER_MAQAF = re.compile(r"־ (?=\d)")
+# ...and a space to before a comma, full stop, colon or semicolon, as in "הידוע" ,מוכר".
+# An ellipsis, as at the start of a quotation, stays.
+_SPACE_BEFORE_PUNCTUATION = re.compile(r" ([,.;:])(?=[^\s.,;:\d])")
+# Ranges of years are written high to low, as in "1914–1880".
+_YEAR_RANGE = re.compile(r"(?<!\d)(\d{4})(\s*[–-]\s*)(\d{4})(?!\d)")
+
 # The heading of the footnotes Wikisource adds at the end of some pages.
 _FOOTNOTES = "הערות שוליים"
 
@@ -106,6 +123,8 @@ def clean_wikitext(wikitext: str) -> str:
     """Turn wiki text into plain text, in paragraphs separated by blank lines."""
     text = _DIRECTION_MARKS.sub("", wikitext)
     text = _TAG.sub("", text)
+    text = _WIKIPEDIA_LINE.sub("", text)
+    text = _WIKIPEDIA_ASIDE.sub("", text)
     text = _LINK.sub(lambda m: m.group(2) if m.group(2) is not None else m.group(1), text)
     text = _EXTERNAL_LINK.sub(lambda m: m.group(1) or "", text)
     # Templates can hold templates, so replace the innermost ones until none are left.
@@ -116,7 +135,7 @@ def clean_wikitext(wikitext: str) -> str:
     # Whatever markup is left is a link or template that was never closed.
     text = _UNCLOSED.sub("", text.replace("'''", ""))
     paragraphs = re.split(r"\n\s*\n", text)
-    lines = (_join_lines(p) for p in paragraphs)
+    lines = (_tidy(_join_lines(p)) for p in paragraphs)
     return "\n\n".join(_SPACES.sub(" ", line) for line in lines if line)
 
 
@@ -229,6 +248,19 @@ def _join_lines(paragraph: str) -> str:
     return "".join(
         line if i == 0 or lines[i - 1].endswith("־") else f" {line}" for i, line in enumerate(lines)
     )
+
+
+def _tidy(text: str) -> str:
+    text = _CROSS_REFERENCE.sub("", text)
+    text = _NUMBER_AFTER_MAQAF.sub(r"־\2\1 ", text)
+    text = _SPACE_AFTER_MAQAF.sub("־", text)
+    text = _SPACE_BEFORE_PUNCTUATION.sub(r"\1 ", text)
+    return _YEAR_RANGE.sub(_in_order, text)
+
+
+def _in_order(match: re.Match[str]) -> str:
+    start, dash, end = match.groups()
+    return f"{end}{dash}{start}" if int(start) > int(end) else match.group(0)
 
 
 def _template(content: str) -> str:

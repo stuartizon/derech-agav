@@ -209,7 +209,7 @@ class TestParsePage:
             born=1919,
             died=1994,
             see=None,
-            text='מפקד האצ"ל* באירופה. נולד בפולין, עלה לארץ־ישראל ב־1938.',
+            text='מפקד האצ"ל באירופה. נולד בפולין, עלה לארץ־ישראל ב־1938.',
             letter="ת",
             revision=707410,
         )
@@ -218,7 +218,7 @@ class TestParsePage:
         page = "== נחליאל ==\nשכונה ליד חדרה*.\n\n==נחלת בנימין{{הערה|על שם מי?{{ש}}}}\nשכונה.\n"
         entries = parse_page(page, letter="נ", revision=707920)
         assert [(e.name, e.text) for e in entries] == [
-            ("נחליאל", "שכונה ליד חדרה*."),
+            ("נחליאל", "שכונה ליד חדרה."),
             ("נחלת בנימין", "שכונה."),
         ]
 
@@ -227,7 +227,7 @@ class TestParsePage:
         page = "== נחליאל ==\nשכונה ליד חדרה*.\u2028\u2028==נחלת בנימין==\r\nעל שם שכונה.\n"
         entries = parse_page(page, letter="נ", revision=707920)
         assert [(e.name, e.text) for e in entries] == [
-            ("נחליאל", "שכונה ליד חדרה*."),
+            ("נחליאל", "שכונה ליד חדרה."),
             ("נחלת בנימין", "על שם שכונה."),
         ]
 
@@ -237,7 +237,7 @@ class TestParsePage:
         )
         entries = parse_page(page, letter="נ", revision=707920)
         assert [(e.name, e.text) for e in entries] == [
-            ("נחליאל", "שכונה ליד חדרה*."),
+            ("נחליאל", "שכונה ליד חדרה."),
             ("נחלת בנימין", "על שם שכונה."),
         ]
 
