@@ -87,6 +87,16 @@ class TestCleanWikitext:
         text = "שהוקמה ב־ ,1954לא הרחק. כבר ב־ .1912יזמת הבנייה"
         assert clean_wikitext(text) == "שהוקמה ב־1954, לא הרחק. כבר ב־1912. יזמת הבנייה"
 
+    def test_moves_punctuation_after_a_number_after_a_dash(self) -> None:
+        text = "בהסתדרות ב־ ;1951–1956שר העבודה, ועלה ב– 1920והרצה"
+        assert clean_wikitext(text) == "בהסתדרות ב־1951–1956; שר העבודה, ועלה ב–1920 והרצה"
+
+    def test_moves_punctuation_from_before_a_number_to_after_it(self) -> None:
+        assert clean_wikitext("בתפקידו עד .1925כונה") == "בתפקידו עד 1925. כונה"
+
+    def test_separates_a_number_from_the_word_after_it(self) -> None:
+        assert clean_wikitext("לפני כן ( 30שנה") == "לפני כן ( 30 שנה"
+
     def test_joins_a_number_to_the_hyphen_before_it(self) -> None:
         assert clean_wikitext("מסתבר שב־ 1954 נדרשו") == "מסתבר שב־1954 נדרשו"
 
