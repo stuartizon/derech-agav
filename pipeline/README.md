@@ -52,7 +52,7 @@ The guide has one Wikisource page per letter. `src/derech_agav_pipeline/guide/fe
 
 Each entry is one heading in the guide, with:
 
-- `heading`: the heading's wiki text, with the hidden direction marks removed.
+- `heading`: the heading's wiki text, with the hidden direction marks and Wikisource's notes removed.
 - `name`: who or what the entry is about, as the guide writes it, usually "surname, first name". The guide isn't consistent: the א page puts first names first, and ב and ג leave out the comma.
 - `other_names`: anything in brackets, such as a birth name, and `street_type`: the kind of street when the heading says, such as סמטה or שדרות.
 - `born` and `died`: the years in the heading, or `null`.

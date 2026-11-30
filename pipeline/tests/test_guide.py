@@ -178,7 +178,7 @@ class TestParsePage:
         entries = parse_page(page, letter="נ", revision=707920)
         assert [(e.heading, e.name, e.text) for e in entries] == [
             ("נחליאל", "נחליאל", "שכונה ליד חדרה*."),
-            ("נחלת בנימין{{הערה|על שם מי?{{ש}}}}", "נחלת בנימין", "שכונה."),
+            ("נחלת בנימין", "נחלת בנימין", "שכונה."),
         ]
 
     def test_reads_a_heading_after_an_unusual_line_break(self) -> None:
@@ -203,7 +203,8 @@ class TestParsePage:
     def test_reads_a_heading_with_a_note_over_several_lines(self) -> None:
         page = (
             "== נמל תל־אביב{{הערה|\nהערה: במקור יש כאן תמונה — 1936}} ==\nהוקם ב־1936.\n\n"
-            "== שלוש, אהרן ((1920–1829{{הערה|בית אהרן שלוש{{ש}}\n{{ציטוטון|עוד לא יוסר}} בית הבושת}}==\n"
+            "== שלוש, אהרן ((1920–1829{{הערה|בית אהרן שלוש{{ש}}\n"
+            "{{ציטוטון|עוד לא יוסר}} בית הבושת}}==\n"
             "בעל הקרקע.\n"
         )
         entries = parse_page(page, letter="נ", revision=707920)

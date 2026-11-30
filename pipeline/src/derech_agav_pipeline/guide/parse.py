@@ -23,10 +23,13 @@ _QUOTE_TEMPLATES = frozenset({"ציטוטון", "ציטוט"})
 # The innermost template, with no template inside it.
 _TEMPLATE = re.compile(r"\{\{([^{}]*)\}\}")
 # An internal link, [[target]] or [[target|label]].
-_LINK = re.compile(r"\[\[([^\[\]|]*)(?:\|([^\[\]]*))?\]\]")
+# The label can hold brackets of its own, as in [[...|רבי פנחס [בן יאיר]]].
+_LINK = re.compile(r"\[\[([^\[\]|]*)(?:\|((?:[^\[\]]|\[[^\[\]]*\])*))?\]\]")
 # An external link, [url] or [url label].
 _EXTERNAL_LINK = re.compile(r"\[(?:https?:)?//[^\s\]]+(?: ([^\]]*))?\]")
 _TAG = re.compile(r"<[^>]*>")
+_UNCLOSED = re.compile(r"\[\[|\]\]|\{\{(?:[^{}|\n]*\|)?|\}\}")
+_NOTE = "{{הערה"
 
 # Words a heading uses in brackets to say what kind of street it is, as in "נוה צדק [סמטה]".
 STREET_TYPES = frozenset(
@@ -111,7 +114,8 @@ def clean_wikitext(wikitext: str) -> str:
         text, count = _TEMPLATE.subn(lambda m: _template(m.group(1)), text)
         if not count:
             break
-    text = text.replace("'''", "")
+    # Whatever markup is left is a link or template that was never closed.
+    text = _UNCLOSED.sub("", text.replace("'''", ""))
     paragraphs = re.split(r"\n\s*\n", text)
     lines = (_join_lines(p) for p in paragraphs)
     return "\n\n".join(_SPACES.sub(" ", line) for line in lines if line)
@@ -156,9 +160,9 @@ def parse_heading(wikitext: str) -> Heading:
 
 def parse_page(wikitext: str, letter: str, revision: int) -> list[Entry]:
     """Read every entry on one letter's page, in order."""
-    # Hidden marks can come before a heading's "==", and some lines end in other line breaks
-    # than a newline, so those go first.
-    wikitext = _DIRECTION_MARKS.sub("", _NEWLINES.sub("\n", wikitext))
+    # Hidden marks can come before a heading's "==", some lines end in other line breaks than
+    # a newline, and some headings hold notes over several lines, so those go first.
+    wikitext = _drop_notes(_DIRECTION_MARKS.sub("", _NEWLINES.sub("\n", wikitext)))
     parts = _HEADING.split(wikitext)
     entries = []
     seen: set[str] = set()
@@ -193,6 +197,31 @@ def parse_page(wikitext: str, letter: str, revision: int) -> list[Entry]:
             )
         )
     return entries
+
+
+def _drop_notes(wikitext: str) -> str:
+    # Editors' notes, {{הערה|...}}, can hold templates and run over several lines, so each
+    # is matched up to its own closing braces. A note that's never closed is left for
+    # clean_wikitext to tidy.
+    out = []
+    i = 0
+    while (start := wikitext.find(_NOTE, i)) != -1:
+        depth, j = 0, start
+        while j < len(wikitext):
+            if wikitext.startswith("{{", j):
+                depth, j = depth + 1, j + 2
+            elif wikitext.startswith("}}", j):
+                depth, j = depth - 1, j + 2
+                if depth == 0:
+                    break
+            else:
+                j += 1
+        if depth:
+            break
+        out.append(wikitext[i:start])
+        i = j
+    out.append(wikitext[i:])
+    return "".join(out)
 
 
 def _join_lines(paragraph: str) -> str:
