@@ -30,7 +30,7 @@ def test_no_markup_or_hidden_marks_are_left(entries: list[dict]) -> None:
             if found := _LEFTOVERS.search(value):
                 around = ascii(value[max(0, found.start() - 20) : found.end() + 20])
                 leftovers.append(f"{entry['heading']}: {around}")
-    assert leftovers == []
+    assert not leftovers, "\n".join(leftovers)
 
 
 def test_years_are_plausible(entries: list[dict]) -> None:

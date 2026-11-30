@@ -51,10 +51,11 @@ STREET_TYPES = frozenset(
 
 # Line breaks other than a newline, like Unicode's line separator.
 _NEWLINES = re.compile("\r\n|[\r\v\f\x1c-\x1e\x85\u2028\u2029]")
-_LINE_BREAK = re.compile(r"\{\{\s*ש\s*\}\}")
 # A heading at the start of a line, perhaps after an anchor template like {{עוגן|...}}.
-# A few have their text straight after them on the line.
-_HEADING = re.compile(r"^(?:[^\S\n]|\{\{[^{}\n]*\}\})*==([^=\n][^\n]*?)==", re.MULTILINE)
+# A few have their text straight after them on the line, and one has lost its closing "==".
+_HEADING = re.compile(
+    r"^(?:[^\S\n]|\{\{[^{}\n]*\}\})*==([^=\n][^\n]*?)(?:==[^\n]*?|$)", re.MULTILINE
+)
 # A heading that points to another entry: "Name – see [[...|Other]]".
 _SEE = re.compile(r"\s*[-–—]*\s*\bראו\b\s*")
 # A span of years, written either way round once the direction marks are gone.
@@ -155,11 +156,9 @@ def parse_heading(wikitext: str) -> Heading:
 
 def parse_page(wikitext: str, letter: str, revision: int) -> list[Entry]:
     """Read every entry on one letter's page, in order."""
-    # Hidden marks can come before a heading's "==", a heading can follow a {{ש}} line break
-    # on the same line, and some lines end in other line breaks than a newline, so those go
-    # first.
-    wikitext = _NEWLINES.sub("\n", wikitext)
-    wikitext = _LINE_BREAK.sub("\n\n", _DIRECTION_MARKS.sub("", wikitext))
+    # Hidden marks can come before a heading's "==", and some lines end in other line breaks
+    # than a newline, so those go first.
+    wikitext = _DIRECTION_MARKS.sub("", _NEWLINES.sub("\n", wikitext))
     parts = _HEADING.split(wikitext)
     entries = []
     seen: set[str] = set()

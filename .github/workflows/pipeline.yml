@@ -38,9 +38,11 @@ jobs:
 
       - name: Debug (temporary)
         run: |
-          curl -fsS -A 'DerechAgavPipeline/0.1' 'https://he.wikisource.org/w/index.php?oldid=707920&action=raw' > nun.wiki
-          grep -n -B3 -A1 'נחלת בנימין' nun.wiki | od -c | head -80
-          grep -c '' nun.wiki
+          for r in 2850621 2816652 2830454 1443474 900011 677739 677740 862592 912609 931921 678779 2899164 906373 707920 2850631 927455 685712 685752 884571 708399 1067759 707410; do
+            curl -fsS -A 'DerechAgavPipeline/0.1' "https://he.wikisource.org/w/index.php?oldid=$r&action=raw" > page.wiki
+            echo "== revision $r"
+            grep -n '==' page.wiki | grep -vE '^[0-9]+:[[:space:]]*==[^=].*==[[:space:]]*$' | cut -c1-160 | sed -n l || true
+          done
 
       # The guide is small and pinned to revisions, so it's fetched and checked on every change.
       - name: Fetch, parse and check the street guide

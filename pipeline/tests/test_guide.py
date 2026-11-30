@@ -165,15 +165,12 @@ class TestParsePage:
             revision=707410,
         )
 
-    def test_reads_a_heading_after_a_line_break_template(self) -> None:
-        page = (
-            "== נחליאל ==\nשכונה ליד חדרה*.{{ש}}{{ש}}"
-            f"{RLE}==נחלת בנימין== על שם שכונה בתל־אביב.\n"
-        )
+    def test_reads_a_heading_without_its_closing_equals_signs(self) -> None:
+        page = "== נחליאל ==\nשכונה ליד חדרה*.\n\n==נחלת בנימין{{הערה|על שם מי?{{ש}}}}\nשכונה.\n"
         entries = parse_page(page, letter="נ", revision=707920)
-        assert [(e.name, e.text) for e in entries] == [
-            ("נחליאל", "שכונה ליד חדרה*."),
-            ("נחלת בנימין", "על שם שכונה בתל־אביב."),
+        assert [(e.heading, e.name, e.text) for e in entries] == [
+            ("נחליאל", "נחליאל", "שכונה ליד חדרה*."),
+            ("נחלת בנימין{{הערה|על שם מי?{{ש}}}}", "נחלת בנימין", "שכונה."),
         ]
 
     def test_reads_a_heading_after_an_unusual_line_break(self) -> None:
