@@ -1,0 +1,79 @@
+package com.derechagav.screenshots
+
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Box
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.test.junit4.v2.createComposeRule
+import androidx.compose.ui.test.onRoot
+import com.derechagav.location.LocationPermission
+import com.derechagav.map.MapScreen
+import com.derechagav.onboarding.OnboardingScreen
+import com.derechagav.streets.Street
+import com.derechagav.ui.theme.DerechAgavTheme
+import com.derechagav.ui.theme.Ink
+import com.derechagav.ui.theme.SeaMist
+import com.github.takahirom.roborazzi.RobolectricDeviceQualifiers
+import com.github.takahirom.roborazzi.captureRoboImage
+import com.github.takahirom.roborazzi.roborazziSystemPropertyOutputDirectory
+import org.junit.Rule
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.RobolectricTestRunner
+import org.robolectric.annotation.Config
+import org.robolectric.annotation.GraphicsMode
+
+/**
+ * Screenshots of the app's screens, posted on pull requests so changes can be seen without a
+ * phone. `./go app-screenshots` records them into app/build/outputs/roborazzi/. These tests
+ * don't check anything themselves: the screen tests do that.
+ */
+@RunWith(RobolectricTestRunner::class)
+@GraphicsMode(GraphicsMode.Mode.NATIVE)
+@Config(sdk = [34], qualifiers = RobolectricDeviceQualifiers.Pixel7)
+class ScreenshotsTest {
+
+    @get:Rule
+    val composeRule = createComposeRule()
+
+    // MapLibre draws with OpenGL, which Robolectric can't run, so the map is a plain stand-in.
+    private val standInMap = @Composable { modifier: Modifier, _: Boolean ->
+        Box(modifier.background(SeaMist), contentAlignment = Alignment.Center) {
+            Text("The map is drawn on a phone only", color = Ink)
+        }
+    }
+
+    @Test
+    fun onboarding() {
+        composeRule.setContent { DerechAgavTheme { OnboardingScreen(onGetStarted = {}) } }
+        capture("onboarding")
+    }
+
+    @Test
+    fun `map asking for location`() {
+        composeRule.setContent {
+            DerechAgavTheme { MapScreen(map = standInMap, location = LocationPermission(granted = false) {}) }
+        }
+        capture("map-asking-for-location")
+    }
+
+    @Test
+    fun `map showing the street you're on`() {
+        composeRule.setContent {
+            DerechAgavTheme {
+                MapScreen(
+                    map = standInMap,
+                    location = LocationPermission(granted = true) {},
+                    street = Street(name = "דיזנגוף", nameEn = "Dizengoff", lines = emptyList()),
+                )
+            }
+        }
+        capture("map-street-card")
+    }
+
+    private fun capture(name: String) {
+        composeRule.onRoot().captureRoboImage("${roborazziSystemPropertyOutputDirectory()}/$name.png")
+    }
+}
