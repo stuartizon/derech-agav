@@ -1,0 +1,292 @@
+"""Tests for parsing the municipal street guide from its Wikisource wiki text.
+
+The samples are hand-made, but copied in style from the real pages, hidden marks and all.
+"""
+
+import json
+from pathlib import Path
+
+from derech_agav_pipeline.guide.fetch import LETTERS, fetch_guide
+from derech_agav_pipeline.guide.parse import (
+    Entry,
+    clean_wikitext,
+    parse_heading,
+    parse_page,
+)
+
+# Hidden right-to-left and left-to-right marks, as pasted in from the PDF.
+RLE, PDF, LRE, RLM = "\u202b", "\u202c", "\u202a", "\u200f"
+
+
+class TestCleanWikitext:
+    def test_keeps_plain_text(self) -> None:
+        assert clean_wikitext('מפקד האצ"ל* באירופה.') == 'מפקד האצ"ל* באירופה.'
+
+    def test_removes_hidden_direction_marks(self) -> None:
+        assert clean_wikitext(f"{RLE}{RLE}שם ספרו{PDF} של {LRE}1829{PDF}{RLM}") == "שם ספרו של 1829"
+
+    def test_keeps_a_link_s_label(self) -> None:
+        text = "בשכונת [[מדריך רחובות תל אביב יפו/נ#נוה שלום|נוה שלום]], ו[[תל אביב]]"
+        assert clean_wikitext(text) == "בשכונת נוה שלום, ותל אביב"
+
+    def test_keeps_an_external_link_s_label(self) -> None:
+        assert clean_wikitext("ראו [http://example.org האתר] שם") == "ראו האתר שם"
+
+    def test_quotes_a_quotation_with_its_source(self) -> None:
+        text = "{{ציטוטון|בְּנֵי יֶפֶת גֹּמֶר|[[בראשית י ב|בראשית, י]]}}; וגם {{ציטוטון|אלטלנה}}"
+        assert clean_wikitext(text) == '"בְּנֵי יֶפֶת גֹּמֶר" (בראשית, י); וגם "אלטלנה"'
+
+    def test_finds_a_quotation_template_behind_a_hidden_mark(self) -> None:
+        assert clean_wikitext(f"{{{{{RLE}ציטוטון|נס הרים}}}}") == '"נס הרים"'
+
+    def test_drops_editors_notes_and_anchors(self) -> None:
+        text = "{{עוגן|אבא ושרה}}עשהאל{{הערה|במקור יש גם תמונה{{ש}}של הנמל}} בן צרויה"
+        assert clean_wikitext(text) == "עשהאל בן צרויה"
+
+    def test_keeps_the_text_of_formatting_templates(self) -> None:
+        text = "{{הק|אבנר}} בן נר ודון {{מח|יצחק אברבנאל|אַבְּרָבַּנאל}}{{כ}}"
+        assert clean_wikitext(text) == "אבנר בן נר ודון אַבְּרָבַּנאל"
+
+    def test_keeps_a_link_label_with_brackets_in_it(self) -> None:
+        text = "ראו [[מדריך רחובות תל אביב יפו/ר#רבי פנחס|רבי פנחס [בן יאיר]]]"
+        assert clean_wikitext(text) == "ראו רבי פנחס [בן יאיר]"
+
+    def test_drops_the_markup_of_an_unclosed_link_or_template(self) -> None:
+        text = "לפי [[… תכנית בניין־ערים. רוני ורצון.{{הערה|בספר של העירייה"
+        assert clean_wikitext(text) == "לפי … תכנית בניין־ערים. רוני ורצון.בספר של העירייה"
+
+    def test_removes_bold(self) -> None:
+        assert clean_wikitext("'''ר'''אשי '''ת'''יבות") == "ראשי תיבות"
+
+    def test_joins_lines_into_paragraphs(self) -> None:
+        text = "התפרסם בסגנון לבושו \n  כיהודי המזרח.{{ש}}{{ש}}כתב ספרים.\n\n\nנוספים."
+        assert clean_wikitext(text) == "התפרסם בסגנון לבושו כיהודי המזרח.\n\nכתב ספרים.\n\nנוספים."
+
+    def test_joins_a_line_that_breaks_after_a_hyphen_without_a_space(self) -> None:
+        assert clean_wikitext("ועלה ארצה ב־\n1905; גר ביפו") == "ועלה ארצה ב־1905; גר ביפו"
+
+
+class TestParseHeading:
+    def test_a_place_or_idea(self) -> None:
+        heading = parse_heading("תובל")
+        assert heading.name == "תובל"
+        assert heading.other_names == []
+        assert heading.street_type is None
+        assert (heading.born, heading.died) == (None, None)
+        assert heading.see is None
+
+    def test_surname_first_name_and_years(self) -> None:
+        # The years come out backwards, death first, once the hidden marks are gone.
+        heading = parse_heading("דיזנגוף, מאיר 1936-1861")
+        assert heading.name == "דיזנגוף, מאיר"
+        assert (heading.born, heading.died) == (1861, 1936)
+
+    def test_without_a_comma_as_in_bet_and_gimel(self) -> None:
+        heading = parse_heading("ביאליק חיים נחמן 1934-1873")
+        assert heading.name == "ביאליק חיים נחמן"
+        assert (heading.born, heading.died) == (1873, 1934)
+
+    def test_first_name_first_as_in_alef(self) -> None:
+        heading = parse_heading("שאול אֲביגוּר (1970–1899)")
+        assert heading.name == "שאול אֲביגוּר"
+        assert (heading.born, heading.died) == (1899, 1970)
+
+    def test_another_name_in_brackets(self) -> None:
+        heading = parse_heading(f"תבין, אלי [עזר יעקב] ({LRE}(1994–1919{PDF}{PDF}")
+        assert heading.name == "תבין, אלי"
+        assert heading.other_names == ["עזר יעקב"]
+        assert (heading.born, heading.died) == (1919, 1994)
+
+    def test_broken_brackets_and_commas_on_the_later_pages(self) -> None:
+        heading = parse_heading('נורדאו ,מקס [שמחה מאיר זידפלד], ד"ר ((1923–1849 [שדרות]')
+        assert heading.name == 'נורדאו, מקס, ד"ר'
+        assert heading.other_names == ["שמחה מאיר זידפלד"]
+        assert heading.street_type == "שדרות"
+        assert (heading.born, heading.died) == (1849, 1923)
+
+    def test_a_street_type_with_only_its_closing_bracket(self) -> None:
+        heading = parse_heading("סמאטס ,יאן (] (1950-1870שדרות]")
+        assert heading.name == "סמאטס, יאן"
+        assert heading.street_type == "שדרות"
+        assert (heading.born, heading.died) == (1870, 1950)
+
+    def test_an_unclosed_bracket(self) -> None:
+        heading = parse_heading("גדעון [בן יואש")
+        assert heading.name == "גדעון"
+        assert heading.other_names == ["בן יואש"]
+
+    def test_a_note_in_brackets_without_years(self) -> None:
+        heading = parse_heading("לאה ודוד (איזמוז'יק")
+        assert heading.name == "לאה ודוד"
+        assert heading.other_names == ["איזמוז'יק"]
+
+    def test_a_pointer_to_another_entry(self) -> None:
+        heading = parse_heading(
+            "נופך, יצחק – ראו [[מדריך רחובות תל אביב יפו/ה#השופט נופך|השופט נופך]]"
+        )
+        assert heading.name == "נופך, יצחק"
+        assert heading.see == "השופט נופך"
+
+    def test_a_pointer_without_a_link(self) -> None:
+        heading = parse_heading("גורדון של – ראו שלג")
+        assert heading.name == "גורדון של"
+        assert heading.see == "שלג"
+
+
+# A page in the style of the real ones: banners before the first entry, then entries,
+# with footnotes at the end.
+PAGE = f"""{{{{להשלים|סיבה=דרושה עריכה רבה נוספת.}}}}
+
+{{{{רשיון CC by|מוגש באדיבות עיריית תל־אביב-יפו.}}}}
+
+== תבין, אלי [עזר יעקב] ({LRE}(1994–1919{PDF}{PDF} ==
+{RLE}מפקד האצ"ל* באירופה. נולד בפולין,{PDF}
+{RLE}עלה לארץ־ישראל ב־1938.{PDF}
+
+== תובל ==
+מבני יפת*.
+
+== נופך, יצחק – ראו [[מדריך רחובות תל אביב יפו/ה#השופט נופך|השופט נופך]] ==
+
+== הערות שוליים ==
+<references/>
+"""
+
+
+class TestParsePage:
+    def test_reads_each_entry_in_order(self) -> None:
+        entries = parse_page(PAGE, letter="ת", revision=707410)
+        assert [e.name for e in entries] == ["תבין, אלי", "תובל", "נופך, יצחק"]
+
+    def test_reads_an_entry_s_heading_and_text(self) -> None:
+        entry = parse_page(PAGE, letter="ת", revision=707410)[0]
+        assert entry == Entry(
+            name="תבין, אלי",
+            other_names=["עזר יעקב"],
+            street_type=None,
+            born=1919,
+            died=1994,
+            see=None,
+            text='מפקד האצ"ל* באירופה. נולד בפולין, עלה לארץ־ישראל ב־1938.',
+            letter="ת",
+            revision=707410,
+        )
+
+    def test_reads_a_heading_without_its_closing_equals_signs(self) -> None:
+        page = "== נחליאל ==\nשכונה ליד חדרה*.\n\n==נחלת בנימין{{הערה|על שם מי?{{ש}}}}\nשכונה.\n"
+        entries = parse_page(page, letter="נ", revision=707920)
+        assert [(e.name, e.text) for e in entries] == [
+            ("נחליאל", "שכונה ליד חדרה*."),
+            ("נחלת בנימין", "שכונה."),
+        ]
+
+    def test_reads_a_heading_after_an_unusual_line_break(self) -> None:
+        # Unicode's line separator, which some text pasted from a PDF has instead of a newline.
+        page = "== נחליאל ==\nשכונה ליד חדרה*.\u2028\u2028==נחלת בנימין==\r\nעל שם שכונה.\n"
+        entries = parse_page(page, letter="נ", revision=707920)
+        assert [(e.name, e.text) for e in entries] == [
+            ("נחליאל", "שכונה ליד חדרה*."),
+            ("נחלת בנימין", "על שם שכונה."),
+        ]
+
+    def test_reads_a_heading_after_an_anchor(self) -> None:
+        page = (
+            "== נחליאל ==\nשכונה ליד חדרה*.\n\n{{עוגן|נחלת בנימין}}==נחלת בנימין== על שם שכונה.\n"
+        )
+        entries = parse_page(page, letter="נ", revision=707920)
+        assert [(e.name, e.text) for e in entries] == [
+            ("נחליאל", "שכונה ליד חדרה*."),
+            ("נחלת בנימין", "על שם שכונה."),
+        ]
+
+    def test_reads_a_heading_with_a_note_over_several_lines(self) -> None:
+        page = (
+            "== נמל תל־אביב{{הערה|\nהערה: במקור יש כאן תמונה — 1936}} ==\nהוקם ב־1936.\n\n"
+            "== שלוש, אהרן ((1920–1829{{הערה|בית אהרן שלוש{{ש}}\n"
+            "{{ציטוטון|עוד לא יוסר}} בית הבושת}}==\n"
+            "בעל הקרקע.\n"
+        )
+        entries = parse_page(page, letter="נ", revision=707920)
+        assert [(e.name, e.text) for e in entries] == [
+            ("נמל תל־אביב", "הוקם ב־1936."),
+            ("שלוש, אהרן", "בעל הקרקע."),
+        ]
+
+    def test_leaves_out_an_empty_copy_of_a_heading(self) -> None:
+        page = '== החרמון ==\nהר בצפון.\n\n== הט"ז ==\nספר.\n\n== החרמון ==\n\n'
+        entries = parse_page(page, letter="ה", revision=900011)
+        assert [e.name for e in entries] == ["החרמון", 'הט"ז']
+
+    def test_an_empty_alley_points_to_its_street(self) -> None:
+        page = "== שמעון בר יוחאי ==\nתנא.\n\n== שמעון בר יוחאי [סמטה] ==\n\n"
+        alley = parse_page(page, letter="ש", revision=1067759)[1]
+        assert (alley.name, alley.street_type, alley.see) == (
+            "שמעון בר יוחאי",
+            "סמטה",
+            "שמעון בר יוחאי",
+        )
+
+    def test_a_pointer_has_no_text(self) -> None:
+        pointer = parse_page(PAGE, letter="ת", revision=707410)[2]
+        assert pointer.see == "השופט נופך"
+        assert pointer.text == ""
+
+
+class FakeWikisource:
+    """Answers the MediaWiki API's query for pages' latest revisions, from their wiki text."""
+
+    def __init__(self, pages: dict[str, tuple[int, str]]) -> None:
+        self.pages = pages
+        self.urls: list[str] = []
+
+    def __call__(self, url: str) -> dict:
+        self.urls.append(url)
+        # Like the real API, the pages don't come back in the order they were asked for.
+        return {
+            "query": {
+                "pages": [
+                    {
+                        "title": title,
+                        "revisions": [{"revid": revid, "slots": {"main": {"content": text}}}],
+                    }
+                    for title, (revid, text) in sorted(self.pages.items())
+                ]
+            }
+        }
+
+
+class TestFetchGuide:
+    def test_has_a_page_for_every_letter(self) -> None:
+        assert list("אבגדהוזחטיכלמנסעפצקרשת") == LETTERS
+
+    def test_writes_every_entry_from_the_latest_revisions(self, tmp_path: Path) -> None:
+        wikisource = FakeWikisource(
+            {
+                "מדריך רחובות תל אביב יפו/ת": (707410, PAGE),
+                "מדריך רחובות תל אביב יפו/ש": (1067759, "== שקד ==\nעץ."),
+            }
+        )
+        out = tmp_path / "guide.json"
+
+        fetch_guide(out, letters=["ש", "ת"], get_json=wikisource)
+
+        assert len(wikisource.urls) == 1
+        assert "revids" not in wikisource.urls[0]
+        guide = json.loads(out.read_text())
+        assert [(e["letter"], e["name"]) for e in guide["entries"]] == [
+            ("ש", "שקד"),
+            ("ת", "תבין, אלי"),
+            ("ת", "תובל"),
+            ("ת", "נופך, יצחק"),
+        ]
+        assert guide["entries"][0] == {
+            "name": "שקד",
+            "other_names": [],
+            "street_type": None,
+            "born": None,
+            "died": None,
+            "see": None,
+            "text": "עץ.",
+            "letter": "ש",
+            "revision": 1067759,
+        }

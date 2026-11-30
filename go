@@ -23,6 +23,9 @@ usage() {
     echo "Streets, in Docker:"
     echo "  build-streets    Build pipeline/out/streets.geojson from that extract, and check it"
     echo
+    echo "Street guide, in Docker:"
+    echo "  build-guide      Fetch the street guide from Wikisource into pipeline/sources/guide.json, and check it"
+    echo
     echo "App, with Gradle:"
     echo "  app-build        Build the debug APK"
     echo "  app-check        Build, lint and run the unit tests, as CI does"
@@ -108,6 +111,10 @@ case "$command" in
         need_osm
         pipeline uv run --locked build-streets israel.osm.pbf out/streets.geojson
         pipeline uv run --locked pytest streets_checks
+        ;;
+    build-guide)
+        pipeline uv run --locked build-guide sources/guide.json
+        pipeline uv run --locked pytest guide_checks
         ;;
     validate-style)
         npx --yes --package @maplibre/maplibre-gl-style-spec@26.5.1 gl-style-validate map-style/style.json
