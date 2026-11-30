@@ -3,7 +3,9 @@
 import re
 
 # Wiki markup, and the hidden direction marks pasted in from the PDF.
-_LEFTOVERS = re.compile(r"\[\[|\]\]|\{\{|\}\}|'''|<|>|==|[‎‏‪-‮⁦-⁩]")
+_LEFTOVERS = re.compile(
+    r"\[\[|\]\]|\{\{|\}\}|'''|<|>|==|[\u200b-\u200f\u202a-\u202e\u2060\u2066-\u2069\ufeff]"
+)
 
 
 def test_has_the_whole_guide(entries: list[dict]) -> None:
@@ -25,7 +27,10 @@ def test_no_markup_or_hidden_marks_are_left(entries: list[dict]) -> None:
         for field in ("name", "text", "see", *range(len(entry["other_names"]))):
             value = entry["other_names"][field] if isinstance(field, int) else entry[field]
             if value and _LEFTOVERS.search(value):
-                raise AssertionError(f"{entry['heading']}: {field} has markup: {value[:200]}")
+                found = _LEFTOVERS.search(value)
+                assert found
+                around = ascii(value[max(0, found.start() - 20) : found.end() + 20])
+                raise AssertionError(f"{entry['heading']}: {field} has markup: {around}")
 
 
 def test_years_are_plausible(entries: list[dict]) -> None:

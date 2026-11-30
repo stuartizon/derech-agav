@@ -15,7 +15,7 @@ from derech_agav_pipeline.guide.parse import (
 )
 
 # Hidden right-to-left and left-to-right marks, as pasted in from the PDF.
-RLE, PDF, LRE, RLM = "‫", "‬", "‪", "‏"
+RLE, PDF, LRE, RLM = "\u202b", "\u202c", "\u202a", "\u200f"
 
 
 class TestCleanWikitext:

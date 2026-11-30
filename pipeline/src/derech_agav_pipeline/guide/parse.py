@@ -10,8 +10,9 @@ import re
 from dataclasses import dataclass, field
 
 # Invisible marks that set the direction of text: left-to-right and right-to-left marks,
-# embeddings, overrides and isolates. The PDF copy is full of them.
-_DIRECTION_MARKS = re.compile("[‎‏‪-‮⁦-⁩]")
+# embeddings, overrides and isolates. The PDF copy is full of them. Zero-width spaces,
+# joiners and byte order marks go too.
+_DIRECTION_MARKS = re.compile("[\u200b-\u200f\u202a-\u202e\u2060\u2066-\u2069\ufeff]")
 
 # Templates whose content is a note for Wikisource's editors or readers, not the guide's text.
 _DROPPED_TEMPLATES = frozenset({"הערה", "עוגן", "להשלים", "רשיון CC by", "Webarchive", "כ"})
@@ -50,7 +51,7 @@ STREET_TYPES = frozenset(
 
 _LINE_BREAK = re.compile(r"\{\{\s*ש\s*\}\}")
 # A heading at the start of a line. A few have their text straight after them on the line.
-_HEADING = re.compile(r"^[ \t]*==([^=\n][^\n]*?)==", re.MULTILINE)
+_HEADING = re.compile(r"^[^\S\n]*==([^=\n][^\n]*?)==", re.MULTILINE)
 # A heading that points to another entry: "Name – see [[...|Other]]".
 _SEE = re.compile(r"\s*[-–—]*\s*\bראו\b\s*")
 # A span of years, written either way round once the direction marks are gone.
