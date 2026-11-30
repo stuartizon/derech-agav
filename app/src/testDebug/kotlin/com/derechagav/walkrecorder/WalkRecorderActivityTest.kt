@@ -86,14 +86,34 @@ class WalkRecorderActivityTest {
     }
 
     @Test
+    fun `shows each walk's points as they grow`() {
+        val file = Walks(activity).dir.resolve("walk-20261129-170000.gpx")
+        val track = GpxTrackFile.create(file, name = "walk")
+        showScreenAgain()
+        composeRule.onNodeWithText("0 points", substring = true).assertExists()
+
+        track.add(TrackPoint(timeMillis = 1_795_964_400_000, latitude = 32.0779581, longitude = 34.7741264))
+        track.add(TrackPoint(timeMillis = 1_795_964_401_000, latitude = 32.0780000, longitude = 34.7741000))
+        track.close()
+        showScreenAgain()
+
+        composeRule.onNodeWithText("2 points · 0 min 1 s", substring = true).assertExists()
+    }
+
+    /** The list is read when the screen comes back, as it would be after a recording. */
+    private fun showScreenAgain() {
+        composeRule.activityRule.scenario.moveToState(Lifecycle.State.STARTED)
+        composeRule.activityRule.scenario.moveToState(Lifecycle.State.RESUMED)
+        composeRule.waitForIdle()
+    }
+
+    @Test
     fun `shares a walk's GPX file through the share sheet`() {
         val walk = Walks(activity).dir.resolve("walk-20261129-170000.gpx").apply {
             parentFile!!.mkdirs()
             writeText("<gpx/>")
         }
-        // The list is read when the screen comes back, as it would be after a recording.
-        composeRule.activityRule.scenario.moveToState(Lifecycle.State.STARTED)
-        composeRule.activityRule.scenario.moveToState(Lifecycle.State.RESUMED)
+        showScreenAgain()
 
         composeRule.onNodeWithText("Share").performClick()
 

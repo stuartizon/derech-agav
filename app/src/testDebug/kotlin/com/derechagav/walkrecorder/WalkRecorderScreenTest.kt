@@ -25,7 +25,7 @@ class WalkRecorderScreenTest {
     private var stopped = false
     private var shared: File? = null
 
-    private fun show(recording: Boolean = false, walks: List<File> = emptyList(), needsPreciseLocation: Boolean = false) {
+    private fun show(recording: Boolean = false, walks: List<WalkSummary> = emptyList(), needsPreciseLocation: Boolean = false) {
         composeRule.setContent {
             WalkRecorderScreen(
                 recording = recording,
@@ -68,14 +68,19 @@ class WalkRecorderScreenTest {
 
     @Test
     fun `lists saved walks and shares one`() {
-        val walks = listOf(File("walk-20261129-170500.gpx"), File("walk-20261129-160000.gpx"))
+        val walks = listOf(
+            WalkSummary(File("walk-20261129-170500.gpx"), points = 754, durationMillis = 754_000, sizeBytes = 120_000),
+            WalkSummary(File("walk-20261129-160000.gpx"), points = 1, durationMillis = 0, sizeBytes = 600),
+        )
         show(walks = walks)
 
         composeRule.onNodeWithText("walk-20261129-170500.gpx").assertExists()
+        composeRule.onNodeWithText("754 points · 12 min 34 s · 118 KB").assertExists()
         composeRule.onNodeWithText("walk-20261129-160000.gpx").assertExists()
+        composeRule.onNodeWithText("1 point · 0 min 0 s · 1 KB").assertExists()
         composeRule.onAllNodesWithText("Share")[1].performClick()
 
-        assertEquals(walks[1], shared)
+        assertEquals(walks[1].file, shared)
     }
 
     @Test
