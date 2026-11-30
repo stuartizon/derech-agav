@@ -28,6 +28,17 @@ To try a pull request before it merges, open the **App** workflow run from its c
 
 These run Gradle in `app/`, so `./gradlew` works there too.
 
+### Recording a test walk
+
+Debug builds have a second launcher icon, **Walk recorder**, for recording real walks as GPS tracks to test street detection against ([ADR 0021](docs/adr/0021-record-test-walks-as-gpx-in-debug-builds.md)). Release builds don't include it.
+
+1. Open **Walk recorder** and tap **Start recording**. The first time, allow precise location and notifications.
+2. Lock the phone and walk. A "Recording a walk" notification stays up, with a GPS fix saved every second.
+3. Tap **Stop** on the notification, or **Stop recording** in the recorder.
+4. Tap **Share** next to the walk to send its GPX file to Drive, Gmail, Quick Share or similar. Drop it on [gpx.studio](https://gpx.studio) to check it on a map.
+
+Walks stay in the app's private storage until shared, and go if the app is uninstalled or its storage cleared.
+
 ## Developer commands
 
 `./go` at the root of the repo is a small bash script of shortcuts for everything: run it with no arguments to list them. The pipeline runs in Docker, so it needs [Docker](https://docs.docker.com/get-docker/); see [pipeline/README.md](pipeline/README.md). CI runs the same commands.
