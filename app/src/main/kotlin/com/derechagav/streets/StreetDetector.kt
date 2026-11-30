@@ -90,8 +90,8 @@ class StreetDetector(private val streets: List<Street>) {
 
         /**
          * How far, in metres, a new street must keep winning before it becomes current. Tuned on
-         * one walk, where 8 m already flipped to a cross street; try shorter once there are more
-         * walks to replay (issue #47).
+         * one walk, where 8 m already flipped to a cross street, so it may come down once there
+         * are more walks to replay.
          */
         const val SWITCH_DISTANCE = 15.0
 
