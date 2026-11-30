@@ -69,6 +69,15 @@ _HEADING = re.compile(
 _SEE = re.compile(r"\s*[-–—]*\s*\bראו\b\s*")
 # A span of years, written either way round once the direction marks are gone.
 _YEARS = re.compile(r"(\d{3,4})\s*[-–]\s*(\d{3,4})")
+# When someone lived, as a century ("המאה ה־17", perhaps "לפנה"ס"), or the year they were born
+# or died ("נולד ב־1924"). The later pages jumble the brackets, as in "(המאה ה־(17".
+_CENTURY = re.compile(r'\(?\s*המאה ה[־–-]\s*\(?\s*\d+\s*\)?(?:\s*(?:לפנה"ס|לסה"נ|לספירה))?\s*\)?')
+_BORN_OR_DIED = re.compile(r"\(?\s*(נולד|נפטר) ב[־–-]\s*\(?\s*(\d+)\s*\)?")
+# The whole text of an entry that refers back to the one before: "see above".
+# Bracketed notes on when someone lived that the patterns above don't catch, like
+# "המאה הראשונה לפנה"ס" or "נולד במאה ה־3, נפטר במאה ה־4".
+_LIFETIME_NOTE = re.compile(r"המאה ה|במאה ה|נולד ב|נפטר ב")
+_SEE_ABOVE = re.compile(r"רא[וה] לעיל\.?")
 # Bracketed text, which may have lost its closing bracket at the end of the heading.
 _BRACKETS = re.compile(r"\[([^\[\]]*)(?:\]|$)")
 # A word with a closing bracket but no opening one, as in "(1950-1870שדרות]".
@@ -161,6 +170,16 @@ def parse_heading(wikitext: str) -> Heading:
     if years:
         born, died = sorted((int(years.group(1)), int(years.group(2))))
         text = _YEARS.sub(" ", text)
+    text = _CENTURY.sub(" ", text)
+    # A short number is a day of the month, not a year.
+    for match in _BORN_OR_DIED.finditer(text):
+        if int(match.group(2)) < 100:
+            continue
+        if match.group(1) == "נולד":
+            born = born or int(match.group(2))
+        else:
+            died = died or int(match.group(2))
+    text = _BORN_OR_DIED.sub(" ", text)
 
     other_names: list[str] = []
     street_type = None
@@ -170,7 +189,7 @@ def parse_heading(wikitext: str) -> Heading:
         content = match.group(1).strip()
         if content in STREET_TYPES:
             street_type = content
-        elif content:
+        elif content and not _LIFETIME_NOTE.search(content):
             other_names.append(content)
         return " "
 
@@ -200,6 +219,10 @@ def parse_page(wikitext: str, letter: str, revision: int) -> list[Entry]:
         heading = parse_heading(heading_text)
         text = clean_wikitext(body)
         see = heading.see
+        if _SEE_ABOVE.fullmatch(text) and entries:
+            # "See above": told under the last entry with text, often the street an alley
+            # is named with.
+            text, see = "", next((e.name for e in reversed(entries) if e.text), None)
         if not text and not see:
             # A heading with no text is a stray copy of an entry on the page, or an alley
             # or square whose story is told under the street it's named with.

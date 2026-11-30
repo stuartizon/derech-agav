@@ -193,6 +193,9 @@ class TestParseHeading:
         assert (heading.name, heading.other_names) == ("רבי עקיבא", ["בן יוסף"])
         assert parse_heading("שרירא גאון (המאה ה־10)").other_names == []
 
+    def test_leaves_out_other_notes_on_when_someone_lived(self) -> None:
+        assert parse_heading('מרים החשמונאית (המאה הראשונה לפנה"ס)').other_names == []
+
     def test_reads_the_year_someone_was_born_or_died(self) -> None:
         born = parse_heading("קוץ', אד (נולד ב־(1924")
         assert (born.name, born.other_names, born.born, born.died) == ("קוץ', אד", [], 1924, None)
