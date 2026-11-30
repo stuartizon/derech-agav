@@ -185,6 +185,16 @@ class TestParsePage:
             ("נחלת בנימין", "על שם שכונה."),
         ]
 
+    def test_reads_a_heading_after_an_anchor(self) -> None:
+        page = (
+            "== נחליאל ==\nשכונה ליד חדרה*.\n\n{{עוגן|נחלת בנימין}}==נחלת בנימין== על שם שכונה.\n"
+        )
+        entries = parse_page(page, letter="נ", revision=707920)
+        assert [(e.name, e.text) for e in entries] == [
+            ("נחליאל", "שכונה ליד חדרה*."),
+            ("נחלת בנימין", "על שם שכונה."),
+        ]
+
     def test_leaves_out_an_empty_copy_of_a_heading(self) -> None:
         page = '== החרמון ==\nהר בצפון.\n\n== הט"ז ==\nספר.\n\n== החרמון ==\n\n'
         entries = parse_page(page, letter="ה", revision=900011)

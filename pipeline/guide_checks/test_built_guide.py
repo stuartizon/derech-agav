@@ -23,14 +23,14 @@ def test_every_entry_but_a_pointer_has_text(entries: list[dict]) -> None:
 
 
 def test_no_markup_or_hidden_marks_are_left(entries: list[dict]) -> None:
+    leftovers = []
     for entry in entries:
-        for field in ("name", "text", "see", *range(len(entry["other_names"]))):
-            value = entry["other_names"][field] if isinstance(field, int) else entry[field]
-            if value and _LEFTOVERS.search(value):
-                found = _LEFTOVERS.search(value)
-                assert found
+        values = [entry["name"], entry["text"], entry["see"] or "", *entry["other_names"]]
+        for value in values:
+            if found := _LEFTOVERS.search(value):
                 around = ascii(value[max(0, found.start() - 20) : found.end() + 20])
-                raise AssertionError(f"{entry['heading']}: {field} has markup: {around}")
+                leftovers.append(f"{entry['heading']}: {around}")
+    assert leftovers == []
 
 
 def test_years_are_plausible(entries: list[dict]) -> None:

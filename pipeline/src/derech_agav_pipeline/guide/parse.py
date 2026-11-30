@@ -52,8 +52,9 @@ STREET_TYPES = frozenset(
 # Line breaks other than a newline, like Unicode's line separator.
 _NEWLINES = re.compile("\r\n|[\r\v\f\x1c-\x1e\x85\u2028\u2029]")
 _LINE_BREAK = re.compile(r"\{\{\s*ש\s*\}\}")
-# A heading at the start of a line. A few have their text straight after them on the line.
-_HEADING = re.compile(r"^[^\S\n]*==([^=\n][^\n]*?)==", re.MULTILINE)
+# A heading at the start of a line, perhaps after an anchor template like {{עוגן|...}}.
+# A few have their text straight after them on the line.
+_HEADING = re.compile(r"^(?:[^\S\n]|\{\{[^{}\n]*\}\})*==([^=\n][^\n]*?)==", re.MULTILINE)
 # A heading that points to another entry: "Name – see [[...|Other]]".
 _SEE = re.compile(r"\s*[-–—]*\s*\bראו\b\s*")
 # A span of years, written either way round once the direction marks are gone.
