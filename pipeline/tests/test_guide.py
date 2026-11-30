@@ -176,6 +176,15 @@ class TestParsePage:
             ("נחלת בנימין", "על שם שכונה בתל־אביב."),
         ]
 
+    def test_reads_a_heading_after_an_unusual_line_break(self) -> None:
+        # Unicode's line separator, which some text pasted from a PDF has instead of a newline.
+        page = "== נחליאל ==\nשכונה ליד חדרה*.\u2028\u2028==נחלת בנימין==\r\nעל שם שכונה.\n"
+        entries = parse_page(page, letter="נ", revision=707920)
+        assert [(e.name, e.text) for e in entries] == [
+            ("נחליאל", "שכונה ליד חדרה*."),
+            ("נחלת בנימין", "על שם שכונה."),
+        ]
+
     def test_leaves_out_an_empty_copy_of_a_heading(self) -> None:
         page = '== החרמון ==\nהר בצפון.\n\n== הט"ז ==\nספר.\n\n== החרמון ==\n\n'
         entries = parse_page(page, letter="ה", revision=900011)
