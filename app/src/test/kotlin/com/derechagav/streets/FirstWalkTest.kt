@@ -10,24 +10,26 @@ import javax.xml.parsers.DocumentBuilderFactory
 
 /**
  * Replays the first real walk, recorded on a Samsung S24 on 30 November 2026: west along Nordau,
- * south down Dizengoff and west along Ben Gurion. The fixes are a median 6 m from the middle of
- * the street, and a plain nearest-street match flips to the cross street at every junction.
+ * south down Dizengoff, west along Ben Gurion, two minutes waiting at the corner of Ben Yehuda,
+ * a little way north up Ben Yehuda and west along Lassalle to Ulpan Gordon. The fixes are a
+ * median 6 m from the middle of the street, and a plain nearest-street match flips to the cross
+ * street at every junction.
  *
- * The track is trimmed so it doesn't show where the walk began or ended. The street shapes are
- * the ones from streets.geojson near the walk.
+ * The track is trimmed so it doesn't show where the walk began. The street shapes are the ones
+ * from streets.geojson near the walk.
  */
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [34])
 class FirstWalkTest {
 
     @Test
-    fun `finds Nordau, Dizengoff and Ben Gurion with no other streets in between`() {
+    fun `finds each street walked with no other streets in between`() {
         val detector = StreetDetector(StreetShapes.fromGeoJson(resource("around-first-walk.geojson")))
 
         val streets = readGpx(resource("first-walk.gpx")).mapNotNull { detector.update(it)?.nameEn }
 
         assertEquals(
-            listOf("Nordau Avenue", "Dizengoff", "Sderot David Ben Gurion"),
+            listOf("Nordau Avenue", "Dizengoff", "Sderot David Ben Gurion", "Ben Yehuda", "Lassalle"),
             streets.dedupe(),
         )
     }
