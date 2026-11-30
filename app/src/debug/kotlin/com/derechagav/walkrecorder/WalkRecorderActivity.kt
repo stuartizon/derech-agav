@@ -115,7 +115,9 @@ class WalkRecorderActivity : ComponentActivity() {
     private fun share(walk: File) {
         val uri = FileProvider.getUriForFile(this, "$packageName.walks", walk)
         val send = Intent(Intent.ACTION_SEND)
-            .setType("application/gpx+xml")
+            // GPX is XML. Its own type, application/gpx+xml, hides the many apps that take only
+            // general types, so share it as XML; the .gpx name still tells map apps what it is.
+            .setType("text/xml")
             .putExtra(Intent.EXTRA_STREAM, uri)
             .putExtra(Intent.EXTRA_SUBJECT, walk.name)
             .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
