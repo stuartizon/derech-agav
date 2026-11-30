@@ -35,8 +35,8 @@ def test_no_markup_or_hidden_marks_are_left(entries: list[dict]) -> None:
 
 def test_years_are_plausible(entries: list[dict]) -> None:
     for entry in entries:
-        if entry["born"] is not None:
-            assert 0 < entry["born"] < entry["died"] <= 2026, entry["name"]
+        born, died = entry["born"] or 1, entry["died"] or 2026
+        assert 0 < born < died <= 2026, entry["name"]
 
 
 def test_well_known_entries(entries: list[dict]) -> None:
@@ -72,3 +72,13 @@ def test_text_is_tidy(entries: list[dict]) -> None:
                 found.append(f"{entry['name']}: {start}–{end}")
     # A few are too jumbled to fix by rule, like "תשל"ז ,1977־חתן".
     assert len(found) <= 5, "\n".join(found)
+
+
+def test_see_above_entries_are_pointers(entries: list[dict]) -> None:
+    assert [e["name"] for e in entries if re.fullmatch(r"רא[וה] לעיל\.?", e["text"])] == []
+
+
+def test_names_leave_out_when_people_lived(entries: list[dict]) -> None:
+    when = re.compile(r"המאה ה|נולד ב|נפטר ב")
+    names = [n for e in entries for n in [e["name"], *e["other_names"]] if when.search(n)]
+    assert names == []
