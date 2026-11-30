@@ -78,6 +78,11 @@ class TestTranslateGuide:
         with pytest.raises(ValueError, match="אלנבי"):
             translate_guide(guide, tmp_path / "en.json", FakeTranslator(), names=["אלנבי"])
 
+    def test_says_when_a_name_only_points_to_another_entry(self, tmp_path: Path) -> None:
+        guide = write_guide(tmp_path / "he.json", [NORDAU, POINTER])
+        with pytest.raises(ValueError, match='נורדאו only points to נורדאו, מקס, ד"ר'):
+            translate_guide(guide, tmp_path / "en.json", FakeTranslator(), names=["נורדאו"])
+
     def test_skips_entries_already_translated(self, tmp_path: Path) -> None:
         guide = write_guide(tmp_path / "he.json", [NORDAU, LASSALLE])
         out = tmp_path / "en.json"
