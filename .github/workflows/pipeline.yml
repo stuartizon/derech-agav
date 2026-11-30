@@ -1,7 +1,6 @@
 name: Pipeline
 
-# check: lint, type check and test the pipeline on a small fixture map, and check the
-# committed street guide, on every change.
+# check: lint, type check and test the pipeline on a small fixture map, on every change.
 # publish-map: build the real map and street shapes from OpenStreetMap, check them and publish
 # them as a release, when either build changes on main, or when run by hand from the Actions
 # tab on any branch.

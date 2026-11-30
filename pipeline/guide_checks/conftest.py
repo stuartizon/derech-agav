@@ -3,8 +3,7 @@ from pathlib import Path
 
 import pytest
 
-# `./go build-guide` fetches and parses the real guide here. It's committed, so these checks
-# run with the tests on every change.
+# `./go build-guide` fetches and parses the real guide here, then runs these checks on it.
 BUILT_GUIDE = Path(__file__).parents[1] / "sources/guide.json"
 
 
