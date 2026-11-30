@@ -94,6 +94,18 @@ class TestCleanWikitext:
     def test_moves_punctuation_from_before_a_number_to_after_it(self) -> None:
         assert clean_wikitext("בתפקידו עד .1925כונה") == "בתפקידו עד 1925. כונה"
 
+    def test_moves_punctuation_from_before_a_number_at_the_end_of_a_sentence(self) -> None:
+        text = "בכתבי עת מאז .1878 מתח ביקורת, וב־ .1918 ערבים תקפו. ונרצחו במאי .1921"
+        assert clean_wikitext(text) == (
+            "בכתבי עת מאז 1878. מתח ביקורת, וב־1918. ערבים תקפו. ונרצחו במאי 1921."
+        )
+
+    def test_moves_a_comma_from_before_a_large_number(self) -> None:
+        assert clean_wikitext("נוספו עוד כ– ,10,000 בהם") == "נוספו עוד כ–10,000, בהם"
+
+    def test_drops_an_aside_about_wikipedia_without_a_link(self) -> None:
+        assert clean_wikitext("בספר זהב (על ספר זהב בויקיפדיה) בירושלים.") == "בספר זהב בירושלים."
+
     def test_separates_a_number_from_the_word_after_it(self) -> None:
         assert clean_wikitext("לפני כן ( 30שנה") == "לפני כן ( 30 שנה"
 
