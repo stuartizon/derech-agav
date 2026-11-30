@@ -23,6 +23,9 @@ usage() {
     echo
     echo "Street guide, from Wikisource, in Docker:"
     echo "  fetch-street-guide   Fetch and parse the municipal street guide into pipeline/sources/street-guide.json, and check it"
+    echo "  translate-street-guide [NAME...]"
+    echo "                       Translate the guide's entries, or only the named ones, into pipeline/sources/street-guide.en.json"
+    echo "                       with Claude (needs ANTHROPIC_API_KEY; costs money, and skips entries already translated)"
     echo
     echo "App, with Gradle:"
     echo "  app-build            Build the debug APK"
@@ -114,6 +117,10 @@ case "$command" in
     fetch-street-guide)
         pipeline uv run --locked fetch-street-guide sources/street-guide.json
         pipeline uv run --locked pytest street_guide_checks
+        ;;
+    translate-street-guide)
+        shift
+        pipeline uv run --locked translate-street-guide sources/street-guide.json sources/street-guide.en.json "$@"
         ;;
     validate-style)
         npx --yes --package @maplibre/maplibre-gl-style-spec@26.5.1 gl-style-validate map-style/style.json

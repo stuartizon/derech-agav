@@ -7,6 +7,9 @@ services:
     volumes:
       - .:/repo
     working_dir: /repo/pipeline
+    # For translating the street guide with Claude; passed through from your shell when set.
+    environment:
+      - ANTHROPIC_API_KEY
 
   # Planetiler builds the map's vector tiles. To upgrade, change the version and its digest.
   planetiler:
