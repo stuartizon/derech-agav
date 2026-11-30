@@ -6,7 +6,7 @@ The samples are hand-made, but copied in style from the real pages, hidden marks
 import json
 from pathlib import Path
 
-from derech_agav_pipeline.guide.fetch import REVISIONS, fetch_guide
+from derech_agav_pipeline.guide.fetch import LETTERS, fetch_guide
 from derech_agav_pipeline.guide.parse import (
     Entry,
     clean_wikitext,
@@ -234,45 +234,53 @@ class TestParsePage:
 
 
 class FakeWikisource:
-    """Answers the MediaWiki API's query for page revisions, from a dict of wiki text."""
+    """Answers the MediaWiki API's query for pages' latest revisions, from their wiki text."""
 
-    def __init__(self, pages: dict[int, str]) -> None:
+    def __init__(self, pages: dict[str, tuple[int, str]]) -> None:
         self.pages = pages
         self.urls: list[str] = []
 
     def __call__(self, url: str) -> dict:
         self.urls.append(url)
+        # Like the real API, the pages don't come back in the order they were asked for.
         return {
             "query": {
                 "pages": [
-                    {"revisions": [{"revid": revid, "slots": {"main": {"content": text}}}]}
-                    for revid, text in self.pages.items()
+                    {
+                        "title": title,
+                        "revisions": [{"revid": revid, "slots": {"main": {"content": text}}}],
+                    }
+                    for title, (revid, text) in sorted(self.pages.items())
                 ]
             }
         }
 
 
 class TestFetchGuide:
-    def test_pins_a_revision_for_every_letter(self) -> None:
-        assert list(REVISIONS) == list("אבגדהוזחטיכלמנסעפצקרשת")
+    def test_has_a_page_for_every_letter(self) -> None:
+        assert LETTERS == list("אבגדהוזחטיכלמנסעפצקרשת")
 
-    def test_writes_every_entry_from_the_pinned_revisions(self, tmp_path: Path) -> None:
-        revisions = {"ת": 707410, "ש": 1067759}
-        wikisource = FakeWikisource({707410: PAGE, 1067759: "== שקד ==\nעץ."})
+    def test_writes_every_entry_from_the_latest_revisions(self, tmp_path: Path) -> None:
+        wikisource = FakeWikisource(
+            {
+                "מדריך רחובות תל אביב יפו/ת": (707410, PAGE),
+                "מדריך רחובות תל אביב יפו/ש": (1067759, "== שקד ==\nעץ."),
+            }
+        )
         out = tmp_path / "guide.json"
 
-        fetch_guide(out, revisions=revisions, get_json=wikisource)
+        fetch_guide(out, letters=["ש", "ת"], get_json=wikisource)
 
         assert len(wikisource.urls) == 1
-        assert "revids=707410%7C1067759" in wikisource.urls[0]
+        assert "revids" not in wikisource.urls[0]
         guide = json.loads(out.read_text())
         assert [(e["letter"], e["name"]) for e in guide["entries"]] == [
+            ("ש", "שקד"),
             ("ת", "תבין, אלי"),
             ("ת", "תובל"),
             ("ת", "נופך, יצחק"),
-            ("ש", "שקד"),
         ]
-        assert guide["entries"][3] == {
+        assert guide["entries"][0] == {
             "heading": "שקד",
             "name": "שקד",
             "other_names": [],
