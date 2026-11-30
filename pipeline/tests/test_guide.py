@@ -165,6 +165,28 @@ class TestParsePage:
             revision=707410,
         )
 
+    def test_reads_a_heading_with_text_after_it_on_the_same_line(self) -> None:
+        page = "== נחליאל ==\nשכונה ליד חדרה*.\n\n==נחלת בנימין== על שם שכונה בתל־אביב.\n"
+        entries = parse_page(page, letter="נ", revision=707920)
+        assert [(e.name, e.text) for e in entries] == [
+            ("נחליאל", "שכונה ליד חדרה*."),
+            ("נחלת בנימין", "על שם שכונה בתל־אביב."),
+        ]
+
+    def test_leaves_out_an_empty_copy_of_a_heading(self) -> None:
+        page = '== החרמון ==\nהר בצפון.\n\n== הט"ז ==\nספר.\n\n== החרמון ==\n\n'
+        entries = parse_page(page, letter="ה", revision=900011)
+        assert [e.name for e in entries] == ["החרמון", 'הט"ז']
+
+    def test_an_empty_alley_points_to_its_street(self) -> None:
+        page = "== שמעון בר יוחאי ==\nתנא.\n\n== שמעון בר יוחאי [סמטה] ==\n\n"
+        alley = parse_page(page, letter="ש", revision=1067759)[1]
+        assert (alley.name, alley.street_type, alley.see) == (
+            "שמעון בר יוחאי",
+            "סמטה",
+            "שמעון בר יוחאי",
+        )
+
     def test_a_pointer_has_no_text(self) -> None:
         pointer = parse_page(PAGE, letter="ת", revision=707410)[2]
         assert pointer.see == "השופט נופך"
