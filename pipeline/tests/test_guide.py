@@ -258,7 +258,7 @@ class FakeWikisource:
 
 class TestFetchGuide:
     def test_has_a_page_for_every_letter(self) -> None:
-        assert LETTERS == list("אבגדהוזחטיכלמנסעפצקרשת")
+        assert list("אבגדהוזחטיכלמנסעפצקרשת") == LETTERS
 
     def test_writes_every_entry_from_the_latest_revisions(self, tmp_path: Path) -> None:
         wikisource = FakeWikisource(

@@ -42,13 +42,13 @@ The file isn't committed. The **publish-map** job builds and checks it too, and 
 
 ## The street guide
 
-`build-guide` fetches the Tel Aviv-Yafo Municipality's street guide (*מדריך הרחובות*) from its Hebrew [Wikisource copy](https://he.wikisource.org/wiki/מדריך_רחובות_תל_אביב_יפו) and parses it into `sources/guide.json`, the text the stories start from ([ADR 0018](../docs/adr/0018-content-sources-and-credits.md)). The guide is a 2005 book that rarely changes, so the parsed file is committed: later steps and reviews work from it, and CI doesn't need Wikisource. Run this by hand when you change the parser or a pin, and commit the result:
+`build-guide` fetches the Tel Aviv-Yafo Municipality's street guide (*מדריך הרחובות*) from its Hebrew [Wikisource copy](https://he.wikisource.org/wiki/מדריך_רחובות_תל_אביב_יפו) and parses it into `sources/guide.json`, the text the stories start from ([ADR 0018](../docs/adr/0018-content-sources-and-credits.md)). The guide is a 2005 book that rarely changes, so the parsed file is committed: later steps and reviews work from it, and CI doesn't need Wikisource. Run this by hand when you change the parser, or to take in Wikisource's edits, and commit the result:
 
 ```sh
 ./go build-guide         # rewrites pipeline/sources/guide.json and checks it
 ```
 
-The guide has one Wikisource page per letter. `src/derech_agav_pipeline/guide/fetch.py` pins each page to a revision, so the text only changes when you bump a pin: to take in Wikisource's edits, look at the page's history, compare the revisions, update the number, and commit the rebuilt file in a pull request, so its diff shows what changed. The fetch asks the MediaWiki API for those revisions' wiki text in one request.
+The guide has one Wikisource page per letter, and `src/derech_agav_pipeline/guide/fetch.py` asks the MediaWiki API for the latest revision of each in one request. Every entry records the `revision` it came from, so if a rebuild picks up an edit on Wikisource, the diff of `guide.json` shows it.
 
 Each entry is one heading in the guide, with:
 

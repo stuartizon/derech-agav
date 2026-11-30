@@ -1,4 +1,4 @@
-"""Fetch the street guide from Wikisource at pinned revisions, and write it as JSON."""
+"""Fetch the street guide's latest revisions from Wikisource, and write it as JSON."""
 
 import json
 import urllib.parse
@@ -9,32 +9,9 @@ from pathlib import Path
 
 from .parse import parse_page
 
-# The guide's page for each letter, pinned to a revision so the text only changes when we
-# bump a pin on purpose. To see what changed, compare revisions on the page's history tab.
-REVISIONS = {
-    "א": 2850621,
-    "ב": 2816652,
-    "ג": 2830454,
-    "ד": 1443474,
-    "ה": 900011,
-    "ו": 677739,
-    "ז": 677740,
-    "ח": 862592,
-    "ט": 912609,
-    "י": 931921,
-    "כ": 678779,
-    "ל": 2899164,
-    "מ": 906373,
-    "נ": 707920,
-    "ס": 2850631,
-    "ע": 927455,
-    "פ": 685712,
-    "צ": 685752,
-    "ק": 884571,
-    "ר": 708399,
-    "ש": 1067759,
-    "ת": 707410,
-}
+# The guide has one Wikisource page per letter, named like "מדריך רחובות תל אביב יפו/א".
+LETTERS = list("אבגדהוזחטיכלמנסעפצקרשת")
+TITLE = "מדריך רחובות תל אביב יפו"
 
 API = "https://he.wikisource.org/w/api.php"
 SOURCE = "https://he.wikisource.org/wiki/מדריך_רחובות_תל_אביב_יפו"
@@ -49,34 +26,39 @@ type GetJson = Callable[[str], dict]
 
 def fetch_guide(
     out_path: Path,
-    revisions: dict[str, int] = REVISIONS,
+    letters: list[str] = LETTERS,
     get_json: GetJson | None = None,
 ) -> list[dict]:
-    """Fetch the pinned revision of each letter's page, parse them and write the entries."""
+    """Fetch the latest revision of each letter's page, parse them and write the entries.
+
+    Each entry records the revision it came from, so a rebuild that picks up an edit on
+    Wikisource shows up in the diff of the file.
+    """
     get_json = get_json or _get_json
     query = {
         "action": "query",
         "prop": "revisions",
-        "revids": "|".join(str(r) for r in revisions.values()),
+        "titles": "|".join(f"{TITLE}/{letter}" for letter in letters),
         "rvprop": "ids|content",
         "rvslots": "main",
         "format": "json",
         "formatversion": "2",
     }
     response = get_json(f"{API}?{urllib.parse.urlencode(query)}")
-    texts = {
-        revision["revid"]: revision["slots"]["main"]["content"]
+    pages = {
+        page["title"]: page["revisions"][0]
         for page in response["query"]["pages"]
-        for revision in page.get("revisions", [])
+        if page.get("revisions")
     }
-    missing = [letter for letter, revision in revisions.items() if revision not in texts]
+    missing = [letter for letter in letters if f"{TITLE}/{letter}" not in pages]
     if missing:
-        raise ValueError(f"Wikisource didn't return the pinned pages for {', '.join(missing)}")
+        raise ValueError(f"Wikisource didn't return the pages for {', '.join(missing)}")
 
     entries = [
         asdict(entry)
-        for letter, revision in revisions.items()
-        for entry in parse_page(texts[revision], letter, revision)
+        for letter in letters
+        for revision in [pages[f"{TITLE}/{letter}"]]
+        for entry in parse_page(revision["slots"]["main"]["content"], letter, revision["revid"])
     ]
     out_path.parent.mkdir(parents=True, exist_ok=True)
     guide = {"source": SOURCE, "credit": CREDIT, "entries": entries}
