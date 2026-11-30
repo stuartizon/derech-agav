@@ -184,6 +184,21 @@ class TestParseHeading:
         assert heading.name == "לאה ודוד"
         assert heading.other_names == ["איזמוז'יק"]
 
+    def test_leaves_the_century_out_of_the_name(self) -> None:
+        heading = parse_heading(f"{RLE}{RLE}שבזי{LRE} ,{PDF}שלום (המאה ה־{LRE}(17{PDF}{PDF}")
+        assert (heading.name, heading.other_names) == ("שבזי, שלום", [])
+
+    def test_leaves_out_a_century_in_brackets(self) -> None:
+        heading = parse_heading("רבי עקיבא [בן יוסף] (המאה ה־(2")
+        assert (heading.name, heading.other_names) == ("רבי עקיבא", ["בן יוסף"])
+        assert parse_heading("שרירא גאון (המאה ה־10)").other_names == []
+
+    def test_reads_the_year_someone_was_born_or_died(self) -> None:
+        born = parse_heading("קוץ', אד (נולד ב־(1924")
+        assert (born.name, born.other_names, born.born, born.died) == ("קוץ', אד", [], 1924, None)
+        died = parse_heading("פרלוק, משה (נפטר ב־(1980")
+        assert (died.name, died.born, died.died) == ("פרלוק, משה", None, 1980)
+
     def test_a_pointer_to_another_entry(self) -> None:
         heading = parse_heading(
             "נופך, יצחק – ראו [[מדריך רחובות תל אביב יפו/ה#השופט נופך|השופט נופך]]"
@@ -289,6 +304,14 @@ class TestParsePage:
             "סמטה",
             "שמעון בר יוחאי",
         )
+
+    def test_an_entry_that_says_see_above_points_to_the_entry_before(self) -> None:
+        page = (
+            "== נוה צדק ==\nשכונה.\n\n== נוה צדק [סמטה] ==\nראו לעיל.\n\n== הר ציון ==\nראה לעיל.\n"
+        )
+        _, alley, mountain = parse_page(page, letter="נ", revision=1)
+        assert (alley.see, alley.text, alley.street_type) == ("נוה צדק", "", "סמטה")
+        assert (mountain.see, mountain.text) == ("נוה צדק", "")
 
     def test_a_pointer_has_no_text(self) -> None:
         pointer = parse_page(PAGE, letter="ת", revision=707410)[2]
