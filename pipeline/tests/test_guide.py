@@ -54,6 +54,9 @@ class TestCleanWikitext:
         text = "התפרסם בסגנון לבושו \n  כיהודי המזרח.{{ש}}{{ש}}כתב ספרים.\n\n\nנוספים."
         assert clean_wikitext(text) == "התפרסם בסגנון לבושו כיהודי המזרח.\n\nכתב ספרים.\n\nנוספים."
 
+    def test_joins_a_line_that_breaks_after_a_hyphen_without_a_space(self) -> None:
+        assert clean_wikitext("ועלה ארצה ב־\n1905; גר ביפו") == "ועלה ארצה ב־1905; גר ביפו"
+
 
 class TestParseHeading:
     def test_a_place_or_idea(self) -> None:

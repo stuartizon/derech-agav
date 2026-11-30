@@ -1,0 +1,198 @@
+"""Parse the street guide's wiki text into entries.
+
+Each page of the guide on Wikisource is one letter, with one `== heading ==` per entry:
+a street, or the person, place or idea it's named after. Letters נ to ת were pasted in
+from the PDF without tidying, so they're full of hidden direction marks and their
+brackets and commas are jumbled, and headings are written three ways across the guide.
+"""
+
+import re
+from dataclasses import dataclass, field
+
+# Invisible marks that set the direction of text: left-to-right and right-to-left marks,
+# embeddings, overrides and isolates. The PDF copy is full of them.
+_DIRECTION_MARKS = re.compile("[‎‏‪-‮⁦-⁩]")
+
+# Templates whose content is a note for Wikisource's editors or readers, not the guide's text.
+_DROPPED_TEMPLATES = frozenset({"הערה", "עוגן", "להשלים", "רשיון CC by", "Webarchive", "כ"})
+
+# Templates for a quotation, with an optional source.
+_QUOTE_TEMPLATES = frozenset({"ציטוטון", "ציטוט"})
+
+# The innermost template, with no template inside it.
+_TEMPLATE = re.compile(r"\{\{([^{}]*)\}\}")
+# An internal link, [[target]] or [[target|label]].
+_LINK = re.compile(r"\[\[([^\[\]|]*)(?:\|([^\[\]]*))?\]\]")
+# An external link, [url] or [url label].
+_EXTERNAL_LINK = re.compile(r"\[(?:https?:)?//[^\s\]]+(?: ([^\]]*))?\]")
+_TAG = re.compile(r"<[^>]*>")
+
+# Words a heading uses in brackets to say what kind of street it is, as in "נוה צדק [סמטה]".
+STREET_TYPES = frozenset(
+    {
+        "סמטה",
+        "שדרות",
+        "שדרה",
+        "דרך",
+        "כיכר",
+        "ככר",
+        "שביל",
+        "כביש",
+        "מבוא",
+        "רציף",
+        "משעול",
+        "גן",
+        "נתיב",
+        "רחוב",
+        "טיילת",
+    }
+)
+
+_HEADING = re.compile(r"^==([^=].*?)==\s*$", re.MULTILINE)
+# A heading that points to another entry: "Name – see [[...|Other]]".
+_SEE = re.compile(r"\s*[-–—]*\s*\bראו\b\s*")
+# A span of years, written either way round once the direction marks are gone.
+_YEARS = re.compile(r"(\d{3,4})\s*[-–]\s*(\d{3,4})")
+# Bracketed text, which may have lost its closing bracket at the end of the heading.
+_BRACKETS = re.compile(r"\[([^\[\]]*)(?:\]|$)")
+# A word with a closing bracket but no opening one, as in "(1950-1870שדרות]".
+_HALF_BRACKETED = re.compile(r"([^\s\[\]()]+)\]")
+_PARENTHESES = re.compile(r"\(([^()]*)(?:\)|$)")
+_COMMAS = re.compile(r"\s*(?:,\s*)+")
+_SPACES = re.compile(r"[ \t]+")
+
+# The heading of the footnotes Wikisource adds at the end of some pages.
+_FOOTNOTES = "הערות שוליים"
+
+
+@dataclass(frozen=True)
+class Heading:
+    """What an entry's heading says: who or what it is, and the years they lived."""
+
+    name: str
+    other_names: list[str] = field(default_factory=list)
+    street_type: str | None = None
+    born: int | None = None
+    died: int | None = None
+    see: str | None = None
+
+
+@dataclass(frozen=True)
+class Entry:
+    """One entry in the guide, with the page revision it came from."""
+
+    heading: str
+    name: str
+    other_names: list[str]
+    street_type: str | None
+    born: int | None
+    died: int | None
+    see: str | None
+    text: str
+    letter: str
+    revision: int
+
+
+def clean_wikitext(wikitext: str) -> str:
+    """Turn wiki text into plain text, in paragraphs separated by blank lines."""
+    text = _DIRECTION_MARKS.sub("", wikitext)
+    text = _TAG.sub("", text)
+    text = _LINK.sub(lambda m: m.group(2) if m.group(2) is not None else m.group(1), text)
+    text = _EXTERNAL_LINK.sub(lambda m: m.group(1) or "", text)
+    # Templates can hold templates, so replace the innermost ones until none are left.
+    while True:
+        text, count = _TEMPLATE.subn(lambda m: _template(m.group(1)), text)
+        if not count:
+            break
+    text = text.replace("'''", "")
+    paragraphs = re.split(r"\n\s*\n", text)
+    lines = (_join_lines(p) for p in paragraphs)
+    return "\n\n".join(_SPACES.sub(" ", line) for line in lines if line)
+
+
+def parse_heading(wikitext: str) -> Heading:
+    """Read a heading's name, other names, street type, years, and the entry it points to."""
+    text = clean_wikitext(wikitext).replace("\n", " ")
+
+    see = None
+    parts = _SEE.split(text, maxsplit=1)
+    if len(parts) == 2:
+        text, see = parts[0], parts[1].strip(" –—-") or None
+
+    born = died = None
+    years = _YEARS.search(text)
+    if years:
+        born, died = sorted((int(years.group(1)), int(years.group(2))))
+        text = _YEARS.sub(" ", text)
+
+    other_names: list[str] = []
+    street_type = None
+
+    def bracketed(match: re.Match[str]) -> str:
+        nonlocal street_type
+        content = match.group(1).strip()
+        if content in STREET_TYPES:
+            street_type = content
+        elif content:
+            other_names.append(content)
+        return " "
+
+    text = _BRACKETS.sub(bracketed, text)
+    text = _HALF_BRACKETED.sub(bracketed, text)
+    text = _PARENTHESES.sub(bracketed, text)
+    text = re.sub(r"[\[\]()]", " ", text)
+
+    text = _COMMAS.sub(", ", text)
+    name = _SPACES.sub(" ", text).strip(" ,–—-")
+    return Heading(name, other_names, street_type, born, died, see)
+
+
+def parse_page(wikitext: str, letter: str, revision: int) -> list[Entry]:
+    """Read every entry on one letter's page, in order."""
+    parts = _HEADING.split(wikitext)
+    entries = []
+    # Text before the first heading is Wikisource's banners, so it's skipped.
+    for raw_heading, body in zip(parts[1::2], parts[2::2], strict=True):
+        heading_text = _DIRECTION_MARKS.sub("", raw_heading).strip()
+        if heading_text == _FOOTNOTES:
+            continue
+        heading = parse_heading(heading_text)
+        entries.append(
+            Entry(
+                heading=heading_text,
+                name=heading.name,
+                other_names=heading.other_names,
+                street_type=heading.street_type,
+                born=heading.born,
+                died=heading.died,
+                see=heading.see,
+                text=clean_wikitext(body),
+                letter=letter,
+                revision=revision,
+            )
+        )
+    return entries
+
+
+def _join_lines(paragraph: str) -> str:
+    # Lines break where they did in the PDF, sometimes straight after a maqaf (־), as in
+    # "ב־" then "1905", which joins up without a space.
+    lines = [line.strip() for line in paragraph.splitlines() if line.strip()]
+    return "".join(
+        line if i == 0 or lines[i - 1].endswith("־") else f" {line}" for i, line in enumerate(lines)
+    )
+
+
+def _template(content: str) -> str:
+    name, *args = content.split("|")
+    name = name.strip()
+    positional = [arg.strip() for arg in args if "=" not in arg]
+    if name == "ש":
+        return "\n\n"
+    if name in _DROPPED_TEMPLATES:
+        return ""
+    if name in _QUOTE_TEMPLATES and positional:
+        quote = f'"{positional[0]}"'
+        return f"{quote} ({positional[1]})" if len(positional) > 1 and positional[1] else quote
+    # Formatting templates, like {{הק|text}} or {{מח|link|shown}}, show their last argument.
+    return positional[-1] if positional else ""
