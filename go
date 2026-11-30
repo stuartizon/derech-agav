@@ -9,27 +9,25 @@ usage() {
     echo "Usage: ./go <command> [arguments]"
     echo
     echo "Pipeline, in Docker:"
-    echo "  check            Lint, check formatting, type check and test, as CI does"
-    echo "  lint             Lint and check formatting"
-    echo "  format           Format the code"
-    echo "  typecheck        Type check"
-    echo "  test [args]      Build the test map, then run the tests (arguments go to pytest)"
+    echo "  check                Lint, check formatting, type check and test, as CI does"
+    echo "  lint                 Lint and check formatting"
+    echo "  format               Format the code"
+    echo "  typecheck            Type check"
+    echo "  test [args]          Build the test map, then run the tests (arguments go to pytest)"
     echo
-    echo "Map, in Docker:"
-    echo "  download-osm     Download the latest OpenStreetMap extract for Israel"
-    echo "  build-map        Build pipeline/out/tel-aviv.pmtiles from that extract, and check it"
-    echo "  validate-style   Check map-style/style.json against the MapLibre style spec (needs Node)"
+    echo "Map and street shapes, from OpenStreetMap, in Docker:"
+    echo "  download-osm         Download the latest OpenStreetMap extract for Israel"
+    echo "  build-map            Build pipeline/out/tel-aviv.pmtiles from that extract, and check it"
+    echo "  build-street-shapes  Build the street shapes, pipeline/out/streets.geojson, from that extract, and check them"
+    echo "  validate-style       Check map-style/style.json against the MapLibre style spec (needs Node)"
     echo
-    echo "Streets, in Docker:"
-    echo "  build-streets    Build pipeline/out/streets.geojson from that extract, and check it"
-    echo
-    echo "Street guide, in Docker:"
-    echo "  build-guide      Fetch the street guide from Wikisource into pipeline/sources/guide.json, and check it"
+    echo "Street guide, from Wikisource, in Docker:"
+    echo "  fetch-street-guide   Fetch and parse the municipal street guide into pipeline/sources/street-guide.json, and check it"
     echo
     echo "App, with Gradle:"
-    echo "  app-build        Build the debug APK"
-    echo "  app-check        Build, lint and run the unit tests, as CI does"
-    echo "  app-install      Install the debug build on a phone connected with USB debugging"
+    echo "  app-build            Build the debug APK"
+    echo "  app-check            Build, lint and run the unit tests, as CI does"
+    echo "  app-install          Install the debug build on a phone connected with USB debugging"
 }
 
 # Runs a command in the pipeline's Python container, in pipeline/.
@@ -107,14 +105,14 @@ case "$command" in
         build_map israel.osm.pbf out
         pipeline uv run --locked pytest map_checks
         ;;
-    build-streets)
+    build-street-shapes)
         need_osm
-        pipeline uv run --locked build-streets israel.osm.pbf out/streets.geojson
-        pipeline uv run --locked pytest streets_checks
+        pipeline uv run --locked build-street-shapes israel.osm.pbf out/streets.geojson
+        pipeline uv run --locked pytest street_shapes_checks
         ;;
-    build-guide)
-        pipeline uv run --locked build-guide sources/guide.json
-        pipeline uv run --locked pytest guide_checks
+    fetch-street-guide)
+        pipeline uv run --locked fetch-street-guide sources/street-guide.json
+        pipeline uv run --locked pytest street_guide_checks
         ;;
     validate-style)
         npx --yes --package @maplibre/maplibre-gl-style-spec@26.5.1 gl-style-validate map-style/style.json

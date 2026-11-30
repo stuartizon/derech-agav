@@ -5,7 +5,7 @@ from pathlib import Path
 import osmium
 from osmium.osm.mutable import Node, Relation, Way
 
-from derech_agav_pipeline.streets.build import TEL_AVIV_YAFO_WIKIDATA
+from derech_agav_pipeline.street_shapes.build import TEL_AVIV_YAFO_WIKIDATA
 
 # The coastline runs north to south along this longitude, so the land (on the
 # left of the way, by OpenStreetMap convention) is to the east.

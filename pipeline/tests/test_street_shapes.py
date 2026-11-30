@@ -5,7 +5,7 @@ import osmium
 import pytest
 from osmium.osm.mutable import Node, Way
 
-from derech_agav_pipeline.streets.build import Street, build_streets, read_city, read_streets
+from derech_agav_pipeline.street_shapes.build import Street, build_streets, read_city, read_streets
 
 from .osm_fixture import BIALIK_IN_THE_CITY, CITY, DIZENGOFF_WAYS, JABOTINSKY_ACROSS_THE_CITY_LINE
 

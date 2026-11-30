@@ -27,28 +27,28 @@ For anything else, `docker compose run --rm pipeline <command>` runs it in the i
 
 The map isn't committed to the repo ([ADR 0004](../docs/adr/0004-maplibre-with-offline-openstreetmap-tiles.md)). The **publish-map** job of the Pipeline workflow builds it from the latest extract, checks it and publishes it as its own GitHub release, named like `map-2026-11-29-42`. It runs when a change to the map build merges to `main`, or when you run the Pipeline workflow by hand from the Actions tab, on any branch. The app pins one release in `app/map.properties`; to ship a new map, copy the two lines from the release's notes into that file in a pull request, and say in the description what changed and the new size. Gradle downloads the pinned file when it builds the app and fails if its SHA-256 doesn't match.
 
-## The streets
+## The street shapes
 
-`build-streets` builds `streets.geojson`, the street shapes the app matches your location against to work out which street you're on ([ADR 0005](../docs/adr/0005-detect-the-current-street-on-the-phone.md)), from the same extract as the map. The map's tiles are too simplified for that ([ADR 0016](../docs/adr/0016-publish-content-as-versioned-json.md)).
+`build-street-shapes` builds `streets.geojson`, the street shapes the app matches your location against to work out which street you're on ([ADR 0005](../docs/adr/0005-detect-the-current-street-on-the-phone.md)), from the same extract as the map. The map's tiles are too simplified for that ([ADR 0016](../docs/adr/0016-publish-content-as-versioned-json.md)).
 
 ```sh
 ./go download-osm        # if you haven't already
-./go build-streets       # writes pipeline/out/streets.geojson and checks it
+./go build-street-shapes # writes pipeline/out/streets.geojson and checks it
 ```
 
-Each feature is one street: all the OpenStreetMap ways with the same Hebrew `name`, joined into a `MultiLineString`, with `name`, `name_en` (the commonest `name:en` of its ways, or `null`) and `osm_way_ids` properties. It has only walkable highways, so no motorways or trunk roads, and no service roads with names that describe them, like the Central Bus Station's ramps ("Floor 2") and car park entrances, and only streets inside Tel Aviv-Yafo's municipal boundary from OpenStreetMap; a way that crosses the city line is kept whole. The code is in `src/derech_agav_pipeline/streets/`, and the tests in `streets_checks/` check the real file: that well-known streets are there with English names, that the neighbouring towns aren't, and that it fits a 5 MB budget.
+Each feature is one street: all the OpenStreetMap ways with the same Hebrew `name`, joined into a `MultiLineString`, with `name`, `name_en` (the commonest `name:en` of its ways, or `null`) and `osm_way_ids` properties. It has only walkable highways, so no motorways or trunk roads, and no service roads with names that describe them, like the Central Bus Station's ramps ("Floor 2") and car park entrances, and only streets inside Tel Aviv-Yafo's municipal boundary from OpenStreetMap; a way that crosses the city line is kept whole. The code is in `src/derech_agav_pipeline/street_shapes/`, and the tests in `street_shapes_checks/` check the real file: that well-known streets are there with English names, that the neighbouring towns aren't, and that it fits a 5 MB budget.
 
 The file isn't committed. The **publish-map** job builds and checks it too, and attaches it to the same release as the map. Permanent street IDs and neighbourhoods come later.
 
 ## The street guide
 
-`build-guide` fetches the Tel Aviv-Yafo Municipality's street guide (*מדריך הרחובות*) from its Hebrew [Wikisource copy](https://he.wikisource.org/wiki/מדריך_רחובות_תל_אביב_יפו) and parses it into `sources/guide.json`, the text the stories start from ([ADR 0018](../docs/adr/0018-content-sources-and-credits.md)). The guide is a 2005 book that rarely changes, so the parsed file is committed: later steps and reviews work from it, and CI doesn't need Wikisource. Run this by hand when you change the parser, or to take in Wikisource's edits, and commit the result:
+`fetch-street-guide` fetches the Tel Aviv-Yafo Municipality's street guide (*מדריך הרחובות*) from its Hebrew [Wikisource copy](https://he.wikisource.org/wiki/מדריך_רחובות_תל_אביב_יפו) and parses it into `sources/street-guide.json`, the text the stories start from ([ADR 0018](../docs/adr/0018-content-sources-and-credits.md)). The guide is a 2005 book that rarely changes, so the parsed file is committed: later steps and reviews work from it, and CI doesn't need Wikisource. Run this by hand when you change the parser, or to take in Wikisource's edits, and commit the result:
 
 ```sh
-./go build-guide         # rewrites pipeline/sources/guide.json and checks it
+./go fetch-street-guide  # rewrites pipeline/sources/street-guide.json and checks it
 ```
 
-The guide has one Wikisource page per letter, and `src/derech_agav_pipeline/guide/fetch.py` asks the MediaWiki API for the latest revision of each in one request. Every entry records the `revision` it came from, so if a rebuild picks up an edit on Wikisource, the diff of `guide.json` shows it.
+The guide has one Wikisource page per letter, and `src/derech_agav_pipeline/street_guide/fetch.py` asks the MediaWiki API for the latest revision of each in one request. Every entry records the `revision` it came from, so if a rebuild picks up an edit on Wikisource, the diff of `street-guide.json` shows it.
 
 Each entry is one heading in the guide, with:
 
@@ -59,4 +59,4 @@ Each entry is one heading in the guide, with:
 - `text`: the entry as plain Hebrew paragraphs, without wiki markup. An asterisk after a word marks a cross-reference, as in the printed guide.
 - `letter` and `revision`: the page and revision it came from.
 
-Letters נ to ת were pasted into Wikisource from the PDF without tidying, so the parser strips their hidden direction marks and copes with jumbled brackets and commas. Wikisource's footnotes are left out, but a few photo captions in the guide come through as entries. `./go build-guide` then runs the tests in `guide_checks/` on the new file: about 1,900 entries, each with a name and text, no markup left, and some well-known entries. It isn't published to the app. Matching entries to streets comes next.
+Letters נ to ת were pasted into Wikisource from the PDF without tidying, so the parser strips their hidden direction marks and copes with jumbled brackets and commas. Wikisource's footnotes are left out, but a few photo captions in the guide come through as entries. `./go fetch-street-guide` then runs the tests in `street_guide_checks/` on the new file: about 1,900 entries, each with a name and text, no markup left, and some well-known entries. It isn't published to the app. Matching entries to streets comes next.

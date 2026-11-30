@@ -36,7 +36,7 @@ jobs:
         run: ./go validate-style
 
   publish-map:
-    name: Build and publish the Tel Aviv map and streets
+    name: Build and publish the Tel Aviv map and street shapes
     needs: check
     if: github.event_name != 'pull_request'
     runs-on: ubuntu-latest
@@ -53,16 +53,16 @@ jobs:
         with:
           fetch-depth: 2
 
-      - name: Check whether the map or streets build changed
+      - name: Check whether the map or street shapes build changed
         id: changed
         run: |
           if [ "$GITHUB_EVENT_NAME" = workflow_dispatch ] || ! git diff --quiet HEAD^ HEAD -- \
               pipeline/src/derech_agav_pipeline/map pipeline/map_checks \
-              pipeline/src/derech_agav_pipeline/streets pipeline/streets_checks \
+              pipeline/src/derech_agav_pipeline/street_shapes pipeline/street_shapes_checks \
               pipeline/Dockerfile pipeline/uv.lock docker-compose.yml; then
             echo "map=true" >> "$GITHUB_OUTPUT"
           else
-            echo "The map and streets builds didn't change, so there's nothing new to publish." >> "$GITHUB_STEP_SUMMARY"
+            echo "The map and street shapes builds didn't change, so there's nothing new to publish." >> "$GITHUB_STEP_SUMMARY"
           fi
 
       - name: Download the OpenStreetMap extract
@@ -73,15 +73,15 @@ jobs:
         if: steps.changed.outputs.map
         run: ./go build-map
 
-      - name: Build and check the streets
+      - name: Build and check the street shapes
         if: steps.changed.outputs.map
-        run: ./go build-streets
+        run: ./go build-street-shapes
 
-      - name: Publish the map and streets as a versioned release
+      - name: Publish the map and street shapes as a versioned release
         if: steps.changed.outputs.map
         run: |
           # Each build is its own release, so the app can pin one. GitHub releases are a
-          # stopgap until the map moves to R2 (ADR 0004). The streets are built from the
+          # stopgap until the map moves to R2 (ADR 0004). The street shapes are built from the
           # same extract, so they match the map.
           tag="map-$(date -u +%F)-$GITHUB_RUN_NUMBER"
           file=pipeline/out/tel-aviv.pmtiles

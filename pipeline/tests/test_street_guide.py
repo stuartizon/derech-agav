@@ -6,8 +6,8 @@ The samples are hand-made, but copied in style from the real pages, hidden marks
 import json
 from pathlib import Path
 
-from derech_agav_pipeline.guide.fetch import LETTERS, fetch_guide
-from derech_agav_pipeline.guide.parse import (
+from derech_agav_pipeline.street_guide.fetch import LETTERS, fetch_guide
+from derech_agav_pipeline.street_guide.parse import (
     Entry,
     clean_wikitext,
     parse_heading,
@@ -266,7 +266,7 @@ class TestFetchGuide:
                 "מדריך רחובות תל אביב יפו/ש": (1067759, "== שקד ==\nעץ."),
             }
         )
-        out = tmp_path / "guide.json"
+        out = tmp_path / "street-guide.json"
 
         fetch_guide(out, letters=["ש", "ת"], get_json=wikisource)
 

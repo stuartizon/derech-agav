@@ -16,7 +16,7 @@ Publishing from a laptop depends on whatever happens to be installed and checked
 - The pipeline runs in **GitHub Actions**, not on a developer machine. Service API keys are stored as GitHub Actions secrets.
 - **Generation runs on demand, only for what changed.** Each output is keyed by a hash of its inputs (source text, prompt, voice and settings), and unchanged items are skipped.
 - **Generated text is committed to the repo** as reviewed source.
-- **The street guide is parsed by hand and committed** (`pipeline/sources/guide.json`), rather than fetched and parsed in CI. It's a 2005 book that rarely changes, so the steps after it work from a fixed, reviewable copy, and CI doesn't depend on Wikisource.
+- **The street guide is parsed by hand and committed** (`pipeline/sources/street-guide.json`), rather than fetched and parsed in CI. It's a 2005 book that rarely changes, so the steps after it work from a fixed, reviewable copy, and CI doesn't depend on Wikisource.
 - **Generated audio and portraits are uploaded to R2.** A lock file in the repo records each file's input hash and output hash.
 - Content changes go through a pull request:
   1. A pull request adds or changes content.

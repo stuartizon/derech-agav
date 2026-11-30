@@ -1,10 +1,10 @@
-"""Checks on the real streets, built from the OpenStreetMap extract, before they're published."""
+"""Checks on the real street shapes, built from the OpenStreetMap extract, before publishing."""
 
 from pathlib import Path
 
 from shapely.geometry import Point, shape
 
-# The streets are loaded into memory on the phone, so they should stay small.
+# The street shapes are loaded into memory on the phone, so they should stay small.
 SIZE_BUDGET = 5_000_000
 
 
