@@ -18,20 +18,20 @@ The app is in `app/`, a Gradle project (Kotlin, Jetpack Compose). It needs Andro
 
 To try a pull request before it merges, open the **App** workflow run from its checks and download the `derech-agav-debug-apk` artifact, which is a zip of the APK.
 
-**Without a phone at all:** each pull request that touches the app gets a **Screenshots** comment from CI, showing every screen it changes before and after, with the difference between them ([ADR 0022](docs/adr/0022-show-screenshots-on-pull-requests.md)). The screens are drawn by Robolectric, so the map is a plain stand-in.
+**Without a phone at all:** screenshots of each screen are committed in `app/src/test/screenshots/`, so a pull request that changes a screen shows the old and new screenshots under **Files changed** ([ADR 0022](docs/adr/0022-commit-screenshots-of-the-screens.md)). The screens are drawn by Robolectric, so the map is a plain stand-in.
 
 **With the Android SDK** (Android Studio, or the command-line tools and JDK 17), from the root of the repo:
 
 ```sh
 ./go app-build       # build the debug APK
-./go app-check       # build, run Android lint and the unit tests (Robolectric, no device needed), as CI does
+./go app-check       # build, run Android lint and the unit tests (Robolectric, no device needed), checking the screenshots, as CI does
 ./go app-install     # install on a phone connected with USB debugging
-./go app-screenshots # record screenshots of the screens into app/build/outputs/roborazzi/
+./go app-screenshots # record screenshots of the screens into app/src/test/screenshots/
 ```
 
 These run Gradle in `app/`, so `./gradlew` works there too.
 
-To see what a change does to the screens locally, run `./go app-screenshots` on `main`, switch to your branch, and run `./go app-compare-screenshots`. It writes `_compare.png` images, before, difference and after, next to any screen that changed.
+When you change a screen, run `./go app-screenshots` and commit the new images. `./go app-check` fails if a screen no longer matches its screenshot, and writes before, difference and after images to `app/build/outputs/roborazzi/`.
 
 ### Recording a test walk
 

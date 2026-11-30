@@ -1,4 +1,4 @@
-# 0022. Show screenshots of the app on pull requests
+# 0022. Commit screenshots of the app's screens, checked by the tests
 
 Date: 2026-11-30
 
@@ -10,23 +10,26 @@ The app's screens are Jetpack Compose, which can be drawn on the JVM. The map is
 
 ## Decision
 
-We take screenshots two ways, and CI shows them on each pull request in one comment that it updates on every push.
+We screenshot the app's screens with [Roborazzi](https://github.com/takahirom/roborazzi) and commit the images.
 
-- **The screens, with [Roborazzi](https://github.com/takahirom/roborazzi).** `ScreenshotsTest` in the app's unit tests draws each screen with Robolectric, on a Pixel 7 sized screen, with a plain stand-in for the map. On `main`, CI records them and keeps them in `main/` on the `screenshots` branch. On a pull request, CI compares the screens with those, and the comment shows a before, difference and after image for each changed screen, the new screens, and the names of the unchanged ones. `./go app-screenshots` and `./go app-compare-screenshots` do the same locally.
-- **The map, from an Android emulator in CI**, which is the only way to see it drawn. This comes as a separate step.
+- `ScreenshotsTest`, in the app's unit tests, draws each screen with Robolectric on a Pixel 7 sized screen, with a plain stand-in for the map.
+- The images live in `app/src/test/screenshots/`. `./go app-screenshots` records them.
+- `./go app-check`, which CI runs, checks every screen against its image and fails if one no longer matches. On failure, CI's `reports` artifact has a before, difference and after image for each screen that changed.
+- A pull request that changes a screen commits the new image with it, so GitHub's **Files changed** shows the old and new screenshots side by side.
 
-The images a comment shows are pushed to `pr-<number>/<run>/` on the `screenshots` branch and linked by commit, because GitHub can't attach images to comments through its API. Pull requests from forks get no screenshots, since their token can't push or comment.
-
-The screenshots are for looking at, not a gate: a visual change never fails the build.
+The map isn't screenshotted for now.
 
 ## Alternatives considered
 
-- **An emulator for everything.** One tool instead of two, and it draws the map. But it adds several minutes to every run, is prone to flaky boots and timing, gives noisy pixel differences, and needs each screen state driven through the app. Roborazzi takes seconds, gives exact differences, and sets up any state directly.
+- **An emulator for everything.** One tool, and it draws the map. But it adds several minutes to every run, is prone to flaky boots and timing, gives noisy pixel differences, and needs each screen state driven through the app. Roborazzi takes seconds, gives exact images, and sets up any state directly.
+- **CI comments with the screenshots,** comparing with `main`. This was built first, with the images kept on a separate `screenshots` branch, since GitHub's API can't attach images to comments. Committed images give the same before and after in the diff, with no extra branch or bot comments, and catch unintended changes.
 - **Paparazzi** for the JVM screenshots. Roborazzi runs on Robolectric, which the unit tests already use.
 - **Appetize.io**, which runs the APK in a browser. Its free tier allows 30 minutes a month.
 
 ## Consequences
 
-- New screens get a test in `ScreenshotsTest` so they show up on pull requests.
-- The `screenshots` branch grows with every pull request that changes a screen. It holds only images and can be cleared out if it gets large; old comments then lose their images.
+- New screens get a test in `ScreenshotsTest`, and changing a screen means running `./go app-screenshots` and committing the images. That needs the Android SDK.
+- Unintended visual changes fail the build.
+- The repo grows by the images, about 50 to 100 KB a screen each time one changes.
 - Robolectric's drawing is close to a phone's but not identical, so check anything subtle, like shadows or text rendering, on a phone.
+- The map can only be seen by installing the APK. Screenshotting it on an emulator in CI is a separate question.
