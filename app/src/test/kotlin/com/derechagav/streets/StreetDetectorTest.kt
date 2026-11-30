@@ -22,12 +22,12 @@ class StreetDetectorTest {
     }
 
     @Test
-    fun `a street becomes current after walking about 25 m along it`() {
+    fun `a street becomes current after walking about 15 m along it`() {
         val streets = walkEast(from = -200, to = -150, y = 3.0)
 
         assertNull(streets.first())
         assertEquals(main, streets.last())
-        assertNear(25, streets.indexOfFirst { it != null }, 3)
+        assertNear(15, streets.indexOfFirst { it != null }, 3)
     }
 
     @Test
@@ -38,13 +38,13 @@ class StreetDetectorTest {
     }
 
     @Test
-    fun `turning into the cross street switches after about 25 m`() {
+    fun `turning into the cross street switches after about 15 m`() {
         walkEast(from = -100, to = 0, y = 2.0)
 
         val streets = walkNorth(from = 0, to = 60, x = 2.0)
 
         assertEquals(cross, streets.last())
-        assertNear(25, streets.indexOfFirst { it == cross }, 3)
+        assertNear(15, streets.indexOfFirst { it == cross }, 3)
     }
 
     @Test
