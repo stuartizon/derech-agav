@@ -14,7 +14,7 @@ Work is test-first by default, using red, green, refactor:
 2. **Green**: write the simplest implementation that makes it pass. Commit.
 3. **Refactor**: tidy the code and tests with everything green. Commit.
 
-Changes with no testable behaviour, such as pure visual styling, docs and ADRs, or reviewed story text, may skip the test. Say why in the pull request, with before and after screenshots for visual changes.
+Changes with no testable behaviour, such as pure visual styling, docs and ADRs, or reviewed story text, may skip the test. Say why in the pull request. Visual changes still update the screenshots in `app/src/test/screenshots/` with `./go app-screenshots`, so the pull request shows them before and after. Add a test to `ScreenshotsTest` for each new screen.
 
 Location-dependent behaviour, such as street detection and unlocking, should be testable without walking: for example, by replaying recorded GPS tracks.
 
@@ -33,7 +33,7 @@ Location-dependent behaviour, such as street detection and unlocking, should be 
 
 GitHub Actions runs two workflows, each only when its own files change. Both call the same `./go` commands you run locally.
 
-- **App** (`app/`, `schema/`, `map-style/`): builds the debug APK, runs Android lint and the unit tests. On `main` it also replaces the APK on the [Latest debug build](https://github.com/stuartizon/derech-agav/releases/tag/latest) pre-release.
+- **App** (`app/`, `schema/`, `map-style/`): builds the debug APK, runs Android lint and the unit tests. On `main` it also replaces the APK on the [Latest debug build](https://github.com/stuartizon/derech-agav/releases/tag/latest) pre-release. The unit tests check each screen against its committed screenshot ([ADR 0022](docs/adr/0022-commit-screenshots-of-the-screens.md)). If a check fails, the run's `reports` artifact shows before, difference and after.
 - **Pipeline** (`pipeline/`, `schema/`, `map-style/`): the **check** job lints, type checks and tests the pipeline on a small hand-made map, and validates the map style. Then, on `main` when the map or street shapes build changed, or when run by hand from the Actions tab, the **publish-map** job builds the real Tel Aviv map and street shapes from OpenStreetMap, checks them and publishes them as a release for the app to pin (see [pipeline/README.md](pipeline/README.md#the-map)).
 
 ## Commit messages

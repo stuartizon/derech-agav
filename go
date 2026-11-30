@@ -26,8 +26,9 @@ usage() {
     echo
     echo "App, with Gradle:"
     echo "  app-build            Build the debug APK"
-    echo "  app-check            Build, lint and run the unit tests, as CI does"
+    echo "  app-check            Build, lint and run the unit tests, checking the screenshots, as CI does"
     echo "  app-install          Install the debug build on a phone connected with USB debugging"
+    echo "  app-screenshots      Record screenshots of the app's screens into app/src/test/screenshots/"
 }
 
 # Runs a command in the pipeline's Python container, in pipeline/.
@@ -121,10 +122,13 @@ case "$command" in
         (cd app && ./gradlew assembleDebug)
         ;;
     app-check)
-        (cd app && ./gradlew assembleDebug lintDebug testDebugUnitTest)
+        (cd app && ./gradlew assembleDebug lintDebug verifyRoborazziDebug)
         ;;
     app-install)
         (cd app && ./gradlew installDebug)
+        ;;
+    app-screenshots)
+        (cd app && ./gradlew recordRoborazziDebug)
         ;;
     *)
         usage

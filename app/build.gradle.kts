@@ -5,6 +5,7 @@ import java.util.Properties
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.compose)
+    alias(libs.plugins.roborazzi)
 }
 
 android {
@@ -66,6 +67,11 @@ android {
 
 kotlin {
     jvmToolchain(17)
+}
+
+// Screenshots of the screens are committed beside the tests, and the tests check them.
+roborazzi {
+    outputDir.set(file("src/test/screenshots"))
 }
 
 /**
@@ -187,6 +193,8 @@ dependencies {
 
     testImplementation(libs.junit)
     testImplementation(libs.robolectric)
+    testImplementation(libs.roborazzi)
+    testImplementation(libs.roborazzi.compose)
     testImplementation(platform(libs.androidx.compose.bom))
     testImplementation(libs.androidx.compose.ui.test.junit4)
 }

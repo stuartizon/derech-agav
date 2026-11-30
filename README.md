@@ -18,15 +18,20 @@ The app is in `app/`, a Gradle project (Kotlin, Jetpack Compose). It needs Andro
 
 To try a pull request before it merges, open the **App** workflow run from its checks and download the `derech-agav-debug-apk` artifact, which is a zip of the APK.
 
+**Without a phone at all:** screenshots of each screen are committed in `app/src/test/screenshots/`, so a pull request that changes a screen shows the old and new screenshots under **Files changed** ([ADR 0022](docs/adr/0022-commit-screenshots-of-the-screens.md)). The screens are drawn by Robolectric, so the map is a plain stand-in.
+
 **With the Android SDK** (Android Studio, or the command-line tools and JDK 17), from the root of the repo:
 
 ```sh
 ./go app-build       # build the debug APK
-./go app-check       # build, run Android lint and the unit tests (Robolectric, no device needed), as CI does
+./go app-check       # build, run Android lint and the unit tests (Robolectric, no device needed), checking the screenshots, as CI does
 ./go app-install     # install on a phone connected with USB debugging
+./go app-screenshots # record screenshots of the screens into app/src/test/screenshots/
 ```
 
 These run Gradle in `app/`, so `./gradlew` works there too.
+
+When you change a screen, run `./go app-screenshots` and commit the new images. `./go app-check` fails if a screen no longer matches its screenshot, and writes before, difference and after images to `app/build/outputs/roborazzi/`.
 
 ### Recording a test walk
 
