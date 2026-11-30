@@ -42,4 +42,4 @@ include = ["src", "tests", "map_checks", "streets_checks", "guide_checks"]
 typeCheckingMode = "standard"
 
 [tool.pytest.ini_options]
-testpaths = ["tests"]
+testpaths = ["tests", "guide_checks"]

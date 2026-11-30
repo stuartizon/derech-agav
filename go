@@ -24,7 +24,7 @@ usage() {
     echo "  build-streets    Build pipeline/out/streets.geojson from that extract, and check it"
     echo
     echo "Street guide, in Docker:"
-    echo "  build-guide      Fetch the municipal street guide from Wikisource into pipeline/out/guide.json, and check it"
+    echo "  build-guide      Fetch the street guide from Wikisource into pipeline/sources/guide.json, and check it"
     echo
     echo "App, with Gradle:"
     echo "  app-build        Build the debug APK"
@@ -113,7 +113,7 @@ case "$command" in
         pipeline uv run --locked pytest streets_checks
         ;;
     build-guide)
-        pipeline uv run --locked build-guide out/guide.json
+        pipeline uv run --locked build-guide sources/guide.json
         pipeline uv run --locked pytest guide_checks
         ;;
     validate-style)

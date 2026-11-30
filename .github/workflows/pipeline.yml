@@ -1,7 +1,7 @@
 name: Pipeline
 
-# check: lint, type check and test the pipeline on a small fixture map, and fetch, parse and
-# check the street guide, on every change.
+# check: lint, type check and test the pipeline on a small fixture map, and check the
+# committed street guide, on every change.
 # publish-map: build the real map and street shapes from OpenStreetMap, check them and publish
 # them as a release, when either build changes on main, or when run by hand from the Actions
 # tab on any branch.
@@ -35,10 +35,6 @@ jobs:
 
       - name: Validate the map style
         run: ./go validate-style
-
-      # The guide is small and pinned to revisions, so it's fetched and checked on every change.
-      - name: Fetch, parse and check the street guide
-        run: ./go build-guide
 
   publish-map:
     name: Build and publish the Tel Aviv map and streets

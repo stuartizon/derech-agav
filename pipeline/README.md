@@ -42,13 +42,13 @@ The file isn't committed. The **publish-map** job builds and checks it too, and 
 
 ## The street guide
 
-`build-guide` fetches the Tel Aviv-Yafo Municipality's street guide (*מדריך הרחובות*) from its Hebrew [Wikisource copy](https://he.wikisource.org/wiki/מדריך_רחובות_תל_אביב_יפו) and parses it into `guide.json`, the text the stories start from ([ADR 0018](../docs/adr/0018-content-sources-and-credits.md)). It needs no extract:
+`build-guide` fetches the Tel Aviv-Yafo Municipality's street guide (*מדריך הרחובות*) from its Hebrew [Wikisource copy](https://he.wikisource.org/wiki/מדריך_רחובות_תל_אביב_יפו) and parses it into `sources/guide.json`, the text the stories start from ([ADR 0018](../docs/adr/0018-content-sources-and-credits.md)). The guide is a 2005 book that rarely changes, so the parsed file is committed: later steps and reviews work from it, and CI doesn't need Wikisource. Run this by hand when you change the parser or a pin, and commit the result:
 
 ```sh
-./go build-guide         # writes pipeline/out/guide.json and checks it
+./go build-guide         # rewrites pipeline/sources/guide.json and checks it
 ```
 
-The guide has one Wikisource page per letter. `src/derech_agav_pipeline/guide/fetch.py` pins each page to a revision, so the text only changes when you bump a pin: to take in Wikisource's edits, look at the page's history, compare the revisions, and update the number in a pull request. The fetch asks the MediaWiki API for those revisions' wiki text in one request.
+The guide has one Wikisource page per letter. `src/derech_agav_pipeline/guide/fetch.py` pins each page to a revision, so the text only changes when you bump a pin: to take in Wikisource's edits, look at the page's history, compare the revisions, update the number, and commit the rebuilt file in a pull request, so its diff shows what changed. The fetch asks the MediaWiki API for those revisions' wiki text in one request.
 
 Each entry is one heading in the guide, with:
 
@@ -60,4 +60,4 @@ Each entry is one heading in the guide, with:
 - `text`: the entry as plain Hebrew paragraphs, without wiki markup. An asterisk after a word marks a cross-reference, as in the printed guide.
 - `letter` and `revision`: the page and revision it came from.
 
-Letters נ to ת were pasted into Wikisource from the PDF without tidying, so the parser strips their hidden direction marks and copes with jumbled brackets and commas. Wikisource's footnotes are left out, but a few photo captions in the guide come through as entries. The tests in `guide_checks/` check the real file: about 1,900 entries, each with a name and text, no markup left, and some well-known entries. The file isn't committed or published yet. Matching entries to streets comes next.
+Letters נ to ת were pasted into Wikisource from the PDF without tidying, so the parser strips their hidden direction marks and copes with jumbled brackets and commas. Wikisource's footnotes are left out, but a few photo captions in the guide come through as entries. The tests in `guide_checks/` check the committed file, and run with the other tests in `./go test`: about 1,900 entries, each with a name and text, no markup left, and some well-known entries. It isn't published to the app. Matching entries to streets comes next.
