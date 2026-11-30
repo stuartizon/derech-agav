@@ -1,4 +1,4 @@
-"""Command-line entry point for the streets step, which ./go runs."""
+"""Command-line entry point for the street shapes step, which ./go runs."""
 
 import argparse
 from pathlib import Path
@@ -6,7 +6,7 @@ from pathlib import Path
 from .build import build_streets
 
 
-def streets_main() -> None:
+def street_shapes_main() -> None:
     parser = argparse.ArgumentParser(description="Build Tel Aviv-Yafo's street shapes.")
     parser.add_argument("osm", type=Path, help="OpenStreetMap extract (.osm.pbf)")
     parser.add_argument("out", type=Path, help="GeoJSON file to write")

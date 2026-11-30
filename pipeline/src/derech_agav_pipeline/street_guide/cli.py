@@ -6,7 +6,7 @@ from pathlib import Path
 from .fetch import fetch_guide
 
 
-def guide_main() -> None:
+def street_guide_main() -> None:
     parser = argparse.ArgumentParser(
         description="Fetch the municipal street guide from Wikisource and parse it."
     )

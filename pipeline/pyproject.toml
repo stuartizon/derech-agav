@@ -16,8 +16,8 @@ dependencies = [
 build-sea = "derech_agav_pipeline.map.cli:sea_main"
 build-city-edge = "derech_agav_pipeline.map.cli:city_edge_main"
 check-map = "derech_agav_pipeline.map.cli:check_main"
-build-streets = "derech_agav_pipeline.streets.cli:streets_main"
-build-guide = "derech_agav_pipeline.guide.cli:guide_main"
+build-street-shapes = "derech_agav_pipeline.street_shapes.cli:street_shapes_main"
+fetch-street-guide = "derech_agav_pipeline.street_guide.cli:street_guide_main"
 
 [build-system]
 requires = ["uv_build>=0.11.32,<0.12.0"]
@@ -38,7 +38,7 @@ line-length = 100
 select = ["E", "F", "I", "UP", "B", "SIM"]
 
 [tool.pyright]
-include = ["src", "tests", "map_checks", "streets_checks", "guide_checks"]
+include = ["src", "tests", "map_checks", "street_shapes_checks", "street_guide_checks"]
 typeCheckingMode = "standard"
 
 [tool.pytest.ini_options]

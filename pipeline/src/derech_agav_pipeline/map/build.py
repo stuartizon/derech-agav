@@ -11,7 +11,7 @@ from shapely.geometry import Polygon, box, shape
 from shapely.geometry.base import BaseGeometry
 from shapely.ops import unary_union
 
-from ..streets.build import read_city
+from ..street_shapes.build import read_city
 from .area import MAP_BOUNDS, MAX_ZOOM, MIN_ZOOM, Bounds
 from .city_edge import city_limit, outside_city
 from .sea import read_coastlines, sea_from_coastlines, write_geojson
