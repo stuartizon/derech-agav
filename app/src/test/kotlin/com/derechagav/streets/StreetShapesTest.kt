@@ -19,7 +19,7 @@ class StreetShapesTest {
             {"type":"FeatureCollection","features":[
               {"type":"Feature","properties":{"name":"דיזנגוף","name_en":"Dizengoff","osm_way_ids":[1,2]},
                "geometry":{"type":"MultiLineString","coordinates":[[[34.77,32.08],[34.78,32.09]],[[34.78,32.09],[34.79,32.1]]]}},
-              {"type":"Feature","properties":{"name":"1063","osm_way_ids":[3]},
+              {"type":"Feature","properties":{"name":"1063","name_en":null,"osm_way_ids":[3]},
                "geometry":{"type":"MultiLineString","coordinates":[[[34.8,32.05],[34.81,32.06]]]}}
             ]}
             """,
