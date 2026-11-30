@@ -49,7 +49,7 @@ STREET_TYPES = frozenset(
 )
 
 # A heading at the start of a line. A few have their text straight after them on the line.
-_HEADING = re.compile(r"^==([^=\n][^\n]*?)==", re.MULTILINE)
+_HEADING = re.compile(r"^[ \t]*==([^=\n][^\n]*?)==", re.MULTILINE)
 # A heading that points to another entry: "Name – see [[...|Other]]".
 _SEE = re.compile(r"\s*[-–—]*\s*\bראו\b\s*")
 # A span of years, written either way round once the direction marks are gone.
@@ -150,7 +150,8 @@ def parse_heading(wikitext: str) -> Heading:
 
 def parse_page(wikitext: str, letter: str, revision: int) -> list[Entry]:
     """Read every entry on one letter's page, in order."""
-    parts = _HEADING.split(wikitext)
+    # Hidden marks can come before a heading's "==", so they go first.
+    parts = _HEADING.split(_DIRECTION_MARKS.sub("", wikitext))
     entries = []
     seen: set[str] = set()
     # Text before the first heading is Wikisource's banners, so it's skipped.
