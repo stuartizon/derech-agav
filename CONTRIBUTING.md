@@ -4,6 +4,8 @@
 
 The backlog lives in [GitHub issues](https://github.com/stuartizon/derech-agav/issues). Every user story, task, bug or chore is an issue before work starts. Larger pieces of work get a tracking issue with a checklist of sub-issues. Each issue says what's in scope, how we'll know it's done, and what it depends on.
 
+A user story is the smallest piece of work that gives the user something: a thin vertical slice through every layer it needs (screen, logic and data) that you can try, test and demo on the phone. Split work into the thinnest slices that still do that, not by layer. An algorithm the app doesn't use yet isn't a story on its own; it ships with the smallest piece of screen that shows it working, even a debug-only one. Pipeline work counts when its output can be checked, such as a map file or a report.
+
 ## Test-first
 
 Work is test-first by default, using red, green, refactor:
@@ -23,7 +25,7 @@ Location-dependent behaviour, such as street detection and unlocking, should be 
 - Commit little and often, one small, coherent step per commit.
 - Pull requests are squash merged, so the title becomes the commit on `main` and follows the commit style below. The description says what changed, why, how it was tested, and `Closes #<issue>`.
 - The repository settings should enforce this: allow only squash merging, require a pull request on `main` (and passing checks, once CI exists), and delete branches on merge.
-- Keep pull requests small enough to review in one sitting. Split large issues into several.
+- Keep pull requests small enough to review in one sitting. Split large issues into several, each a vertical slice you can try on the phone (see [Issues](#issues)), not one layer at a time.
 - CI must pass. See [CI](#ci) below.
 - Update the README, this file and the ADRs in the same pull request as the change they describe.
 
