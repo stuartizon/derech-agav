@@ -88,7 +88,11 @@ class StreetDetector(private val streets: List<Street>) {
         /** The most a street running at right angles to your direction adds to its score, in metres. */
         const val HEADING_WEIGHT = 20.0
 
-        /** How far, in metres, a new street must keep winning before it becomes current. */
+        /**
+         * How far, in metres, a new street must keep winning before it becomes current. Tuned on
+         * one walk, where 8 m already flipped to a cross street; try shorter once there are more
+         * walks to replay (issue #47).
+         */
         const val SWITCH_DISTANCE = 15.0
 
         /** Below this speed, in m/s, you're standing still, and the bearing means nothing. */
