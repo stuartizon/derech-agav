@@ -69,6 +69,11 @@ kotlin {
     jvmToolchain(17)
 }
 
+// Screenshots of the screens are committed beside the tests, and the tests check them (ADR 0022).
+roborazzi {
+    outputDir.set(file("src/test/screenshots"))
+}
+
 /**
  * Downloads a file that a properties file pins by URL and SHA-256, and checks the hash, into
  * generated assets at [assetPath]. Gradle skips it while the pin is unchanged.

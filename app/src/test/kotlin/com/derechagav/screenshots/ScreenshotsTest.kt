@@ -26,9 +26,9 @@ import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
 
 /**
- * Screenshots of the app's screens, posted on pull requests so changes can be seen without a
- * phone. `./go app-screenshots` records them into app/build/outputs/roborazzi/. These tests
- * don't check anything themselves: the screen tests do that.
+ * Screenshots of the app's screens, committed in app/src/test/screenshots/ so a pull request
+ * shows how it changes them without a phone (ADR 0022). `./go app-screenshots` records them, and
+ * `./go app-check` fails if a screen no longer matches its screenshot.
  */
 @RunWith(RobolectricTestRunner::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
