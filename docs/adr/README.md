@@ -25,3 +25,4 @@ One file per decision, numbered in sequence. See [0001](0001-record-architecture
 | [0019](0019-build-and-publish-content-in-ci.md) | Build and publish content in CI |
 | [0020](0020-app-id-and-minimum-android-version.md) | App ID `com.derechagav`, minimum Android 10 |
 | [0021](0021-record-test-walks-as-gpx-in-debug-builds.md) | Record test walks as GPX tracks, in debug builds only |
+| [0022](0022-show-screenshots-on-pull-requests.md) | Show screenshots of the app on pull requests |
