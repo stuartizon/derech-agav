@@ -117,14 +117,17 @@ publish_pr() {
             img "$dir/${name}_compare.png" "100%"
             echo
         done
-        for golden in $added; do
-            local name
-            name=$(basename "$golden" .png)
-            echo "### New: $name"
+        if [ -n "$added" ]; then
+            # New screens side by side, each named above its image.
+            echo "### New"
             echo
-            img "$dir/${name}_actual.png" "300"
+            echo "<table><tr>"
+            for golden in $added; do
+                echo "<td valign=\"top\"><b>$(basename "$golden" .png)</b><br>$(img "$dir/$(basename "$golden" .png)_actual.png" "240")</td>"
+            done
+            echo "</tr></table>"
             echo
-        done
+        fi
         if [ -n "$unchanged" ]; then
             echo "<details><summary>Unchanged ($(echo "$unchanged" | wc -l))</summary>"
             echo
