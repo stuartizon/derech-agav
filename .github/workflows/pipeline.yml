@@ -36,6 +36,12 @@ jobs:
       - name: Validate the map style
         run: ./go validate-style
 
+      - name: Debug (temporary)
+        run: |
+          curl -fsS -A 'DerechAgavPipeline/0.1' 'https://he.wikisource.org/w/index.php?oldid=707920&action=raw' > nun.wiki
+          grep -n -B3 -A1 'נחלת בנימין' nun.wiki | od -c | head -80
+          grep -c '' nun.wiki
+
       # The guide is small and pinned to revisions, so it's fetched and checked on every change.
       - name: Fetch, parse and check the street guide
         run: ./go build-guide
