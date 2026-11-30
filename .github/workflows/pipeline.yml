@@ -99,7 +99,7 @@ jobs:
             echo "sha256=$(sha256sum "$file" | cut -d' ' -f1)"
             echo '```'
             echo
-            echo "streets.geojson, the shapes of $streets_count streets, $(numfmt --to=si --suffix=B "$streets_size") ($streets_size bytes), from the same extract:"
+            echo "streets.geojson, the shapes of $streets_count streets, $(numfmt --to=si --suffix=B "$streets_size") ($streets_size bytes), from the same extract. To ship it, put these lines in app/street-shapes.properties:"
             echo
             echo '```'
             echo "url=https://github.com/$GH_REPO/releases/download/$tag/streets.geojson"

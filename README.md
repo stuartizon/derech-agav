@@ -8,7 +8,7 @@ It covers Tel Aviv only, and is likely to stay that way.
 
 ## Status
 
-Early days. The app shows its onboarding screen, then the offline map of Tel Aviv with a dot for where you are. The first milestone is a throwaway test app with a MapLibre map of Tel Aviv, live street detection on real walks, and on-phone speech reading a few hand-written stories.
+Early days. The app shows its onboarding screen, then the offline map of Tel Aviv with a dot for where you are and the name of the street you're walking on. The first milestone is a throwaway test app with a MapLibre map of Tel Aviv, live street detection on real walks, and on-phone speech reading a few hand-written stories.
 
 ## Running the app
 
