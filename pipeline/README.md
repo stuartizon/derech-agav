@@ -39,3 +39,25 @@ The map isn't committed to the repo ([ADR 0004](../docs/adr/0004-maplibre-with-o
 Each feature is one street: all the OpenStreetMap ways with the same Hebrew `name`, joined into a `MultiLineString`, with `name`, `name_en` (the commonest `name:en` of its ways, or `null`) and `osm_way_ids` properties. It has only walkable highways, so no motorways or trunk roads, and no service roads with names that describe them, like the Central Bus Station's ramps ("Floor 2") and car park entrances, and only streets inside Tel Aviv-Yafo's municipal boundary from OpenStreetMap; a way that crosses the city line is kept whole. The code is in `src/derech_agav_pipeline/streets/`, and the tests in `streets_checks/` check the real file: that well-known streets are there with English names, that the neighbouring towns aren't, and that it fits a 5 MB budget.
 
 The file isn't committed. The **publish-map** job builds and checks it too, and attaches it to the same release as the map. Permanent street IDs and neighbourhoods come later.
+
+## The street guide
+
+`build-guide` fetches the Tel Aviv-Yafo Municipality's street guide (*מדריך הרחובות*) from its Hebrew [Wikisource copy](https://he.wikisource.org/wiki/מדריך_רחובות_תל_אביב_יפו) and parses it into `guide.json`, the text the stories start from ([ADR 0018](../docs/adr/0018-content-sources-and-credits.md)). It needs no extract:
+
+```sh
+./go build-guide         # writes pipeline/out/guide.json and checks it
+```
+
+The guide has one Wikisource page per letter. `src/derech_agav_pipeline/guide/fetch.py` pins each page to a revision, so the text only changes when you bump a pin: to take in Wikisource's edits, look at the page's history, compare the revisions, and update the number in a pull request. The fetch asks the MediaWiki API for those revisions' wiki text in one request.
+
+Each entry is one heading in the guide, with:
+
+- `heading`: the heading's wiki text, with the hidden direction marks removed.
+- `name`: who or what the entry is about, as the guide writes it, usually "surname, first name". The guide isn't consistent: the א page puts first names first, and ב and ג leave out the comma.
+- `other_names`: anything in brackets, such as a birth name, and `street_type`: the kind of street when the heading says, such as סמטה or שדרות.
+- `born` and `died`: the years in the heading, or `null`.
+- `see`: for a heading that only points to another entry ("– ראו"), the entry it points to. Pointers have no text.
+- `text`: the entry as plain Hebrew paragraphs, without wiki markup. An asterisk after a word marks a cross-reference, as in the printed guide.
+- `letter` and `revision`: the page and revision it came from.
+
+Letters נ to ת were pasted into Wikisource from the PDF without tidying, so the parser strips their hidden direction marks and copes with jumbled brackets and commas. Wikisource's footnotes are left out, but a few photo captions in the guide come through as entries. The tests in `guide_checks/` check the real file: about 1,900 entries, each with a name and text, no markup left, and some well-known entries. The file isn't committed or published yet. Matching entries to streets comes next.

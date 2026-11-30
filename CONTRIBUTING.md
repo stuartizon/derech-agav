@@ -32,7 +32,7 @@ Location-dependent behaviour, such as street detection and unlocking, should be 
 GitHub Actions runs two workflows, each only when its own files change. Both call the same `./go` commands you run locally.
 
 - **App** (`app/`): builds the debug APK, runs Android lint and the unit tests. On `main` it also replaces the APK on the [Latest debug build](https://github.com/stuartizon/derech-agav/releases/tag/latest) pre-release.
-- **Pipeline** (`pipeline/`, `schema/`, `map-style/`): the **check** job lints, type checks and tests the pipeline on a small hand-made map, and validates the map style. Then, on `main` when the map or streets build changed, or when run by hand from the Actions tab, the **publish-map** job builds the real Tel Aviv map and street shapes from OpenStreetMap, checks them and publishes them as a release for the app to pin (see [pipeline/README.md](pipeline/README.md#the-map)).
+- **Pipeline** (`pipeline/`, `schema/`, `map-style/`): the **check** job lints, type checks and tests the pipeline on a small hand-made map, validates the map style, and fetches, parses and checks the street guide (see [pipeline/README.md](pipeline/README.md#the-street-guide)). Then, on `main` when the map or streets build changed, or when run by hand from the Actions tab, the **publish-map** job builds the real Tel Aviv map and street shapes from OpenStreetMap, checks them and publishes them as a release for the app to pin (see [pipeline/README.md](pipeline/README.md#the-map)).
 
 ## Commit messages
 
