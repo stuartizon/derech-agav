@@ -8,7 +8,7 @@ The street guide is in Hebrew ([0018](0018-content-sources-and-credits.md)) and 
 
 ## Decision
 
-- **Claude translates the guide, one entry at a time,** with a fixed prompt asking for a faithful translation into British English: every fact kept and nothing added, names spelled as English writers usually spell them.
+- **Claude translates the guide, one entry at a time,** with a fixed prompt asking for a faithful translation into American English, the app's English ([product.md](../product.md#copy-rules)): every fact kept and nothing added, names spelled as English writers usually spell them.
 - **It's run by hand** with `./go translate-street-guide`, like parsing the guide, and not in CI. The English goes in its own committed file, `pipeline/sources/street-guide.en.json`, and is reviewed in a pull request.
 - **Each translation is keyed by a hash of its inputs** (the Hebrew entry, the prompt and the model), as [0019](0019-build-and-publish-content-in-ci.md) describes. A run only translates entries whose hash is new, and drops translations of entries that are no longer in the guide.
 - Retelling entries as short spoken stories is a separate, later step that starts from this translation.

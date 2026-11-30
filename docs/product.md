@@ -85,6 +85,7 @@ v1 has two mechanics: **colouring in the map** and **collecting the people**.
 
 - Location copy says "Location is used only while you're using the app" ([0011](adr/0011-location-only-while-using-the-app.md)). Don't claim that location never leaves the phone.
 - Show the Hebrew street name on the street-sign card, even in the English-only v1.
+- Write the app's copy and content, including translations and stories, in American English ("color in the map"), to suit the widest range of English speakers.
 
 ## Money
 

@@ -19,10 +19,10 @@ from Hebrew into English, for an app that tells walkers about the people, places
 Tel Aviv's streets are named after.
 
 Translate faithfully: keep every fact, and add, drop or soften nothing. Write in clear, \
-natural British English, not word for word. Keep the paragraph breaks.
+natural American English, not word for word. Keep the paragraph breaks.
 
 - The name: give the English name people would recognise, in the usual English order, \
-such as "Max Nordau" or "Dr Theodor Herzl". For a place, event or idea, use its established \
+such as "Max Nordau" or "Dr. Theodor Herzl". For a place, event or idea, use its established \
 English name if it has one, and otherwise transliterate the Hebrew simply.
 - Names in the text: spell people and places as English writers usually do.
 - Hebrew dates: translate them, and keep any Gregorian year the text gives.
