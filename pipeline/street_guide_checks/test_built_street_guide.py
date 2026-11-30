@@ -45,13 +45,30 @@ def test_well_known_entries(entries: list[dict]) -> None:
     # Meir Dizengoff, the city's first mayor, in the tidy first half of the guide.
     dizengoff = by_name["דיזנגוף, מאיר"]
     assert (dizengoff["born"], dizengoff["died"]) == (1861, 1936)
-    assert "אחוזת בית*" in dizengoff["text"]
+    assert "אחוזת בית" in dizengoff["text"]
 
     # Eli Tavin, from the untidy second half, with another name in brackets.
     tavin = by_name["תבין, אלי"]
     assert tavin["other_names"] == ["עזר יעקב"]
     assert (tavin["born"], tavin["died"]) == (1919, 1994)
-    assert tavin["text"].startswith('מפקד האצ"ל* באירופה.')
+    assert tavin["text"].startswith('מפקד האצ"ל באירופה.')
 
     # Yefet, a street in Jaffa named after Noah's son, with no years.
     assert by_name["יֶפֶת"]["born"] is None
+
+
+def test_text_is_tidy(entries: list[dict]) -> None:
+    # The PDF copy put spaces on the wrong side of punctuation and numbers, wrote ranges of
+    # years high to low, and editors added asides that link to Wikipedia.
+    untidy = re.compile(r"\*(?! )| [,.;:](?=[^\s.])|־ \d|\d[\u05d0-\u05ea]|בויקיפדיה")
+    found = []
+    for entry in entries:
+        for match in untidy.finditer(entry["text"]):
+            around = entry["text"][max(0, match.start() - 20) : match.end() + 20]
+            found.append(f"{entry['name']}: {ascii(around)}")
+    for entry in entries:
+        for start, end in re.findall(r"(?<!\d)(\d{4})\s*[–-]\s*(\d{4})(?!\d)", entry["text"]):
+            if int(start) > int(end):
+                found.append(f"{entry['name']}: {start}–{end}")
+    # A few are too jumbled to fix by rule, like "תשל"ז ,1977־חתן".
+    assert len(found) <= 5, "\n".join(found)
