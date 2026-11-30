@@ -89,7 +89,7 @@ class StreetDetector(private val streets: List<Street>) {
         const val HEADING_WEIGHT = 20.0
 
         /** How far, in metres, a new street must keep winning before it becomes current. */
-        const val SWITCH_DISTANCE = 25.0
+        const val SWITCH_DISTANCE = 15.0
 
         /** Below this speed, in m/s, you're standing still, and the bearing means nothing. */
         const val MIN_WALKING_SPEED = 0.5f
