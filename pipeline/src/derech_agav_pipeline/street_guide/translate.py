@@ -85,11 +85,18 @@ def translate_guide(
     guide unchanged, and new ones are added. Pointers to other entries have no text, so
     they're left out.
     """
-    hebrew = [e for e in json.loads(guide_path.read_text())["entries"] if not e["see"]]
+    guide = json.loads(guide_path.read_text())["entries"]
+    hebrew = [e for e in guide if not e["see"]]
     if names is not None:
-        missing = sorted(set(names) - {e["name"] for e in hebrew})
-        if missing:
-            raise ValueError(f"The guide has no entry named {', '.join(missing)}")
+        pointers = {e["name"]: e["see"] for e in guide if e["see"]}
+        problems = [
+            f"{name} only points to {pointers[name]}"
+            if name in pointers
+            else f"the guide has no entry named {name}"
+            for name in sorted(set(names) - {e["name"] for e in hebrew})
+        ]
+        if problems:
+            raise ValueError("; ".join(problems))
 
     done = {}
     if out_path.exists():
