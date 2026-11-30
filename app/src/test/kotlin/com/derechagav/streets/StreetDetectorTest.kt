@@ -1,0 +1,116 @@
+package com.derechagav.streets
+
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
+import org.junit.Test
+import kotlin.math.cos
+
+/**
+ * Hand-made streets on a grid in metres: Main runs east to west along y = 0 and Cross runs north
+ * to south along x = 0, meeting at a junction at the origin.
+ */
+class StreetDetectorTest {
+
+    private val main = street("Main", -500.0 to 0.0, 500.0 to 0.0)
+    private val cross = street("Cross", 0.0 to -500.0, 0.0 to 500.0)
+    private val detector = StreetDetector(listOf(main, cross))
+
+    @Test
+    fun `knows no street before the first fix`() {
+        assertNull(detector.current)
+    }
+
+    @Test
+    fun `a street becomes current after walking about 25 m along it`() {
+        val streets = walkEast(from = -200, to = -150, y = 3.0)
+
+        assertNull(streets.first())
+        assertEquals(main, streets.last())
+        assertNear(25, streets.indexOfFirst { it != null }, 3)
+    }
+
+    @Test
+    fun `walking straight over a junction doesn't switch to the cross street`() {
+        val streets = walkEast(from = -100, to = 100, y = 3.0)
+
+        assertEquals(listOf(main), streets.filterNotNull().distinct())
+    }
+
+    @Test
+    fun `turning into the cross street switches after about 25 m`() {
+        walkEast(from = -100, to = 0, y = 2.0)
+
+        val streets = walkNorth(from = 0, to = 60, x = 2.0)
+
+        assertEquals(cross, streets.last())
+        assertNear(25, streets.indexOfFirst { it == cross }, 3)
+    }
+
+    @Test
+    fun `standing still at a corner keeps the street`() {
+        walkEast(from = -100, to = 0, y = 2.0)
+
+        // Waiting to cross, closer to Cross than to Main, with the fix drifting a little.
+        repeat(120) { second ->
+            detector.update(fix(x = 1.0 + second % 3, y = 6.0 + second % 2, speed = 0f, bearing = null))
+        }
+
+        assertEquals(main, detector.current)
+    }
+
+    @Test
+    fun `fixes with poor accuracy keep the last street`() {
+        walkEast(from = -100, to = 0, y = 2.0)
+
+        val streets = walkNorth(from = 0, to = 100, x = 2.0, accuracy = 40f)
+
+        assertEquals(listOf(main), streets.distinct())
+    }
+
+    @Test
+    fun `fixes far from any street keep the last street`() {
+        walkEast(from = -200, to = -150, y = 2.0)
+
+        // Off into a park, away from both streets.
+        val streets = walkNorth(from = 0, to = 100, x = -150.0)
+
+        assertEquals(listOf(main), streets.distinct())
+    }
+
+    @Test
+    fun `fixes without speed or bearing still find the street`() {
+        val streets = (-200..-150).map { x -> detector.update(fix(x.toDouble(), 3.0, speed = null, bearing = null)) }
+
+        assertEquals(main, streets.last())
+    }
+
+    private fun walkEast(from: Int, to: Int, y: Double, accuracy: Float = 5f) =
+        (from..to).map { x -> detector.update(fix(x.toDouble(), y, bearing = 90f, accuracy = accuracy)) }
+
+    private fun walkNorth(from: Int, to: Int, x: Double, accuracy: Float = 5f) =
+        (from..to).map { y -> detector.update(fix(x, y.toDouble(), bearing = 0f, accuracy = accuracy)) }
+
+    private companion object {
+        const val LATITUDE = 32.08
+        const val LONGITUDE = 34.78
+        const val METRES_PER_DEGREE = 111_320.0
+
+        fun point(x: Double, y: Double) = LatLon(
+            latitude = LATITUDE + y / METRES_PER_DEGREE,
+            longitude = LONGITUDE + x / (METRES_PER_DEGREE * cos(Math.toRadians(LATITUDE))),
+        )
+
+        fun street(name: String, vararg points: Pair<Double, Double>) =
+            Street(name = name, nameEn = name, lines = listOf(points.map { (x, y) -> point(x, y) }))
+
+        /** A fix [x] metres east and [y] metres north of the junction, walking at 1.4 m/s. */
+        fun fix(x: Double, y: Double, bearing: Float?, speed: Float? = 1.4f, accuracy: Float = 5f): Fix {
+            val at = point(x, y)
+            return Fix(at.latitude, at.longitude, accuracy = accuracy, speed = speed, bearing = bearing)
+        }
+    }
+}
+
+private fun assertNear(expected: Int, actual: Int, tolerance: Int) =
+    assertTrue("Expected $expected ± $tolerance but was $actual", actual in expected - tolerance..expected + tolerance)
