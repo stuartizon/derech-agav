@@ -1,0 +1,132 @@
+"""Translate the street guide's entries into English with Claude, and write them as JSON.
+
+Each translation records a hash of what it was made from: the Hebrew entry, the prompt and
+the model. A run only asks Claude about entries whose hash isn't in the file yet, so after
+the first run it's cheap to re-run when a few entries change.
+"""
+
+import hashlib
+import json
+from collections.abc import Callable
+from pathlib import Path
+from typing import Any
+
+MODEL = "claude-opus-5-5"
+
+PROMPT = """\
+You translate entries from the Tel Aviv-Yafo Municipality's street guide (מדריך הרחובות) \
+from Hebrew into English, for an app that tells walkers about the people, places and ideas \
+Tel Aviv's streets are named after.
+
+Translate faithfully: keep every fact, and add, drop or soften nothing. Write in clear, \
+natural British English, not word for word. Keep the paragraph breaks.
+
+- The name: give the English name people would recognise, in the usual English order, \
+such as "Max Nordau" or "Dr Theodor Herzl". For a place, event or idea, use its established \
+English name if it has one, and otherwise transliterate the Hebrew simply.
+- Names in the text: spell people and places as English writers usually do.
+- Hebrew dates: translate them, and keep any Gregorian year the text gives.
+- Quotations from the Bible or other sources: translate them, and keep their source.
+- If the Hebrew is garbled by copying, such as jumbled punctuation or letters spaced out, \
+translate what it clearly means."""
+
+_SCHEMA = {
+    "type": "object",
+    "properties": {
+        "name": {"type": "string", "description": "The entry's name in English"},
+        "text": {"type": "string", "description": "The entry's text in English"},
+    },
+    "required": ["name", "text"],
+    "additionalProperties": False,
+}
+
+type Translate = Callable[[dict], dict]
+
+
+class ClaudeTranslator:
+    """Translates one entry at a time with the Claude API."""
+
+    def __init__(self, client: Any = None) -> None:
+        if client is None:
+            import anthropic
+
+            # Reads ANTHROPIC_API_KEY, or the login from `ant auth login`.
+            client = anthropic.Anthropic()
+        self._client = client
+
+    def __call__(self, entry: dict) -> dict:
+        hebrew = {"name": entry["name"], "other_names": entry["other_names"], "text": entry["text"]}
+        response = self._client.messages.create(
+            model=MODEL,
+            max_tokens=16000,
+            system=PROMPT,
+            messages=[{"role": "user", "content": json.dumps(hebrew, ensure_ascii=False)}],
+            output_config={
+                "effort": "medium",
+                "format": {"type": "json_schema", "schema": _SCHEMA},
+            },
+        )
+        if response.stop_reason != "end_turn":
+            raise RuntimeError(f"Claude stopped with {response.stop_reason} on {entry['name']}")
+        text = next(block.text for block in response.content if block.type == "text")
+        english = json.loads(text)
+        return {"name": english["name"], "text": english["text"]}
+
+
+def translate_guide(
+    guide_path: Path,
+    out_path: Path,
+    translate: Translate,
+    names: list[str] | None = None,
+) -> list[dict]:
+    """Translate the guide's entries, or only the named ones, and write the English.
+
+    Translations already in the file are kept while their Hebrew entry is still in the
+    guide unchanged, and new ones are added. Pointers to other entries have no text, so
+    they're left out.
+    """
+    hebrew = [e for e in json.loads(guide_path.read_text())["entries"] if not e["see"]]
+    if names is not None:
+        missing = sorted(set(names) - {e["name"] for e in hebrew})
+        if missing:
+            raise ValueError(f"The guide has no entry named {', '.join(missing)}")
+
+    done = {}
+    if out_path.exists():
+        done = {e["input_hash"]: e for e in json.loads(out_path.read_text())["entries"]}
+
+    english = []
+    for entry in hebrew:
+        key = input_hash(entry)
+        if key not in done and (names is None or entry["name"] in names):
+            done[key] = {
+                "letter": entry["letter"],
+                "he_name": entry["name"],
+                "input_hash": key,
+                **translate(entry),
+            }
+            # Write after each entry, so a failed run keeps what it has paid for.
+            _write(out_path, english + [done[key]])
+        if key in done:
+            english.append(done[key])
+
+    _write(out_path, english)
+    return english
+
+
+def input_hash(entry: dict) -> str:
+    """A hash of everything a translation depends on: the Hebrew, the prompt and the model."""
+    inputs = {
+        "name": entry["name"],
+        "other_names": entry["other_names"],
+        "text": entry["text"],
+        "prompt": PROMPT,
+        "model": MODEL,
+    }
+    return hashlib.sha256(json.dumps(inputs, ensure_ascii=False).encode()).hexdigest()
+
+
+def _write(out_path: Path, entries: list[dict]) -> None:
+    guide = {"model": MODEL, "entries": entries}
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    out_path.write_text(json.dumps(guide, ensure_ascii=False, indent=2) + "\n")
