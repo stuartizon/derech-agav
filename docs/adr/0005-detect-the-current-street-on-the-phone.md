@@ -9,8 +9,9 @@ The core of the app is knowing which street you're on so it can play that street
 ## Decision
 
 - Match location fixes to street segments on the phone, using the street geometry from the content ([0016](0016-publish-content-as-versioned-json.md)) in an in-memory spatial index built at startup, weighted by direction of travel.
-- Declare a new current street only after it has been the best match for a short window of a few seconds. The exact window is tuned on real walks.
-- There is no minimum walking distance on a street.
+- Declare a new current street only after it has been the best match over a short window of about 25 m walked. The window is measured in distance rather than seconds, so waiting at a corner never switches to the cross street. It is tuned on real walks.
+- Fixes with poor accuracy, fixes far from any street, and gaps in fixes keep the current street rather than clearing it.
+- Once a street is current, there is no further distance to walk before its story plays.
 - Streets not named after people are still detected, so the app knows you've moved on, but have no story.
 
 ## Alternatives considered
