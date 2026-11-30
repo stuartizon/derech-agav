@@ -8,6 +8,7 @@ on:
       - "map-style/**"
       - "go"
       - ".github/workflows/app.yml"
+      - ".github/scripts/screenshots.sh"
   push:
     branches: [main]
     paths:
@@ -16,6 +17,7 @@ on:
       - "map-style/**"
       - "go"
       - ".github/workflows/app.yml"
+      - ".github/scripts/screenshots.sh"
 
 concurrency:
   group: app-${{ github.ref }}
@@ -54,6 +56,47 @@ jobs:
           path: |
             app/build/reports/
             app/build/test-results/
+
+  screenshots:
+    name: Screenshots
+    # A pull request from a fork can't push or comment, so it skips the screenshots.
+    if: github.event_name == 'push' || github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - uses: gradle/actions/setup-gradle@v6
+
+      - name: Record screenshots of main
+        if: github.event_name == 'push'
+        run: ./go app-screenshots
+
+      - name: Keep them on the screenshots branch
+        if: github.event_name == 'push'
+        run: .github/scripts/screenshots.sh publish-main
+
+      - name: Fetch the screenshots of main
+        if: github.event_name == 'pull_request'
+        run: .github/scripts/screenshots.sh fetch-main
+
+      - name: Compare the screens with main
+        if: github.event_name == 'pull_request'
+        run: ./go app-compare-screenshots
+
+      - name: Show them on the pull request
+        if: github.event_name == 'pull_request'
+        run: .github/scripts/screenshots.sh publish-pr ${{ github.event.pull_request.number }}
 
   publish:
     name: Publish debug APK
