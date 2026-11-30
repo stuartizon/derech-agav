@@ -26,6 +26,7 @@ import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -41,6 +42,9 @@ import com.derechagav.R
 import com.derechagav.location.hasLocationPermission
 import com.derechagav.ui.theme.DerechAgavTheme
 import java.io.File
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.withContext
 
 /**
  * A plain screen, in debug builds only, for recording real walks to use as test tracks. It has
@@ -57,13 +61,21 @@ class WalkRecorderActivity : ComponentActivity() {
     @Composable
     private fun WalkRecorder() {
         val recording by WalkRecorderService.recording.collectAsState()
-        var walks by remember { mutableStateOf(Walks(this).list()) }
+        var walks by remember { mutableStateOf(Walks(this).summaries()) }
         var needsPreciseLocation by remember { mutableStateOf(false) }
 
         // Read the list again when the screen comes back, and when a recording starts or stops.
         LifecycleResumeEffect(recording) {
-            walks = Walks(this@WalkRecorderActivity).list()
+            walks = Walks(this@WalkRecorderActivity).summaries()
             onPauseOrDispose {}
+        }
+
+        // While recording, read it every couple of seconds, so you can see the points coming in.
+        LaunchedEffect(recording) {
+            while (recording) {
+                delay(2_000)
+                walks = withContext(Dispatchers.IO) { Walks(this@WalkRecorderActivity).summaries() }
+            }
         }
 
         val permissions = rememberLauncherForActivityResult(RequestMultiplePermissions()) {
@@ -114,7 +126,7 @@ class WalkRecorderActivity : ComponentActivity() {
 @Composable
 fun WalkRecorderScreen(
     recording: Boolean,
-    walks: List<File>,
+    walks: List<WalkSummary>,
     needsPreciseLocation: Boolean,
     onStart: () -> Unit,
     onStop: () -> Unit,
@@ -148,16 +160,13 @@ fun WalkRecorderScreen(
                 Text(stringResource(R.string.walk_recorder_no_walks))
             } else {
                 LazyColumn(verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                    items(walks, key = { it.name }) { walk ->
+                    items(walks, key = { it.file.name }) { walk ->
                         Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth()) {
                             Column(Modifier.weight(1f)) {
-                                Text(walk.name)
-                                Text(
-                                    "${(walk.length() + 1023) / 1024} KB",
-                                    style = MaterialTheme.typography.bodySmall,
-                                )
+                                Text(walk.file.name)
+                                Text(walk.description(), style = MaterialTheme.typography.bodySmall)
                             }
-                            OutlinedButton(onClick = { onShare(walk) }) {
+                            OutlinedButton(onClick = { onShare(walk.file) }) {
                                 Text(stringResource(R.string.walk_recorder_share))
                             }
                         }
@@ -166,4 +175,11 @@ fun WalkRecorderScreen(
             }
         }
     }
+}
+
+/** Such as "754 points · 12 min 34 s · 118 KB". */
+private fun WalkSummary.description(): String {
+    val seconds = durationMillis / 1_000
+    val pointsText = if (points == 1) "1 point" else "$points points"
+    return "$pointsText · ${seconds / 60} min ${seconds % 60} s · ${(sizeBytes + 1023) / 1024} KB"
 }
