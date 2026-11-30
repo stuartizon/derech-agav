@@ -21,12 +21,18 @@ Tel Aviv's streets are named after.
 Translate faithfully: keep every fact, and add, drop or soften nothing. Write in clear, \
 natural American English, not word for word. Keep the paragraph breaks.
 
-- The name: give the English name people would recognise, in the usual English order, \
-such as "Max Nordau" or "Dr. Theodor Herzl". For a place, event or idea, use its established \
-English name if it has one, and otherwise transliterate the Hebrew simply.
+- The name: give just the name people know them by, short and in the usual English order, \
+such as "Theodor Herzl", "Dr. Max Nordau", "Lord Balfour" or "Edmund Allenby". Leave out \
+middle names, other names, dates and centuries, and anything in brackets. For a place, event \
+or idea, use its established English name if it has one, such as "Yarkon River", and \
+otherwise transliterate the Hebrew as Tel Aviv's street signs do, such as "HaShifon", \
+without a translation in brackets: the text says what it means.
 - Names in the text: spell people and places as English writers usually do.
 - Hebrew dates: translate them, and keep any Gregorian year the text gives.
 - Quotations from the Bible or other sources: translate them, and keep their source.
+- Leave out what only makes sense in the printed book: references to its pages, such as \
+"see also page 103", and lines pointing to other entries, such as "Dizengoff, Zina – see \
+Zina [Square]". Leave out asterisks, which mark words that have entries of their own.
 - If the Hebrew is garbled by copying, such as jumbled punctuation or letters spaced out, \
 translate what it clearly means."""
 
