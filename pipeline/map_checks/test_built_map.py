@@ -52,3 +52,13 @@ def test_has_the_city_beaches(built_map: Path) -> None:
 
     # Frishman Beach.
     assert tiles.features_at(34.7665, 32.078, zoom=15, radius_m=80)["beaches"] != []
+
+
+def test_sets_the_city_apart_from_its_neighbours(built_map: Path) -> None:
+    tiles = MapFile(built_map)
+
+    # Ramat Gan's diamond exchange, across the Ayalon, is outside; Dizengoff Square isn't.
+    assert tiles.features_at(34.8075, 32.0835, zoom=15)["outside_city"] != []
+    assert tiles.features_at(34.7744, 32.0779, zoom=15)["outside_city"] == []
+    # The city limit runs between Tel Aviv and Ramat Gan, across Jabotinsky Street.
+    assert tiles.features_at(34.80, 32.08, zoom=12, radius_m=1500)["city_limit"] != []
