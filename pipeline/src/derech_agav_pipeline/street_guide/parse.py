@@ -78,10 +78,16 @@ _SPACES = re.compile(r"[ \t]+")
 # A "*" after a word marks it as having an entry of its own. A "*" at the start of a line is
 # a bullet, and stays.
 _CROSS_REFERENCE = re.compile(r"(?<=\S)\*")
-# The PDF copy of the later pages moved spaces and punctuation to the wrong side of a number
-# after a maqaf, as in "ב־ 1947ברח" or "ב־ ,1954לא" for "ב־1947 ברח" and "ב־1954, לא".
-_NUMBER_AFTER_MAQAF = re.compile(r"־ ([,.]?)(\d(?:[\d–-]*\d)?)(?=[\u05d0-\u05ea])")
-_SPACE_AFTER_MAQAF = re.compile(r"־ (?=\d)")
+# The PDF copy of the later pages moved spaces and punctuation to the wrong side of a number,
+# as in "ב־ 1947ברח", "ב־ ,1954לא" or "עד .1925כונה" for "ב־1947 ברח", "ב־1954, לא" and
+# "עד 1925. כונה". A maqaf is sometimes an en dash there.
+_NUMBER = r"(\d(?:[\d–-]*\d)?)"
+_NUMBER_AFTER_MAQAF = re.compile(
+    rf"(?<=[\u05d0-\u05ea])([־–]) ([,.;:]?){_NUMBER}(?=[\u05d0-\u05ea])"
+)
+_SPACE_AFTER_MAQAF = re.compile(r"(?<=[\u05d0-\u05ea])([־–]) (?=\d)")
+_NUMBER_AFTER_PUNCTUATION = re.compile(rf" ([,.;:]){_NUMBER}(?=[\u05d0-\u05ea])")
+_NUMBER_BEFORE_WORD = re.compile(r"(\d)(?=[\u05d0-\u05ea])")
 # ...and a space to before a comma, full stop, colon or semicolon, as in "הידוע" ,מוכר".
 # An ellipsis, as at the start of a quotation, stays.
 _SPACE_BEFORE_PUNCTUATION = re.compile(r" ([,.;:])(?=[^\s.,;:\d])")
@@ -252,8 +258,10 @@ def _join_lines(paragraph: str) -> str:
 
 def _tidy(text: str) -> str:
     text = _CROSS_REFERENCE.sub("", text)
-    text = _NUMBER_AFTER_MAQAF.sub(r"־\2\1 ", text)
-    text = _SPACE_AFTER_MAQAF.sub("־", text)
+    text = _NUMBER_AFTER_MAQAF.sub(r"\1\3\2 ", text)
+    text = _SPACE_AFTER_MAQAF.sub(r"\1", text)
+    text = _NUMBER_AFTER_PUNCTUATION.sub(r" \2\1 ", text)
+    text = _NUMBER_BEFORE_WORD.sub(r"\1 ", text)
     text = _SPACE_BEFORE_PUNCTUATION.sub(r"\1 ", text)
     return _YEAR_RANGE.sub(_in_order, text)
 
