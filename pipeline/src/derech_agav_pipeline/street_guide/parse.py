@@ -32,6 +32,8 @@ _TAG = re.compile(r"<[^>]*>")
 # "בויקיפדיה עברי :[[w:...]]", or a bracketed link like "([[w:...|... בויקיפדיה]])".
 _WIKIPEDIA_LINE = re.compile(r"^[^\n]*בויקיפדיה עברי\s*:\s*\[\[w:[^\]]*\]\][^\n]*\n?", re.MULTILINE)
 _WIKIPEDIA_ASIDE = re.compile(r"\s*\(\s*\[\[w:[^\]]*\]\]\s*\)")
+# ...or one without a link, like "(על ספר זהב בויקיפדיה)".
+_WIKIPEDIA_MENTION = re.compile(r"\s*\([^()\n]*בויקיפדיה\)")
 _UNCLOSED = re.compile(r"\[\[|\]\]|\{\{(?:[^{}|\n]*\|)?|\}\}")
 _NOTE = "{{הערה"
 
@@ -81,12 +83,11 @@ _CROSS_REFERENCE = re.compile(r"(?<=\S)\*")
 # The PDF copy of the later pages moved spaces and punctuation to the wrong side of a number,
 # as in "ב־ 1947ברח", "ב־ ,1954לא" or "עד .1925כונה" for "ב־1947 ברח", "ב־1954, לא" and
 # "עד 1925. כונה". A maqaf is sometimes an en dash there.
-_NUMBER = r"(\d(?:[\d–-]*\d)?)"
-_NUMBER_AFTER_MAQAF = re.compile(
-    rf"(?<=[\u05d0-\u05ea])([־–]) ([,.;:]?){_NUMBER}(?=[\u05d0-\u05ea])"
-)
+_NUMBER = r"(\d(?:[\d,–-]*\d)?)"
+_AFTER_NUMBER = r"(?=[\u05d0-\u05ea]|\s|$)"
+_NUMBER_AFTER_MAQAF = re.compile(rf"(?<=[\u05d0-\u05ea])([־–]) ([,.;:]?){_NUMBER}{_AFTER_NUMBER}")
 _SPACE_AFTER_MAQAF = re.compile(r"(?<=[\u05d0-\u05ea])([־–]) (?=\d)")
-_NUMBER_AFTER_PUNCTUATION = re.compile(rf" ([,.;:]){_NUMBER}(?=[\u05d0-\u05ea])")
+_NUMBER_AFTER_PUNCTUATION = re.compile(rf" ([,.;:]){_NUMBER}{_AFTER_NUMBER}")
 _NUMBER_BEFORE_WORD = re.compile(r"(\d)(?=[\u05d0-\u05ea])")
 # ...and a space to before a comma, full stop, colon or semicolon, as in "הידוע" ,מוכר".
 # An ellipsis, as at the start of a quotation, stays.
@@ -133,6 +134,7 @@ def clean_wikitext(wikitext: str) -> str:
     text = _WIKIPEDIA_ASIDE.sub("", text)
     text = _LINK.sub(lambda m: m.group(2) if m.group(2) is not None else m.group(1), text)
     text = _EXTERNAL_LINK.sub(lambda m: m.group(1) or "", text)
+    text = _WIKIPEDIA_MENTION.sub("", text)
     # Templates can hold templates, so replace the innermost ones until none are left.
     while True:
         text, count = _TEMPLATE.subn(lambda m: _template(m.group(1)), text)
@@ -263,7 +265,7 @@ def _tidy(text: str) -> str:
     text = _NUMBER_AFTER_PUNCTUATION.sub(r" \2\1 ", text)
     text = _NUMBER_BEFORE_WORD.sub(r"\1 ", text)
     text = _SPACE_BEFORE_PUNCTUATION.sub(r"\1 ", text)
-    return _YEAR_RANGE.sub(_in_order, text)
+    return _YEAR_RANGE.sub(_in_order, text).strip()
 
 
 def _in_order(match: re.Match[str]) -> str:
