@@ -161,7 +161,6 @@ class TestParsePage:
     def test_reads_an_entry_s_heading_and_text(self) -> None:
         entry = parse_page(PAGE, letter="ת", revision=707410)[0]
         assert entry == Entry(
-            heading="תבין, אלי [עזר יעקב] ((1994–1919",
             name="תבין, אלי",
             other_names=["עזר יעקב"],
             street_type=None,
@@ -176,9 +175,9 @@ class TestParsePage:
     def test_reads_a_heading_without_its_closing_equals_signs(self) -> None:
         page = "== נחליאל ==\nשכונה ליד חדרה*.\n\n==נחלת בנימין{{הערה|על שם מי?{{ש}}}}\nשכונה.\n"
         entries = parse_page(page, letter="נ", revision=707920)
-        assert [(e.heading, e.name, e.text) for e in entries] == [
-            ("נחליאל", "נחליאל", "שכונה ליד חדרה*."),
-            ("נחלת בנימין", "נחלת בנימין", "שכונה."),
+        assert [(e.name, e.text) for e in entries] == [
+            ("נחליאל", "שכונה ליד חדרה*."),
+            ("נחלת בנימין", "שכונה."),
         ]
 
     def test_reads_a_heading_after_an_unusual_line_break(self) -> None:
@@ -281,7 +280,6 @@ class TestFetchGuide:
             ("ת", "נופך, יצחק"),
         ]
         assert guide["entries"][0] == {
-            "heading": "שקד",
             "name": "שקד",
             "other_names": [],
             "street_type": None,

@@ -15,11 +15,11 @@ def test_has_the_whole_guide(entries: list[dict]) -> None:
 
 
 def test_every_entry_has_a_name(entries: list[dict]) -> None:
-    assert [entry["heading"] for entry in entries if not entry["name"]] == []
+    assert [entry for entry in entries if not entry["name"]] == []
 
 
 def test_every_entry_but_a_pointer_has_text(entries: list[dict]) -> None:
-    assert [e["heading"] for e in entries if not e["see"] and not e["text"]] == []
+    assert [e["name"] for e in entries if not e["see"] and not e["text"]] == []
 
 
 def test_no_markup_or_hidden_marks_are_left(entries: list[dict]) -> None:
@@ -29,14 +29,14 @@ def test_no_markup_or_hidden_marks_are_left(entries: list[dict]) -> None:
         for value in values:
             if found := _LEFTOVERS.search(value):
                 around = ascii(value[max(0, found.start() - 20) : found.end() + 20])
-                leftovers.append(f"{entry['heading']}: {around}")
+                leftovers.append(f"{entry['name']}: {around}")
     assert not leftovers, "\n".join(leftovers)
 
 
 def test_years_are_plausible(entries: list[dict]) -> None:
     for entry in entries:
         if entry["born"] is not None:
-            assert 0 < entry["born"] < entry["died"] <= 2026, entry["heading"]
+            assert 0 < entry["born"] < entry["died"] <= 2026, entry["name"]
 
 
 def test_well_known_entries(entries: list[dict]) -> None:
