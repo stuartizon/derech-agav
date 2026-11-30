@@ -69,22 +69,28 @@ kotlin {
 }
 
 /**
- * Downloads the map file that app/map.properties pins, and checks its SHA-256, into
- * generated assets at map/tel-aviv.pmtiles. Gradle skips it while the pin is unchanged.
+ * Downloads a file that a properties file pins by URL and SHA-256, and checks the hash, into
+ * generated assets at [assetPath]. Gradle skips it while the pin is unchanged.
  */
-abstract class DownloadMap : DefaultTask() {
+abstract class DownloadPinnedFile : DefaultTask() {
     @get:Input
     abstract val url: Property<String>
 
     @get:Input
     abstract val sha256: Property<String>
 
+    @get:Input
+    abstract val assetPath: Property<String>
+
+    @get:Input
+    abstract val pinFile: Property<String>
+
     @get:OutputDirectory
     abstract val assetsDir: DirectoryProperty
 
     @TaskAction
     fun download() {
-        val file = assetsDir.file("map/tel-aviv.pmtiles").get().asFile
+        val file = assetsDir.file(assetPath).get().asFile
         file.parentFile.mkdirs()
         val part = File(file.path + ".part")
         URI(url.get()).toURL().openStream().use { input ->
@@ -102,19 +108,33 @@ abstract class DownloadMap : DefaultTask() {
         val actual = digest.digest().joinToString("") { "%02x".format(it) }
         if (actual != sha256.get()) {
             part.delete()
-            throw GradleException("${url.get()} has SHA-256 $actual, but app/map.properties expects ${sha256.get()}")
+            throw GradleException("${url.get()} has SHA-256 $actual, but ${pinFile.get()} expects ${sha256.get()}")
         }
         file.delete()
-        check(part.renameTo(file)) { "Couldn't move the map into $file" }
+        check(part.renameTo(file)) { "Couldn't move ${assetPath.get()} into $file" }
     }
 }
 
-val mapPin = Properties().apply { file("map.properties").reader().use(::load) }
+fun pin(fileName: String) = Properties().apply { file(fileName).reader().use(::load) }
 
-val downloadMap = tasks.register<DownloadMap>("downloadMap") {
-    url = mapPin.getProperty("url")
-    sha256 = mapPin.getProperty("sha256")
+/** The map file that app/map.properties pins, at map/tel-aviv.pmtiles (ADR 0004). */
+val downloadMap = tasks.register<DownloadPinnedFile>("downloadMap") {
+    val pin = pin("map.properties")
+    url = pin.getProperty("url")
+    sha256 = pin.getProperty("sha256")
+    assetPath = "map/tel-aviv.pmtiles"
+    pinFile = "app/map.properties"
     assetsDir = layout.buildDirectory.dir("generated/map-assets")
+}
+
+/** The street shapes that app/street-shapes.properties pins, at streets/streets.geojson (ADR 0005). */
+val downloadStreetShapes = tasks.register<DownloadPinnedFile>("downloadStreetShapes") {
+    val pin = pin("street-shapes.properties")
+    url = pin.getProperty("url")
+    sha256 = pin.getProperty("sha256")
+    assetPath = "streets/streets.geojson"
+    pinFile = "app/street-shapes.properties"
+    assetsDir = layout.buildDirectory.dir("generated/street-shapes-assets")
 }
 
 /**
@@ -141,7 +161,8 @@ val copyMapFont = tasks.register<CopyMapFont>("copyMapFont") {
 
 androidComponents {
     onVariants { variant ->
-        variant.sources.assets?.addGeneratedSourceDirectory(downloadMap, DownloadMap::assetsDir)
+        variant.sources.assets?.addGeneratedSourceDirectory(downloadMap, DownloadPinnedFile::assetsDir)
+        variant.sources.assets?.addGeneratedSourceDirectory(downloadStreetShapes, DownloadPinnedFile::assetsDir)
         variant.sources.assets?.addGeneratedSourceDirectory(copyMapFont, CopyMapFont::assetsDir)
     }
 }

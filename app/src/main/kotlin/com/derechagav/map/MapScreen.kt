@@ -24,6 +24,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
@@ -31,6 +32,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.derechagav.R
 import com.derechagav.location.LocationPermission
+import com.derechagav.streets.Street
 import com.derechagav.ui.theme.Ink
 import com.derechagav.ui.theme.Sand
 import com.derechagav.ui.theme.Sea
@@ -41,13 +43,15 @@ import com.derechagav.ui.theme.SeaMist
  * on the map, which OpenStreetMap's attribution guidelines allow on small screens.
  *
  * Until the user allows [location], a banner asks for it. Dismissing the banner, or declining
- * the system's prompt, hides it until the app next starts.
+ * the system's prompt, hides it until the app next starts. Once allowed, a card at the top shows
+ * the [street] the user is on, once one has been found.
  */
 @Composable
 fun MapScreen(
     map: @Composable (Modifier, showMyLocation: Boolean) -> Unit,
     location: LocationPermission,
     modifier: Modifier = Modifier,
+    street: Street? = null,
 ) {
     var showCredits by rememberSaveable { mutableStateOf(false) }
     var showLocationBanner by rememberSaveable { mutableStateOf(true) }
@@ -61,6 +65,15 @@ fun MapScreen(
                     location.request()
                 },
                 onNotNow = { showLocationBanner = false },
+                modifier = Modifier
+                    .align(Alignment.TopCenter)
+                    .statusBarsPadding()
+                    .padding(12.dp),
+            )
+        }
+        if (street != null) {
+            StreetCard(
+                street = street,
                 modifier = Modifier
                     .align(Alignment.TopCenter)
                     .statusBarsPadding()
@@ -94,6 +107,21 @@ fun MapScreen(
             }
         }
     }
+}
+
+/** The name of the street the user is on, in English where it has an English name. */
+@Composable
+private fun StreetCard(street: Street, modifier: Modifier = Modifier) {
+    Text(
+        text = street.nameEn ?: street.name,
+        style = MaterialTheme.typography.titleMedium,
+        fontWeight = FontWeight.Bold,
+        color = Ink,
+        modifier = modifier
+            .shadow(4.dp, RoundedCornerShape(16.dp))
+            .background(Color.White, RoundedCornerShape(16.dp))
+            .padding(horizontal = 20.dp, vertical = 10.dp),
+    )
 }
 
 /** Asks for location in context, explaining why, before the system's prompt (ADR 0011). */

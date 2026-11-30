@@ -86,6 +86,7 @@ class CurrentStreetTest {
         assertTrue(shadowOf(locationManager).getLocationUpdateListeners(GPS_PROVIDER).isEmpty())
 
         enabled = true
+        composeRule.waitForIdle()
         walk(alongNordau)
         assertEquals("Nordau Avenue", street?.nameEn)
     }

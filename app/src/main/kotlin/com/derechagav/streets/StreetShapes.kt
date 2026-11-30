@@ -15,7 +15,7 @@ object StreetShapes {
             val lines = feature.getJSONObject("geometry").getJSONArray("coordinates")
             Street(
                 name = properties.getString("name"),
-                nameEn = properties.optString("name_en").ifEmpty { null },
+                nameEn = if (properties.isNull("name_en")) null else properties.getString("name_en"),
                 lines = (0 until lines.length()).map { lines.getJSONArray(it).toLatLons() },
             )
         }
