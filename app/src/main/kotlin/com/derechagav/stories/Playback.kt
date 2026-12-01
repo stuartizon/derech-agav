@@ -84,7 +84,7 @@ class Playback(private val narrator: Narrator) {
      * Plays the story of the street named [street] now, in place of whatever's playing, even if
      * it has played before.
      */
-    fun play(story: Story, street: String) {}
+    fun play(story: Story, street: String) = start(story, street)
 
     /** Pauses the story, plays it on from where it paused, or plays it again once finished. */
     fun playPause() {
