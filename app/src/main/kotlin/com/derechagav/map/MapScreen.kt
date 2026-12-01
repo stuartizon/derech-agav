@@ -27,6 +27,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.input.nestedscroll.nestedScroll
@@ -121,13 +122,15 @@ fun MapScreen(
             }
         }
         if (nowPlaying != null && sheet.fraction > 0f) {
-            // A panel that slides up from the bottom of the screen, over the mini player.
+            // A panel that slides up from the bottom of the screen, over the mini player. Its
+            // rounded top corners show while it slides, and sit under the phone's own when open.
             FullPlayer(
                 nowPlaying = nowPlaying,
                 controls = controls,
                 onMinimize = sheet::minimize,
                 modifier = Modifier
                     .offset { IntOffset(0, ((1f - sheet.fraction) * sheet.travel).roundToInt()) }
+                    .clip(RoundedCornerShape(topStart = 24.dp, topEnd = 24.dp))
                     .nestedScroll(sheet.pullDown),
             )
         }
