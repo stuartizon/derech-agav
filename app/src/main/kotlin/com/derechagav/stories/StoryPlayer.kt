@@ -7,11 +7,12 @@ import androidx.compose.runtime.setValue
 /** Reads text aloud. */
 interface Narrator {
     /**
-     * Stops anything it's saying and reads [text] aloud from the character at [from]. It calls
+     * Stops anything it's saying and reads [text] aloud from the character at [from], after a
+     * short [intro] and a pause when there is one. It calls
      * [onProgress] with the offset in [text] of each word as it reaches it, and [onDone] when it
      * reaches the end, but neither once it's been stopped or asked to say something else.
      */
-    fun speak(text: String, from: Int, onProgress: (Int) -> Unit, onDone: () -> Unit)
+    fun speak(text: String, from: Int, intro: String?, onProgress: (Int) -> Unit, onDone: () -> Unit)
 
     /** Stops reading. */
     fun stop()
@@ -31,6 +32,8 @@ data class NowPlaying(
 
 /**
  * Plays the story of each street you walk onto, through a [narrator], as if a walk had started.
+ * Each story starts by saying the street and who it's named after, so someone listening with
+ * headphones knows who it's about.
  *
  * A story plays at once if nothing else is playing. A new street mid-story waits for the story to
  * finish, and then the story of the latest street you've walked onto plays. Each story plays only
@@ -69,7 +72,7 @@ class StoryPlayer(private val narrator: Narrator) {
             current.finished -> start(current.story, current.street)
             else -> {
                 nowPlaying = current.copy(playing = true)
-                speak(current.story, from = position)
+                speak(current.story, current.street, from = position)
             }
         }
     }
@@ -78,13 +81,15 @@ class StoryPlayer(private val narrator: Narrator) {
         played += story.entry
         position = 0
         nowPlaying = NowPlaying(story, street, playing = true, progress = 0f)
-        speak(story, from = 0)
+        speak(story, street, from = 0)
     }
 
-    private fun speak(story: Story, from: Int) {
+    // Paused before the text began, the story starts again with its intro.
+    private fun speak(story: Story, street: String, from: Int) {
         narrator.speak(
             text = story.text,
             from = from,
+            intro = if (from == 0) spokenIntro(street, story.person) else null,
             onProgress = { offset ->
                 position = offset
                 nowPlaying = nowPlaying?.copy(progress = offset.toFloat() / story.text.length)
@@ -103,3 +108,14 @@ class StoryPlayer(private val narrator: Narrator) {
         }
     }
 }
+
+/**
+ * What's said before a story: the [street] and the [person] it's named after. A street with only
+ * a Hebrew name is left out, since the English voice can't read it.
+ */
+fun spokenIntro(street: String, person: String): String =
+    if (street.any { it in '\u0590'..'\u05FF' }) {
+        "This street is named after $person."
+    } else {
+        "You're on $street, named after $person."
+    }
