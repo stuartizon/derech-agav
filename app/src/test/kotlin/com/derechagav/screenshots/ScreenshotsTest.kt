@@ -11,6 +11,8 @@ import androidx.compose.ui.test.onRoot
 import com.derechagav.location.LocationPermission
 import com.derechagav.map.MapScreen
 import com.derechagav.onboarding.OnboardingScreen
+import com.derechagav.stories.NowPlaying
+import com.derechagav.stories.Story
 import com.derechagav.streets.Street
 import com.derechagav.ui.theme.DerechAgavTheme
 import com.derechagav.ui.theme.Ink
@@ -71,6 +73,26 @@ class ScreenshotsTest {
             }
         }
         capture("map-street-card")
+    }
+
+    @Test
+    fun `map playing a story in the mini player`() {
+        composeRule.setContent {
+            DerechAgavTheme {
+                MapScreen(
+                    map = standInMap,
+                    location = LocationPermission(granted = true) {},
+                    street = Street(name = "דיזנגוף", nameEn = "Dizengoff", lines = emptyList()),
+                    nowPlaying = NowPlaying(
+                        story = Story(entry = "דיזנגוף, מאיר", person = "Meir Dizengoff", text = "The first mayor."),
+                        street = "Dizengoff",
+                        playing = true,
+                        progress = 0.45f,
+                    ),
+                )
+            }
+        }
+        capture("map-mini-player")
     }
 
     private fun capture(name: String) {
