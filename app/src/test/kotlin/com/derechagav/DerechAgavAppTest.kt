@@ -12,12 +12,15 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
+import androidx.compose.ui.test.onAllNodesWithContentDescription
 import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
+import com.derechagav.stories.Narrator
+import com.derechagav.stories.Stories
 import com.derechagav.streets.Street
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -57,11 +60,35 @@ class DerechAgavAppTest {
         streetYoureOn.takeIf { enabled }
     }
 
+    /** The stories, from a small stand-in for the guide. */
+    private val standInStories = Stories.fromJson(
+        matches = """{"streets": [{"street": "דיזנגוף", "entry": "דיזנגוף, מאיר", "match": "checked"}]}""",
+        guide = """{"entries": [{"he_name": "דיזנגוף, מאיר", "name": "Meir Dizengoff", "text": "The first mayor."}]}""",
+    )
+
+    /** What a stand-in for text to speech was asked to say. */
+    private val spoken = mutableListOf<String>()
+
+    private val standInNarrator = object : Narrator {
+        override fun speak(text: String, from: Int, onProgress: (Int) -> Unit, onDone: () -> Unit) {
+            spoken += text.substring(from)
+        }
+
+        override fun stop() {}
+    }
+
     private val activity get() = composeRule.activity
     private val app get() = activity.application
 
     private fun openMap() {
-        composeRule.setContent { DerechAgavApp(map = standInMap, currentStreet = standInStreet) }
+        composeRule.setContent {
+            DerechAgavApp(
+                map = standInMap,
+                currentStreet = standInStreet,
+                stories = { standInStories },
+                narrator = { standInNarrator },
+            )
+        }
         composeRule.onNodeWithText("Get started").performClick()
         composeRule.waitForIdle()
     }
@@ -194,12 +221,12 @@ class DerechAgavAppTest {
     @Test
     fun `once location is allowed, the map shows the street you're on`() {
         shadowOf(app).grantPermissions(ACCESS_FINE_LOCATION, ACCESS_COARSE_LOCATION)
-        streetYoureOn = Street(name = "דיזנגוף", nameEn = "Dizengoff", lines = emptyList())
+        streetYoureOn = Street(name = "בן יהודה", nameEn = "Ben Yehuda", lines = emptyList())
 
         openMap()
 
         assertTrue(streetAskedFor)
-        composeRule.onNodeWithText("Dizengoff").assertIsDisplayed()
+        composeRule.onNodeWithText("Ben Yehuda").assertIsDisplayed()
     }
 
     @Test
@@ -210,6 +237,40 @@ class DerechAgavAppTest {
         openMap()
 
         composeRule.onNodeWithText("1063").assertIsDisplayed()
+    }
+
+    @Test
+    fun `on a street with a story, the story plays in the mini player`() {
+        shadowOf(app).grantPermissions(ACCESS_FINE_LOCATION, ACCESS_COARSE_LOCATION)
+        streetYoureOn = Street(name = "דיזנגוף", nameEn = "Dizengoff", lines = emptyList())
+
+        openMap()
+
+        assertEquals(listOf("The first mayor."), spoken)
+        composeRule.onNodeWithText("Meir Dizengoff").assertIsDisplayed()
+        composeRule.onNodeWithContentDescription("Pause").assertIsDisplayed()
+    }
+
+    @Test
+    fun `pause in the mini player pauses the story`() {
+        shadowOf(app).grantPermissions(ACCESS_FINE_LOCATION, ACCESS_COARSE_LOCATION)
+        streetYoureOn = Street(name = "דיזנגוף", nameEn = "Dizengoff", lines = emptyList())
+        openMap()
+
+        composeRule.onNodeWithContentDescription("Pause").performClick()
+
+        composeRule.onNodeWithContentDescription("Play").assertIsDisplayed()
+    }
+
+    @Test
+    fun `on a street with no story, there's no mini player`() {
+        shadowOf(app).grantPermissions(ACCESS_FINE_LOCATION, ACCESS_COARSE_LOCATION)
+        streetYoureOn = Street(name = "1063", nameEn = null, lines = emptyList())
+
+        openMap()
+
+        assertTrue(spoken.isEmpty())
+        composeRule.onAllNodesWithContentDescription("Pause").assertCountEquals(0)
     }
 
     @Test
