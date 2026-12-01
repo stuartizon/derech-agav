@@ -1,6 +1,7 @@
 package com.derechagav.stories
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -30,27 +31,33 @@ import androidx.compose.ui.unit.sp
 import com.derechagav.R
 import com.derechagav.ui.theme.BrandFontFamily
 import com.derechagav.ui.theme.Sea
-import com.derechagav.ui.theme.SeaLight
 import com.derechagav.ui.theme.SeaMist
 
 /**
  * A slim player floating over the map, as in a music app: the person's portrait, their name and
  * the street, a play/pause button and a thin progress line underneath. Once the story has
- * finished, the button plays it again.
+ * finished, the button plays it again. Tapping anywhere else opens the full player.
  */
 @Composable
-fun MiniPlayer(nowPlaying: NowPlaying, onPlayPause: () -> Unit, modifier: Modifier = Modifier) {
+fun MiniPlayer(nowPlaying: NowPlaying, onPlayPause: () -> Unit, onOpen: () -> Unit, modifier: Modifier = Modifier) {
     Column(
         modifier
             .fillMaxWidth()
             .shadow(12.dp, RoundedCornerShape(14.dp))
-            .background(Sea, RoundedCornerShape(14.dp)),
+            .clip(RoundedCornerShape(14.dp))
+            .background(Sea)
+            .clickable(onClickLabel = stringResource(R.string.player_open), onClick = onOpen),
     ) {
         Row(
             verticalAlignment = Alignment.CenterVertically,
             modifier = Modifier.padding(start = 8.dp, top = 8.dp, end = 6.dp, bottom = 8.dp),
         ) {
-            PortraitPlaceholder(nowPlaying.story.person)
+            PortraitPlaceholder(
+                person = nowPlaying.story.person,
+                shape = RoundedCornerShape(10.dp),
+                fontSize = 18.sp,
+                modifier = Modifier.size(48.dp),
+            )
             Spacer(Modifier.width(12.dp))
             Column(Modifier.weight(1f)) {
                 Text(
@@ -103,26 +110,5 @@ fun MiniPlayer(nowPlaying: NowPlaying, onPlayPause: () -> Unit, modifier: Modifi
                     .background(Color.White),
             )
         }
-    }
-}
-
-/** Stands in for the person's portrait until there are portraits: their initials on light sea. */
-@Composable
-private fun PortraitPlaceholder(person: String) {
-    val initials = person.split(' ').filter { it.isNotEmpty() }.let { listOf(it.first(), it.last()).distinct() }
-        .joinToString("") { it.take(1).uppercase() }
-    Box(
-        contentAlignment = Alignment.Center,
-        modifier = Modifier
-            .size(48.dp)
-            .background(SeaLight, RoundedCornerShape(10.dp)),
-    ) {
-        Text(
-            text = initials,
-            fontFamily = BrandFontFamily,
-            fontWeight = FontWeight.ExtraBold,
-            fontSize = 18.sp,
-            color = Color.White,
-        )
     }
 }

@@ -13,6 +13,7 @@ import com.derechagav.map.MapScreen
 import com.derechagav.map.TelAvivMap
 import com.derechagav.onboarding.OnboardingScreen
 import com.derechagav.stories.Narrator
+import com.derechagav.stories.PlayerControls
 import com.derechagav.stories.Stories
 import com.derechagav.stories.StoryPlayer
 import com.derechagav.stories.rememberStories
@@ -60,7 +61,14 @@ fun DerechAgavApp(
                 location = location,
                 street = street,
                 nowPlaying = player.nowPlaying,
-                onPlayPause = player::playPause,
+                controls = remember(player) {
+                    PlayerControls(
+                        onPlayPause = player::playPause,
+                        onSkipBack = player::skipBack,
+                        onSkipForward = player::skipForward,
+                        onChangeSpeed = player::changeSpeed,
+                    )
+                },
             )
         } else {
             OnboardingScreen(onGetStarted = { showMap = true })
