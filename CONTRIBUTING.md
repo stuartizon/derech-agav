@@ -28,6 +28,7 @@ Location-dependent behaviour, such as street detection and unlocking, should be 
 - Keep pull requests small enough to review in one sitting. Split large issues into several, each a vertical slice you can try on the phone (see [Issues](#issues)), not one layer at a time.
 - CI must pass. See [CI](#ci) below.
 - Update the README, this file and the ADRs in the same pull request as the change they describe.
+- Leave issue and ADR numbers out of code and code comments, because they go stale. Say why in plain words in the code, and link issues and ADRs from the pull request and the docs.
 
 ## CI
 

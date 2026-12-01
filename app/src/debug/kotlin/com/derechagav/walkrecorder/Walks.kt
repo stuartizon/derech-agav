@@ -9,7 +9,7 @@ import java.util.Locale
 
 /**
  * The recorded walks, as GPX files in the app's private storage. They stay on the phone until
- * someone shares one (ADR 0015), and go when the app is uninstalled or its storage cleared.
+ * someone shares one, and go when the app is uninstalled or its storage cleared.
  */
 class Walks(context: Context) {
     val dir: File = context.filesDir.resolve("walks")

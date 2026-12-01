@@ -15,7 +15,7 @@ object TestWalks {
     private fun resource(name: String) =
         checkNotNull(javaClass.getResource("/streets/$name")) { "No test resource $name" }.readText()
 
-    /** The fixes in a GPX file from the walk recorder (ADR 0021). */
+    /** The fixes in a GPX file from the walk recorder. */
     private fun readGpx(gpx: String): List<Fix> {
         val factory = DocumentBuilderFactory.newInstance().apply { isNamespaceAware = true }
         val document = factory.newDocumentBuilder().parse(gpx.byteInputStream())
