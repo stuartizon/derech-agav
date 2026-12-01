@@ -363,6 +363,11 @@ class TestParsePage:
         entries = parse_page(page, letter="ה", revision=1)
         assert [e.name for e in entries] == ["המגיד מדובנא", "המליץ"]
 
+    def test_leaves_out_a_list_of_pointers_that_wraps_across_lines(self) -> None:
+        page = "== המליץ ==\nעיתון.\nהמלך אלברט, המלך חירם,\nהמלך כורש – ראו אלברט, חירם, כורש\n"
+        [entry] = parse_page(page, letter="ה", revision=1)
+        assert entry.text == "עיתון."
+
     def test_an_anchor_after_a_pointer_line_isnt_a_lost_entry(self) -> None:
         page = (
             "== היתד ==\nכלי עבודה.\nהכהן, מרדכי – ראו בן הלל, מרדכי.\n{{עוגן|הכהן, צדוק}}\n\n"
