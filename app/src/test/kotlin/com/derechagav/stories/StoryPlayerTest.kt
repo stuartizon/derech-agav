@@ -185,6 +185,15 @@ class StoryPlayerTest {
     }
 
     @Test
+    fun `a street named the same as its entry is only named once`() {
+        val emunim = Story(entry = "אמונים", person = "Emunim", text = "From the Bible.")
+
+        player.onStreet(emunim, "Emunim")
+
+        assertEquals(listOf("You're on Emunim."), narrator.intros)
+    }
+
+    @Test
     fun `play after a pause part way through the story carries on without the intro`() {
         player.onStreet(lassalle, "Lassalle")
         narrator.reach(9)
