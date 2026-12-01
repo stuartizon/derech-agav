@@ -42,6 +42,8 @@ The map has its own colours, from the design canvas. The map also shows the edge
 
 The font is [Rubik](https://fonts.google.com/specimen/Rubik) (Regular, Medium, Bold and ExtraBold), which also covers Hebrew.
 
+The player's icons are [Material Symbols](https://fonts.google.com/icons) Rounded, filled, copied into the app as vector drawables.
+
 **Logo and app icon:** not designed yet. The canvas shows a placeholder (a rounded sign-blue tile with a winding white road, a pink centre line and a yellow sun), which is not the final mark.
 
 **Portraits** are illustrated with AI ([0017](adr/0017-ai-portraits-from-photos-where-possible.md)): restrained styling for sombre subjects, symbolic images where there's no photo, and no invented faces for revered rabbis.
