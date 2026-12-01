@@ -11,7 +11,9 @@ import androidx.compose.ui.test.onRoot
 import com.derechagav.location.LocationPermission
 import com.derechagav.map.MapScreen
 import com.derechagav.onboarding.OnboardingScreen
+import com.derechagav.stories.FullPlayer
 import com.derechagav.stories.NowPlaying
+import com.derechagav.stories.PlayerControls
 import com.derechagav.stories.Story
 import com.derechagav.streets.Street
 import com.derechagav.ui.theme.DerechAgavTheme
@@ -114,6 +116,32 @@ class ScreenshotsTest {
             }
         }
         capture("map-mini-player-finished")
+    }
+
+    @Test
+    fun `full player playing a story`() {
+        composeRule.setContent {
+            DerechAgavTheme {
+                FullPlayer(
+                    nowPlaying = NowPlaying(
+                        story = Story(
+                            entry = "דיזנגוף, מאיר",
+                            person = "Meir Dizengoff",
+                            text = "One of the founders of the Ahuzat Bayit society, the beginning of Tel Aviv, " +
+                                "and the first mayor of \"the first Hebrew city.\" He was born in Romania and " +
+                                "moved with his family to Kishinev. He served in the Russian army and was " +
+                                "stationed in Zhitomir, where he met his future wife, Zina.",
+                        ),
+                        street = "Dizengoff",
+                        playing = true,
+                        progress = 0.45f,
+                    ),
+                    controls = PlayerControls(),
+                    onMinimize = {},
+                )
+            }
+        }
+        capture("full-player")
     }
 
     private fun capture(name: String) {

@@ -225,11 +225,153 @@ class StoryPlayerTest {
         assertEquals("You're on Lassalle, named after Ferdinand Lassalle.", narrator.intros.last())
     }
 
+    // Sixty six-letter words: word n starts at 7 × (n - 1), and 10 seconds is about 150 characters.
+    private val longStory = Story(
+        entry = "בוגרשוב",
+        person = "Zvi Bograshov",
+        text = (1..60).joinToString(" ") { "word%02d".format(it) },
+    )
+
+    @Test
+    fun `forward 10 seconds reads on from the start of the word about 150 characters ahead`() {
+        player.onStreet(longStory, "Bograshov")
+        narrator.reach(14)
+
+        player.skipForward()
+
+        assertEquals(longStory.text to 161, narrator.spoken.last())
+        assertEquals(161f / longStory.text.length, player.nowPlaying!!.progress)
+        assertTrue(player.nowPlaying!!.playing)
+    }
+
+    @Test
+    fun `back 10 seconds reads again from the start of the word about 150 characters back`() {
+        player.onStreet(longStory, "Bograshov")
+        narrator.reach(203)
+
+        player.skipBack()
+
+        assertEquals(longStory.text to 49, narrator.spoken.last())
+        assertNull(narrator.intros.last())
+    }
+
+    @Test
+    fun `back 10 seconds near the start goes back to the beginning, intro and all`() {
+        player.onStreet(longStory, "Bograshov")
+        narrator.reach(70)
+
+        player.skipBack()
+
+        assertEquals(longStory.text to 0, narrator.spoken.last())
+        assertEquals("You're on Bograshov, named after Zvi Bograshov.", narrator.intros.last())
+    }
+
+    @Test
+    fun `forward 10 seconds past the end finishes the story`() {
+        player.onStreet(lassalle, "Lassalle")
+
+        player.skipForward()
+
+        assertTrue(narrator.stopped)
+        assertTrue(player.nowPlaying!!.finished)
+        assertEquals(1f, player.nowPlaying!!.progress)
+    }
+
+    @Test
+    fun `forward 10 seconds past the end plays the next street's story`() {
+        player.onStreet(lassalle, "Lassalle")
+        player.onStreet(dizengoff, "Dizengoff")
+
+        player.skipForward()
+
+        assertEquals(dizengoff, player.nowPlaying!!.story)
+        assertEquals(dizengoff.text to 0, narrator.spoken.last())
+    }
+
+    @Test
+    fun `skipping while paused moves the place without reading, and play reads on from there`() {
+        player.onStreet(longStory, "Bograshov")
+        player.playPause()
+        val spokenBefore = narrator.spoken.size
+
+        player.skipForward()
+
+        assertEquals(spokenBefore, narrator.spoken.size)
+        assertFalse(player.nowPlaying!!.playing)
+        assertEquals(147f / longStory.text.length, player.nowPlaying!!.progress)
+
+        player.playPause()
+
+        assertEquals(longStory.text to 147, narrator.spoken.last())
+    }
+
+    @Test
+    fun `back 10 seconds on a finished story leaves it paused near the end`() {
+        player.onStreet(longStory, "Bograshov")
+        narrator.finish()
+
+        player.skipBack()
+
+        val nowPlaying = player.nowPlaying!!
+        assertFalse(nowPlaying.finished)
+        assertFalse(nowPlaying.playing)
+        assertEquals(266f / longStory.text.length, nowPlaying.progress)
+    }
+
+    @Test
+    fun `the speed goes from normal to faster, then slower, then back to normal`() {
+        player.onStreet(lassalle, "Lassalle")
+        assertEquals(1f, player.nowPlaying!!.speed)
+
+        val speeds = (1..4).map {
+            player.changeSpeed()
+            player.nowPlaying!!.speed
+        }
+
+        assertEquals(listOf(1.25f, 1.5f, 0.75f, 1f), speeds)
+        assertEquals(1f, narrator.readingSpeed)
+    }
+
+    @Test
+    fun `changing speed mid-story reads on from the same place at the new speed`() {
+        player.onStreet(longStory, "Bograshov")
+        narrator.reach(42)
+
+        player.changeSpeed()
+
+        assertEquals(1.25f, narrator.readingSpeed)
+        assertEquals(longStory.text to 42, narrator.spoken.last())
+    }
+
+    @Test
+    fun `the speed carries on to the next story`() {
+        player.onStreet(lassalle, "Lassalle")
+        player.changeSpeed()
+        player.onStreet(dizengoff, "Dizengoff")
+
+        narrator.finish()
+
+        assertEquals(1.25f, player.nowPlaying!!.speed)
+        assertEquals(1.25f, narrator.readingSpeed)
+    }
+
+    @Test
+    fun `the times are estimated from the length of the text, at about 15 characters a second`() {
+        player.onStreet(longStory, "Bograshov")
+        narrator.reach(147)
+
+        val nowPlaying = player.nowPlaying!!
+
+        assertEquals(28, nowPlaying.durationSeconds)
+        assertEquals(9, nowPlaying.elapsedSeconds)
+    }
+
     /** Records what it was asked to say, and lets a test move the speech along. */
     private class FakeNarrator : Narrator {
         val spoken = mutableListOf<Pair<String, Int>>()
         val intros = mutableListOf<String?>()
         var stopped = false
+        var readingSpeed = 1f
         private var onProgress: (Int) -> Unit = {}
         private var onDone: () -> Unit = {}
 
@@ -243,6 +385,10 @@ class StoryPlayerTest {
 
         override fun stop() {
             stopped = true
+        }
+
+        override fun setSpeed(speed: Float) {
+            readingSpeed = speed
         }
 
         fun reach(offset: Int) = onProgress(offset)
