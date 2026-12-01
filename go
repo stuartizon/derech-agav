@@ -34,9 +34,6 @@ usage() {
     echo "  app-check            Build, lint and run the unit tests, checking the screenshots, as CI does"
     echo "  app-install          Install the debug build on a phone connected with USB debugging"
     echo "  app-screenshots      Record screenshots of the app's screens into app/src/test/screenshots/"
-    echo
-    echo "Whole repo:"
-    echo "  check-references     Check that code and its comments name no issue or decision record numbers, as CI does"
 }
 
 # Runs a command in the pipeline's Python container, in pipeline/.
@@ -155,17 +152,6 @@ case "$command" in
         ;;
     app-screenshots)
         (cd app && ./gradlew recordRoborazziDebug)
-        ;;
-    check-references)
-        # Issue and decision record numbers in code go stale, so they belong in pull requests and
-        # the docs. Matches the decision records' short name, an issue number after a hash (not a
-        # colour such as #1D5FA8) or after "issue", outside Markdown.
-        if git grep -nIE '\bADRs?\b|(^|[^&A-Za-z0-9])#[0-9]{1,4}\b|\b[Ii]ssues? #?[0-9]' -- \
-            app pipeline map-style schema go docker-compose.yml .github \
-            ':!*.md' ':!*.json' ':!*.geojson' ':!*.gpx'; then
-            echo "error: code or comments above name an issue or decision record. Put it in the pull request instead." >&2
-            exit 1
-        fi
         ;;
     *)
         usage

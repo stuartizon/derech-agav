@@ -19,7 +19,7 @@ data class TrackPoint(
 )
 
 /**
- * A walk written as a GPX 1.1 track. Each point is flushed to disk as it's added, so
+ * A walk written as a GPX 1.1 track (ADR 0021). Each point is flushed to disk as it's added, so
  * a crash loses at most the last fix and leaves a file that only lacks its closing tags.
  */
 class GpxTrackFile private constructor(private val out: Writer) : Closeable {

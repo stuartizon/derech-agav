@@ -13,7 +13,7 @@ import java.util.Locale
 
 /**
  * Reads stories aloud with the phone's own text to speech, in American English. The first test
- * app does this before the pipeline makes audio.
+ * app does this before the pipeline makes audio (ADR 0008).
  */
 class TextToSpeechNarrator(context: Context) : Narrator {
 

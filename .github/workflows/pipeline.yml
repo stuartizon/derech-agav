@@ -81,7 +81,7 @@ jobs:
         if: steps.changed.outputs.map
         run: |
           # Each build is its own release, so the app can pin one. GitHub releases are a
-          # stopgap until the map moves to R2. The street shapes are built from the
+          # stopgap until the map moves to R2 (ADR 0004). The street shapes are built from the
           # same extract, so they match the map.
           tag="map-$(date -u +%F)-$GITHUB_RUN_NUMBER"
           file=pipeline/out/tel-aviv.pmtiles

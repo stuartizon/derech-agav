@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Debug builds only, merged into the main manifest: the walk recorder. -->
+<!-- Debug builds only, merged into the main manifest: the walk recorder (ADR 0021). -->
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
-    <!-- A foreground service that uses location while the app is in use. Fine
+    <!-- A foreground service that uses location while the app is in use (ADR 0011). Fine
          location is in the main manifest too; it's repeated here because lint checks this file
          on its own. -->
     <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />

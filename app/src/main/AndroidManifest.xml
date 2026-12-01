@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
-    <!-- Location only while the app is in use, never in the background. -->
+    <!-- Location only while the app is in use, never in the background (ADR 0011). -->
     <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
     <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
 
-    <!-- To find the phone's text-to-speech engine, which reads the stories aloud. -->
+    <!-- To find the phone's text-to-speech engine, which reads the stories aloud (ADR 0008). -->
     <queries>
         <intent>
             <action android:name="android.intent.action.TTS_SERVICE" />

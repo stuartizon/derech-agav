@@ -24,7 +24,7 @@ import kotlinx.coroutines.flow.asStateFlow
 
 /**
  * Records a walk to a GPX file, with a GPS fix every second. It runs as a foreground service, so
- * it keeps recording with the screen off using only "while using the app" location:
+ * it keeps recording with the screen off using only "while using the app" location (ADR 0011):
  * Android counts a foreground service the user started from the app as the app being in use.
  *
  * Debug builds only. It reads the GPS directly rather than through Google Play services, so the
