@@ -119,7 +119,6 @@ case "$command" in
         pipeline uv run --locked pytest street_guide_checks
         ;;
     translate-street-guide)
-        shift
         pipeline uv run --locked translate-street-guide sources/street-guide.json sources/street-guide.en.json "$@"
         ;;
     validate-style)
