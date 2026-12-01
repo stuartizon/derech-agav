@@ -39,15 +39,15 @@ def test_matches_a_person_named_surname_first_in_the_guide() -> None:
 
 
 def test_sets_aside_street_types_and_titles() -> None:
-    assert matched(['שד\' נורדאו מקס ד"ר'], [NORDAU]) == {
-        'שד\' נורדאו מקס ד"ר': ('נורדאו, מקס, ד"ר', "same name")
+    assert matched(["שד' נורדאו מקס ד\"ר"], [NORDAU]) == {
+        "שד' נורדאו מקס ד\"ר": ('נורדאו, מקס, ד"ר', "same name")
     }
 
 
 def test_matches_an_entry_s_other_name() -> None:
     neeman = entry("אבא ושרה", other_names=["נאמן"])
 
-    assert matched(["נאמן"], [neeman]) == {"נאמן": ("אבא ושרה", "same name")}
+    assert matched(["נאמן"], [neeman]) == {"נאמן": ("אבא ושרה", "similar name")}
 
 
 def test_matches_a_street_named_with_part_of_an_entry_s_name() -> None:
