@@ -82,3 +82,12 @@ def test_names_leave_out_when_people_lived(entries: list[dict]) -> None:
     when = re.compile(r"המאה ה|נולד ב|נפטר ב")
     names = [n for e in entries for n in [e["name"], *e["other_names"]] if when.search(n)]
     assert names == []
+
+
+def test_no_text_is_only_a_pointer(entries: list[dict]) -> None:
+    assert [e["name"] for e in entries if re.match(r"\*?\s*רא[וה] ", e["text"])] == []
+
+
+def test_no_pointer_lines_are_left_in_the_text(entries: list[dict]) -> None:
+    pointer = re.compile(r"(?:^|\n|[.:] )[^.\n]{2,60} [–-] רא[וה] [^.\n]{2,60}(?:\n|$)")
+    assert [e["name"] for e in entries if pointer.search(e["text"])] == []
