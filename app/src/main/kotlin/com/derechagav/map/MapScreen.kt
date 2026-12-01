@@ -1,5 +1,9 @@
 package com.derechagav.map
 
+import androidx.activity.compose.BackHandler
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.slideInVertically
+import androidx.compose.animation.slideOutVertically
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -20,6 +24,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -32,8 +37,10 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.derechagav.R
 import com.derechagav.location.LocationPermission
+import com.derechagav.stories.FullPlayer
 import com.derechagav.stories.MiniPlayer
 import com.derechagav.stories.NowPlaying
+import com.derechagav.stories.PlayerControls
 import com.derechagav.streets.Street
 import com.derechagav.ui.theme.Ink
 import com.derechagav.ui.theme.Sand
@@ -47,7 +54,8 @@ import com.derechagav.ui.theme.SeaMist
  * Until the user allows [location], a banner asks for it. Dismissing the banner, or declining
  * the system's prompt, hides it until the app next starts. Once allowed, a card at the top shows
  * the [street] the user is on, once one has been found. While there's a story [nowPlaying], a
- * mini player floats near the bottom of the map.
+ * mini player floats near the bottom of the map. Tapping it opens the full player over the map,
+ * and swiping that down, its arrow or Back takes it back to the mini player.
  */
 @Composable
 fun MapScreen(
@@ -56,10 +64,14 @@ fun MapScreen(
     modifier: Modifier = Modifier,
     street: Street? = null,
     nowPlaying: NowPlaying? = null,
-    onPlayPause: () -> Unit = {},
+    controls: PlayerControls = PlayerControls(),
 ) {
     var showCredits by rememberSaveable { mutableStateOf(false) }
     var showLocationBanner by rememberSaveable { mutableStateOf(true) }
+    var showFullPlayer by rememberSaveable { mutableStateOf(false) }
+    val fullPlayerOpen = showFullPlayer && nowPlaying != null
+
+    BackHandler(enabled = fullPlayerOpen) { showFullPlayer = false }
 
     Box(modifier.fillMaxSize()) {
         map(Modifier.fillMaxSize(), location.granted)
@@ -93,12 +105,25 @@ fun MapScreen(
                 .navigationBarsPadding(),
         ) {
             Credits(showCredits, onToggle = { showCredits = !showCredits })
-            if (nowPlaying != null) {
+            if (nowPlaying != null && !fullPlayerOpen) {
                 MiniPlayer(
                     nowPlaying = nowPlaying,
-                    onPlayPause = onPlayPause,
+                    onPlayPause = controls.onPlayPause,
+                    onOpen = { showFullPlayer = true },
                     modifier = Modifier.padding(start = 10.dp, end = 10.dp, bottom = 18.dp),
                 )
+            }
+        }
+        AnimatedVisibility(
+            visible = fullPlayerOpen,
+            enter = slideInVertically { it },
+            exit = slideOutVertically { it },
+        ) {
+            // Keeps showing the last story while it slides away.
+            val shown = remember { mutableStateOf(nowPlaying) }
+            if (nowPlaying != null) shown.value = nowPlaying
+            shown.value?.let {
+                FullPlayer(nowPlaying = it, controls = controls, onMinimize = { showFullPlayer = false })
             }
         }
     }

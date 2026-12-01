@@ -19,6 +19,9 @@ import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.test.performTouchInput
+import androidx.compose.ui.test.swipeDown
 import com.derechagav.stories.Narrator
 import com.derechagav.stories.Stories
 import com.derechagav.streets.Street
@@ -260,6 +263,75 @@ class DerechAgavAppTest {
         composeRule.onNodeWithContentDescription("Pause").performClick()
 
         composeRule.onNodeWithContentDescription("Play").assertIsDisplayed()
+    }
+
+    /** Opens the map on Dizengoff, whose story plays, and taps the mini player. */
+    private fun openFullPlayer() {
+        shadowOf(app).grantPermissions(ACCESS_FINE_LOCATION, ACCESS_COARSE_LOCATION)
+        streetYoureOn = Street(name = "דיזנגוף", nameEn = "Dizengoff", lines = emptyList())
+        openMap()
+        composeRule.onNodeWithText("Meir Dizengoff").performClick()
+        composeRule.waitForIdle()
+    }
+
+    @Test
+    fun `tapping the mini player opens the story in the full player`() {
+        openFullPlayer()
+
+        composeRule.onNodeWithTag("full player").assertIsDisplayed()
+        composeRule.onNodeWithContentDescription("Minimize").assertIsDisplayed()
+        composeRule.onNodeWithText("The first mayor.").performScrollTo().assertIsDisplayed()
+    }
+
+    @Test
+    fun `the minimize button takes the story back to the mini player`() {
+        openFullPlayer()
+
+        composeRule.onNodeWithContentDescription("Minimize").performClick()
+        composeRule.waitForIdle()
+
+        composeRule.onAllNodesWithTag("full player").assertCountEquals(0)
+        composeRule.onNodeWithText("Meir Dizengoff").assertIsDisplayed()
+    }
+
+    @Test
+    fun `back takes the full player back to the mini player`() {
+        openFullPlayer()
+
+        activity.onBackPressedDispatcher.onBackPressed()
+        composeRule.waitForIdle()
+
+        composeRule.onAllNodesWithTag("full player").assertCountEquals(0)
+        composeRule.onNodeWithText("Meir Dizengoff").assertIsDisplayed()
+    }
+
+    @Test
+    fun `swiping the full player down takes it back to the mini player`() {
+        openFullPlayer()
+
+        composeRule.onNodeWithTag("full player").performTouchInput { swipeDown() }
+        composeRule.waitForIdle()
+
+        composeRule.onAllNodesWithTag("full player").assertCountEquals(0)
+        composeRule.onNodeWithText("Meir Dizengoff").assertIsDisplayed()
+    }
+
+    @Test
+    fun `pause in the full player pauses the story`() {
+        openFullPlayer()
+
+        composeRule.onNodeWithContentDescription("Pause").performScrollTo().performClick()
+
+        composeRule.onNodeWithContentDescription("Play").assertIsDisplayed()
+    }
+
+    @Test
+    fun `forward 10 seconds past the end of a short story finishes it`() {
+        openFullPlayer()
+
+        composeRule.onNodeWithContentDescription("Forward 10 seconds").performScrollTo().performClick()
+
+        composeRule.onNodeWithContentDescription("Play again").assertIsDisplayed()
     }
 
     @Test
