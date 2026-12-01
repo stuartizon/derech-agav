@@ -354,6 +354,28 @@ class TestParsePage:
         [entry] = parse_page(page, letter="ב", revision=1)
         assert entry.text == "עיר בשווייץ, שבה התכנס הקונגרס – ראו בהמשך."
 
+    def test_keeps_a_sentence_that_points_elsewhere_across_lines(self) -> None:
+        page = (
+            "== המגיד מדובנא ==\nדרשן. נודעו גם המגיד\n"
+            "ממזריץ' – ראו דב בר המגיד ממזריץ'; המגיד מקוז'יניץ,\nהמגיד מצ'רנוביל ואחרים.\n"
+            "== המליץ ==\nעיתון. ועוד כמה, כמו המלך אלברט, המלך חירם,\n"
+            "המלך כורש – ראו אלברט, חירם, כורש\n"
+        )
+        entries = parse_page(page, letter="ה", revision=1)
+        assert [e.name for e in entries] == ["המגיד מדובנא", "המליץ"]
+
+    def test_an_anchor_after_a_pointer_line_isnt_a_lost_entry(self) -> None:
+        page = (
+            "== היתד ==\nכלי עבודה.\nהכהן, מרדכי – ראו בן הלל, מרדכי.\n{{עוגן|הכהן, צדוק}}\n\n"
+            "== הכהן, צדוק ==\nרב ראשי.\n"
+        )
+        entries = parse_page(page, letter="ה", revision=1)
+        assert [(e.name, e.see) for e in entries] == [
+            ("היתד", None),
+            ("הכהן, מרדכי", "בן הלל, מרדכי"),
+            ("הכהן, צדוק", None),
+        ]
+
     def test_a_pointer_has_no_text(self) -> None:
         pointer = parse_page(PAGE, letter="ת", revision=707410)[2]
         assert pointer.see == "השופט נופך"
