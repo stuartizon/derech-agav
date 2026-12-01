@@ -26,6 +26,8 @@ usage() {
     echo "  translate-street-guide [NAME...]"
     echo "                       Translate the guide's entries, or only the named ones, into pipeline/sources/street-guide.en.json"
     echo "                       with Claude (needs ANTHROPIC_API_KEY; costs money, and skips entries already translated)"
+    echo "  match-streets        Match the guide's entries to the street shapes the app pins, into"
+    echo "                       pipeline/sources/street-matches.json, keeping the rows checked by hand"
     echo
     echo "App, with Gradle:"
     echo "  app-build            Build the debug APK"
@@ -63,6 +65,17 @@ need_osm() {
         echo "error: pipeline/israel.osm.pbf not found. Run ./go download-osm first." >&2
         exit 1
     fi
+}
+
+# Downloads the street shapes that app/street-shapes.properties pins to pipeline/out/, and
+# checks them against its SHA-256.
+download_pinned_street_shapes() {
+    local url sha256
+    url=$(sed -n 's/^url=//p' app/street-shapes.properties)
+    sha256=$(sed -n 's/^sha256=//p' app/street-shapes.properties)
+    mkdir -p pipeline/out
+    curl -fsSL --retry 5 --retry-all-errors --retry-delay 15 -o pipeline/out/pinned-streets.geojson "$url"
+    echo "$sha256  pipeline/out/pinned-streets.geojson" | sha256sum --check --quiet
 }
 
 lint() {
@@ -120,6 +133,10 @@ case "$command" in
         ;;
     translate-street-guide)
         pipeline uv run --locked translate-street-guide sources/street-guide.json sources/street-guide.en.json "$@"
+        ;;
+    match-streets)
+        download_pinned_street_shapes
+        pipeline uv run --locked match-streets out/pinned-streets.geojson sources/street-guide.json sources/street-matches.json
         ;;
     validate-style)
         npx --yes --package @maplibre/maplibre-gl-style-spec@26.5.1 gl-style-validate map-style/style.json
