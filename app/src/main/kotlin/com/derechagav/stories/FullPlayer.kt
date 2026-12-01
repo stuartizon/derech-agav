@@ -312,27 +312,16 @@ private fun PlayPauseButton(nowPlaying: NowPlaying, onClick: () -> Unit) {
 /** The story's text, on a white card. */
 @Composable
 private fun StoryText(text: String, modifier: Modifier = Modifier) {
-    Column(
-        verticalArrangement = Arrangement.spacedBy(8.dp),
+    Text(
+        text = text,
+        fontFamily = BrandFontFamily,
+        fontSize = 16.sp,
+        lineHeight = 24.sp,
+        color = Ink,
         modifier = modifier
             .fillMaxWidth()
             .clip(RoundedCornerShape(20.dp))
             .background(Color.White)
             .padding(horizontal = 18.dp, vertical = 16.dp),
-    ) {
-        Text(
-            text = stringResource(R.string.player_story),
-            fontFamily = BrandFontFamily,
-            fontWeight = FontWeight.ExtraBold,
-            fontSize = 16.sp,
-            color = Ink,
-        )
-        Text(
-            text = text,
-            fontFamily = BrandFontFamily,
-            fontSize = 16.sp,
-            lineHeight = 24.sp,
-            color = Ink,
-        )
-    }
+    )
 }
