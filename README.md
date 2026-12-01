@@ -33,6 +33,10 @@ These run Gradle in `app/`, so `./gradlew` works there too.
 
 When you change a screen, run `./go app-screenshots` and commit the new images. `./go app-check` fails if a screen no longer matches its screenshot, and writes before, difference and after images to `app/build/outputs/roborazzi/`.
 
+### Trying stories without walking
+
+In debug builds, long-press a street on the map to play its story at once, as if you'd just walked onto it. The phone buzzes when a story starts. It picks the nearest street with a story within about a finger's width, so zoom in to pick between streets close together. Release builds ignore long-presses for now; once the app remembers the streets you've walked, they may let you replay those.
+
 ### Recording a test walk
 
 Debug builds have a second launcher icon, **Walk recorder**, for recording real walks as GPS tracks to test street detection against ([ADR 0021](docs/adr/0021-record-test-walks-as-gpx-in-debug-builds.md)). Release builds don't include it.
