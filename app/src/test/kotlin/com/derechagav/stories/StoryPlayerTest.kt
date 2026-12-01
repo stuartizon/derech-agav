@@ -194,6 +194,16 @@ class StoryPlayerTest {
     }
 
     @Test
+    fun `the player spells the person's name like the street`() {
+        val schindler = Story(entry = "שינדלר, אוסקר", person = "Oskar Schindler", text = "He saved 1,200 Jews.")
+
+        player.onStreet(schindler, "Oscar Schindler")
+
+        assertEquals("Oscar Schindler", player.nowPlaying!!.story.person)
+        assertEquals(listOf("You're on Oscar Schindler."), narrator.intros)
+    }
+
+    @Test
     fun `play after a pause part way through the story carries on without the intro`() {
         player.onStreet(lassalle, "Lassalle")
         narrator.reach(9)
