@@ -135,3 +135,8 @@ def test_writes_one_row_per_street_and_keeps_the_checked_ones(tmp_path: Path) ->
         {"street": "יגאל", "entry": "יגאל אלון", "match": "checked"},
         {"street": "ריינס", "entry": "ריינס, יצחק יעקב", "match": "similar name"},
     ]
+
+
+def test_keeps_titles_when_a_name_is_only_a_title() -> None:
+    # "אלוף" is a rank, and also the name of a street and an entry about it.
+    assert matched(["אלוף"], [entry("אלוף")]) == {"אלוף": ("אלוף", "same name")}
