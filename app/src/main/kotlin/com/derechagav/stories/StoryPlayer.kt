@@ -33,7 +33,8 @@ data class NowPlaying(
 /**
  * Plays the story of each street you walk onto, through a [narrator], as if a walk had started.
  * Each story starts by saying the street and who it's named after, so someone listening with
- * headphones knows who it's about.
+ * headphones knows who it's about. The person's name is spelled as in the street's name where the
+ * two share it.
  *
  * A story plays at once if nothing else is playing. A new street mid-story waits for the story to
  * finish, and then the story of the latest street you've walked onto plays. Each story plays only
@@ -53,11 +54,12 @@ class StoryPlayer(private val narrator: Narrator) {
     /** Tells the player you're on the street named [street], whose story is [story], if any. */
     fun onStreet(story: Story?, street: String) {
         if (story == null || story.entry in played) return
+        val shown = story.copy(person = spelledLikeStreet(story.person, street))
         val current = nowPlaying
         if (current == null || current.finished) {
-            start(story, street)
+            start(shown, street)
         } else {
-            next = NowPlaying(story, street, playing = true, progress = 0f)
+            next = NowPlaying(shown, street, playing = true, progress = 0f)
         }
     }
 
@@ -116,6 +118,6 @@ class StoryPlayer(private val narrator: Narrator) {
  */
 fun spokenIntro(street: String, person: String): String = when {
     street.any { it in '\u0590'..'\u05FF' } -> "This street is named after $person."
-    street.equals(person, ignoreCase = true) -> "You're on $street."
+    sameName(street, person) -> "You're on $street."
     else -> "You're on $street, named after $person."
 }
