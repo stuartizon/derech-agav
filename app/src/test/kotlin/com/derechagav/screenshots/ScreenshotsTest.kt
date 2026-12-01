@@ -127,12 +127,7 @@ class ScreenshotsTest {
                         story = Story(
                             entry = "דיזנגוף, מאיר",
                             person = "Meir Dizengoff",
-                            // The start of Meir Dizengoff's entry in the street guide's translation.
-                            text = "One of the founders of the Ahuzat Bayit society, the beginning of Tel Aviv, " +
-                                "and the first mayor of \"the first Hebrew city.\" He was born in Romania and " +
-                                "moved with his family to Kishinev. He served in the Russian army and was " +
-                                "stationed in Zhitomir (where he met his future wife, Zina). He joined Hovevei " +
-                                "Zion in Odessa.",
+                            text = DIZENGOFF_STORY,
                         ),
                         street = "Dizengoff",
                         playing = true,
@@ -150,3 +145,8 @@ class ScreenshotsTest {
         composeRule.onRoot().captureRoboImage("${roborazziSystemPropertyOutputDirectory()}/$name.png")
     }
 }
+
+/** Meir Dizengoff's whole entry in the street guide's translation. */
+private val DIZENGOFF_STORY = """
+One of the founders of the Ahuzat Bayit society, the beginning of Tel Aviv, and the first mayor of "the first Hebrew city." He was born in Romania and moved with his family to Kishinev. He served in the Russian army and was stationed in Zhitomir (where he met his future wife, Zina). He joined Hovevei Zion in Odessa. He studied in Paris to become a chemical engineer, and in 1892 he undertook, on behalf of Baron Rothschild, to establish a glassware factory in the Land of Israel, at Tantura, which did not succeed. He returned to Europe, went into business in Odessa, and immigrated to the Land of Israel in 1905; he lived in Jaffa and was among the first to join the idea of founding a separate Jewish neighborhood, Ahuzat Bayit; he was elected to its committee and headed it from 1911 to 1921. As Tel Aviv grew, he was elected its first mayor in 1921; he resigned in late 1925 over a dispute about the budget, was elected again in 1928, and served until the year of his death. The street was named after him on his 73rd birthday. In 1926 he joined the Jewish National Council and was a member of the Zionist Executive as head of the Department of Trade and Industry. He wrote memoirs, With the People of Tel Aviv in Exile (about World War I). On his death he bequeathed his house to the Tel Aviv Museum.
+""".trim()
