@@ -86,6 +86,12 @@ _POINTER_LINE = re.compile(
     r"(רא[וה] (?!בהמשך|להלן|לעיל)[^\n.;]{2,60}?)\.?[ \t]*$",
     re.MULTILINE,
 )
+# A list of pointers that wraps onto a pointer line: "המלך אלברט, המלך חירם,\nהמלך כורש –
+# ראו אלברט, חירם, כורש". Each name has an entry of its own, so the list is left out.
+_POINTER_LIST = re.compile(
+    r"^(?!=)[^\n.=]{2,80},\n[^\n.=]{2,40} +[–-] +רא[וה] [^\n.;]{2,60}?\.?[ \t]*$",
+    re.MULTILINE,
+)
 # An entry whose whole text points to another: "ראו שמעון בן זומא".
 _ONLY_SEE = re.compile(r"\*?\s*רא[וה] ([^\n]{2,80}?)\.?")
 # Bracketed text, which may have lost its closing bracket at the end of the heading.
@@ -218,6 +224,7 @@ def parse_page(wikitext: str, letter: str, revision: int) -> list[Entry]:
     # Hidden marks can come before a heading's "==", some lines end in other line breaks than
     # a newline, and some headings hold notes over several lines, so those go first.
     wikitext = _drop_notes(_DIRECTION_MARKS.sub("", _NEWLINES.sub("\n", wikitext)))
+    wikitext = _POINTER_LIST.sub("", wikitext)
     wikitext = _POINTER_LINE.sub(r"== \1 – \2 ==", wikitext)
     parts = _HEADING.split(wikitext)
     entries = []
