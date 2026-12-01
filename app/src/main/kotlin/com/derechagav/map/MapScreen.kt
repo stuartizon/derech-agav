@@ -1,9 +1,6 @@
 package com.derechagav.map
 
 import androidx.activity.compose.BackHandler
-import androidx.compose.animation.AnimatedVisibility
-import androidx.compose.animation.slideInVertically
-import androidx.compose.animation.slideOutVertically
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -11,6 +8,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.navigationBarsPadding
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
@@ -29,11 +27,15 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.input.nestedscroll.nestedScroll
+import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
 import com.derechagav.R
 import com.derechagav.location.LocationPermission
@@ -41,11 +43,13 @@ import com.derechagav.stories.FullPlayer
 import com.derechagav.stories.MiniPlayer
 import com.derechagav.stories.NowPlaying
 import com.derechagav.stories.PlayerControls
+import com.derechagav.stories.rememberPlayerSheet
 import com.derechagav.streets.Street
 import com.derechagav.ui.theme.Ink
 import com.derechagav.ui.theme.Sand
 import com.derechagav.ui.theme.Sea
 import com.derechagav.ui.theme.SeaMist
+import kotlin.math.roundToInt
 
 /**
  * The home screen: the map of Tel Aviv. OpenStreetMap's credit sits behind a small info button
@@ -54,9 +58,10 @@ import com.derechagav.ui.theme.SeaMist
  * Until the user allows [location], a banner asks for it. Dismissing the banner, or declining
  * the system's prompt, hides it until the app next starts. Once allowed, a card at the top shows
  * the [street] the user is on, once one has been found. While there's a story [nowPlaying], a
- * mini player floats near the bottom of the map. Tapping it opens the full player over the map,
- * and swiping that down, its arrow or Back takes it back to the mini player. A long press on the
- * map goes to [onMapLongPress].
+ * mini player floats near the bottom of the map. Tapping it slides the full player up over
+ * everything, and swiping that down, its arrow or Back slides it away again, following the
+ * finger while it's dragged. A long press on the map goes to
+ * [onMapLongPress].
  */
 @Composable
 fun MapScreen(
@@ -70,12 +75,11 @@ fun MapScreen(
 ) {
     var showCredits by rememberSaveable { mutableStateOf(false) }
     var showLocationBanner by rememberSaveable { mutableStateOf(true) }
-    var showFullPlayer by rememberSaveable { mutableStateOf(false) }
-    val fullPlayerOpen = showFullPlayer && nowPlaying != null
+    val sheet = rememberPlayerSheet()
 
-    BackHandler(enabled = fullPlayerOpen) { showFullPlayer = false }
+    BackHandler(enabled = nowPlaying != null && sheet.isOpen) { sheet.minimize() }
 
-    Box(modifier.fillMaxSize()) {
+    Box(modifier.fillMaxSize().onSizeChanged { sheet.travel = it.height.toFloat().coerceAtLeast(1f) }) {
         map(Modifier.fillMaxSize(), location.granted, onMapLongPress)
         if (showLocationBanner && !location.granted) {
             LocationBanner(
@@ -107,36 +111,38 @@ fun MapScreen(
                 .navigationBarsPadding(),
         ) {
             Credits(showCredits, onToggle = { showCredits = !showCredits })
-            if (nowPlaying != null && !fullPlayerOpen) {
+            // Hidden once the full player covers it, so there's only one of each button.
+            if (nowPlaying != null && sheet.fraction < 1f) {
                 MiniPlayer(
                     nowPlaying = nowPlaying,
                     onPlayPause = controls.onPlayPause,
-                    onOpen = { showFullPlayer = true },
+                    onOpen = sheet::open,
                     modifier = Modifier.padding(start = 10.dp, end = 10.dp, bottom = 18.dp),
                 )
             }
         }
-        AnimatedVisibility(
-            visible = fullPlayerOpen,
-            enter = slideInVertically { it },
-            exit = slideOutVertically { it },
-        ) {
-            // Keeps showing the last story while it slides away.
-            val shown = remember { mutableStateOf(nowPlaying) }
-            if (nowPlaying != null) shown.value = nowPlaying
-            shown.value?.let {
-                FullPlayer(nowPlaying = it, controls = controls, onMinimize = { showFullPlayer = false })
-            }
+        if (nowPlaying != null && sheet.fraction > 0f) {
+            // A panel that slides up from the bottom of the screen, over the mini player. Its
+            // rounded top corners show while it slides, and sit under the phone's own when open.
+            FullPlayer(
+                nowPlaying = nowPlaying,
+                controls = controls,
+                onMinimize = sheet::minimize,
+                modifier = Modifier
+                    .offset { IntOffset(0, ((1f - sheet.fraction) * sheet.travel).roundToInt()) }
+                    .clip(RoundedCornerShape(topStart = 24.dp, topEnd = 24.dp))
+                    .nestedScroll(sheet.pullDown),
+            )
         }
     }
 }
 
 /** OpenStreetMap's credit, shown and hidden by a small info button. */
 @Composable
-private fun Credits(showCredits: Boolean, onToggle: () -> Unit) {
+private fun Credits(showCredits: Boolean, onToggle: () -> Unit, modifier: Modifier = Modifier) {
     Row(
         verticalAlignment = Alignment.CenterVertically,
-        modifier = Modifier.padding(8.dp),
+        modifier = modifier.padding(8.dp),
     ) {
         if (showCredits) {
             Text(

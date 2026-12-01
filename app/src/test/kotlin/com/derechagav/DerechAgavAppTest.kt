@@ -8,6 +8,7 @@ import androidx.activity.ComponentActivity
 import androidx.compose.foundation.layout.Box
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.assertIsDisplayed
@@ -21,7 +22,9 @@ import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performTouchInput
+import androidx.compose.ui.test.getBoundsInRoot
 import androidx.compose.ui.test.swipeDown
+import androidx.compose.ui.unit.dp
 import com.derechagav.map.MapLongPress
 import com.derechagav.stories.Narrator
 import com.derechagav.stories.Stories
@@ -337,6 +340,21 @@ class DerechAgavAppTest {
 
         composeRule.onAllNodesWithTag("full player").assertCountEquals(0)
         composeRule.onNodeWithText("Meir Dizengoff").assertIsDisplayed()
+    }
+
+    @Test
+    fun `the full player follows the finger down`() {
+        openFullPlayer()
+
+        composeRule.onNodeWithTag("full player").performTouchInput {
+            down(center)
+            moveBy(Offset(0f, 100f))
+            moveBy(Offset(0f, 200f))
+        }
+        composeRule.waitForIdle()
+
+        val top = composeRule.onNodeWithTag("full player").getBoundsInRoot().top
+        assertTrue("full player top is $top", top > 50.dp)
     }
 
     @Test

@@ -1,6 +1,5 @@
 package com.derechagav.stories
 
-import androidx.compose.animation.core.Animatable
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
@@ -27,26 +26,17 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.IconButtonDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.shadow
-import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.input.nestedscroll.NestedScrollConnection
-import androidx.compose.ui.input.nestedscroll.NestedScrollSource
-import androidx.compose.ui.input.nestedscroll.nestedScroll
-import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
-import androidx.compose.ui.unit.IntOffset
-import androidx.compose.ui.unit.Velocity
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.min
 import androidx.compose.ui.unit.sp
@@ -58,8 +48,6 @@ import com.derechagav.ui.theme.Ink
 import com.derechagav.ui.theme.InkMuted
 import com.derechagav.ui.theme.Sand
 import com.derechagav.ui.theme.SandEdge
-import kotlinx.coroutines.launch
-import kotlin.math.roundToInt
 
 /** What the player's buttons do. */
 class PlayerControls(
@@ -71,51 +59,21 @@ class PlayerControls(
 /**
  * The story full screen, as in a music app: a large portrait, the person's name and the street,
  * a progress bar with times, the playback controls and the story's text below them. The map is
- * hidden behind it. Swiping down, or the arrow at the top left, [onMinimize]s it to the mini
- * player.
+ * hidden behind it. The arrow at the top left [onMinimize]s it to the mini player; dragging it
+ * down is up to the [PlayerSheet] it's in.
  */
 @Composable
-fun FullPlayer(nowPlaying: NowPlaying, controls: PlayerControls, onMinimize: () -> Unit, modifier: Modifier = Modifier) {
-    val scope = rememberCoroutineScope()
-    val drag = remember { Animatable(0f) }
-    val dismissAt = with(LocalDensity.current) { DISMISS_DISTANCE.toPx() }
-
-    // Once the page is scrolled to the top, dragging down further pulls the player down with
-    // the finger; letting go far enough down, or flicking, minimizes it.
-    val pullDown = remember(onMinimize) {
-        object : NestedScrollConnection {
-            override fun onPreScroll(available: Offset, source: NestedScrollSource): Offset {
-                if (drag.value <= 0f || available.y >= 0f) return Offset.Zero
-                val up = maxOf(available.y, -drag.value)
-                scope.launch { drag.snapTo(drag.value + up) }
-                return Offset(0f, up)
-            }
-
-            override fun onPostScroll(consumed: Offset, available: Offset, source: NestedScrollSource): Offset {
-                if (source != NestedScrollSource.UserInput || available.y <= 0f) return Offset.Zero
-                scope.launch { drag.snapTo(drag.value + available.y) }
-                return Offset(0f, available.y)
-            }
-
-            override suspend fun onPreFling(available: Velocity): Velocity {
-                if (drag.value <= 0f) return Velocity.Zero
-                if (drag.value > dismissAt || available.y > DISMISS_VELOCITY) {
-                    onMinimize()
-                } else {
-                    drag.animateTo(0f)
-                }
-                return available
-            }
-        }
-    }
-
+fun FullPlayer(
+    nowPlaying: NowPlaying,
+    controls: PlayerControls,
+    onMinimize: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
     Column(
         modifier
             .fillMaxSize()
-            .offset { IntOffset(0, drag.value.roundToInt()) }
             .background(Sand)
             .testTag("full player")
-            .nestedScroll(pullDown)
             .verticalScroll(rememberScrollState())
             .statusBarsPadding()
             .navigationBarsPadding(),
@@ -168,12 +126,6 @@ fun FullPlayer(nowPlaying: NowPlaying, controls: PlayerControls, onMinimize: () 
         )
     }
 }
-
-/** How far down letting go of the player minimizes it. */
-private val DISMISS_DISTANCE = 120.dp
-
-/** How fast a flick down minimizes the player, in pixels a second. */
-private const val DISMISS_VELOCITY = 1500f
 
 /** The arrow that minimizes the player, and the street you're on. */
 @Composable
