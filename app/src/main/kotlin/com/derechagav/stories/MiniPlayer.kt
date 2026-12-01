@@ -35,7 +35,8 @@ import com.derechagav.ui.theme.SeaMist
 
 /**
  * A slim player floating over the map, as in a music app: the person's portrait, their name and
- * the street, a play/pause button and a thin progress line underneath.
+ * the street, a play/pause button and a thin progress line underneath. Once the story has
+ * finished, the button plays it again.
  */
 @Composable
 fun MiniPlayer(nowPlaying: NowPlaying, onPlayPause: () -> Unit, modifier: Modifier = Modifier) {
@@ -75,7 +76,7 @@ fun MiniPlayer(nowPlaying: NowPlaying, onPlayPause: () -> Unit, modifier: Modifi
             IconButton(onClick = onPlayPause, modifier = Modifier.size(48.dp)) {
                 val (icon, label) = when {
                     nowPlaying.playing -> R.drawable.ic_pause to R.string.player_pause
-                    nowPlaying.finished -> R.drawable.ic_play to R.string.player_play_again
+                    nowPlaying.finished -> R.drawable.ic_replay to R.string.player_play_again
                     else -> R.drawable.ic_play to R.string.player_play
                 }
                 Icon(

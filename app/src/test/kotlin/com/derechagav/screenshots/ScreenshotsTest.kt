@@ -95,6 +95,27 @@ class ScreenshotsTest {
         capture("map-mini-player")
     }
 
+    @Test
+    fun `map with a finished story in the mini player`() {
+        composeRule.setContent {
+            DerechAgavTheme {
+                MapScreen(
+                    map = standInMap,
+                    location = LocationPermission(granted = true) {},
+                    street = Street(name = "דיזנגוף", nameEn = "Dizengoff", lines = emptyList()),
+                    nowPlaying = NowPlaying(
+                        story = Story(entry = "דיזנגוף, מאיר", person = "Meir Dizengoff", text = "The first mayor."),
+                        street = "Dizengoff",
+                        playing = false,
+                        progress = 1f,
+                        finished = true,
+                    ),
+                )
+            }
+        }
+        capture("map-mini-player-finished")
+    }
+
     private fun capture(name: String) {
         composeRule.onRoot().captureRoboImage("${roborazziSystemPropertyOutputDirectory()}/$name.png")
     }
