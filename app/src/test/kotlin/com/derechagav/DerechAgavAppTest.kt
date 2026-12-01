@@ -78,8 +78,6 @@ class DerechAgavAppTest {
         }
 
         override fun stop() {}
-
-        override fun setSpeed(speed: Float) {}
     }
 
     private val activity get() = composeRule.activity
@@ -334,16 +332,6 @@ class DerechAgavAppTest {
         composeRule.onNodeWithContentDescription("Forward 10 seconds").performScrollTo().performClick()
 
         composeRule.onNodeWithContentDescription("Play again").assertIsDisplayed()
-    }
-
-    @Test
-    fun `the speed button changes the reading speed`() {
-        openFullPlayer()
-        composeRule.onNodeWithText("1×").performScrollTo().assertIsDisplayed()
-
-        composeRule.onNodeWithContentDescription("Reading speed").performClick()
-
-        composeRule.onNodeWithText("1.25×").assertIsDisplayed()
     }
 
     @Test

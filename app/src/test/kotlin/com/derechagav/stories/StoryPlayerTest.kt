@@ -319,43 +319,6 @@ class StoryPlayerTest {
     }
 
     @Test
-    fun `the speed goes from normal to faster, then slower, then back to normal`() {
-        player.onStreet(lassalle, "Lassalle")
-        assertEquals(1f, player.nowPlaying!!.speed)
-
-        val speeds = (1..4).map {
-            player.changeSpeed()
-            player.nowPlaying!!.speed
-        }
-
-        assertEquals(listOf(1.25f, 1.5f, 0.75f, 1f), speeds)
-        assertEquals(1f, narrator.readingSpeed)
-    }
-
-    @Test
-    fun `changing speed mid-story reads on from the same place at the new speed`() {
-        player.onStreet(longStory, "Bograshov")
-        narrator.reach(42)
-
-        player.changeSpeed()
-
-        assertEquals(1.25f, narrator.readingSpeed)
-        assertEquals(longStory.text to 42, narrator.spoken.last())
-    }
-
-    @Test
-    fun `the speed carries on to the next story`() {
-        player.onStreet(lassalle, "Lassalle")
-        player.changeSpeed()
-        player.onStreet(dizengoff, "Dizengoff")
-
-        narrator.finish()
-
-        assertEquals(1.25f, player.nowPlaying!!.speed)
-        assertEquals(1.25f, narrator.readingSpeed)
-    }
-
-    @Test
     fun `the times are estimated from the length of the text, at about 15 characters a second`() {
         player.onStreet(longStory, "Bograshov")
         narrator.reach(147)
@@ -371,7 +334,6 @@ class StoryPlayerTest {
         val spoken = mutableListOf<Pair<String, Int>>()
         val intros = mutableListOf<String?>()
         var stopped = false
-        var readingSpeed = 1f
         private var onProgress: (Int) -> Unit = {}
         private var onDone: () -> Unit = {}
 
@@ -385,10 +347,6 @@ class StoryPlayerTest {
 
         override fun stop() {
             stopped = true
-        }
-
-        override fun setSpeed(speed: Float) {
-            readingSpeed = speed
         }
 
         fun reach(offset: Int) = onProgress(offset)

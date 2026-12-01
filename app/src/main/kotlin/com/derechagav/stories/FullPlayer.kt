@@ -26,7 +26,6 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.IconButtonDefaults
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
@@ -43,8 +42,6 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.semantics.contentDescription
-import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
@@ -69,7 +66,6 @@ class PlayerControls(
     val onPlayPause: () -> Unit = {},
     val onSkipBack: () -> Unit = {},
     val onSkipForward: () -> Unit = {},
-    val onChangeSpeed: () -> Unit = {},
 )
 
 /**
@@ -260,40 +256,19 @@ private fun Time(seconds: Int) {
     )
 }
 
-/** Speed, back 10 seconds, play/pause, and forward 10 seconds. */
+/** Back 10 seconds, play/pause, and forward 10 seconds. */
 @Composable
 private fun Controls(nowPlaying: NowPlaying, controls: PlayerControls, modifier: Modifier = Modifier) {
-    val speedLabel = stringResource(R.string.player_speed)
     Row(
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.SpaceBetween,
+        horizontalArrangement = Arrangement.spacedBy(32.dp, Alignment.CenterHorizontally),
         modifier = modifier.fillMaxWidth(),
     ) {
-        TextButton(
-            onClick = controls.onChangeSpeed,
-            shape = CircleShape,
-            modifier = Modifier
-                .size(width = 64.dp, height = 48.dp)
-                .semantics { contentDescription = speedLabel },
-        ) {
-            Text(
-                text = speedText(nowPlaying.speed),
-                fontFamily = BrandFontFamily,
-                fontWeight = FontWeight.Bold,
-                fontSize = 15.sp,
-                color = Ink,
-                maxLines = 1,
-            )
-        }
         SkipButton(R.drawable.ic_replay_10, R.string.player_back_10, controls.onSkipBack)
         PlayPauseButton(nowPlaying, controls.onPlayPause)
         SkipButton(R.drawable.ic_forward_10, R.string.player_forward_10, controls.onSkipForward)
-        Spacer(Modifier.width(64.dp))
     }
 }
-
-/** The speed as the speed button shows it, such as 1× or 1.25×. */
-private fun speedText(speed: Float): String = speed.toString().removeSuffix(".0") + "×"
 
 @Composable
 private fun SkipButton(icon: Int, label: Int, onClick: () -> Unit) {

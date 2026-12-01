@@ -66,7 +66,6 @@ fun DerechAgavApp(
                         onPlayPause = player::playPause,
                         onSkipBack = player::skipBack,
                         onSkipForward = player::skipForward,
-                        onChangeSpeed = player::changeSpeed,
                     )
                 },
             )

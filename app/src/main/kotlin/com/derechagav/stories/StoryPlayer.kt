@@ -17,15 +17,11 @@ interface Narrator {
 
     /** Stops reading. */
     fun stop()
-
-    /** Reads at [speed] times the normal rate from the next time it's asked to speak. */
-    fun setSpeed(speed: Float)
 }
 
 /**
  * The story in the player: the [story], the name of the [street] it's playing for, whether it's
- * [playing], how far through it is from 0 to 1, whether it has [finished], and the [speed] it's
- * read at.
+ * [playing], how far through it is from 0 to 1, and whether it has [finished].
  */
 data class NowPlaying(
     val story: Story,
@@ -33,7 +29,6 @@ data class NowPlaying(
     val playing: Boolean,
     val progress: Float,
     val finished: Boolean = false,
-    val speed: Float = 1f,
 ) {
     /**
      * About how long the story takes to read at normal speed. Text to speech doesn't say how long
@@ -50,9 +45,6 @@ const val CHARACTERS_PER_SECOND = 15f
 
 /** How far back and forward 10 seconds go. */
 private const val SKIP_SECONDS = 10
-
-/** The reading speeds, in the order the speed button goes through them. */
-private val SPEEDS = listOf(1f, 1.25f, 1.5f, 0.75f)
 
 /**
  * Plays the story of each street you walk onto, through a [narrator], as if a walk had started.
@@ -73,7 +65,6 @@ class StoryPlayer(private val narrator: Narrator) {
     private val played = mutableSetOf<String>()
     private var next: NowPlaying? = null
     private var position = 0
-    private var speed = 1f
 
     /** Tells the player you're on the street named [street], whose story is [story], if any. */
     fun onStreet(story: Story?, street: String) {
@@ -82,7 +73,7 @@ class StoryPlayer(private val narrator: Narrator) {
         if (current == null || current.finished) {
             start(story, street)
         } else {
-            next = NowPlaying(story, street, playing = true, progress = 0f, speed = speed)
+            next = NowPlaying(story, street, playing = true, progress = 0f)
         }
     }
 
@@ -128,19 +119,10 @@ class StoryPlayer(private val narrator: Narrator) {
         if (current.playing) speak(current.story, current.street, from = position)
     }
 
-    /** Goes to the next reading speed, reading on at that speed if it's playing. */
-    fun changeSpeed() {
-        val current = nowPlaying ?: return
-        speed = SPEEDS[(SPEEDS.indexOf(speed) + 1) % SPEEDS.size]
-        narrator.setSpeed(speed)
-        nowPlaying = current.copy(speed = speed)
-        if (current.playing) speak(current.story, current.street, from = position)
-    }
-
     private fun start(story: Story, street: String) {
         played += story.entry
         position = 0
-        nowPlaying = NowPlaying(story, street, playing = true, progress = 0f, speed = speed)
+        nowPlaying = NowPlaying(story, street, playing = true, progress = 0f)
         speak(story, street, from = 0)
     }
 

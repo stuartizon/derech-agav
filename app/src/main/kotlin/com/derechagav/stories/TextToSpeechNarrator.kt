@@ -22,7 +22,6 @@ class TextToSpeechNarrator(context: Context) : Narrator {
     private val main = Handler(Looper.getMainLooper())
     private var ready = false
     private var pending: (() -> Unit)? = null
-    private var speed = 1f
 
     // Each speak() starts a new generation, so callbacks for what was said before are dropped.
     private var generation = 0
@@ -36,7 +35,6 @@ class TextToSpeechNarrator(context: Context) : Narrator {
             if (status != TextToSpeech.SUCCESS) return@post
             tts.language = Locale.US
             bestVoice(tts.voices.orEmpty())?.let { tts.voice = it }
-            tts.setSpeechRate(speed)
             tts.setOnUtteranceProgressListener(listener)
             ready = true
             pending?.invoke()
@@ -82,11 +80,6 @@ class TextToSpeechNarrator(context: Context) : Narrator {
             }
         }
         if (ready) say() else pending = say
-    }
-
-    override fun setSpeed(speed: Float) {
-        this.speed = speed
-        if (ready) tts.setSpeechRate(speed)
     }
 
     override fun stop() {

@@ -127,10 +127,12 @@ class ScreenshotsTest {
                         story = Story(
                             entry = "דיזנגוף, מאיר",
                             person = "Meir Dizengoff",
+                            // The start of Meir Dizengoff's entry in the street guide's translation.
                             text = "One of the founders of the Ahuzat Bayit society, the beginning of Tel Aviv, " +
                                 "and the first mayor of \"the first Hebrew city.\" He was born in Romania and " +
                                 "moved with his family to Kishinev. He served in the Russian army and was " +
-                                "stationed in Zhitomir, where he met his future wife, Zina.",
+                                "stationed in Zhitomir (where he met his future wife, Zina). He joined Hovevei " +
+                                "Zion in Odessa.",
                         ),
                         street = "Dizengoff",
                         playing = true,
