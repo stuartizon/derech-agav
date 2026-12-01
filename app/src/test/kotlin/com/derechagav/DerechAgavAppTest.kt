@@ -221,12 +221,12 @@ class DerechAgavAppTest {
     @Test
     fun `once location is allowed, the map shows the street you're on`() {
         shadowOf(app).grantPermissions(ACCESS_FINE_LOCATION, ACCESS_COARSE_LOCATION)
-        streetYoureOn = Street(name = "דיזנגוף", nameEn = "Dizengoff", lines = emptyList())
+        streetYoureOn = Street(name = "בן יהודה", nameEn = "Ben Yehuda", lines = emptyList())
 
         openMap()
 
         assertTrue(streetAskedFor)
-        composeRule.onNodeWithText("Dizengoff").assertIsDisplayed()
+        composeRule.onNodeWithText("Ben Yehuda").assertIsDisplayed()
     }
 
     @Test

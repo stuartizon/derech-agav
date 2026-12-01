@@ -59,7 +59,7 @@ Numbered as on the design canvas.
 3. **Ready to walk:** a panel saying "Put your headphones in", with an auto-play switch, a note that Android will ask for notification permission next, and **Let's go** and Cancel buttons. It probably only needs showing before the first walk.
 4. **Walk mode:** full screen. At the top left, a minimise arrow and "Walk in progress · time · streets"; at the top right, the auto-play switch. Below them, a street-sign card with the street's Hebrew name, the person's portrait, name and one-line intro, a progress bar and playback controls, and a "crossing next" card. **End walk** is at the bottom.
    - **4b, a story finishes:** an "Added to your collection" card showing the person, the street coloured in, and the neighbourhood count.
-   - Not drawn yet: a slim "walk in progress" bar on the map after minimising.
+   - Minimized, the story plays on in a slim mini player over the map, as in a music app: a small portrait, the person's name and the street, play/pause, and a thin progress line underneath. For now, until there's a Start a walk flow, every street's story plays in the mini player as you walk onto it. A new street mid-story waits for the story to finish, then the latest street's story plays, and each story plays once.
 5. **Street tapped on the map** ([0007](adr/0007-teaser-from-anywhere-full-story-on-the-street.md)):
    - **5a, not walked:** a teaser (portrait, name, dates, intro), a lock note, and "Walk there to hear it · N min".
    - **5b, walked:** "In your collection · walked [date]", with **Listen** and **Read story** buttons.

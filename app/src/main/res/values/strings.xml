@@ -15,4 +15,7 @@
     <string name="location_banner_body">Only while you\'re using the app</string>
     <string name="location_banner_allow">Allow</string>
     <string name="location_banner_not_now">Not now</string>
+    <string name="player_play">Play</string>
+    <string name="player_pause">Pause</string>
+    <string name="player_play_again">Play again</string>
 </resources>

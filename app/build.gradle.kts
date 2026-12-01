@@ -165,11 +165,39 @@ val copyMapFont = tasks.register<CopyMapFont>("copyMapFont") {
     assetsDir = layout.buildDirectory.dir("generated/map-font-assets")
 }
 
+/**
+ * Copies the stories from pipeline/sources into assets at stories/: which guide entry each street
+ * is named after, and the guide's entries in English.
+ */
+abstract class CopyStories : DefaultTask() {
+    @get:InputFiles
+    abstract val sources: ConfigurableFileCollection
+
+    @get:OutputDirectory
+    abstract val assetsDir: DirectoryProperty
+
+    @TaskAction
+    fun copy() {
+        for (source in sources) {
+            source.copyTo(assetsDir.file("stories/${source.name}").get().asFile, overwrite = true)
+        }
+    }
+}
+
+val copyStories = tasks.register<CopyStories>("copyStories") {
+    sources.from(
+        file("../pipeline/sources/street-matches.json"),
+        file("../pipeline/sources/street-guide.en.json"),
+    )
+    assetsDir = layout.buildDirectory.dir("generated/stories-assets")
+}
+
 androidComponents {
     onVariants { variant ->
         variant.sources.assets?.addGeneratedSourceDirectory(downloadMap, DownloadPinnedFile::assetsDir)
         variant.sources.assets?.addGeneratedSourceDirectory(downloadStreetShapes, DownloadPinnedFile::assetsDir)
         variant.sources.assets?.addGeneratedSourceDirectory(copyMapFont, CopyMapFont::assetsDir)
+        variant.sources.assets?.addGeneratedSourceDirectory(copyStories, CopyStories::assetsDir)
     }
 }
 

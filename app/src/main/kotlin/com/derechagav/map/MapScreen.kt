@@ -32,6 +32,8 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.derechagav.R
 import com.derechagav.location.LocationPermission
+import com.derechagav.stories.MiniPlayer
+import com.derechagav.stories.NowPlaying
 import com.derechagav.streets.Street
 import com.derechagav.ui.theme.Ink
 import com.derechagav.ui.theme.Sand
@@ -44,7 +46,8 @@ import com.derechagav.ui.theme.SeaMist
  *
  * Until the user allows [location], a banner asks for it. Dismissing the banner, or declining
  * the system's prompt, hides it until the app next starts. Once allowed, a card at the top shows
- * the [street] the user is on, once one has been found.
+ * the [street] the user is on, once one has been found. While there's a story [nowPlaying], a
+ * mini player floats near the bottom of the map.
  */
 @Composable
 fun MapScreen(
@@ -52,6 +55,8 @@ fun MapScreen(
     location: LocationPermission,
     modifier: Modifier = Modifier,
     street: Street? = null,
+    nowPlaying: NowPlaying? = null,
+    onPlayPause: () -> Unit = {},
 ) {
     var showCredits by rememberSaveable { mutableStateOf(false) }
     var showLocationBanner by rememberSaveable { mutableStateOf(true) }
@@ -80,31 +85,49 @@ fun MapScreen(
                     .padding(12.dp),
             )
         }
-        Row(
-            verticalAlignment = Alignment.CenterVertically,
+        Column(
+            horizontalAlignment = Alignment.End,
             modifier = Modifier
-                .align(Alignment.BottomEnd)
-                .navigationBarsPadding()
-                .padding(8.dp),
+                .align(Alignment.BottomCenter)
+                .fillMaxWidth()
+                .navigationBarsPadding(),
         ) {
-            if (showCredits) {
-                Text(
-                    text = stringResource(R.string.map_attribution),
-                    style = MaterialTheme.typography.bodySmall,
-                    color = Ink,
-                    modifier = Modifier
-                        .background(Sand.copy(alpha = 0.9f), RoundedCornerShape(4.dp))
-                        .padding(horizontal = 6.dp, vertical = 2.dp),
+            Credits(showCredits, onToggle = { showCredits = !showCredits })
+            if (nowPlaying != null) {
+                MiniPlayer(
+                    nowPlaying = nowPlaying,
+                    onPlayPause = onPlayPause,
+                    modifier = Modifier.padding(start = 10.dp, end = 10.dp, bottom = 18.dp),
                 )
             }
-            IconButton(onClick = { showCredits = !showCredits }) {
-                Icon(
-                    painter = painterResource(R.drawable.ic_info),
-                    contentDescription = stringResource(R.string.map_credits),
-                    tint = Ink.copy(alpha = 0.6f),
-                    modifier = Modifier.size(20.dp),
-                )
-            }
+        }
+    }
+}
+
+/** OpenStreetMap's credit, shown and hidden by a small info button. */
+@Composable
+private fun Credits(showCredits: Boolean, onToggle: () -> Unit) {
+    Row(
+        verticalAlignment = Alignment.CenterVertically,
+        modifier = Modifier.padding(8.dp),
+    ) {
+        if (showCredits) {
+            Text(
+                text = stringResource(R.string.map_attribution),
+                style = MaterialTheme.typography.bodySmall,
+                color = Ink,
+                modifier = Modifier
+                    .background(Sand.copy(alpha = 0.9f), RoundedCornerShape(4.dp))
+                    .padding(horizontal = 6.dp, vertical = 2.dp),
+            )
+        }
+        IconButton(onClick = onToggle) {
+            Icon(
+                painter = painterResource(R.drawable.ic_info),
+                contentDescription = stringResource(R.string.map_credits),
+                tint = Ink.copy(alpha = 0.6f),
+                modifier = Modifier.size(20.dp),
+            )
         }
     }
 }
