@@ -55,14 +55,16 @@ import com.derechagav.ui.theme.SeaMist
  * the system's prompt, hides it until the app next starts. Once allowed, a card at the top shows
  * the [street] the user is on, once one has been found. While there's a story [nowPlaying], a
  * mini player floats near the bottom of the map. Tapping it opens the full player over the map,
- * and swiping that down, its arrow or Back takes it back to the mini player.
+ * and swiping that down, its arrow or Back takes it back to the mini player. A long press on the
+ * map goes to [onMapLongPress].
  */
 @Composable
 fun MapScreen(
-    map: @Composable (Modifier, showMyLocation: Boolean) -> Unit,
+    map: @Composable (Modifier, showMyLocation: Boolean, onLongPress: MapLongPress) -> Unit,
     location: LocationPermission,
     modifier: Modifier = Modifier,
     street: Street? = null,
+    onMapLongPress: MapLongPress = { _, _ -> false },
     nowPlaying: NowPlaying? = null,
     controls: PlayerControls = PlayerControls(),
 ) {
@@ -74,7 +76,7 @@ fun MapScreen(
     BackHandler(enabled = fullPlayerOpen) { showFullPlayer = false }
 
     Box(modifier.fillMaxSize()) {
-        map(Modifier.fillMaxSize(), location.granted)
+        map(Modifier.fillMaxSize(), location.granted, onMapLongPress)
         if (showLocationBanner && !location.granted) {
             LocationBanner(
                 onAllow = {

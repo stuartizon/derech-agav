@@ -56,6 +56,8 @@ android {
 
     buildFeatures {
         compose = true
+        // The app reads BuildConfig.DEBUG to turn on what only debug builds have.
+        buildConfig = true
     }
 
     testOptions {

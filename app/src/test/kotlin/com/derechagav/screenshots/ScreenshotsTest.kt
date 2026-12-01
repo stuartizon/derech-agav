@@ -9,6 +9,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onRoot
 import com.derechagav.location.LocationPermission
+import com.derechagav.map.MapLongPress
 import com.derechagav.map.MapScreen
 import com.derechagav.onboarding.OnboardingScreen
 import com.derechagav.stories.FullPlayer
@@ -43,7 +44,7 @@ class ScreenshotsTest {
     val composeRule = createComposeRule()
 
     // MapLibre draws with OpenGL, which Robolectric can't run, so the map is a plain stand-in.
-    private val standInMap = @Composable { modifier: Modifier, _: Boolean ->
+    private val standInMap = @Composable { modifier: Modifier, _: Boolean, _: MapLongPress ->
         Box(modifier.background(SeaMist), contentAlignment = Alignment.Center) {
             Text("The map is drawn on a phone only", color = Ink)
         }

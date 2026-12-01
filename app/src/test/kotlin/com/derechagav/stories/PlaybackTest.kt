@@ -330,6 +330,45 @@ class PlaybackTest {
     }
 
     /** Records what it was asked to say, and lets a test move the speech along. */
+    @Test
+    fun `playing a story now cuts in on the one that's playing`() {
+        playback.onStreet(dizengoff, "Dizengoff")
+
+        playback.play(lassalle, "Lassalle")
+
+        assertEquals(lassalle.text to 0, narrator.spoken.last())
+        assertEquals("You're on Lassalle, named after Ferdinand Lassalle.", narrator.intros.last())
+        assertEquals(lassalle, playback.nowPlaying!!.story)
+        assertEquals("Lassalle", playback.nowPlaying!!.street)
+        assertTrue(playback.nowPlaying!!.playing)
+    }
+
+    @Test
+    fun `a story can be played now again after it has played`() {
+        playback.onStreet(dizengoff, "Dizengoff")
+        narrator.finish()
+
+        playback.play(dizengoff, "Dizengoff")
+
+        assertEquals(2, narrator.spoken.size)
+        assertTrue(playback.nowPlaying!!.playing)
+        assertFalse(playback.nowPlaying!!.finished)
+    }
+
+    @Test
+    fun `a story played now while paused starts from the beginning`() {
+        playback.onStreet(lassalle, "Lassalle")
+        narrator.reach(9)
+        playback.playPause()
+
+        playback.play(dizengoff, "Dizengoff")
+        narrator.reach(4)
+        playback.playPause()
+        playback.playPause()
+
+        assertEquals(dizengoff.text to 4, narrator.spoken.last())
+    }
+
     private class FakeNarrator : Narrator {
         val spoken = mutableListOf<Pair<String, Int>>()
         val intros = mutableListOf<String?>()
