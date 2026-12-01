@@ -8,7 +8,7 @@ It covers Tel Aviv only, and is likely to stay that way.
 
 ## Status
 
-Early days. The app shows its onboarding screen, then the offline map of Tel Aviv with a dot for where you are and the name of the street you're walking on. As soon as it knows the street, the street guide's English entry for its namesake plays with the phone's own text to speech, in a mini player over the map, as if a walk had started by itself. The first milestone is a throwaway test app with a MapLibre map of Tel Aviv, live street detection on real walks, and on-phone speech reading a few hand-written stories.
+Early days. The app shows its onboarding screen, then the offline map of Tel Aviv with a dot for where you are and the name of the street you're walking on. As soon as it knows the street, the street guide's English entry for its namesake plays with the phone's own text to speech, in a mini player over the map, as if a walk had started by itself. Long-pressing any street on the map plays its story at once, so you can try the players without walking. The first milestone is a throwaway test app with a MapLibre map of Tel Aviv, live street detection on real walks, and on-phone speech reading a few hand-written stories.
 
 ## Running the app
 
@@ -32,10 +32,6 @@ To try a pull request before it merges, open the **App** workflow run from its c
 These run Gradle in `app/`, so `./gradlew` works there too.
 
 When you change a screen, run `./go app-screenshots` and commit the new images. `./go app-check` fails if a screen no longer matches its screenshot, and writes before, difference and after images to `app/build/outputs/roborazzi/`.
-
-### Trying stories without walking
-
-In debug builds, long-press a street on the map to play its story at once, as if you'd just walked onto it. The phone buzzes when a story starts. It picks the nearest street with a story within about a finger's width, so zoom in to pick between streets close together. Release builds ignore long-presses for now; once the app remembers the streets you've walked, they may let you replay those.
 
 ### Recording a test walk
 

@@ -33,8 +33,7 @@ import com.derechagav.ui.theme.DerechAgavTheme
  *
  * For now it's as if a walk starts by itself: each street's story plays as you walk onto it.
  * Long-pressing a street on the map plays its story at once, for the streets [canPlayFromMap]
- * allows. That's every street in debug builds, to try the players without walking, and none in
- * release builds until the app remembers which streets you've walked.
+ * allows. For now that's every street; later it may be only the streets you've walked.
  *
  * Onboarding shows on every launch for now; remembering it has been seen comes later.
  */
@@ -48,7 +47,7 @@ fun DerechAgavApp(
     },
     stories: @Composable () -> Stories? = { rememberStories() },
     narrator: @Composable () -> Narrator = { rememberTextToSpeechNarrator() },
-    canPlayFromMap: (Street) -> Boolean = { BuildConfig.DEBUG },
+    canPlayFromMap: (Street) -> Boolean = { true },
 ) {
     var showMap by rememberSaveable { mutableStateOf(false) }
     DerechAgavTheme {

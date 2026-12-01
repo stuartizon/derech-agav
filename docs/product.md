@@ -65,6 +65,7 @@ Numbered as on the design canvas.
 5. **Street tapped on the map** ([0007](adr/0007-teaser-from-anywhere-full-story-on-the-street.md)):
    - **5a, not walked:** a teaser (portrait, name, dates, intro), a lock note, and "Walk there to hear it · N min".
    - **5b, walked:** "In your collection · walked [date]", with **Listen** and **Read story** buttons.
+   - For now, instead, long-pressing any street plays its story at once in the player, cutting in on whatever's playing, and the phone buzzes. It picks the nearest street with a story within about a finger's width. Later this will narrow, for example to streets you've already walked.
 6. **Person screen:** only for people you've unlocked, with an "In your collection" tick. The text credits the municipal street guide, and the portrait is credited as an artist's impression ([0018](adr/0018-content-sources-and-credits.md)).
 7. **My Tel Aviv:** a back arrow, totals ("people met", "streets coloured in"), and two tabs:
    - **Places:** a pink progress bar for each neighbourhood.
