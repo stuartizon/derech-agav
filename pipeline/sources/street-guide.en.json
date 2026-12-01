@@ -179,9 +179,9 @@
     {
       "letter": "א",
       "he_name": "מאיר אֶבְּנֶר",
-      "input_hash": "e6a24e33f9815d9e018c952b6ab539183d7261c4e260be6e897475e6361e1e57",
-      "name": "Dr. Meir Ebner",
-      "text": "One of the leaders of the Zionist movement in Romania. He was born in Bukovina and earned a doctorate in law at the University of Czernowitz. He was a delegate to the First Zionist Congress and a member of the Zionist Executive Committee headed by Herzl. He was head of the Czernowitz Jewish community and was elected to Romania's legislative bodies: from 1926 to 1934 he served in the parliament and the senate. In 1940 he immigrated to the Land of Israel."
+      "input_hash": "8e6802c6956bef12f145e0a7c1d83657d72bc3cb6a74f85f8d51345289a1cb89",
+      "name": "Meir Ebner",
+      "text": "One of the leaders of the Zionist movement in Romania. He was born in Bukovina and earned a doctorate in law from the University of Czernowitz. He was a delegate to the First Zionist Congress and a member of the Zionist Actions Committee, headed by Herzl. He served as head of the Czernowitz Jewish community and was elected to Romania's legislative bodies: from 1926 to 1934 he was a member of the parliament and the Senate. In 1940 he immigrated to the Land of Israel."
     },
     {
       "letter": "א",
@@ -207,9 +207,9 @@
     {
       "letter": "א",
       "he_name": "אגריפס",
-      "input_hash": "09b23ea45d649b99b3f48c974042bcd7502b65935b832126ca6024a9ab924549",
+      "input_hash": "3a246a9fede6702c8dcd8e2cabb449d464c1a9e1e64f0a0888cc3a8557909853",
       "name": "Agrippa",
-      "text": "The last king of Judea. He was the son of Aristobulus II and the grandson of Mariamne the Hasmonean and Herod. He grew up in Rome and drifted away from Judaism. The Roman emperor Caligula made him king of Bashan and the Galilee (37 CE), and Emperor Claudius made him king of Judea and Samaria (41 CE). He won the affection of his people and drew closer again to Judaism and to the idea of Jewish independence. With his death, Jewish kings ceased to rule Judea; his son, Agrippa II, ruled over the Golan and the Hauran and aided Rome when the Great Revolt broke out."
+      "text": "The last king of Judea. The son of Aristobulus II and the grandson of Mariamne the Hasmonean and Herod. He grew up in Rome and drifted away from Judaism. He was appointed king of Bashan and the Galilee by the Roman emperor Caligula (37 CE) and king of Judea and Samaria by the emperor Claudius (41 CE). He won the affection of his people and grew close once again to Judaism and to the idea of Jewish independence. With his death, Jewish kings ceased to rule in Judea; his son, Agrippa II, ruled over the Golan and the Hauran and aided Rome when the Great Revolt broke out."
     },
     {
       "letter": "א",
@@ -487,9 +487,9 @@
     {
       "letter": "א",
       "he_name": "אברהם אידלסון",
-      "input_hash": "88c94cd1cb213e3e4006d2da4f3dc975e8be562a64ef3a9d5647cd7318c48515",
-      "name": "Abraham Idelson",
-      "text": "One of the leaders of Zionism in Russia. Born in Lithuania, he received a religious education and went on to study at the university in Moscow. He joined Bnei Zion (1887) and Ahad Ha'am's Bnei Moshe society (1889). He was one of the drafters of the Helsingfors (Helsinki) Program for Zionist activity in the Diaspora."
+      "input_hash": "3512f493f4e0823d6f87b7e2655231ec46e66a6df9dcec8df3fac01e3609d1c6",
+      "name": "Avraham Idelson",
+      "text": "One of the leaders of Zionism in Russia. He was born in Lithuania, received a religious education, and went on to study at the university in Moscow. He joined Bnei Zion (1887) and Ahad Ha'am's Bnei Moshe society (1889). He was one of the drafters of the Helsingfors (Helsinki) Program for Zionist activity in the Diaspora."
     },
     {
       "letter": "א",
@@ -658,13 +658,6 @@
       "input_hash": "87a2395b27d7f8498f7d342ad29c6e5c20826accfba39c97ee5f8461ab562d2d",
       "name": "Aluf Batzlot",
       "text": "Half the title of a work by Hayim Nahman Bialik, \"Aluf Batzlot ve-Aluf Shum\" (\"The Onion Chief and the Garlic Chief\"), in which the poet developed a folk tale about the wise and the would-be wise. It is no coincidence that the street is near the market, with its vegetable stalls, onions among them. The work was published as a separate book with illustrations by Yael Lior."
-    },
-    {
-      "letter": "א",
-      "he_name": "אלחנן, יצחק",
-      "input_hash": "c7693e051a24dced59523aeae6a0c83fb52eb583212225ecf96cf4186288ce9c",
-      "name": "Yitzhak Elchanan",
-      "text": ""
     },
     {
       "letter": "א",
@@ -1022,13 +1015,6 @@
       "input_hash": "fc84f2b8a9cf615eff69490db99db1cda2ba05d3ad9576733daa0cc52fe17928",
       "name": "Irgun",
       "text": "Irgun Zvai Leumi (National Military Organization). An underground organization that fought back against Arab attacks on the Zionist enterprise and against the decrees of the British Mandate government's White Paper. It began as a group that broke away from the Haganah in 1929 and was called Haganah B. In 1937 some of its members rejoined the Haganah, while the others remained in the Irgun and launched reprisal operations against the Arabs, first in the Galilee and later in Jerusalem, Haifa and elsewhere. David Raziel, its commander in 1939, halted operations against the British in order to help them in their war against the Nazis, and he was killed in Iraq during an operation on their behalf. In 1943 Menachem Begin was appointed commander-in-chief, and the organization waged a continuous struggle against the British until independence was achieved. Many Irgun members fell in clashes with the British army and the Mandate police, and several were sentenced to death and went to the gallows. The British stopped the hangings only after the Irgun executed two British sergeants in retaliation."
-    },
-    {
-      "letter": "א",
-      "he_name": "אקוסטה",
-      "input_hash": "df788a540d29e46820b0788df922360f3bba9cf46c51c24c6c945ff209449d6d",
-      "name": "Acosta",
-      "text": ""
     },
     {
       "letter": "א",
@@ -1390,9 +1376,16 @@
     {
       "letter": "ב",
       "he_name": "בזל",
-      "input_hash": "490f731189e744b9995120ecccc22d52761c23e0ac8d9cbdc7c76f89d6e0f862",
+      "input_hash": "a0ea12ac89f8dd6be69e4462079c09d6b7c78058a70864eef7fd60db0085b9e2",
       "name": "Basel",
-      "text": "A city in northwestern Switzerland where the First Zionist Congress convened in 1897. For this reason, the first formulation of the Zionist movement's path was called the Basel Program. Herzl made a prophetic statement about it: \"At Basel I founded the Jewish State.\" He even added that such a state would come into being in five years, or at most fifty years, and the state was indeed established fifty years after the First Zionist Congress."
+      "text": "A city in northwestern Switzerland where the First Zionist Congress convened in 1897. The first formulation of the Zionist movement's path was therefore called the Basel Program, and it was there that Herzl spoke a prophetic sentence: \"In Basel I founded the Jewish State.\" He even added that such a state would arise in 5 years, or at most 50 years, and the state was indeed established 50 years after the First Zionist Congress."
+    },
+    {
+      "letter": "ב",
+      "he_name": "בית ביאליק",
+      "input_hash": "f1893d4b3c7c25db52fb55eaa1786cd353596c83017c48a3af04062b62989609",
+      "name": "Bialik House",
+      "text": "A week after Hayim Nahman Bialik arrived in the Land of Israel in 1924, a ceremony was held in his honor in which a street was named after him – one of the rare cases in which a street was named after a living person. Today it is a modest street, but as early as 1925 it was the street where the Tel Aviv Municipality was housed. Construction of the national poet's house on this street began in 1925. Bialik financed the purchase of the lot with the proceeds from a special edition of his writings. The designer was the architect Joseph Minor, and the style was national, Land-of-Israel. \"It is a European house in its plan, in the style that was common at the beginning of the century. Its outer garb is borrowed from the repertoire of forms of Islamic architecture, freely combined...\" (A.B. Yaffe, The First Twenty Years, Hakibbutz Hameuchad). Bialik objected to the balcony on the front of the house, but the architect Minor argued that without it the house would be like a face without a nose (Haim Glicksberg, Bialik Day by Day). In the backyard a garden was planted that included all of the Seven Species. The interior of the house is decorated with ceramic tiles made in the Bezalel workshop, depicting the story of the spies, the Ark of the Covenant and the Twelve Tribes. Hayim Nahman and his wife Manya moved in 1926 into the house, which stands above the common folk partly because of the lay of the land – it is built on a natural hill. Bialik House, one of the most lavish in Tel Aviv, drew sharp criticism in circles of poor writers and poets. Bialik's personality was as many-sided as his work: poet, author of stories and legends, essayist, translator and editor, and at the same time a businessman and a man of society. In Tel Aviv he became a public figure, and so many people came to him asking for help that he was forced to hang a note on his door: \"H.N. Bialik receives callers at his home only on Mondays and Thursdays, from 5 to 7 in the evening.\" He died in July 1934; shortly before his death he moved out of his home and rented an apartment in Ramat Gan, leasing his house to a family from South Africa. After his death, his widow donated the house to the municipality and in return received an apartment on Melchett Street. After renovation, the house was opened to the public under the management of Moshe Ungerfeld. In the 1960s, Beit Manya Bialik was built on the grounds of the garden behind the house, designed by the city engineer Amiaz. The building was typical of the 1960s: straight lines and windows running the full height of the building. After Ungerfeld's death in 1980, a comprehensive renovation began that lasted seven years. Exhibitions and cultural events are held at Bialik House and Beit Manya."
     },
     {
       "letter": "ב",
@@ -1516,9 +1509,9 @@
     {
       "letter": "ב",
       "he_name": "בית השואבה",
-      "input_hash": "ad00304bb502884fbc34d2c09227450c77c805e48f86264f30f0a59b1df0e7d3",
+      "input_hash": "8742b5b428c89b3516c1791331e624bd3d8fd46bdd5519f69847d5eeef65a493",
       "name": "Beit HaShoeva",
-      "text": "Before the Temple was destroyed, a celebration was held there night after night during the intermediate days of Sukkot, and it may have been connected with the water libation, a custom instituted despite the opposition of the Sadducees. Yet the celebration itself centered on the kindling of lights: there was not a courtyard in Jerusalem that was not lit by the light of the Beit HaShoeva. The street takes its name from the municipal waterworks that once stood on it."
+      "text": "Before the Temple was destroyed, a celebration was held there every evening during the intermediate days of Sukkot, and it may have been connected with the water libation, a custom instituted despite the opposition of the Sadducees. Yet the expressions of joy were tied specifically to the kindling of light: there was not a courtyard in Jerusalem that was not lit by the light of Beit HaShoeva. The street's name comes from the municipal waterworks that once stood on it."
     },
     {
       "letter": "ב",
@@ -1642,9 +1635,9 @@
     {
       "letter": "ב",
       "he_name": "בלום ליאון",
-      "input_hash": "41c7466e023b04201a8269a2c6bb7d82eae7cfc1a7f707a847e2e17567095d2e",
+      "input_hash": "e59d87aca144644e75b88458c5d89ec0b7b82a1cc86a5e8bc449e0b29614782f",
       "name": "Léon Blum",
-      "text": "A prime minister of France of Jewish descent. He was the leader of the Socialist Party, and in 1919 he was among the party members who broke away rather than join the Comintern, the Communist International founded in the Soviet Union. In 1936 he became prime minister of France and resigned a year later. During World War II, at the end of 1940, he was arrested as an opponent of Pétain's regime; he was transferred to Germany and released in 1945. In 1946 he again served briefly as prime minister."
+      "text": "French prime minister of Jewish origin. He was the leader of the Socialist Party, and in 1919 he was among those who broke away from the party and refused to join the Comintern, the Communist International founded in the Soviet Union. In 1936 he became prime minister of France and resigned a year later. During World War II, at the end of 1940, he was arrested as an opponent of Pétain's regime. He was taken to Germany and was released in 1945. In 1946 he again served briefly as prime minister."
     },
     {
       "letter": "ב",
@@ -1670,9 +1663,9 @@
     {
       "letter": "ב",
       "he_name": "בן אביגדור",
-      "input_hash": "41e8e10f01d714f0b155cf17ada4129132def8a7807feb90d8ed34bdb3327c4f",
+      "input_hash": "77777d4918bd67a00f3ba8dcfd33b0e2c45cc30e20cc5b185f142b366b6ea818",
       "name": "Ben-Avigdor",
-      "text": "The pen name under which the writer and pioneer of Hebrew publishing Abraham Leib Shalkovich (1867-1921) signed his works. He was born in Lithuania and was active in the Hovevei Zion association and in teaching the Hebrew language. Articles and stories from his pen began appearing in 1889. He moved to Warsaw in 1891, became secretary of the Bnei Moshe association and began printing a series of inexpensive booklets, the Penny Books (Sifrei Agorah), which included some of his own work. In 1893 he and partners founded the Achiasaf publishing house in its first incarnation, and when he left it, he founded the Tushiya publishing house (1896). In 1901 he published a high-quality weekly for children called Olam Katan, and in 1913 he opened a new publishing house, Ahisefer. He died suddenly in Karlsbad, where he had come to take part in the 12th Zionist Congress."
+      "text": "The pen name under which the writer and pioneer of Hebrew publishing Abraham Leib Shalkovich (1867-1921) signed his works. Born in Lithuania, he was active in the Hovevei Zion association and in teaching the Hebrew language. Articles and stories from his pen began to appear in 1889. He moved to Warsaw in 1891, became secretary of the Bnei Moshe association, and began printing a series of cheap booklets, Sifrei Agorah (\"Penny Books\"), which included some of his own work. In 1893, together with partners, he founded the Ahiasaf publishing house in its first incarnation, and when he left it he founded the Tushiya publishing house (1896). In 1901 he published a quality weekly for children called Olam Katan, and in 1913 he opened a new publishing house, Ahisefer. He died suddenly in Karlsbad, where he had come to take part in the 12th Zionist Congress."
     },
     {
       "letter": "ב",
@@ -1712,16 +1705,9 @@
     {
       "letter": "ב",
       "he_name": "בן זאב יהודה ליב",
-      "input_hash": "434f50b1d27ebfea2b55f36e72dfceb1d8b88987ad73828a796903c99c8e0dbc",
-      "name": "Judah Leib Ben-Zeev",
-      "text": "Hebrew writer and lexicographer of the Haskalah (Jewish Enlightenment) period. He was born in Poland and worked as a teacher of young children in various towns. His wanderings took him as far as Berlin in 1787, where he published poems and articles in the Hebrew periodical HaMe'assef. He wrote a biblical dictionary, Otzar HaShorashim (a leading Hebrew dictionary of the Haskalah period), Hebrew readers for learning the language, and a book teaching reading and grammar. He translated the Proverbs of Ben Sira and the Book of Judith into German and Hebrew."
-    },
-    {
-      "letter": "ב",
-      "he_name": "בן זומא שמעון",
-      "input_hash": "e1586fef58eddc71844b27d9a7528fab4b3e0e6a619bc970df1e239379d623b2",
-      "name": "Shimon ben Zoma",
-      "text": ""
+      "input_hash": "f75e9a86d4d2e5e1a32ccb7f3dec4df1019f6e0a139a1d1482e693b104bc8f53",
+      "name": "Judah Leib Ben-Ze'ev",
+      "text": "Hebrew writer and lexicographer of the Haskalah (Jewish Enlightenment) period. He was born in Poland and worked as a teacher in various small towns. His wanderings took him as far as Berlin in 1787, where he published poems and articles in the Hebrew periodical HaMe'assef. He wrote a biblical dictionary, Otzar HaShorashim (a central Hebrew dictionary of the Haskalah period), Hebrew readers for learning the language, and a book teaching reading and grammar. He translated the Wisdom of Ben Sira and the Book of Judith into German and Hebrew."
     },
     {
       "letter": "ב",
@@ -1740,9 +1726,9 @@
     {
       "letter": "ב",
       "he_name": "בן־חֶסֶד",
-      "input_hash": "eba5f4634c79b53b03893a05f67ea702f8282a9f7aeedac8b9018c0ad3d70b01",
-      "name": "Ben-Hesed",
-      "text": "One of the district governors appointed by King Solomon: \"Ben-Hesed, in Arubboth; Socoh and all the land of Hepher were his\" (1 Kings 4)."
+      "input_hash": "ff05a48037018d96247f3d5c9141c5d0ee065f508182f9242e36ab6da9678bd5",
+      "name": "Ben Hesed",
+      "text": "One of the district governors appointed by King Solomon: \"Ben-hesed, in Arubboth; Socoh and all the land of Hepher were his\" (1 Kings 4)."
     },
     {
       "letter": "ב",
@@ -1768,9 +1754,9 @@
     {
       "letter": "ב",
       "he_name": "בן ישי אהרן זאב",
-      "input_hash": "1d3978803943c77da0829ca8da7e313e5b06532be034de9b09c2a671e6c8724d",
+      "input_hash": "daf915a7f6557c9ff9ae0c153262174e66f0aedd688d6a19a5f9a932b0b8fcef",
       "name": "Aharon Ze'ev Ben-Yishai",
-      "text": "A writer, translator, humorist and journalist who for many years headed the Tel Aviv Municipality's Names Committee and contributed his broad knowledge and fertile imagination to the city's stock of names. He was born in Ukraine and immigrated to the Land of Israel in 1920. He was a member of the editorial board of Haaretz from 1925 to 1932, and from then on he was editor of the Tel Aviv Municipality's publications, among them its official bulletin, Yedi'ot Iriyat Tel Aviv (Tel Aviv Municipality News), later Yedi'ot Tel Aviv. Most of the newspapers of his time printed articles, feuilletons and humorous verse from his pen, under his own name and a host of pen names. He also wrote humorous booklets and translated poems from Yiddish and German. Among other things, he wrote the poem \"Gamlat\": \"Camel, / my camel, / it's good for me, / it's bad for me...\""
+      "text": "A writer, translator, humorist and journalist who for many years headed the Tel Aviv Municipality's Names Committee and, with his broad knowledge and fertile imagination, contributed to the city's stock of names. He was born in Ukraine, immigrated to the Land of Israel in 1920, was a member of the editorial board of Haaretz from 1925 to 1932, and from then on was editor of the Tel Aviv Municipality's publications, among them its official bulletin, Yedi'ot Iriyat Tel Aviv, or Yedi'ot Tel Aviv. Most of the newspapers of his day printed articles, feuilletons and humorous verses from his pen, under his own name and a host of pen names. He also wrote humorous booklets and translated poems from Yiddish and German. Among other things, he wrote the song \"Gamelet\" (\"Camel Caravan\"): \"Camel / my camel / good for me / bad for me...\""
     },
     {
       "letter": "ב",
@@ -1789,9 +1775,9 @@
     {
       "letter": "ב",
       "he_name": "בן צבי יצחק",
-      "input_hash": "a3deb0f63787d54e3860011da5f98ad361417dfb2d6978ed91c87d778c3f66b9",
+      "input_hash": "0733fd5b499f7e8e70c88e305d52e72c1e3f0f6c83befa43c7796164c1733ebd",
       "name": "Yitzhak Ben-Zvi",
-      "text": "The second President of the State of Israel. Born in Ukraine, he was active in Jewish self-defense in his hometown of Poltava in 1905 and was one of the founders of the Poale Zion party in the district. He immigrated to the Land of Israel in 1907 and lived in Jaffa for a year. He was one of the founders of the HaShomer association, together with Rachel Yanait (later his wife), one of the founders of the Hebrew Gymnasium in Jerusalem in 1909, and one of its first teachers. He was expelled from the country together with David Ben-Gurion and went to the United States, where he worked to establish HeHalutz and to recruit a battalion that came to the Land of Israel with the British army. He was one of the leading representatives of the Jewish community (the Yishuv) during the British Mandate, serving as chairman of the Jewish National Council and later as its president. After the death of Chaim Weizmann he was elected President of the State, and he was granted honorary citizenship of Tel Aviv (1952); he was elected to two further terms. He studied the Land of Israel, the communities of Middle Eastern Jews, the Samaritans and more, and wrote books and studies on these subjects. Yad Ben-Zvi, an institute for research and teaching about the Land of Israel, is named after him."
+      "text": "The second President of the State of Israel. Born in Ukraine, he was active in Jewish self-defense in his hometown of Poltava in 1905 and was one of the founders of the Poale Zion party in the region. He immigrated to the Land of Israel in 1907 and lived in Jaffa for a year. He was one of the founders of the HaShomer association, and together with Rachel Yanait (later his wife) he was among the founders of the Hebrew Gymnasium in Jerusalem in 1909 and one of its first teachers. Expelled from the country along with David Ben-Gurion, he went to the United States, where he worked to establish HeHalutz and to recruit a battalion that came to the Land of Israel with the British army. He was one of the leading representatives of the Jewish community in the Mandate period, serving as chairman of the Jewish National Council and later as its president. Upon the death of Chaim Weizmann he was elected President of the State and was granted honorary citizenship of Tel Aviv (1952); he was elected to two more terms. He studied the Land of Israel, the Jewish communities of the East, the Samaritans and more, and wrote books and studies on these subjects. Yad Ben-Zvi, an institute for the study of the Land of Israel and the spreading of knowledge about it, is named after him."
     },
     {
       "letter": "ב",
@@ -1803,9 +1789,9 @@
     {
       "letter": "ב",
       "he_name": "בן שמן",
-      "input_hash": "7f64b1b2463cda528ae5e19efd16465410257cbd273754d399a76114a82415df",
+      "input_hash": "d934a622e77736771b466208c94679818ae731b8c3f7d5bcd6cedef09a40a57a",
       "name": "Ben Shemen",
-      "text": "A moshav and youth village east of Lod. It began as a school for orphans of the 1903 pogroms in Russia, which closed in 1907. In its place there was an agricultural farm, managed by Yitzhak Volcani. Today's youth village was founded by Dr. Siegfried Lehmann in 1927. The settlement began with the Atid oil factory, hence its name (shemen means \"oil\"); the first building was put up by Mordechai Freiman in 1905. The moshav was founded in 1920, and since 2000 it has been called Kerem Ben Shemen, after the Bible: \"My beloved had a vineyard on a very fruitful hill\" (keren ben shemen) (Isaiah 5). The new Moshav Ben Shemen was founded nearby in 1952. Not far away are streets named after institutions of a similar character: Mikveh Israel, Ayanot and Shefaya."
+      "text": "A moshav and youth village east of Lod. The first institution here was a school for orphans of the 1903 pogroms in Russia, which closed in 1907. In its place came an agricultural farm, run by Yitzhak Volcani. Today's youth village was founded by Dr. Siegfried Lehmann in 1927. The settlement began with a planned oil factory, hence its name; the first house was built by Mordechai Fraiman in 1905. The moshav was founded in 1920, and since 2000 it has been called Kerem Ben Shemen, from the Bible: \"My beloved had a vineyard on a very fruitful hill\" (in Hebrew, keren ben shemen; Isaiah 5). The new Moshav Ben Shemen was founded nearby in 1952. Not far away are streets named after institutions of a similar character: Mikveh Israel, Ayanot and Shfeya."
     },
     {
       "letter": "ב",
@@ -1886,13 +1872,6 @@
     },
     {
       "letter": "ב",
-      "he_name": "בעל שם טוב",
-      "input_hash": "7f4e0058d5dd9de4da71226cfef639406f6bab90fd62d9450074c4c2588123f2",
-      "name": "Baal Shem Tov",
-      "text": ""
-    },
-    {
-      "letter": "ב",
       "he_name": "בעלי התוספות",
       "input_hash": "08b95986ee521d646fd04dbe7b979c6c756983f818960a5089ae06cc7ce8766f",
       "name": "Ba'alei HaTosafot",
@@ -1936,16 +1915,16 @@
     {
       "letter": "ב",
       "he_name": "בר אילן מאיר הרב",
-      "input_hash": "2ebcce1fe987c1c1cfda774e28ff7b36439594d69252ee76302c733f287ebdbe",
+      "input_hash": "0a97efb2e79e64dc838c09e456d19512887ff44221abe42bca7e5b48f1f1e4e8",
       "name": "Rabbi Meir Bar-Ilan",
-      "text": "One of the leaders of the Mizrachi movement, which became part of the National Religious Party (Mafdal). He was the son of the Netziv, and until the year of his death he was known as Meir Berlin. Born in Poland, he was one of the Zionei Zion, the opponents of the Uganda Plan, and he coined the slogan \"The Land of Israel for the people of Israel according to the Torah of Israel.\" He was one of the founders of the Joint. He immigrated to the Land of Israel in 1926 and settled in Jerusalem. He opposed the plan to partition the country, took part in the Round Table talks in London in 1939, and was a supporter of the Biltmore Program. He was a co-editor of the Talmudic Encyclopedia, and in the last decade of his life he was the editor of the morning newspaper HaTzofe. He was granted honorary citizenship of Tel Aviv in 1946. Bar-Ilan University, Moshav Beit Meir, founded in the Judean Hills in 1950, and other places are named after him."
+      "text": "One of the leaders of the Mizrachi movement, which became part of the National Religious Party (Mafdal). He was the son of the Netziv, and until the year of his death he was called Meir Berlin. Born in Poland, he was one of the Zionei Zion, the opponents of the Uganda Plan, and he coined the slogan \"The Land of Israel for the people of Israel according to the Torah of Israel.\" He was one of the founders of the Joint Distribution Committee. He immigrated to the Land of Israel in 1926 and settled in Jerusalem. He opposed the plan to partition the country, took part in the Round Table talks in London in 1939, and was a supporter of the Biltmore Program. He was a co-editor of the Talmudic Encyclopedia, and in the last decade of his life he was the editor of the morning newspaper HaTzofe. He was granted honorary citizenship of Tel Aviv in 1946. Bar-Ilan University, Moshav Beit Meir, founded in the Judean Hills in 1950, and other places are named after him."
     },
     {
       "letter": "ב",
       "he_name": "בר־הופמן ריכרד דר",
-      "input_hash": "290984624b0a3976d9dc5b2254a7db3e8ba08d7203645830551db9f81b2368b4",
+      "input_hash": "f7856fec33bb91d3204ebb0a18b2e1a3a272b8b7601f885e0c1978555db8d0db",
       "name": "Dr. Richard Beer-Hofmann",
-      "text": "A Jewish poet, writer and playwright born in Austria. At the age of 24 he was awarded a doctorate in law. He belonged to the circle of writers in Vienna that also included Arthur Schnitzler, Felix Salten (the author of Bambi) and Herzl. In 1939 he was forced to leave Austria, which had been annexed to Nazi Germany, and emigrated to the United States."
+      "text": "Austrian-born Jewish poet, writer and playwright. At the age of 24 he was awarded a doctorate in law. He belonged to the circle of writers in Vienna that also included Arthur Schnitzler, Felix Salten (the author of Bambi) and Herzl. In 1939 he was forced to leave Austria, which had been annexed to Nazi Germany, and emigrated to the United States."
     },
     {
       "letter": "ב",
@@ -2405,9 +2384,9 @@
     {
       "letter": "ג",
       "he_name": "גולדברג יצחק לייב",
-      "input_hash": "bb7e459697ff59fa3a61709f0e9d2bd6237caaf92b1a57d158de1f361ca6fd66",
+      "input_hash": "62a623510fa1e2865c635505723f8acf188beef9196e181fc8a5fef8aa0693e2",
       "name": "Yitzhak Leib Goldberg",
-      "text": "The unknown philanthropist who donated most of his money to Tel Aviv. He lived in Vilna from 1878 to 1914 and worked in trade. He was one of the founders of the Carmel wine company, a member of Hovevei Zion, a founder of Geula and of the Ahiasaf publishing house, and the publisher of HaOlam, a Zionist newspaper that came out in Vilna. He headed the Bnei Moshe society in that city and was Vilna's delegate to the Zionist Congresses. He visited the Land of Israel several times and bought land. The first land purchase made by the Jewish National Fund was his gift: 200 dunams in Hadera. He immigrated to the Land of Israel in 1919, living first in Hartuv and later in Tel Aviv, where he founded the newspaper Haaretz and donated a plot of land for a public garden. He founded the Silicate factory, which produced bricks for building Tel Aviv (today Beit Clal, at the corner of Druyanov and Tverya Streets). He bought the land on Mount Scopus and gave it as a gift to the Hebrew University. He donated to cultural institutions in Tel Aviv and throughout the country.\n\nHis son Binyamin was murdered by Arabs in Abu Kabir in 1929, and the neighborhood he had founded in Ramat Gan was named Tel Binyamin in his honor. His brother Dov Goldberg was one of the founders of Keren Hayesod. He immigrated to the Land of Israel in 1920 and was mortally wounded in the head in an Arab attack during the 1921 riots."
+      "text": "The unknown benefactor who donated most of his fortune to Tel Aviv. He lived in Vilnius from 1878 to 1914 and worked in commerce. He was one of the founders of the Carmel wine company, a member of Hovevei Zion, one of the founders of Geula and of the Ahiasaf publishing house, and the publisher of HaOlam, a Zionist newspaper published in Vilnius, and he headed the Bnei Moshe society in that city. He was Vilnius's delegate to the Zionist Congresses. He visited the Land of Israel several times and bought land. The first land purchase made by the Jewish National Fund (KKL) was a gift from him: 200 dunams in Hadera. He immigrated to the Land of Israel in 1919, living first in Hartuv and later in Tel Aviv, where he founded the newspaper Haaretz and donated a plot of land for a public garden. He founded the Silicate factory, which produced bricks for building Tel Aviv (today the Klal building at the corner of Druyanov and Tiberias Streets). He bought the land on Mount Scopus and gave it as a gift to the Hebrew University. He donated to cultural enterprises in Tel Aviv and throughout the country. His son Binyamin was murdered by Arabs in Abu Kabir in 1929, and the neighborhood he had established in Ramat Gan was named Tel Binyamin in his honor. His brother Dov Goldberg was one of the founders of Keren Hayesod; he immigrated to the Land of Israel in 1920 and was mortally wounded in the head in an Arab attack during the riots of 1921."
     },
     {
       "letter": "ג",
@@ -2664,9 +2643,9 @@
     {
       "letter": "ג",
       "he_name": "גלעינית",
-      "input_hash": "d741ba057d395bd24eda89c619047351faee01da9ad726671aaf4916f1e9f5ad",
+      "input_hash": "764f3115daa33491826ec97dce53f090d7ecc7abde7fa9ef2ab41f1601e2278b",
       "name": "Gal'init",
-      "text": "An annual wild plant with blue, white or purple flowers. It grows in batha (scrubland) areas in the southern Coastal Plain and the Negev. It belongs to the borage family, which is common in tropical or temperate regions and is characterized by bristles or hairs."
+      "text": "A wild annual plant with blue, white or purple flowers. It grows in batha scrubland in the southern Coastal Plain and in the Negev. It belongs to the borage family, which is common in tropical or temperate regions and is characterized by bristles or hairs. Glicksberg"
     },
     {
       "letter": "ג",
@@ -2804,9 +2783,9 @@
     {
       "letter": "ג",
       "he_name": "גרץ צבי היינריך",
-      "input_hash": "79ca06d61b8ad20b551172d93b60a82da4e9d25e00c2ff74da66c081b188a569",
+      "input_hash": "d8a09188c158931db78f4fead6b097b820199421509f3f68a199dde8268f2832",
       "name": "Heinrich Graetz",
-      "text": "Historian and Bible scholar. Born in Germany, he was educated in the spirit of Jewish tradition and studied foreign languages. From 1837 to 1840 he studied under Rabbi Samson Raphael Hirsch, the head of Germany's rabbis at the time. He was awarded a doctorate by the University of Jena for research on the influence of mysticism (gnosis) on Judaism, and for a short time he served as the principal of a Jewish school. In 1851 he began writing his book on the history of the Jewish people, the first attempt of its kind at a historical account from a Jewish point of view. The multivolume work was published between 1853 and 1875 and was translated into Hebrew, Yiddish, English and other languages. In 1871 he visited the Land of Israel; only afterward did he set about writing the first volumes of his History of the Jews, covering the First and Second Temple periods."
+      "text": "Historian and Bible scholar. Born in Germany, he was raised in the spirit of Jewish tradition and studied foreign languages. From 1837 to 1840 he studied under Rabbi Samson Raphael Hirsch, then the leading rabbi of Germany. He received a doctorate from the University of Jena for research on the influence of mysticism (Gnosis) on Judaism, and for a short time served as principal of a Jewish school. In 1851 he began writing his book on the history of the Jewish people, the first attempt of its kind at a historical account from a Jewish point of view. The multivolume work was published between 1853 and 1875 and was translated into Hebrew, Yiddish, English and other languages. In 1871 he visited the Land of Israel; only afterward did he set about writing the first volumes of his History of the Jews, covering the First and Second Temple periods."
     },
     {
       "letter": "ג",
@@ -2818,9 +2797,9 @@
     {
       "letter": "ד",
       "he_name": "דאנטה אליגיירי",
-      "input_hash": "98a8bf54dfd9c79cfb8dbb1f78f83ea9cbb25e91e8865e33150c51c73b7e196a",
+      "input_hash": "8a762d5490c8e2cda1f0efd66addd95306a58412343e8f5ba9d2f905c2314abf",
       "name": "Dante Alighieri",
-      "text": "Italy's greatest poet. Born in Florence. Because of his political allegiance, he was exiled in 1302 along with others and wandered from city to city across Italy. His great work, the Divine Comedy, to which he devoted many years, describes the afterlife in its three realms: the Inferno, Purgatorio (the Mount of Purification, or the Crucible) and Paradise, together with their famous inhabitants."
+      "text": "Italy's greatest poet. He was born in Florence. Because of his political affiliation, he was exiled in 1302 along with others and wandered among the cities of Italy. His great work, the Divine Comedy, to which he devoted many years, describes the afterlife in its three realms – Hell (the Inferno), Purgatory (Purgatorio) and Paradise – along with their famous inhabitants."
     },
     {
       "letter": "ד",
@@ -2853,9 +2832,9 @@
     {
       "letter": "ד",
       "he_name": "דה האז, יעקב",
-      "input_hash": "7e933b3553e5c283ead4e3d82652dce4b677c4280e1001020d84244030fe656b",
+      "input_hash": "56569acc936eac0163e3ce9f5667a5cb4031cf518cdeb76c9e05d5d6e3c38c93",
       "name": "Jacob de Haas",
-      "text": "Journalist and publisher of an encyclopedia of Judaism. Born in London, he worked as a writer and editor. He was active in the Zionist movement from its beginnings, was close to Herzl, and wrote a biography of him. He lived in the United States from 1902 and was a supporter of Brandeis's policies. He headed the Zionist Organization of America from 1918 to 1921."
+      "text": "Journalist and publisher of an encyclopedia of Judaism. Born in London, he worked as a writer and editor. He was active in the Zionist movement from its very beginning, was close to Herzl, and wrote a biography of him. He lived in the United States from 1902 and was a supporter of Brandeis's policies. He headed the Zionist Organization of America from 1918 to 1921."
     },
     {
       "letter": "ד",
@@ -2930,9 +2909,16 @@
     {
       "letter": "ד",
       "he_name": "דונולו הרופא",
-      "input_hash": "cbe28cacc88423468498f6998e9f45cb275cb329d8834a78089c05a4657f9fef",
-      "name": "Donnolo the Physician",
-      "text": "The epithet of Shabbetai ben Abraham Donnolo (10th century CE), a physician and astronomer. A hospital that once operated in Jaffa was named after him. He was born and worked in Italy. He wrote medical books, among them Tahkemoni: in its introduction he relates that he was taken captive by the Muslims along with his family and that the Jews of Otranto ransomed him. The book itself is a commentary on the kabbalistic Sefer Yetzirah, and it describes the parts of the human body by their Hebrew names and draws parallels between the organs and the heavenly bodies. He also wrote Sefer ha-Yakar, or Sefer ha-Mirkahot (The Book of Remedies), which gives instructions for preparing 120 kinds of medicines but does not explain how to use them."
+      "input_hash": "a53563a9d56f412b4d52fa5835ffe5e8a6c4675e033b039c1d1d4b19cf617620",
+      "name": "Donolo HaRofe",
+      "text": "The epithet of Shabbethai ben Abraham Donolo (10th century CE), a physician and astronomer. A hospital that once operated in Jaffa was named after him. He was born and worked in Italy. He wrote medical books, among them Tahkemoni: in its introduction he relates that he was taken captive by the Muslims along with his family, and that the Jews of Otranto ransomed him. The book itself is a commentary on the kabbalistic Sefer Yetzirah, and it describes the parts of the human body by their Hebrew names and draws parallels between the organs and the heavenly bodies. He also wrote Sefer HaYakar, or Sefer HaMirkahot (The Book of Remedies), which contains instructions for preparing 120 kinds of medicines but does not explain how to use them."
+    },
+    {
+      "letter": "ד",
+      "he_name": "דונש בן לברט",
+      "input_hash": "26856e13bc3c73b41a445adaa579d6c18b92da5226615125b3b9be4212ba6719",
+      "name": "Dunash ben Labrat",
+      "text": "Hebrew linguist and poet. He was born in Baghdad, grew up and was educated in Fez, Morocco, and as an adult lived in Córdoba, Spain, where he debated matters of language with Menahem ben Saruq and three of his students, and it appears he was right in most of the debates. He was one of those who laid the foundations for the development of Jewish culture in Muslim Spain. In his Hebrew poems he adopted the meter customary in Arabic poetry. In his work on grammar he posited that Hebrew nouns are for the most part derived from three-letter roots. Among other works, he composed the liturgical poem \"Dror Yikra\": the first letters of the four lines of the last stanza form his name, Dunash. The street was recently discontinued."
     },
     {
       "letter": "ד",
@@ -2965,9 +2951,9 @@
     {
       "letter": "ד",
       "he_name": "דיזנגוף, מאיר",
-      "input_hash": "658f27ed1dfaf6d329177d2fe370e149e34e3eee8c6251f2c065184c45ece49c",
+      "input_hash": "65387ec7661cc7cd0173af94f2d0344bf3e77d3493b814bc8838bb189eaad99b",
       "name": "Meir Dizengoff",
-      "text": "One of the founders of the Ahuzat Bayit society, the beginning of Tel Aviv, and the first mayor of \"the first Hebrew city.\" He was born in Romania and moved with his family to Kishinev. He served in the Russian army and was stationed in Zhytomyr, where he met his future wife, Zina. He joined Hovevei Zion in Odessa. He studied chemical engineering in Paris, and in 1892 he took on the task of setting up a glassware factory in the Land of Israel, at Tantura, on behalf of Baron Rothschild; the venture failed. He returned to Europe, worked in commerce in Odessa, and immigrated to the Land of Israel in 1905. He lived in Jaffa and was among the first to join the idea of founding a separate Jewish neighborhood, Ahuzat Bayit. He was elected to its committee and headed it from 1911 to 1921. As Tel Aviv grew, he was elected its first mayor in 1921. He resigned in late 1925 over a dispute about the budget, was elected again in 1928, and served until the year of his death. The street was named after him on his 73rd birthday. In 1926 he joined the Jewish National Council and was a member of the Zionist Executive as head of the Department of Trade and Industry. He wrote memoirs, With the People of Tel Aviv in Exile (about World War I). On his death he bequeathed his house to be the Tel Aviv Museum."
+      "text": "One of the founders of the Ahuzat Bayit society, the beginning of Tel Aviv, and the first mayor of \"the first Hebrew city.\" He was born in Romania and moved with his family to Kishinev. He served in the Russian army and was stationed in Zhitomir (where he met his future wife, Zina). He joined Hovevei Zion in Odessa. He studied in Paris to become a chemical engineer, and in 1892 he undertook, on behalf of Baron Rothschild, to establish a glassware factory in the Land of Israel, at Tantura, which did not succeed. He returned to Europe, went into business in Odessa, and immigrated to the Land of Israel in 1905; he lived in Jaffa and was among the first to join the idea of founding a separate Jewish neighborhood, Ahuzat Bayit; he was elected to its committee and headed it from 1911 to 1921. As Tel Aviv grew, he was elected its first mayor in 1921; he resigned in late 1925 over a dispute about the budget, was elected again in 1928, and served until the year of his death. The street was named after him on his 73rd birthday. In 1926 he joined the Jewish National Council and was a member of the Zionist Executive as head of the Department of Trade and Industry. He wrote memoirs, With the People of Tel Aviv in Exile (about World War I). On his death he bequeathed his house to the Tel Aviv Museum."
     },
     {
       "letter": "ד",
@@ -3014,9 +3000,9 @@
     {
       "letter": "ד",
       "he_name": "דישון",
-      "input_hash": "1d74676d12a0ec88bc75240e131485694a0c5bf73e12a169ab2b537af09d44a5",
+      "input_hash": "423ad0b8f586b93b09e576fa38ad685d8c4e467126615077fa53eccf4122d5bf",
       "name": "Dishon",
-      "text": "A moshav in the Upper Galilee, north of Safed. It was founded in 1953 by immigrants from North Africa. It is named after one of the species of deer mentioned in the Bible (Deuteronomy 14), a name also borne by one of the sons of Esau, and it also preserves the name of the abandoned Arab village."
+      "text": "A moshav in the Upper Galilee, north of Safed. It was founded in 1953 by immigrants from North Africa. It is named after one of the species of deer mentioned in the Bible (Deuteronomy 14), which also gave its name to one of the sons of Esau, and it also preserves the name of the abandoned Arab village."
     },
     {
       "letter": "ד",
@@ -3252,9 +3238,9 @@
     {
       "letter": "ה",
       "he_name": "הבעש\"ט",
-      "input_hash": "35367491e62dbd9c4cf3aca9af5796f4d3f6a3dbed519bf89e5180ae5bfbb852",
+      "input_hash": "5eb4364e7bcb12f78cfdc6683f9880040be29a55d7da2a06932c5806b825f1a4",
       "name": "Baal Shem Tov",
-      "text": "The Besht is an acronym for the Baal Shem Tov, the title of Rabbi Israel ben Eliezer (1700–1760), the founder of Hasidism. He was born in Medzhybizh, Podolia. He became known as a baal shem, someone with the power to heal illnesses of body and soul through his prayer, and therefore a tzaddik, a righteous man. People flocked to his teachings partly because of his openness toward the ordinary Jew who was not a Torah scholar, and who could express his faith with joy and feeling rather than necessarily through study and knowledge. The movement he founded came to include a significant part of the Jewish people, and its influence on the Haredi and religious world remains great to this day. North of the boulevard named for him are streets connected with Hasidism."
+      "text": "HaBesht is an acronym for the Baal Shem Tov, the name by which Rabbi Israel ben Eliezer (1700–1760), the founder of Hasidism, was known. He was born in Medzhybizh, Podolia. He became known as a baal shem, that is, someone with the power to heal illnesses of body and soul through his prayer, and therefore a tzaddik, a righteous man. People flocked to his teachings partly because of the openness he showed toward the ordinary Jew who was no scholar, who could express his faith through joy and emotion and not necessarily through study and learning. The movement he founded came to include a large part of the Jewish people, and its influence on the Haredi and religious world remains great to this day. North of the boulevard named after him are streets connected with Hasidism."
     },
     {
       "letter": "ה",
@@ -3280,9 +3266,9 @@
     {
       "letter": "ה",
       "he_name": "הבשן",
-      "input_hash": "9148e17a2e1261f054ee87babed0f9d875c194a240b864fdd074d9b12f8586db",
+      "input_hash": "07f06e1b4f59806d709a9e1ca5a22f81ea99ff6faf5d3bc737943885f38054e0",
       "name": "Bashan",
-      "text": "A region in the east of the historical Land of Israel, east of the Jordan River and north of the Yarmuk, and thus including the Golan. It covers more than 11,000 square kilometers, is partly flat, and is covered with basalt. The King's Highway from Egypt to Damascus ran through it, and in its northern part the Way of the Sea joined it. Half the tribe of Manasseh inherited the land of the giants who had inhabited it. In the Second Temple period it was conquered by Alexander Jannaeus. In the 1890s, Baron Rothschild founded a Jewish colony here that did not survive. A sister colony named Bnei Yehuda had been founded as early as 1886, but it was gradually deserted and was abandoned completely after Arabs murdered the Jewish family that had remained there in 1920. South of the Bashan lies Gilead. Naming these streets was meant to symbolize the eternal bond between the two parts of the Land of Israel."
+      "text": "A region in the east of the historical Land of Israel, east of the Jordan and north of the Yarmouk, and so including the Golan. It covers more than 11,000 square kilometers and is partly flat and covered with basalt. The King's Highway from Egypt to Damascus passed through it, and in its northern part the Way of the Sea joined it. Half the tribe of Manasseh inherited the land of the giants who inhabited it. In Second Temple times it was conquered by Alexander Jannaeus. In the 1890s Baron Rothschild founded a Jewish colony here, but it did not survive. A sister colony called Bnei Yehuda had been established as early as 1886, but it was gradually abandoned and deserted entirely after Arabs murdered the last Jewish family remaining there in 1920. South of the Bashan lies Gilead. Naming these streets was meant to symbolize the eternal bond between the two parts of the Land of Israel."
     },
     {
       "letter": "ה",
@@ -3462,9 +3448,9 @@
     {
       "letter": "ה",
       "he_name": "ההדס",
-      "input_hash": "05b672ae6d3de5b3a1a394e7cc3804d12d192fa9cd9a7fc414855c294f9cb48f",
-      "name": "HaHadas",
-      "text": "The myrtle is a low, fragrant evergreen shrub. It is one of the Four Species over which a blessing is recited on the festival of Sukkot, along with the etrog (citron), the lulav (palm frond) and the willow. The Bible mentions it both in this context (in the expression \"boughs of thick trees,\" Leviticus 23) and as one of the plants with which the desert will bloom: \"I will plant in the wilderness the cedar, the acacia and the myrtle\" (Isaiah 41). Queen Esther's Hebrew name was Hadassah. Among other peoples, this plant has served as a symbol of unity and even of peace."
+      "input_hash": "81c1d8ce2ba548189e5bd9e37fb0faf9b3a3374121088b215ec69ea14dc35d98",
+      "name": "Myrtle",
+      "text": "A low, fragrant evergreen shrub. It is one of the Four Species over which a blessing is recited on the Sukkot holiday, together with the etrog (citron), the lulav (palm frond) and the willow. The Bible mentions it both in this context (in the phrase \"boughs of leafy trees,\" Leviticus 23) and as one of the plants with which the desert will bloom: \"I will plant in the wilderness the cedar, the acacia and the myrtle\" (Isaiah 41). Queen Esther's Hebrew name was Hadassah. Among other peoples, this plant came to serve as a symbol of unity and even of peace."
     },
     {
       "letter": "ה",
@@ -3525,9 +3511,9 @@
     {
       "letter": "ה",
       "he_name": "הורודצקי, שמואל אבא, ד\"ר",
-      "input_hash": "a3be8ec173e70e51144d7d9af2b28f035c28ce17541c64370ed7b02573df7102",
-      "name": "Dr. Samuel Horodezky",
-      "text": "A scholar of rabbinic literature, Kabbalah and Hasidism. He was born in Ukraine, and while still only 20 he wrote short biographies of great rabbis, such as the Rema and the Maharsha, and of several of the earliest Hasidic leaders. He received his doctorate from the University of Bern in 1912. Ten years later he settled in Berlin, where he wrote many of his books: Hasidism and the Hasidim, and scholarly editions of Shivhei HaBesht (In Praise of the Baal Shem Tov), The Teachings of Rabbi Nachman of Breslov, The Teachings of the Maggid of Mezeritch, The Kabbalistic Teachings of Rabbi Moses Cordovero, and others. He immigrated to the Land of Israel in 1939 and went on writing: Three Hundred Years of Polish Jewry, Judaism of the Heart and Judaism of the Intellect, a book about the waves of immigration to the Land of Israel, and others. In his books he revealed the influence of Kabbalah on Hasidism."
+      "input_hash": "f83770c6238b3cff9c9ba069a47a459799149cee12fe9755b5920c68702942da",
+      "name": "Dr. Shmuel Horodezky",
+      "text": "A scholar of rabbinic literature, Kabbalah and Hasidism. He was born in Ukraine, and when he was only 20 he was already writing short biographies of great rabbis, such as the Rema and the Maharsha, and of several of the earliest Hasidic leaders. He received his doctorate from the University of Bern in 1912. Ten years later he settled in Berlin, where he wrote many of his books: Hasidism and the Hasidim, and scholarly editions of Shivhei HaBesht (In Praise of the Baal Shem Tov), The Teachings of Rabbi Nachman of Breslov, The Teachings of the Maggid of Mezeritch, The Kabbalistic Teachings of Rabbi Moses Cordovero, and more. He immigrated to the Land of Israel in 1939 and kept writing: Three Hundred Years of Polish Jewry, Judaism of Emotion and Judaism of Intellect, a book on the waves of immigration to the Land of Israel, and more. In his books he revealed the influence of Kabbalah on Hasidism."
     },
     {
       "letter": "ה",
@@ -3574,9 +3560,9 @@
     {
       "letter": "ה",
       "he_name": "הזרם",
-      "input_hash": "838d9611e2408eca6e5d6b32cda2eb45b67ef1bb74ac8fcc15c861bb97c5564b",
+      "input_hash": "ba7afd5ec3e209406fc00c07f7e56b370827849bacdcd237b96c4b63a58b842a",
       "name": "HaZerem",
-      "text": "A symbolic name meaning \"current\": flow, movement. In the past the word was used mainly for water; today it refers mainly to electricity. Nearby are streets with names from a similar context: HaManoa (\"the engine\"), HaPelekh (\"the distaff\"), HaKishor (\"the spindle\") and others."
+      "text": "A symbolic name meaning flow or movement. In the past the word was used mainly for water; today it is used mainly for electricity. Nearby are streets with names from a similar context: HaMano'a (the Motor), HaPelech (the Spindle), HaKishor (the Distaff) and others."
     },
     {
       "letter": "ה",
@@ -3707,16 +3693,16 @@
     {
       "letter": "ה",
       "he_name": "הטייסים",
-      "input_hash": "3cf0a717efd22ad974cfe8a11e35dd20da2e4f149ad5df6366263ef07e67eae4",
+      "input_hash": "404db59f92f957a5fcb8f3fdc02f4831c43253d5501efae8d089ba66d1d7b42c",
       "name": "HaTayasim",
-      "text": "The street was originally meant to commemorate three pilots who fell in the War of Independence: David Sprinzak, Mati Sukenik and Modi Alon. The first two were killed defending Tel Aviv against Egyptian shelling from the sea. In the end, however, it was decided to name it in honor of those who guard the country's skies and serve those who arrive and depart by air. The road, on the eastern edge of Tel Aviv, leads to Ben Gurion Airport in Lod, the country's main gateway."
+      "text": "The street was originally meant to commemorate three pilots who fell in the War of Independence: David Sprinzak, Matti Sukenik and Modi Alon. The first two fell while defending Tel Aviv against Egyptian shelling from the sea. In the end, however, it was decided to name it in honor of those who guard the country's skies and serve those who come to it and leave it by air. The road, at the eastern edge of Tel Aviv, leads to Ben Gurion Airport in Lod, the country's main gateway."
     },
     {
       "letter": "ה",
       "he_name": "היהודי זיס",
-      "input_hash": "c1ca6278f1767cc8eb75c79bb4da45a940dac71eaeb0c731fd23c9ced313562e",
+      "input_hash": "c819af32dce78c08a77b2624e1d26762334c86f100b2151c37306fc771962c14",
       "name": "Jew Süss",
-      "text": "The nickname of Joseph Issachar Süsskind Oppenheimer (1698–1738), a senior adviser and a kind of finance minister to the Duke of Württemberg. It is also the title of a novel by Lion Feuchtwanger (1884–1958), written in 1925, which tells how his lofty position became a thorn in the side of many, and how, as a result of malicious plots, he was arrested and executed. The book proved a chilling prophecy, considering that just a few years after it was written the Nazis rose to power and the idyll in which the Jews of Germany had lived was shattered. A play of the same name was also staged at the Habima Theater."
+      "text": "The nickname of Joseph Issachar Süsskind Oppenheimer (1698–1738), a senior adviser to the Duke of Württemberg who served as a kind of finance minister. It is also the title of a novel by Lion Feuchtwanger (1884–1958), written in 1925, which tells how his high position made him a thorn in the side of many, and how, after malicious false accusations, he was arrested and executed. The book proved a chilling prophecy when one remembers that only a few years after it was written the Nazis rose to power and the idyll in which the Jews of Germany had lived was shattered. A play of the same name was staged at the Habima Theatre."
     },
     {
       "letter": "ה",
@@ -3728,9 +3714,9 @@
     {
       "letter": "ה",
       "he_name": "היינה, היינריך",
-      "input_hash": "e6ef1e3d2a8f33e85046621535c4093929af64f6f516f26b6c8169797fa5d730",
+      "input_hash": "e8b5452945152f72a99b8c9cf57a2f8105edc0b1cc37b074c5eb795d60c1128a",
       "name": "Heinrich Heine",
-      "text": "One of Germany's greatest poets. Born a Jew under the name Chaim, he converted to Lutheran Christianity at 28 in order to obtain a government post. He failed to get one, just as he failed to obtain a professorship in literature at the University of Munich. He studied under the Romantic poets and wrote love poems, tragic poems and a novel about Jewish life in the Middle Ages (The Rabbi of Bacharach). He preached the brotherhood of nations at the very time nationalism was beginning to rise. He was not ashamed of his origins and did not hide them despite the swelling wave of antisemitism, and he sympathized with the French Revolution. In 1831 he emigrated to France. He died in Paris, where, among other works, he wrote Hebrew Melodies."
+      "text": "One of Germany's greatest poets. Born a Jew named Chaim, he converted and became a Lutheran Christian at age 28 in order to obtain a government post, but he did not succeed, just as he failed to obtain a professorship of literature at the University of Munich. He studied with the Romantic poets and wrote love poems and tragic poems, as well as a novel about Jewish life in the Middle Ages (The Rabbi of Bacharach). He preached the brotherhood of nations precisely at the time when nationalism was beginning to rise. He was not ashamed of his origins and did not hide them despite the antisemitic wave that was beginning to swell, and he sympathized with the French Revolution. In 1831 he emigrated to France, and he died in Paris, where he wrote, among other works, Hebrew Melodies."
     },
     {
       "letter": "ה",
@@ -3812,9 +3798,9 @@
     {
       "letter": "ה",
       "he_name": "היתד",
-      "input_hash": "8dac56162b9044f804074eaadb6497cb1f8f1c07f36f3e7575b01c03a208cfaa",
+      "input_hash": "d31e407a88d3657589be01223a65b18c4a344b43beba788dd8d0d32289df02a0",
       "name": "HaYated",
-      "text": "A peg (yated): a work tool, and also a small but important component of equipment. Nearby are streets with names from a similar context: HaKishor (the spindle), HaPelech (the distaff), and others. (Yated is also the name of a moshav founded in 1980 in the Shalom region, not far from the border with Egypt.)"
+      "text": "A tool, and also a small but important component in equipment. Nearby are streets with names from a similar context: HaKishor, HaPelekh and others. (Yated is also the name of a moshav founded in 1980 in the Shalom region, not far from the border with Egypt.)"
     },
     {
       "letter": "ה",
@@ -3888,13 +3874,6 @@
     },
     {
       "letter": "ה",
-      "he_name": "הכרמל",
-      "input_hash": "2e09825ae6dea12ce3e91d90016d9ee716cbeacba96f95c1e982c02a552ee00f",
-      "name": "Carmel",
-      "text": "The street forms the southern edge of the market that bears its name."
-    },
-    {
-      "letter": "ה",
       "he_name": "הל\"ה",
       "input_hash": "1147cf1ef8e3c3465f78ba6a259568a4820fae137adbf00ecac778a9726f11ac",
       "name": "HaLamed He",
@@ -3910,9 +3889,9 @@
     {
       "letter": "ה",
       "he_name": "הלוֹטוּס",
-      "input_hash": "0cf3de87188ef5e62f3c844b4e25d521c011f4a9f9ab9a3741df6463a2d6de04",
+      "input_hash": "836d9624e8d212162a40dbe5b7a8aab98a5d15da1cc42072c85f4256cced6478",
       "name": "Lotus",
-      "text": "A wildflower whose flowers grow in a kind of umbrella-shaped cluster, in yellow, pink or red. The desert species is a fiery crimson, and it is a perennial. There is also a perennial species that grows in swamps, as well as others."
+      "text": "A wildflower whose flower clusters form a kind of umbrella, in yellow, pink or red. The desert species is a blazing crimson and is perennial. There is also a perennial species that grows in marshes, and others besides."
     },
     {
       "letter": "ה",
@@ -3924,9 +3903,9 @@
     {
       "letter": "ה",
       "he_name": "הלל הזקן",
-      "input_hash": "38f7e10930328fe5b34afbe72e8904c3584e653e2c2661e048431c2dd3a0a746",
+      "input_hash": "78164f94feeedeab6743219c847d5f6f285fd220fb8a8e27aee8004fc823a7fc",
       "name": "Hillel the Elder",
-      "text": "One of the greatest of the Tannaim (1st century BCE and 1st century CE), Hillel was born in Babylonia and was considered a descendant of King David. He was a disciple of Shemaiah and Avtalion and served as Nasi (president) of the Sanhedrin in the days of Herod. He was known for his gentleness and patience in drawing every person closer to Judaism. He coined the saying \"Do not judge your fellow until you have stood in his place\" and the saying \"The bashful one does not learn, and the short-tempered one cannot teach.\" Of a skull he saw floating on the water, he said (in Hebrew translation): \"Because you drowned others, you were drowned; and in the end, those who drowned you will be drowned\" (Pirkei Avot, chapter 2). When asked to sum up the Torah while standing on one foot, he declared: \"What is hateful to you, do not do to your fellow.\" The debate between him and his counterpart Shammai, head of the court, passed on to their disciples, the House of Hillel and the House of Shammai, and was ultimately decided mostly in his favor: \"The law follows the House of Hillel.\" Several of his ordinances, however, were already adopted in his lifetime, among them the prozbul, which prevented the cancellation of debts in the Sabbatical year so that lenders would not harden their hearts and refuse to lend to those in need."
+      "text": "One of the greatest of the Tannaim (1st century BCE and 1st century CE). He was born in Babylonia, was considered a descendant of King David, was a disciple of Shemaiah and Avtalyon, and was president of the Sanhedrin in the days of Herod. He was known for his gentleness and patience, which he used to bring every person closer to Judaism. He coined the saying \"Do not judge your fellow until you have stood in his place\" and the saying \"The bashful do not learn, and the short-tempered do not teach\"; of a skull floating on the water he said (in translation): \"Because you drowned others, you were drowned; and in the end, those who drowned you will be drowned\" (Tractate Avot, 2). When he was asked to sum up the Torah while standing on one foot, he declared: \"What is hateful to you, do not do to your fellow.\" The debate between him and his counterpart Shammai, head of the court, passed on to their disciples, the House of Hillel and the House of Shammai, and was ultimately decided mostly in Hillel's favor: \"The law follows the House of Hillel.\" But several of his ordinances were already adopted in his lifetime, among them the prozbul, which prevented debts from being canceled in the Sabbatical year, so that lenders would not harden their hearts and refuse to lend to the needy."
     },
     {
       "letter": "ה",
@@ -4071,9 +4050,9 @@
     {
       "letter": "ה",
       "he_name": "המליץ",
-      "input_hash": "be6b70ea9892fd9c4ef8dbc63e2464dd721ad8ce04be63d9e5c08f8ac666fe49",
+      "input_hash": "c40a4ebca4837dea0603ebd9f2a1d2df3e30adaa4ebc555a65b82a18af9b33fe",
       "name": "HaMelitz",
-      "text": "A Hebrew newspaper printed in Russia. It began appearing in 1860 and advocated Hibbat Zion and later Zionism. Its writers included M. L. Lilienblum, J. L. Gordon and Ahad Ha'am. Its editor was Alexander Zederbaum. Other streets in Tel Aviv bear the names of periodicals, such as HaMagid; in the past there were more streets like these, such as HaLevanon and HaMe'asfim."
+      "text": "A Hebrew newspaper printed in Russia. It began appearing in 1860 and championed Hibbat Zion and later Zionism. Its writers included M. L. Lilienblum, J. L. Gordon and Ahad Ha'am. Its editor was Alexander Zederbaum. Other streets in Tel Aviv are named after periodicals, such as HaMagid; in the past there were more such streets, such as HaLevanon and HaMe'assefim."
     },
     {
       "letter": "ה",
@@ -4274,9 +4253,9 @@
     {
       "letter": "ה",
       "he_name": "הנרקיס",
-      "input_hash": "bd6202b11bd77413e4106cde379051933884baa2225a0168768bf17fa599c14d",
-      "name": "Narcissus",
-      "text": "A perennial wild flower that grows from a bulb, and the ornamental flower developed from it. It is called \"king of the marsh\" because it has a golden, crown-like corona and because it grows mainly in heavy soils. Its name comes from Greek mythology: a youth who rejected the love of a nymph was punished by falling in love with his own reflection in the water, and he could not tear himself away from the sight until he fell into the stream and drowned."
+      "input_hash": "806bbcc271d47841a064d13301008d5a6d76726a8fd76aa8cf93407afe9993ab",
+      "name": "HaNarkis",
+      "text": "The narcissus is a perennial wild flower that grows from a bulb, and also the ornamental flower developed from it. It is called \"king of the marsh\" because it has a golden, crown-like corona and because its main habitat is heavy soils. Its name comes from Greek mythology: a youth who rejected the love of a nymph was punished by falling in love with his own reflection in the water, and he could not tear himself away from it until he fell into the stream and drowned."
     },
     {
       "letter": "ה",
@@ -4596,9 +4575,9 @@
     {
       "letter": "ה",
       "he_name": "הקנאים",
-      "input_hash": "aa9c10f47fb0050ca6d775db2623ba81f7334778b5ecfda7f759fdf4adf7fc37",
-      "name": "The Zealots",
-      "text": "The instigators of the revolt against the Romans that broke out in 66 CE. Their leaders, who headed the fighters during the siege of Jerusalem, were Simon bar Giora and John of Gischala. An even more extreme group was known as the Sicarii. The Zealots took positions and actions that forced even the moderates to join them. They fought the Roman army with reckless self-sacrifice, until the fall of Jerusalem and the destruction of the Temple."
+      "input_hash": "ae876e1cf94bfc41130e00eedc5249f1e17253a1d75a3cb1cec156797bd0fc99",
+      "name": "HaKana'im",
+      "text": "The Zealots were the instigators of the revolt against the Romans that broke out in 66 CE. Their leaders, who headed the fighters during the siege of Jerusalem, were Simon bar Giora and John of Gischala. An even more extreme group was called the Sicarii. The Zealots took positions and actions that forced even the moderates to join them. They fought the Roman army with utter self-sacrifice, until the fall of Jerusalem and the destruction of the Temple."
     },
     {
       "letter": "ה",
@@ -4638,9 +4617,9 @@
     {
       "letter": "ה",
       "he_name": "הראב\"ע",
-      "input_hash": "b2371ba2d1177ce13751e429943efb059915e99ceb5e96b23d374d49d8c048ca",
-      "name": "Abraham ibn Ezra",
-      "text": "The street's name is the Hebrew acronym of Rabbi Abraham ben [ibn] Ezra (1092–1164), a poet, Hebrew grammarian and one of the greatest scholars of his time. He was born in Toledo, Spain, and lived most of his life in Córdoba. He was the first to write the rules of Hebrew grammar in Hebrew, rather than in Arabic, the language of science in his day. In his commentary on the Bible he held to the plain meaning of the text, despite the fierce debate he had to wage over it. His poetry is rational, in keeping with his outlook as a philosopher. He also worked in astronomy, mathematics and medicine. The street is named with the acronym of his name to distinguish it from the street named after Moses ibn Ezra."
+      "input_hash": "bba631a2b103c1273807a33c021926fdfaba6661f8f3f413627431fff129ec4f",
+      "name": "Ibn Ezra (Raba)",
+      "text": "The acronym of the name of Rabbi Abraham ben [ibn] Ezra (1092–1164), a poet, Hebrew grammarian and one of the greatest scholars of his time. He was born in Toledo, Spain, and lived most of his life in Córdoba. He was the first to write the rules of Hebrew grammar in Hebrew rather than in Arabic, the scientific language of his time. In his commentary on the Bible he held to the plain meaning of the text, despite the fierce debate he had to wage over it. His poetry is rational, in keeping with his outlook as a philosopher. He also worked in astronomy, mathematics and medicine. The street is named with the acronym of his name to distinguish it from the street named after Moses ibn Ezra."
     },
     {
       "letter": "ה",
@@ -4652,9 +4631,9 @@
     {
       "letter": "ה",
       "he_name": "הרא\"ש",
-      "input_hash": "5b181dc4d3165488cd3cbb5ca88c57bfe6daf12acd266d83a83c3bd99b373936",
+      "input_hash": "f5895e21e0b999269307be8f7a6969089ab2649ddec7ad0273b33a29424b3afe",
       "name": "HaRosh",
-      "text": "An acronym of the name of Rabbi Asher ben Jehiel (1250–1327), one of the greatest halakhic authorities. Born in Germany, he studied under Rabbi Meir ben Baruch of Rothenburg, the Maharam, and succeeded him as head of the Jewish community in that country. In 1303 he emigrated to Spain, where he became chief rabbi of Castile, and he died in Toledo. He was considered the greatest scholar of Jewish law of his generation."
+      "text": "The acronym of the name of Rabbi Asher ben Jehiel (1250–1327), one of the greatest halakhic authorities. He was born in Germany, studied under Rabbi Meir ben Baruch of Rothenburg, the Maharam, and succeeded him as head of the Jewish community in that country. In 1303 he emigrated to Spain, became chief rabbi of Castile, and died in Toledo. He is regarded as the greatest halakhic scholar of his generation."
     },
     {
       "letter": "ה",
@@ -5134,13 +5113,6 @@
     },
     {
       "letter": "ה",
-      "he_name": "התרסי",
-      "input_hash": "b1068e92e2eef65dc7e154a9f923037b6baf5da90a099a4fe0913e4518d7eb0f",
-      "name": "HaTarsi",
-      "text": "See Shimon HaTarsi."
-    },
-    {
-      "letter": "ה",
       "he_name": "התשעים ושלוש",
       "input_hash": "dd899279f3b3edf3aa2b6b200aeb00e960d79e0ce147178bfeaa890546a8e9de",
       "name": "HaTish'im VeShalosh",
@@ -5247,9 +5219,9 @@
     {
       "letter": "ו",
       "he_name": "וייס, יעקב",
-      "input_hash": "dab6c051ad3c3720649a7ab0c00bee1622f8ee153d603a6d1373be1c21afd887",
+      "input_hash": "d65298f8b532b314da7f8970485437edaeff59fc84e8094c53fd7ce23cefd046",
       "name": "Yaakov Weiss",
-      "text": "One of the Olei HaGardom (those who went to the gallows), the modern-day martyrs executed by the ruling power. He was born in Slovakia, studied in Munkács, and was active in the underground rescuing Jews in Budapest in 1943. He immigrated illegally to the Land of Israel in 1945 and was held at Atlit; once released, he joined the Irgun. He mined roads, sabotaged rail traffic, and took part in operations in which British army camps were attacked. During the attack to free the prisoners from the Acre fortress, he was captured, tried and sentenced to death. The British allowed him to meet with his sister, the sole survivor of a family wiped out in the Holocaust, and then sent him to the gallows."
+      "text": "One of the Olei Hagardom, those who went to the gallows, the martyrs executed by the authorities in modern times. He was born in Slovakia, studied in Munkács, and was active in the underground rescuing Jews in Budapest in 1943. He immigrated to the Land of Israel as an illegal immigrant in 1945 and was imprisoned at Atlit; once released, he joined the Irgun (Etzel). He mined roads, sabotaged railway traffic, and took part in operations in which British army camps were attacked. He was captured during the attack to free the prisoners from the Acre Fortress, tried, and sentenced to death. The British allowed him to meet with his sister, the sole survivor of a family wiped out in the Holocaust, and then sent him to the gallows."
     },
     {
       "letter": "ו",
@@ -5310,9 +5282,9 @@
     {
       "letter": "ו",
       "he_name": "וַיְצְמָן, חיים",
-      "input_hash": "ebfa9b60199bac75fae911c8a39d72d37f6d5e38cfaddc59184ad85b4fff3f34",
+      "input_hash": "1dd157ebc059b2eca84d5f13cce740cf15eb85b262620e95e005d427dbbf18e0",
       "name": "Chaim Weizmann",
-      "text": "The first President of the State of Israel, a scientist and one of the leaders of Zionism. He was born in Belarus, studied at a technical institute in Germany, and took part in the Zionist Congresses from 1898 to 1946. In 1901 he moved to Geneva, and from there to Manchester, England, where he lectured in biochemistry from 1904. He was director of the British Admiralty laboratories in 1916–1919. Thanks to his contribution to Britain in World War I, developing a process for producing acetone, which was needed to manufacture bombs, he was close to the heads of government, and it was through his efforts that the Balfour Declaration was issued on November 2, 1917. He signed an agreement with Emir Faisal, later King of Iraq, on Jewish-Arab cooperation (an agreement that was never carried out). He served as the fourth president of the Zionist Organization from 1921 to 1931, and when the enlarged Jewish Agency was established in 1929, he headed it. In 1931 he was defeated, and Sokolow served as president; Weizmann was elected again in 1935 and served until 1946, while Ben-Gurion served as chairman of the Agency. In 1934, on his 60th birthday, he was granted honorary citizenship of Tel Aviv. From 1949 until his death he served as President of the State. He worked to establish institutions of higher learning and scientific research in the Land of Israel: the Hebrew University and the Sieff Institute in Rehovot, which became the Weizmann Institute of Science, named after him. His writings include letters to the world's great figures and a comprehensive autobiography, Trial and Error."
+      "text": "The first president of the State of Israel, a scientist and one of the leaders of Zionism. He was born in Belarus, studied at a technical institute in Germany, and took part in the Zionist Congresses from 1898 to 1946. In 1901 he moved to Geneva, and from there to Manchester, England, where he was a lecturer in biochemistry from 1904. He was director of the British Admiralty laboratories from 1916 to 1919. Thanks to his contribution to Britain in World War I, developing a process for producing the acetone needed to make bombs, he was close to the heads of government, and it was through his efforts that the Balfour Declaration was issued on November 2, 1917. He signed an agreement with Emir Faisal, later King of Iraq, on Jewish-Arab cooperation (an agreement that was never carried out). He served as the fourth president of the Zionist Organization from 1921 to 1931, and when the expanded Jewish Agency was established in 1929, he headed it. In 1931 he was defeated, and Sokolow served as president; Weizmann was elected again in 1935 and served until 1946, while Ben-Gurion served as chairman of the Agency. In 1934, on his 60th birthday, he was made an honorary citizen of Tel Aviv. From 1949 until his death he served as President of the State. He worked to establish institutions of higher education and scientific research in the Land of Israel: the Hebrew University and the Sieff Institute in Rehovot, which became the Weizmann Institute of Science, named after him. His writings include letters to the world's great figures and a comprehensive autobiography, Trial and Error."
     },
     {
       "letter": "ו",
@@ -5607,13 +5579,6 @@
       "input_hash": "2889aa51636a787303546c9221ec5b1740e680463550ccade16ee548c905cf42",
       "name": "Zerubbabel",
       "text": "Leader of the \"First Aliyah\" from the Babylonian exile. Probably the grandson of Jehoiachin, king of Judah, who was exiled to Babylon. He headed the first wave of the Return to Zion when Cyrus, king of Persia, who had conquered Babylon, opened the way for the exiles to return to the Land of Israel and to Jerusalem, and appointed him \"governor of Jerusalem.\""
-    },
-    {
-      "letter": "ז",
-      "he_name": "זרובבל, יעקב",
-      "input_hash": "2eb2493eb16ac5aa3b50a3f0b14be12175b6a8aa69d84e3a293a90d0d3d0ea64",
-      "name": "Yaakov Zerubavel",
-      "text": ""
     },
     {
       "letter": "ז",
@@ -6318,9 +6283,9 @@
     {
       "letter": "י",
       "he_name": "יג",
-      "input_hash": "5727348d6bc70fc6e6856bc78e6b80a7b64dce91bebf1cac769c5cf6bce5baf0",
+      "input_hash": "dd7566f4fa688dc28a492db760562a786aa19514b83e6087f23b26f08656e4e0",
       "name": "Yod Gimel",
-      "text": "The number 13 in the Hebrew alphabetic numbering system."
+      "text": "In the system of counting with the letters of the Hebrew alphabet, 13."
     },
     {
       "letter": "י",
@@ -6388,9 +6353,9 @@
     {
       "letter": "י",
       "he_name": "יהודה הלוי",
-      "input_hash": "42f50aad04c20d962d54f56e6376251889948e379501621ea9568c7f7a1d6dad",
-      "name": "Judah Halevi",
-      "text": "One of the greatest Hebrew poets. He was born in Tudela, Spain. In his youth he went to Granada, stopping along the way in Córdoba; he continued to wander and spent time in Seville and Toledo. His poetry was influenced by Arabic poetry, and he won a large circle of admirers. He was a friend of Abraham ibn Ezra. He is known above all for his poems of longing for Zion (\"Zion, will you not ask after the welfare of your captives\" and \"My heart is in the East, and I am at the far end of the West\"), and also for his book the Kuzari. Late in life he set out for the Land of Israel, which was then held by the Crusaders, and he died on this journey, in Egypt. According to popular tradition, he reached the Land of Israel and was trampled under the hooves of an \"Ishmaelite\" horseman while praying at the Western Wall in Jerusalem. One of the first six streets of Tel Aviv (originally called Shapira Street)."
+      "input_hash": "589f17d52db0c69528b369bea90430163fb92ee2da06d6d69a8bca8c8ece928b",
+      "name": "Yehuda Halevi",
+      "text": "One of the greatest Hebrew poets. He was born in Tudela, Spain. In his youth he went to Granada, stopping along the way in Córdoba; he continued to wander and lived in Seville and Toledo. His poetry was influenced by Arabic poetry, and he won a large circle of admirers. He was a friend of Abraham ibn Ezra. He is known especially for his poems of longing for Zion (\"Zion, will you not ask after the welfare of your captives\" and \"My heart is in the East, and I am at the far end of the West\"), as well as for his book the Kuzari. Late in life he set out for the Land of Israel, which was then held by the Crusaders, and on this journey he met his death – in Egypt; according to folk tradition, he reached the Land and was trampled under the hooves of an \"Ishmaelite\" horseman while praying by the Western Wall in Jerusalem. One of the first six streets of Tel Aviv (originally called Shapira Street)."
     },
     {
       "letter": "י",
@@ -6576,13 +6541,6 @@
     },
     {
       "letter": "י",
-      "he_name": "יורדי הסירה",
-      "input_hash": "c1d667bc4c813c79384024a5ee94c2ecbd3fa188a7d49f05eacb0682684b33d9",
-      "name": "Yordei HaSira",
-      "text": ""
-    },
-    {
-      "letter": "י",
       "he_name": "יוֹרֶה",
       "input_hash": "e73fa6e709e164256a796970a2bb53d103ccf5ff5fa8b2d607fdb99b90339cce",
       "name": "Yoreh",
@@ -6643,13 +6601,6 @@
       "input_hash": "078e8c4f47ea9b9489a3ee806d3b54ea6e1d27d1846448b23155735346dcd272",
       "name": "Yotvat",
       "text": "An island in the Red Sea (Tiran) off the southeastern tip of the Sinai Peninsula. Kibbutz Yotvata in the Arava, about 40 km north of Eilat, was founded as a Nahal outpost and became a permanent settlement in 1958, shortly before the street was given its name. It is named after a place mentioned along the route the tribes of Israel wandered in the desert: \"...Yotvata, a land of streams of water\" (Deuteronomy 10)."
-    },
-    {
-      "letter": "י",
-      "he_name": "יל\"ג",
-      "input_hash": "77702faa3c9d5ad5c02964238de3407b71812797f6cb4df5817e1e1fd849276d",
-      "name": "Yalag",
-      "text": ""
     },
     {
       "letter": "י",
@@ -6731,9 +6682,9 @@
     {
       "letter": "י",
       "he_name": "יעקב",
-      "input_hash": "7e5388e882561669e2351980b147744686d74d973cc9d25cc11e3ec358a10036",
+      "input_hash": "4fd9a98524a87162ee50f5e62f0590e26e42eba024aece774c480f208d3599e0",
       "name": "Yaakov Zerubavel",
-      "text": "Named after Yaakov Zerubavel (1886–1967), one of the leaders of the workers' parties before the founding of the State. Born in Russia, he immigrated to the Land of Israel in 1910 and was one of the editors of a newspaper founded by Ben-Gurion and Ben-Zvi. In 1915, fearing arrest, he left for America and from there went on to Russia and Poland. Only in 1935 did he receive permission from the British to return to the country. He was one of the leaders of Poalei Zion Left in Poland and in the Land of Israel, and from 1948 one of the leaders of Ahdut HaAvoda and Mapam. On behalf of these parties he was a delegate to the 21st Zionist Congress in 1939, a member of the presidium of the Zionist General Council, and a member of the Jewish Agency Executive."
+      "text": "Named after Yaakov Zerubavel (1886-1967), one of the leaders of the workers' parties before the founding of the State. He was born in Russia, immigrated to the Land of Israel in 1910, and was one of the editors of a newspaper founded by Ben-Gurion and Ben-Zvi. In 1915, fearing arrest, he left for America and from there went on to Russia and Poland. Only in 1935 did he receive permission from the British to return to the country. He was one of the leaders of Poale Zion Left in Poland and in the Land of Israel, and from 1948 one of the leaders of Ahdut HaAvoda and Mapam. On behalf of these parties he was a delegate to the 21st Zionist Congress in 1939, a member of the presidium of the Zionist Executive Committee, and a member of the Jewish Agency Executive."
     },
     {
       "letter": "י",
@@ -7004,9 +6955,9 @@
     {
       "letter": "כ",
       "he_name": "כַּהן, יעקב, ד\"ר",
-      "input_hash": "42e066fd84e1409dae86a0d235635fc66d0811a7da1409efb91c8e64889003b9",
+      "input_hash": "ae2fcd4559571c53fc260c3914f42a2f4bb08f0f361bfdd951c5f83eccb613a3",
       "name": "Dr. Yaakov Cahan",
-      "text": "Poet, playwright, writer and translator. He was born in Russia, studied in Switzerland, where he earned a doctorate in philosophy, and later became one of the activists of the Revisionist movement in Poland. He immigrated to the Land of Israel in 1934. The first poem he wrote was published in 1900, and his first collection of poems came out in 1903. Following the Kishinev pogrom, he wrote national poetry, and one of his poems declares, \"In blood and fire Judea fell; in blood and fire Judea shall rise\", a line that Bar Giora and HaShomer adopted as their motto. In Israel he wrote some thirty historical plays, as well as stories and children's poems. He translated works by Heine and Goethe."
+      "text": "Poet, playwright, writer and translator. He was born in Russia, studied in Switzerland, where he earned a doctorate in philosophy, and later became one of the activists of the Revisionist movement in Poland. He immigrated to the Land of Israel in 1934. The first poem he wrote was published in 1900, and his first collection of poems came out in 1903. After the Kishinev pogroms he wrote national poetry, and one of his poems says, \"In blood and fire Judea fell; in blood and fire Judea shall rise.\" Bar Giora and HaShomer adopted these lines as their slogan. In the Land of Israel he wrote some thirty historical plays, as well as stories and children's poems. He translated works by Heine and Goethe."
     },
     {
       "letter": "כ",
@@ -7039,9 +6990,9 @@
     {
       "letter": "כ",
       "he_name": "כורש, המלך",
-      "input_hash": "382e70a7de99efbb40ddb9de271850ba17c882407c4d6c4b3eac142f7f6a41ed",
+      "input_hash": "36e03a55ece2011df94aae2a271839a68079e048aae35b36789b01f58b427cc7",
       "name": "King Cyrus",
-      "text": "King of Persia, under whose authority and at whose initiative the Return to Zion of the Second Temple period began. He defeated the Babylonian Empire and made Persia a mighty empire, and it is possible that he himself, and certainly his successors, reached as far as Greece in their conquests. He is known from the Bible as the king who overturned the Assyrian and Babylonian policy of exiling subjugated peoples, on the thinking that a people treated with kindness would cooperate more willingly with its ruler. The Book of Ezra opens with a decree the king issued, which reads: \"All the kingdoms of the earth has the Lord, the God of heaven, given me, and He has charged me to build Him a house in Jerusalem, which is in Judah. Whoever among you is of all His people, may his God be with him, and let him go up to Jerusalem, which is in Judah, and build the house of the Lord, the God of Israel\" (Ezra 1). Cyrus returned to the exiles going back to Jerusalem the Temple vessels that the Babylonians had plundered."
+      "text": "King of Persia, with whose permission and at whose initiative the Return to Zion of the Second Temple period began. He defeated the Babylonian Empire and made Persia a mighty empire, and it is possible that he himself, and certainly his successors, reached as far as Greece in their conquests. He is known from the Bible as the king who reversed the Assyrian and Babylonian policy of exiling subjugated peoples, reasoning that a people shown kindness would cooperate more willingly with its ruler. The Book of Ezra opens with a decree the king issued, which reads: \"The Lord God of heaven has given me all the kingdoms of the earth, and He has charged me to build Him a house in Jerusalem, which is in Judah. Whoever among you is of all His people, may his God be with him, and let him go up to Jerusalem, which is in Judah, and build the house of the Lord God of Israel\" (Ezra 1). Cyrus returned to the exiles going back to Jerusalem the Temple vessels that the Babylonians had plundered."
     },
     {
       "letter": "כ",
@@ -7192,13 +7143,6 @@
     },
     {
       "letter": "ל",
-      "he_name": "לאן ב'",
-      "input_hash": "5e624ab5530551539609cf1a51523b826c63673a45859afd279f118127d30123",
-      "name": "Le'an B",
-      "text": "It was no coincidence that dead-end alleys branching off Feierberg Street were chosen to commemorate this literary work."
-    },
-    {
-      "letter": "ל",
       "he_name": "לב, אברהם",
       "input_hash": "04bab0acbd5983b767d9be82c5acf11a595c750169619a23031dab1210cc0f31",
       "name": "Avraham Lev",
@@ -7263,16 +7207,16 @@
     {
       "letter": "ל",
       "he_name": "לה גווארדייה, פיורילו הנרי",
-      "input_hash": "6fc7c207330ae58fde2afdfc252f20fddfb6b92e41ec33d5f8747e0fd03ed54a",
+      "input_hash": "8eb26a981fa9af6071441654164a54829f82beaf3faae0fe7312b886ac6159a6",
       "name": "Fiorello La Guardia",
-      "text": "Mayor of New York City. He was born in the United States to a family of immigrants from Italy. He studied law and served as a member of the House of Representatives from 1916 to 1933, though he resigned for a time and became an American pilot when his country entered World War I. From 1933 to 1945 he was mayor of New York City, and during World War II he headed the Office of Civilian Defense. In 1946 he became director of UNRRA, the UN agency that handled relief and rehabilitation for refugees. He was a supporter of Zionism."
+      "text": "Mayor of New York City. He was born in the United States to a family of immigrants from Italy. He studied law and served in the House of Representatives from 1916 to 1933, though he resigned for a time and became an American pilot when his country joined World War I. From 1933 to 1945 he was mayor of New York City, and during World War II he headed the Office of Civilian Defense. In 1946 he became director of the UN agency UNRRA, which dealt with relief and rehabilitation for refugees. A supporter of Zionism."
     },
     {
       "letter": "ל",
       "he_name": "ל\"ו",
-      "input_hash": "97f5eb85b1b76620bb73bb78f3bc488a7d2b2de9d7cf17384cbea92069f032a0",
+      "input_hash": "3b2d2a54503f800c35059cc6878a26359338e9f89ca05a53e87d30fe83ff4509",
       "name": "Lamed Vav",
-      "text": "In the system of counting by the letters of the Hebrew alphabet, 36."
+      "text": "In the system of counting with the letters of the Hebrew alphabet, Lamed Vav is 36."
     },
     {
       "letter": "ל",
@@ -7312,9 +7256,9 @@
     {
       "letter": "ל",
       "he_name": "לוי יצחק מברדיצ'ב",
-      "input_hash": "5581808bef82b3389e2cc7919811632b45f35bcaa641c2e8c1e8dd87d21fd49a",
+      "input_hash": "f6372d473eb2eb8f788c8e2e00ef48930247c10d52c8075958c2bfcea526a766",
       "name": "Levi Yitzchak of Berditchev",
-      "text": "One of the leaders of the Hasidic movement, a revered rabbi and rebbe. He was born in Galicia to a family of rabbis, was influenced by Hasidism and became a disciple of Rabbi Dov Ber, the Maggid of Mezeritch. He served as rabbi in various communities and was persecuted by the \"Mitnagdim.\" In 1785 he settled in Berditchev, where he served as rabbi and rebbe until his death. He became famous for his advocacy on behalf of the Jewish people: even in verses of the Bible that condemn Israel, he found something to praise. His book Kedushat Levi discusses the Torah, Tractate Avot and the Mishnah; and the \"Kaddish\" he composed became very widespread – among others, it was performed by the African-American singer Paul Robeson (1898–1976)."
+      "text": "One of the leaders of the Hasidic movement, a revered rabbi and Hasidic rebbe. Born in Galicia to a family of rabbis, he was influenced by Hasidism and became a disciple of Rabbi Dov Ber, the Maggid of Mezritch. He served as rabbi in various communities and was persecuted by the \"Mitnagdim\" (the opponents of Hasidism). In 1785 he settled in Berditchev, where he served as rabbi and rebbe until his death. He became famous for the way he spoke in defense of the people of Israel: even in verses of the Bible that disparage Israel, he found something to praise. His book Kedushat Levi discusses the Torah, Tractate Avot and the Mishnah; and the \"Kaddish\" he composed is very widely known – among others, it was performed by the African American singer Paul Robeson (1898-1976)."
     },
     {
       "letter": "ל",
@@ -7403,9 +7347,9 @@
     {
       "letter": "ל",
       "he_name": "ליב שרה'ס",
-      "input_hash": "f37657066dda5585bb78c3e7d6493a2d64ef95865c85191886040ad4a5db8c2d",
+      "input_hash": "763b7b9206d25c393cc51da5bde4d804bd9c32688d26c742e9de30ed84f0ad0e",
       "name": "Leib Sarah's",
-      "text": "A famous figure in Hasidism. He was born in Rovno and was one of the disciples of the Baal Shem Tov who founded no dynasties and were not rebbes, but became renowned for their greatness in other fields. He may also have been a disciple of Rabbi Dov Ber, the Maggid of Mezeritch. Wondrous tales circulated about Rabbi Leib Sarah's, and many legends attached themselves to him. He traveled widely to collect donations for charity, above all for ransoming captives, and was known as \"the hidden tzaddik.\""
+      "text": "A famous figure in Hasidism. He was born in Rovno and was one of the disciples of the Baal Shem Tov who did not found dynasties and were not even rebbes, but became famous for their greatness in other areas. He may also have been one of the disciples of Rabbi Dov Ber, the Maggid of Mezeritch. Wondrous tales circulated about Rabbi Leib Sarah's, and many legends attached themselves to him. He traveled a great deal to collect donations for charity, above all for ransoming captives, and was known as \"the hidden tzaddik.\""
     },
     {
       "letter": "ל",
@@ -7501,9 +7445,9 @@
     {
       "letter": "ל",
       "he_name": "למרטין, אלפונס דה",
-      "input_hash": "1c5052bc11484551003441f077b81d05ad6480bc717260cb5462c0dd70815a0d",
+      "input_hash": "4a151b5b6eb3a6cfe808c4646fa00bb3ab13a819d4f75be39d98a66cb838a9c6",
       "name": "Alphonse de Lamartine",
-      "text": "French poet and statesman, regarded as the pioneer of Romantic poetry in France. In 1820 his first book of poems, First Meditations, was published, and he was appointed secretary at his country's embassy in Florence. In 1833 he visited the Land of Israel, and two years later he described the trip in his book A Journey to the East, which contains poetic passages about the Land of Israel and about Jaffa. He was a member of the French parliament from 1833, took part in the Revolution of 1848, and served as foreign minister in the provisional government formed after it."
+      "text": "French poet and statesman, considered a pioneer of Romantic poetry in France. In 1820 his first book of poems, Méditations poétiques, was published, and he was appointed secretary at his country's embassy in Florence. In 1833 he visited the Land of Israel, and two years later he wrote about the journey in his book Voyage en Orient (Journey to the East), which includes poetic passages about the Land of Israel and about Jaffa. He served in the French parliament from 1833, took part in the Revolution of 1848, and was foreign minister in the provisional government formed after it."
     },
     {
       "letter": "ל",
@@ -7774,9 +7718,9 @@
     {
       "letter": "מ",
       "he_name": "מודיעין",
-      "input_hash": "e60e88e936a0ee7407f190cc91a747d23bb16c5ed94a83569fbe18eca4fb9cb7",
+      "input_hash": "17bba5200f783c5aaa2ad11e2ddfb436e9cd3e5ace575fd2191896909d3eece3",
       "name": "Modi'in",
-      "text": "An ancient town in the Judean Hills where the revolt of the Hasmoneans, Mattathias and his five sons, began. The tombs of the Maccabees are near the Arab village of al-Midya, and the Arabs call the place \"Qubur al-Yahud,\" the Tombs of the Jews. Over the years, communities whose names recall this historical past were founded nearby, among them Modi'in itself, which became a city in 2001, as well as Mevo Modi'im, Hashmona'im, Mattityahu and Maccabim.\n\nChayei Adam: Many streets in the Nahalat Yitzhak neighborhood are named after ancient Jewish books. Three of these streets, which run one after another, along with what lies beyond them, were also named to subtly symbolize the course of a person's life. The first is Chayei Adam (\"The Life of Man\"), a book of Jewish law. Next comes Chafetz Chaim (\"Desires Life\"), a book of ethics, whose name suggests that once a person comes into the world, they desire life. The third, Ma'avar Yabok, is a book of prayers for the dying and alludes to the end of a person's life. And after it, behind the three streets, lies the Nahalat Yitzhak Cemetery. And there you have, in a nutshell, the story of a human life…"
+      "text": "An ancient town in the Judean Hills, where the revolt of the Hasmoneans, Mattathias and his five sons, began. The tombs of the Maccabees lie near the Arab village of Midya, and the Arabs call the place \"Qubur al-Yahud,\" the Tombs of the Jews. Over the years, communities whose names recall this historical past were founded nearby, among them Modi'in itself, which became a city in 2001, as well as Mevo Modi'im, Hashmonaim, Mattityahu and Maccabim.\n\nChayei Adam: Many streets in the Nahalat Yitzhak neighborhood were named after ancient Jewish books. Three of these streets, which run one after another, and what lies beyond them, were named as they were partly to hint at the course of a human life. The first is Chayei Adam (\"The Life of Man\"), a book of religious law; the next is Chafetz Chaim (\"Desiring Life\"), a book of ethics, whose name suggests that once a person comes into the world, he desires life; the third, Ma'avar Yabok, is a book of prayers for the dying and alludes to a person's end; and beyond it, behind the three streets, lies the Nahalat Yitzhak cemetery. And there you have, in a nutshell, the story of a human life…"
     },
     {
       "letter": "מ",
@@ -7991,9 +7935,9 @@
     {
       "letter": "מ",
       "he_name": "מזל תאומים",
-      "input_hash": "ef01f5f43a98648cf938654c63b745f27c1e8b5d2cf07d098dfb701c5b8532d8",
+      "input_hash": "b73cb242b609bd604da708f0210a04c65a62d3e0cd2fe8b56c6430a7a61088f2",
       "name": "Gemini",
-      "text": "One of the signs of the zodiac. It reaches the middle of the sky in the month of Sivan (May–June). It is recognizable by the pair of stars Castor and Pollux, twin hunters whose sister was Helen of Troy. Its characteristic element is air, and its ruling planet is Mercury. A person born in this month is said to be marked by a thirst for knowledge and by difficulty making choices, and their motto is \"I think.\""
+      "text": "One of the signs of the zodiac. It reaches the middle of the sky in the month of Sivan (May–June). It is recognizable by the pair of stars Castor and Pollux, twin hunters whose sister was Helen of Troy. Its characteristic element is air, and its ruling planet is Mercury. A person born in this month is said to be marked by a thirst for knowledge and difficulty making choices, and their motto is \"I think.\""
     },
     {
       "letter": "מ",
@@ -8117,9 +8061,9 @@
     {
       "letter": "מ",
       "he_name": "מימון, שלמה",
-      "input_hash": "1783fe1709bbfdd6858d65612b6c770ff87592167fb872cae885f4729619b5df",
+      "input_hash": "5aecf15cf4c178dd7c442ffc9846e3aaf216e3c431f670001327f27e90581179",
       "name": "Salomon Maimon",
-      "text": "Jewish thinker. He was born in Lithuania as Shlomo ben Yehoshua and chose the name Maimon out of admiration for Maimonides (Maimon was the name of Maimonides' father). He made his living as a teacher and wrote an autobiography that reflects the life of the Jews in Russia in his day. In 1790 an essay he wrote on Immanuel Kant's transcendental philosophy was published, and Kant praised it. He also wrote Givat HaMoreh, a commentary on Maimonides' Guide for the Perplexed."
+      "text": "Jewish thinker. He was born in Lithuania as Shlomo ben Yehoshua and chose the name Maimon out of admiration for Maimonides (Maimon was the name of Maimonides' father). He earned his living by teaching and wrote an autobiography that reflects the life of the Jews in Russia in his time. In 1790 an essay he wrote on Immanuel Kant's transcendental philosophy was published – and Kant praised it. He also wrote Givat HaMoreh, a commentary on Maimonides' Guide for the Perplexed."
     },
     {
       "letter": "מ",
@@ -8208,7 +8152,7 @@
     {
       "letter": "מ",
       "he_name": "מלקוש",
-      "input_hash": "b5686ac22b87f5bf60a1d6d869b06e9333f407a178c66c5e231c236301e827e1",
+      "input_hash": "0878ab3027589dde49289e219d29088fce40f92fe6e13572de6302cba20d24ad",
       "name": "Malkosh",
       "text": "The last rains that fall in the Land of Israel at the end of winter each year. These are usually especially heavy rains. Yoreh Street is nearby."
     },
@@ -8578,24 +8522,10 @@
     },
     {
       "letter": "מ",
-      "he_name": "מרכז גולדה לתרבות ואמנות",
-      "input_hash": "6c3dec4bb3d123f1dbd335dad6ad47dba2786b7ea74e016cdd9c095d1c1f4498",
-      "name": "Golda Center for Culture and Art",
-      "text": ""
-    },
-    {
-      "letter": "מ",
-      "he_name": "מרכז דדו לתרבות ואמנות",
-      "input_hash": "05efe173e281b5444770646e3d3a9b26ea05dc4893989d1b44195bb5bf2c5e80",
-      "name": "Dado Center for Culture and Art",
-      "text": ""
-    },
-    {
-      "letter": "מ",
       "he_name": "מרמורק, אלכסנדר, ד\"ר",
-      "input_hash": "adf1b146cd71ad6052821704d868ec52e516b91e9886d9d590e30ca6edb742d7",
+      "input_hash": "0c6a6b70a6ee10fc3b0a4e2062bdad8f8de4d84cb8d1d37bd61720eb162fe580",
       "name": "Dr. Alexander Marmorek",
-      "text": "A researcher who invented a vaccine against puerperal fever, which until then had killed a considerable proportion of women in childbirth. He was born in Galicia, studied medicine in Vienna, and did medical research at the Pasteur Institute in Paris. He also invented a vaccine that cured tuberculosis up to a certain stage of the disease. He served as a military doctor in World War I, and afterward researched diabetes and typhus. He was an active Zionist at the first Zionist Congresses and one of Herzl's close associates. His brother Oskar inspired Herzl's character of the architect in Altneuland. Kfar Marmorek, today a neighborhood of Rehovot, founded in 1931 by immigrants from Yemen, is named after him."
+      "text": "A researcher who invented a serum against puerperal fever, which until then had killed a considerable share of women in childbirth. He was born in Galicia, studied medicine in Vienna and did medical research at the Pasteur Institute in Paris. He also invented a serum that cures tuberculosis up to a certain stage of the disease. He served as an army doctor in World War I, and afterward researched diabetes and typhus. He was an active Zionist at the first Zionist Congresses and one of Herzl's close associates. His brother Oskar inspired Herzl's character of the architect in Altneuland. Kfar Marmorek, today a neighborhood of Rehovot, which immigrants from Yemen founded in 1931, is named after him."
     },
     {
       "letter": "מ",
@@ -8659,20 +8589,6 @@
       "input_hash": "4a4de8bafa69418323f08166df1d7c8243d4bfd3e9768b1ce464f5f0bf558cf7",
       "name": "Nun Alef",
       "text": "In the system of counting with the letters of the Hebrew alphabet, 51."
-    },
-    {
-      "letter": "נ",
-      "he_name": "נאמן, אבא ושרה",
-      "input_hash": "1435b33b420fb0acdeda12051e960bedac64ed93a9d25a896280a8b79c369ab6",
-      "name": "Abba and Sarah Neeman",
-      "text": ""
-    },
-    {
-      "letter": "נ",
-      "he_name": "נאמן, מיכאל",
-      "input_hash": "34b78170e109ab686e08e3a9adf6a8b05f9170a840fcd765efe04ae0277c1361",
-      "name": "Michael Neeman",
-      "text": ""
     },
     {
       "letter": "נ",
@@ -8981,13 +8897,6 @@
       "input_hash": "d11e7168a2916b27309542e83784164b3c9461c31ecf873bd21096eed7330c40",
       "name": "Mordechai Namir",
       "text": "Member of the Knesset, Minister of Labor in the Israeli government, and the fifth mayor of Tel Aviv. He was born in Ukraine, was one of the Prisoners of Zion in the Soviet Union, and immigrated to the Land of Israel in 1924. Before the founding of the state he was active in the Histadrut, and later he served as Israel's envoy to the Soviet Union. From 1951 to 1969 he was a member of the Knesset, and at the same time he was secretary-general of the Histadrut from 1951 to 1956, Minister of Labor from 1956 to 1959, and mayor of Tel Aviv from 1959 to 1969. He was made an honorary citizen of the city in 1973. Within the city limits, the road named after him was formerly called Haifa Road."
-    },
-    {
-      "letter": "נ",
-      "he_name": "נמיר, מרדכי",
-      "input_hash": "cf38413f3af7208f5e9a473f91d08f9d19b2cb8b7f65bc6edfd5106cc54112ae",
-      "name": "Mordechai Namir",
-      "text": "Formerly Atarim Square."
     },
     {
       "letter": "נ",
