@@ -110,12 +110,12 @@ class StoryPlayer(private val narrator: Narrator) {
 }
 
 /**
- * What's said before a story: the [street] and the [person] it's named after. A street with only
- * a Hebrew name is left out, since the English voice can't read it.
+ * What's said before a story: the [street] and the [person] or thing it's named after. A street
+ * with only a Hebrew name is left out, since the English voice can't read it, and the name is
+ * said once when the street and the entry have the same name.
  */
-fun spokenIntro(street: String, person: String): String =
-    if (street.any { it in '\u0590'..'\u05FF' }) {
-        "This street is named after $person."
-    } else {
-        "You're on $street, named after $person."
-    }
+fun spokenIntro(street: String, person: String): String = when {
+    street.any { it in '\u0590'..'\u05FF' } -> "This street is named after $person."
+    street.equals(person, ignoreCase = true) -> "You're on $street."
+    else -> "You're on $street, named after $person."
+}
