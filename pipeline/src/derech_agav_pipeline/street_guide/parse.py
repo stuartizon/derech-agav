@@ -78,6 +78,22 @@ _BORN_OR_DIED = re.compile(r"\(?\s*(נולד|נפטר) ב[־–-]\s*\(?\s*(\d+)\
 # "המאה הראשונה לפנה"ס" or "נולד במאה ה־3, נפטר במאה ה־4".
 _LIFETIME_NOTE = re.compile(r"המאה ה|במאה ה|נולד ב|נפטר ב")
 _SEE_ABOVE = re.compile(r"רא[וה] לעיל\.?")
+# A heading the PDF copy lost its "==" from, that points to another entry, on a line of its
+# own in the text: "בחור אליהו – ראו אליהו בחור". A sentence saying "see below" isn't one,
+# and nor is a sentence that wraps onto the line, after a line ending in a comma.
+_POINTER_LINE = re.compile(
+    r"(?<!,\n)^(?!=)((?:[^\s.=]+ ){0,4}[^\s.=]+) +[–-] +"
+    r"(רא[וה] (?!בהמשך|להלן|לעיל)[^\n.;]{2,60}?)\.?[ \t]*$",
+    re.MULTILINE,
+)
+# A list of pointers that wraps onto a pointer line: "המלך אלברט, המלך חירם,\nהמלך כורש –
+# ראו אלברט, חירם, כורש". Each name has an entry of its own, so the list is left out.
+_POINTER_LIST = re.compile(
+    r"^(?!=)[^\n.=]{2,80},\n[^\n.=]{2,40} +[–-] +רא[וה] [^\n.;]{2,60}?\.?[ \t]*$",
+    re.MULTILINE,
+)
+# An entry whose whole text points to another: "ראו שמעון בן זומא".
+_ONLY_SEE = re.compile(r"\*?\s*רא[וה] ([^\n]{2,80}?)\.?")
 # Bracketed text, which may have lost its closing bracket at the end of the heading.
 _BRACKETS = re.compile(r"\[([^\[\]]*)(?:\]|$)")
 # A word with a closing bracket but no opening one, as in "(1950-1870שדרות]".
@@ -208,21 +224,31 @@ def parse_page(wikitext: str, letter: str, revision: int) -> list[Entry]:
     # Hidden marks can come before a heading's "==", some lines end in other line breaks than
     # a newline, and some headings hold notes over several lines, so those go first.
     wikitext = _drop_notes(_DIRECTION_MARKS.sub("", _NEWLINES.sub("\n", wikitext)))
+    wikitext = _POINTER_LIST.sub("", wikitext)
+    wikitext = _POINTER_LINE.sub(r"== \1 – \2 ==", wikitext)
     parts = _HEADING.split(wikitext)
     entries = []
     seen: set[str] = set()
     # Text before the first heading is Wikisource's banners, so it's skipped.
-    for raw_heading, body in zip(parts[1::2], parts[2::2], strict=True):
+    pending = list(zip(parts[1::2], parts[2::2], strict=True))
+    while pending:
+        raw_heading, body = pending.pop(0)
         heading_text = _DIRECTION_MARKS.sub("", raw_heading).strip()
         if heading_text == _FOOTNOTES:
             continue
         heading = parse_heading(heading_text)
+        if heading.see and (lost := _lost_entry(heading.name, body)):
+            # A pointer has no text, so text after it is an entry whose heading was lost.
+            pending.insert(0, lost)
+            body = ""
         text = clean_wikitext(body)
         see = heading.see
         if _SEE_ABOVE.fullmatch(text) and entries:
             # "See above": told under the last entry with text, often the street an alley
             # is named with.
             text, see = "", next((e.name for e in reversed(entries) if e.text), None)
+        elif not see and (only_see := _ONLY_SEE.fullmatch(text)):
+            text, see = "", only_see.group(1).strip()
         if not text and not see:
             # A heading with no text is a stray copy of an entry on the page, or an alley
             # or square whose story is told under the street it's named with.
@@ -245,6 +271,17 @@ def parse_page(wikitext: str, letter: str, revision: int) -> list[Entry]:
             )
         )
     return entries
+
+
+def _lost_entry(name: str, body: str) -> tuple[str, str] | None:
+    # The heading and text of an entry that follows a pointer without a heading of its own.
+    # The PDF copy sometimes repeats the pointer's name on the line after it.
+    lines = [line for line in body.strip().splitlines()]
+    if lines and clean_wikitext(lines[0]) == name:
+        lines = lines[1:]
+    if not clean_wikitext("\n".join(lines)):
+        return None
+    return lines[0], "\n".join(lines[1:])
 
 
 def _drop_notes(wikitext: str) -> str:

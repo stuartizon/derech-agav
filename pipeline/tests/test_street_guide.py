@@ -316,6 +316,70 @@ class TestParsePage:
         assert (alley.see, alley.text, alley.street_type) == ("נוה צדק", "", "סמטה")
         assert (mountain.see, mountain.text) == ("נוה צדק", "")
 
+    def test_an_entry_whose_text_only_points_elsewhere_is_a_pointer(self) -> None:
+        page = "== בן זומא שמעון ==\nראו שמעון בן זומא\n\n== אלחנן, יצחק ==\n* ראו יצחק אלחנן\n"
+        entries = parse_page(page, letter="ב", revision=1)
+        assert [(e.name, e.see, e.text) for e in entries] == [
+            ("בן זומא שמעון", "שמעון בן זומא", ""),
+            ("אלחנן, יצחק", "יצחק אלחנן", ""),
+        ]
+
+    def test_a_pointer_line_in_the_text_is_its_own_entry(self) -> None:
+        page = (
+            "== בזל ==\nעיר בשווייץ.\n"
+            "בחור אליהו – ראו אליהו בחור\nבן סירא שמעון – ראו שמעון בן סירא\n"
+        )
+        entries = parse_page(page, letter="ב", revision=1)
+        assert [(e.name, e.see, e.text) for e in entries] == [
+            ("בזל", None, "עיר בשווייץ."),
+            ("בחור אליהו", "אליהו בחור", ""),
+            ("בן סירא שמעון", "שמעון בן סירא", ""),
+        ]
+
+    def test_text_after_a_pointer_line_is_an_entry_whose_heading_was_lost(self) -> None:
+        page = (
+            "== בזל ==\nעיר בשווייץ.\nבחור אליהו – ראו אליהו בחור\nבחור אליהו\n"
+            "בית ביאליק (רחוב ביאליק 60 )\nשבוע לאחר בואו\nלארץ נערך טקס.\n\n== בושם ==\nניחוח.\n"
+        )
+        entries = parse_page(page, letter="ב", revision=1)
+        assert [(e.name, e.other_names, e.see, e.text) for e in entries] == [
+            ("בזל", [], None, "עיר בשווייץ."),
+            ("בחור אליהו", [], "אליהו בחור", ""),
+            ("בית ביאליק", ["רחוב ביאליק 60"], None, "שבוע לאחר בואו לארץ נערך טקס."),
+            ("בושם", [], None, "ניחוח."),
+        ]
+
+    def test_keeps_a_sentence_that_says_see(self) -> None:
+        page = "== בזל ==\nעיר בשווייץ, שבה התכנס הקונגרס – ראו בהמשך.\n"
+        [entry] = parse_page(page, letter="ב", revision=1)
+        assert entry.text == "עיר בשווייץ, שבה התכנס הקונגרס – ראו בהמשך."
+
+    def test_keeps_a_sentence_that_points_elsewhere_across_lines(self) -> None:
+        page = (
+            "== המגיד מדובנא ==\nדרשן. נודעו גם המגיד\n"
+            "ממזריץ' – ראו דב בר המגיד ממזריץ'; המגיד מקוז'יניץ,\nהמגיד מצ'רנוביל ואחרים.\n"
+            "== המליץ ==\nעיתון.\n"
+        )
+        entries = parse_page(page, letter="ה", revision=1)
+        assert [e.name for e in entries] == ["המגיד מדובנא", "המליץ"]
+
+    def test_leaves_out_a_list_of_pointers_that_wraps_across_lines(self) -> None:
+        page = "== המליץ ==\nעיתון.\nהמלך אלברט, המלך חירם,\nהמלך כורש – ראו אלברט, חירם, כורש\n"
+        [entry] = parse_page(page, letter="ה", revision=1)
+        assert entry.text == "עיתון."
+
+    def test_an_anchor_after_a_pointer_line_isnt_a_lost_entry(self) -> None:
+        page = (
+            "== היתד ==\nכלי עבודה.\nהכהן, מרדכי – ראו בן הלל, מרדכי.\n{{עוגן|הכהן, צדוק}}\n\n"
+            "== הכהן, צדוק ==\nרב ראשי.\n"
+        )
+        entries = parse_page(page, letter="ה", revision=1)
+        assert [(e.name, e.see) for e in entries] == [
+            ("היתד", None),
+            ("הכהן, מרדכי", "בן הלל, מרדכי"),
+            ("הכהן, צדוק", None),
+        ]
+
     def test_a_pointer_has_no_text(self) -> None:
         pointer = parse_page(PAGE, letter="ת", revision=707410)[2]
         assert pointer.see == "השופט נופך"
