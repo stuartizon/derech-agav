@@ -5,6 +5,7 @@ import android.os.Handler
 import android.os.Looper
 import android.speech.tts.TextToSpeech
 import android.speech.tts.UtteranceProgressListener
+import android.speech.tts.Voice
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.remember
@@ -12,7 +13,8 @@ import androidx.compose.ui.platform.LocalContext
 import java.util.Locale
 
 /**
- * Reads stories aloud with the phone's own text to speech, in American English. The first test
+ * Reads stories aloud with the phone's own text to speech, in the best installed American
+ * English voice. The first test
  * app does this before the pipeline makes audio.
  */
 class TextToSpeechNarrator(context: Context) : Narrator {
@@ -32,6 +34,7 @@ class TextToSpeechNarrator(context: Context) : Narrator {
         main.post {
             if (status != TextToSpeech.SUCCESS) return@post
             tts.language = Locale.US
+            bestVoice(tts.voices.orEmpty())?.let { tts.voice = it }
             tts.setOnUtteranceProgressListener(listener)
             ready = true
             pending?.invoke()
@@ -58,7 +61,7 @@ class TextToSpeechNarrator(context: Context) : Narrator {
         main.post { chunkStarts[utteranceId]?.let(action) }
     }
 
-    override fun speak(text: String, from: Int, onProgress: (Int) -> Unit, onDone: () -> Unit) {
+    override fun speak(text: String, from: Int, intro: String?, onProgress: (Int) -> Unit, onDone: () -> Unit) {
         generation++
         val chunks = speechChunks(text, maxLength = TextToSpeech.getMaxSpeechInputLength() - 1, from = from)
         chunkStarts = chunks.associate { (start, _) -> "$generation:$start" to start }
@@ -67,6 +70,11 @@ class TextToSpeechNarrator(context: Context) : Narrator {
         this.onDone = onDone
         val say = {
             tts.stop()
+            // The intro isn't part of the text, so its callbacks don't move the progress.
+            if (intro != null) {
+                tts.speak(intro, TextToSpeech.QUEUE_ADD, null, "$generation:intro")
+                tts.playSilentUtterance(INTRO_PAUSE_MS, TextToSpeech.QUEUE_ADD, "$generation:pause")
+            }
             for ((start, chunk) in chunks) {
                 tts.speak(chunk, TextToSpeech.QUEUE_ADD, null, "$generation:$start")
             }
@@ -88,6 +96,19 @@ class TextToSpeechNarrator(context: Context) : Narrator {
         tts.shutdown()
     }
 }
+
+/** The pause between a story's intro and its text, in milliseconds. */
+private const val INTRO_PAUSE_MS = 700L
+
+/**
+ * The best of the phone's [voices] for the stories: the highest quality American English voice
+ * that's installed and works offline, or null to leave the engine's default.
+ */
+fun bestVoice(voices: Set<Voice>): Voice? = voices
+    .filter { it.locale == Locale.US }
+    .filter { !it.isNetworkConnectionRequired }
+    .filter { TextToSpeech.Engine.KEY_FEATURE_NOT_INSTALLED !in it.features.orEmpty() }
+    .maxByOrNull { it.quality }
 
 /** A [TextToSpeechNarrator] for as long as the composition that remembers it. */
 @Composable
