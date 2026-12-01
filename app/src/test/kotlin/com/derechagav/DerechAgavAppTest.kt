@@ -22,8 +22,10 @@ import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.test.swipeDown
+import com.derechagav.map.MapLongPress
 import com.derechagav.stories.Narrator
 import com.derechagav.stories.Stories
+import com.derechagav.streets.LatLon
 import com.derechagav.streets.Street
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -46,11 +48,30 @@ class DerechAgavAppTest {
     /** Whether the map was last asked to show where the user is. */
     private var mapShowsLocation = false
 
+    /** What the map does with a long press. */
+    private var mapLongPress: MapLongPress = { _, _ -> false }
+
     // MapLibre draws with OpenGL, which Robolectric can't run, so tests use a stand-in.
-    private val standInMap = @Composable { modifier: Modifier, showMyLocation: Boolean ->
+    private val standInMap = @Composable { modifier: Modifier, showMyLocation: Boolean, onLongPress: MapLongPress ->
         mapShowsLocation = showMyLocation
+        mapLongPress = onLongPress
         Box(modifier.testTag("map"))
     }
+
+    /** Dizengoff, running north from Dizengoff Square, and a street with no story beside it. */
+    private val dizengoff = Street(
+        name = "דיזנגוף",
+        nameEn = "Dizengoff",
+        lines = listOf(listOf(LatLon(32.0779, 34.7742), LatLon(32.0800, 34.7742))),
+    )
+    private val noStory = Street(
+        name = "1063",
+        nameEn = null,
+        lines = listOf(listOf(LatLon(32.0779, 34.7745), LatLon(32.0800, 34.7745))),
+    )
+
+    /** Whether streets can be played from the map. */
+    private var playFromMap = true
 
     /** Whether the app last asked for the street you're on. */
     private var streetAskedFor = false
@@ -58,7 +79,7 @@ class DerechAgavAppTest {
     /** The street a stand-in for the street detector says you're on. */
     private var streetYoureOn: Street? = null
 
-    private val standInStreet = @Composable { enabled: Boolean ->
+    private val standInStreet = @Composable { enabled: Boolean, _: List<Street>? ->
         streetAskedFor = enabled
         streetYoureOn.takeIf { enabled }
     }
@@ -87,9 +108,11 @@ class DerechAgavAppTest {
         composeRule.setContent {
             DerechAgavApp(
                 map = standInMap,
+                streets = { listOf(dizengoff, noStory) },
                 currentStreet = standInStreet,
                 stories = { standInStories },
                 narrator = { standInNarrator },
+                canPlayFromMap = { playFromMap },
             )
         }
         composeRule.onNodeWithText("Get started").performClick()
@@ -110,7 +133,7 @@ class DerechAgavAppTest {
 
     @Test
     fun `starts on onboarding`() {
-        composeRule.setContent { DerechAgavApp(map = standInMap, currentStreet = standInStreet) }
+        composeRule.setContent { DerechAgavApp(map = standInMap, streets = { null }, currentStreet = standInStreet) }
 
         composeRule.onNodeWithText("Get started").assertIsDisplayed()
         composeRule.onAllNodesWithTag("map").assertCountEquals(0)
@@ -118,7 +141,7 @@ class DerechAgavAppTest {
 
     @Test
     fun `get started opens the map`() {
-        composeRule.setContent { DerechAgavApp(map = standInMap, currentStreet = standInStreet) }
+        composeRule.setContent { DerechAgavApp(map = standInMap, streets = { null }, currentStreet = standInStreet) }
 
         composeRule.onNodeWithText("Get started").performClick()
 
@@ -128,7 +151,7 @@ class DerechAgavAppTest {
 
     @Test
     fun `the map credits OpenStreetMap behind an info button`() {
-        composeRule.setContent { DerechAgavApp(map = standInMap, currentStreet = standInStreet) }
+        composeRule.setContent { DerechAgavApp(map = standInMap, streets = { null }, currentStreet = standInStreet) }
         composeRule.onNodeWithText("Get started").performClick()
         composeRule.onAllNodesWithText("© OpenStreetMap contributors").assertCountEquals(0)
 
@@ -332,6 +355,42 @@ class DerechAgavAppTest {
         composeRule.onNodeWithContentDescription("Forward 10 seconds").performScrollTo().performClick()
 
         composeRule.onNodeWithContentDescription("Play again").assertIsDisplayed()
+    }
+
+    /** Long-presses the map about 19 m east of Dizengoff, nearer the street with no story beside it. */
+    private fun longPressNearDizengoff(): Boolean {
+        val handled = mapLongPress(LatLon(32.0790, 34.7744), 20.0)
+        composeRule.waitForIdle()
+        return handled
+    }
+
+    @Test
+    fun `long-pressing a street on the map plays its story`() {
+        openMap()
+
+        assertTrue(longPressNearDizengoff())
+
+        assertEquals(listOf("You're on Dizengoff, named after Meir Dizengoff. The first mayor."), spoken)
+        composeRule.onNodeWithText("Meir Dizengoff").assertIsDisplayed()
+    }
+
+    @Test
+    fun `long-pressing the map far from any street plays nothing`() {
+        openMap()
+
+        assertFalse(mapLongPress(LatLon(32.0900, 34.7900), 20.0))
+
+        assertTrue(spoken.isEmpty())
+    }
+
+    @Test
+    fun `streets can't be played from the map where they aren't allowed`() {
+        playFromMap = false
+        openMap()
+
+        assertFalse(longPressNearDizengoff())
+
+        assertTrue(spoken.isEmpty())
     }
 
     @Test
