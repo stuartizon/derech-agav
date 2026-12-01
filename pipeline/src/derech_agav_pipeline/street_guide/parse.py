@@ -79,10 +79,11 @@ _BORN_OR_DIED = re.compile(r"\(?\s*(נולד|נפטר) ב[־–-]\s*\(?\s*(\d+)\
 _LIFETIME_NOTE = re.compile(r"המאה ה|במאה ה|נולד ב|נפטר ב")
 _SEE_ABOVE = re.compile(r"רא[וה] לעיל\.?")
 # A heading the PDF copy lost its "==" from, that points to another entry, on a line of its
-# own in the text: "בחור אליהו – ראו אליהו בחור". A sentence saying "see below" isn't one.
+# own in the text: "בחור אליהו – ראו אליהו בחור". A sentence saying "see below" isn't one,
+# and nor is a sentence that wraps onto the line, after a line ending in a comma.
 _POINTER_LINE = re.compile(
-    r"^(?!=)((?:[^\s.=]+ ){0,4}[^\s.=]+) +[–-] +(רא[וה] (?!בהמשך|להלן|לעיל)[^\n.]{2,60}?)"
-    r"\.?[ \t]*$",
+    r"(?<!,\n)^(?!=)((?:[^\s.=]+ ){0,4}[^\s.=]+) +[–-] +"
+    r"(רא[וה] (?!בהמשך|להלן|לעיל)[^\n.;]{2,60}?)\.?[ \t]*$",
     re.MULTILINE,
 )
 # An entry whose whole text points to another: "ראו שמעון בן זומא".
@@ -271,7 +272,7 @@ def _lost_entry(name: str, body: str) -> tuple[str, str] | None:
     lines = [line for line in body.strip().splitlines()]
     if lines and clean_wikitext(lines[0]) == name:
         lines = lines[1:]
-    if not "".join(lines).strip():
+    if not clean_wikitext("\n".join(lines)):
         return None
     return lines[0], "\n".join(lines[1:])
 
