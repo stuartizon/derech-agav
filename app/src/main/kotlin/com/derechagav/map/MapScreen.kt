@@ -129,6 +129,7 @@ fun MapScreen(
                 nowPlaying = nowPlaying,
                 controls = controls,
                 onMinimize = sheet::minimize,
+                contentAlpha = { fullPlayerAlphaAt(sheet.fraction) },
                 modifier = Modifier
                     .offset { IntOffset(0, (closed * sheet.travel).roundToInt()) }
                     .padding(horizontal = 10.dp * closed)
@@ -144,7 +145,7 @@ fun MapScreen(
                 .navigationBarsPadding(),
         ) {
             // Drawn over the full player, so the mini player can ride up on top of it as it opens.
-            val miniPlayerAlpha = 1f - (sheet.fraction / MINI_PLAYER_FADE).coerceAtMost(1f)
+            val miniPlayerAlpha = miniPlayerAlphaAt(sheet.fraction)
             if (nowPlaying == null || sheet.fraction < 1f) {
                 Credits(
                     showCredits,
@@ -178,8 +179,19 @@ fun MapScreen(
     }
 }
 
-/** How far open the full player is when the mini player has faded out. */
-private const val MINI_PLAYER_FADE = 0.3f
+/**
+ * How far open the full player is when the mini player has faded out, and its own page starts
+ * fading in, so the two never show at once: at the start of a drag it's an empty sheet.
+ */
+private const val CROSSFADE_AT = 0.18f
+
+/** How far open the full player is when its page has fully faded in. */
+private const val FULL_PLAYER_SHOWN_AT = 0.45f
+
+private fun miniPlayerAlphaAt(fraction: Float) = 1f - (fraction / CROSSFADE_AT).coerceIn(0f, 1f)
+
+private fun fullPlayerAlphaAt(fraction: Float) =
+    ((fraction - CROSSFADE_AT) / (FULL_PLAYER_SHOWN_AT - CROSSFADE_AT)).coerceIn(0f, 1f)
 
 /** OpenStreetMap's credit, shown and hidden by a small info button. */
 @Composable
