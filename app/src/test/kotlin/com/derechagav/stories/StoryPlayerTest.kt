@@ -170,15 +170,63 @@ class StoryPlayerTest {
         assertTrue(player.nowPlaying!!.finished)
     }
 
+    @Test
+    fun `a story starts by saying the street and who it's named after`() {
+        player.onStreet(dizengoff, "Dizengoff")
+
+        assertEquals(listOf("You're on Dizengoff, named after Meir Dizengoff."), narrator.intros)
+    }
+
+    @Test
+    fun `a street with only a Hebrew name isn't named in the intro, since the voice can't read it`() {
+        player.onStreet(lassalle, "לסל")
+
+        assertEquals(listOf("This street is named after Ferdinand Lassalle."), narrator.intros)
+    }
+
+    @Test
+    fun `play after a pause part way through the story carries on without the intro`() {
+        player.onStreet(lassalle, "Lassalle")
+        narrator.reach(9)
+        player.playPause()
+
+        player.playPause()
+
+        assertNull(narrator.intros.last())
+    }
+
+    @Test
+    fun `play after a pause during the intro starts again with the intro`() {
+        player.onStreet(lassalle, "Lassalle")
+        player.playPause()
+
+        player.playPause()
+
+        assertEquals(lassalle.text to 0, narrator.spoken.last())
+        assertEquals("You're on Lassalle, named after Ferdinand Lassalle.", narrator.intros.last())
+    }
+
+    @Test
+    fun `playing a finished story again starts with the intro`() {
+        player.onStreet(lassalle, "Lassalle")
+        narrator.finish()
+
+        player.playPause()
+
+        assertEquals("You're on Lassalle, named after Ferdinand Lassalle.", narrator.intros.last())
+    }
+
     /** Records what it was asked to say, and lets a test move the speech along. */
     private class FakeNarrator : Narrator {
         val spoken = mutableListOf<Pair<String, Int>>()
+        val intros = mutableListOf<String?>()
         var stopped = false
         private var onProgress: (Int) -> Unit = {}
         private var onDone: () -> Unit = {}
 
-        override fun speak(text: String, from: Int, onProgress: (Int) -> Unit, onDone: () -> Unit) {
+        override fun speak(text: String, from: Int, intro: String?, onProgress: (Int) -> Unit, onDone: () -> Unit) {
             spoken += text to from
+            intros += intro
             stopped = false
             this.onProgress = onProgress
             this.onDone = onDone

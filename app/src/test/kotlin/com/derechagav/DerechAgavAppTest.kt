@@ -70,8 +70,8 @@ class DerechAgavAppTest {
     private val spoken = mutableListOf<String>()
 
     private val standInNarrator = object : Narrator {
-        override fun speak(text: String, from: Int, onProgress: (Int) -> Unit, onDone: () -> Unit) {
-            spoken += text.substring(from)
+        override fun speak(text: String, from: Int, intro: String?, onProgress: (Int) -> Unit, onDone: () -> Unit) {
+            spoken += listOfNotNull(intro, text.substring(from)).joinToString(" ")
         }
 
         override fun stop() {}
@@ -246,7 +246,7 @@ class DerechAgavAppTest {
 
         openMap()
 
-        assertEquals(listOf("The first mayor."), spoken)
+        assertEquals(listOf("You're on Dizengoff, named after Meir Dizengoff. The first mayor."), spoken)
         composeRule.onNodeWithText("Meir Dizengoff").assertIsDisplayed()
         composeRule.onNodeWithContentDescription("Pause").assertIsDisplayed()
     }
