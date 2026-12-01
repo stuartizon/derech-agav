@@ -1,0 +1,15 @@
+name: References
+
+# Code and its comments name no issue or decision record numbers, which go stale.
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  check:
+    name: No issue or decision record numbers in code
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - run: ./go check-references

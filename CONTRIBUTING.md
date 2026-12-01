@@ -28,10 +28,11 @@ Location-dependent behaviour, such as street detection and unlocking, should be 
 - Keep pull requests small enough to review in one sitting. Split large issues into several, each a vertical slice you can try on the phone (see [Issues](#issues)), not one layer at a time.
 - CI must pass. See [CI](#ci) below.
 - Update the README, this file and the ADRs in the same pull request as the change they describe.
+- Code and code comments don't mention issue or ADR numbers, because they go stale. Say why in plain words, and link issues and ADRs from the pull request and the docs instead. `./go check-references` checks this, and CI runs it on every pull request.
 
 ## CI
 
-GitHub Actions runs two workflows, each only when its own files change. Both call the same `./go` commands you run locally.
+GitHub Actions runs two workflows, each only when its own files change, and a third, **References**, on every change, which runs `./go check-references`. They call the same `./go` commands you run locally.
 
 - **App** (`app/`, `schema/`, `map-style/`, and the stories in `pipeline/sources/`): builds the debug APK, runs Android lint and the unit tests. On `main` it also replaces the APK on the [Latest debug build](https://github.com/stuartizon/derech-agav/releases/tag/latest) pre-release. The unit tests check each screen against its committed screenshot ([ADR 0022](docs/adr/0022-commit-screenshots-of-the-screens.md)). If a check fails, the run's `reports` artifact shows before, difference and after.
 - **Pipeline** (`pipeline/`, `schema/`, `map-style/`): the **check** job lints, type checks and tests the pipeline on a small hand-made map, and validates the map style. Then, on `main` when the map or street shapes build changed, or when run by hand from the Actions tab, the **publish-map** job builds the real Tel Aviv map and street shapes from OpenStreetMap, checks them and publishes them as a release for the app to pin (see [pipeline/README.md](pipeline/README.md#the-map)).
