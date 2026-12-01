@@ -81,12 +81,9 @@ def words(name: str) -> frozenset[str]:
     name = _POINTS.sub("", unicodedata.normalize("NFC", name))
     # Hebrew geresh and gershayim, and other apostrophes, as ASCII quotes.
     name = name.translate(str.maketrans({"׳": "'", "״": '"', "`": "'", "’": "'", "“": '"'}))
-    result = set()
-    for word in _SEPARATORS.split(name):
-        word = word.strip("'\"")
-        if word and word not in STREET_TYPES and word not in TITLES:
-            result.add(word)
-    return frozenset(result)
+    every = {word.strip("'\"") for word in _SEPARATORS.split(name)} - {""}
+    # A name that is only a title or a street type, like "אלוף", keeps it.
+    return frozenset(every - STREET_TYPES - TITLES or every)
 
 
 def _plain(word: str) -> str:
