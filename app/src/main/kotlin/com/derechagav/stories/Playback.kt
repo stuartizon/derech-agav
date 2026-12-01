@@ -55,8 +55,11 @@ private const val SKIP_SECONDS = 10
  * finish, and then the story of the latest street you've walked onto plays. Each story plays only
  * once, so walking back down a street, or along another named after the same person, doesn't
  * repeat it.
+ *
+ * It has no screen of its own: the mini player and the full player both show its [nowPlaying]
+ * and call it from their buttons.
  */
-class StoryPlayer(private val narrator: Narrator) {
+class Playback(private val narrator: Narrator) {
 
     /** What's in the player, or null before the first story. */
     var nowPlaying: NowPlaying? by mutableStateOf(null)

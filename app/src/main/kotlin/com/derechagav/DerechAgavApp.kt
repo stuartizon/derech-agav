@@ -15,7 +15,7 @@ import com.derechagav.onboarding.OnboardingScreen
 import com.derechagav.stories.Narrator
 import com.derechagav.stories.PlayerControls
 import com.derechagav.stories.Stories
-import com.derechagav.stories.StoryPlayer
+import com.derechagav.stories.Playback
 import com.derechagav.stories.rememberStories
 import com.derechagav.stories.rememberTextToSpeechNarrator
 import com.derechagav.streets.Street
@@ -50,22 +50,22 @@ fun DerechAgavApp(
             val street = currentStreet(location.granted)
             val allStories = stories()
             val narratorNow = narrator()
-            val player = remember(narratorNow) { StoryPlayer(narratorNow) }
-            LaunchedEffect(street?.name, allStories, player) {
+            val playback = remember(narratorNow) { Playback(narratorNow) }
+            LaunchedEffect(street?.name, allStories, playback) {
                 if (street != null && allStories != null) {
-                    player.onStreet(allStories.forStreet(street.name), street.nameEn ?: street.name)
+                    playback.onStreet(allStories.forStreet(street.name), street.nameEn ?: street.name)
                 }
             }
             MapScreen(
                 map = map,
                 location = location,
                 street = street,
-                nowPlaying = player.nowPlaying,
-                controls = remember(player) {
+                nowPlaying = playback.nowPlaying,
+                controls = remember(playback) {
                     PlayerControls(
-                        onPlayPause = player::playPause,
-                        onSkipBack = player::skipBack,
-                        onSkipForward = player::skipForward,
+                        onPlayPause = playback::playPause,
+                        onSkipBack = playback::skipBack,
+                        onSkipForward = playback::skipForward,
                     )
                 },
             )
