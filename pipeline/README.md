@@ -61,7 +61,7 @@ Each entry is one heading in the guide, with:
 - `text`: the entry as plain Hebrew paragraphs, without wiki markup. The printed guide's asterisks, which mark a word with an entry of its own, are left out.
 - `letter` and `revision`: the page and revision it came from.
 
-Letters נ to ת were pasted into Wikisource from the PDF without tidying, so the parser strips their hidden direction marks, copes with jumbled brackets and commas, and moves spaces and punctuation back to the right side of numbers, as in "ב־ ,1954לא" for "ב־1954, לא". On every page it puts ranges of years low to high, which the guide writes high to low, and drops the asides Wikisource's editors added that link to Wikipedia. Wikisource's footnotes are left out, but a few photo captions in the guide come through as entries. `./go fetch-street-guide` then runs the tests in `street_guide_checks/` on the new file: about 1,900 entries, each with a name and text, no markup left, tidy punctuation, and some well-known entries. It isn't published to the app. Matching entries to streets comes next.
+Letters נ to ת were pasted into Wikisource from the PDF without tidying, so the parser strips their hidden direction marks, copes with jumbled brackets and commas, and moves spaces and punctuation back to the right side of numbers, as in "ב־ ,1954לא" for "ב־1954, לא". On every page it puts ranges of years low to high, which the guide writes high to low, and drops the asides Wikisource's editors added that link to Wikipedia. Wikisource's footnotes are left out, but a few photo captions in the guide come through as entries. `./go fetch-street-guide` then runs the tests in `street_guide_checks/` on the new file: about 1,900 entries, each with a name and text, no markup left, tidy punctuation, and some well-known entries. It isn't published to the app. Matching entries to streets comes next (see [Matching it to the streets](#matching-it-to-the-streets)).
 
 ### Translating it
 
@@ -74,3 +74,22 @@ export ANTHROPIC_API_KEY=...
 ```
 
 Each English entry has the `letter` and Hebrew name (`he_name`) of the entry it translates, its English `name` and `text`, and an `input_hash` of the Hebrew, the prompt and the model. A run skips entries whose hash is already in the file, so after a parser fix or a Wikisource edit it only translates the entries that changed, and it drops translations of entries that are gone. Changing the prompt or the model in `src/derech_agav_pipeline/street_guide/translate.py` changes every hash, so the next run translates everything again. Pointers to other entries have no text and aren't translated.
+
+### Matching it to the streets
+
+`match-streets` links each street in the street shapes to its entry in the guide, by comparing their Hebrew names, into `sources/street-matches.json`. It matches the street shapes the app pins in `app/street-shapes.properties`, which `./go` downloads first, so the matches are for the streets the app knows. Run it by hand after a new guide or new street shapes, and commit the result:
+
+```sh
+./go match-streets  # updates pipeline/sources/street-matches.json, and lists what's left over
+```
+
+The two sources write names differently: "שדרות רוטשילד" in OpenStreetMap is "רוטשילד, בנימין אדמונד דה, הברון" in the guide. So names are compared as sets of words, without Hebrew points, punctuation, street types like "שדרות" or "סמטת", or titles like "הרב" or "ד\"ר". A street matches an entry when:
+
+1. their words are the same (`"same name"`), or else
+2. only one entry is similar (`"similar name"`): spelled the same once ו and י are left out, or with the street's words among the entry's, as in "ריינס" and "ריינס, יצחק יעקב". The guide's other names for an entry count here too.
+
+A pointer leads to the entry it points to. An entry whose name another entry shares, like the two called "יעקב", is never matched automatically, since the name can't say which is meant.
+
+Anything else is left with `"match": "none"` for a person, or Claude, to check by hand. Set its `entry` to the entry's Hebrew `name` exactly as `street-guide.json` has it, or leave it `null` when the street has no entry, and set `match` to `"checked"`. A later run keeps checked rows as they are, so hand fixes stick, and works out every other row again. To overrule a wrong automatic match, check it in the same way.
+
+The run lists the streets still to check, and the guide's entries with no street. Most streets with no entry are numbered streets, bridges, parks and squares, or were named after the guide was printed in 2005. Most entries with no street are for streets that have since been renamed or aren't walkable, and photo captions the parser took for entries.
