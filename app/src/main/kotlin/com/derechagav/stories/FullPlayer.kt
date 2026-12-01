@@ -31,7 +31,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
@@ -61,7 +60,7 @@ class PlayerControls(
  * The story full screen, as in a music app: a large portrait, the person's name and the street,
  * a progress bar with times, the playback controls and the story's text below them. The map is
  * hidden behind it. The arrow at the top left [onMinimize]s it to the mini player; dragging it
- * down is up to the [PlayerSheet] it's in, which can fade what's on it with [contentAlpha].
+ * down is up to the [PlayerSheet] it's in.
  */
 @Composable
 fun FullPlayer(
@@ -69,14 +68,11 @@ fun FullPlayer(
     controls: PlayerControls,
     onMinimize: () -> Unit,
     modifier: Modifier = Modifier,
-    contentAlpha: () -> Float = { 1f },
 ) {
     Column(
         modifier
             .fillMaxSize()
             .background(Sand)
-            // Fades what's on the page without fading the sand behind it.
-            .graphicsLayer { alpha = contentAlpha() }
             .testTag("full player")
             .verticalScroll(rememberScrollState())
             .statusBarsPadding()

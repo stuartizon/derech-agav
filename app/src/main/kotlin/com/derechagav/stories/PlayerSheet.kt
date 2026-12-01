@@ -23,10 +23,9 @@ import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
 
 /**
- * How far the full player is open, as in a music app where the mini player and the full player
- * are one sheet: 0 is the mini player over the map, 1 the full player covering it. Dragging moves
- * it with the finger, and letting go settles it open or minimized, carrying on at the speed of
- * the finger.
+ * How far the full player is open, as a panel that slides up from the bottom of the screen
+ * over the map and the mini player: 0 is closed, 1 covers the screen. Dragging moves it with the
+ * finger, and letting go settles it open or closed, carrying on at the speed of the finger.
  */
 @Stable
 class PlayerSheet internal constructor(
@@ -43,16 +42,17 @@ class PlayerSheet internal constructor(
         private set
 
     /**
-     * How far the top of the sheet moves between minimized and open, in pixels: from the top of
-     * the mini player to the top of the screen.
+     * How far the top of the panel moves between closed and open, in pixels: the height of the
+     * screen.
      */
     var travel by mutableFloatStateOf(1f)
 
     private var settling: Job? = null
 
-    fun open() = settle(open = true, velocity = 0f)
+    fun open() = settle(open = true, velocity = 0f, stiffness = Spring.StiffnessMediumLow)
 
-    fun minimize() = settle(open = false, velocity = 0f)
+    /** Slides it away quickly, as for the arrow or Back. */
+    fun minimize() = settle(open = false, velocity = 0f, stiffness = Spring.StiffnessMedium)
 
     /** Moves the sheet with a finger that's moved [deltaY] pixels, down being positive. */
     fun dragBy(deltaY: Float) {
@@ -72,10 +72,10 @@ class PlayerSheet internal constructor(
             isOpen -> fraction > 1f - SETTLE_FRACTION
             else -> fraction > SETTLE_FRACTION
         }
-        settle(open, velocityY)
+        settle(open, velocityY, Spring.StiffnessLow)
     }
 
-    private fun settle(open: Boolean, velocity: Float) {
+    private fun settle(open: Boolean, velocity: Float, stiffness: Float) {
         isOpen = open
         settling?.cancel()
         // A fast flick can carry the spring past open or minimized, so it stops there instead.
@@ -84,7 +84,7 @@ class PlayerSheet internal constructor(
                 initialValue = fraction,
                 targetValue = if (open) 1f else 0f,
                 initialVelocity = -velocity / travel,
-                animationSpec = spring(dampingRatio = Spring.DampingRatioNoBouncy, stiffness = Spring.StiffnessLow),
+                animationSpec = spring(dampingRatio = Spring.DampingRatioNoBouncy, stiffness = stiffness),
             ) { value, _ -> fraction = value.coerceIn(0f, 1f) }
         }
     }

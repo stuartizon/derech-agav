@@ -2,9 +2,6 @@ package com.derechagav.map
 
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
-import androidx.compose.foundation.gestures.Orientation
-import androidx.compose.foundation.gestures.draggable
-import androidx.compose.foundation.gestures.rememberDraggableState
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -24,20 +21,16 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.nestedscroll.nestedScroll
-import androidx.compose.ui.layout.onGloballyPositioned
-import androidx.compose.ui.layout.positionInRoot
+import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
@@ -64,9 +57,9 @@ import kotlin.math.roundToInt
  * Until the user allows [location], a banner asks for it. Dismissing the banner, or declining
  * the system's prompt, hides it until the app next starts. Once allowed, a card at the top shows
  * the [street] the user is on, once one has been found. While there's a story [nowPlaying], a
- * mini player floats near the bottom of the map. Tapping it or swiping it up opens the full
- * player over the map, growing out of it and following the finger, and swiping that down, its
- * arrow or Back takes it back to the mini player. A long press on the map goes to
+ * mini player floats near the bottom of the map. Tapping it slides the full player up over
+ * everything, and swiping that down, its arrow or Back slides it away again, following the
+ * finger while it's dragged. A long press on the map goes to
  * [onMapLongPress].
  */
 @Composable
@@ -82,22 +75,10 @@ fun MapScreen(
     var showCredits by rememberSaveable { mutableStateOf(false) }
     var showLocationBanner by rememberSaveable { mutableStateOf(true) }
     val sheet = rememberPlayerSheet()
-    // Where the mini player's top is on screen, so the full player can grow out of it.
-    var miniPlayerTop by remember { mutableFloatStateOf(Float.NaN) }
-    var screenTop by remember { mutableFloatStateOf(0f) }
-    var screenHeight by remember { mutableFloatStateOf(0f) }
-    sheet.travel = (if (miniPlayerTop.isNaN()) screenHeight else miniPlayerTop - screenTop).coerceAtLeast(1f)
 
     BackHandler(enabled = nowPlaying != null && sheet.isOpen) { sheet.minimize() }
 
-    Box(
-        modifier
-            .fillMaxSize()
-            .onGloballyPositioned {
-                screenTop = it.positionInRoot().y
-                screenHeight = it.size.height.toFloat()
-            },
-    ) {
+    Box(modifier.fillMaxSize().onSizeChanged { sheet.travel = it.height.toFloat().coerceAtLeast(1f) }) {
         map(Modifier.fillMaxSize(), location.granted, onMapLongPress)
         if (showLocationBanner && !location.granted) {
             LocationBanner(
@@ -121,22 +102,6 @@ fun MapScreen(
                     .padding(12.dp),
             )
         }
-        if (nowPlaying != null && sheet.fraction > 0f) {
-            // Grows out of the mini player: it starts where the mini player is, as wide, with
-            // its rounded corners, and fills the screen as it opens.
-            val closed = 1f - sheet.fraction
-            FullPlayer(
-                nowPlaying = nowPlaying,
-                controls = controls,
-                onMinimize = sheet::minimize,
-                contentAlpha = { fullPlayerAlphaAt(sheet.fraction) },
-                modifier = Modifier
-                    .offset { IntOffset(0, (closed * sheet.travel).roundToInt()) }
-                    .padding(horizontal = 10.dp * closed)
-                    .clip(RoundedCornerShape(topStart = 14.dp * closed, topEnd = 14.dp * closed))
-                    .nestedScroll(sheet.pullDown),
-            )
-        }
         Column(
             horizontalAlignment = Alignment.End,
             modifier = Modifier
@@ -144,54 +109,30 @@ fun MapScreen(
                 .fillMaxWidth()
                 .navigationBarsPadding(),
         ) {
-            // Drawn over the full player, so the mini player can ride up on top of it as it opens.
-            val miniPlayerAlpha = miniPlayerAlphaAt(sheet.fraction)
-            if (nowPlaying == null || sheet.fraction < 1f) {
-                Credits(
-                    showCredits,
-                    onToggle = { showCredits = !showCredits },
-                    modifier = Modifier.graphicsLayer { alpha = miniPlayerAlpha },
-                )
-            }
+            Credits(showCredits, onToggle = { showCredits = !showCredits })
+            // Hidden once the full player covers it, so there's only one of each button.
             if (nowPlaying != null && sheet.fraction < 1f) {
                 MiniPlayer(
                     nowPlaying = nowPlaying,
                     onPlayPause = controls.onPlayPause,
                     onOpen = sheet::open,
-                    modifier = Modifier
-                        .padding(start = 10.dp, end = 10.dp, bottom = 18.dp)
-                        .onGloballyPositioned {
-                            if (sheet.fraction == 0f) miniPlayerTop = it.positionInRoot().y
-                        }
-                        // Rides up on the top of the full player as it opens, fading as it goes.
-                        .graphicsLayer {
-                            translationY = -sheet.fraction * sheet.travel
-                            alpha = miniPlayerAlpha
-                        }
-                        .draggable(
-                            state = rememberDraggableState(sheet::dragBy),
-                            orientation = Orientation.Vertical,
-                            onDragStopped = { sheet.release(it) },
-                        ),
+                    modifier = Modifier.padding(start = 10.dp, end = 10.dp, bottom = 18.dp),
                 )
             }
         }
+        if (nowPlaying != null && sheet.fraction > 0f) {
+            // A panel that slides up from the bottom of the screen, over the mini player.
+            FullPlayer(
+                nowPlaying = nowPlaying,
+                controls = controls,
+                onMinimize = sheet::minimize,
+                modifier = Modifier
+                    .offset { IntOffset(0, ((1f - sheet.fraction) * sheet.travel).roundToInt()) }
+                    .nestedScroll(sheet.pullDown),
+            )
+        }
     }
 }
-
-/**
- * How far open the full player is when the mini player has faded out, and its own page starts
- * fading in, so the two never show at once: at the start of a drag it's an empty sheet.
- */
-private const val CROSSFADE_AT = 0.18f
-
-/** How far open the full player is when its page has fully faded in. */
-private const val FULL_PLAYER_SHOWN_AT = 0.45f
-
-private fun miniPlayerAlphaAt(fraction: Float) = 1f - (fraction / CROSSFADE_AT).coerceIn(0f, 1f)
-
-private fun fullPlayerAlphaAt(fraction: Float) =
-    ((fraction - CROSSFADE_AT) / (FULL_PLAYER_SHOWN_AT - CROSSFADE_AT)).coerceIn(0f, 1f)
 
 /** OpenStreetMap's credit, shown and hidden by a small info button. */
 @Composable

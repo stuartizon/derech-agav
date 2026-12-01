@@ -24,7 +24,6 @@ import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.test.getBoundsInRoot
 import androidx.compose.ui.test.swipeDown
-import androidx.compose.ui.test.swipeUp
 import androidx.compose.ui.unit.dp
 import com.derechagav.map.MapLongPress
 import com.derechagav.stories.Narrator
@@ -351,36 +350,6 @@ class DerechAgavAppTest {
             down(center)
             moveBy(Offset(0f, 100f))
             moveBy(Offset(0f, 200f))
-        }
-        composeRule.waitForIdle()
-
-        val top = composeRule.onNodeWithTag("full player").getBoundsInRoot().top
-        assertTrue("full player top is $top", top > 50.dp)
-    }
-
-    @Test
-    fun `swiping the mini player up opens the full player`() {
-        shadowOf(app).grantPermissions(ACCESS_FINE_LOCATION, ACCESS_COARSE_LOCATION)
-        streetYoureOn = Street(name = "דיזנגוף", nameEn = "Dizengoff", lines = emptyList())
-        openMap()
-
-        composeRule.onNodeWithText("Meir Dizengoff").performTouchInput { swipeUp(startY = centerY, endY = centerY - 400f) }
-        composeRule.waitForIdle()
-
-        composeRule.onNodeWithTag("full player").assertIsDisplayed()
-        composeRule.onAllNodesWithText("Meir Dizengoff").assertCountEquals(1)
-    }
-
-    @Test
-    fun `the full player follows the finger up from the mini player`() {
-        shadowOf(app).grantPermissions(ACCESS_FINE_LOCATION, ACCESS_COARSE_LOCATION)
-        streetYoureOn = Street(name = "דיזנגוף", nameEn = "Dizengoff", lines = emptyList())
-        openMap()
-
-        composeRule.onNodeWithText("Meir Dizengoff").performTouchInput {
-            down(center)
-            moveBy(Offset(0f, -100f))
-            moveBy(Offset(0f, -200f))
         }
         composeRule.waitForIdle()
 
