@@ -6,6 +6,9 @@ import androidx.compose.ui.graphics.Color
 val Sand = Color(0xFFF7EEDC)
 val SandDeep = Color(0xFFF3E4C4)
 val SandEdge = Color(0xFFE2CC9F)
+
+/** Material's tonal buttons: a little deeper than sand, so they show on it. */
+val SandTonal = Color(0xFFEFE2C6)
 val Beach = Color(0xFFF9D98A)
 
 val Sea = Color(0xFF1D5FA8)
