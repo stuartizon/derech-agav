@@ -14,14 +14,14 @@ The banner also had a **×** to dismiss it until the app next started, so the sy
 
 ## Decision
 
-- The location banner says plainly what allowing location does: **"Allow location"**, with the small print **"Show where you are on the map"**. It carries no privacy line.
+- The location banner says plainly what allowing location does: **"Allow precise location"**, with the small print **"Show where you are on the map"**. It carries no privacy line. The title says "precise" because the app needs it, and someone who picks approximate in Android's dialog gets no dot and sees the banner again.
 - The banner has only an **Allow** button, with no way to dismiss it, and stays until location is allowed. Declining the system prompt keeps it up. Once Android stops showing its prompt, after two refusals, **Allow** opens the app's settings page instead.
 - The onboarding screen makes the privacy promise: **"Your location never leaves your phone"**.
 - Keep that promise true: nothing in the app may send location, or anything that reveals it, off the phone.
 
 ## Alternatives considered
 
-- **"See where you are on the map"** as the banner title. Also plain; "Allow location" names the action the button takes.
+- **"See where you are on the map"** as the banner title. Also plain; "Allow precise location" names the action the button takes, and what the app needs.
 - **"Show where you are and which street you're on"** as the small print. It said the same thing twice, and ran to two lines.
 - **Keeping "Location is used only while you're using the app"** on onboarding. Android's permission dialog says this already, and it says less about what users worry about.
 
