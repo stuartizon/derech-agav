@@ -116,15 +116,13 @@ fun MapScreen(
                 .navigationBarsPadding(),
         ) {
             Credits(showCredits, onToggle = { showCredits = !showCredits })
-            if (walking || location.granted) {
-                WalkButton(
-                    walking = walking,
-                    onStartWalk = onStartWalk,
-                    onEndWalk = onEndWalk,
-                    modifier = Modifier
-                        .align(Alignment.CenterHorizontally)
-                        .padding(bottom = if (nowPlaying != null) 12.dp else 28.dp),
-                )
+            val walkButtonModifier = Modifier
+                .align(Alignment.CenterHorizontally)
+                .padding(bottom = if (nowPlaying != null) 12.dp else 28.dp)
+            if (walking) {
+                EndWalkButton(onClick = onEndWalk, modifier = walkButtonModifier)
+            } else if (location.granted) {
+                StartWalkButton(onClick = onStartWalk, modifier = walkButtonModifier)
             }
             // Hidden once the full player covers it, so there's only one of each button.
             if (nowPlaying != null && sheet.fraction < 1f) {
@@ -152,36 +150,45 @@ fun MapScreen(
     }
 }
 
-/**
- * Start a walk, a Material extended floating action button in pink, or, during a walk, End walk
- * in white.
- */
+/** Start a walk: a pink Material extended floating action button. */
 @Composable
-private fun WalkButton(walking: Boolean, onStartWalk: () -> Unit, onEndWalk: () -> Unit, modifier: Modifier = Modifier) {
-    // No pink tint on the white button from Material's tonal elevation.
-    MaterialTheme(colorScheme = MaterialTheme.colorScheme.copy(surfaceTint = Color.Transparent)) {
-        WalkFab(walking, onStartWalk, onEndWalk, modifier)
-    }
-}
-
-@Composable
-private fun WalkFab(walking: Boolean, onStartWalk: () -> Unit, onEndWalk: () -> Unit, modifier: Modifier) {
+private fun StartWalkButton(onClick: () -> Unit, modifier: Modifier = Modifier) {
     ExtendedFloatingActionButton(
-        onClick = if (walking) onEndWalk else onStartWalk,
-        containerColor = if (walking) Color.White else Bougainvillea,
-        contentColor = if (walking) Ink else Color.White,
+        onClick = onClick,
+        containerColor = Bougainvillea,
+        contentColor = Color.White,
         modifier = modifier,
     ) {
-        Icon(
-            painter = painterResource(if (walking) R.drawable.ic_stop_circle else R.drawable.ic_walk),
-            contentDescription = null,
-            tint = if (walking) Bougainvillea else Color.White,
-        )
+        Icon(painterResource(R.drawable.ic_walk), contentDescription = null)
         Text(
-            text = stringResource(if (walking) R.string.walk_end else R.string.walk_start),
+            text = stringResource(R.string.walk_start),
             fontWeight = FontWeight.Bold,
             modifier = Modifier.padding(start = 12.dp),
         )
+    }
+}
+
+/**
+ * End walk during a walk: a white extended floating action button with a pink stop icon. It's on
+ * the map for now, so a walk can be ended even without the notification.
+ */
+@Composable
+private fun EndWalkButton(onClick: () -> Unit, modifier: Modifier = Modifier) {
+    // No pink tint on the white button from Material's tonal elevation.
+    MaterialTheme(colorScheme = MaterialTheme.colorScheme.copy(surfaceTint = Color.Transparent)) {
+        ExtendedFloatingActionButton(
+            onClick = onClick,
+            containerColor = Color.White,
+            contentColor = Ink,
+            modifier = modifier,
+        ) {
+            Icon(painterResource(R.drawable.ic_stop_circle), contentDescription = null, tint = Bougainvillea)
+            Text(
+                text = stringResource(R.string.walk_end),
+                fontWeight = FontWeight.Bold,
+                modifier = Modifier.padding(start = 12.dp),
+            )
+        }
     }
 }
 
