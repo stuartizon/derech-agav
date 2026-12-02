@@ -121,7 +121,7 @@ fun OnboardingScreen(onGetStarted: () -> Unit, modifier: Modifier = Modifier) {
                     }
 
                     Column(
-                        modifier = Modifier.padding(start = 24.dp, end = 24.dp, top = 28.dp, bottom = 16.dp),
+                        modifier = Modifier.padding(start = 24.dp, end = 24.dp, top = 20.dp, bottom = 16.dp),
                         verticalArrangement = Arrangement.spacedBy(12.dp),
                     ) {
                         FeatureRow(R.drawable.ic_headphones, BougainvilleaDark, BougainvilleaMist, R.string.onboarding_feature_autoplay)
@@ -135,7 +135,7 @@ fun OnboardingScreen(onGetStarted: () -> Unit, modifier: Modifier = Modifier) {
         Column(
             modifier = Modifier
                 .navigationBarsPadding()
-                .padding(start = 24.dp, end = 24.dp, bottom = 24.dp, top = 16.dp),
+                .padding(start = 24.dp, end = 24.dp, bottom = 24.dp, top = 8.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.spacedBy(8.dp),
         ) {
