@@ -95,7 +95,7 @@ fun OnboardingScreen(onGetStarted: () -> Unit, modifier: Modifier = Modifier) {
                             color = Ink,
                         )
                         Text(
-                            text = stringResource(R.string.onboarding_tagline),
+                            text = stringResource(R.string.onboarding_name_hebrew),
                             style = MaterialTheme.typography.bodyMedium,
                             fontWeight = FontWeight.Medium,
                             color = Ink,
