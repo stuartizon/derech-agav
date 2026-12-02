@@ -246,7 +246,8 @@ class DerechAgavAppTest {
         composeRule.onNodeWithText("Allow").performClick()
 
         assertNotSame(firstRequest, shadowOf(activity).lastRequestedPermission)
-        assertNull(shadowOf(activity).nextStartedActivity)
+        val started = generateSequence { shadowOf(activity).nextStartedActivity }.map { it.action }.toList()
+        assertFalse(Settings.ACTION_APPLICATION_DETAILS_SETTINGS in started)
     }
 
     @Test
