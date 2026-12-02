@@ -123,7 +123,7 @@ abstract class DownloadPinnedFile : DefaultTask() {
 
 fun pin(fileName: String) = Properties().apply { file(fileName).reader().use(::load) }
 
-/** The map file that app/map.properties pins, at map/tel-aviv.pmtiles. */
+/** The map file that app/map.properties pins, at map/tel-aviv.pmtiles (ADR 0004). */
 val downloadMap = tasks.register<DownloadPinnedFile>("downloadMap") {
     val pin = pin("map.properties")
     url = pin.getProperty("url")
@@ -133,7 +133,7 @@ val downloadMap = tasks.register<DownloadPinnedFile>("downloadMap") {
     assetsDir = layout.buildDirectory.dir("generated/map-assets")
 }
 
-/** The street shapes that app/street-shapes.properties pins, at streets/streets.geojson. */
+/** The street shapes that app/street-shapes.properties pins, at streets/streets.geojson (ADR 0005). */
 val downloadStreetShapes = tasks.register<DownloadPinnedFile>("downloadStreetShapes") {
     val pin = pin("street-shapes.properties")
     url = pin.getProperty("url")

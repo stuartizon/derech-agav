@@ -23,7 +23,7 @@ import androidx.lifecycle.compose.LifecycleResumeEffect
 
 /**
  * Whether the app may use the phone's location, and a way to ask for it. The app only ever asks
- * for location while it's in use, never in the background. Fine and coarse are asked
+ * for location while it's in use, never in the background (ADR 0011). Fine and coarse are asked
  * for together, so the user can choose approximate location. Asking always tries Android's prompt
  * first. Once the user has declined it twice, Android answers without showing it, and then asking
  * opens the app's settings instead.
