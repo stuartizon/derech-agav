@@ -167,8 +167,8 @@ class DerechAgavAppTest {
     fun `the map asks for location behind a banner`() {
         openMap()
 
-        composeRule.onNodeWithText("Unlock stories as you walk").assertIsDisplayed()
-        composeRule.onNodeWithText("Only while you're using the app").assertIsDisplayed()
+        composeRule.onNodeWithText("Allow location").assertIsDisplayed()
+        composeRule.onNodeWithText("Show where you are on the map").assertIsDisplayed()
         assertNull(shadowOf(activity).lastRequestedPermission)
         assertFalse(mapShowsLocation)
     }
@@ -191,7 +191,7 @@ class DerechAgavAppTest {
         answerLocationPrompt(ACCESS_FINE_LOCATION, ACCESS_COARSE_LOCATION)
 
         assertTrue(mapShowsLocation)
-        composeRule.onAllNodesWithText("Unlock stories as you walk").assertCountEquals(0)
+        composeRule.onAllNodesWithText("Allow location").assertCountEquals(0)
     }
 
     @Test
@@ -223,7 +223,7 @@ class DerechAgavAppTest {
         answerLocationPrompt()
 
         assertFalse(mapShowsLocation)
-        composeRule.onAllNodesWithText("Unlock stories as you walk").assertCountEquals(0)
+        composeRule.onAllNodesWithText("Allow location").assertCountEquals(0)
     }
 
     @Test
@@ -232,7 +232,7 @@ class DerechAgavAppTest {
 
         composeRule.onNodeWithContentDescription("Not now").performClick()
 
-        composeRule.onAllNodesWithText("Unlock stories as you walk").assertCountEquals(0)
+        composeRule.onAllNodesWithText("Allow location").assertCountEquals(0)
         assertNull(shadowOf(activity).lastRequestedPermission)
         assertFalse(mapShowsLocation)
     }
@@ -244,7 +244,7 @@ class DerechAgavAppTest {
         openMap()
 
         assertTrue(mapShowsLocation)
-        composeRule.onAllNodesWithText("Unlock stories as you walk").assertCountEquals(0)
+        composeRule.onAllNodesWithText("Allow location").assertCountEquals(0)
     }
 
     @Test
