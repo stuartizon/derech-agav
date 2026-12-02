@@ -38,7 +38,7 @@ class OnboardingScreenTest {
         composeRule.setContent { DerechAgavTheme { OnboardingScreen(onGetStarted = {}) } }
 
         composeRule.onNodeWithText("Derech Agav").assertIsDisplayed()
-        composeRule.onNodeWithText("דרך אגב · by the way").assertIsDisplayed()
+        composeRule.onNodeWithText("דרך אגב, by the way").assertIsDisplayed()
         composeRule.onNodeWithTag("onboarding illustration").performScrollTo().assertIsDisplayed()
     }
 
