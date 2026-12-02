@@ -26,6 +26,7 @@ import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.test.getBoundsInRoot
 import androidx.compose.ui.test.swipeDown
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.Lifecycle
 import com.derechagav.map.MapLongPress
 import com.derechagav.stories.Narrator
 import com.derechagav.stories.Stories
@@ -124,8 +125,27 @@ class DerechAgavAppTest {
         composeRule.waitForIdle()
     }
 
-    /** Answers the system's location prompt, as the user would. */
+    /** Answers the system's location prompt, as the user would. The prompt covers the app, pausing it. */
     private fun answerLocationPrompt(vararg granted: String) {
+        composeRule.activityRule.scenario.moveToState(Lifecycle.State.STARTED)
+        answer(*granted)
+        composeRule.activityRule.scenario.moveToState(Lifecycle.State.RESUMED)
+        composeRule.waitForIdle()
+    }
+
+    /** Android answers a location request straight away, without showing its prompt, once the user has declined it twice. */
+    private fun answerWithoutPrompt() = answer()
+
+    private fun leaveAndComeBack() {
+        composeRule.activityRule.scenario.moveToState(Lifecycle.State.CREATED)
+        composeRule.activityRule.scenario.moveToState(Lifecycle.State.RESUMED)
+        composeRule.waitForIdle()
+    }
+
+    private fun settingsOpened() = generateSequence { shadowOf(activity).nextStartedActivity }
+        .any { it.action == Settings.ACTION_APPLICATION_DETAILS_SETTINGS }
+
+    private fun answer(vararg granted: String) {
         val request = shadowOf(activity).lastRequestedPermission
         shadowOf(app).grantPermissions(*granted)
         val results = request.requestedPermissions
@@ -240,24 +260,36 @@ class DerechAgavAppTest {
         openMap()
         composeRule.onNodeWithText("Allow").performClick()
         answerLocationPrompt()
-        shadowOf(activity.packageManager).setShouldShowRequestPermissionRationale(ACCESS_FINE_LOCATION, true)
         val firstRequest = shadowOf(activity).lastRequestedPermission
 
         composeRule.onNodeWithText("Allow").performClick()
+        answerLocationPrompt()
 
         assertNotSame(firstRequest, shadowOf(activity).lastRequestedPermission)
-        val started = generateSequence { shadowOf(activity).nextStartedActivity }.map { it.action }.toList()
-        assertFalse(Settings.ACTION_APPLICATION_DETAILS_SETTINGS in started)
+        assertFalse(settingsOpened())
     }
 
     @Test
-    fun `once Android stops asking, allow opens the app's settings`() {
+    fun `after a one-time permission runs out, allow asks again rather than opening settings`() {
         openMap()
         composeRule.onNodeWithText("Allow").performClick()
-        answerLocationPrompt()
-        shadowOf(activity.packageManager).setShouldShowRequestPermissionRationale(ACCESS_FINE_LOCATION, false)
+        answerLocationPrompt(ACCESS_FINE_LOCATION, ACCESS_COARSE_LOCATION)
+        shadowOf(app).denyPermissions(ACCESS_FINE_LOCATION, ACCESS_COARSE_LOCATION)
+        leaveAndComeBack()
 
         composeRule.onNodeWithText("Allow").performClick()
+        answerLocationPrompt(ACCESS_FINE_LOCATION, ACCESS_COARSE_LOCATION)
+
+        assertFalse(settingsOpened())
+        assertTrue(mapShowsLocation)
+    }
+
+    @Test
+    fun `once Android stops showing its prompt, allow opens the app's settings`() {
+        openMap()
+        composeRule.onNodeWithText("Allow").performClick()
+
+        answerWithoutPrompt()
 
         val settings = shadowOf(activity).nextStartedActivity
         assertEquals(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, settings.action)
