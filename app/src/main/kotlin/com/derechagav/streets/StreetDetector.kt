@@ -8,7 +8,7 @@ import kotlin.math.hypot
 import kotlin.math.sin
 
 /**
- * Works out which street you're walking on from one location fix at a time (ADR 0005).
+ * Works out which street you're walking on from one location fix at a time.
  *
  * Each fix is matched to the streets within [MAX_DISTANCE] metres. A street scores its distance
  * from the fix, plus up to [HEADING_WEIGHT] metres for running across the direction you're
