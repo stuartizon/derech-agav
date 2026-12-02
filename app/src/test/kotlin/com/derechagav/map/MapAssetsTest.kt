@@ -1,5 +1,6 @@
 package com.derechagav.map
 
+import com.derechagav.stories.Stories
 import com.derechagav.streets.StreetShapes
 import org.json.JSONObject
 import org.junit.Assert.assertEquals
@@ -52,6 +53,14 @@ class MapAssetsTest {
 
         assertTrue(streets.size > 2000)
         assertTrue(streets.any { it.name == "דיזנגוף" })
+    }
+
+    @Test
+    fun `the stories are bundled`() {
+        fun read(path: String) = assets.open(path).bufferedReader().readText()
+        val stories = Stories.fromJson(matches = read(MapAssets.STREET_MATCHES), guide = read(MapAssets.STORIES))
+
+        assertEquals("Meir Dizengoff", stories.forStreet("דיזנגוף")?.person)
     }
 
     @Test

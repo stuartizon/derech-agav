@@ -23,12 +23,13 @@ import kotlinx.coroutines.withContext
 @Composable
 fun rememberStreetShapes(): List<Street>? {
     val context = LocalContext.current
-    return produceState<List<Street>?>(initialValue = null, context) {
-        value = withContext(Dispatchers.Default) {
-            val json = context.assets.open(MapAssets.STREET_SHAPES).bufferedReader().use { it.readText() }
-            StreetShapes.fromGeoJson(json)
-        }
-    }.value
+    return produceState<List<Street>?>(initialValue = null, context) { value = loadStreetShapes(context) }.value
+}
+
+/** Reads the bundled street shapes, in the background. */
+suspend fun loadStreetShapes(context: Context): List<Street> = withContext(Dispatchers.Default) {
+    val json = context.assets.open(MapAssets.STREET_SHAPES).bufferedReader().use { it.readText() }
+    StreetShapes.fromGeoJson(json)
 }
 
 /**
@@ -61,7 +62,8 @@ fun rememberCurrentStreet(enabled: Boolean, streets: List<Street>?): Street? {
 private fun LocationManager.listen(listener: LocationListener) =
     requestLocationUpdates(LocationManager.GPS_PROVIDER, 1_000L, 0f, listener, Looper.getMainLooper())
 
-private fun Location.toFix() = Fix(
+/** This location as a fix for the [StreetDetector]. */
+fun Location.toFix() = Fix(
     latitude = latitude,
     longitude = longitude,
     accuracy = if (hasAccuracy()) accuracy else null,
