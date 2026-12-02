@@ -530,21 +530,28 @@ class DerechAgavAppTest {
     }
 
     @Test
-    fun `the map has a Start a walk button`() {
+    fun `once location is allowed, the map has a Start a walk button`() {
+        shadowOf(app).grantPermissions(ACCESS_FINE_LOCATION, ACCESS_COARSE_LOCATION)
         openMap()
 
         composeRule.onNodeWithText("Start a walk").assertIsDisplayed()
     }
 
     @Test
-    fun `Start a walk without location asks for it, as the banner does`() {
+    fun `without location, there's no Start a walk button, only the banner`() {
         openMap()
 
-        composeRule.onNodeWithText("Start a walk").performClick()
+        composeRule.onAllNodesWithText("Start a walk").assertCountEquals(0)
+        composeRule.onNodeWithText("Allow").assertIsDisplayed()
+    }
 
-        val asked = shadowOf(activity).lastRequestedPermission.requestedPermissions.toList()
-        assertEquals(listOf(ACCESS_FINE_LOCATION, ACCESS_COARSE_LOCATION), asked)
-        assertNull(walkServiceAction())
+    @Test
+    fun `during a walk, End walk shows even without location`() {
+        openMap()
+        runBlocking { walk.start() }
+        composeRule.waitForIdle()
+
+        composeRule.onNodeWithText("End walk").assertIsDisplayed()
     }
 
     @Test
