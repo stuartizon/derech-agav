@@ -13,17 +13,16 @@ import com.derechagav.map.MapLongPress
 import com.derechagav.map.MapScreen
 import com.derechagav.map.TelAvivMap
 import com.derechagav.onboarding.OnboardingScreen
-import com.derechagav.stories.Narrator
 import com.derechagav.stories.PlayerControls
 import com.derechagav.stories.Stories
-import com.derechagav.stories.Playback
 import com.derechagav.stories.rememberStories
-import com.derechagav.stories.rememberTextToSpeechNarrator
 import com.derechagav.streets.NearestStreet
 import com.derechagav.streets.Street
 import com.derechagav.streets.rememberCurrentStreet
 import com.derechagav.streets.rememberStreetShapes
 import com.derechagav.ui.theme.DerechAgavTheme
+import com.derechagav.walk.Walk
+import com.derechagav.walk.rememberWalk
 
 /**
  * The app's screens. [map] draws the map itself, showing where the user is when asked to,
@@ -46,7 +45,7 @@ fun DerechAgavApp(
         rememberCurrentStreet(enabled, streets)
     },
     stories: @Composable () -> Stories? = { rememberStories() },
-    narrator: @Composable () -> Narrator = { rememberTextToSpeechNarrator() },
+    walk: @Composable () -> Walk = { rememberWalk() },
     canPlayFromMap: (Street) -> Boolean = { true },
 ) {
     var showMap by rememberSaveable { mutableStateOf(false) }
@@ -56,8 +55,7 @@ fun DerechAgavApp(
             val allStreets = streets()
             val street = currentStreet(location.granted, allStreets)
             val allStories = stories()
-            val narratorNow = narrator()
-            val playback = remember(narratorNow) { Playback(narratorNow) }
+            val playback = walk().playback
             val nearest = remember(allStreets) { allStreets?.let(::NearestStreet) }
             LaunchedEffect(street?.name, allStories, playback) {
                 if (street != null && allStories != null) {

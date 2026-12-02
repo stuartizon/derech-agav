@@ -1,0 +1,174 @@
+package com.derechagav.walk
+
+import android.Manifest.permission.ACCESS_FINE_LOCATION
+import android.content.ComponentName
+import android.content.Context
+import android.content.pm.ServiceInfo
+import android.location.Location
+import android.location.LocationManager
+import android.location.LocationManager.GPS_PROVIDER
+import android.os.Looper
+import android.os.SystemClock
+import com.derechagav.DerechAgavApplication
+import com.derechagav.stories.Narrator
+import com.derechagav.stories.Playback
+import com.derechagav.stories.Stories
+import com.derechagav.streets.Fix
+import com.derechagav.streets.TestWalks
+import org.junit.After
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNotNull
+import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
+import org.junit.Before
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.Robolectric
+import org.robolectric.RobolectricTestRunner
+import org.robolectric.RuntimeEnvironment
+import org.robolectric.Shadows.shadowOf
+import org.robolectric.android.controller.ServiceController
+import org.robolectric.annotation.Config
+import java.time.Duration
+
+@RunWith(RobolectricTestRunner::class)
+@Config(sdk = [34])
+class WalkServiceTest {
+
+    private val app = RuntimeEnvironment.getApplication() as DerechAgavApplication
+    private val locationManager get() = app.getSystemService(Context.LOCATION_SERVICE) as LocationManager
+    private lateinit var service: ServiceController<WalkService>
+
+    /** What a stand-in for text to speech was asked to say. */
+    private val spoken = mutableListOf<String>()
+
+    private val narrator = object : Narrator {
+        override fun speak(text: String, from: Int, intro: String?, onProgress: (Int) -> Unit, onDone: () -> Unit) {
+            spoken += text
+        }
+
+        override fun stop() {}
+    }
+
+    private val stories = Stories.fromJson(
+        matches = """{"streets": [{"street": "שדרות נורדאו", "entry": "נורדאו, מקס, ד\"ר", "match": "same name"}]}""",
+        guide = """{"entries": [{"he_name": "נורדאו, מקס, ד\"ר", "name": "Max Nordau", "text": "A Zionist leader."}]}""",
+    )
+
+    private val walk = Walk(
+        playback = Playback(narrator),
+        loadStreets = { TestWalks.streetsAroundFirstWalk() },
+        loadStories = { stories },
+    )
+
+    /** The start of the first walk, along Nordau. */
+    private val alongNordau = TestWalks.firstWalk().take(60)
+
+    @Before
+    fun setUp() {
+        app.walk = walk
+        shadowOf(app).grantPermissions(ACCESS_FINE_LOCATION)
+        shadowOf(locationManager).setProviderEnabled(GPS_PROVIDER, true)
+    }
+
+    @After
+    fun tearDown() {
+        if (::service.isInitialized) service.destroy()
+    }
+
+    private fun startWalk() {
+        service = Robolectric.buildService(WalkService::class.java, WalkService.startIntent(app))
+            .create()
+            .startCommand(0, 1)
+        shadowOf(Looper.getMainLooper()).idle()
+    }
+
+    /** Taps End walk on the notification. */
+    private fun tapEndWalk() {
+        val endWalk = shadowOf(service.get()).lastForegroundNotification.actions.single()
+        service.withIntent(shadowOf(endWalk.actionIntent).savedIntent).startCommand(0, 2)
+        shadowOf(Looper.getMainLooper()).idle()
+    }
+
+    /** Sends [fixes] as the phone's GPS would, one a second. */
+    private fun walkAlong(fixes: List<Fix>) {
+        for (fix in fixes) {
+            shadowOf(Looper.getMainLooper()).idleFor(Duration.ofSeconds(1))
+            shadowOf(locationManager).simulateLocation(
+                Location(GPS_PROVIDER).apply {
+                    latitude = fix.latitude
+                    longitude = fix.longitude
+                    fix.accuracy?.let { accuracy = it }
+                    fix.speed?.let { speed = it }
+                    fix.bearing?.let { bearing = it }
+                    time = System.currentTimeMillis()
+                    elapsedRealtimeNanos = SystemClock.elapsedRealtimeNanos()
+                },
+            )
+            shadowOf(Looper.getMainLooper()).idle()
+        }
+    }
+
+    @Test
+    fun `starting a walk shows a Walk in progress notification with an End walk button`() {
+        startWalk()
+
+        val notification = shadowOf(service.get()).lastForegroundNotification
+        assertNotNull(notification)
+        assertEquals("Walk in progress", shadowOf(notification).contentTitle)
+        assertEquals("End walk", notification.actions.single().title)
+        assertTrue(walk.inProgress)
+    }
+
+    @Test
+    fun `runs as a location and media playback foreground service`() {
+        @Suppress("DEPRECATION")
+        val info = app.packageManager.getServiceInfo(ComponentName(app, WalkService::class.java), 0)
+
+        val types = ServiceInfo.FOREGROUND_SERVICE_TYPE_LOCATION or ServiceInfo.FOREGROUND_SERVICE_TYPE_MEDIA_PLAYBACK
+        assertEquals(types, info.foregroundServiceType)
+    }
+
+    @Test
+    fun `during a walk, a street's story plays as you walk onto it`() {
+        startWalk()
+
+        walkAlong(alongNordau)
+
+        assertEquals(listOf("A Zionist leader."), spoken)
+    }
+
+    @Test
+    fun `End walk on the notification ends the walk and takes the notification away`() {
+        startWalk()
+
+        tapEndWalk()
+
+        assertFalse(walk.inProgress)
+        assertTrue(shadowOf(service.get()).isForegroundStopped)
+        assertTrue(shadowOf(service.get()).isStoppedBySelf)
+    }
+
+    @Test
+    fun `once the walk ends, it uses no location and plays nothing`() {
+        startWalk()
+
+        tapEndWalk()
+        walkAlong(alongNordau)
+
+        assertTrue(shadowOf(locationManager).getLocationUpdateListeners(GPS_PROVIDER).isEmpty())
+        assertTrue(spoken.isEmpty())
+    }
+
+    @Test
+    fun `without location, no walk starts`() {
+        shadowOf(app).denyPermissions(ACCESS_FINE_LOCATION)
+
+        startWalk()
+
+        assertFalse(walk.inProgress)
+        assertNull(shadowOf(service.get()).lastForegroundNotification)
+        assertTrue(shadowOf(service.get()).isStoppedBySelf)
+    }
+}
