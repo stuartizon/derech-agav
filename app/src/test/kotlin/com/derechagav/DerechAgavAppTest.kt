@@ -193,7 +193,7 @@ class DerechAgavAppTest {
     fun `the map asks for location behind a banner`() {
         openMap()
 
-        composeRule.onNodeWithText("Allow location").assertIsDisplayed()
+        composeRule.onNodeWithText("Allow precise location").assertIsDisplayed()
         composeRule.onNodeWithText("Show where you are on the map").assertIsDisplayed()
         assertNull(shadowOf(activity).lastRequestedPermission)
         assertFalse(mapShowsLocation)
@@ -217,7 +217,7 @@ class DerechAgavAppTest {
         answerLocationPrompt(ACCESS_FINE_LOCATION, ACCESS_COARSE_LOCATION)
 
         assertTrue(mapShowsLocation)
-        composeRule.onAllNodesWithText("Allow location").assertCountEquals(0)
+        composeRule.onAllNodesWithText("Allow precise location").assertCountEquals(0)
     }
 
     @Test
@@ -256,7 +256,7 @@ class DerechAgavAppTest {
         answerLocationPrompt()
 
         assertFalse(mapShowsLocation)
-        composeRule.onNodeWithText("Allow location").assertIsDisplayed()
+        composeRule.onNodeWithText("Allow precise location").assertIsDisplayed()
     }
 
     @Test
@@ -307,7 +307,7 @@ class DerechAgavAppTest {
         openMap()
 
         assertTrue(mapShowsLocation)
-        composeRule.onAllNodesWithText("Allow location").assertCountEquals(0)
+        composeRule.onAllNodesWithText("Allow precise location").assertCountEquals(0)
     }
 
     @Test
