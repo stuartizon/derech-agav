@@ -26,13 +26,6 @@
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
-            <!-- What opens when the app is opened by its package name, such as from the
-                 installer's Open button. Without it Android takes the first launcher activity,
-                 which in debug builds is the walk recorder. -->
-            <intent-filter>
-                <action android:name="android.intent.action.MAIN" />
-                <category android:name="android.intent.category.INFO" />
-            </intent-filter>
         </activity>
     </application>
 </manifest>
