@@ -1,5 +1,6 @@
 package com.derechagav.stories
 
+import android.content.Context
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.produceState
 import androidx.compose.ui.platform.LocalContext
@@ -46,10 +47,11 @@ class Stories(private val byStreet: Map<String, Story>) {
 @Composable
 fun rememberStories(): Stories? {
     val context = LocalContext.current
-    return produceState<Stories?>(initialValue = null, context) {
-        value = withContext(Dispatchers.Default) {
-            fun read(path: String) = context.assets.open(path).bufferedReader().use { it.readText() }
-            Stories.fromJson(matches = read(MapAssets.STREET_MATCHES), guide = read(MapAssets.STORIES))
-        }
-    }.value
+    return produceState<Stories?>(initialValue = null, context) { value = loadStories(context) }.value
+}
+
+/** Reads the bundled stories, in the background. */
+suspend fun loadStories(context: Context): Stories = withContext(Dispatchers.Default) {
+    fun read(path: String) = context.assets.open(path).bufferedReader().use { it.readText() }
+    Stories.fromJson(matches = read(MapAssets.STREET_MATCHES), guide = read(MapAssets.STORIES))
 }

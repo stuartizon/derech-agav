@@ -8,7 +8,7 @@ import kotlin.math.hypot
 import kotlin.math.sin
 
 /**
- * Works out which street you're walking on from one location fix at a time (ADR 0005).
+ * Works out which street you're walking on from one location fix at a time.
  *
  * Each fix is matched to the streets within [MAX_DISTANCE] metres. A street scores its distance
  * from the fix, plus up to [HEADING_WEIGHT] metres for running across the direction you're
@@ -90,10 +90,10 @@ class StreetDetector(private val streets: List<Street>) {
 
         /**
          * How far, in metres, a new street must keep winning before it becomes current. Tuned on
-         * one walk, where 8 m already flipped to a cross street, so it may come down once there
-         * are more walks to replay.
+         * the recorded walks: 10 m names every street right on all of them, but 8 m flipped to a
+         * cross street on the first.
          */
-        const val SWITCH_DISTANCE = 15.0
+        const val SWITCH_DISTANCE = 10.0
 
         /** Below this speed, in m/s, you're standing still, and the bearing means nothing. */
         const val MIN_WALKING_SPEED = 0.5f

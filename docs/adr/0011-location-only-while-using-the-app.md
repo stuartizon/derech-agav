@@ -2,6 +2,8 @@
 
 Date: 2026-11-28
 
+Superseded in part by [0025](0025-say-plainly-what-location-is-for.md), for the user-facing copy and the dismissable banner.
+
 ## Context
 
 Walks need location with the screen off and the phone in a pocket. Android offers "while using the app" location and a separate background ("all the time") permission. Google Play scrutinises background location heavily, and users distrust it.

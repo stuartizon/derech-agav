@@ -2,8 +2,13 @@ package com.derechagav.location
 
 import android.Manifest.permission.ACCESS_COARSE_LOCATION
 import android.Manifest.permission.ACCESS_FINE_LOCATION
+import android.app.Activity
 import android.content.Context
+import android.content.Intent
 import android.content.pm.PackageManager.PERMISSION_GRANTED
+import android.net.Uri
+import android.provider.Settings
+import androidx.activity.compose.LocalActivity
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts.RequestMultiplePermissions
 import androidx.compose.runtime.Composable
@@ -18,8 +23,10 @@ import androidx.lifecycle.compose.LifecycleResumeEffect
 
 /**
  * Whether the app may use the phone's location, and a way to ask for it. The app only ever asks
- * for location while it's in use, never in the background (ADR 0011). Fine and coarse are asked
- * for together, so the user can choose approximate location.
+ * for location while it's in use, never in the background. Fine and coarse are asked
+ * for together, so the user can choose approximate location. Asking always tries Android's prompt
+ * first. Once the user has declined it twice, Android answers without showing it, and then asking
+ * opens the app's settings instead.
  */
 @Immutable
 class LocationPermission(val granted: Boolean, val request: () -> Unit)
@@ -28,18 +35,33 @@ class LocationPermission(val granted: Boolean, val request: () -> Unit)
 @Composable
 fun rememberLocationPermission(): LocationPermission {
     val context = LocalContext.current
+    val activity = LocalActivity.current
     var granted by remember { mutableStateOf(context.hasLocationPermission()) }
+    // Android says it would show its prompt again ("rationale") only after a first refusal. If
+    // that's false both before asking and with a refusal, Android answered without the prompt.
+    var promptBefore by remember { mutableStateOf(false) }
     val launcher = rememberLauncherForActivityResult(RequestMultiplePermissions()) { results ->
         granted = results[ACCESS_FINE_LOCATION] == true
+        // An empty answer means a request was already showing, so this one never was.
+        val answeredItself = results.isNotEmpty() && !promptBefore && activity?.promptAgain() == false
+        if (!granted && answeredItself) activity?.openAppSettings()
     }
     LifecycleResumeEffect(context) {
         granted = context.hasLocationPermission()
         onPauseOrDispose {}
     }
     return remember(granted, launcher) {
-        LocationPermission(granted) { launcher.launch(arrayOf(ACCESS_FINE_LOCATION, ACCESS_COARSE_LOCATION)) }
+        LocationPermission(granted) {
+            promptBefore = activity?.promptAgain() == true
+            launcher.launch(arrayOf(ACCESS_FINE_LOCATION, ACCESS_COARSE_LOCATION))
+        }
     }
 }
+
+private fun Activity.promptAgain() = shouldShowRequestPermissionRationale(ACCESS_FINE_LOCATION)
+
+private fun Activity.openAppSettings() =
+    startActivity(Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.fromParts("package", packageName, null)))
 
 /** True if the app has precise location. */
 fun Context.hasLocationPermission() =

@@ -42,6 +42,17 @@ The map has its own colours, from the design canvas. The map also shows the edge
 
 The font is [Rubik](https://fonts.google.com/specimen/Rubik) (Regular, Medium, Bold and ExtraBold), which also covers Hebrew.
 
+Icons are [Material Symbols](https://fonts.google.com/icons) Rounded, filled, copied into the app as vector drawables.
+
+**Buttons** follow Material 3, so the app feels native on Android (and a later iPhone app can feel native on iOS). They're Compose's own Material components, in our colours, with no custom edges or ledges:
+
+- The main action is a **filled** pill in pink, such as Get started. On a coloured background, like the blue banner, it's white instead.
+- Secondary actions are **tonal** pills in a deeper sand (`#EFE2C6`), such as the player's back and forward 10 seconds.
+- Actions floating over the map, such as Start a walk, are **extended floating action buttons**: rounded squares with a soft shadow.
+- Dialogs use **text buttons**, on the right.
+- Icon-only buttons are **flat** circles, such as the player's minimize arrow and the banner's ×. The play/pause button in the full player is a large filled circle in pink.
+- Cards that float over the map, such as the banner and the mini player, have the same soft shadow. Nothing else does.
+
 **Logo and app icon:** not designed yet. The canvas shows a placeholder (a rounded sign-blue tile with a winding white road, a pink centre line and a yellow sun), which is not the final mark.
 
 **Portraits** are illustrated with AI ([0017](adr/0017-ai-portraits-from-photos-where-possible.md)): restrained styling for sombre subjects, symbolic images where there's no photo, and no invented faces for revered rabbis.
@@ -50,19 +61,21 @@ The font is [Rubik](https://fonts.google.com/specimen/Rubik) (Regular, Medium, B
 
 Numbered as on the design canvas.
 
-1. **Onboarding:** a welcome screen. The bottom half holds the name, the pitch and the feature lines, with a single "Get started" button and "No account needed" underneath. There's no login ([0010](adr/0010-no-accounts-progress-on-the-phone.md)). The illustrated hero on the canvas (buildings and a Bialik Street sign) isn't final, so for now the top half is plain sand.
+1. **Onboarding:** a welcome screen. The "Derech Agav" name, with "דרך אגב" under it, sits at the top, over the sky of a flat illustration of the Tel Aviv seafront seen from Jaffa: towers and Bauhaus blocks along the curving shore, and a busy beach. The illustration sits right above the pitch and the feature lines, with a single "Get started" button and "No account needed" underneath. Its sand fades into the screen's sand, and on taller phones its sky simply carries on upwards, so there's never a gap between picture and text. The illustration was generated with Gemini from photos of the seafront, then recoloured to the palette. There's no login ([0010](adr/0010-no-accounts-progress-on-the-phone.md)).
 2. **Map:** the home screen, with no bottom navigation bar. At the top right are a "centre on me" button and a **My Tel Aviv** button. There's no search in v1.
-   - **2a, before permission:** a blue banner reading "Unlock stories as you walk", with the small print "Only while you're using the app", an **Allow** button and a small **×** (accessible label "Not now"). There's no panel and no Start button yet.
-   - **2b, declined (×):** a floating "Start a walk" button with "Walks need your location" underneath. Tapping it asks for permission again.
-   - **2c, allowed:** the pink "you're here" dot and a floating "Start a walk" button.
+   - Once location is allowed, a pink **Start a walk** button is always on the map, a Material extended floating action button with the Material Symbols Rounded `directions_walk` icon. Until then the banner is the only way to allow location, so there's no Start a walk button. The first walk asks for notification permission with Android's own prompt, and the walk starts whatever the answer. If refused, a later walk asks once more, then never again.
+   - **2a, before permission:** a blue banner reading "Allow precise location", with the small print "Show where you are on the map" and an **Allow** button. There's no way to dismiss the banner, since the app can't do anything without location ([0025](adr/0025-say-plainly-what-location-is-for.md)).
+   - **2b, declined:** the banner stays. **Allow** asks again, and once Android stops showing its prompt, after two refusals, it opens the app's settings instead.
+   - **2c, allowed:** the pink "you're here" dot and the Start a walk button.
    - **2d, returning user:** walked streets are drawn light pink and unwalked streets white. All street labels are plain white, with no highlighted or starred streets. The pink dot is the only location marker.
-3. **Ready to walk:** a panel saying "Put your headphones in", with an auto-play switch, a note that Android will ask for notification permission next, and **Let's go** and Cancel buttons. It probably only needs showing before the first walk.
-4. **Walk mode:** full screen. At the top left, a minimise arrow and "Walk in progress · time · streets"; at the top right, the auto-play switch. Below them, a street-sign card with the street's Hebrew name, the person's portrait, name and one-line intro, a progress bar and playback controls, and a "crossing next" card. **End walk** is at the bottom.
+3. **Ready to walk:** dropped. Starting a walk goes straight to the walk, and going on a walk is auto-play, so there's no auto-play switch.
+4. **Walk mode:** a walk runs in a foreground service with a "Walk in progress" notification that has an **End walk** button, so street detection and the stories carry on with the phone locked in a pocket. During a walk each street's story plays as you walk onto it; outside a walk nothing plays by itself. For now, during a walk, the map's Start a walk button becomes a white **End walk** button; the full player's own End walk, at its bottom, comes next. Ending a walk pauses the story.
    - **4b, a story finishes:** an "Added to your collection" card showing the person, the street coloured in, and the neighbourhood count.
-   - Minimized, the story plays on in a slim mini player over the map, as in a music app: a small portrait, the person's name and the street, play/pause, and a thin progress line underneath. For now, until there's a Start a walk flow, every street's story plays in the mini player as you walk onto it. A new street mid-story waits for the story to finish, then the latest street's story plays, and each story plays once. Each story starts by saying the street and who it's named after ("You're on Dizengoff, named after Meir Dizengoff."), so someone listening with headphones knows who it's about. That intro is spoken only, not part of the written text.
+   - Minimized, the story plays on in a slim mini player over the map, as in a music app: a small portrait, the person's name and the street, play/pause, and a thin progress line underneath. During a walk, each street's story plays in the mini player as you walk onto it. A new street mid-story waits for the story to finish, then the latest street's story plays, and each story plays once. Each story starts by saying the street and who it's named after ("You're on Dizengoff, named after Meir Dizengoff."), so someone listening with headphones knows who it's about. That intro is spoken only, not part of the written text. Tapping the mini player opens the full player: a large portrait, the person's name and the street, a progress bar with times, back and forward 10 seconds, play/pause, and the story's text in a card below. Swiping it down, its arrow or Back minimizes it to the mini player again. As in Spotify, the full player is a panel that slides up from the bottom of the screen over the map and the mini player, and slides down again to show them. It follows the finger while it's dragged, and settles open or closed when let go. Text to speech doesn't say how long it takes, so the times are estimates from the length of the text, and 10 seconds skips about 150 characters to the start of a word.
 5. **Street tapped on the map** ([0007](adr/0007-teaser-from-anywhere-full-story-on-the-street.md)):
    - **5a, not walked:** a teaser (portrait, name, dates, intro), a lock note, and "Walk there to hear it · N min".
    - **5b, walked:** "In your collection · walked [date]", with **Listen** and **Read story** buttons.
+   - For now, instead, long-pressing any street plays its story at once in the player, cutting in on whatever's playing, and the phone buzzes. It picks the nearest street with a story within about a finger's width. Later this will narrow, for example to streets you've already walked.
 6. **Person screen:** only for people you've unlocked, with an "In your collection" tick. The text credits the municipal street guide, and the portrait is credited as an artist's impression ([0018](adr/0018-content-sources-and-credits.md)).
 7. **My Tel Aviv:** a back arrow, totals ("people met", "streets coloured in"), and two tabs:
    - **Places:** a pink progress bar for each neighbourhood.
@@ -83,7 +96,7 @@ v1 has two mechanics: **colouring in the map** and **collecting the people**.
 
 ## Copy rules
 
-- Location copy says "Location is used only while you're using the app" ([0011](adr/0011-location-only-while-using-the-app.md)). Don't claim that location never leaves the phone.
+- Location copy is plain and matter of fact ([0025](adr/0025-say-plainly-what-location-is-for.md)). The location banner says what allowing it does: "Allow precise location", "Show where you are on the map". The privacy promise, "Your location never leaves your phone", goes on the onboarding screen, not the banner.
 - Show the Hebrew street name on the street-sign card, even in the English-only v1.
 - Write the app's copy and content, including translations and stories, in American English ("color in the map"), to suit the widest range of English speakers.
 

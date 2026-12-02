@@ -7,7 +7,7 @@ package com.derechagav.map
 object MapAssets {
     const val STYLE = "style.json"
 
-    /** The street shapes, for working out which street you're on (ADR 0005). */
+    /** The street shapes, for working out which street you're on. */
     const val STREET_SHAPES = "streets/streets.geojson"
 
     /** Which street guide entry each street is named after, from pipeline/sources. */

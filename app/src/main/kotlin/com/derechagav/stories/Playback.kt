@@ -3,6 +3,7 @@ package com.derechagav.stories
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
+import kotlin.math.roundToInt
 
 /** Reads text aloud. */
 interface Narrator {
@@ -28,10 +29,25 @@ data class NowPlaying(
     val playing: Boolean,
     val progress: Float,
     val finished: Boolean = false,
-)
+) {
+    /**
+     * About how long the story takes to read at normal speed. Text to speech doesn't say how long
+     * it will take, so it's worked out from the length of the text.
+     */
+    val durationSeconds: Int get() = (story.text.length / CHARACTERS_PER_SECOND).roundToInt()
+
+    /** About how far into the story it is, in seconds at normal speed. */
+    val elapsedSeconds: Int get() = (progress * story.text.length).roundToInt() / CHARACTERS_PER_SECOND.toInt()
+}
+
+/** About how many characters text to speech reads a second at normal speed. */
+const val CHARACTERS_PER_SECOND = 15f
+
+/** How far back and forward 10 seconds go. */
+private const val SKIP_SECONDS = 10
 
 /**
- * Plays the story of each street you walk onto, through a [narrator], as if a walk had started.
+ * Plays the story of each street you walk onto during a walk, through a [narrator].
  * Each story starts by saying the street and who it's named after, so someone listening with
  * headphones knows who it's about. The person's name is spelled as in the street's name where the
  * two share it.
@@ -40,8 +56,11 @@ data class NowPlaying(
  * finish, and then the story of the latest street you've walked onto plays. Each story plays only
  * once, so walking back down a street, or along another named after the same person, doesn't
  * repeat it.
+ *
+ * It has no screen of its own: the mini player and the full player both show its [nowPlaying]
+ * and call it from their buttons.
  */
-class StoryPlayer(private val narrator: Narrator) {
+class Playback(private val narrator: Narrator) {
 
     /** What's in the player, or null before the first story. */
     var nowPlaying: NowPlaying? by mutableStateOf(null)
@@ -63,6 +82,12 @@ class StoryPlayer(private val narrator: Narrator) {
         }
     }
 
+    /**
+     * Plays the story of the street named [street] now, in place of whatever's playing, even if
+     * it has played before.
+     */
+    fun play(story: Story, street: String) = start(story.copy(person = spelledLikeStreet(story.person, street)), street)
+
     /** Pauses the story, plays it on from where it paused, or plays it again once finished. */
     fun playPause() {
         val current = nowPlaying ?: return
@@ -77,6 +102,41 @@ class StoryPlayer(private val narrator: Narrator) {
                 speak(current.story, current.street, from = position)
             }
         }
+    }
+
+    /** Pauses the story, if it's playing, and forgets any story waiting to play after it. */
+    fun pause() {
+        next = null
+        val current = nowPlaying ?: return
+        if (!current.playing) return
+        narrator.stop()
+        nowPlaying = current.copy(playing = false)
+    }
+
+    /** Goes back about 10 seconds, to the start of a word. */
+    fun skipBack() = skipTo { it - (SKIP_SECONDS * CHARACTERS_PER_SECOND).toInt() }
+
+    /** Goes forward about 10 seconds, to the start of a word, or finishes the story. */
+    fun skipForward() = skipTo { it + (SKIP_SECONDS * CHARACTERS_PER_SECOND).toInt() }
+
+    /**
+     * Moves to the start of the word at the offset [target] gives for where the story's got to.
+     * Text to speech can only start at a character, not a time, so skips go by about as many
+     * characters as it reads in that time, and start at a word so it doesn't read half of one.
+     * Playing, it reads on from there; paused, or finished, it waits there.
+     */
+    private fun skipTo(target: (Int) -> Int) {
+        val current = nowPlaying ?: return
+        val text = current.story.text
+        val offset = target(position)
+        if (offset >= text.length) {
+            narrator.stop()
+            onDone()
+            return
+        }
+        position = wordStart(text, offset.coerceAtLeast(0))
+        nowPlaying = current.copy(progress = position.toFloat() / text.length, finished = false)
+        if (current.playing) speak(current.story, current.street, from = position)
     }
 
     private fun start(story: Story, street: String) {
@@ -106,9 +166,17 @@ class StoryPlayer(private val narrator: Narrator) {
         if (following != null && following.story.entry !in played) {
             start(following.story, following.street)
         } else {
+            position = nowPlaying?.story?.text?.length ?: 0
             nowPlaying = nowPlaying?.copy(playing = false, progress = 1f, finished = true)
         }
     }
+}
+
+/** The start of the word in [text] that the character at [offset] is in. */
+private fun wordStart(text: String, offset: Int): Int {
+    var start = offset
+    while (start > 0 && !text[start - 1].isWhitespace()) start--
+    return start
 }
 
 /**

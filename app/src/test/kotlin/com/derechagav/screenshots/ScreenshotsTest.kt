@@ -9,9 +9,12 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onRoot
 import com.derechagav.location.LocationPermission
+import com.derechagav.map.MapLongPress
 import com.derechagav.map.MapScreen
 import com.derechagav.onboarding.OnboardingScreen
+import com.derechagav.stories.FullPlayer
 import com.derechagav.stories.NowPlaying
+import com.derechagav.stories.PlayerControls
 import com.derechagav.stories.Story
 import com.derechagav.streets.Street
 import com.derechagav.ui.theme.DerechAgavTheme
@@ -41,7 +44,7 @@ class ScreenshotsTest {
     val composeRule = createComposeRule()
 
     // MapLibre draws with OpenGL, which Robolectric can't run, so the map is a plain stand-in.
-    private val standInMap = @Composable { modifier: Modifier, _: Boolean ->
+    private val standInMap = @Composable { modifier: Modifier, _: Boolean, _: MapLongPress ->
         Box(modifier.background(SeaMist), contentAlignment = Alignment.Center) {
             Text("The map is drawn on a phone only", color = Ink)
         }
@@ -51,6 +54,14 @@ class ScreenshotsTest {
     fun onboarding() {
         composeRule.setContent { DerechAgavTheme { OnboardingScreen(onGetStarted = {}) } }
         capture("onboarding")
+    }
+
+    // About a Galaxy S24 with its button bar showing: the top of the sky gives way so everything fits.
+    @Test
+    @Config(qualifiers = "w384dp-h740dp")
+    fun `onboarding on a smaller phone`() {
+        composeRule.setContent { DerechAgavTheme { OnboardingScreen(onGetStarted = {}) } }
+        capture("onboarding-smaller-phone")
     }
 
     @Test
@@ -76,7 +87,7 @@ class ScreenshotsTest {
     }
 
     @Test
-    fun `map playing a story in the mini player`() {
+    fun `map outside a walk, playing a long-pressed street's story`() {
         composeRule.setContent {
             DerechAgavTheme {
                 MapScreen(
@@ -92,11 +103,52 @@ class ScreenshotsTest {
                 )
             }
         }
-        capture("map-mini-player")
+        capture("map-story-outside-walk")
     }
 
     @Test
-    fun `map with a finished story in the mini player`() {
+    fun `map during a walk, playing a story`() {
+        composeRule.setContent {
+            DerechAgavTheme {
+                MapScreen(
+                    map = standInMap,
+                    location = LocationPermission(granted = true) {},
+                    nowPlaying = NowPlaying(
+                        story = Story(entry = "דיזנגוף, מאיר", person = "Meir Dizengoff", text = "The first mayor."),
+                        street = "Dizengoff",
+                        playing = true,
+                        progress = 0.45f,
+                    ),
+                    walking = true,
+                )
+            }
+        }
+        capture("map-walk-story-playing")
+    }
+
+    @Test
+    fun `map during a walk, between stories`() {
+        composeRule.setContent {
+            DerechAgavTheme {
+                MapScreen(
+                    map = standInMap,
+                    location = LocationPermission(granted = true) {},
+                    nowPlaying = NowPlaying(
+                        story = Story(entry = "דיזנגוף, מאיר", person = "Meir Dizengoff", text = "The first mayor."),
+                        street = "Dizengoff",
+                        playing = false,
+                        progress = 1f,
+                        finished = true,
+                    ),
+                    walking = true,
+                )
+            }
+        }
+        capture("map-walk-story-finished")
+    }
+
+    @Test
+    fun `map outside a walk, with a finished story`() {
         composeRule.setContent {
             DerechAgavTheme {
                 MapScreen(
@@ -113,10 +165,38 @@ class ScreenshotsTest {
                 )
             }
         }
-        capture("map-mini-player-finished")
+        capture("map-story-finished-outside-walk")
+    }
+
+    @Test
+    fun `full player playing a story`() {
+        composeRule.setContent {
+            DerechAgavTheme {
+                FullPlayer(
+                    nowPlaying = NowPlaying(
+                        story = Story(
+                            entry = "דיזנגוף, מאיר",
+                            person = "Meir Dizengoff",
+                            text = DIZENGOFF_STORY,
+                        ),
+                        street = "Dizengoff",
+                        playing = true,
+                        progress = 0.45f,
+                    ),
+                    controls = PlayerControls(),
+                    onMinimize = {},
+                )
+            }
+        }
+        capture("full-player")
     }
 
     private fun capture(name: String) {
         composeRule.onRoot().captureRoboImage("${roborazziSystemPropertyOutputDirectory()}/$name.png")
     }
 }
+
+/** Meir Dizengoff's whole entry in the street guide's translation. */
+private val DIZENGOFF_STORY = """
+One of the founders of the Ahuzat Bayit society, the beginning of Tel Aviv, and the first mayor of "the first Hebrew city." He was born in Romania and moved with his family to Kishinev. He served in the Russian army and was stationed in Zhitomir (where he met his future wife, Zina). He joined Hovevei Zion in Odessa. He studied in Paris to become a chemical engineer, and in 1892 he undertook, on behalf of Baron Rothschild, to establish a glassware factory in the Land of Israel, at Tantura, which did not succeed. He returned to Europe, went into business in Odessa, and immigrated to the Land of Israel in 1905; he lived in Jaffa and was among the first to join the idea of founding a separate Jewish neighborhood, Ahuzat Bayit; he was elected to its committee and headed it from 1911 to 1921. As Tel Aviv grew, he was elected its first mayor in 1921; he resigned in late 1925 over a dispute about the budget, was elected again in 1928, and served until the year of his death. The street was named after him on his 73rd birthday. In 1926 he joined the Jewish National Council and was a member of the Zionist Executive as head of the Department of Trade and Industry. He wrote memoirs, With the People of Tel Aviv in Exile (about World War I). On his death he bequeathed his house to the Tel Aviv Museum.
+""".trim()

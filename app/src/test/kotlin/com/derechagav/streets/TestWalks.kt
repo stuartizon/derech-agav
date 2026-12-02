@@ -12,10 +12,16 @@ object TestWalks {
     /** The streets from streets.geojson near the first walk. Reading them needs Robolectric's org.json. */
     fun streetsAroundFirstWalk(): List<Street> = StreetShapes.fromGeoJson(resource("around-first-walk.geojson"))
 
+    /** The second real walk, from Manger to the promenade. See [SecondWalkTest]. */
+    fun secondWalk(): List<Fix> = readGpx(resource("second-walk.gpx"))
+
+    /** The streets from streets.geojson near the second walk. Reading them needs Robolectric's org.json. */
+    fun streetsAroundSecondWalk(): List<Street> = StreetShapes.fromGeoJson(resource("around-second-walk.geojson"))
+
     private fun resource(name: String) =
         checkNotNull(javaClass.getResource("/streets/$name")) { "No test resource $name" }.readText()
 
-    /** The fixes in a GPX file from the walk recorder (ADR 0021). */
+    /** The fixes in a GPX file from the walk recorder. */
     private fun readGpx(gpx: String): List<Fix> {
         val factory = DocumentBuilderFactory.newInstance().apply { isNamespaceAware = true }
         val document = factory.newDocumentBuilder().parse(gpx.byteInputStream())
