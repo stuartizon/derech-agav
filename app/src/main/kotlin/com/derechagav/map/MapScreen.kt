@@ -50,6 +50,8 @@ import com.derechagav.ui.theme.Ink
 import com.derechagav.ui.theme.Sand
 import com.derechagav.ui.theme.Sea
 import com.derechagav.ui.theme.SeaMist
+import com.derechagav.walk.EndWalkButton
+import com.derechagav.walk.StartWalkButton
 import kotlin.math.roundToInt
 
 /**
@@ -63,6 +65,10 @@ import kotlin.math.roundToInt
  * everything, and swiping that down, its arrow or Back slides it away again, following the
  * finger while it's dragged. A long press on the map goes to
  * [onMapLongPress].
+ *
+ * Once [location] is allowed, a Start a walk button sits above the mini player and goes to
+ * [onStartWalk]; until then the banner is the way to allow it. While [walking], it's an End walk
+ * button instead, going to [onEndWalk], so a walk can always be ended.
  */
 @Composable
 fun MapScreen(
@@ -73,6 +79,9 @@ fun MapScreen(
     onMapLongPress: MapLongPress = { _, _ -> false },
     nowPlaying: NowPlaying? = null,
     controls: PlayerControls = PlayerControls(),
+    walking: Boolean = false,
+    onStartWalk: () -> Unit = {},
+    onEndWalk: () -> Unit = {},
 ) {
     var showCredits by rememberSaveable { mutableStateOf(false) }
     val sheet = rememberPlayerSheet()
@@ -107,6 +116,14 @@ fun MapScreen(
                 .navigationBarsPadding(),
         ) {
             Credits(showCredits, onToggle = { showCredits = !showCredits })
+            val walkButtonModifier = Modifier
+                .align(Alignment.CenterHorizontally)
+                .padding(bottom = if (nowPlaying != null) 12.dp else 28.dp)
+            if (walking) {
+                EndWalkButton(onClick = onEndWalk, modifier = walkButtonModifier)
+            } else if (location.granted) {
+                StartWalkButton(onClick = onStartWalk, modifier = walkButtonModifier)
+            }
             // Hidden once the full player covers it, so there's only one of each button.
             if (nowPlaying != null && sheet.fraction < 1f) {
                 MiniPlayer(

@@ -6,16 +6,12 @@ import android.os.Looper
 import android.speech.tts.TextToSpeech
 import android.speech.tts.UtteranceProgressListener
 import android.speech.tts.Voice
-import androidx.compose.runtime.Composable
-import androidx.compose.runtime.DisposableEffect
-import androidx.compose.runtime.remember
-import androidx.compose.ui.platform.LocalContext
 import java.util.Locale
 
 /**
  * Reads stories aloud with the phone's own text to speech, in the best installed American
- * English voice. The first test
- * app does this before the pipeline makes audio.
+ * English voice. The first test app does this before the pipeline makes audio. The app keeps one
+ * for as long as its process runs, so stories carry on during a walk with the screen off.
  */
 class TextToSpeechNarrator(context: Context) : Narrator {
 
@@ -89,12 +85,6 @@ class TextToSpeechNarrator(context: Context) : Narrator {
         pending = null
         if (ready) tts.stop()
     }
-
-    /** Frees the text to speech engine. The narrator can't be used after this. */
-    fun shutdown() {
-        stop()
-        tts.shutdown()
-    }
 }
 
 /** The pause between a story's intro and its text, in milliseconds. */
@@ -109,15 +99,6 @@ fun bestVoice(voices: Set<Voice>): Voice? = voices
     .filter { !it.isNetworkConnectionRequired }
     .filter { TextToSpeech.Engine.KEY_FEATURE_NOT_INSTALLED !in it.features.orEmpty() }
     .maxByOrNull { it.quality }
-
-/** A [TextToSpeechNarrator] for as long as the composition that remembers it. */
-@Composable
-fun rememberTextToSpeechNarrator(): Narrator {
-    val context = LocalContext.current
-    val narrator = remember(context) { TextToSpeechNarrator(context) }
-    DisposableEffect(narrator) { onDispose { narrator.shutdown() } }
-    return narrator
-}
 
 /**
  * Splits [text], from the character at [from], into chunks of at most [maxLength] characters for

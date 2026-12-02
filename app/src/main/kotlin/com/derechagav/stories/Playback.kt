@@ -47,7 +47,7 @@ const val CHARACTERS_PER_SECOND = 15f
 private const val SKIP_SECONDS = 10
 
 /**
- * Plays the story of each street you walk onto, through a [narrator], as if a walk had started.
+ * Plays the story of each street you walk onto during a walk, through a [narrator].
  * Each story starts by saying the street and who it's named after, so someone listening with
  * headphones knows who it's about.
  *
@@ -100,6 +100,15 @@ class Playback(private val narrator: Narrator) {
                 speak(current.story, current.street, from = position)
             }
         }
+    }
+
+    /** Pauses the story, if it's playing, and forgets any story waiting to play after it. */
+    fun pause() {
+        next = null
+        val current = nowPlaying ?: return
+        if (!current.playing) return
+        narrator.stop()
+        nowPlaying = current.copy(playing = false)
     }
 
     /** Goes back about 10 seconds, to the start of a word. */

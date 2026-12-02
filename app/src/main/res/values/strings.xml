@@ -23,4 +23,9 @@
     <string name="player_on_street">On %1$s</string>
     <string name="player_back_10">Back 10 seconds</string>
     <string name="player_forward_10">Forward 10 seconds</string>
+    <string name="walk_start">Start a walk</string>
+    <string name="walk_end">End walk</string>
+    <string name="walk_channel">Walks</string>
+    <string name="walk_notification_title">Walk in progress</string>
+    <string name="walk_notification_text">Stories play as you turn onto each street</string>
 </resources>

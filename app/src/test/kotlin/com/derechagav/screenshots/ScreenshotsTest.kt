@@ -87,7 +87,7 @@ class ScreenshotsTest {
     }
 
     @Test
-    fun `map playing a story in the mini player`() {
+    fun `map outside a walk, playing a long-pressed street's story`() {
         composeRule.setContent {
             DerechAgavTheme {
                 MapScreen(
@@ -103,11 +103,52 @@ class ScreenshotsTest {
                 )
             }
         }
-        capture("map-mini-player")
+        capture("map-story-outside-walk")
     }
 
     @Test
-    fun `map with a finished story in the mini player`() {
+    fun `map during a walk, playing a story`() {
+        composeRule.setContent {
+            DerechAgavTheme {
+                MapScreen(
+                    map = standInMap,
+                    location = LocationPermission(granted = true) {},
+                    nowPlaying = NowPlaying(
+                        story = Story(entry = "דיזנגוף, מאיר", person = "Meir Dizengoff", text = "The first mayor."),
+                        street = "Dizengoff",
+                        playing = true,
+                        progress = 0.45f,
+                    ),
+                    walking = true,
+                )
+            }
+        }
+        capture("map-walk-story-playing")
+    }
+
+    @Test
+    fun `map during a walk, between stories`() {
+        composeRule.setContent {
+            DerechAgavTheme {
+                MapScreen(
+                    map = standInMap,
+                    location = LocationPermission(granted = true) {},
+                    nowPlaying = NowPlaying(
+                        story = Story(entry = "דיזנגוף, מאיר", person = "Meir Dizengoff", text = "The first mayor."),
+                        street = "Dizengoff",
+                        playing = false,
+                        progress = 1f,
+                        finished = true,
+                    ),
+                    walking = true,
+                )
+            }
+        }
+        capture("map-walk-story-finished")
+    }
+
+    @Test
+    fun `map outside a walk, with a finished story`() {
         composeRule.setContent {
             DerechAgavTheme {
                 MapScreen(
@@ -124,7 +165,7 @@ class ScreenshotsTest {
                 )
             }
         }
-        capture("map-mini-player-finished")
+        capture("map-story-finished-outside-walk")
     }
 
     @Test

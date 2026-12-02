@@ -28,10 +28,15 @@ import androidx.compose.ui.test.swipeDown
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.Lifecycle
 import com.derechagav.map.MapLongPress
+import android.Manifest.permission.POST_NOTIFICATIONS
 import com.derechagav.stories.Narrator
+import com.derechagav.stories.Playback
 import com.derechagav.stories.Stories
 import com.derechagav.streets.LatLon
 import com.derechagav.streets.Street
+import com.derechagav.walk.Walk
+import com.derechagav.walk.WalkService
+import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotSame
@@ -108,6 +113,13 @@ class DerechAgavAppTest {
         override fun stop() {}
     }
 
+    /** The walk, with the stand-ins. */
+    private val walk = Walk(
+        playback = Playback(standInNarrator),
+        loadStreets = { listOf(dizengoff, noStory) },
+        loadStories = { standInStories },
+    )
+
     private val activity get() = composeRule.activity
     private val app get() = activity.application
 
@@ -118,7 +130,7 @@ class DerechAgavAppTest {
                 streets = { listOf(dizengoff, noStory) },
                 currentStreet = standInStreet,
                 stories = { standInStories },
-                narrator = { standInNarrator },
+                walk = { walk },
                 canPlayFromMap = { playFromMap },
             )
         }
@@ -146,7 +158,10 @@ class DerechAgavAppTest {
         .any { it.action == Settings.ACTION_APPLICATION_DETAILS_SETTINGS }
 
     /** Answers the system's location prompt, as the user would. */
-    private fun answerLocationPrompt(vararg granted: String) {
+    private fun answerLocationPrompt(vararg granted: String) = answerPrompt(*granted)
+
+    /** Answers the system's last permission prompt, granting [granted], as the user would. */
+    private fun answerPrompt(vararg granted: String) {
         val request = shadowOf(activity).lastRequestedPermission
         shadowOf(app).grantPermissions(*granted)
         val results = request.requestedPermissions
@@ -347,33 +362,30 @@ class DerechAgavAppTest {
     }
 
     @Test
-    fun `on a street with a story, the story plays in the mini player`() {
+    fun `outside a walk, walking onto a street with a story plays nothing`() {
         shadowOf(app).grantPermissions(ACCESS_FINE_LOCATION, ACCESS_COARSE_LOCATION)
         streetYoureOn = Street(name = "דיזנגוף", nameEn = "Dizengoff", lines = emptyList())
 
         openMap()
 
-        assertEquals(listOf("You're on Dizengoff, named after Meir Dizengoff. The first mayor."), spoken)
-        composeRule.onNodeWithText("Meir Dizengoff").assertIsDisplayed()
-        composeRule.onNodeWithContentDescription("Pause").assertIsDisplayed()
+        assertTrue(spoken.isEmpty())
+        composeRule.onAllNodesWithText("Meir Dizengoff").assertCountEquals(0)
     }
 
     @Test
     fun `pause in the mini player pauses the story`() {
-        shadowOf(app).grantPermissions(ACCESS_FINE_LOCATION, ACCESS_COARSE_LOCATION)
-        streetYoureOn = Street(name = "דיזנגוף", nameEn = "Dizengoff", lines = emptyList())
         openMap()
+        longPressNearDizengoff()
 
         composeRule.onNodeWithContentDescription("Pause").performClick()
 
         composeRule.onNodeWithContentDescription("Play").assertIsDisplayed()
     }
 
-    /** Opens the map on Dizengoff, whose story plays, and taps the mini player. */
+    /** Opens the map, plays Dizengoff's story from it, and taps the mini player. */
     private fun openFullPlayer() {
-        shadowOf(app).grantPermissions(ACCESS_FINE_LOCATION, ACCESS_COARSE_LOCATION)
-        streetYoureOn = Street(name = "דיזנגוף", nameEn = "Dizengoff", lines = emptyList())
         openMap()
+        longPressNearDizengoff()
         composeRule.onNodeWithText("Meir Dizengoff").performClick()
         composeRule.waitForIdle()
     }
@@ -508,6 +520,108 @@ class DerechAgavAppTest {
 
         assertFalse(streetAskedFor)
         composeRule.onAllNodesWithText("Dizengoff").assertCountEquals(0)
+    }
+
+    /** The walk service the app last asked to start, end or do something else, if any. */
+    private fun walkServiceAction(): String? {
+        val intent = shadowOf(app).nextStartedService ?: return null
+        assertEquals(WalkService::class.java.name, intent.component?.className)
+        return intent.action
+    }
+
+    @Test
+    fun `once location is allowed, the map has a Start a walk button`() {
+        shadowOf(app).grantPermissions(ACCESS_FINE_LOCATION, ACCESS_COARSE_LOCATION)
+        openMap()
+
+        composeRule.onNodeWithText("Start a walk").assertIsDisplayed()
+    }
+
+    @Test
+    fun `without location, there's no Start a walk button, only the banner`() {
+        openMap()
+
+        composeRule.onAllNodesWithText("Start a walk").assertCountEquals(0)
+        composeRule.onNodeWithText("Allow").assertIsDisplayed()
+    }
+
+    @Test
+    fun `during a walk, End walk shows even without location`() {
+        openMap()
+        runBlocking { walk.start() }
+        composeRule.waitForIdle()
+
+        composeRule.onNodeWithText("End walk").assertIsDisplayed()
+    }
+
+    @Test
+    fun `Start a walk starts the walk`() {
+        shadowOf(app).grantPermissions(ACCESS_FINE_LOCATION, ACCESS_COARSE_LOCATION, POST_NOTIFICATIONS)
+        openMap()
+
+        composeRule.onNodeWithText("Start a walk").performClick()
+
+        assertEquals(WalkService.ACTION_START, walkServiceAction())
+    }
+
+    @Test
+    fun `the first walk asks for notifications, and starts whatever the answer`() {
+        shadowOf(app).grantPermissions(ACCESS_FINE_LOCATION, ACCESS_COARSE_LOCATION)
+        openMap()
+
+        composeRule.onNodeWithText("Start a walk").performClick()
+
+        assertEquals(listOf(POST_NOTIFICATIONS), shadowOf(activity).lastRequestedPermission.requestedPermissions.toList())
+        assertNull(walkServiceAction())
+        answerPrompt()
+        assertEquals(WalkService.ACTION_START, walkServiceAction())
+    }
+
+    @Test
+    fun `a later walk asks once more for notifications, then never again`() {
+        shadowOf(app).grantPermissions(ACCESS_FINE_LOCATION, ACCESS_COARSE_LOCATION)
+        openMap()
+
+        repeat(3) { walkNumber ->
+            val before = shadowOf(activity).lastRequestedPermission
+            composeRule.onNodeWithText("Start a walk").performClick()
+            composeRule.waitForIdle()
+            val asked = shadowOf(activity).lastRequestedPermission.takeIf { it !== before }
+            if (walkNumber < 2) {
+                assertEquals(listOf(POST_NOTIFICATIONS), asked?.requestedPermissions?.toList())
+                answerPrompt()
+            } else {
+                assertNull(asked)
+            }
+            assertEquals(WalkService.ACTION_START, walkServiceAction())
+        }
+    }
+
+    @Test
+    fun `once notifications are allowed, a walk doesn't ask for them`() {
+        shadowOf(app).grantPermissions(ACCESS_FINE_LOCATION, ACCESS_COARSE_LOCATION)
+        openMap()
+        composeRule.onNodeWithText("Start a walk").performClick()
+        answerPrompt(POST_NOTIFICATIONS)
+        walkServiceAction()
+        val before = shadowOf(activity).lastRequestedPermission
+
+        composeRule.onNodeWithText("Start a walk").performClick()
+
+        assertTrue(shadowOf(activity).lastRequestedPermission === before)
+        assertEquals(WalkService.ACTION_START, walkServiceAction())
+    }
+
+    @Test
+    fun `during a walk, the button ends it`() {
+        shadowOf(app).grantPermissions(ACCESS_FINE_LOCATION, ACCESS_COARSE_LOCATION, POST_NOTIFICATIONS)
+        openMap()
+        runBlocking { walk.start() }
+        composeRule.waitForIdle()
+
+        composeRule.onNodeWithText("End walk").performClick()
+
+        assertEquals(WalkService.ACTION_END, walkServiceAction())
     }
 
     @Test
