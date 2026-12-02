@@ -37,32 +37,28 @@ fun rememberLocationPermission(): LocationPermission {
     val context = LocalContext.current
     val activity = LocalActivity.current
     var granted by remember { mutableStateOf(context.hasLocationPermission()) }
-    // Android's prompt covers the app and pauses it. An answer that comes back without a pause
-    // means Android didn't show the prompt at all.
-    val asking = remember { PromptWatch() }
+    // Android says it would show its prompt again ("rationale") only after a first refusal. If
+    // that's false both before asking and with a refusal, Android answered without the prompt.
+    var promptBefore by remember { mutableStateOf(false) }
     val launcher = rememberLauncherForActivityResult(RequestMultiplePermissions()) { results ->
         granted = results[ACCESS_FINE_LOCATION] == true
         // An empty answer means a request was already showing, so this one never was.
-        if (!granted && results.isNotEmpty() && asking.waiting && !asking.promptShown) activity?.openAppSettings()
-        asking.waiting = false
+        val answeredItself = results.isNotEmpty() && !promptBefore && activity?.promptAgain() == false
+        if (!granted && answeredItself) activity?.openAppSettings()
     }
     LifecycleResumeEffect(context) {
         granted = context.hasLocationPermission()
-        onPauseOrDispose { if (asking.waiting) asking.promptShown = true }
+        onPauseOrDispose {}
     }
     return remember(granted, launcher) {
         LocationPermission(granted) {
-            asking.waiting = true
-            asking.promptShown = false
+            promptBefore = activity?.promptAgain() == true
             launcher.launch(arrayOf(ACCESS_FINE_LOCATION, ACCESS_COARSE_LOCATION))
         }
     }
 }
 
-private class PromptWatch {
-    var waiting = false
-    var promptShown = false
-}
+private fun Activity.promptAgain() = shouldShowRequestPermissionRationale(ACCESS_FINE_LOCATION)
 
 private fun Activity.openAppSettings() =
     startActivity(Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.fromParts("package", packageName, null)))
