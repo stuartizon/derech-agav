@@ -15,7 +15,6 @@ import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
-import androidx.compose.material3.ExtendedFloatingActionButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -47,11 +46,12 @@ import com.derechagav.stories.NowPlaying
 import com.derechagav.stories.PlayerControls
 import com.derechagav.stories.rememberPlayerSheet
 import com.derechagav.streets.Street
-import com.derechagav.ui.theme.Bougainvillea
 import com.derechagav.ui.theme.Ink
 import com.derechagav.ui.theme.Sand
 import com.derechagav.ui.theme.Sea
 import com.derechagav.ui.theme.SeaMist
+import com.derechagav.walk.EndWalkButton
+import com.derechagav.walk.StartWalkButton
 import kotlin.math.roundToInt
 
 /**
@@ -145,48 +145,6 @@ fun MapScreen(
                     .offset { IntOffset(0, ((1f - sheet.fraction) * sheet.travel).roundToInt()) }
                     .clip(RoundedCornerShape(topStart = 24.dp, topEnd = 24.dp))
                     .nestedScroll(sheet.pullDown),
-            )
-        }
-    }
-}
-
-/** Start a walk: a pink Material extended floating action button. */
-@Composable
-private fun StartWalkButton(onClick: () -> Unit, modifier: Modifier = Modifier) {
-    ExtendedFloatingActionButton(
-        onClick = onClick,
-        containerColor = Bougainvillea,
-        contentColor = Color.White,
-        modifier = modifier,
-    ) {
-        Icon(painterResource(R.drawable.ic_walk), contentDescription = null)
-        Text(
-            text = stringResource(R.string.walk_start),
-            fontWeight = FontWeight.Bold,
-            modifier = Modifier.padding(start = 12.dp),
-        )
-    }
-}
-
-/**
- * End walk during a walk: a white extended floating action button with a pink stop icon. It's on
- * the map for now, so a walk can be ended even without the notification.
- */
-@Composable
-private fun EndWalkButton(onClick: () -> Unit, modifier: Modifier = Modifier) {
-    // No pink tint on the white button from Material's tonal elevation.
-    MaterialTheme(colorScheme = MaterialTheme.colorScheme.copy(surfaceTint = Color.Transparent)) {
-        ExtendedFloatingActionButton(
-            onClick = onClick,
-            containerColor = Color.White,
-            contentColor = Ink,
-            modifier = modifier,
-        ) {
-            Icon(painterResource(R.drawable.ic_stop_circle), contentDescription = null, tint = Bougainvillea)
-            Text(
-                text = stringResource(R.string.walk_end),
-                fontWeight = FontWeight.Bold,
-                modifier = Modifier.padding(start = 12.dp),
             )
         }
     }
