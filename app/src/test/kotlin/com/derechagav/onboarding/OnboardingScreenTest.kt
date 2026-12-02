@@ -31,7 +31,7 @@ class OnboardingScreenTest {
             .performScrollTo()
             .assertIsDisplayed()
         composeRule.onNodeWithText("Auto-play while you walk, or tap to listen").performScrollTo().assertIsDisplayed()
-        composeRule.onNodeWithText("Location is used only while you're using the app").performScrollTo().assertIsDisplayed()
+        composeRule.onNodeWithText("Your location never leaves your phone").performScrollTo().assertIsDisplayed()
     }
 
     @Test
