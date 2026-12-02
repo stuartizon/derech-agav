@@ -42,7 +42,16 @@ The map has its own colours, from the design canvas. The map also shows the edge
 
 The font is [Rubik](https://fonts.google.com/specimen/Rubik) (Regular, Medium, Bold and ExtraBold), which also covers Hebrew.
 
-The player's icons are [Material Symbols](https://fonts.google.com/icons) Rounded, filled, copied into the app as vector drawables.
+Icons are [Material Symbols](https://fonts.google.com/icons) Rounded, filled, copied into the app as vector drawables.
+
+**Buttons** follow Material 3, so the app feels native on Android (and a later iPhone app can feel native on iOS). They're Compose's own Material components, in our colours, with no custom edges or ledges:
+
+- The main action is a **filled** pill in pink, such as Get started. On a coloured background, like the blue banner, it's white instead.
+- Secondary actions are **tonal** pills in a deeper sand (`#EFE2C6`), such as the player's back and forward 10 seconds.
+- Actions floating over the map, such as Start a walk, are **extended floating action buttons**: rounded squares with a soft shadow.
+- Dialogs use **text buttons**, on the right.
+- Icon-only buttons are **flat** circles, such as the player's minimize arrow and the banner's ×. The play/pause button in the full player is a large filled circle in pink.
+- Cards that float over the map, such as the banner and the mini player, have the same soft shadow. Nothing else does.
 
 **Logo and app icon:** not designed yet. The canvas shows a placeholder (a rounded sign-blue tile with a winding white road, a pink centre line and a yellow sun), which is not the final mark.
 

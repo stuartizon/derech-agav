@@ -19,6 +19,7 @@ import androidx.compose.material3.ExtendedFloatingActionButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -232,41 +233,45 @@ private fun StreetCard(street: Street, modifier: Modifier = Modifier) {
 /** Asks for location in context, explaining why, before the system's prompt (ADR 0011). */
 @Composable
 private fun LocationBanner(onAllow: () -> Unit, onNotNow: () -> Unit, modifier: Modifier = Modifier) {
-    Row(
-        verticalAlignment = Alignment.CenterVertically,
-        modifier = modifier
-            .fillMaxWidth()
-            .background(Sea, RoundedCornerShape(16.dp))
-            .padding(start = 16.dp, top = 12.dp, bottom = 12.dp, end = 4.dp),
+    Surface(
+        color = Sea,
+        contentColor = Color.White,
+        shape = RoundedCornerShape(16.dp),
+        shadowElevation = 3.dp,
+        modifier = modifier.fillMaxWidth(),
     ) {
-        Column(Modifier.weight(1f)) {
-            Text(
-                text = stringResource(R.string.location_banner_title),
-                style = MaterialTheme.typography.titleSmall,
-                fontWeight = FontWeight.Bold,
-                color = Color.White,
-            )
-            Text(
-                text = stringResource(R.string.location_banner_body),
-                style = MaterialTheme.typography.bodySmall,
-                color = SeaMist,
-            )
-        }
-        Button(
-            onClick = onAllow,
-            shape = RoundedCornerShape(12.dp),
-            colors = ButtonDefaults.buttonColors(containerColor = Color.White, contentColor = Sea),
-            modifier = Modifier.padding(start = 8.dp),
+        Row(
+            verticalAlignment = Alignment.CenterVertically,
+            modifier = Modifier.padding(start = 16.dp, top = 12.dp, bottom = 12.dp, end = 4.dp),
         ) {
-            Text(stringResource(R.string.location_banner_allow), fontWeight = FontWeight.Bold)
-        }
-        IconButton(onClick = onNotNow) {
-            Icon(
-                painter = painterResource(R.drawable.ic_close),
-                contentDescription = stringResource(R.string.location_banner_not_now),
-                tint = SeaMist,
-                modifier = Modifier.size(20.dp),
-            )
+            Column(Modifier.weight(1f)) {
+                Text(
+                    text = stringResource(R.string.location_banner_title),
+                    style = MaterialTheme.typography.titleSmall,
+                    fontWeight = FontWeight.Bold,
+                )
+                Text(
+                    text = stringResource(R.string.location_banner_body),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = SeaMist,
+                )
+            }
+            // Material's filled button, in white so it shows on the blue.
+            Button(
+                onClick = onAllow,
+                colors = ButtonDefaults.buttonColors(containerColor = Color.White, contentColor = Sea),
+                modifier = Modifier.padding(start = 8.dp),
+            ) {
+                Text(stringResource(R.string.location_banner_allow))
+            }
+            IconButton(onClick = onNotNow) {
+                Icon(
+                    painter = painterResource(R.drawable.ic_close),
+                    contentDescription = stringResource(R.string.location_banner_not_now),
+                    tint = SeaMist,
+                    modifier = Modifier.size(20.dp),
+                )
+            }
         }
     }
 }

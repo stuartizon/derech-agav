@@ -17,10 +17,8 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
-import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -35,7 +33,6 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.derechagav.R
-import com.derechagav.ui.theme.Bougainvillea
 import com.derechagav.ui.theme.BougainvilleaDark
 import com.derechagav.ui.theme.BougainvilleaMist
 import com.derechagav.ui.theme.DerechAgavTheme
@@ -94,21 +91,14 @@ fun OnboardingScreen(onGetStarted: () -> Unit, modifier: Modifier = Modifier) {
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.spacedBy(8.dp),
         ) {
+            // Material's filled button, pink from the theme.
             Button(
                 onClick = onGetStarted,
                 modifier = Modifier
                     .fillMaxWidth()
-                    .heightIn(min = 54.dp),
-                shape = RoundedCornerShape(14.dp),
-                colors = ButtonDefaults.buttonColors(
-                    containerColor = Bougainvillea,
-                    contentColor = Color.White,
-                ),
+                    .heightIn(min = 56.dp),
             ) {
-                Text(
-                    text = stringResource(R.string.onboarding_get_started),
-                    style = MaterialTheme.typography.labelLarge,
-                )
+                Text(stringResource(R.string.onboarding_get_started))
             }
             Text(
                 text = stringResource(R.string.onboarding_no_account),
