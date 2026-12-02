@@ -9,12 +9,16 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.asPaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.statusBars
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
@@ -24,11 +28,17 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.layout.onSizeChanged
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
@@ -53,40 +63,47 @@ import com.derechagav.ui.theme.SunshineMist
 @Composable
 fun OnboardingScreen(onGetStarted: () -> Unit, modifier: Modifier = Modifier) {
     Column(modifier = modifier.fillMaxSize().background(Sand)) {
-        // The beach illustration sits just above the text, both at the bottom. On a tall screen the sky above
-        // it stretches to fill the space; on a short one everything scrolls.
+        // The text sits at the bottom and the illustration fills the space above it. On a tall screen its sky
+        // carries on upwards; on a shorter one the top of the sky is cut off, down to a minimum height, and
+        // only below that does the screen scroll.
         BoxWithConstraints(modifier = Modifier.weight(1f)) {
-            Column(
-                modifier = Modifier
-                    .verticalScroll(rememberScrollState())
-                    .heightIn(min = maxHeight)
-                    .background(SkyTop),
-                verticalArrangement = Arrangement.SpaceBetween,
-            ) {
-                Column(modifier = Modifier.statusBarsPadding().padding(start = 24.dp, end = 24.dp, top = 22.dp)) {
-                    Text(
-                        text = stringResource(R.string.app_name),
-                        style = MaterialTheme.typography.headlineSmall,
-                        fontWeight = FontWeight.ExtraBold,
-                        color = Ink,
-                    )
-                    Text(
-                        text = stringResource(R.string.onboarding_tagline),
-                        style = MaterialTheme.typography.bodyMedium,
-                        fontWeight = FontWeight.Medium,
-                        color = Ink,
-                    )
-                }
+            val density = LocalDensity.current
+            var textHeight by remember { mutableStateOf(0.dp) }
+            val minHeroHeight = WindowInsets.statusBars.asPaddingValues().calculateTopPadding() + 200.dp
+            val heroHeight = maxOf(maxHeight - textHeight, minHeroHeight)
 
-                Column(modifier = Modifier.background(Sand)) {
-                    // Decorative: the name above says what the screen is. Its bottom edge fades into Sand.
+            Column(modifier = Modifier.verticalScroll(rememberScrollState())) {
+                Box(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .height(heroHeight)
+                        .background(SkyTop),
+                ) {
+                    // Decorative: the name says what the screen is. Its bottom edge fades into Sand.
                     Image(
                         painter = painterResource(R.drawable.onboarding_hero),
                         contentDescription = null,
                         contentScale = ContentScale.FillWidth,
-                        modifier = Modifier.fillMaxWidth().testTag("onboarding illustration"),
+                        alignment = Alignment.BottomCenter,
+                        modifier = Modifier.matchParentSize().testTag("onboarding illustration"),
                     )
+                    Column(modifier = Modifier.statusBarsPadding().padding(start = 24.dp, end = 24.dp, top = 22.dp)) {
+                        Text(
+                            text = stringResource(R.string.app_name),
+                            style = MaterialTheme.typography.headlineSmall,
+                            fontWeight = FontWeight.ExtraBold,
+                            color = Ink,
+                        )
+                        Text(
+                            text = stringResource(R.string.onboarding_tagline),
+                            style = MaterialTheme.typography.bodyMedium,
+                            fontWeight = FontWeight.Medium,
+                            color = Ink,
+                        )
+                    }
+                }
 
+                Column(modifier = Modifier.onSizeChanged { textHeight = with(density) { it.height.toDp() } }) {
                     Column(
                         modifier = Modifier.padding(horizontal = 24.dp),
                         verticalArrangement = Arrangement.spacedBy(16.dp),
