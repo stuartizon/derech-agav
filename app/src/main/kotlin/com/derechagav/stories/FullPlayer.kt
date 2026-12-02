@@ -21,9 +21,10 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.FilledIconButton
+import androidx.compose.material3.FilledTonalIconButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
-import androidx.compose.material3.IconButtonDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -42,7 +43,6 @@ import androidx.compose.ui.unit.min
 import androidx.compose.ui.unit.sp
 import com.derechagav.R
 import com.derechagav.ui.theme.Bougainvillea
-import com.derechagav.ui.theme.BougainvilleaDark
 import com.derechagav.ui.theme.BrandFontFamily
 import com.derechagav.ui.theme.Ink
 import com.derechagav.ui.theme.InkMuted
@@ -224,16 +224,16 @@ private fun Controls(nowPlaying: NowPlaying, controls: PlayerControls, modifier:
 
 @Composable
 private fun SkipButton(icon: Int, label: Int, onClick: () -> Unit) {
-    IconButton(
-        onClick = onClick,
-        colors = IconButtonDefaults.iconButtonColors(containerColor = Color.White, contentColor = Ink),
-        modifier = Modifier.size(52.dp),
-    ) {
+    // Material's tonal icon button, sand from the theme.
+    FilledTonalIconButton(onClick = onClick, modifier = Modifier.size(52.dp)) {
         Icon(painter = painterResource(icon), contentDescription = stringResource(label), modifier = Modifier.size(28.dp))
     }
 }
 
-/** The big pink button: pause while it's playing, play when paused, and play again once finished. */
+/**
+ * The big pink button, Material's filled icon button: pause while it's playing, play when paused,
+ * and play again once finished.
+ */
 @Composable
 private fun PlayPauseButton(nowPlaying: NowPlaying, onClick: () -> Unit) {
     val (icon, label) = when {
@@ -241,23 +241,8 @@ private fun PlayPauseButton(nowPlaying: NowPlaying, onClick: () -> Unit) {
         nowPlaying.finished -> R.drawable.ic_replay to R.string.player_play_again
         else -> R.drawable.ic_play to R.string.player_play
     }
-    // A darker pink edge underneath, so the button looks pressable, as in the design.
-    Box(
-        Modifier
-            .size(width = 76.dp, height = 80.dp)
-            .padding(top = 4.dp)
-            .background(BougainvilleaDark, CircleShape),
-        contentAlignment = Alignment.TopCenter,
-    ) {
-        IconButton(
-            onClick = onClick,
-            colors = IconButtonDefaults.iconButtonColors(containerColor = Bougainvillea, contentColor = Color.White),
-            modifier = Modifier
-                .offset(y = (-4).dp)
-                .size(76.dp),
-        ) {
-            Icon(painter = painterResource(icon), contentDescription = stringResource(label), modifier = Modifier.size(38.dp))
-        }
+    FilledIconButton(onClick = onClick, modifier = Modifier.size(76.dp)) {
+        Icon(painter = painterResource(icon), contentDescription = stringResource(label), modifier = Modifier.size(38.dp))
     }
 }
 

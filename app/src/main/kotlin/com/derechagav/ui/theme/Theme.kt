@@ -10,6 +10,9 @@ private val DerechAgavColors = lightColorScheme(
     onPrimary = Color.White,
     secondary = Sea,
     onSecondary = Color.White,
+    // Tonal buttons, for secondary actions, are sand.
+    secondaryContainer = SandTonal,
+    onSecondaryContainer = Ink,
     tertiary = Sunshine,
     onTertiary = Ink,
     background = Sand,
@@ -17,8 +20,15 @@ private val DerechAgavColors = lightColorScheme(
     surface = Color.White,
     onSurface = Ink,
     onSurfaceVariant = InkMuted,
+    // White stays white when raised: no pink tint from Material's tonal elevation.
+    surfaceTint = Color.Transparent,
 )
 
+/**
+ * Material 3 with our colors and Rubik. Buttons are Compose's own Material components: filled
+ * pink for the main action, tonal sand for secondary ones, extended FABs for actions floating
+ * over the map, text buttons in dialogs, and flat icon buttons.
+ */
 @Composable
 fun DerechAgavTheme(content: @Composable () -> Unit) {
     MaterialTheme(
