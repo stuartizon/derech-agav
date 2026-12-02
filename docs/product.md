@@ -61,11 +61,11 @@ Icons are [Material Symbols](https://fonts.google.com/icons) Rounded, filled, co
 
 Numbered as on the design canvas.
 
-1. **Onboarding:** a welcome screen. The bottom half holds the name, the pitch and the feature lines, with a single "Get started" button and "No account needed" underneath. There's no login ([0010](adr/0010-no-accounts-progress-on-the-phone.md)). The illustrated hero on the canvas (buildings and a Bialik Street sign) isn't final, so for now the top half is plain sand.
+1. **Onboarding:** a welcome screen. The "Derech Agav" name, with "דרך אגב" under it, sits at the top, over the sky of a flat illustration of the Tel Aviv seafront seen from Jaffa: towers and Bauhaus blocks along the curving shore, and a busy beach. The illustration sits right above the pitch and the feature lines, with a single "Get started" button and "No account needed" underneath. Its sand fades into the screen's sand, and on taller phones its sky simply carries on upwards, so there's never a gap between picture and text. The illustration was generated with Gemini from photos of the seafront, then recoloured to the palette. There's no login ([0010](adr/0010-no-accounts-progress-on-the-phone.md)).
 2. **Map:** the home screen, with no bottom navigation bar. At the top right are a "centre on me" button and a **My Tel Aviv** button. There's no search in v1.
-   - A pink **Start a walk** button is always on the map, a Material extended floating action button with the Material Symbols Rounded `directions_walk` icon. Without location permission, tapping it asks for it, as the banner's **Allow** does. The first walk asks for notification permission with Android's own prompt, and the walk starts whatever the answer. If refused, a later walk asks once more, then never again.
-   - **2a, before permission:** a blue banner reading "Unlock stories as you walk", with the small print "Only while you're using the app", an **Allow** button and a small **×** (accessible label "Not now"), and the Start a walk button.
-   - **2b, declined (×):** the Start a walk button, which asks for permission again.
+   - A pink **Start a walk** button is always on the map, a Material extended floating action button with the Material Symbols Rounded `directions_walk` icon. Without location permission, tapping it asks for it, as the banner's **Allow** does, opening the app's settings once Android stops showing its prompt. The first walk asks for notification permission with Android's own prompt, and the walk starts whatever the answer. If refused, a later walk asks once more, then never again.
+   - **2a, before permission:** a blue banner reading "Allow precise location", with the small print "Show where you are on the map" and an **Allow** button, and the Start a walk button. There's no way to dismiss the banner, since the app can't do anything without location ([0025](adr/0025-say-plainly-what-location-is-for.md)).
+   - **2b, declined:** the banner stays. **Allow** asks again, and once Android stops showing its prompt, after two refusals, it opens the app's settings instead.
    - **2c, allowed:** the pink "you're here" dot and the Start a walk button.
    - **2d, returning user:** walked streets are drawn light pink and unwalked streets white. All street labels are plain white, with no highlighted or starred streets. The pink dot is the only location marker.
 3. **Ready to walk:** dropped. Starting a walk goes straight to the walk, and going on a walk is auto-play, so there's no auto-play switch.
@@ -96,7 +96,7 @@ v1 has two mechanics: **colouring in the map** and **collecting the people**.
 
 ## Copy rules
 
-- Location copy says "Location is used only while you're using the app" ([0011](adr/0011-location-only-while-using-the-app.md)). Don't claim that location never leaves the phone.
+- Location copy is plain and matter of fact ([0025](adr/0025-say-plainly-what-location-is-for.md)). The location banner says what allowing it does: "Allow precise location", "Show where you are on the map". The privacy promise, "Your location never leaves your phone", goes on the onboarding screen, not the banner.
 - Show the Hebrew street name on the street-sign card, even in the English-only v1.
 - Write the app's copy and content, including translations and stories, in American English ("color in the map"), to suit the widest range of English speakers.
 

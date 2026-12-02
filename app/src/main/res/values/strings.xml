@@ -1,20 +1,20 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">Derech Agav</string>
+    <string name="app_name_hebrew" translatable="false">דרך אגב</string>
 
     <string name="onboarding_title">Tel Aviv\'s streets are named after people. Meet them as you walk.</string>
     <string name="onboarding_body">Pop your headphones in and we\'ll tell you who each street is named after as you turn onto it.</string>
     <string name="onboarding_feature_autoplay">Auto-play while you walk, or tap to listen</string>
-    <string name="onboarding_feature_location">Location is used only while you\'re using the app</string>
+    <string name="onboarding_feature_location">Your location never leaves your phone</string>
     <string name="onboarding_feature_offline">Works offline once the city\'s stories are downloaded</string>
     <string name="onboarding_get_started">Get started</string>
     <string name="onboarding_no_account">No account needed</string>
     <string name="map_credits">Map credits</string>
     <string name="map_attribution">© OpenStreetMap contributors</string>
-    <string name="location_banner_title">Unlock stories as you walk</string>
-    <string name="location_banner_body">Only while you\'re using the app</string>
+    <string name="location_banner_title">Allow precise location</string>
+    <string name="location_banner_body">Show where you are on the map</string>
     <string name="location_banner_allow">Allow</string>
-    <string name="location_banner_not_now">Not now</string>
     <string name="player_play">Play</string>
     <string name="player_pause">Pause</string>
     <string name="player_play_again">Play again</string>

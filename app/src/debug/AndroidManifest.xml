@@ -11,6 +11,12 @@
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
 
     <application>
+        <!-- The main screen, declared again here only so that the merged manifest lists it
+             before the walk recorder. Android opens the first launcher activity when the app is
+             opened by its package name, such as from the installer's Open button. Its intent
+             filter and other attributes come from the main manifest. -->
+        <activity android:name=".MainActivity" />
+
         <!-- Its own launcher icon, in its own task, so it doesn't mix with the app's screens. -->
         <activity
             android:name=".walkrecorder.WalkRecorderActivity"

@@ -56,6 +56,14 @@ class ScreenshotsTest {
         capture("onboarding")
     }
 
+    // About a Galaxy S24 with its button bar showing: the top of the sky gives way so everything fits.
+    @Test
+    @Config(qualifiers = "w384dp-h740dp")
+    fun `onboarding on a smaller phone`() {
+        composeRule.setContent { DerechAgavTheme { OnboardingScreen(onGetStarted = {}) } }
+        capture("onboarding-smaller-phone")
+    }
+
     @Test
     fun `map asking for location`() {
         composeRule.setContent {

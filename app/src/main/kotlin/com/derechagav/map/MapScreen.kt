@@ -58,8 +58,8 @@ import kotlin.math.roundToInt
  * The home screen: the map of Tel Aviv. OpenStreetMap's credit sits behind a small info button
  * on the map, which OpenStreetMap's attribution guidelines allow on small screens.
  *
- * Until the user allows [location], a banner asks for it. Dismissing the banner, or declining
- * the system's prompt, hides it until the app next starts. Once allowed, a card at the top shows
+ * Until the user allows [location], a banner asks for it. It has no way to dismiss it, since the
+ * app can't do anything without location, and it stays after the user declines. Once allowed, a card at the top shows
  * the [street] the user is on, once one has been found. While there's a story [nowPlaying], a
  * mini player floats near the bottom of the map. Tapping it slides the full player up over
  * everything, and swiping that down, its arrow or Back slides it away again, following the
@@ -83,20 +83,15 @@ fun MapScreen(
     onEndWalk: () -> Unit = {},
 ) {
     var showCredits by rememberSaveable { mutableStateOf(false) }
-    var showLocationBanner by rememberSaveable { mutableStateOf(true) }
     val sheet = rememberPlayerSheet()
 
     BackHandler(enabled = nowPlaying != null && sheet.isOpen) { sheet.minimize() }
 
     Box(modifier.fillMaxSize().onSizeChanged { sheet.travel = it.height.toFloat().coerceAtLeast(1f) }) {
         map(Modifier.fillMaxSize(), location.granted, onMapLongPress)
-        if (showLocationBanner && !location.granted) {
+        if (!location.granted) {
             LocationBanner(
-                onAllow = {
-                    showLocationBanner = false
-                    location.request()
-                },
-                onNotNow = { showLocationBanner = false },
+                onAllow = location.request,
                 modifier = Modifier
                     .align(Alignment.TopCenter)
                     .statusBarsPadding()
@@ -232,7 +227,7 @@ private fun StreetCard(street: Street, modifier: Modifier = Modifier) {
 
 /** Asks for location in context, explaining why, before the system's prompt (ADR 0011). */
 @Composable
-private fun LocationBanner(onAllow: () -> Unit, onNotNow: () -> Unit, modifier: Modifier = Modifier) {
+private fun LocationBanner(onAllow: () -> Unit, modifier: Modifier = Modifier) {
     Surface(
         color = Sea,
         contentColor = Color.White,
@@ -242,7 +237,7 @@ private fun LocationBanner(onAllow: () -> Unit, onNotNow: () -> Unit, modifier: 
     ) {
         Row(
             verticalAlignment = Alignment.CenterVertically,
-            modifier = Modifier.padding(start = 16.dp, top = 12.dp, bottom = 12.dp, end = 4.dp),
+            modifier = Modifier.padding(horizontal = 16.dp, vertical = 12.dp),
         ) {
             Column(Modifier.weight(1f)) {
                 Text(
@@ -263,14 +258,6 @@ private fun LocationBanner(onAllow: () -> Unit, onNotNow: () -> Unit, modifier: 
                 modifier = Modifier.padding(start = 8.dp),
             ) {
                 Text(stringResource(R.string.location_banner_allow))
-            }
-            IconButton(onClick = onNotNow) {
-                Icon(
-                    painter = painterResource(R.drawable.ic_close),
-                    contentDescription = stringResource(R.string.location_banner_not_now),
-                    tint = SeaMist,
-                    modifier = Modifier.size(20.dp),
-                )
             }
         }
     }
