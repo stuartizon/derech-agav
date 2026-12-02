@@ -168,7 +168,7 @@ class DerechAgavAppTest {
         openMap()
 
         composeRule.onNodeWithText("Allow location").assertIsDisplayed()
-        composeRule.onNodeWithText("Show where you are and which street you're on").assertIsDisplayed()
+        composeRule.onNodeWithText("Show where you are on the map").assertIsDisplayed()
         assertNull(shadowOf(activity).lastRequestedPermission)
         assertFalse(mapShowsLocation)
     }

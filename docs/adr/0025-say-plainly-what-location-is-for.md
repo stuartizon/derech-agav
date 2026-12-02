@@ -12,13 +12,14 @@ The map asks for location behind a banner. Its copy sold a feature ("Unlock stor
 
 ## Decision
 
-- The location banner says plainly what allowing location does: **"Allow location"**, with the small print **"Show where you are and which street you're on"**. It carries no privacy line.
+- The location banner says plainly what allowing location does: **"Allow location"**, with the small print **"Show where you are on the map"**. It carries no privacy line.
 - The onboarding screen makes the privacy promise: **"Your location never leaves your phone"**.
 - Keep that promise true: nothing in the app may send location, or anything that reveals it, off the phone.
 
 ## Alternatives considered
 
 - **"See where you are on the map"** as the banner title. Also plain; "Allow location" names the action the button takes.
+- **"Show where you are and which street you're on"** as the small print. It said the same thing twice, and ran to two lines.
 - **Keeping "Location is used only while you're using the app"** on onboarding. Android's permission dialog says this already, and it says less about what users worry about.
 
 ## Consequences
