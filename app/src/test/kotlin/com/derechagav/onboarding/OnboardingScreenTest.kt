@@ -1,10 +1,9 @@
 package com.derechagav.onboarding
 
-import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.assertHasClickAction
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.junit4.v2.createComposeRule
-import androidx.compose.ui.test.onAllNodesWithText
+import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
@@ -35,11 +34,12 @@ class OnboardingScreenTest {
     }
 
     @Test
-    fun `leaves the top of the screen plain until the design is done`() {
+    fun `shows the app's name over the beach illustration`() {
         composeRule.setContent { DerechAgavTheme { OnboardingScreen(onGetStarted = {}) } }
 
-        composeRule.onAllNodesWithText("BIALIK ST").assertCountEquals(0)
-        composeRule.onAllNodesWithText("Derech Agav").assertCountEquals(0)
+        composeRule.onNodeWithText("Derech Agav").assertIsDisplayed()
+        composeRule.onNodeWithText("דרך אגב, by the way").assertIsDisplayed()
+        composeRule.onNodeWithTag("onboarding illustration").performScrollTo().assertIsDisplayed()
     }
 
     @Test
