@@ -134,8 +134,15 @@ class DerechAgavAppTest {
         composeRule.waitForIdle()
     }
 
-    /** Android answers a location request straight away, without showing its prompt, once the user has declined it twice. */
-    private fun answerWithoutPrompt() = answer()
+    /**
+     * Declines the location request. Android says it would show its prompt again after a first
+     * refusal, and not after backing out of the prompt, a second refusal, or once it has stopped
+     * showing the prompt and answers by itself.
+     */
+    private fun decline(promptAgain: Boolean) {
+        shadowOf(activity.packageManager).setShouldShowRequestPermissionRationale(ACCESS_FINE_LOCATION, promptAgain)
+        answerLocationPrompt()
+    }
 
     private fun leaveAndComeBack() {
         composeRule.activityRule.scenario.moveToState(Lifecycle.State.CREATED)
@@ -263,13 +270,34 @@ class DerechAgavAppTest {
     fun `after declining once, allow asks again`() {
         openMap()
         composeRule.onNodeWithText("Allow").performClick()
-        answerLocationPrompt()
+        decline(promptAgain = true)
         val firstRequest = shadowOf(activity).lastRequestedPermission
 
         composeRule.onNodeWithText("Allow").performClick()
-        answerLocationPrompt()
 
         assertNotSame(firstRequest, shadowOf(activity).lastRequestedPermission)
+        assertFalse(settingsOpened())
+    }
+
+    @Test
+    fun `backing out of the first prompt doesn't open settings`() {
+        openMap()
+        composeRule.onNodeWithText("Allow").performClick()
+
+        decline(promptAgain = false)
+
+        assertFalse(settingsOpened())
+    }
+
+    @Test
+    fun `declining a second time doesn't open settings straight away`() {
+        openMap()
+        composeRule.onNodeWithText("Allow").performClick()
+        decline(promptAgain = true)
+        composeRule.onNodeWithText("Allow").performClick()
+
+        decline(promptAgain = false)
+
         assertFalse(settingsOpened())
     }
 
@@ -292,8 +320,12 @@ class DerechAgavAppTest {
     fun `once Android stops showing its prompt, allow opens the app's settings`() {
         openMap()
         composeRule.onNodeWithText("Allow").performClick()
+        decline(promptAgain = true)
+        composeRule.onNodeWithText("Allow").performClick()
+        decline(promptAgain = false)
+        composeRule.onNodeWithText("Allow").performClick()
 
-        answerWithoutPrompt()
+        decline(promptAgain = false)
 
         val settings = shadowOf(activity).nextStartedActivity
         assertEquals(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, settings.action)
