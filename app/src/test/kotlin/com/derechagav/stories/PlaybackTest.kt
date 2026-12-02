@@ -194,6 +194,25 @@ class PlaybackTest {
     }
 
     @Test
+    fun `the player spells the person's name like the street`() {
+        val schindler = Story(entry = "שינדלר, אוסקר", person = "Oskar Schindler", text = "He saved 1,200 Jews.")
+
+        playback.onStreet(schindler, "Oscar Schindler")
+
+        assertEquals("Oscar Schindler", playback.nowPlaying!!.story.person)
+        assertEquals(listOf("You're on Oscar Schindler."), narrator.intros)
+    }
+
+    @Test
+    fun `a story played now is spelled like its street too`() {
+        val schindler = Story(entry = "שינדלר, אוסקר", person = "Oskar Schindler", text = "He saved 1,200 Jews.")
+
+        playback.play(schindler, "Oscar Schindler")
+
+        assertEquals("Oscar Schindler", playback.nowPlaying!!.story.person)
+    }
+
+    @Test
     fun `play after a pause part way through the story carries on without the intro`() {
         playback.onStreet(lassalle, "Lassalle")
         narrator.reach(9)
