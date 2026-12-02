@@ -4,6 +4,7 @@ import android.Manifest.permission.ACCESS_BACKGROUND_LOCATION
 import android.Manifest.permission.ACCESS_COARSE_LOCATION
 import android.Manifest.permission.ACCESS_FINE_LOCATION
 import android.content.pm.PackageManager
+import android.provider.Settings
 import androidx.activity.ComponentActivity
 import androidx.compose.foundation.layout.Box
 import androidx.compose.runtime.Composable
@@ -32,6 +33,7 @@ import com.derechagav.streets.LatLon
 import com.derechagav.streets.Street
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNotSame
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Rule
@@ -216,25 +218,49 @@ class DerechAgavAppTest {
     }
 
     @Test
-    fun `declining in the system prompt hides the banner and shows no location`() {
+    fun `the banner has only an allow button, with no way to dismiss it`() {
+        openMap()
+
+        composeRule.onAllNodesWithContentDescription("Not now").assertCountEquals(0)
+    }
+
+    @Test
+    fun `declining in the system prompt keeps the banner, and shows no location`() {
         openMap()
         composeRule.onNodeWithText("Allow").performClick()
 
         answerLocationPrompt()
 
         assertFalse(mapShowsLocation)
-        composeRule.onAllNodesWithText("Allow location").assertCountEquals(0)
+        composeRule.onNodeWithText("Allow location").assertIsDisplayed()
     }
 
     @Test
-    fun `not now hides the banner without using up the system prompt`() {
+    fun `after declining once, allow asks again`() {
         openMap()
+        composeRule.onNodeWithText("Allow").performClick()
+        answerLocationPrompt()
+        shadowOf(activity.packageManager).setShouldShowRequestPermissionRationale(ACCESS_FINE_LOCATION, true)
+        val firstRequest = shadowOf(activity).lastRequestedPermission
 
-        composeRule.onNodeWithContentDescription("Not now").performClick()
+        composeRule.onNodeWithText("Allow").performClick()
 
-        composeRule.onAllNodesWithText("Allow location").assertCountEquals(0)
-        assertNull(shadowOf(activity).lastRequestedPermission)
-        assertFalse(mapShowsLocation)
+        assertNotSame(firstRequest, shadowOf(activity).lastRequestedPermission)
+        assertNull(shadowOf(activity).nextStartedActivity)
+    }
+
+    @Test
+    fun `once Android stops asking, allow opens the app's settings`() {
+        openMap()
+        composeRule.onNodeWithText("Allow").performClick()
+        answerLocationPrompt()
+        shadowOf(activity.packageManager).setShouldShowRequestPermissionRationale(ACCESS_FINE_LOCATION, false)
+
+        composeRule.onNodeWithText("Allow").performClick()
+
+        val settings = shadowOf(activity).nextStartedActivity
+        assertEquals(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, settings.action)
+        assertEquals("package:${activity.packageName}", settings.dataString)
     }
 
     @Test
