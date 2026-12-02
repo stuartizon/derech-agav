@@ -99,6 +99,26 @@ class ScreenshotsTest {
     }
 
     @Test
+    fun `map during a walk`() {
+        composeRule.setContent {
+            DerechAgavTheme {
+                MapScreen(
+                    map = standInMap,
+                    location = LocationPermission(granted = true) {},
+                    nowPlaying = NowPlaying(
+                        story = Story(entry = "דיזנגוף, מאיר", person = "Meir Dizengoff", text = "The first mayor."),
+                        street = "Dizengoff",
+                        playing = true,
+                        progress = 0.45f,
+                    ),
+                    walking = true,
+                )
+            }
+        }
+        capture("map-walking")
+    }
+
+    @Test
     fun `map with a finished story in the mini player`() {
         composeRule.setContent {
             DerechAgavTheme {

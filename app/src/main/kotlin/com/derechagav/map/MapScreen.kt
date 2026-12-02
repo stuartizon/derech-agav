@@ -15,6 +15,7 @@ import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.ExtendedFloatingActionButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -45,6 +46,7 @@ import com.derechagav.stories.NowPlaying
 import com.derechagav.stories.PlayerControls
 import com.derechagav.stories.rememberPlayerSheet
 import com.derechagav.streets.Street
+import com.derechagav.ui.theme.Bougainvillea
 import com.derechagav.ui.theme.Ink
 import com.derechagav.ui.theme.Sand
 import com.derechagav.ui.theme.Sea
@@ -62,6 +64,9 @@ import kotlin.math.roundToInt
  * everything, and swiping that down, its arrow or Back slides it away again, following the
  * finger while it's dragged. A long press on the map goes to
  * [onMapLongPress].
+ *
+ * A Start a walk button is always on the map, above the mini player, and goes to [onStartWalk].
+ * While [walking], it's an End walk button instead, going to [onEndWalk].
  */
 @Composable
 fun MapScreen(
@@ -72,6 +77,9 @@ fun MapScreen(
     onMapLongPress: MapLongPress = { _, _ -> false },
     nowPlaying: NowPlaying? = null,
     controls: PlayerControls = PlayerControls(),
+    walking: Boolean = false,
+    onStartWalk: () -> Unit = {},
+    onEndWalk: () -> Unit = {},
 ) {
     var showCredits by rememberSaveable { mutableStateOf(false) }
     var showLocationBanner by rememberSaveable { mutableStateOf(true) }
@@ -111,6 +119,14 @@ fun MapScreen(
                 .navigationBarsPadding(),
         ) {
             Credits(showCredits, onToggle = { showCredits = !showCredits })
+            WalkButton(
+                walking = walking,
+                onStartWalk = onStartWalk,
+                onEndWalk = onEndWalk,
+                modifier = Modifier
+                    .align(Alignment.CenterHorizontally)
+                    .padding(bottom = if (nowPlaying != null) 12.dp else 28.dp),
+            )
             // Hidden once the full player covers it, so there's only one of each button.
             if (nowPlaying != null && sheet.fraction < 1f) {
                 MiniPlayer(
@@ -134,6 +150,39 @@ fun MapScreen(
                     .nestedScroll(sheet.pullDown),
             )
         }
+    }
+}
+
+/**
+ * Start a walk, a Material extended floating action button in pink, or, during a walk, End walk
+ * in white.
+ */
+@Composable
+private fun WalkButton(walking: Boolean, onStartWalk: () -> Unit, onEndWalk: () -> Unit, modifier: Modifier = Modifier) {
+    // No pink tint on the white button from Material's tonal elevation.
+    MaterialTheme(colorScheme = MaterialTheme.colorScheme.copy(surfaceTint = Color.Transparent)) {
+        WalkFab(walking, onStartWalk, onEndWalk, modifier)
+    }
+}
+
+@Composable
+private fun WalkFab(walking: Boolean, onStartWalk: () -> Unit, onEndWalk: () -> Unit, modifier: Modifier) {
+    ExtendedFloatingActionButton(
+        onClick = if (walking) onEndWalk else onStartWalk,
+        containerColor = if (walking) Color.White else Bougainvillea,
+        contentColor = if (walking) Ink else Color.White,
+        modifier = modifier,
+    ) {
+        Icon(
+            painter = painterResource(if (walking) R.drawable.ic_stop_circle else R.drawable.ic_walk),
+            contentDescription = null,
+            tint = if (walking) Bougainvillea else Color.White,
+        )
+        Text(
+            text = stringResource(if (walking) R.string.walk_end else R.string.walk_start),
+            fontWeight = FontWeight.Bold,
+            modifier = Modifier.padding(start = 12.dp),
+        )
     }
 }
 

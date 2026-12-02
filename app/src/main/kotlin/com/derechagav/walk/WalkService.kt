@@ -1,26 +1,157 @@
 package com.derechagav.walk
 
+import android.annotation.SuppressLint
+import android.app.Notification
+import android.app.NotificationChannel
+import android.app.NotificationManager
+import android.app.PendingIntent
 import android.app.Service
 import android.content.Context
 import android.content.Intent
+import android.content.pm.ServiceInfo
+import android.location.Location
+import android.location.LocationListener
+import android.location.LocationManager
+import android.os.Bundle
 import android.os.IBinder
+import android.os.Looper
+import androidx.core.app.NotificationCompat
+import androidx.core.app.ServiceCompat
 import androidx.core.content.ContextCompat
+import com.derechagav.DerechAgavApplication
+import com.derechagav.MainActivity
+import com.derechagav.R
+import com.derechagav.location.hasLocationPermission
+import com.derechagav.streets.toFix
+import kotlinx.coroutines.MainScope
+import kotlinx.coroutines.cancel
+import kotlinx.coroutines.launch
 
-class WalkService : Service() {
+/**
+ * Runs the app's [Walk] with the phone locked and in a pocket: it feeds the walk the phone's GPS,
+ * once a second, and the walk plays each street's story as you walk onto it.
+ *
+ * It's a foreground service, of the `location` and `mediaPlayback` types, with a "Walk in
+ * progress" notification that has an End walk button. So it keeps going with the screen off
+ * using only "while using the app" location (ADR 0011): Android counts a foreground service the
+ * user started from the app as the app being in use. The location never leaves the phone
+ * (ADR 0015).
+ */
+class WalkService : Service(), LocationListener {
+
+    private val scope = MainScope()
+    private var listening = false
+
+    private val walk get() = (application as DerechAgavApplication).walk
+
     override fun onBind(intent: Intent?): IBinder? = null
 
-    override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int = START_NOT_STICKY
+    override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
+        when (intent?.action) {
+            ACTION_START -> start()
+            ACTION_END -> end()
+        }
+        // If Android kills the service, don't restart it: a walk needs the user to start it.
+        return START_NOT_STICKY
+    }
+
+    private fun start() {
+        if (walk.inProgress) return
+        if (!hasLocationPermission()) {
+            stopSelf()
+            return
+        }
+        ServiceCompat.startForeground(
+            this,
+            NOTIFICATION_ID,
+            notification(),
+            ServiceInfo.FOREGROUND_SERVICE_TYPE_LOCATION or ServiceInfo.FOREGROUND_SERVICE_TYPE_MEDIA_PLAYBACK,
+        )
+        scope.launch {
+            walk.start()
+            if (walk.inProgress) listen()
+        }
+    }
+
+    private fun end() {
+        stopListening()
+        walk.end()
+        ServiceCompat.stopForeground(this, ServiceCompat.STOP_FOREGROUND_REMOVE)
+        stopSelf()
+    }
+
+    override fun onDestroy() {
+        scope.cancel()
+        stopListening()
+        if (walk.inProgress) walk.end()
+        super.onDestroy()
+    }
+
+    // The same raw GPS, once a second, that the street detector is tested on.
+    @SuppressLint("MissingPermission") // Checked in start().
+    private fun listen() {
+        locationManager().requestLocationUpdates(
+            LocationManager.GPS_PROVIDER,
+            INTERVAL_MILLIS,
+            0f,
+            this,
+            Looper.getMainLooper(),
+        )
+        listening = true
+    }
+
+    private fun stopListening() {
+        locationManager().removeUpdates(this)
+        listening = false
+    }
+
+    override fun onLocationChanged(location: Location) = walk.onFix(location.toFix())
+
+    // Older Android versions call these, and crash if they aren't there.
+    @Deprecated("Deprecated in Android")
+    override fun onStatusChanged(provider: String?, status: Int, extras: Bundle?) = Unit
+    override fun onProviderEnabled(provider: String) = Unit
+    override fun onProviderDisabled(provider: String) = Unit
+
+    private fun locationManager() = getSystemService(Context.LOCATION_SERVICE) as LocationManager
+
+    private fun notification(): Notification {
+        getSystemService(NotificationManager::class.java).createNotificationChannel(
+            NotificationChannel(CHANNEL_ID, getString(R.string.walk_channel), NotificationManager.IMPORTANCE_LOW),
+        )
+        val end = PendingIntent.getService(this, 0, endIntent(this), PendingIntent.FLAG_IMMUTABLE)
+        // Opens the app as its launcher icon does, back where it was if it's still open.
+        val openApp = Intent(this, MainActivity::class.java)
+            .setAction(Intent.ACTION_MAIN)
+            .addCategory(Intent.CATEGORY_LAUNCHER)
+            .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_RESET_TASK_IF_NEEDED)
+        val open = PendingIntent.getActivity(this, 0, openApp, PendingIntent.FLAG_IMMUTABLE)
+        return NotificationCompat.Builder(this, CHANNEL_ID)
+            .setSmallIcon(R.drawable.ic_walk)
+            .setContentTitle(getString(R.string.walk_notification_title))
+            .setContentText(getString(R.string.walk_notification_text))
+            .setContentIntent(open)
+            .setOngoing(true)
+            .addAction(0, getString(R.string.walk_end), end)
+            .setForegroundServiceBehavior(NotificationCompat.FOREGROUND_SERVICE_IMMEDIATE)
+            .build()
+    }
 
     companion object {
         const val ACTION_START = "com.derechagav.walk.START"
         const val ACTION_END = "com.derechagav.walk.END"
+        private const val CHANNEL_ID = "walk"
+        private const val NOTIFICATION_ID = 2
+        private const val INTERVAL_MILLIS = 1_000L
 
         fun startIntent(context: Context) = Intent(context, WalkService::class.java).setAction(ACTION_START)
 
         fun endIntent(context: Context) = Intent(context, WalkService::class.java).setAction(ACTION_END)
 
+        /** Starts a walk. Call it while the app is on screen, as Android requires. */
         fun start(context: Context) = ContextCompat.startForegroundService(context, startIntent(context))
 
+        /** Ends the walk. */
         fun end(context: Context) {
             context.startService(endIntent(context))
         }
