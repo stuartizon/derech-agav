@@ -14,7 +14,7 @@ One file per decision, numbered in sequence. See [0001](0001-record-architecture
 | [0008](0008-narrate-with-pre-generated-cloud-tts.md) | Narrate with pre-generated cloud text-to-speech |
 | [0009](0009-download-the-whole-citys-audio.md) | Download the whole city's audio, falling back to on-phone speech |
 | [0010](0010-no-accounts-progress-on-the-phone.md) | No accounts; keep progress on the phone |
-| [0011](0011-location-only-while-using-the-app.md) | Ask for location only while the app is in use (copy superseded by 0025) |
+| [0011](0011-location-only-while-using-the-app.md) | Ask for location only while the app is in use (copy and banner superseded by 0025) |
 | [0012](0012-host-content-on-cloudflare-r2.md) | Host content on Cloudflare R2, and any web pages on Cloudflare Pages |
 | [0013](0013-build-the-content-pipeline-in-python.md) | Build the content pipeline in Python |
 | [0014](0014-english-only-in-v1-built-for-hebrew.md) | English only in v1, built so Hebrew can be added later |

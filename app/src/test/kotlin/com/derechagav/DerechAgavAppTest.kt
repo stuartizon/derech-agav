@@ -4,6 +4,7 @@ import android.Manifest.permission.ACCESS_BACKGROUND_LOCATION
 import android.Manifest.permission.ACCESS_COARSE_LOCATION
 import android.Manifest.permission.ACCESS_FINE_LOCATION
 import android.content.pm.PackageManager
+import android.provider.Settings
 import androidx.activity.ComponentActivity
 import androidx.compose.foundation.layout.Box
 import androidx.compose.runtime.Composable
@@ -25,6 +26,7 @@ import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.test.getBoundsInRoot
 import androidx.compose.ui.test.swipeDown
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.Lifecycle
 import com.derechagav.map.MapLongPress
 import com.derechagav.stories.Narrator
 import com.derechagav.stories.Stories
@@ -32,6 +34,7 @@ import com.derechagav.streets.LatLon
 import com.derechagav.streets.Street
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNotSame
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Rule
@@ -40,6 +43,7 @@ import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.Shadows.shadowOf
 import org.robolectric.annotation.Config
+import org.robolectric.util.ReflectionHelpers
 
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [34])
@@ -122,8 +126,27 @@ class DerechAgavAppTest {
         composeRule.waitForIdle()
     }
 
-    /** Answers the system's location prompt, as the user would. */
+    /** Answers the system's location prompt, as the user would. The prompt covers the app, pausing it. */
     private fun answerLocationPrompt(vararg granted: String) {
+        composeRule.activityRule.scenario.moveToState(Lifecycle.State.STARTED)
+        answer(*granted)
+        composeRule.activityRule.scenario.moveToState(Lifecycle.State.RESUMED)
+        composeRule.waitForIdle()
+    }
+
+    /** Android answers a location request straight away, without showing its prompt, once the user has declined it twice. */
+    private fun answerWithoutPrompt() = answer()
+
+    private fun leaveAndComeBack() {
+        composeRule.activityRule.scenario.moveToState(Lifecycle.State.CREATED)
+        composeRule.activityRule.scenario.moveToState(Lifecycle.State.RESUMED)
+        composeRule.waitForIdle()
+    }
+
+    private fun settingsOpened() = generateSequence { shadowOf(activity).nextStartedActivity }
+        .any { it.action == Settings.ACTION_APPLICATION_DETAILS_SETTINGS }
+
+    private fun answer(vararg granted: String) {
         val request = shadowOf(activity).lastRequestedPermission
         shadowOf(app).grantPermissions(*granted)
         val results = request.requestedPermissions
@@ -131,6 +154,9 @@ class DerechAgavAppTest {
             .toIntArray()
         @Suppress("DEPRECATION")
         activity.onRequestPermissionsResult(request.requestCode, request.requestedPermissions, results)
+        // Android clears this when it delivers an answer itself. Left set, the next request is
+        // answered at once with nothing, as if one were still showing.
+        ReflectionHelpers.setField(activity, "mHasCurrentPermissionsRequest", false)
         composeRule.waitForIdle()
     }
 
@@ -167,7 +193,7 @@ class DerechAgavAppTest {
     fun `the map asks for location behind a banner`() {
         openMap()
 
-        composeRule.onNodeWithText("Allow location").assertIsDisplayed()
+        composeRule.onNodeWithText("Allow precise location").assertIsDisplayed()
         composeRule.onNodeWithText("Show where you are on the map").assertIsDisplayed()
         assertNull(shadowOf(activity).lastRequestedPermission)
         assertFalse(mapShowsLocation)
@@ -191,7 +217,7 @@ class DerechAgavAppTest {
         answerLocationPrompt(ACCESS_FINE_LOCATION, ACCESS_COARSE_LOCATION)
 
         assertTrue(mapShowsLocation)
-        composeRule.onAllNodesWithText("Allow location").assertCountEquals(0)
+        composeRule.onAllNodesWithText("Allow precise location").assertCountEquals(0)
     }
 
     @Test
@@ -216,25 +242,62 @@ class DerechAgavAppTest {
     }
 
     @Test
-    fun `declining in the system prompt hides the banner and shows no location`() {
+    fun `the banner has only an allow button, with no way to dismiss it`() {
+        openMap()
+
+        composeRule.onAllNodesWithContentDescription("Not now").assertCountEquals(0)
+    }
+
+    @Test
+    fun `declining in the system prompt keeps the banner, and shows no location`() {
         openMap()
         composeRule.onNodeWithText("Allow").performClick()
 
         answerLocationPrompt()
 
         assertFalse(mapShowsLocation)
-        composeRule.onAllNodesWithText("Allow location").assertCountEquals(0)
+        composeRule.onNodeWithText("Allow precise location").assertIsDisplayed()
     }
 
     @Test
-    fun `not now hides the banner without using up the system prompt`() {
+    fun `after declining once, allow asks again`() {
         openMap()
+        composeRule.onNodeWithText("Allow").performClick()
+        answerLocationPrompt()
+        val firstRequest = shadowOf(activity).lastRequestedPermission
 
-        composeRule.onNodeWithContentDescription("Not now").performClick()
+        composeRule.onNodeWithText("Allow").performClick()
+        answerLocationPrompt()
 
-        composeRule.onAllNodesWithText("Allow location").assertCountEquals(0)
-        assertNull(shadowOf(activity).lastRequestedPermission)
-        assertFalse(mapShowsLocation)
+        assertNotSame(firstRequest, shadowOf(activity).lastRequestedPermission)
+        assertFalse(settingsOpened())
+    }
+
+    @Test
+    fun `after a one-time permission runs out, allow asks again rather than opening settings`() {
+        openMap()
+        composeRule.onNodeWithText("Allow").performClick()
+        answerLocationPrompt(ACCESS_FINE_LOCATION, ACCESS_COARSE_LOCATION)
+        shadowOf(app).denyPermissions(ACCESS_FINE_LOCATION, ACCESS_COARSE_LOCATION)
+        leaveAndComeBack()
+
+        composeRule.onNodeWithText("Allow").performClick()
+        answerLocationPrompt(ACCESS_FINE_LOCATION, ACCESS_COARSE_LOCATION)
+
+        assertFalse(settingsOpened())
+        assertTrue(mapShowsLocation)
+    }
+
+    @Test
+    fun `once Android stops showing its prompt, allow opens the app's settings`() {
+        openMap()
+        composeRule.onNodeWithText("Allow").performClick()
+
+        answerWithoutPrompt()
+
+        val settings = shadowOf(activity).nextStartedActivity
+        assertEquals(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, settings.action)
+        assertEquals("package:${activity.packageName}", settings.dataString)
     }
 
     @Test
@@ -244,7 +307,7 @@ class DerechAgavAppTest {
         openMap()
 
         assertTrue(mapShowsLocation)
-        composeRule.onAllNodesWithText("Allow location").assertCountEquals(0)
+        composeRule.onAllNodesWithText("Allow precise location").assertCountEquals(0)
     }
 
     @Test
