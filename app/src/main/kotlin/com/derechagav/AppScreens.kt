@@ -42,7 +42,7 @@ import com.derechagav.walk.rememberWalk
  * Onboarding shows on every launch for now; remembering it has been seen comes later.
  */
 @Composable
-fun DerechAgavApp(
+fun AppScreens(
     map: @Composable (Modifier, showMyLocation: Boolean, onLongPress: MapLongPress) -> Unit =
         { modifier, showMyLocation, onLongPress -> TelAvivMap(modifier, showMyLocation, onLongPress) },
     streets: @Composable () -> List<Street>? = { rememberStreetShapes() },

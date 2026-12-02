@@ -52,7 +52,7 @@ import org.robolectric.util.ReflectionHelpers
 
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [34])
-class DerechAgavAppTest {
+class AppScreensTest {
 
     @get:Rule
     val composeRule = createAndroidComposeRule<ComponentActivity>()
@@ -125,7 +125,7 @@ class DerechAgavAppTest {
 
     private fun openMap() {
         composeRule.setContent {
-            DerechAgavApp(
+            AppScreens(
                 map = standInMap,
                 streets = { listOf(dizengoff, noStory) },
                 currentStreet = standInStreet,
@@ -177,7 +177,7 @@ class DerechAgavAppTest {
 
     @Test
     fun `starts on onboarding`() {
-        composeRule.setContent { DerechAgavApp(map = standInMap, streets = { null }, currentStreet = standInStreet) }
+        composeRule.setContent { AppScreens(map = standInMap, streets = { null }, currentStreet = standInStreet) }
 
         composeRule.onNodeWithText("Get started").assertIsDisplayed()
         composeRule.onAllNodesWithTag("map").assertCountEquals(0)
@@ -185,7 +185,7 @@ class DerechAgavAppTest {
 
     @Test
     fun `get started opens the map`() {
-        composeRule.setContent { DerechAgavApp(map = standInMap, streets = { null }, currentStreet = standInStreet) }
+        composeRule.setContent { AppScreens(map = standInMap, streets = { null }, currentStreet = standInStreet) }
 
         composeRule.onNodeWithText("Get started").performClick()
 
@@ -195,7 +195,7 @@ class DerechAgavAppTest {
 
     @Test
     fun `the map credits OpenStreetMap behind an info button`() {
-        composeRule.setContent { DerechAgavApp(map = standInMap, streets = { null }, currentStreet = standInStreet) }
+        composeRule.setContent { AppScreens(map = standInMap, streets = { null }, currentStreet = standInStreet) }
         composeRule.onNodeWithText("Get started").performClick()
         composeRule.onAllNodesWithText("© OpenStreetMap contributors").assertCountEquals(0)
 
