@@ -126,18 +126,10 @@ class DerechAgavAppTest {
         composeRule.waitForIdle()
     }
 
-    /** Answers the system's location prompt, as the user would. The prompt covers the app, pausing it. */
-    private fun answerLocationPrompt(vararg granted: String) {
-        composeRule.activityRule.scenario.moveToState(Lifecycle.State.STARTED)
-        answer(*granted)
-        composeRule.activityRule.scenario.moveToState(Lifecycle.State.RESUMED)
-        composeRule.waitForIdle()
-    }
-
     /**
      * Declines the location request. Android says it would show its prompt again after a first
-     * refusal, and not after backing out of the prompt, a second refusal, or once it has stopped
-     * showing the prompt and answers by itself.
+     * refusal, and not after a second refusal, or once it has stopped showing the prompt and
+     * answers by itself.
      */
     private fun decline(promptAgain: Boolean) {
         shadowOf(activity.packageManager).setShouldShowRequestPermissionRationale(ACCESS_FINE_LOCATION, promptAgain)
@@ -153,7 +145,8 @@ class DerechAgavAppTest {
     private fun settingsOpened() = generateSequence { shadowOf(activity).nextStartedActivity }
         .any { it.action == Settings.ACTION_APPLICATION_DETAILS_SETTINGS }
 
-    private fun answer(vararg granted: String) {
+    /** Answers the system's location prompt, as the user would. */
+    private fun answerLocationPrompt(vararg granted: String) {
         val request = shadowOf(activity).lastRequestedPermission
         shadowOf(app).grantPermissions(*granted)
         val results = request.requestedPermissions
@@ -276,16 +269,6 @@ class DerechAgavAppTest {
         composeRule.onNodeWithText("Allow").performClick()
 
         assertNotSame(firstRequest, shadowOf(activity).lastRequestedPermission)
-        assertFalse(settingsOpened())
-    }
-
-    @Test
-    fun `backing out of the first prompt doesn't open settings`() {
-        openMap()
-        composeRule.onNodeWithText("Allow").performClick()
-
-        decline(promptAgain = false)
-
         assertFalse(settingsOpened())
     }
 

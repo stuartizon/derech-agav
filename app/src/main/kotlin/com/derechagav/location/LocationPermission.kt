@@ -37,17 +37,14 @@ fun rememberLocationPermission(): LocationPermission {
     val context = LocalContext.current
     val activity = LocalActivity.current
     var granted by remember { mutableStateOf(context.hasLocationPermission()) }
-    // Android says it would show its prompt again ("rationale") after a first refusal. When that's
-    // false both before asking and with the answer, and the app has asked before, Android answered
-    // by itself without showing the prompt.
+    // Android says it would show its prompt again ("rationale") only after a first refusal. If
+    // that's false both before asking and with a refusal, Android answered without the prompt.
     var promptBefore by remember { mutableStateOf(false) }
     val launcher = rememberLauncherForActivityResult(RequestMultiplePermissions()) { results ->
         granted = results[ACCESS_FINE_LOCATION] == true
         // An empty answer means a request was already showing, so this one never was.
-        if (granted || results.isEmpty() || activity == null) return@rememberLauncherForActivityResult
-        val askedBefore = context.locationPrefs().getBoolean(ASKED_BEFORE, false)
-        if (askedBefore && !promptBefore && !activity.promptAgain()) activity.openAppSettings()
-        context.locationPrefs().edit().putBoolean(ASKED_BEFORE, true).apply()
+        val answeredItself = results.isNotEmpty() && !promptBefore && activity?.promptAgain() == false
+        if (!granted && answeredItself) activity?.openAppSettings()
     }
     LifecycleResumeEffect(context) {
         granted = context.hasLocationPermission()
@@ -60,10 +57,6 @@ fun rememberLocationPermission(): LocationPermission {
         }
     }
 }
-
-private const val ASKED_BEFORE = "asked_before"
-
-private fun Context.locationPrefs() = getSharedPreferences("location", Context.MODE_PRIVATE)
 
 private fun Activity.promptAgain() = shouldShowRequestPermissionRationale(ACCESS_FINE_LOCATION)
 
