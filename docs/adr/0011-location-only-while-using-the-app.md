@@ -2,7 +2,7 @@
 
 Date: 2026-11-28
 
-Superseded in part by [0025](0025-say-plainly-what-location-is-for.md), for the user-facing copy.
+Superseded in part by [0025](0025-say-plainly-what-location-is-for.md), for the user-facing copy and the dismissable banner.
 
 ## Context
 

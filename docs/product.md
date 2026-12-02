@@ -63,8 +63,8 @@ Numbered as on the design canvas.
 
 1. **Onboarding:** a welcome screen. The bottom half holds the name, the pitch and the feature lines, with a single "Get started" button and "No account needed" underneath. There's no login ([0010](adr/0010-no-accounts-progress-on-the-phone.md)). The illustrated hero on the canvas (buildings and a Bialik Street sign) isn't final, so for now the top half is plain sand.
 2. **Map:** the home screen, with no bottom navigation bar. At the top right are a "centre on me" button and a **My Tel Aviv** button. There's no search in v1.
-   - **2a, before permission:** a blue banner reading "Allow location", with the small print "Show where you are on the map", an **Allow** button and a small **×** (accessible label "Not now"). There's no panel and no Start button yet.
-   - **2b, declined (×):** a floating "Start a walk" button with "Walks need your location" underneath. Tapping it asks for permission again.
+   - **2a, before permission:** a blue banner reading "Allow location", with the small print "Show where you are on the map" and an **Allow** button. There's no way to dismiss it, since the app can't do anything without location, and no panel or Start button yet ([0025](adr/0025-say-plainly-what-location-is-for.md)).
+   - **2b, declined:** the banner stays. **Allow** asks again, and once Android stops showing its prompt, after two refusals, it opens the app's settings instead.
    - **2c, allowed:** the pink "you're here" dot and a floating "Start a walk" button.
    - **2d, returning user:** walked streets are drawn light pink and unwalked streets white. All street labels are plain white, with no highlighted or starred streets. The pink dot is the only location marker.
 3. **Ready to walk:** a panel saying "Put your headphones in", with an auto-play switch, a note that Android will ask for notification permission next, and **Let's go** and Cancel buttons. It probably only needs showing before the first walk.
