@@ -2,6 +2,7 @@
 <resources>
     <string name="app_name">Derech Agav</string>
 
+    <string name="onboarding_tagline">דרך אגב · by the way</string>
     <string name="onboarding_title">Tel Aviv\'s streets are named after people. Meet them as you walk.</string>
     <string name="onboarding_body">Pop your headphones in and we\'ll tell you who each street is named after as you turn onto it.</string>
     <string name="onboarding_feature_autoplay">Auto-play while you walk, or tap to listen</string>
