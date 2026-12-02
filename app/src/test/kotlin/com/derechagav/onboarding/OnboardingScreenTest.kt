@@ -43,6 +43,16 @@ class OnboardingScreenTest {
     }
 
     @Test
+    @Config(qualifiers = "w384dp-h740dp")
+    fun `fits on a Galaxy-sized screen without scrolling`() {
+        composeRule.setContent { DerechAgavTheme { OnboardingScreen(onGetStarted = {}) } }
+
+        composeRule.onNodeWithText("Derech Agav").assertIsDisplayed()
+        composeRule.onNodeWithText("Works offline once the city's stories are downloaded").assertIsDisplayed()
+        composeRule.onNodeWithText("Get started").assertIsDisplayed()
+    }
+
+    @Test
     fun `get started calls back when tapped`() {
         var gotStarted = false
         composeRule.setContent { DerechAgavTheme { OnboardingScreen(onGetStarted = { gotStarted = true }) } }
