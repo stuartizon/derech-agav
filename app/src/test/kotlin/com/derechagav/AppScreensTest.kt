@@ -24,6 +24,9 @@ import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.test.getBoundsInRoot
+import androidx.compose.ui.test.hasAnyAncestor
+import androidx.compose.ui.test.hasText
+import androidx.compose.ui.test.isDialog
 import androidx.compose.ui.test.swipeDown
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.Lifecycle
@@ -546,15 +549,6 @@ class AppScreensTest {
     }
 
     @Test
-    fun `during a walk, End walk shows even without location`() {
-        openMap()
-        runBlocking { walk.start() }
-        composeRule.waitForIdle()
-
-        composeRule.onNodeWithText("End walk").assertIsDisplayed()
-    }
-
-    @Test
     fun `Start a walk starts the walk`() {
         shadowOf(app).grantPermissions(ACCESS_FINE_LOCATION, ACCESS_COARSE_LOCATION, POST_NOTIFICATIONS)
         openMap()
@@ -612,16 +606,133 @@ class AppScreensTest {
         assertEquals(WalkService.ACTION_START, walkServiceAction())
     }
 
-    @Test
-    fun `during a walk, the button ends it`() {
-        shadowOf(app).grantPermissions(ACCESS_FINE_LOCATION, ACCESS_COARSE_LOCATION, POST_NOTIFICATIONS)
+    /** Opens the map and starts a walk, as the walk service does once Start a walk asks it to. */
+    private fun startWalk() {
         openMap()
         runBlocking { walk.start() }
         composeRule.waitForIdle()
+    }
+
+    /** The dialog's own button with [text], rather than the one under the dialog. */
+    private fun dialogButton(text: String) = composeRule.onNode(hasText(text) and hasAnyAncestor(isDialog()))
+
+    @Test
+    fun `when a walk starts, the full player opens with the walk's header`() {
+        startWalk()
+
+        composeRule.onNodeWithTag("full player").assertIsDisplayed()
+        composeRule.onNodeWithText("WALK IN PROGRESS").assertIsDisplayed()
+        composeRule.onNodeWithText("0 min, 0 streets").assertIsDisplayed()
+        composeRule.onNodeWithText("Your first story is on its way").assertIsDisplayed()
+    }
+
+    @Test
+    fun `the walk's header counts the streets heard`() {
+        startWalk()
+
+        longPressNearDizengoff()
+
+        composeRule.onNodeWithText("0 min, 1 street").assertIsDisplayed()
+        composeRule.onNodeWithText("Meir Dizengoff").assertIsDisplayed()
+    }
+
+    @Test
+    fun `during a walk, the map has no Start a walk or End walk button`() {
+        shadowOf(app).grantPermissions(ACCESS_FINE_LOCATION, ACCESS_COARSE_LOCATION)
+        startWalk()
+
+        composeRule.onNodeWithContentDescription("Minimize").performClick()
+        composeRule.waitForIdle()
+
+        composeRule.onAllNodesWithTag("full player").assertCountEquals(0)
+        composeRule.onAllNodesWithText("Start a walk").assertCountEquals(0)
+        composeRule.onAllNodesWithText("End walk").assertCountEquals(0)
+    }
+
+    @Test
+    fun `before the first story, the mini player shows the walk and opens the full player`() {
+        startWalk()
+        composeRule.onNodeWithContentDescription("Minimize").performClick()
+        composeRule.waitForIdle()
+
+        composeRule.onNodeWithText("Walk in progress").performClick()
+        composeRule.waitForIdle()
+
+        composeRule.onNodeWithTag("full player").assertIsDisplayed()
+        composeRule.onNodeWithText("End walk").assertIsDisplayed()
+    }
+
+    @Test
+    fun `End walk before any story ends the walk at once`() {
+        startWalk()
 
         composeRule.onNodeWithText("End walk").performClick()
+        composeRule.waitForIdle()
+
+        composeRule.onAllNodesWithText("End this walk?").assertCountEquals(0)
+        assertEquals(WalkService.ACTION_END, walkServiceAction())
+    }
+
+    @Test
+    fun `End walk after a story asks first`() {
+        startWalk()
+        longPressNearDizengoff()
+
+        composeRule.onNodeWithText("End walk").performClick()
+        composeRule.waitForIdle()
+
+        composeRule.onNodeWithText("End this walk?").assertIsDisplayed()
+        assertNull(walkServiceAction())
+    }
+
+    @Test
+    fun `Keep walking carries on with the walk`() {
+        startWalk()
+        longPressNearDizengoff()
+        composeRule.onNodeWithText("End walk").performClick()
+
+        dialogButton("Keep walking").performClick()
+        composeRule.waitForIdle()
+
+        composeRule.onAllNodesWithText("End this walk?").assertCountEquals(0)
+        assertNull(walkServiceAction())
+        composeRule.onNodeWithTag("full player").assertIsDisplayed()
+    }
+
+    @Test
+    fun `ending the walk in the dialog ends it`() {
+        startWalk()
+        longPressNearDizengoff()
+        composeRule.onNodeWithText("End walk").performClick()
+
+        dialogButton("End walk").performClick()
+        composeRule.waitForIdle()
 
         assertEquals(WalkService.ACTION_END, walkServiceAction())
+    }
+
+    @Test
+    fun `once the walk ends, the player goes back to the map`() {
+        startWalk()
+        longPressNearDizengoff()
+
+        walk.end()
+        composeRule.waitForIdle()
+
+        composeRule.onAllNodesWithTag("full player").assertCountEquals(0)
+        composeRule.onAllNodesWithText("WALK IN PROGRESS").assertCountEquals(0)
+        composeRule.onNodeWithText("Meir Dizengoff").assertIsDisplayed()
+    }
+
+    @Test
+    fun `a walk ended before any story leaves nothing in the player`() {
+        startWalk()
+
+        walk.end()
+        composeRule.waitForIdle()
+
+        composeRule.onAllNodesWithTag("full player").assertCountEquals(0)
+        composeRule.onAllNodesWithText("Walk in progress").assertCountEquals(0)
     }
 
     @Test
