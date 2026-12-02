@@ -24,8 +24,9 @@ import androidx.lifecycle.compose.LifecycleResumeEffect
 /**
  * Whether the app may use the phone's location, and a way to ask for it. The app only ever asks
  * for location while it's in use, never in the background (ADR 0011). Fine and coarse are asked
- * for together, so the user can choose approximate location. Once Android has stopped showing its
- * prompt, after the user has declined it twice, asking opens the app's settings instead.
+ * for together, so the user can choose approximate location. Asking always tries Android's prompt
+ * first. Once the user has declined it twice, Android answers without showing it, and then asking
+ * opens the app's settings instead.
  */
 @Immutable
 class LocationPermission(val granted: Boolean, val request: () -> Unit)
@@ -36,35 +37,32 @@ fun rememberLocationPermission(): LocationPermission {
     val context = LocalContext.current
     val activity = LocalActivity.current
     var granted by remember { mutableStateOf(context.hasLocationPermission()) }
+    // Android's prompt covers the app and pauses it. An answer that comes back without a pause
+    // means Android didn't show the prompt at all.
+    val asking = remember { PromptWatch() }
     val launcher = rememberLauncherForActivityResult(RequestMultiplePermissions()) { results ->
         granted = results[ACCESS_FINE_LOCATION] == true
+        // An empty answer means a request was already showing, so this one never was.
+        if (!granted && results.isNotEmpty() && asking.waiting && !asking.promptShown) activity?.openAppSettings()
+        asking.waiting = false
     }
     LifecycleResumeEffect(context) {
         granted = context.hasLocationPermission()
-        onPauseOrDispose {}
+        onPauseOrDispose { if (asking.waiting) asking.promptShown = true }
     }
-    return remember(granted, launcher, activity) {
+    return remember(granted, launcher) {
         LocationPermission(granted) {
-            if (activity != null && activity.promptUsedUp()) {
-                activity.openAppSettings()
-            } else {
-                context.locationPrefs().edit().putBoolean(ASKED_BEFORE, true).apply()
-                launcher.launch(arrayOf(ACCESS_FINE_LOCATION, ACCESS_COARSE_LOCATION))
-            }
+            asking.waiting = true
+            asking.promptShown = false
+            launcher.launch(arrayOf(ACCESS_FINE_LOCATION, ACCESS_COARSE_LOCATION))
         }
     }
 }
 
-private const val ASKED_BEFORE = "asked_before"
-
-private fun Context.locationPrefs() = getSharedPreferences("location", Context.MODE_PRIVATE)
-
-/**
- * True once Android won't show its location prompt again. Before the first prompt Android gives no
- * rationale either, so it only counts once the app has asked before.
- */
-private fun Activity.promptUsedUp() =
-    locationPrefs().getBoolean(ASKED_BEFORE, false) && !shouldShowRequestPermissionRationale(ACCESS_FINE_LOCATION)
+private class PromptWatch {
+    var waiting = false
+    var promptShown = false
+}
 
 private fun Activity.openAppSettings() =
     startActivity(Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.fromParts("package", packageName, null)))

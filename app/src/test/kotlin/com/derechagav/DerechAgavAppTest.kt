@@ -43,6 +43,7 @@ import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.Shadows.shadowOf
 import org.robolectric.annotation.Config
+import org.robolectric.util.ReflectionHelpers
 
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [34])
@@ -153,6 +154,9 @@ class DerechAgavAppTest {
             .toIntArray()
         @Suppress("DEPRECATION")
         activity.onRequestPermissionsResult(request.requestCode, request.requestedPermissions, results)
+        // Android clears this when it delivers an answer itself. Left set, the next request is
+        // answered at once with nothing, as if one were still showing.
+        ReflectionHelpers.setField(activity, "mHasCurrentPermissionsRequest", false)
         composeRule.waitForIdle()
     }
 
