@@ -33,9 +33,8 @@ import kotlinx.coroutines.launch
  *
  * It's a foreground service, of the `location` and `mediaPlayback` types, with a "Walk in
  * progress" notification that has an End walk button. So it keeps going with the screen off
- * using only "while using the app" location (ADR 0011): Android counts a foreground service the
- * user started from the app as the app being in use. The location never leaves the phone
- * (ADR 0015).
+ * using only "while using the app" location: Android counts a foreground service the
+ * user started from the app as the app being in use. The location never leaves the phone.
  */
 class WalkService : Service(), LocationListener {
 

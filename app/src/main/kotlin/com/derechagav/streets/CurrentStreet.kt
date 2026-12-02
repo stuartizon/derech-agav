@@ -36,8 +36,8 @@ suspend fun loadStreetShapes(context: Context): List<Street> = withContext(Dispa
  * The street you're on, worked out from the phone's GPS by a [StreetDetector] over [streets].
  * Null until a street has been found, while not [enabled], or while [streets] are still loading.
  *
- * Location is used only while the app is on screen and [enabled] (ADR 0011), and the street
- * never leaves the phone (ADR 0015).
+ * Location is used only while the app is on screen and [enabled], and the street
+ * never leaves the phone.
  */
 @Composable
 fun rememberCurrentStreet(enabled: Boolean, streets: List<Street>?): Street? {

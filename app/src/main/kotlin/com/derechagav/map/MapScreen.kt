@@ -193,7 +193,7 @@ private fun StreetCard(street: Street, modifier: Modifier = Modifier) {
     )
 }
 
-/** Asks for location in context, explaining why, before the system's prompt (ADR 0011). */
+/** Asks for location in context, explaining why, before the system's prompt. */
 @Composable
 private fun LocationBanner(onAllow: () -> Unit, modifier: Modifier = Modifier) {
     Surface(
