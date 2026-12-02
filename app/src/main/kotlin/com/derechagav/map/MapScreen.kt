@@ -66,8 +66,9 @@ import kotlin.math.roundToInt
  * finger while it's dragged. A long press on the map goes to
  * [onMapLongPress].
  *
- * A Start a walk button is always on the map, above the mini player, and goes to [onStartWalk].
- * While [walking], it's an End walk button instead, going to [onEndWalk].
+ * Once [location] is allowed, a Start a walk button sits above the mini player and goes to
+ * [onStartWalk]; until then the banner is the way to allow it. While [walking], it's an End walk
+ * button instead, going to [onEndWalk], so a walk can always be ended.
  */
 @Composable
 fun MapScreen(
@@ -115,14 +116,16 @@ fun MapScreen(
                 .navigationBarsPadding(),
         ) {
             Credits(showCredits, onToggle = { showCredits = !showCredits })
-            WalkButton(
-                walking = walking,
-                onStartWalk = onStartWalk,
-                onEndWalk = onEndWalk,
-                modifier = Modifier
-                    .align(Alignment.CenterHorizontally)
-                    .padding(bottom = if (nowPlaying != null) 12.dp else 28.dp),
-            )
+            if (walking || location.granted) {
+                WalkButton(
+                    walking = walking,
+                    onStartWalk = onStartWalk,
+                    onEndWalk = onEndWalk,
+                    modifier = Modifier
+                        .align(Alignment.CenterHorizontally)
+                        .padding(bottom = if (nowPlaying != null) 12.dp else 28.dp),
+                )
+            }
             // Hidden once the full player covers it, so there's only one of each button.
             if (nowPlaying != null && sheet.fraction < 1f) {
                 MiniPlayer(

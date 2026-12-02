@@ -67,7 +67,7 @@ fun DerechAgavApp(
                 onDispose { if (!theWalk.inProgress) playback.pause() }
             }
             val context = LocalContext.current
-            val startWalk = rememberStartWalk(location)
+            val startWalk = rememberStartWalk()
             MapScreen(
                 map = map,
                 location = location,

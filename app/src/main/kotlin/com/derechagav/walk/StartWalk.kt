@@ -11,22 +11,20 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.platform.LocalContext
 import androidx.core.content.ContextCompat
 import androidx.core.content.edit
-import com.derechagav.location.LocationPermission
 
 /**
- * What Start a walk does. Without [location] it asks for it, as the map's banner does, and the
- * user taps Start a walk again once it's allowed. With it, it [start]s the walk, first asking for
- * notifications when [NotificationAsks] says to. The walk starts whatever the answer.
+ * What Start a walk does: it [start]s the walk, first asking for notifications when
+ * [NotificationAsks] says to. The walk starts whatever the answer. The button only shows once
+ * location is allowed, and the walk service checks it again.
  */
 @Composable
-fun rememberStartWalk(location: LocationPermission, start: (Context) -> Unit = WalkService::start): () -> Unit {
+fun rememberStartWalk(start: (Context) -> Unit = WalkService::start): () -> Unit {
     val context = LocalContext.current
     val asks = remember(context) { NotificationAsks(context) }
     val askForNotifications = rememberLauncherForActivityResult(RequestPermission()) { start(context) }
-    return remember(location, asks, askForNotifications) {
+    return remember(asks, askForNotifications) {
         {
             when {
-                !location.granted -> location.request()
                 asks.shouldAsk() -> {
                     asks.asked()
                     askForNotifications.launch(POST_NOTIFICATIONS)
