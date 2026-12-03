@@ -32,8 +32,9 @@ import kotlinx.coroutines.launch
  * Runs the app's [Walk] with the phone locked and in a pocket: it feeds the walk the phone's GPS,
  * once a second, and the walk plays each street's story as you walk onto it.
  *
- * It's a foreground service, of the `location` and `mediaPlayback` types, with a "Walk in
- * progress" notification that has an End walk button. So it keeps going with the screen off
+ * It's a foreground service, of the `location` and `mediaPlayback` types, with a "Starting your
+ * walk" notification that has a Cancel button, which become "Walk in progress" and End walk once
+ * the first story starts. So it keeps going with the screen off
  * using only "while using the app" location: Android counts a foreground service the
  * user started from the app as the app being in use. The location never leaves the phone.
  */
@@ -124,7 +125,22 @@ class WalkService : Service(), LocationListener {
         listening = false
     }
 
-    override fun onLocationChanged(location: Location) = walk.onFix(location.toFix())
+    override fun onLocationChanged(location: Location) {
+        walk.onFix(location.toFix())
+        updateNotification()
+    }
+
+    private var notifiedStarted = false
+
+    // The notification says the walk is starting until its first story, then that it's in
+    // progress, with Cancel becoming End walk. A story chosen in the app shows here with the next
+    // fix, a second later.
+    private fun updateNotification() {
+        val started = walk.storiesHeard > 0
+        if (started == notifiedStarted) return
+        notifiedStarted = started
+        getSystemService(NotificationManager::class.java).notify(NOTIFICATION_ID, notification(started))
+    }
 
     // Older Android versions call these, and crash if they aren't there.
     @Deprecated("Deprecated in Android")
@@ -143,7 +159,7 @@ class WalkService : Service(), LocationListener {
         bearing = if (hasBearing()) bearing else null,
     )
 
-    private fun notification(): Notification {
+    private fun notification(started: Boolean = false): Notification {
         getSystemService(NotificationManager::class.java).createNotificationChannel(
             NotificationChannel(CHANNEL_ID, getString(R.string.walk_channel), NotificationManager.IMPORTANCE_LOW),
         )
@@ -156,11 +172,11 @@ class WalkService : Service(), LocationListener {
         val open = PendingIntent.getActivity(this, 0, openApp, PendingIntent.FLAG_IMMUTABLE)
         return NotificationCompat.Builder(this, CHANNEL_ID)
             .setSmallIcon(R.drawable.ic_walk)
-            .setContentTitle(getString(R.string.walk_notification_title))
-            .setContentText(getString(R.string.walk_notification_text))
+            .setContentTitle(getString(if (started) R.string.walk_notification_title else R.string.walk_starting))
+            .setContentText(getString(if (started) R.string.walk_notification_text else R.string.walk_starting_notification_text))
             .setContentIntent(open)
             .setOngoing(true)
-            .addAction(0, getString(R.string.walk_end), end)
+            .addAction(0, getString(if (started) R.string.walk_end else R.string.walk_cancel), end)
             .setForegroundServiceBehavior(NotificationCompat.FOREGROUND_SERVICE_IMMEDIATE)
             .build()
     }
