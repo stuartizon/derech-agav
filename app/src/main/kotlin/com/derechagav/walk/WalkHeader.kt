@@ -53,7 +53,7 @@ fun WalkHeader(progress: WalkProgress, onMinimize: () -> Unit, modifier: Modifie
             Text(
                 text = stringResource(
                     R.string.walk_progress,
-                    pluralStringResource(R.plurals.walk_minutes, progress.minutes, progress.minutes),
+                    stringResource(R.string.walk_minutes, progress.minutes),
                     pluralStringResource(R.plurals.walk_streets, progress.storiesHeard, progress.storiesHeard),
                 ),
                 fontFamily = BrandFontFamily,

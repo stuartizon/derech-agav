@@ -31,10 +31,7 @@
     <string name="walk_in_progress">Walk in progress</string>
     <!-- The minutes walked and the streets heard, under "Walk in progress": "12 min, 5 streets". -->
     <string name="walk_progress">%1$s, %2$s</string>
-    <plurals name="walk_minutes">
-        <item quantity="one">%d min</item>
-        <item quantity="other">%d min</item>
-    </plurals>
+    <string name="walk_minutes">%d min</string>
     <plurals name="walk_streets">
         <item quantity="one">%d street</item>
         <item quantity="other">%d streets</item>
