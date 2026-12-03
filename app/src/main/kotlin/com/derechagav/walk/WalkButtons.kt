@@ -34,10 +34,7 @@ fun StartWalkButton(onClick: () -> Unit, modifier: Modifier = Modifier) {
     }
 }
 
-/**
- * End walk during a walk: a white extended floating action button with a pink stop icon. It's on
- * the map for now, so a walk can be ended even without the notification.
- */
+/** End walk, at the bottom of the full player: a white extended floating action button with a pink stop icon. */
 @Composable
 fun EndWalkButton(onClick: () -> Unit, modifier: Modifier = Modifier) {
     // No pink tint on the white button from Material's tonal elevation.

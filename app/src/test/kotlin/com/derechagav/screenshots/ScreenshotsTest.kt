@@ -20,6 +20,7 @@ import com.derechagav.streets.Street
 import com.derechagav.ui.theme.DerechAgavTheme
 import com.derechagav.ui.theme.Ink
 import com.derechagav.ui.theme.SeaMist
+import com.derechagav.walk.WalkProgress
 import com.github.takahirom.roborazzi.RobolectricDeviceQualifiers
 import com.github.takahirom.roborazzi.captureRoboImage
 import com.github.takahirom.roborazzi.roborazziSystemPropertyOutputDirectory
@@ -119,7 +120,7 @@ class ScreenshotsTest {
                         playing = true,
                         progress = 0.45f,
                     ),
-                    walking = true,
+                    walk = WalkProgress(minutes = 12, storiesHeard = 5),
                 )
             }
         }
@@ -140,7 +141,7 @@ class ScreenshotsTest {
                         progress = 1f,
                         finished = true,
                     ),
-                    walking = true,
+                    walk = WalkProgress(minutes = 12, storiesHeard = 5),
                 )
             }
         }
@@ -189,6 +190,55 @@ class ScreenshotsTest {
             }
         }
         capture("full-player")
+    }
+
+    @Test
+    fun `map during a walk, before the first story`() {
+        composeRule.setContent {
+            DerechAgavTheme {
+                MapScreen(
+                    map = standInMap,
+                    location = LocationPermission(granted = true) {},
+                    walk = WalkProgress(minutes = 0, storiesHeard = 0),
+                )
+            }
+        }
+        capture("map-walk-waiting")
+    }
+
+    @Test
+    fun `full player during a walk`() {
+        composeRule.setContent {
+            DerechAgavTheme {
+                FullPlayer(
+                    nowPlaying = NowPlaying(
+                        story = Story(entry = "דיזנגוף, מאיר", person = "Meir Dizengoff", text = DIZENGOFF_STORY),
+                        street = "Dizengoff",
+                        playing = true,
+                        progress = 0.18f,
+                    ),
+                    controls = PlayerControls(),
+                    onMinimize = {},
+                    walk = WalkProgress(minutes = 12, storiesHeard = 5),
+                )
+            }
+        }
+        capture("full-player-walk")
+    }
+
+    @Test
+    fun `full player at the start of a walk`() {
+        composeRule.setContent {
+            DerechAgavTheme {
+                FullPlayer(
+                    nowPlaying = null,
+                    controls = PlayerControls(),
+                    onMinimize = {},
+                    walk = WalkProgress(minutes = 0, storiesHeard = 0),
+                )
+            }
+        }
+        capture("full-player-walk-waiting")
     }
 
     private fun capture(name: String) {

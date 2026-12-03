@@ -111,6 +111,7 @@ class WalkTest {
     @Test
     fun `counts the stories heard on this walk only`() {
         walk.playback.play(stories.forStreet("דיזנגוף")!!, "Dizengoff")
+        walk.playback.skipForward()
         runBlocking { walk.start() }
         assertEquals(0, walk.storiesHeard)
 

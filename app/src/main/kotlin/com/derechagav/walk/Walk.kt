@@ -2,6 +2,7 @@ package com.derechagav.walk
 
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.platform.LocalContext
@@ -19,16 +20,26 @@ import com.derechagav.streets.StreetDetector
  * The [WalkService] runs it, feeding it the phone's GPS, so it carries on with the screen off.
  * The app's screens share the same one, to show what's playing and to start and end walks. It
  * loads the street shapes and the stories with [loadStreets] and [loadStories] the first time a
- * walk needs them.
+ * walk needs them, and tells the time with [clock], in milliseconds.
  */
 class Walk(
     val playback: Playback,
     private val loadStreets: suspend () -> List<Street>,
     private val loadStories: suspend () -> Stories,
+    private val clock: () -> Long = System::currentTimeMillis,
 ) {
     /** Whether a walk is in progress. */
     var inProgress by mutableStateOf(false)
         private set
+
+    private var startedAt = 0L
+    private var storiesBefore by mutableIntStateOf(0)
+
+    /** How many stories have started on this walk, or on the last one once it's ended. */
+    val storiesHeard: Int get() = playback.storiesStarted - storiesBefore
+
+    /** How many whole minutes it's been since this walk started. */
+    fun minutes(): Int = ((clock() - startedAt) / 60_000L).toInt()
 
     private var streets: List<Street>? = null
     private var stories: Stories? = null
@@ -41,6 +52,8 @@ class Walk(
      */
     suspend fun start() {
         if (inProgress) return
+        startedAt = clock()
+        storiesBefore = playback.storiesStarted
         inProgress = true
         val streets = streets ?: loadStreets().also { streets = it }
         if (stories == null) stories = loadStories()
