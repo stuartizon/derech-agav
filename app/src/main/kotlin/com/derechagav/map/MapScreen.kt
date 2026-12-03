@@ -10,17 +10,15 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
-import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -32,8 +30,9 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.input.nestedscroll.nestedScroll
+import androidx.compose.ui.input.pointer.PointerEventPass
+import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.onSizeChanged
-import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.IntOffset
@@ -47,16 +46,17 @@ import com.derechagav.stories.PlayerControls
 import com.derechagav.stories.rememberPlayerSheet
 import com.derechagav.streets.Street
 import com.derechagav.ui.theme.Ink
-import com.derechagav.ui.theme.Sand
 import com.derechagav.ui.theme.Sea
 import com.derechagav.ui.theme.SeaMist
 import com.derechagav.walk.EndWalkButton
 import com.derechagav.walk.StartWalkButton
+import kotlinx.coroutines.delay
 import kotlin.math.roundToInt
 
 /**
- * The home screen: the map of Tel Aviv. OpenStreetMap's credit sits behind a small info button
- * on the map, which OpenStreetMap's attribution guidelines allow on small screens.
+ * The home screen: the map of Tel Aviv. OpenStreetMap's credit shows in the bottom left corner
+ * when the map opens, and fades after a few seconds or as soon as the map is touched, which
+ * OpenStreetMap's attribution guidelines allow.
  *
  * Until the user allows [location], a banner asks for it. It has no way to dismiss it, since the
  * app can't do anything without location, and it stays after the user declines. Once allowed, a card at the top shows
@@ -83,12 +83,21 @@ fun MapScreen(
     onStartWalk: () -> Unit = {},
     onEndWalk: () -> Unit = {},
 ) {
-    var showCredits by rememberSaveable { mutableStateOf(false) }
+    var creditShown by rememberSaveable { mutableStateOf(true) }
     val sheet = rememberPlayerSheet()
 
     BackHandler(enabled = nowPlaying != null && sheet.isOpen) { sheet.minimize() }
+    LaunchedEffect(Unit) {
+        delay(MAP_CREDIT_SHOWN_MILLIS)
+        creditShown = false
+    }
 
-    Box(modifier.fillMaxSize().onSizeChanged { sheet.travel = it.height.toFloat().coerceAtLeast(1f) }) {
+    Box(
+        modifier
+            .fillMaxSize()
+            .onSizeChanged { sheet.travel = it.height.toFloat().coerceAtLeast(1f) }
+            .onAnyTouch { creditShown = false },
+    ) {
         map(Modifier.fillMaxSize(), location.granted, onMapLongPress)
         if (!location.granted) {
             LocationBanner(
@@ -115,15 +124,18 @@ fun MapScreen(
                 .fillMaxWidth()
                 .navigationBarsPadding(),
         ) {
-            Credits(showCredits, onToggle = { showCredits = !showCredits })
-            val walkButtonModifier = Modifier
-                .align(Alignment.CenterHorizontally)
-                .padding(bottom = if (nowPlaying != null) 12.dp else 28.dp)
+            val walkButtonModifier = Modifier.align(Alignment.CenterHorizontally)
             if (walking) {
                 EndWalkButton(onClick = onEndWalk, modifier = walkButtonModifier)
             } else if (location.granted) {
                 StartWalkButton(onClick = onStartWalk, modifier = walkButtonModifier)
             }
+            MapCredit(
+                shown = creditShown,
+                modifier = Modifier
+                    .align(Alignment.Start)
+                    .padding(start = 12.dp, bottom = 8.dp),
+            )
             // Hidden once the full player covers it, so there's only one of each button.
             if (nowPlaying != null && sheet.fraction < 1f) {
                 MiniPlayer(
@@ -150,30 +162,12 @@ fun MapScreen(
     }
 }
 
-/** OpenStreetMap's credit, shown and hidden by a small info button. */
-@Composable
-private fun Credits(showCredits: Boolean, onToggle: () -> Unit, modifier: Modifier = Modifier) {
-    Row(
-        verticalAlignment = Alignment.CenterVertically,
-        modifier = modifier.padding(8.dp),
-    ) {
-        if (showCredits) {
-            Text(
-                text = stringResource(R.string.map_attribution),
-                style = MaterialTheme.typography.bodySmall,
-                color = Ink,
-                modifier = Modifier
-                    .background(Sand.copy(alpha = 0.9f), RoundedCornerShape(4.dp))
-                    .padding(horizontal = 6.dp, vertical = 2.dp),
-            )
-        }
-        IconButton(onClick = onToggle) {
-            Icon(
-                painter = painterResource(R.drawable.ic_info),
-                contentDescription = stringResource(R.string.map_credits),
-                tint = Ink.copy(alpha = 0.6f),
-                modifier = Modifier.size(20.dp),
-            )
+/** Calls [onTouch] whenever anything on the screen is touched, without taking the touch. */
+private fun Modifier.onAnyTouch(onTouch: () -> Unit) = pointerInput(Unit) {
+    awaitPointerEventScope {
+        while (true) {
+            awaitPointerEvent(PointerEventPass.Initial)
+            onTouch()
         }
     }
 }

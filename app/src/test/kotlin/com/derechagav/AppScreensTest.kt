@@ -211,7 +211,6 @@ class AppScreensTest {
         composeRule.setContent { AppScreens(map = standInMap, streets = { null }, currentStreet = standInStreet) }
         composeRule.onNodeWithText("Get started").performClick()
         composeRule.onNodeWithText("© OpenStreetMap contributors").assertIsDisplayed()
-        composeRule.mainClock.autoAdvance = false
 
         composeRule.onNodeWithTag("map").performTouchInput { down(center); up() }
         composeRule.mainClock.advanceTimeBy(1_000)

@@ -142,7 +142,7 @@ private fun createMapView(context: Context, onLongPress: MapLongPress): MapView 
                 }
             }
             map.uiSettings.apply {
-                // The screen has its own OpenStreetMap credit, behind an info button.
+                // The screen has its own OpenStreetMap credit, which fades soon after the map opens.
                 isLogoEnabled = false
                 isAttributionEnabled = false
                 isRotateGesturesEnabled = false
