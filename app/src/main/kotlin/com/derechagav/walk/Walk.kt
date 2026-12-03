@@ -53,6 +53,9 @@ class Walk(
     var finding by mutableStateOf(false)
         private set
 
+    /** Whether it's not on a street. */
+    val offStreet: Boolean get() = false
+
     private var streets: List<Street>? = null
     private var stories: Stories? = null
     private var detector: StreetDetector? = null

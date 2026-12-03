@@ -3,6 +3,7 @@ package com.derechagav.walk
 import com.derechagav.stories.Narrator
 import com.derechagav.stories.Playback
 import com.derechagav.stories.Stories
+import com.derechagav.streets.Fix
 import com.derechagav.streets.TestWalks
 import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertEquals
@@ -222,12 +223,33 @@ class WalkTest {
     }
 
     @Test
-    fun `is finding your street until a fix near one`() {
+    fun `is finding where you are until the first fix`() {
         runBlocking { walk.start() }
         assertTrue(walk.finding)
 
         walkFixes(1000, 1000)
 
         assertFalse(walk.finding)
+        assertFalse(walk.offStreet)
+    }
+
+    @Test
+    fun `a fix far from any street says you're not on a street yet`() {
+        runBlocking { walk.start() }
+
+        walk.onFix(Fix(32.0, 34.0, accuracy = 5f, speed = 0f, bearing = null))
+
+        assertFalse(walk.finding)
+        assertTrue(walk.offStreet)
+    }
+
+    @Test
+    fun `a fix too inaccurate to use is still finding where you are`() {
+        runBlocking { walk.start() }
+
+        walk.onFix(fixes[1000].copy(accuracy = 60f))
+
+        assertTrue(walk.finding)
+        assertFalse(walk.offStreet)
     }
 }
