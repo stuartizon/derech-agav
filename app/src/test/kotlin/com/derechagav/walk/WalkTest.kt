@@ -144,24 +144,20 @@ class WalkTest {
     }
 
     @Test
-    fun `started mid-block, it plays the street's story within seconds and offers no choice`() {
+    fun `started mid-block, it plays the street's story within seconds and takes the choices away`() {
         runBlocking { walk.start() }
 
-        (40..60).forEach { i ->
-            walkFixes(i, i)
-            assertEquals(emptyList<StreetChoice>(), walk.choices)
-        }
+        walkFixes(40, 55)
 
         assertEquals(listOf("A Zionist leader."), spoken)
+        assertEquals(emptyList<StreetChoice>(), walk.choices)
     }
 
     @Test
-    fun `started at a corner, it offers the streets there after 10 seconds, and plays nothing`() {
+    fun `started at a corner, it offers the streets there at once, and plays nothing`() {
         runBlocking { walk.start() }
 
-        walkFixes(1000, 1008)
-        assertEquals(emptyList<StreetChoice>(), walk.choices)
-        walkFixes(1009, 1012)
+        walkFixes(1000, 1000)
 
         assertEquals(
             setOf("Sderot David Ben Gurion", "Ben Yehuda"),
@@ -173,10 +169,10 @@ class WalkTest {
     @Test
     fun `the choices stay in the same order while you wait, so they don't move under your finger`() {
         runBlocking { walk.start() }
-        walkFixes(1000, 1012)
+        walkFixes(1000, 1000)
         val first = walk.choices
 
-        (1013..1045).forEach { i ->
+        (1001..1045).forEach { i ->
             walkFixes(i, i)
             assertEquals(first, walk.choices)
         }

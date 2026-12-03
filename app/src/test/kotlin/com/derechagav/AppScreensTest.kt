@@ -715,7 +715,7 @@ class AppScreensTest {
     fun `when the walk can't tell which street you're on, the full player asks`() {
         startWalk()
 
-        standOnDizengoff(seconds = 12)
+        standOnDizengoff(seconds = 2)
 
         composeRule.onNodeWithText("Which street are you on?").assertIsDisplayed()
         composeRule.onNodeWithText("Dizengoff").assertIsDisplayed()
@@ -725,7 +725,7 @@ class AppScreensTest {
     @Test
     fun `tapping a street to say you're on it plays its story`() {
         startWalk()
-        standOnDizengoff(seconds = 12)
+        standOnDizengoff(seconds = 2)
 
         composeRule.onNodeWithText("Dizengoff").performClick()
         composeRule.waitForIdle()
