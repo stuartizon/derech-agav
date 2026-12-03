@@ -4,7 +4,6 @@ import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
@@ -28,12 +27,11 @@ import com.derechagav.stories.PortraitPlaceholder
 import com.derechagav.ui.theme.Bougainvillea
 import com.derechagav.ui.theme.BrandFontFamily
 import com.derechagav.ui.theme.Ink
-import com.derechagav.ui.theme.InkMuted
 import com.derechagav.ui.theme.SandEdge
 
 /**
- * A street you might be on: who it's named after, the street's name in English and Hebrew, and a
- * play sign, as tapping it plays the story.
+ * A street you might be on: the portrait of who it's named after, the street's name, and a play
+ * sign, as tapping it plays the story.
  */
 @Composable
 fun StreetChoiceButton(choice: StreetChoice, onClick: () -> Unit) {
@@ -58,19 +56,14 @@ fun StreetChoiceButton(choice: StreetChoice, onClick: () -> Unit) {
                 fontSize = 15.sp,
                 modifier = Modifier.size(44.dp),
             )
-            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                Text(
-                    text = street.nameEn ?: street.name,
-                    fontFamily = BrandFontFamily,
-                    fontWeight = FontWeight.Bold,
-                    fontSize = 17.sp,
-                    color = Ink,
-                )
-                Text(text = choice.story.person, fontFamily = BrandFontFamily, fontSize = 13.sp, color = InkMuted)
-            }
-            if (street.nameEn != null) {
-                Text(text = street.name, fontFamily = BrandFontFamily, fontSize = 14.sp, color = InkMuted)
-            }
+            Text(
+                text = street.nameEn ?: street.name,
+                fontFamily = BrandFontFamily,
+                fontWeight = FontWeight.Bold,
+                fontSize = 17.sp,
+                color = Ink,
+                modifier = Modifier.weight(1f),
+            )
             Box(
                 contentAlignment = Alignment.Center,
                 modifier = Modifier
