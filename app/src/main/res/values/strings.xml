@@ -39,7 +39,8 @@
     <string name="walk_first_story_body">It starts as you walk onto a street with a story. Lock your phone and keep walking, and the stories play on.</string>
     <string name="walk_pick_title">Which street are you on?</string>
     <string name="walk_pick_body">Tap your street to begin its story, or start walking and we\'ll figure it out.</string>
-    <string name="walk_finding_street">Finding your street…</string>
+    <string name="walk_finding_street">Finding where you are. If you\'re outside, it only takes a moment.</string>
+    <string name="walk_off_street">You\'re not on a street yet. Walk onto one and it\'ll show here.</string>
     <string name="walk_end_title">End this walk?</string>
     <string name="walk_end_body">Stories will stop playing as you walk.</string>
     <string name="walk_keep_walking">Keep walking</string>

@@ -18,12 +18,17 @@ import com.derechagav.ui.theme.InkMuted
 
 /**
  * The full player when the walk can't tell which street you're on before its first story: the
- * streets you might be on, the likeliest first, to [onChoose] yours. Until the walk has found
- * you there are none, so the list says it's finding your street, and only the list changes as
- * they arrive.
+ * streets you might be on, the likeliest first, to [onChoose] yours. Until there are any, the same
+ * title stays and the text under it says why: the walk is still finding where you are, or it has
+ * found you [offStreet], away from any street.
  */
 @Composable
-fun StreetPicker(choices: List<StreetChoice>, onChoose: (StreetChoice) -> Unit, modifier: Modifier = Modifier) {
+fun StreetPicker(
+    choices: List<StreetChoice>,
+    offStreet: Boolean,
+    onChoose: (StreetChoice) -> Unit,
+    modifier: Modifier = Modifier,
+) {
     Column(
         verticalArrangement = Arrangement.spacedBy(10.dp),
         modifier = modifier
@@ -39,22 +44,19 @@ fun StreetPicker(choices: List<StreetChoice>, onChoose: (StreetChoice) -> Unit, 
             color = Ink,
         )
         Text(
-            text = stringResource(R.string.walk_pick_body),
+            text = stringResource(
+                when {
+                    choices.isNotEmpty() -> R.string.walk_pick_body
+                    offStreet -> R.string.walk_off_street
+                    else -> R.string.walk_finding_street
+                },
+            ),
             fontFamily = BrandFontFamily,
             fontSize = 15.sp,
             lineHeight = 22.sp,
             color = InkMuted,
             modifier = Modifier.padding(bottom = 8.dp),
         )
-        if (choices.isEmpty()) {
-            Text(
-                text = stringResource(R.string.walk_finding_street),
-                fontFamily = BrandFontFamily,
-                fontSize = 15.sp,
-                color = InkMuted,
-                modifier = Modifier.padding(start = 14.dp, top = 12.dp),
-            )
-        }
         choices.forEach { choice ->
             StreetChoiceButton(choice, onClick = { onChoose(choice) })
         }

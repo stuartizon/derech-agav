@@ -46,15 +46,16 @@ class Walk(
     /** How many whole minutes it's been since this walk started. */
     fun minutes(): Int = ((clock() - startedAt) / 60_000L).toInt()
 
-    /**
-     * Whether the walk is still finding where you are: it has had no fix near a street yet, so it
-     * has no streets to offer.
-     */
+    /** Whether the walk is still finding where you are: it has had no fix accurate enough to use. */
     var finding by mutableStateOf(false)
         private set
 
-    /** Whether it's not on a street. */
-    val offStreet: Boolean get() = false
+    /**
+     * Whether the walk has found you, but not near a street yet, so it has no streets to offer:
+     * in the middle of a park, say.
+     */
+    var offStreet by mutableStateOf(false)
+        private set
 
     private var streets: List<Street>? = null
     private var stories: Stories? = null
@@ -81,7 +82,8 @@ class Walk(
         val detector = detector ?: return
         val found = detector.update(fix)
         choices = choicesFrom(detector)
-        finding = detector.current == null && detector.nearby.isEmpty()
+        if (fix.accuracy == null || fix.accuracy <= StreetDetector.MAX_ACCURACY) finding = false
+        offStreet = !finding && detector.current == null && detector.nearby.isEmpty()
         if (found == null || found.name == street?.name) return
         street = found
         playback.onStreet(stories?.forStreet(found.name), found.nameEn ?: found.name)
@@ -120,6 +122,7 @@ class Walk(
         street = null
         choices = emptyList()
         finding = false
+        offStreet = false
         playback.stop()
     }
 }

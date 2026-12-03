@@ -84,8 +84,8 @@ fun FullPlayer(
             }
             if (nowPlaying != null) {
                 StoryDetails(nowPlaying, controls)
-            } else if (walk != null && (walk.finding || walk.choices.isNotEmpty())) {
-                StreetPicker(walk.choices, onChooseStreet, Modifier.padding(top = 28.dp))
+            } else if (walk != null && (walk.finding || walk.offStreet || walk.choices.isNotEmpty())) {
+                StreetPicker(walk.choices, walk.offStreet, onChooseStreet, Modifier.padding(top = 28.dp))
             } else {
                 WaitingForFirstStory(Modifier.padding(top = 96.dp))
             }
