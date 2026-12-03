@@ -186,20 +186,6 @@ class ScreenshotsTest {
     }
 
     @Test
-    fun `map during a walk, before the first story`() {
-        composeRule.setContent {
-            DerechAgavTheme {
-                MapScreen(
-                    map = standInMap,
-                    location = LocationPermission(granted = true) {},
-                    walk = WalkProgress(minutes = 0, storiesHeard = 0),
-                )
-            }
-        }
-        capture("map-walk-waiting")
-    }
-
-    @Test
     fun `full player during a walk`() {
         composeRule.setContent {
             DerechAgavTheme {

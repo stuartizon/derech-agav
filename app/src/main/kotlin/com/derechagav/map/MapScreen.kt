@@ -69,9 +69,9 @@ import kotlinx.coroutines.flow.first
  * Once [location] is allowed, a Start a walk button sits above the mini player and goes to
  * [onStartWalk]; until then the banner is the way to allow it. Once a [walk] starts, the full
  * player opens, with the walk at its top and End walk, going to [onEndWalk], at its bottom. A
- * street chosen there, when the walk can't tell which you're on, goes to [onChooseStreet]. The
- * mini player stays on the map for the whole walk, even before its first story, so the full
- * player and End walk are always a tap away. When the walk ends, the full player slides away.
+ * street chosen there, when the walk can't tell which you're on, goes to [onChooseStreet]. Until
+ * the walk's first story there's nothing to minimize to, so the full player stays open, and Back
+ * cancels the walk, as its Cancel button does. When the walk ends, the full player slides away.
  */
 @Composable
 fun MapScreen(
@@ -90,6 +90,7 @@ fun MapScreen(
     val sheet = rememberPlayerSheet()
     val walking = walk != null
     val hasPlayer = nowPlaying != null || walking
+    val starting = walking && nowPlaying == null
 
     // Opens the full player as a walk starts and slides it away as it ends, but not when the
     // screen is only being drawn again mid-walk, such as after a rotation.
@@ -112,7 +113,7 @@ fun MapScreen(
         }
     }
 
-    BackHandler(enabled = hasPlayer && sheet.isOpen) { sheet.minimize() }
+    BackHandler(enabled = hasPlayer && sheet.isOpen) { if (starting) onEndWalk() else sheet.minimize() }
     LaunchedEffect(Unit) {
         delay(MAP_CREDIT_SHOWN_MILLIS)
         creditShown = false
@@ -160,7 +161,7 @@ fun MapScreen(
                 )
             }
             // Hidden once the full player covers it, so there's only one of each button.
-            if (hasPlayer && sheet.fraction < 1f && !openingForWalk) {
+            if (nowPlaying != null && sheet.fraction < 1f && !openingForWalk) {
                 MiniPlayer(
                     nowPlaying = nowPlaying,
                     onPlayPause = controls.onPlayPause,
@@ -182,7 +183,7 @@ fun MapScreen(
                 modifier = Modifier
                     .offset { IntOffset(0, ((1f - sheet.fraction) * sheet.travel).roundToInt()) }
                     .clip(RoundedCornerShape(topStart = 24.dp, topEnd = 24.dp))
-                    .nestedScroll(sheet.pullDown),
+                    .then(if (starting) Modifier else Modifier.nestedScroll(sheet.pullDown)),
             )
         }
     }

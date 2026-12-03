@@ -576,8 +576,8 @@ class AppScreensTest {
         startWalk()
 
         composeRule.onNodeWithTag("full player").assertIsDisplayed()
-        composeRule.onNodeWithText("WALK IN PROGRESS").assertIsDisplayed()
-        composeRule.onNodeWithText("0 min, 0 streets").assertIsDisplayed()
+        composeRule.onNodeWithText("STARTING YOUR WALK").assertIsDisplayed()
+        composeRule.onAllNodesWithText("0 min, 0 streets").assertCountEquals(0)
         composeRule.onNodeWithText("Finding where you are. If you're outside, it only takes a moment.").assertIsDisplayed()
     }
 
@@ -608,6 +608,7 @@ class AppScreensTest {
     fun `during a walk, the map has no Start a walk or End walk button`() {
         shadowOf(app).grantPermissions(ACCESS_FINE_LOCATION, ACCESS_COARSE_LOCATION)
         startWalk()
+        longPressNearDizengoff()
 
         composeRule.onNodeWithContentDescription("Minimize").performClick()
         composeRule.waitForIdle()
@@ -618,23 +619,44 @@ class AppScreensTest {
     }
 
     @Test
-    fun `before the first story, the mini player shows the walk and opens the full player`() {
+    fun `before the first story, the full player can't be minimized`() {
         startWalk()
-        composeRule.onNodeWithContentDescription("Minimize").performClick()
-        composeRule.waitForIdle()
 
-        composeRule.onNodeWithText("Walk in progress").performClick()
+        composeRule.onAllNodesWithContentDescription("Minimize").assertCountEquals(0)
+        composeRule.onNodeWithTag("full player").performTouchInput { swipeDown() }
         composeRule.waitForIdle()
 
         composeRule.onNodeWithTag("full player").assertIsDisplayed()
-        composeRule.onNodeWithText("End walk").assertIsDisplayed()
+        composeRule.onAllNodesWithText("Walk in progress").assertCountEquals(0)
     }
 
     @Test
-    fun `End walk before any story ends the walk at once`() {
+    fun `once the first story starts, the full player says the walk is in progress and can be minimized`() {
         startWalk()
 
-        composeRule.onNodeWithText("End walk").performClick()
+        longPressNearDizengoff()
+
+        composeRule.onNodeWithText("WALK IN PROGRESS").assertIsDisplayed()
+        composeRule.onNodeWithText("End walk").assertIsDisplayed()
+        composeRule.onNodeWithContentDescription("Minimize").assertIsDisplayed()
+    }
+
+    @Test
+    fun `Back before the first story cancels the walk`() {
+        startWalk()
+
+        activity.onBackPressedDispatcher.onBackPressed()
+        composeRule.waitForIdle()
+
+        assertEquals(WalkService.ACTION_END, walkServiceAction())
+    }
+
+    @Test
+    fun `Cancel before any story ends the walk at once`() {
+        startWalk()
+
+        composeRule.onAllNodesWithText("End walk").assertCountEquals(0)
+        composeRule.onNodeWithText("Cancel").performClick()
         composeRule.waitForIdle()
 
         composeRule.onAllNodesWithText("End this walk?").assertCountEquals(0)

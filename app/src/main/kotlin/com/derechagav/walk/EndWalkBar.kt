@@ -14,10 +14,10 @@ import com.derechagav.ui.theme.Sand
 
 /**
  * End walk, floating at the bottom of the player, with the page fading out behind it so the
- * button stands clear of the text going under it.
+ * button stands clear of the text going under it. It's Cancel while the walk is [starting].
  */
 @Composable
-fun EndWalkBar(onEndWalk: () -> Unit, modifier: Modifier = Modifier) {
+fun EndWalkBar(onEndWalk: () -> Unit, starting: Boolean, modifier: Modifier = Modifier) {
     Box(
         contentAlignment = Alignment.Center,
         modifier = modifier
@@ -26,6 +26,6 @@ fun EndWalkBar(onEndWalk: () -> Unit, modifier: Modifier = Modifier) {
             .navigationBarsPadding()
             .padding(top = 40.dp, bottom = 18.dp),
     ) {
-        EndWalkButton(onClick = onEndWalk)
+        EndWalkButton(onClick = onEndWalk, starting = starting)
     }
 }

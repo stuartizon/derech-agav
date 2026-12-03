@@ -24,19 +24,14 @@ import com.derechagav.R
 import com.derechagav.ui.theme.BrandFontFamily
 import com.derechagav.ui.theme.Sea
 import com.derechagav.ui.theme.SeaMist
-import com.derechagav.walk.WalkerTile
 
 /**
  * A slim player floating over the map, as in a music app: the person's portrait, their name and
  * the street, a play/pause button and a thin progress line underneath. Once the story has
  * finished, the button plays it again. Tapping anywhere else opens the full player.
- *
- * During a walk, before its first story, there's nothing [nowPlaying]: it says the walk is in
- * progress, with a walker in place of the portrait, and no button or progress line. So there's
- * always a way back to the full player, and its End walk, during a walk.
  */
 @Composable
-fun MiniPlayer(nowPlaying: NowPlaying?, onPlayPause: () -> Unit, onOpen: () -> Unit, modifier: Modifier = Modifier) {
+fun MiniPlayer(nowPlaying: NowPlaying, onPlayPause: () -> Unit, onOpen: () -> Unit, modifier: Modifier = Modifier) {
     Surface(
         color = Sea,
         contentColor = Color.White,
@@ -49,20 +44,16 @@ fun MiniPlayer(nowPlaying: NowPlaying?, onPlayPause: () -> Unit, onOpen: () -> U
                 verticalAlignment = Alignment.CenterVertically,
                 modifier = Modifier.padding(start = 8.dp, top = 8.dp, end = 6.dp, bottom = 8.dp),
             ) {
-                if (nowPlaying != null) {
-                    PortraitPlaceholder(
-                        person = nowPlaying.story.person,
-                        shape = RoundedCornerShape(10.dp),
-                        fontSize = 18.sp,
-                        modifier = Modifier.size(48.dp),
-                    )
-                } else {
-                    WalkerTile()
-                }
+                PortraitPlaceholder(
+                    person = nowPlaying.story.person,
+                    shape = RoundedCornerShape(10.dp),
+                    fontSize = 18.sp,
+                    modifier = Modifier.size(48.dp),
+                )
                 Spacer(Modifier.width(12.dp))
                 Column(Modifier.weight(1f)) {
                     Text(
-                        text = nowPlaying?.story?.person ?: stringResource(R.string.walk_in_progress),
+                        text = nowPlaying.story.person,
                         fontFamily = BrandFontFamily,
                         fontWeight = FontWeight.Bold,
                         fontSize = 15.sp,
@@ -72,7 +63,7 @@ fun MiniPlayer(nowPlaying: NowPlaying?, onPlayPause: () -> Unit, onOpen: () -> U
                         overflow = TextOverflow.Ellipsis,
                     )
                     Text(
-                        text = nowPlaying?.street ?: stringResource(R.string.walk_first_story_title),
+                        text = nowPlaying.street,
                         fontFamily = BrandFontFamily,
                         fontSize = 13.sp,
                         lineHeight = 17.sp,
@@ -81,9 +72,9 @@ fun MiniPlayer(nowPlaying: NowPlaying?, onPlayPause: () -> Unit, onOpen: () -> U
                         overflow = TextOverflow.Ellipsis,
                     )
                 }
-                if (nowPlaying != null) MiniPlayPauseButton(nowPlaying, onPlayPause)
+                MiniPlayPauseButton(nowPlaying, onPlayPause)
             }
-            if (nowPlaying != null) MiniProgressLine(nowPlaying)
+            MiniProgressLine(nowPlaying)
         }
     }
 }
