@@ -17,6 +17,11 @@ import com.derechagav.streets.StreetDetector
  * A walk. While one is [inProgress], each street you walk onto plays its story through
  * [playback], following the rules of [Playback]. Outside a walk nothing plays by itself.
  *
+ * A story plays only once the [StreetDetector] is sure of your street, as playing one unlocks its
+ * street. Starting mid-block, that's within seconds. At a corner it can take much longer, so if
+ * it still isn't sure [CHOICE_DELAY_MILLIS] after the first fix near a street, the walk offers the
+ * streets you might be on as [choices], until you [choose] one or it becomes sure.
+ *
  * The [WalkService] runs it, feeding it the phone's GPS, so it carries on with the screen off.
  * The app's screens share the same one, to show what's playing and to start and end walks. It
  * loads the street shapes and the stories with [loadStreets] and [loadStories] the first time a
@@ -62,26 +67,64 @@ class Walk(
 
     /** Takes the phone's next GPS fix, and plays the story of a street once you're on it. */
     fun onFix(fix: Fix) {
-        val found = detector?.update(fix) ?: return
-        if (found.name == street?.name) return
+        val detector = detector ?: return
+        val found = detector.update(fix)
+        choices = choicesFrom(detector)
+        if (found == null || found.name == street?.name) return
         street = found
         playback.onStreet(stories?.forStreet(found.name), found.nameEn ?: found.name)
     }
 
-    /** The streets to choose from. */
-    val choices: List<StreetChoice> = emptyList()
+    /**
+     * The streets with a story you might be on, the likeliest first, while the walk can't tell
+     * which before its first story. Otherwise empty.
+     */
+    var choices: List<StreetChoice> by mutableStateOf(emptyList())
+        private set
 
-    /** Plays the story of the street in [choice]. */
-    fun choose(choice: StreetChoice) {}
+    private var firstFixNearStreetAt: Long? = null
+
+    /** Plays the story of the street in [choice], as you've said you're on it. */
+    fun choose(choice: StreetChoice) {
+        choices = emptyList()
+        street = choice.street
+        playback.play(choice.story, choice.street.nameEn ?: choice.street.name)
+    }
+
+    /**
+     * The streets to offer from those nearby, keeping the order of those already offered while
+     * they're the same streets, so they don't move under your finger as the scores change.
+     */
+    private fun choicesFrom(detector: StreetDetector): List<StreetChoice> {
+        if (detector.current != null || storiesHeard > 0 || detector.nearby.isEmpty()) return emptyList()
+        val since = firstFixNearStreetAt ?: clock().also { firstFixNearStreetAt = it }
+        if (clock() - since < CHOICE_DELAY_MILLIS) return emptyList()
+        val nearby = detector.nearby.mapNotNull { street ->
+            stories?.forStreet(street.name)?.let { StreetChoice(street, it) }
+        }.take(MAX_CHOICES)
+        return if (nearby.toSet() == choices.toSet()) choices else nearby
+    }
 
     /** Ends the walk, stopping the story and emptying the player, as the walk is over. */
     fun end() {
         inProgress = false
         detector = null
         street = null
+        choices = emptyList()
+        firstFixNearStreetAt = null
         playback.stop()
     }
 }
+
+/**
+ * How long, in milliseconds, the walk waits to be sure of your street before offering choices.
+ * Replaying the recorded walks from each point, a start mid-block is sure in about 7 seconds, so
+ * this offers choices at corners without flashing them up on most starts.
+ */
+const val CHOICE_DELAY_MILLIS = 10_000L
+
+/** The most streets offered to choose from. */
+private const val MAX_CHOICES = 3
 
 /** The app's [Walk]. */
 @Composable

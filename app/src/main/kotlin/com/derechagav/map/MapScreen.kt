@@ -48,6 +48,7 @@ import com.derechagav.stories.rememberPlayerSheet
 import com.derechagav.ui.theme.Sea
 import com.derechagav.ui.theme.SeaMist
 import com.derechagav.walk.StartWalkButton
+import com.derechagav.walk.StreetChoice
 import com.derechagav.walk.WalkProgress
 import kotlin.math.roundToInt
 import kotlinx.coroutines.delay
@@ -67,7 +68,8 @@ import kotlinx.coroutines.flow.first
  *
  * Once [location] is allowed, a Start a walk button sits above the mini player and goes to
  * [onStartWalk]; until then the banner is the way to allow it. Once a [walk] starts, the full
- * player opens, with the walk at its top and End walk, going to [onEndWalk], at its bottom. The
+ * player opens, with the walk at its top and End walk, going to [onEndWalk], at its bottom. A
+ * street chosen there, when the walk can't tell which you're on, goes to [onChooseStreet]. The
  * mini player stays on the map for the whole walk, even before its first story, so the full
  * player and End walk are always a tap away. When the walk ends, the full player slides away.
  */
@@ -82,6 +84,7 @@ fun MapScreen(
     walk: WalkProgress? = null,
     onStartWalk: () -> Unit = {},
     onEndWalk: () -> Unit = {},
+    onChooseStreet: (StreetChoice) -> Unit = {},
 ) {
     var creditShown by rememberSaveable { mutableStateOf(true) }
     val sheet = rememberPlayerSheet()
@@ -175,6 +178,7 @@ fun MapScreen(
                 onMinimize = sheet::minimize,
                 walk = walk,
                 onEndWalk = onEndWalk,
+                onChooseStreet = onChooseStreet,
                 modifier = Modifier
                     .offset { IntOffset(0, ((1f - sheet.fraction) * sheet.travel).roundToInt()) }
                     .clip(RoundedCornerShape(topStart = 24.dp, topEnd = 24.dp))

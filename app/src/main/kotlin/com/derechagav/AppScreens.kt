@@ -84,6 +84,7 @@ fun AppScreens(
                 walk = rememberWalkProgress(theWalk),
                 onStartWalk = startWalk,
                 onEndWalk = { WalkService.end(context) },
+                onChooseStreet = theWalk::choose,
             )
         } else {
             OnboardingScreen(onGetStarted = { showMap = true })

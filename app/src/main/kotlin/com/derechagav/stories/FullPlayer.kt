@@ -25,6 +25,8 @@ import androidx.compose.ui.unit.dp
 import com.derechagav.ui.theme.Sand
 import com.derechagav.ui.theme.SandEdge
 import com.derechagav.walk.EndWalkBar
+import com.derechagav.walk.StreetChoice
+import com.derechagav.walk.StreetPicker
 import com.derechagav.walk.EndWalkDialog
 import com.derechagav.walk.WaitingForFirstStory
 import com.derechagav.walk.WalkHeader
@@ -38,7 +40,8 @@ import com.derechagav.walk.WalkProgress
  *
  * During a [walk], the top says how the walk is going, and an End walk button floats at the
  * bottom, over the story's text, which can scroll clear of it. Before the walk's first story
- * there's nothing [nowPlaying], so it says the story is on its way. Ending a walk with a story
+ * there's nothing [nowPlaying], so it says the story is on its way, or, when the walk can't tell
+ * which street you're on, asks, to [onChooseStreet]. Ending a walk with a story
  * heard asks first, as it can't be undone; with none heard, there's nothing to lose, so End walk
  * [onEndWalk]s at once.
  */
@@ -50,6 +53,7 @@ fun FullPlayer(
     modifier: Modifier = Modifier,
     walk: WalkProgress? = null,
     onEndWalk: () -> Unit = {},
+    onChooseStreet: (StreetChoice) -> Unit = {},
 ) {
     var confirmingEnd by rememberSaveable { mutableStateOf(false) }
     Box(
@@ -79,6 +83,8 @@ fun FullPlayer(
             }
             if (nowPlaying != null) {
                 StoryDetails(nowPlaying, controls)
+            } else if (walk != null && walk.choices.isNotEmpty()) {
+                StreetPicker(walk.choices, onChooseStreet, Modifier.padding(top = 28.dp))
             } else {
                 WaitingForFirstStory(Modifier.padding(top = 96.dp))
             }
