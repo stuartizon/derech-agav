@@ -1,6 +1,7 @@
 package com.derechagav.stories
 
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import kotlin.math.roundToInt
@@ -65,6 +66,10 @@ class Playback(private val narrator: Narrator) {
     var nowPlaying: NowPlaying? by mutableStateOf(null)
         private set
 
+    /** How many stories have started since it was made, counting each time one starts. */
+    var storiesStarted by mutableIntStateOf(0)
+        private set
+
     private val played = mutableSetOf<String>()
     private var next: NowPlaying? = null
     private var position = 0
@@ -111,6 +116,14 @@ class Playback(private val narrator: Narrator) {
         nowPlaying = current.copy(playing = false)
     }
 
+    /** Stops the story and empties the player, forgetting any story waiting to play after it. */
+    fun stop() {
+        next = null
+        if (nowPlaying?.playing == true) narrator.stop()
+        nowPlaying = null
+        position = 0
+    }
+
     /** Goes back about 10 seconds, to the start of a word. */
     fun skipBack() = skipTo { it - (SKIP_SECONDS * CHARACTERS_PER_SECOND).toInt() }
 
@@ -139,6 +152,7 @@ class Playback(private val narrator: Narrator) {
 
     private fun start(story: Story, street: String) {
         played += story.entry
+        storiesStarted++
         position = 0
         nowPlaying = NowPlaying(story, street, playing = true, progress = 0f)
         speak(story, street, from = 0)

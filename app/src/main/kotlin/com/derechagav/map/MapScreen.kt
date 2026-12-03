@@ -21,11 +21,13 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -50,9 +52,10 @@ import com.derechagav.ui.theme.Ink
 import com.derechagav.ui.theme.Sand
 import com.derechagav.ui.theme.Sea
 import com.derechagav.ui.theme.SeaMist
-import com.derechagav.walk.EndWalkButton
 import com.derechagav.walk.StartWalkButton
+import com.derechagav.walk.WalkProgress
 import kotlin.math.roundToInt
+import kotlinx.coroutines.flow.first
 
 /**
  * The home screen: the map of Tel Aviv. OpenStreetMap's credit sits behind a small info button
@@ -67,8 +70,10 @@ import kotlin.math.roundToInt
  * [onMapLongPress].
  *
  * Once [location] is allowed, a Start a walk button sits above the mini player and goes to
- * [onStartWalk]; until then the banner is the way to allow it. While [walking], it's an End walk
- * button instead, going to [onEndWalk], so a walk can always be ended.
+ * [onStartWalk]; until then the banner is the way to allow it. Once a [walk] starts, the full
+ * player opens, with the walk at its top and End walk, going to [onEndWalk], at its bottom. The
+ * mini player stays on the map for the whole walk, even before its first story, so the full
+ * player and End walk are always a tap away. When the walk ends, the full player slides away.
  */
 @Composable
 fun MapScreen(
@@ -79,14 +84,37 @@ fun MapScreen(
     onMapLongPress: MapLongPress = { _, _ -> false },
     nowPlaying: NowPlaying? = null,
     controls: PlayerControls = PlayerControls(),
-    walking: Boolean = false,
+    walk: WalkProgress? = null,
     onStartWalk: () -> Unit = {},
     onEndWalk: () -> Unit = {},
 ) {
     var showCredits by rememberSaveable { mutableStateOf(false) }
     val sheet = rememberPlayerSheet()
+    val walking = walk != null
+    val hasPlayer = nowPlaying != null || walking
 
-    BackHandler(enabled = nowPlaying != null && sheet.isOpen) { sheet.minimize() }
+    // Opens the full player as a walk starts and slides it away as it ends, but not when the
+    // screen is only being drawn again mid-walk, such as after a rotation.
+    // The mini player stays hidden while it slides up, so it shows only once minimized.
+    var wasWalking by rememberSaveable { mutableStateOf(walking) }
+    var openingForWalk by remember { mutableStateOf(false) }
+    LaunchedEffect(walking) {
+        if (walking == wasWalking) return@LaunchedEffect
+        wasWalking = walking
+        if (walking) {
+            openingForWalk = true
+            try {
+                sheet.open()
+                snapshotFlow { sheet.fraction >= 1f || !sheet.isOpen }.first { it }
+            } finally {
+                openingForWalk = false
+            }
+        } else {
+            sheet.minimize()
+        }
+    }
+
+    BackHandler(enabled = hasPlayer && sheet.isOpen) { sheet.minimize() }
 
     Box(modifier.fillMaxSize().onSizeChanged { sheet.travel = it.height.toFloat().coerceAtLeast(1f) }) {
         map(Modifier.fillMaxSize(), location.granted, onMapLongPress)
@@ -116,16 +144,16 @@ fun MapScreen(
                 .navigationBarsPadding(),
         ) {
             Credits(showCredits, onToggle = { showCredits = !showCredits })
-            val walkButtonModifier = Modifier
-                .align(Alignment.CenterHorizontally)
-                .padding(bottom = if (nowPlaying != null) 12.dp else 28.dp)
-            if (walking) {
-                EndWalkButton(onClick = onEndWalk, modifier = walkButtonModifier)
-            } else if (location.granted) {
-                StartWalkButton(onClick = onStartWalk, modifier = walkButtonModifier)
+            if (!walking && location.granted) {
+                StartWalkButton(
+                    onClick = onStartWalk,
+                    modifier = Modifier
+                        .align(Alignment.CenterHorizontally)
+                        .padding(bottom = if (nowPlaying != null) 12.dp else 28.dp),
+                )
             }
             // Hidden once the full player covers it, so there's only one of each button.
-            if (nowPlaying != null && sheet.fraction < 1f) {
+            if (hasPlayer && sheet.fraction < 1f && !openingForWalk) {
                 MiniPlayer(
                     nowPlaying = nowPlaying,
                     onPlayPause = controls.onPlayPause,
@@ -134,13 +162,15 @@ fun MapScreen(
                 )
             }
         }
-        if (nowPlaying != null && sheet.fraction > 0f) {
+        if (hasPlayer && sheet.fraction > 0f) {
             // A panel that slides up from the bottom of the screen, over the mini player. Its
             // rounded top corners show while it slides, and sit under the phone's own when open.
             FullPlayer(
                 nowPlaying = nowPlaying,
                 controls = controls,
                 onMinimize = sheet::minimize,
+                walk = walk,
+                onEndWalk = onEndWalk,
                 modifier = Modifier
                     .offset { IntOffset(0, ((1f - sheet.fraction) * sheet.travel).roundToInt()) }
                     .clip(RoundedCornerShape(topStart = 24.dp, topEnd = 24.dp))

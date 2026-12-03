@@ -25,6 +25,7 @@ import com.derechagav.ui.theme.DerechAgavTheme
 import com.derechagav.walk.Walk
 import com.derechagav.walk.WalkService
 import com.derechagav.walk.rememberStartWalk
+import com.derechagav.walk.rememberWalkProgress
 import com.derechagav.walk.rememberWalk
 
 /**
@@ -33,8 +34,8 @@ import com.derechagav.walk.rememberWalk
  * them when enabled, [stories] loads the stories, and [walk] is the walk, which plays them, so
  * tests can swap in stand-ins for each.
  *
- * Start a walk on the map starts the walk service, and during a walk each street's story plays
- * as you walk onto it, with the phone locked too. Outside a walk nothing plays by itself.
+ * Start a walk on the map starts the walk service and opens the full player, and during a walk
+ * each street's story plays as you walk onto it, with the phone locked too. Outside a walk nothing plays by itself.
  * Long-pressing a street on the map plays its story at once, for the streets [canPlayFromMap]
  * allows. For now that's every street; later it may be only the streets you've walked. Leaving
  * the app outside a walk pauses the story.
@@ -87,7 +88,7 @@ fun AppScreens(
                         onSkipForward = playback::skipForward,
                     )
                 },
-                walking = theWalk.inProgress,
+                walk = rememberWalkProgress(theWalk),
                 onStartWalk = startWalk,
                 onEndWalk = { WalkService.end(context) },
             )

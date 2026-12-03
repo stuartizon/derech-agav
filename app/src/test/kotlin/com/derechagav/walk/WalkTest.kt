@@ -45,10 +45,14 @@ class WalkTest {
         ]}""",
     )
 
+    /** The time now, for a stand-in clock, in milliseconds. */
+    private var now = 1_000_000L
+
     private val walk = Walk(
         playback = Playback(narrator),
         loadStreets = { TestWalks.streetsAroundFirstWalk() },
         loadStories = { stories },
+        clock = { now },
     )
 
     /** The first walk's fixes along Nordau, then down Dizengoff. */
@@ -82,7 +86,7 @@ class WalkTest {
     }
 
     @Test
-    fun `ending it pauses the story and plays nothing more`() {
+    fun `ending it stops the story, clears the player and plays nothing more`() {
         runBlocking { walk.start() }
         fixes.take(60).forEach(walk::onFix)
 
@@ -91,7 +95,41 @@ class WalkTest {
 
         assertFalse(walk.inProgress)
         assertTrue(stopped)
-        assertEquals(false, walk.playback.nowPlaying?.playing)
+        assertEquals(null, walk.playback.nowPlaying)
         assertEquals(listOf("A Zionist leader."), spoken)
+    }
+
+    @Test
+    fun `counts the whole minutes since it started`() {
+        runBlocking { walk.start() }
+
+        now += 12 * 60_000L + 59_000L
+
+        assertEquals(12, walk.minutes())
+    }
+
+    @Test
+    fun `counts the stories heard on this walk only`() {
+        walk.playback.play(stories.forStreet("דיזנגוף")!!, "Dizengoff")
+        walk.playback.skipForward()
+        runBlocking { walk.start() }
+        assertEquals(0, walk.storiesHeard)
+
+        fixes.forEach(walk::onFix)
+
+        assertEquals(1, walk.storiesHeard)
+    }
+
+    @Test
+    fun `a new walk counts from nothing again`() {
+        runBlocking { walk.start() }
+        fixes.forEach(walk::onFix)
+        walk.end()
+        now += 30 * 60_000L
+
+        runBlocking { walk.start() }
+
+        assertEquals(0, walk.storiesHeard)
+        assertEquals(0, walk.minutes())
     }
 }
