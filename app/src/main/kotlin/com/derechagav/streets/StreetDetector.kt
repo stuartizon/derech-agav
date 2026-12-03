@@ -25,6 +25,9 @@ class StreetDetector(private val streets: List<Street>) {
     var current: Street? = null
         private set
 
+    /** The streets near the last fix, the likeliest first. */
+    val nearby: List<Street> = emptyList()
+
     private val projection = Projection(streets.firstOrNull()?.lines?.firstOrNull()?.firstOrNull())
     private val index = SegmentIndex(streets, projection)
 

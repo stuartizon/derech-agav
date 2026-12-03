@@ -6,7 +6,7 @@ import androidx.compose.runtime.produceState
 import kotlinx.coroutines.delay
 
 /** How a walk in progress is going: the whole [minutes] since it started and the [storiesHeard]. */
-data class WalkProgress(val minutes: Int, val storiesHeard: Int)
+data class WalkProgress(val minutes: Int, val storiesHeard: Int, val choices: List<StreetChoice> = emptyList())
 
 /**
  * How [walk] is going, counting up the minutes as they pass, or null when no walk is in

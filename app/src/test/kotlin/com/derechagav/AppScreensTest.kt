@@ -36,6 +36,7 @@ import android.Manifest.permission.POST_NOTIFICATIONS
 import com.derechagav.stories.Narrator
 import com.derechagav.stories.Playback
 import com.derechagav.stories.Stories
+import com.derechagav.streets.Fix
 import com.derechagav.streets.LatLon
 import com.derechagav.streets.Street
 import com.derechagav.walk.Walk
@@ -106,11 +107,15 @@ class AppScreensTest {
         override fun stop() {}
     }
 
+    /** The time now, for a stand-in clock, in milliseconds. */
+    private var now = 1_000_000L
+
     /** The walk, with the stand-ins. */
     private val walk = Walk(
         playback = Playback(standInNarrator),
         loadStreets = { listOf(dizengoff, noStory) },
         loadStories = { standInStories },
+        clock = { now },
     )
 
     private val activity get() = composeRule.activity
@@ -695,6 +700,39 @@ class AppScreensTest {
 
         composeRule.onAllNodesWithTag("full player").assertCountEquals(0)
         composeRule.onAllNodesWithText("Walk in progress").assertCountEquals(0)
+    }
+
+    /** Stands still on Dizengoff, beside the street with no story, for [seconds]. */
+    private fun standOnDizengoff(seconds: Int) {
+        repeat(seconds) {
+            walk.onFix(Fix(32.0785, 34.7742, accuracy = 5f, speed = 0f, bearing = null))
+            now += 1_000L
+        }
+        composeRule.waitForIdle()
+    }
+
+    @Test
+    fun `when the walk can't tell which street you're on, the full player asks`() {
+        startWalk()
+
+        standOnDizengoff(seconds = 12)
+
+        composeRule.onNodeWithText("Which street are you on?").assertIsDisplayed()
+        composeRule.onNodeWithText("Dizengoff").assertIsDisplayed()
+        composeRule.onAllNodesWithText("Your first story is on its way").assertCountEquals(0)
+    }
+
+    @Test
+    fun `tapping a street to say you're on it plays its story`() {
+        startWalk()
+        standOnDizengoff(seconds = 12)
+
+        composeRule.onNodeWithText("Dizengoff").performClick()
+        composeRule.waitForIdle()
+
+        assertEquals(listOf("You're on Dizengoff, named after Meir Dizengoff. The first mayor."), spoken)
+        composeRule.onAllNodesWithText("Which street are you on?").assertCountEquals(0)
+        composeRule.onNodeWithText("The first mayor.").assertExists()
     }
 
     @Test

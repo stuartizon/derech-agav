@@ -85,6 +85,34 @@ class StreetDetectorTest {
         assertEquals(main, streets.last())
     }
 
+    @Test
+    fun `knows no streets nearby before the first fix`() {
+        assertEquals(emptyList<Street>(), detector.nearby)
+    }
+
+    @Test
+    fun `mid-block, the only street nearby is the one you're on`() {
+        walkEast(from = -200, to = -190, y = 3.0)
+
+        assertEquals(listOf(main), detector.nearby)
+    }
+
+    @Test
+    fun `at a junction, the streets nearby are both, the likeliest first`() {
+        walkEast(from = -30, to = -5, y = 3.0)
+
+        assertEquals(listOf(main, cross), detector.nearby)
+    }
+
+    @Test
+    fun `a fix with poor accuracy keeps the streets nearby as they were`() {
+        walkEast(from = -30, to = -5, y = 3.0)
+
+        detector.update(fix(x = -200.0, y = 3.0, bearing = 90f, accuracy = 40f))
+
+        assertEquals(listOf(main, cross), detector.nearby)
+    }
+
     private fun walkEast(from: Int, to: Int, y: Double, accuracy: Float = 5f) =
         (from..to).map { x -> detector.update(fix(x.toDouble(), y, bearing = 90f, accuracy = accuracy)) }
 

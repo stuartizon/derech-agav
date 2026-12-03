@@ -68,6 +68,12 @@ class Walk(
         playback.onStreet(stories?.forStreet(found.name), found.nameEn ?: found.name)
     }
 
+    /** The streets to choose from. */
+    val choices: List<StreetChoice> = emptyList()
+
+    /** Plays the story of the street in [choice]. */
+    fun choose(choice: StreetChoice) {}
+
     /** Ends the walk, stopping the story and emptying the player, as the walk is over. */
     fun end() {
         inProgress = false
