@@ -33,9 +33,11 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.input.pointer.PointerEventPass
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.layout.layout
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
 import com.derechagav.R
@@ -151,15 +153,24 @@ fun MapScreen(
                 .fillMaxWidth()
                 .navigationBarsPadding(),
         ) {
-            if (!walking && location.granted) {
-                StartWalkButton(onClick = onStartWalk, modifier = Modifier.align(Alignment.CenterHorizontally))
-            }
+            // Only there for a few seconds, so it floats just above whatever is at the bottom
+            // of the screen rather than moving anything.
             MapCredit(
                 shown = creditShown,
                 modifier = Modifier
                     .align(Alignment.Start)
-                    .padding(start = 12.dp, top = 8.dp, bottom = 8.dp),
+                    .padding(start = 12.dp)
+                    .floatAbove(gap = 8.dp),
             )
+            if (!walking && location.granted) {
+                // Material's 16 dp margin for a floating action button.
+                StartWalkButton(
+                    onClick = onStartWalk,
+                    modifier = Modifier
+                        .align(Alignment.CenterHorizontally)
+                        .padding(bottom = if (nowPlaying != null) 12.dp else 16.dp),
+                )
+            }
             // Hidden once the full player covers it, so there's only one of each button.
             if (hasPlayer && sheet.fraction < 1f && !openingForWalk) {
                 MiniPlayer(
@@ -186,6 +197,12 @@ fun MapScreen(
             )
         }
     }
+}
+
+/** Takes no height, and draws just above where it's placed, [gap] above. */
+private fun Modifier.floatAbove(gap: Dp) = layout { measurable, constraints ->
+    val placeable = measurable.measure(constraints)
+    layout(placeable.width, 0) { placeable.place(0, -placeable.height - gap.roundToPx()) }
 }
 
 /** Calls [onTouch] whenever anything on the screen is touched, without taking the touch. */
