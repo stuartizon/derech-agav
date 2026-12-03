@@ -198,14 +198,28 @@ class AppScreensTest {
     }
 
     @Test
-    fun `the map credits OpenStreetMap behind an info button`() {
+    fun `the map credits OpenStreetMap when it opens, then the credit fades`() {
         composeRule.setContent { AppScreens(map = standInMap, streets = { null }, currentStreet = standInStreet) }
         composeRule.onNodeWithText("Get started").performClick()
-        composeRule.onAllNodesWithText("© OpenStreetMap contributors").assertCountEquals(0)
-
-        composeRule.onNodeWithContentDescription("Map credits").performClick()
 
         composeRule.onNodeWithText("© OpenStreetMap contributors").assertIsDisplayed()
+        composeRule.onAllNodesWithContentDescription("Map credits").assertCountEquals(0)
+
+        composeRule.mainClock.advanceTimeBy(6_000)
+
+        composeRule.onAllNodesWithText("© OpenStreetMap contributors").assertCountEquals(0)
+    }
+
+    @Test
+    fun `touching the map fades the OpenStreetMap credit at once`() {
+        composeRule.setContent { AppScreens(map = standInMap, streets = { null }, currentStreet = standInStreet) }
+        composeRule.onNodeWithText("Get started").performClick()
+        composeRule.onNodeWithText("© OpenStreetMap contributors").assertIsDisplayed()
+
+        composeRule.onNodeWithTag("map").performTouchInput { down(center); up() }
+        composeRule.mainClock.advanceTimeBy(1_000)
+
+        composeRule.onAllNodesWithText("© OpenStreetMap contributors").assertCountEquals(0)
     }
 
     @Test
