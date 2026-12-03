@@ -105,8 +105,20 @@ class WalkTest {
     }
 
     @Test
-    fun `counts the whole minutes since it started`() {
+    fun `counts no minutes before the first story`() {
         runBlocking { walk.start() }
+
+        now += 5 * 60_000L
+
+        assertEquals(0, walk.minutes())
+    }
+
+    @Test
+    fun `counts the whole minutes since the first story started`() {
+        runBlocking { walk.start() }
+        now += 5 * 60_000L
+        walkFixes(1000, 1012)
+        walk.choose(walk.choices.first())
 
         now += 12 * 60_000L + 59_000L
 

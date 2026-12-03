@@ -3,6 +3,7 @@ package com.derechagav.walk
 import android.Manifest.permission.ACCESS_FINE_LOCATION
 import android.content.ComponentName
 import android.content.Context
+import android.app.NotificationManager
 import android.content.pm.ServiceInfo
 import android.location.Location
 import android.location.LocationManager
@@ -112,14 +113,25 @@ class WalkServiceTest {
     }
 
     @Test
-    fun `starting a walk shows a Walk in progress notification with an End walk button`() {
+    fun `starting a walk shows a Starting your walk notification with a Cancel button`() {
         startWalk()
 
         val notification = shadowOf(service.get()).lastForegroundNotification
         assertNotNull(notification)
+        assertEquals("Starting your walk", shadowOf(notification).contentTitle)
+        assertEquals("Cancel", notification.actions.single().title)
+        assertTrue(walk.inProgress)
+    }
+
+    @Test
+    fun `once the first story starts, the notification says Walk in progress with End walk`() {
+        startWalk()
+
+        walkAlong(alongNordau)
+
+        val notification = shadowOf(app.getSystemService(NotificationManager::class.java)).allNotifications.last()
         assertEquals("Walk in progress", shadowOf(notification).contentTitle)
         assertEquals("End walk", notification.actions.single().title)
-        assertTrue(walk.inProgress)
     }
 
     @Test
