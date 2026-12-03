@@ -726,7 +726,7 @@ class AppScreensTest {
     }
 
     @Test
-    fun `once the walk ends, the player goes back to the map`() {
+    fun `once the walk ends, the player goes, leaving the map`() {
         startWalk()
         longPressNearDizengoff()
 
@@ -734,8 +734,7 @@ class AppScreensTest {
         composeRule.waitForIdle()
 
         composeRule.onAllNodesWithTag("full player").assertCountEquals(0)
-        composeRule.onAllNodesWithText("WALK IN PROGRESS").assertCountEquals(0)
-        composeRule.onNodeWithText("Meir Dizengoff").assertIsDisplayed()
+        composeRule.onAllNodesWithText("Meir Dizengoff").assertCountEquals(0)
     }
 
     @Test

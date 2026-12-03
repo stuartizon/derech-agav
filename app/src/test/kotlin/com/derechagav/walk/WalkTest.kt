@@ -86,7 +86,7 @@ class WalkTest {
     }
 
     @Test
-    fun `ending it pauses the story and plays nothing more`() {
+    fun `ending it stops the story, clears the player and plays nothing more`() {
         runBlocking { walk.start() }
         fixes.take(60).forEach(walk::onFix)
 
@@ -95,7 +95,7 @@ class WalkTest {
 
         assertFalse(walk.inProgress)
         assertTrue(stopped)
-        assertEquals(false, walk.playback.nowPlaying?.playing)
+        assertEquals(null, walk.playback.nowPlaying)
         assertEquals(listOf("A Zionist leader."), spoken)
     }
 
