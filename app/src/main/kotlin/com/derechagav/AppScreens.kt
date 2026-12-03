@@ -19,7 +19,6 @@ import com.derechagav.stories.Stories
 import com.derechagav.stories.rememberStories
 import com.derechagav.streets.NearestStreet
 import com.derechagav.streets.Street
-import com.derechagav.streets.rememberCurrentStreet
 import com.derechagav.streets.rememberStreetShapes
 import com.derechagav.ui.theme.DerechAgavTheme
 import com.derechagav.walk.Walk
@@ -30,9 +29,8 @@ import com.derechagav.walk.rememberWalk
 
 /**
  * The app's screens. [map] draws the map itself, showing where the user is when asked to,
- * [streets] loads the street shapes, [currentStreet] works out which street the user is on among
- * them when enabled, [stories] loads the stories, and [walk] is the walk, which plays them, so
- * tests can swap in stand-ins for each.
+ * [streets] loads the street shapes, for long-pressing a street on the map, [stories] loads the
+ * stories, and [walk] is the walk, which plays them, so tests can swap in stand-ins for each.
  *
  * Start a walk on the map starts the walk service and opens the full player, and during a walk
  * each street's story plays as you walk onto it, with the phone locked too. Outside a walk nothing plays by itself.
@@ -47,9 +45,6 @@ fun AppScreens(
     map: @Composable (Modifier, showMyLocation: Boolean, onLongPress: MapLongPress) -> Unit =
         { modifier, showMyLocation, onLongPress -> TelAvivMap(modifier, showMyLocation, onLongPress) },
     streets: @Composable () -> List<Street>? = { rememberStreetShapes() },
-    currentStreet: @Composable (enabled: Boolean, streets: List<Street>?) -> Street? = { enabled, streets ->
-        rememberCurrentStreet(enabled, streets)
-    },
     stories: @Composable () -> Stories? = { rememberStories() },
     walk: @Composable () -> Walk = { rememberWalk() },
     canPlayFromMap: (Street) -> Boolean = { true },
@@ -59,7 +54,6 @@ fun AppScreens(
         if (showMap) {
             val location = rememberLocationPermission()
             val allStreets = streets()
-            val street = currentStreet(location.granted, allStreets)
             val allStories = stories()
             val theWalk = walk()
             val playback = theWalk.playback
@@ -72,7 +66,6 @@ fun AppScreens(
             MapScreen(
                 map = map,
                 location = location,
-                street = street,
                 onMapLongPress = { at, reach ->
                     val picked = allStories?.let { stories ->
                         nearest?.to(at, within = reach) { canPlayFromMap(it) && stories.forStreet(it.name) != null }

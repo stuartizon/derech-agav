@@ -1,7 +1,6 @@
 package com.derechagav.map
 
 import androidx.activity.compose.BackHandler
-import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -28,7 +27,6 @@ import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.input.pointer.PointerEventPass
@@ -47,8 +45,6 @@ import com.derechagav.stories.MiniPlayer
 import com.derechagav.stories.NowPlaying
 import com.derechagav.stories.PlayerControls
 import com.derechagav.stories.rememberPlayerSheet
-import com.derechagav.streets.Street
-import com.derechagav.ui.theme.Ink
 import com.derechagav.ui.theme.Sea
 import com.derechagav.ui.theme.SeaMist
 import com.derechagav.walk.StartWalkButton
@@ -63,9 +59,8 @@ import kotlinx.coroutines.flow.first
  * OpenStreetMap's attribution guidelines allow.
  *
  * Until the user allows [location], a banner asks for it. It has no way to dismiss it, since the
- * app can't do anything without location, and it stays after the user declines. Once allowed, a card at the top shows
- * the [street] the user is on, once one has been found. While there's a story [nowPlaying], a
- * mini player floats near the bottom of the map. Tapping it slides the full player up over
+ * app can't do anything without location, and it stays after the user declines. While there's a
+ * story [nowPlaying], a mini player floats near the bottom of the map. Tapping it slides the full player up over
  * everything, and swiping that down, its arrow or Back slides it away again, following the
  * finger while it's dragged. A long press on the map goes to
  * [onMapLongPress].
@@ -81,7 +76,6 @@ fun MapScreen(
     map: @Composable (Modifier, showMyLocation: Boolean, onLongPress: MapLongPress) -> Unit,
     location: LocationPermission,
     modifier: Modifier = Modifier,
-    street: Street? = null,
     onMapLongPress: MapLongPress = { _, _ -> false },
     nowPlaying: NowPlaying? = null,
     controls: PlayerControls = PlayerControls(),
@@ -131,15 +125,6 @@ fun MapScreen(
         if (!location.granted) {
             LocationBanner(
                 onAllow = location.request,
-                modifier = Modifier
-                    .align(Alignment.TopCenter)
-                    .statusBarsPadding()
-                    .padding(12.dp),
-            )
-        }
-        if (street != null) {
-            StreetCard(
-                street = street,
                 modifier = Modifier
                     .align(Alignment.TopCenter)
                     .statusBarsPadding()
@@ -213,21 +198,6 @@ private fun Modifier.onAnyTouch(onTouch: () -> Unit) = pointerInput(Unit) {
             onTouch()
         }
     }
-}
-
-/** The name of the street the user is on, in English where it has an English name. */
-@Composable
-private fun StreetCard(street: Street, modifier: Modifier = Modifier) {
-    Text(
-        text = street.nameEn ?: street.name,
-        style = MaterialTheme.typography.titleMedium,
-        fontWeight = FontWeight.Bold,
-        color = Ink,
-        modifier = modifier
-            .shadow(4.dp, RoundedCornerShape(16.dp))
-            .background(Color.White, RoundedCornerShape(16.dp))
-            .padding(horizontal = 20.dp, vertical = 10.dp),
-    )
 }
 
 /** Asks for location in context, explaining why, before the system's prompt. */

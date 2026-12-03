@@ -16,7 +16,6 @@ import com.derechagav.stories.FullPlayer
 import com.derechagav.stories.NowPlaying
 import com.derechagav.stories.PlayerControls
 import com.derechagav.stories.Story
-import com.derechagav.streets.Street
 import com.derechagav.ui.theme.DerechAgavTheme
 import com.derechagav.ui.theme.Ink
 import com.derechagav.ui.theme.SeaMist
@@ -74,17 +73,11 @@ class ScreenshotsTest {
     }
 
     @Test
-    fun `map showing the street you're on`() {
+    fun `map once location is allowed`() {
         composeRule.setContent {
-            DerechAgavTheme {
-                MapScreen(
-                    map = standInMap,
-                    location = LocationPermission(granted = true) {},
-                    street = Street(name = "דיזנגוף", nameEn = "Dizengoff", lines = emptyList()),
-                )
-            }
+            DerechAgavTheme { MapScreen(map = standInMap, location = LocationPermission(granted = true) {}) }
         }
-        capture("map-street-card")
+        capture("map-location-allowed")
     }
 
     @Test
@@ -94,7 +87,6 @@ class ScreenshotsTest {
                 MapScreen(
                     map = standInMap,
                     location = LocationPermission(granted = true) {},
-                    street = Street(name = "דיזנגוף", nameEn = "Dizengoff", lines = emptyList()),
                     nowPlaying = NowPlaying(
                         story = Story(entry = "דיזנגוף, מאיר", person = "Meir Dizengoff", text = "The first mayor."),
                         street = "Dizengoff",
@@ -155,7 +147,6 @@ class ScreenshotsTest {
                 MapScreen(
                     map = standInMap,
                     location = LocationPermission(granted = true) {},
-                    street = Street(name = "דיזנגוף", nameEn = "Dizengoff", lines = emptyList()),
                     nowPlaying = NowPlaying(
                         story = Story(entry = "דיזנגוף, מאיר", person = "Meir Dizengoff", text = "The first mayor."),
                         street = "Dizengoff",
