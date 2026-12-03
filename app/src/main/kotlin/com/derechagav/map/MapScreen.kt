@@ -158,7 +158,7 @@ fun MapScreen(
                 shown = creditShown,
                 modifier = Modifier
                     .align(Alignment.Start)
-                    .padding(start = 12.dp, bottom = 8.dp),
+                    .padding(start = 12.dp, top = 8.dp, bottom = 8.dp),
             )
             // Hidden once the full player covers it, so there's only one of each button.
             if (hasPlayer && sheet.fraction < 1f && !openingForWalk) {
