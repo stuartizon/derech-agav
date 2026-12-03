@@ -37,14 +37,23 @@ class Walk(
     var inProgress by mutableStateOf(false)
         private set
 
-    private var startedAt = 0L
     private var storiesBefore by mutableIntStateOf(0)
 
     /** How many stories have started on this walk, or on the last one once it's ended. */
     val storiesHeard: Int get() = playback.storiesStarted - storiesBefore
 
-    /** How many whole minutes it's been since this walk started. */
-    fun minutes(): Int = ((clock() - startedAt) / 60_000L).toInt()
+    /**
+     * How many whole minutes it's been since this walk's first story started, as the walk only
+     * really begins then. None before it.
+     */
+    fun minutes(): Int = firstStoryAt?.let { ((clock() - it) / 60_000L).toInt() } ?: 0
+
+    private var firstStoryAt: Long? = null
+
+    /** Notes when the first story starts. */
+    private fun noteFirstStory() {
+        if (firstStoryAt == null && storiesHeard > 0) firstStoryAt = clock()
+    }
 
     /** Whether the walk is still finding where you are: it has had no fix accurate enough to use. */
     var finding by mutableStateOf(false)
@@ -68,7 +77,7 @@ class Walk(
      */
     suspend fun start() {
         if (inProgress) return
-        startedAt = clock()
+        firstStoryAt = null
         storiesBefore = playback.storiesStarted
         inProgress = true
         finding = true
@@ -87,6 +96,7 @@ class Walk(
         if (found == null || found.name == street?.name) return
         street = found
         playback.onStreet(stories?.forStreet(found.name), found.nameEn ?: found.name)
+        noteFirstStory()
     }
 
     /**
@@ -101,6 +111,7 @@ class Walk(
         choices = emptyList()
         street = choice.street
         playback.play(choice.story, choice.street.nameEn ?: choice.street.name)
+        noteFirstStory()
     }
 
     /**

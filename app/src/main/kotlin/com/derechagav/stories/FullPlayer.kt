@@ -42,9 +42,9 @@ import com.derechagav.walk.WalkProgress
  * bottom, over the story's text, which can scroll clear of it. Before the walk's first story
  * there's nothing [nowPlaying], so it asks which street you're on, to [onChooseStreet], listing
  * the streets once the walk has found you; on a street with no story, it says the story is on its
- * way. Ending a walk with a story
- * heard asks first, as it can't be undone; with none heard, there's nothing to lose, so End walk
- * [onEndWalk]s at once.
+ * way. Until then the walk is only starting: there's nothing to minimize to, so there's no
+ * arrow, and End walk is Cancel. Ending a walk with a story heard asks first, as it can't be
+ * undone; with none heard, there's nothing to lose, so it [onEndWalk]s at once.
  */
 @Composable
 fun FullPlayer(
@@ -57,6 +57,7 @@ fun FullPlayer(
     onChooseStreet: (StreetChoice) -> Unit = {},
 ) {
     var confirmingEnd by rememberSaveable { mutableStateOf(false) }
+    val starting = walk != null && nowPlaying == null
     Box(
         modifier
             .fillMaxSize()
@@ -79,7 +80,7 @@ fun FullPlayer(
                     .background(SandEdge, CircleShape),
             )
             when {
-                walk != null -> WalkHeader(walk, onMinimize)
+                walk != null -> WalkHeader(walk, starting, onMinimize)
                 nowPlaying != null -> StreetHeader(street = nowPlaying.street, onMinimize = onMinimize)
             }
             if (nowPlaying != null) {
@@ -93,6 +94,7 @@ fun FullPlayer(
         if (walk != null) {
             EndWalkBar(
                 onEndWalk = { if (walk.storiesHeard > 0) confirmingEnd = true else onEndWalk() },
+                starting = starting,
                 modifier = Modifier.align(Alignment.BottomCenter),
             )
         }
