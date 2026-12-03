@@ -8,6 +8,7 @@ import android.provider.Settings
 import androidx.activity.ComponentActivity
 import androidx.compose.foundation.layout.Box
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.snapshots.Snapshot
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.platform.testTag
@@ -624,6 +625,19 @@ class AppScreensTest {
         composeRule.onNodeWithText("WALK IN PROGRESS").assertIsDisplayed()
         composeRule.onNodeWithText("0 min, 0 streets").assertIsDisplayed()
         composeRule.onNodeWithText("Your first story is on its way").assertIsDisplayed()
+    }
+
+    @Test
+    fun `the mini player stays hidden while the full player slides up as a walk starts`() {
+        openMap()
+        composeRule.mainClock.autoAdvance = false
+
+        runBlocking { walk.start() }
+        Snapshot.sendApplyNotifications()
+        composeRule.mainClock.advanceTimeBy(200)
+
+        composeRule.onNodeWithTag("full player").assertExists()
+        composeRule.onAllNodesWithText("Walk in progress").assertCountEquals(0)
     }
 
     @Test
