@@ -46,6 +46,13 @@ class Walk(
     /** How many whole minutes it's been since this walk started. */
     fun minutes(): Int = ((clock() - startedAt) / 60_000L).toInt()
 
+    /**
+     * Whether the walk is still finding where you are: it has had no fix near a street yet, so it
+     * has no streets to offer.
+     */
+    var finding by mutableStateOf(false)
+        private set
+
     private var streets: List<Street>? = null
     private var stories: Stories? = null
     private var detector: StreetDetector? = null
@@ -60,6 +67,7 @@ class Walk(
         startedAt = clock()
         storiesBefore = playback.storiesStarted
         inProgress = true
+        finding = true
         val streets = streets ?: loadStreets().also { streets = it }
         if (stories == null) stories = loadStories()
         if (inProgress && detector == null) detector = StreetDetector(streets)
@@ -70,6 +78,7 @@ class Walk(
         val detector = detector ?: return
         val found = detector.update(fix)
         choices = choicesFrom(detector)
+        finding = detector.current == null && detector.nearby.isEmpty()
         if (found == null || found.name == street?.name) return
         street = found
         playback.onStreet(stories?.forStreet(found.name), found.nameEn ?: found.name)
@@ -93,9 +102,6 @@ class Walk(
      * The streets to offer from those nearby, keeping the order of those already offered while
      * they're the same streets, so they don't move under your finger as the scores change.
      */
-    /** Whether it's finding your street. */
-    val finding: Boolean get() = false
-
     private fun choicesFrom(detector: StreetDetector): List<StreetChoice> {
         if (detector.current != null || storiesHeard > 0) return emptyList()
         val nearby = detector.nearby.mapNotNull { street ->
@@ -110,6 +116,7 @@ class Walk(
         detector = null
         street = null
         choices = emptyList()
+        finding = false
         playback.stop()
     }
 }
