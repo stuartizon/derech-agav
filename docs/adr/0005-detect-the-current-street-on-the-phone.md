@@ -12,6 +12,7 @@ The core of the app is knowing which street you're on so it can play that street
 - Declare a new current street only after it has been the best match over a short window of about 10 m walked. The window is measured in distance rather than seconds, so waiting at a corner never switches to the cross street. It is tuned on real walks: on the first two, 10 m named every street right and switched about 3–8 s sooner after a turn than 15 m, while 8 m already flipped briefly to a cross street on the first walk.
 - Fixes with poor accuracy, fixes far from any street, and gaps in fixes keep the current street rather than clearing it.
 - Once a street is current, there is no further distance to walk before its story plays.
+- Until the first street is current, the streets matching the latest fix, best first, are the ones you might be on. If none is current 10 s after a walk's first fix near a street, the app offers those with a story and lets you choose, rather than guessing. Replaying the two recorded walks from every point, the window alone never named a wrong first street, and a start mid-block found its street in about 7 s, so most starts never see the choice.
 - Streets not named after people are still detected, so the app knows you've moved on, but have no story.
 
 ## Alternatives considered
