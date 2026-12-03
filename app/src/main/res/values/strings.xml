@@ -42,6 +42,6 @@
     <string name="walk_first_story_title">Your first story is on its way</string>
     <string name="walk_first_story_body">It starts as you walk onto a street with a story. Lock your phone and keep walking, and the stories play on.</string>
     <string name="walk_end_title">End this walk?</string>
-    <string name="walk_end_body">The story stops and location goes off.</string>
+    <string name="walk_end_body">Stories will stop playing as you walk.</string>
     <string name="walk_keep_walking">Keep walking</string>
 </resources>
