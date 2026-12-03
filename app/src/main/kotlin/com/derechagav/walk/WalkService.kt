@@ -22,7 +22,7 @@ import com.derechagav.DerechAgavApplication
 import com.derechagav.MainActivity
 import com.derechagav.R
 import com.derechagav.location.hasLocationPermission
-import com.derechagav.streets.toFix
+import com.derechagav.streets.Fix
 import kotlinx.coroutines.MainScope
 import kotlinx.coroutines.cancel
 import kotlinx.coroutines.launch
@@ -113,6 +113,15 @@ class WalkService : Service(), LocationListener {
     override fun onProviderDisabled(provider: String) = Unit
 
     private fun locationManager() = getSystemService(Context.LOCATION_SERVICE) as LocationManager
+
+    /** This location as a fix for the street detector. */
+    private fun Location.toFix() = Fix(
+        latitude = latitude,
+        longitude = longitude,
+        accuracy = if (hasAccuracy()) accuracy else null,
+        speed = if (hasSpeed()) speed else null,
+        bearing = if (hasBearing()) bearing else null,
+    )
 
     private fun notification(): Notification {
         getSystemService(NotificationManager::class.java).createNotificationChannel(

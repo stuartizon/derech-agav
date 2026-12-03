@@ -89,17 +89,6 @@ class AppScreensTest {
     /** Whether streets can be played from the map. */
     private var playFromMap = true
 
-    /** Whether the app last asked for the street you're on. */
-    private var streetAskedFor = false
-
-    /** The street a stand-in for the street detector says you're on. */
-    private var streetYoureOn: Street? = null
-
-    private val standInStreet = @Composable { enabled: Boolean, _: List<Street>? ->
-        streetAskedFor = enabled
-        streetYoureOn.takeIf { enabled }
-    }
-
     /** The stories, from a small stand-in for the guide. */
     private val standInStories = Stories.fromJson(
         matches = """{"streets": [{"street": "דיזנגוף", "entry": "דיזנגוף, מאיר", "match": "checked"}]}""",
@@ -132,7 +121,6 @@ class AppScreensTest {
             AppScreens(
                 map = standInMap,
                 streets = { listOf(dizengoff, noStory) },
-                currentStreet = standInStreet,
                 stories = { standInStories },
                 walk = { walk },
                 canPlayFromMap = { playFromMap },
@@ -181,7 +169,7 @@ class AppScreensTest {
 
     @Test
     fun `starts on onboarding`() {
-        composeRule.setContent { AppScreens(map = standInMap, streets = { null }, currentStreet = standInStreet) }
+        composeRule.setContent { AppScreens(map = standInMap, streets = { null }) }
 
         composeRule.onNodeWithText("Get started").assertIsDisplayed()
         composeRule.onAllNodesWithTag("map").assertCountEquals(0)
@@ -189,7 +177,7 @@ class AppScreensTest {
 
     @Test
     fun `get started opens the map`() {
-        composeRule.setContent { AppScreens(map = standInMap, streets = { null }, currentStreet = standInStreet) }
+        composeRule.setContent { AppScreens(map = standInMap, streets = { null }) }
 
         composeRule.onNodeWithText("Get started").performClick()
 
@@ -199,7 +187,7 @@ class AppScreensTest {
 
     @Test
     fun `the map credits OpenStreetMap when it opens, then the credit fades`() {
-        composeRule.setContent { AppScreens(map = standInMap, streets = { null }, currentStreet = standInStreet) }
+        composeRule.setContent { AppScreens(map = standInMap, streets = { null }) }
         composeRule.onNodeWithText("Get started").performClick()
 
         composeRule.onNodeWithText("© OpenStreetMap contributors").assertIsDisplayed()
@@ -212,7 +200,7 @@ class AppScreensTest {
 
     @Test
     fun `touching the map fades the OpenStreetMap credit at once`() {
-        composeRule.setContent { AppScreens(map = standInMap, streets = { null }, currentStreet = standInStreet) }
+        composeRule.setContent { AppScreens(map = standInMap, streets = { null }) }
         composeRule.onNodeWithText("Get started").performClick()
         composeRule.onNodeWithText("© OpenStreetMap contributors").assertIsDisplayed()
 
@@ -359,38 +347,6 @@ class AppScreensTest {
     }
 
     @Test
-    fun `once location is allowed, the map shows the street you're on`() {
-        shadowOf(app).grantPermissions(ACCESS_FINE_LOCATION, ACCESS_COARSE_LOCATION)
-        streetYoureOn = Street(name = "בן יהודה", nameEn = "Ben Yehuda", lines = emptyList())
-
-        openMap()
-
-        assertTrue(streetAskedFor)
-        composeRule.onNodeWithText("Ben Yehuda").assertIsDisplayed()
-    }
-
-    @Test
-    fun `a street with no English name shows its Hebrew name`() {
-        shadowOf(app).grantPermissions(ACCESS_FINE_LOCATION, ACCESS_COARSE_LOCATION)
-        streetYoureOn = Street(name = "1063", nameEn = null, lines = emptyList())
-
-        openMap()
-
-        composeRule.onNodeWithText("1063").assertIsDisplayed()
-    }
-
-    @Test
-    fun `outside a walk, walking onto a street with a story plays nothing`() {
-        shadowOf(app).grantPermissions(ACCESS_FINE_LOCATION, ACCESS_COARSE_LOCATION)
-        streetYoureOn = Street(name = "דיזנגוף", nameEn = "Dizengoff", lines = emptyList())
-
-        openMap()
-
-        assertTrue(spoken.isEmpty())
-        composeRule.onAllNodesWithText("Meir Dizengoff").assertCountEquals(0)
-    }
-
-    @Test
     fun `pause in the mini player pauses the story`() {
         openMap()
         longPressNearDizengoff()
@@ -517,27 +473,6 @@ class AppScreensTest {
         assertFalse(longPressNearDizengoff())
 
         assertTrue(spoken.isEmpty())
-    }
-
-    @Test
-    fun `on a street with no story, there's no mini player`() {
-        shadowOf(app).grantPermissions(ACCESS_FINE_LOCATION, ACCESS_COARSE_LOCATION)
-        streetYoureOn = Street(name = "1063", nameEn = null, lines = emptyList())
-
-        openMap()
-
-        assertTrue(spoken.isEmpty())
-        composeRule.onAllNodesWithContentDescription("Pause").assertCountEquals(0)
-    }
-
-    @Test
-    fun `without location, the app doesn't look for the street you're on`() {
-        streetYoureOn = Street(name = "דיזנגוף", nameEn = "Dizengoff", lines = emptyList())
-
-        openMap()
-
-        assertFalse(streetAskedFor)
-        composeRule.onAllNodesWithText("Dizengoff").assertCountEquals(0)
     }
 
     /** The walk service the app last asked to start, end or do something else, if any. */
