@@ -106,7 +106,7 @@ class Walk(
         if (detector.current != null || storiesHeard > 0) return emptyList()
         val nearby = detector.nearby.mapNotNull { street ->
             stories?.forStreet(street.name)?.let { StreetChoice(street, it) }
-        }.take(MAX_CHOICES)
+        }
         return if (nearby.toSet() == choices.toSet()) choices else nearby
     }
 
@@ -120,9 +120,6 @@ class Walk(
         playback.stop()
     }
 }
-
-/** The most streets offered to choose from. */
-private const val MAX_CHOICES = 3
 
 /** The app's [Walk]. */
 @Composable
