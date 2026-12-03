@@ -116,6 +116,14 @@ class Playback(private val narrator: Narrator) {
         nowPlaying = current.copy(playing = false)
     }
 
+    /** Stops the story and empties the player, forgetting any story waiting to play after it. */
+    fun stop() {
+        next = null
+        if (nowPlaying?.playing == true) narrator.stop()
+        nowPlaying = null
+        position = 0
+    }
+
     /** Goes back about 10 seconds, to the start of a word. */
     fun skipBack() = skipTo { it - (SKIP_SECONDS * CHARACTERS_PER_SECOND).toInt() }
 

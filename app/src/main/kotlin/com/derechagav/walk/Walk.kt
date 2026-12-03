@@ -68,12 +68,12 @@ class Walk(
         playback.onStreet(stories?.forStreet(found.name), found.nameEn ?: found.name)
     }
 
-    /** Ends the walk, pausing the story. */
+    /** Ends the walk, stopping the story and emptying the player, as the walk is over. */
     fun end() {
         inProgress = false
         detector = null
         street = null
-        playback.pause()
+        playback.stop()
     }
 }
 
