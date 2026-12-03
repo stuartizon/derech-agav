@@ -27,6 +27,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -54,6 +55,7 @@ import com.derechagav.ui.theme.SeaMist
 import com.derechagav.walk.StartWalkButton
 import com.derechagav.walk.WalkProgress
 import kotlin.math.roundToInt
+import kotlinx.coroutines.flow.first
 
 /**
  * The home screen: the map of Tel Aviv. OpenStreetMap's credit sits behind a small info button
@@ -93,11 +95,23 @@ fun MapScreen(
 
     // Opens the full player as a walk starts and slides it away as it ends, but not when the
     // screen is only being drawn again mid-walk, such as after a rotation.
+    // The mini player stays hidden while it slides up, so it shows only once minimized.
     var wasWalking by rememberSaveable { mutableStateOf(walking) }
+    var openingForWalk by remember { mutableStateOf(false) }
     LaunchedEffect(walking) {
         if (walking == wasWalking) return@LaunchedEffect
         wasWalking = walking
-        if (walking) sheet.open() else sheet.minimize()
+        if (walking) {
+            openingForWalk = true
+            try {
+                sheet.open()
+                snapshotFlow { sheet.fraction >= 1f || !sheet.isOpen }.first { it }
+            } finally {
+                openingForWalk = false
+            }
+        } else {
+            sheet.minimize()
+        }
     }
 
     BackHandler(enabled = hasPlayer && sheet.isOpen) { sheet.minimize() }
@@ -139,7 +153,7 @@ fun MapScreen(
                 )
             }
             // Hidden once the full player covers it, so there's only one of each button.
-            if (hasPlayer && sheet.fraction < 1f) {
+            if (hasPlayer && sheet.fraction < 1f && !openingForWalk) {
                 MiniPlayer(
                     nowPlaying = nowPlaying,
                     onPlayPause = controls.onPlayPause,
