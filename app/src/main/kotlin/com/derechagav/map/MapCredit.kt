@@ -14,7 +14,6 @@ import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import com.derechagav.R
 import com.derechagav.ui.theme.Ink
 import com.derechagav.ui.theme.Sand
@@ -36,12 +35,12 @@ fun MapCredit(shown: Boolean, modifier: Modifier = Modifier) {
     )
     Text(
         text = stringResource(R.string.map_attribution),
-        style = MaterialTheme.typography.bodySmall.copy(fontSize = 11.sp, lineHeight = 13.sp),
+        style = MaterialTheme.typography.bodySmall,
         color = Ink,
         modifier = modifier
             .graphicsLayer { this.alpha = alpha }
             .then(if (shown) Modifier else Modifier.clearAndSetSemantics {})
             .background(Sand.copy(alpha = 0.9f), RoundedCornerShape(4.dp))
-            .padding(horizontal = 6.dp, vertical = 1.dp),
+            .padding(horizontal = 6.dp, vertical = 2.dp),
     )
 }
