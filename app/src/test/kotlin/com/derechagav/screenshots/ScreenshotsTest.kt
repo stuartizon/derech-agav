@@ -19,6 +19,8 @@ import com.derechagav.stories.Story
 import com.derechagav.ui.theme.DerechAgavTheme
 import com.derechagav.ui.theme.Ink
 import com.derechagav.ui.theme.SeaMist
+import com.derechagav.streets.Street
+import com.derechagav.walk.StreetChoice
 import com.derechagav.walk.WalkProgress
 import com.github.takahirom.roborazzi.RobolectricDeviceQualifiers
 import com.github.takahirom.roborazzi.captureRoboImage
@@ -231,6 +233,63 @@ class ScreenshotsTest {
         }
         capture("full-player-walk-waiting")
     }
+
+    @Test
+    fun `full player finding your street`() {
+        composeRule.setContent {
+            DerechAgavTheme {
+                FullPlayer(
+                    nowPlaying = null,
+                    controls = PlayerControls(),
+                    onMinimize = {},
+                    walk = WalkProgress(minutes = 0, storiesHeard = 0, finding = true),
+                )
+            }
+        }
+        capture("full-player-walk-finding")
+    }
+
+    @Test
+    fun `full player away from any street`() {
+        composeRule.setContent {
+            DerechAgavTheme {
+                FullPlayer(
+                    nowPlaying = null,
+                    controls = PlayerControls(),
+                    onMinimize = {},
+                    walk = WalkProgress(minutes = 0, storiesHeard = 0, offStreet = true),
+                )
+            }
+        }
+        capture("full-player-walk-off-street")
+    }
+
+    @Test
+    fun `full player asking which street you're on`() {
+        composeRule.setContent {
+            DerechAgavTheme {
+                FullPlayer(
+                    nowPlaying = null,
+                    controls = PlayerControls(),
+                    onMinimize = {},
+                    walk = WalkProgress(
+                        minutes = 0,
+                        storiesHeard = 0,
+                        choices = listOf(
+                            choice("דיזנגוף", "Dizengoff", "Meir Dizengoff"),
+                            choice("פרישמן", "Frishman", "David Frishman"),
+                        ),
+                    ),
+                )
+            }
+        }
+        capture("full-player-walk-pick")
+    }
+
+    private fun choice(name: String, nameEn: String, person: String) = StreetChoice(
+        street = Street(name = name, nameEn = nameEn, lines = emptyList()),
+        story = Story(entry = name, person = person, text = ""),
+    )
 
     private fun capture(name: String) {
         composeRule.onRoot().captureRoboImage("${roborazziSystemPropertyOutputDirectory()}/$name.png")

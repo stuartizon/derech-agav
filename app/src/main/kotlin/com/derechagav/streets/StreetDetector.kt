@@ -25,6 +25,14 @@ class StreetDetector(private val streets: List<Street>) {
     var current: Street? = null
         private set
 
+    /**
+     * The streets that match the last fix, the likeliest first, scored as for [current]. Before
+     * [current] is found, these are the streets you might be on. A fix that says nothing leaves
+     * them as they were.
+     */
+    var nearby: List<Street> = emptyList()
+        private set
+
     private val projection = Projection(streets.firstOrNull()?.lines?.firstOrNull()?.firstOrNull())
     private val index = SegmentIndex(streets, projection)
 
@@ -41,7 +49,9 @@ class StreetDetector(private val streets: List<Street>) {
         val walked = previous?.takeIf { moving }?.let { hypot(point.x - it.x, point.y - it.y) } ?: 0.0
         previous = point
 
-        val best = bestMatch(point, fix.bearing.takeIf { moving }) ?: return current
+        val matches = matches(point, fix.bearing.takeIf { moving })
+        val best = matches.firstOrNull() ?: return current
+        nearby = matches
         when (best) {
             current -> {
                 challenger = null
@@ -63,19 +73,16 @@ class StreetDetector(private val streets: List<Street>) {
         return current
     }
 
-    private fun bestMatch(point: Point, bearing: Float?): Street? {
-        var best: Street? = null
-        var bestScore = Double.MAX_VALUE
+    /** The streets within [MAX_DISTANCE] of [point], by their best segment's score, lowest first. */
+    private fun matches(point: Point, bearing: Float?): List<Street> {
+        val scores = HashMap<Int, Double>()
         for (segment in index.near(point, MAX_DISTANCE)) {
             val distance = segment.distanceTo(point)
             if (distance > MAX_DISTANCE) continue
             val score = distance + (bearing?.let { HEADING_WEIGHT * segment.across(it) } ?: 0.0)
-            if (score < bestScore) {
-                bestScore = score
-                best = streets[segment.street]
-            }
+            scores.merge(segment.street, score, ::minOf)
         }
-        return best
+        return scores.entries.sortedBy { it.value }.map { streets[it.key] }
     }
 
     companion object {

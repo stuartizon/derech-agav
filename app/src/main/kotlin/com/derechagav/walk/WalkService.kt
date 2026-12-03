@@ -15,6 +15,7 @@ import android.location.LocationManager
 import android.os.Bundle
 import android.os.IBinder
 import android.os.Looper
+import android.os.SystemClock
 import androidx.core.app.NotificationCompat
 import androidx.core.app.ServiceCompat
 import androidx.core.content.ContextCompat
@@ -68,7 +69,10 @@ class WalkService : Service(), LocationListener {
         )
         scope.launch {
             walk.start()
-            if (walk.inProgress) listen()
+            if (walk.inProgress) {
+                lastFix()?.let(walk::onFix)
+                listen()
+            }
         }
     }
 
@@ -97,6 +101,22 @@ class WalkService : Service(), LocationListener {
             Looper.getMainLooper(),
         )
         listening = true
+    }
+
+    /**
+     * Where the phone last found you, if that was within the last [LAST_FIX_MAX_AGE_MILLIS], as
+     * it is while the map shows where you are. GPS takes a moment to find you once a walk starts,
+     * so starting from here lets the walk offer your street at once.
+     */
+    @SuppressLint("MissingPermission") // Checked in start().
+    private fun lastFix(): Fix? {
+        val manager = locationManager()
+        val now = SystemClock.elapsedRealtimeNanos()
+        return manager.getProviders(true)
+            .mapNotNull(manager::getLastKnownLocation)
+            .filter { now - it.elapsedRealtimeNanos <= LAST_FIX_MAX_AGE_MILLIS * 1_000_000L }
+            .maxByOrNull { it.elapsedRealtimeNanos }
+            ?.toFix()
     }
 
     private fun stopListening() {
@@ -151,6 +171,7 @@ class WalkService : Service(), LocationListener {
         private const val CHANNEL_ID = "walk"
         private const val NOTIFICATION_ID = 2
         private const val INTERVAL_MILLIS = 1_000L
+        private const val LAST_FIX_MAX_AGE_MILLIS = 30_000L
 
         fun startIntent(context: Context) = Intent(context, WalkService::class.java).setAction(ACTION_START)
 

@@ -17,6 +17,11 @@ import com.derechagav.streets.StreetDetector
  * A walk. While one is [inProgress], each street you walk onto plays its story through
  * [playback], following the rules of [Playback]. Outside a walk nothing plays by itself.
  *
+ * A story plays only once the [StreetDetector] is sure of your street, as playing one unlocks its
+ * street. Until then, before the walk's first story, it offers the streets you might be on as
+ * [choices], until you [choose] one or it becomes sure. People usually start a walk standing
+ * still, and standing still the detector never becomes sure, so they'd otherwise wait for nothing.
+ *
  * The [WalkService] runs it, feeding it the phone's GPS, so it carries on with the screen off.
  * The app's screens share the same one, to show what's playing and to start and end walks. It
  * loads the street shapes and the stories with [loadStreets] and [loadStories] the first time a
@@ -41,6 +46,17 @@ class Walk(
     /** How many whole minutes it's been since this walk started. */
     fun minutes(): Int = ((clock() - startedAt) / 60_000L).toInt()
 
+    /** Whether the walk is still finding where you are: it has had no fix accurate enough to use. */
+    var finding by mutableStateOf(false)
+        private set
+
+    /**
+     * Whether the walk has found you, but not near a street yet, so it has no streets to offer:
+     * in the middle of a park, say.
+     */
+    var offStreet by mutableStateOf(false)
+        private set
+
     private var streets: List<Street>? = null
     private var stories: Stories? = null
     private var detector: StreetDetector? = null
@@ -55,6 +71,7 @@ class Walk(
         startedAt = clock()
         storiesBefore = playback.storiesStarted
         inProgress = true
+        finding = true
         val streets = streets ?: loadStreets().also { streets = it }
         if (stories == null) stories = loadStories()
         if (inProgress && detector == null) detector = StreetDetector(streets)
@@ -62,10 +79,40 @@ class Walk(
 
     /** Takes the phone's next GPS fix, and plays the story of a street once you're on it. */
     fun onFix(fix: Fix) {
-        val found = detector?.update(fix) ?: return
-        if (found.name == street?.name) return
+        val detector = detector ?: return
+        val found = detector.update(fix)
+        choices = choicesFrom(detector)
+        if (fix.accuracy == null || fix.accuracy <= StreetDetector.MAX_ACCURACY) finding = false
+        offStreet = !finding && detector.current == null && detector.nearby.isEmpty()
+        if (found == null || found.name == street?.name) return
         street = found
         playback.onStreet(stories?.forStreet(found.name), found.nameEn ?: found.name)
+    }
+
+    /**
+     * The streets with a story you might be on, the likeliest first, while the walk can't tell
+     * which before its first story. Otherwise empty.
+     */
+    var choices: List<StreetChoice> by mutableStateOf(emptyList())
+        private set
+
+    /** Plays the story of the street in [choice], as you've said you're on it. */
+    fun choose(choice: StreetChoice) {
+        choices = emptyList()
+        street = choice.street
+        playback.play(choice.story, choice.street.nameEn ?: choice.street.name)
+    }
+
+    /**
+     * The streets to offer from those nearby, keeping the order of those already offered while
+     * they're the same streets, so they don't move under your finger as the scores change.
+     */
+    private fun choicesFrom(detector: StreetDetector): List<StreetChoice> {
+        if (detector.current != null || storiesHeard > 0) return emptyList()
+        val nearby = detector.nearby.mapNotNull { street ->
+            stories?.forStreet(street.name)?.let { StreetChoice(street, it) }
+        }
+        return if (nearby.toSet() == choices.toSet()) choices else nearby
     }
 
     /** Ends the walk, stopping the story and emptying the player, as the walk is over. */
@@ -73,6 +120,9 @@ class Walk(
         inProgress = false
         detector = null
         street = null
+        choices = emptyList()
+        finding = false
+        offStreet = false
         playback.stop()
     }
 }
