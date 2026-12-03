@@ -220,4 +220,14 @@ class WalkTest {
 
         assertEquals(emptyList<StreetChoice>(), walk.choices)
     }
+
+    @Test
+    fun `is finding your street until a fix near one`() {
+        runBlocking { walk.start() }
+        assertTrue(walk.finding)
+
+        walkFixes(1000, 1000)
+
+        assertFalse(walk.finding)
+    }
 }

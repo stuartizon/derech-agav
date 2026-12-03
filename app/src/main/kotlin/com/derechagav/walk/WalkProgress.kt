@@ -9,7 +9,7 @@ import kotlinx.coroutines.delay
  * How a walk in progress is going: the whole [minutes] since it started, the [storiesHeard], and
  * the streets you might be on, as [choices], while it can't tell which before its first story.
  */
-data class WalkProgress(val minutes: Int, val storiesHeard: Int, val choices: List<StreetChoice> = emptyList())
+data class WalkProgress(val minutes: Int, val storiesHeard: Int, val choices: List<StreetChoice> = emptyList(), val finding: Boolean = false)
 
 /**
  * How [walk] is going, counting up the minutes as they pass, or null when no walk is in

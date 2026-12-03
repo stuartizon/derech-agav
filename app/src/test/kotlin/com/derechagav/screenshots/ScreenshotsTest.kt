@@ -235,6 +235,21 @@ class ScreenshotsTest {
     }
 
     @Test
+    fun `full player finding your street`() {
+        composeRule.setContent {
+            DerechAgavTheme {
+                FullPlayer(
+                    nowPlaying = null,
+                    controls = PlayerControls(),
+                    onMinimize = {},
+                    walk = WalkProgress(minutes = 0, storiesHeard = 0, finding = true),
+                )
+            }
+        }
+        capture("full-player-walk-finding")
+    }
+
+    @Test
     fun `full player asking which street you're on`() {
         composeRule.setContent {
             DerechAgavTheme {

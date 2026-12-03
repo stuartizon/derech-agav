@@ -7,6 +7,7 @@ import android.content.pm.ServiceInfo
 import android.location.Location
 import android.location.LocationManager
 import android.location.LocationManager.GPS_PROVIDER
+import android.location.LocationManager.NETWORK_PROVIDER
 import android.os.Looper
 import android.os.SystemClock
 import com.derechagav.DerechAgavApplication
@@ -95,19 +96,19 @@ class WalkServiceTest {
     private fun walkAlong(fixes: List<Fix>) {
         for (fix in fixes) {
             shadowOf(Looper.getMainLooper()).idleFor(Duration.ofSeconds(1))
-            shadowOf(locationManager).simulateLocation(
-                Location(GPS_PROVIDER).apply {
-                    latitude = fix.latitude
-                    longitude = fix.longitude
-                    fix.accuracy?.let { accuracy = it }
-                    fix.speed?.let { speed = it }
-                    fix.bearing?.let { bearing = it }
-                    time = System.currentTimeMillis()
-                    elapsedRealtimeNanos = SystemClock.elapsedRealtimeNanos()
-                },
-            )
+            shadowOf(locationManager).simulateLocation(location(fix))
             shadowOf(Looper.getMainLooper()).idle()
         }
+    }
+
+    private fun location(fix: Fix, provider: String = GPS_PROVIDER) = Location(provider).apply {
+        latitude = fix.latitude
+        longitude = fix.longitude
+        fix.accuracy?.let { accuracy = it }
+        fix.speed?.let { speed = it }
+        fix.bearing?.let { bearing = it }
+        time = System.currentTimeMillis()
+        elapsedRealtimeNanos = SystemClock.elapsedRealtimeNanos()
     }
 
     @Test
@@ -137,6 +138,27 @@ class WalkServiceTest {
         walkAlong(alongNordau)
 
         assertEquals(listOf("A Zionist leader."), spoken)
+    }
+
+    @Test
+    fun `a walk starts from where the map last found you, so it can offer your street at once`() {
+        shadowOf(locationManager).setProviderEnabled(NETWORK_PROVIDER, true)
+        shadowOf(locationManager).simulateLocation(location(alongNordau[40], NETWORK_PROVIDER))
+
+        startWalk()
+
+        assertEquals(listOf("Nordau Avenue"), walk.choices.map { it.street.nameEn })
+    }
+
+    @Test
+    fun `a walk doesn't start from a location found long ago`() {
+        shadowOf(locationManager).simulateLocation(location(alongNordau[40]))
+        shadowOf(Looper.getMainLooper()).idleFor(Duration.ofMinutes(2))
+
+        startWalk()
+
+        assertEquals(emptyList<StreetChoice>(), walk.choices)
+        assertTrue(walk.finding)
     }
 
     @Test

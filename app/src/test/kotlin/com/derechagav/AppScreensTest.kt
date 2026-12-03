@@ -578,7 +578,7 @@ class AppScreensTest {
         composeRule.onNodeWithTag("full player").assertIsDisplayed()
         composeRule.onNodeWithText("WALK IN PROGRESS").assertIsDisplayed()
         composeRule.onNodeWithText("0 min, 0 streets").assertIsDisplayed()
-        composeRule.onNodeWithText("Your first story is on its way").assertIsDisplayed()
+        composeRule.onNodeWithText("Finding your street…").assertIsDisplayed()
     }
 
     @Test
@@ -720,6 +720,16 @@ class AppScreensTest {
         composeRule.onNodeWithText("Which street are you on?").assertIsDisplayed()
         composeRule.onNodeWithText("Dizengoff").assertIsDisplayed()
         composeRule.onAllNodesWithText("Your first story is on its way").assertCountEquals(0)
+    }
+
+    @Test
+    fun `on a street with no story, the full player says the first story is on its way`() {
+        startWalk()
+
+        walk.onFix(Fix(32.0785, 34.7747, accuracy = 5f, speed = 0f, bearing = null))
+        composeRule.waitForIdle()
+
+        composeRule.onNodeWithText("Your first story is on its way").assertIsDisplayed()
     }
 
     @Test

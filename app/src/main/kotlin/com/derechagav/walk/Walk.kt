@@ -93,6 +93,9 @@ class Walk(
      * The streets to offer from those nearby, keeping the order of those already offered while
      * they're the same streets, so they don't move under your finger as the scores change.
      */
+    /** Whether it's finding your street. */
+    val finding: Boolean get() = false
+
     private fun choicesFrom(detector: StreetDetector): List<StreetChoice> {
         if (detector.current != null || storiesHeard > 0) return emptyList()
         val nearby = detector.nearby.mapNotNull { street ->
