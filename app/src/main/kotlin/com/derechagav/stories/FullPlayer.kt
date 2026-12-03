@@ -20,6 +20,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
 import com.derechagav.ui.theme.Sand
@@ -77,6 +78,9 @@ fun FullPlayer(
                     .align(Alignment.CenterHorizontally)
                     .padding(top = 8.dp)
                     .size(width = 40.dp, height = 5.dp)
+                    // Starting a walk, the player can't be pulled down, so the handle keeps its
+                    // space but isn't drawn.
+                    .alpha(if (starting) 0f else 1f)
                     .background(SandEdge, CircleShape),
             )
             when {
