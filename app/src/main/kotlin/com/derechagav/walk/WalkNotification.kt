@@ -17,8 +17,9 @@ import com.derechagav.stories.portraitArt
 /**
  * The walk's notification. Until the walk's first story it says "Starting your walk", with
  * Cancel. From then on it's a media notification for the story in [nowPlaying], tied to the
- * walk's media [session], with back and forward 10 seconds, play/pause and End walk. Android
- * shows media notifications on the lock screen, and even if notifications aren't allowed.
+ * walk's media [session], with back and forward 10 seconds and play/pause. Android shows media
+ * notifications on the lock screen, and even if notifications aren't allowed. It has no End walk,
+ * as ending a walk asks first, in the app.
  */
 fun walkNotification(context: Context, started: Boolean, nowPlaying: NowPlaying?, session: MediaSession.Token): Notification {
     context.getSystemService(NotificationManager::class.java).createNotificationChannel(
@@ -53,7 +54,6 @@ fun walkNotification(context: Context, started: Boolean, nowPlaying: NowPlaying?
             },
         )
         .addAction(action(context, R.drawable.ic_forward_10, R.string.player_forward_10, WalkService.ACTION_FORWARD))
-        .addAction(action(context, R.drawable.ic_stop, R.string.walk_end, WalkService.ACTION_END))
         .build()
 }
 

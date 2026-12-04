@@ -10,7 +10,7 @@ For now stories are read by the phone's text to speech, which plays its audio fr
 
 ## Decision
 
-The walk service holds a media session from the Android framework (`android.media.session.MediaSession`), with no extra library, and makes its notification a framework `Notification.MediaStyle` tied to that session once the first story starts. The session shows the story that's playing, takes play and pause, back and forward 10 seconds as custom actions, and End walk.
+The walk service holds a media session from the Android framework (`android.media.session.MediaSession`), with no extra library, and makes its notification a framework `Notification.MediaStyle` tied to that session once the first story starts. The session shows the story that's playing, takes play and pause, and back and forward 10 seconds as custom actions. End walk stays in the app, where it asks first.
 
 While stories come from text to speech, the app plays half a second of silence of its own each time a story starts or carries on, so Android sends earbud and headphone buttons to it.
 

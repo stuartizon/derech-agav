@@ -21,13 +21,12 @@ import kotlinx.coroutines.launch
 /**
  * The walk's media session, which shows the story playing on the lock screen and in Android's
  * media controls, and takes their buttons and earbud and headphone buttons. It shows what's in
- * [playback], and calls [onChange] when the story, or whether it's playing, changes. End walk
- * calls [onEndWalk].
+ * [playback], and calls [onChange] when the story, or whether it's playing, changes. There's no
+ * End walk here: ending a walk asks first, in the app.
  */
 class StorySession(
     private val context: Context,
     private val playback: Playback,
-    private val onEndWalk: () -> Unit,
     private val onChange: () -> Unit = {},
 ) {
     private val session = MediaSession(context, "walk")
@@ -55,7 +54,6 @@ class StorySession(
             when (action) {
                 ACTION_BACK -> playback.skipBack()
                 ACTION_FORWARD -> playback.skipForward()
-                ACTION_END_WALK -> onEndWalk()
             }
         }
 
@@ -124,7 +122,6 @@ class StorySession(
             // Android 13 and later show these beside play/pause, as there's no previous or next.
             .addCustomAction(ACTION_BACK, context.getString(R.string.player_back_10), R.drawable.ic_replay_10)
             .addCustomAction(ACTION_FORWARD, context.getString(R.string.player_forward_10), R.drawable.ic_forward_10)
-            .addCustomAction(ACTION_END_WALK, context.getString(R.string.walk_end), R.drawable.ic_stop)
             .build()
     }
 
@@ -146,6 +143,5 @@ class StorySession(
     companion object {
         const val ACTION_BACK = "com.derechagav.walk.BACK"
         const val ACTION_FORWARD = "com.derechagav.walk.FORWARD"
-        const val ACTION_END_WALK = "com.derechagav.walk.END_WALK"
     }
 }

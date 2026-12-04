@@ -31,7 +31,7 @@ import kotlinx.coroutines.launch
  *
  * It's a foreground service, of the `location` and `mediaPlayback` types, with a "Starting your
  * walk" notification that has a Cancel button. Once the first story starts, the notification
- * shows the story, with its controls and End walk, on the lock screen too, through a
+ * shows the story and its controls, on the lock screen too, through a
  * [StorySession] that also takes earbud and headphone buttons. Unplugging headphones or
  * disconnecting earbuds pauses the story, so it doesn't carry on out loud. It keeps going with
  * the screen off
@@ -70,7 +70,7 @@ class WalkService : Service(), LocationListener {
             stopSelf()
             return
         }
-        val session = StorySession(this, walk.playback, onEndWalk = ::end, onChange = ::updateNotification)
+        val session = StorySession(this, walk.playback, onChange = ::updateNotification)
         this.session = session
         ContextCompat.registerReceiver(
             this,
