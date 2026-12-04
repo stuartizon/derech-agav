@@ -9,6 +9,7 @@ import android.view.KeyEvent
 import androidx.compose.runtime.snapshotFlow
 import androidx.compose.runtime.snapshots.Snapshot
 import androidx.core.content.IntentCompat
+import com.derechagav.R
 import com.derechagav.stories.NowPlaying
 import com.derechagav.stories.Playback
 import com.derechagav.stories.portraitArt
@@ -35,7 +36,7 @@ class StorySession(
     var state: PlaybackState = PlaybackState.Builder().build()
         private set
 
-    /** The street, length and portrait Android's media controls show, once a story plays. */
+    /** The street, the app's name, the length and the portrait Android's media controls show, once a story plays. */
     var metadata: MediaMetadata? = null
         private set
 
@@ -117,6 +118,8 @@ class StorySession(
     private fun metadataOf(nowPlaying: NowPlaying): MediaMetadata = MediaMetadata.Builder()
         .putString(MediaMetadata.METADATA_KEY_MEDIA_ID, nowPlaying.story.entry)
         .putString(MediaMetadata.METADATA_KEY_TITLE, nowPlaying.street)
+        // Phones fill an empty second line with "Unknown", so it names the app.
+        .putString(MediaMetadata.METADATA_KEY_ARTIST, context.getString(R.string.app_name))
         .putLong(MediaMetadata.METADATA_KEY_DURATION, nowPlaying.durationSeconds * 1000L)
         .putBitmap(MediaMetadata.METADATA_KEY_ART, portraitArt(context, nowPlaying.story.person))
         .build()
