@@ -595,12 +595,12 @@ class AppScreensTest {
     }
 
     @Test
-    fun `the walk's header counts the streets heard`() {
+    fun `the walk's header shows the minutes walked`() {
         startWalk()
 
         longPressNearDizengoff()
 
-        composeRule.onNodeWithText("0 min, 1 street").assertIsDisplayed()
+        composeRule.onNodeWithText("0 min").assertIsDisplayed()
         composeRule.onNodeWithText("Meir Dizengoff").assertIsDisplayed()
     }
 
