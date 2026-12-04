@@ -1,20 +1,20 @@
 package com.derechagav.map
 
-import androidx.compose.runtime.Stable
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableIntStateOf
-import androidx.compose.runtime.setValue
+import kotlinx.coroutines.channels.Channel
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.receiveAsFlow
 
 /**
- * Asks the map to move to where the user is. The map watches [requests], which goes up by one
- * each time [centre] is called.
+ * Asks the map to move to where the user is. The map screen calls [centre] when My location is
+ * tapped, and the map collects [requests] and moves once for each.
  */
-@Stable
 class CentreOnMe {
-    var requests by mutableIntStateOf(0)
-        private set
+    // Conflated, so taps that come faster than the map can move make one move, not a queue of them.
+    private val channel = Channel<Unit>(Channel.CONFLATED)
+
+    val requests: Flow<Unit> = channel.receiveAsFlow()
 
     fun centre() {
-        requests++
+        channel.trySend(Unit)
     }
 }

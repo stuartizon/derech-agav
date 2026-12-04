@@ -86,8 +86,8 @@ fun TelAvivMap(
         }
     }
 
-    LaunchedEffect(centreOnMe.requests) {
-        if (centreOnMe.requests > 0) mapView.centreOnMe()
+    LaunchedEffect(centreOnMe, mapView) {
+        centreOnMe.requests.collect { mapView.centreOnMe() }
     }
 
     AndroidView(factory = { mapView }, modifier = modifier, update = { it.showMyLocation(showMyLocation) })
