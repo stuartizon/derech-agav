@@ -25,8 +25,6 @@
     <string name="walk_start">Start a walk</string>
     <string name="walk_end">End walk</string>
     <string name="walk_channel">Walks</string>
-    <string name="walk_notification_title">Walk in progress</string>
-    <string name="walk_notification_text">Stories play as you turn onto each street</string>
     <string name="walk_in_progress">Walk in progress</string>
     <string name="walk_starting">Starting your walk</string>
     <string name="walk_cancel">Cancel</string>

@@ -34,6 +34,6 @@ fun PortraitPlaceholder(person: String, shape: Shape, fontSize: TextUnit, modifi
 }
 
 /** The first letters of the first and last words of [person]. */
-private fun initials(person: String): String =
+fun initials(person: String): String =
     person.split(' ').filter { it.isNotEmpty() }.let { listOf(it.first(), it.last()).distinct() }
         .joinToString("") { it.take(1).uppercase() }
