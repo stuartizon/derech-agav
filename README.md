@@ -8,7 +8,7 @@ It covers Tel Aviv only, and is likely to stay that way.
 
 ## Status
 
-Early days. The app shows its onboarding screen, then the offline map of Tel Aviv with a dot for where you are. Tap **Start a walk**, lock the phone and walk: as you walk onto each street, the street guide's English entry for its namesake plays with the phone's own text to speech, in a mini player over the map. The full player opens as the walk starts, showing how long you've walked and how many streets you've heard. **End walk** at the bottom of the full player, or on the "Walk in progress" notification, ends it. Long-pressing any street on the map plays its story at once, so you can try the players without walking. The first milestone is a throwaway test app with a MapLibre map of Tel Aviv, live street detection on real walks, and on-phone speech reading a few hand-written stories.
+Early days. The app shows its onboarding screen, then the offline map of Tel Aviv with a dot for where you are. Tap **Start a walk**, lock the phone and walk: as you walk onto each street, the street guide's English entry for its namesake plays with the phone's own text to speech, in a mini player over the map. The full player opens as the walk starts, showing how long you've walked and how many streets you've heard. The story and its controls show on the lock screen, and earbud and headphone buttons play and pause it. **End walk** at the bottom of the full player ends it. Long-pressing any street on the map plays its story at once, so you can try the players without walking. The first milestone is a throwaway test app with a MapLibre map of Tel Aviv, live street detection on real walks, and on-phone speech reading a few hand-written stories.
 
 ## Running the app
 

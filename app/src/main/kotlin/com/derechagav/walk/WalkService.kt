@@ -1,27 +1,24 @@
 package com.derechagav.walk
 
 import android.annotation.SuppressLint
-import android.app.Notification
-import android.app.NotificationChannel
 import android.app.NotificationManager
-import android.app.PendingIntent
 import android.app.Service
+import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
+import android.content.IntentFilter
 import android.content.pm.ServiceInfo
 import android.location.Location
 import android.location.LocationListener
 import android.location.LocationManager
+import android.media.AudioManager
 import android.os.Bundle
 import android.os.IBinder
 import android.os.Looper
 import android.os.SystemClock
-import androidx.core.app.NotificationCompat
 import androidx.core.app.ServiceCompat
 import androidx.core.content.ContextCompat
 import com.derechagav.DerechAgavApplication
-import com.derechagav.MainActivity
-import com.derechagav.R
 import com.derechagav.location.hasLocationPermission
 import com.derechagav.streets.Fix
 import kotlinx.coroutines.MainScope
@@ -33,8 +30,11 @@ import kotlinx.coroutines.launch
  * once a second, and the walk plays each street's story as you walk onto it.
  *
  * It's a foreground service, of the `location` and `mediaPlayback` types, with a "Starting your
- * walk" notification that has a Cancel button, which become "Walk in progress" and End walk once
- * the first story starts. So it keeps going with the screen off
+ * walk" notification that has a Cancel button. Once the first story starts, the notification
+ * shows the story and its controls, on the lock screen too, through a
+ * [StorySession] that also takes earbud and headphone buttons. Unplugging headphones or
+ * disconnecting earbuds pauses the story, so it doesn't carry on out loud. It keeps going with
+ * the screen off
  * using only "while using the app" location: Android counts a foreground service the
  * user started from the app as the app being in use. The location never leaves the phone.
  */
@@ -42,6 +42,11 @@ class WalkService : Service(), LocationListener {
 
     private val scope = MainScope()
     private var listening = false
+    private var session: StorySession? = null
+
+    private val unplugged = object : BroadcastReceiver() {
+        override fun onReceive(context: Context, intent: Intent) = walk.playback.pause()
+    }
 
     private val walk get() = (application as DerechAgavApplication).walk
 
@@ -51,6 +56,7 @@ class WalkService : Service(), LocationListener {
         when (intent?.action) {
             ACTION_START -> start()
             ACTION_END -> end()
+            ACTION_PLAY_PAUSE -> walk.playback.playPause()
         }
         // If Android kills the service, don't restart it: a walk needs the user to start it.
         return START_NOT_STICKY
@@ -62,10 +68,18 @@ class WalkService : Service(), LocationListener {
             stopSelf()
             return
         }
+        val session = StorySession(this, walk.playback, onChange = ::updateNotification)
+        this.session = session
+        ContextCompat.registerReceiver(
+            this,
+            unplugged,
+            IntentFilter(AudioManager.ACTION_AUDIO_BECOMING_NOISY),
+            ContextCompat.RECEIVER_NOT_EXPORTED,
+        )
         ServiceCompat.startForeground(
             this,
             NOTIFICATION_ID,
-            notification(),
+            notification(session),
             ServiceInfo.FOREGROUND_SERVICE_TYPE_LOCATION or ServiceInfo.FOREGROUND_SERVICE_TYPE_MEDIA_PLAYBACK,
         )
         scope.launch {
@@ -80,6 +94,7 @@ class WalkService : Service(), LocationListener {
     private fun end() {
         stopListening()
         walk.end()
+        release()
         ServiceCompat.stopForeground(this, ServiceCompat.STOP_FOREGROUND_REMOVE)
         stopSelf()
     }
@@ -88,7 +103,15 @@ class WalkService : Service(), LocationListener {
         scope.cancel()
         stopListening()
         if (walk.inProgress) walk.end()
+        release()
         super.onDestroy()
+    }
+
+    private fun release() {
+        val session = session ?: return
+        this.session = null
+        unregisterReceiver(unplugged)
+        session.release()
     }
 
     // The same raw GPS, once a second, that the street detector is tested on.
@@ -127,20 +150,15 @@ class WalkService : Service(), LocationListener {
 
     override fun onLocationChanged(location: Location) {
         walk.onFix(location.toFix())
-        updateNotification()
     }
 
-    private var notifiedStarted = false
-
-    // The notification says the walk is starting until its first story, then that it's in
-    // progress, with Cancel becoming End walk. A story chosen in the app shows here with the next
-    // fix, a second later.
     private fun updateNotification() {
-        val started = walk.storiesHeard > 0
-        if (started == notifiedStarted) return
-        notifiedStarted = started
-        getSystemService(NotificationManager::class.java).notify(NOTIFICATION_ID, notification(started))
+        val session = session ?: return
+        getSystemService(NotificationManager::class.java).notify(NOTIFICATION_ID, notification(session))
     }
+
+    private fun notification(session: StorySession) =
+        walkNotification(this, walk.storiesHeard > 0, walk.playback.nowPlaying, session.token)
 
     // Older Android versions call these, and crash if they aren't there.
     @Deprecated("Deprecated in Android")
@@ -159,32 +177,10 @@ class WalkService : Service(), LocationListener {
         bearing = if (hasBearing()) bearing else null,
     )
 
-    private fun notification(started: Boolean = false): Notification {
-        getSystemService(NotificationManager::class.java).createNotificationChannel(
-            NotificationChannel(CHANNEL_ID, getString(R.string.walk_channel), NotificationManager.IMPORTANCE_LOW),
-        )
-        val end = PendingIntent.getService(this, 0, endIntent(this), PendingIntent.FLAG_IMMUTABLE)
-        // Opens the app as its launcher icon does, back where it was if it's still open.
-        val openApp = Intent(this, MainActivity::class.java)
-            .setAction(Intent.ACTION_MAIN)
-            .addCategory(Intent.CATEGORY_LAUNCHER)
-            .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_RESET_TASK_IF_NEEDED)
-        val open = PendingIntent.getActivity(this, 0, openApp, PendingIntent.FLAG_IMMUTABLE)
-        return NotificationCompat.Builder(this, CHANNEL_ID)
-            .setSmallIcon(R.drawable.ic_walk)
-            .setContentTitle(getString(if (started) R.string.walk_notification_title else R.string.walk_starting))
-            .setContentText(getString(if (started) R.string.walk_notification_text else R.string.walk_starting_notification_text))
-            .setContentIntent(open)
-            .setOngoing(true)
-            .addAction(0, getString(if (started) R.string.walk_end else R.string.walk_cancel), end)
-            .setForegroundServiceBehavior(NotificationCompat.FOREGROUND_SERVICE_IMMEDIATE)
-            .build()
-    }
-
     companion object {
         const val ACTION_START = "com.derechagav.walk.START"
         const val ACTION_END = "com.derechagav.walk.END"
-        private const val CHANNEL_ID = "walk"
+        const val ACTION_PLAY_PAUSE = "com.derechagav.walk.PLAY_PAUSE"
         private const val NOTIFICATION_ID = 2
         private const val INTERVAL_MILLIS = 1_000L
         private const val LAST_FIX_MAX_AGE_MILLIS = 30_000L

@@ -1,0 +1,131 @@
+package com.derechagav.walk
+
+import android.content.Intent
+import android.media.MediaMetadata
+import android.media.session.PlaybackState
+import android.os.Looper
+import android.view.KeyEvent
+import com.derechagav.stories.Narrator
+import com.derechagav.stories.Playback
+import com.derechagav.stories.Story
+import org.junit.After
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNotNull
+import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.RobolectricTestRunner
+import org.robolectric.RuntimeEnvironment
+import org.robolectric.Shadows.shadowOf
+import org.robolectric.annotation.Config
+
+@RunWith(RobolectricTestRunner::class)
+@Config(sdk = [34])
+class StorySessionTest {
+
+    private val dizengoff = Story(entry = "דיזנגוף, מאיר", person = "Meir Dizengoff", text = "The first mayor of Tel Aviv, ".repeat(20))
+
+    private var stopped = false
+    private var onProgress: (Int) -> Unit = {}
+
+    private val narrator = object : Narrator {
+        override fun speak(text: String, from: Int, intro: String?, onProgress: (Int) -> Unit, onDone: () -> Unit) {
+            stopped = false
+            this@StorySessionTest.onProgress = onProgress
+        }
+
+        override fun stop() {
+            stopped = true
+        }
+    }
+
+    private val playback = Playback(narrator)
+    private val session = StorySession(RuntimeEnvironment.getApplication(), playback)
+
+    @After
+    fun tearDown() = session.release()
+
+    private fun idle() = shadowOf(Looper.getMainLooper()).idle()
+
+    /** Plays Dizengoff's story, as walking onto Dizengoff would. */
+    private fun playDizengoff() {
+        playback.onStreet(dizengoff, "Dizengoff Street")
+        idle()
+    }
+
+    private fun press(keyCode: Int) {
+        val event = KeyEvent(KeyEvent.ACTION_DOWN, keyCode)
+        session.callback.onMediaButtonEvent(Intent(Intent.ACTION_MEDIA_BUTTON).putExtra(Intent.EXTRA_KEY_EVENT, event))
+        idle()
+    }
+
+    @Test
+    fun `before a story, the lock screen has nothing to show`() {
+        idle()
+
+        assertEquals(PlaybackState.STATE_NONE, session.state.state)
+    }
+
+    @Test
+    fun `while a story plays, the lock screen shows only the street, and how long the story is`() {
+        playDizengoff()
+
+        assertEquals(PlaybackState.STATE_PLAYING, session.state.state)
+        val metadata = session.metadata!!
+        assertEquals("Dizengoff Street", metadata.getString(MediaMetadata.METADATA_KEY_TITLE))
+        assertNull(metadata.getString(MediaMetadata.METADATA_KEY_ARTIST))
+        assertEquals(playback.nowPlaying!!.durationSeconds * 1000L, metadata.getLong(MediaMetadata.METADATA_KEY_DURATION))
+        assertNotNull(metadata.getBitmap(MediaMetadata.METADATA_KEY_ART))
+    }
+
+    @Test
+    fun `the lock screen has only play and pause, with no skip buttons or End walk`() {
+        playDizengoff()
+
+        assertEquals(emptyList<PlaybackState.CustomAction>(), session.state.customActions)
+        assertEquals(
+            PlaybackState.ACTION_PLAY or PlaybackState.ACTION_PAUSE or PlaybackState.ACTION_PLAY_PAUSE,
+            session.state.actions,
+        )
+    }
+
+    @Test
+    fun `pausing from the lock screen pauses the story, and play carries on`() {
+        playDizengoff()
+
+        session.callback.onPause()
+        idle()
+
+        assertTrue(stopped)
+        assertEquals(PlaybackState.STATE_PAUSED, session.state.state)
+
+        session.callback.onPlay()
+        idle()
+
+        assertEquals(PlaybackState.STATE_PLAYING, session.state.state)
+    }
+
+    @Test
+    fun `the earbuds' button pauses the story and plays it again`() {
+        playDizengoff()
+
+        press(KeyEvent.KEYCODE_MEDIA_PLAY_PAUSE)
+        assertFalse(playback.nowPlaying!!.playing)
+
+        press(KeyEvent.KEYCODE_HEADSETHOOK)
+        assertTrue(playback.nowPlaying!!.playing)
+    }
+
+    @Test
+    fun `the lock screen shows how far into the story it is`() {
+        playDizengoff()
+
+        onProgress(150)
+        idle()
+
+        assertTrue(session.state.position > 0)
+        assertEquals(playback.nowPlaying!!.elapsedSeconds * 1000L, session.state.position)
+    }
+}

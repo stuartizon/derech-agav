@@ -107,9 +107,8 @@ class Playback(private val narrator: Narrator) {
         }
     }
 
-    /** Pauses the story, if it's playing, and forgets any story waiting to play after it. */
+    /** Pauses the story, if it's playing. */
     fun pause() {
-        next = null
         val current = nowPlaying ?: return
         if (!current.playing) return
         narrator.stop()
