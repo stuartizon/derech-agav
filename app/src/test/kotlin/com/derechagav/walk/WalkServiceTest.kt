@@ -135,14 +135,14 @@ class WalkServiceTest {
     }
 
     @Test
-    fun `once a story plays, the notification is a media notification with the person, the street and controls`() {
+    fun `once a story plays, the notification is a media notification with the street and controls`() {
         startWalk()
 
         walkAlong(alongNordau)
 
         val notification = notification()
-        assertEquals("Max Nordau", shadowOf(notification).contentTitle)
-        assertEquals("Nordau Avenue", shadowOf(notification).contentText)
+        assertEquals("Nordau Avenue", shadowOf(notification).contentTitle)
+        assertNull(shadowOf(notification).contentText)
         assertNotNull(notification.extras.getParcelable(Notification.EXTRA_MEDIA_SESSION, MediaSession.Token::class.java))
         assertEquals(
             listOf("Pause"),

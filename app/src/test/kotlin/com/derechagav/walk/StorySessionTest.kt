@@ -12,6 +12,7 @@ import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotNull
+import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -68,13 +69,13 @@ class StorySessionTest {
     }
 
     @Test
-    fun `while a story plays, the lock screen shows the person, the street and how long it is`() {
+    fun `while a story plays, the lock screen shows only the street, and how long the story is`() {
         playDizengoff()
 
         assertEquals(PlaybackState.STATE_PLAYING, session.state.state)
         val metadata = session.metadata!!
-        assertEquals("Meir Dizengoff", metadata.getString(MediaMetadata.METADATA_KEY_TITLE))
-        assertEquals("Dizengoff Street", metadata.getString(MediaMetadata.METADATA_KEY_ARTIST))
+        assertEquals("Dizengoff Street", metadata.getString(MediaMetadata.METADATA_KEY_TITLE))
+        assertNull(metadata.getString(MediaMetadata.METADATA_KEY_ARTIST))
         assertEquals(playback.nowPlaying!!.durationSeconds * 1000L, metadata.getLong(MediaMetadata.METADATA_KEY_DURATION))
         assertNotNull(metadata.getBitmap(MediaMetadata.METADATA_KEY_ART))
     }
