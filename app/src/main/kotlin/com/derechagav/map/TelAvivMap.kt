@@ -119,20 +119,6 @@ private fun MapView.showMyLocation(show: Boolean) {
 }
 
 /**
- * Moves the map to where the user is, zooming in to street level if it's further out. Does
- * nothing until the phone knows where they are.
- */
-private fun MapView.centreOnMe() {
-    getMapAsync { map ->
-        val dot = map.locationComponent
-        if (!dot.isLocationComponentActivated) return@getMapAsync
-        val here = dot.lastKnownLocation ?: return@getMapAsync
-        val zoom = max(map.cameraPosition.zoom, TelAvivCamera.STREET_ZOOM)
-        map.animateCamera(CameraUpdateFactory.newLatLngZoom(LatLng(here.latitude, here.longitude), zoom))
-    }
-}
-
-/**
  * The "you're here" dot as drawn in the design: pink, with a white ring and a soft pink glow.
  * The same drawable stands in for MapLibre's background and stale-location drawables, with no
  * tint and no shadow, so the dot always looks the same.
@@ -151,9 +137,24 @@ private fun youAreHere(context: Context): LocationComponentOptions {
         .build()
 }
 
-private fun createMapView(context: Context, onLongPress: MapLongPress): MapView {
+private fun createMapView(context: Context, onLongPress: MapLongPress): TelAvivMapView {
     MapLibre.getInstance(context)
-    return MapView(context).apply {
+    return TelAvivMapView(context, onLongPress)
+}
+
+/**
+ * MapLibre's map view, set up for Tel Aviv: it can't move past the map file's edges, and can
+ * move to where the user is.
+ */
+private class TelAvivMapView(context: Context, onLongPress: MapLongPress) : MapView(context) {
+    /**
+     * Whether the map is gliding to where the user is. Changing MapLibre's camera limits stops
+     * any glide in its tracks, so they're set for where it ends before it starts, and left
+     * alone until it ends.
+     */
+    private var centring = false
+
+    init {
         onCreate(null)
         getMapAsync { map ->
             map.addOnMapLongClickListener { point ->
@@ -170,27 +171,53 @@ private fun createMapView(context: Context, onLongPress: MapLongPress): MapView 
                 isRotateGesturesEnabled = false
                 isTiltGesturesEnabled = false
             }
-            val limitCamera = { map.limitCamera(width, height, resources.displayMetrics.density) }
-            addOnLayoutChangeListener { _, _, _, _, _, _, _, _, _ -> limitCamera() }
-            map.addOnCameraMoveListener { limitCamera() }
+            addOnLayoutChangeListener { _, _, _, _, _, _, _, _, _ -> limitCamera(map) }
+            map.addOnCameraMoveListener { if (!centring) limitCamera(map) }
             map.setMaxZoomPreference(TelAvivCamera.MAX_ZOOM)
             map.cameraPosition = CameraPosition.Builder()
                 .target(LatLng(TelAvivCamera.START_LAT, TelAvivCamera.START_LON))
                 .zoom(TelAvivCamera.START_ZOOM)
                 .build()
-            limitCamera()
+            limitCamera(map)
             map.setStyle(Style.Builder().fromUri("asset://${MapAssets.STYLE}"))
         }
     }
+
+    /**
+     * Moves the map to where the user is, zooming in to street level if it's further out. Does
+     * nothing until the phone knows where they are.
+     */
+    fun centreOnMe() {
+        getMapAsync { map ->
+            val dot = map.locationComponent
+            if (!dot.isLocationComponentActivated) return@getMapAsync
+            val here = dot.lastKnownLocation ?: return@getMapAsync
+            val zoom = max(map.cameraPosition.zoom, TelAvivCamera.STREET_ZOOM)
+            limitCamera(map, zoom)
+            centring = true
+            val done = object : MapLibreMap.CancelableCallback {
+                override fun onFinish() = finished()
+                override fun onCancel() = finished()
+                private fun finished() {
+                    centring = false
+                    limitCamera(map)
+                }
+            }
+            map.animateCamera(CameraUpdateFactory.newLatLngZoom(LatLng(here.latitude, here.longitude), zoom), done)
+        }
+    }
+
+    private fun limitCamera(map: MapLibreMap, zoom: Double = map.cameraPosition.zoom) =
+        map.limitCamera(width, height, resources.displayMetrics.density, zoom)
 }
 
-/** Keeps the map file's edges out of view, at the camera's current zoom. */
-private fun MapLibreMap.limitCamera(widthPx: Int, heightPx: Int, density: Float) {
+/** Keeps the map file's edges out of view at this [zoom]. */
+private fun MapLibreMap.limitCamera(widthPx: Int, heightPx: Int, density: Float, zoom: Double) {
     if (widthPx == 0 || heightPx == 0) return
     val width = widthPx / density
     val height = heightPx / density
     setMinZoomPreference(TelAvivCamera.minZoomFor(width, height))
-    val area = TelAvivCamera.targetAreaFor(width, height, cameraPosition.zoom)
+    val area = TelAvivCamera.targetAreaFor(width, height, zoom)
     setLatLngBoundsForCameraTarget(LatLngBounds.from(area.north, area.east, area.south, area.west))
 }
 
