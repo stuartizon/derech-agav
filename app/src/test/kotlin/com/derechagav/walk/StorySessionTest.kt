@@ -42,8 +42,7 @@ class StorySessionTest {
     }
 
     private val playback = Playback(narrator)
-    private var walkEnded = false
-    private val session = StorySession(RuntimeEnvironment.getApplication(), playback, onEndWalk = { walkEnded = true })
+    private val session = StorySession(RuntimeEnvironment.getApplication(), playback)
 
     @After
     fun tearDown() = session.release()
@@ -87,11 +86,11 @@ class StorySessionTest {
     }
 
     @Test
-    fun `the lock screen has back and forward 10 seconds and End walk`() {
+    fun `the lock screen has back and forward 10 seconds, but not End walk, which is in the app`() {
         playDizengoff()
 
         assertEquals(
-            listOf("Back 10 seconds", "Forward 10 seconds", "End walk"),
+            listOf("Back 10 seconds", "Forward 10 seconds"),
             session.state.customActions.map { it.name.toString() },
         )
     }
@@ -142,14 +141,5 @@ class StorySessionTest {
         customAction(StorySession.ACTION_BACK)
 
         assertEquals(0, spokenFrom)
-    }
-
-    @Test
-    fun `End walk on the lock screen ends the walk`() {
-        playDizengoff()
-
-        customAction(StorySession.ACTION_END_WALK)
-
-        assertTrue(walkEnded)
     }
 }

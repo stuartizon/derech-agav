@@ -101,8 +101,8 @@ class WalkServiceTest {
         shadowOf(Looper.getMainLooper()).idle()
     }
 
-    /** Taps End walk on the notification, which says Cancel before the first story. */
-    private fun tapEndWalk() = tap(notification().actions.last().title.toString())
+    /** Taps Cancel on the notification, which it has before the walk's first story. */
+    private fun tapCancel() = tap("Cancel")
 
     /** Sends [fixes] as the phone's GPS would, one a second. */
     private fun walkAlong(fixes: List<Fix>) {
@@ -145,7 +145,7 @@ class WalkServiceTest {
         assertEquals("Nordau Avenue", shadowOf(notification).contentText)
         assertNotNull(notification.extras.getParcelable(Notification.EXTRA_MEDIA_SESSION, MediaSession.Token::class.java))
         assertEquals(
-            listOf("Back 10 seconds", "Pause", "Forward 10 seconds", "End walk"),
+            listOf("Back 10 seconds", "Pause", "Forward 10 seconds"),
             notification.actions.map { it.title },
         )
     }
@@ -213,10 +213,10 @@ class WalkServiceTest {
     }
 
     @Test
-    fun `End walk on the notification ends the walk and takes the notification away`() {
+    fun `Cancel on the notification ends the walk and takes the notification away`() {
         startWalk()
 
-        tapEndWalk()
+        tapCancel()
 
         assertFalse(walk.inProgress)
         assertTrue(shadowOf(service.get()).isForegroundStopped)
@@ -227,7 +227,7 @@ class WalkServiceTest {
     fun `once the walk ends, it uses no location and plays nothing`() {
         startWalk()
 
-        tapEndWalk()
+        tapCancel()
         walkAlong(alongNordau)
 
         assertTrue(shadowOf(locationManager).getLocationUpdateListeners(GPS_PROVIDER).isEmpty())
