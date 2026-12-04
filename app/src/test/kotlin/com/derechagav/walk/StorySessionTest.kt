@@ -26,14 +26,13 @@ class StorySessionTest {
 
     private val dizengoff = Story(entry = "דיזנגוף, מאיר", person = "Meir Dizengoff", text = "The first mayor of Tel Aviv, ".repeat(20))
 
-    /** Where a stand-in for text to speech was last asked to start reading. */
-    private var spokenFrom: Int? = null
     private var stopped = false
+    private var onProgress: (Int) -> Unit = {}
 
     private val narrator = object : Narrator {
         override fun speak(text: String, from: Int, intro: String?, onProgress: (Int) -> Unit, onDone: () -> Unit) {
-            spokenFrom = from
             stopped = false
+            this@StorySessionTest.onProgress = onProgress
         }
 
         override fun stop() {
@@ -61,11 +60,6 @@ class StorySessionTest {
         idle()
     }
 
-    private fun customAction(action: String) {
-        session.callback.onCustomAction(action, null)
-        idle()
-    }
-
     @Test
     fun `before a story, the lock screen has nothing to show`() {
         idle()
@@ -86,12 +80,13 @@ class StorySessionTest {
     }
 
     @Test
-    fun `the lock screen has back and forward 10 seconds, but not End walk, which is in the app`() {
+    fun `the lock screen has only play and pause, with no skip buttons or End walk`() {
         playDizengoff()
 
+        assertEquals(emptyList<PlaybackState.CustomAction>(), session.state.customActions)
         assertEquals(
-            listOf("Back 10 seconds", "Forward 10 seconds"),
-            session.state.customActions.map { it.name.toString() },
+            PlaybackState.ACTION_PLAY or PlaybackState.ACTION_PAUSE or PlaybackState.ACTION_PLAY_PAUSE,
+            session.state.actions,
         )
     }
 
@@ -123,23 +118,13 @@ class StorySessionTest {
     }
 
     @Test
-    fun `forward 10 seconds moves the story and where the lock screen shows it`() {
+    fun `the lock screen shows how far into the story it is`() {
         playDizengoff()
 
-        customAction(StorySession.ACTION_FORWARD)
+        onProgress(150)
+        idle()
 
-        assertEquals(149, spokenFrom) // The start of the word 150 characters in.
-        assertEquals(playback.nowPlaying!!.elapsedSeconds * 1000L, session.state.position)
         assertTrue(session.state.position > 0)
-    }
-
-    @Test
-    fun `back 10 seconds moves the story back`() {
-        playDizengoff()
-        customAction(StorySession.ACTION_FORWARD)
-
-        customAction(StorySession.ACTION_BACK)
-
-        assertEquals(0, spokenFrom)
+        assertEquals(playback.nowPlaying!!.elapsedSeconds * 1000L, session.state.position)
     }
 }

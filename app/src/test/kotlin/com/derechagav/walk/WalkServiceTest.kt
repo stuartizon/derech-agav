@@ -145,7 +145,7 @@ class WalkServiceTest {
         assertEquals("Nordau Avenue", shadowOf(notification).contentText)
         assertNotNull(notification.extras.getParcelable(Notification.EXTRA_MEDIA_SESSION, MediaSession.Token::class.java))
         assertEquals(
-            listOf("Back 10 seconds", "Pause", "Forward 10 seconds"),
+            listOf("Pause"),
             notification.actions.map { it.title },
         )
     }
