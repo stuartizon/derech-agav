@@ -59,6 +59,7 @@ fun TelAvivMap(
     modifier: Modifier = Modifier,
     showMyLocation: Boolean = false,
     onLongPress: MapLongPress = { _, _ -> false },
+    centreOnMe: CentreOnMe = CentreOnMe(),
 ) {
     val context = LocalContext.current
     val currentOnLongPress by rememberUpdatedState(onLongPress)

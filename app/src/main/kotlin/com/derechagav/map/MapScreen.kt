@@ -75,7 +75,7 @@ import kotlinx.coroutines.flow.first
  */
 @Composable
 fun MapScreen(
-    map: @Composable (Modifier, showMyLocation: Boolean, onLongPress: MapLongPress) -> Unit,
+    map: @Composable (Modifier, showMyLocation: Boolean, onLongPress: MapLongPress, centreOnMe: CentreOnMe) -> Unit,
     location: LocationPermission,
     modifier: Modifier = Modifier,
     onMapLongPress: MapLongPress = { _, _ -> false },
@@ -87,6 +87,7 @@ fun MapScreen(
     onChooseStreet: (StreetChoice) -> Unit = {},
 ) {
     var creditShown by rememberSaveable { mutableStateOf(true) }
+    val centreOnMe = remember { CentreOnMe() }
     val sheet = rememberPlayerSheet()
     val walking = walk != null
     val hasPlayer = nowPlaying != null || walking
@@ -125,7 +126,7 @@ fun MapScreen(
             .onSizeChanged { sheet.travel = it.height.toFloat().coerceAtLeast(1f) }
             .onAnyTouch { creditShown = false },
     ) {
-        map(Modifier.fillMaxSize(), location.granted, onMapLongPress)
+        map(Modifier.fillMaxSize(), location.granted, onMapLongPress, centreOnMe)
         if (!location.granted) {
             LocationBanner(
                 onAllow = location.request,
