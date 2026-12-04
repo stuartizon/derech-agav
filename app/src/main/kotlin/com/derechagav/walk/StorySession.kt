@@ -35,7 +35,7 @@ class StorySession(
     var state: PlaybackState = PlaybackState.Builder().build()
         private set
 
-    /** The person, street, length and portrait Android's media controls show, once a story plays. */
+    /** The street, length and portrait Android's media controls show, once a story plays. */
     var metadata: MediaMetadata? = null
         private set
 
@@ -116,8 +116,7 @@ class StorySession(
 
     private fun metadataOf(nowPlaying: NowPlaying): MediaMetadata = MediaMetadata.Builder()
         .putString(MediaMetadata.METADATA_KEY_MEDIA_ID, nowPlaying.story.entry)
-        .putString(MediaMetadata.METADATA_KEY_TITLE, nowPlaying.story.person)
-        .putString(MediaMetadata.METADATA_KEY_ARTIST, nowPlaying.street)
+        .putString(MediaMetadata.METADATA_KEY_TITLE, nowPlaying.street)
         .putLong(MediaMetadata.METADATA_KEY_DURATION, nowPlaying.durationSeconds * 1000L)
         .putBitmap(MediaMetadata.METADATA_KEY_ART, portraitArt(context, nowPlaying.story.person))
         .build()
