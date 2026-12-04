@@ -29,13 +29,8 @@
     <string name="walk_starting">Starting your walk</string>
     <string name="walk_cancel">Cancel</string>
     <string name="walk_starting_notification_text">Stories start as soon as we know your street</string>
-    <!-- The minutes walked and the streets heard, under "Walk in progress": "12 min, 5 streets". -->
-    <string name="walk_progress">%1$s, %2$s</string>
+    <!-- The minutes walked, under "Walk in progress": "12 min". -->
     <string name="walk_minutes">%d min</string>
-    <plurals name="walk_streets">
-        <item quantity="one">%d street</item>
-        <item quantity="other">%d streets</item>
-    </plurals>
     <string name="walk_first_story_title">Your first story is on its way</string>
     <string name="walk_first_story_body">It starts as you walk onto a street with a story. Lock your phone and keep walking, and the stories play on.</string>
     <string name="walk_pick_title">Which street are you on?</string>
