@@ -57,8 +57,6 @@ class WalkService : Service(), LocationListener {
             ACTION_START -> start()
             ACTION_END -> end()
             ACTION_PLAY_PAUSE -> walk.playback.playPause()
-            ACTION_BACK -> walk.playback.skipBack()
-            ACTION_FORWARD -> walk.playback.skipForward()
         }
         // If Android kills the service, don't restart it: a walk needs the user to start it.
         return START_NOT_STICKY
@@ -183,8 +181,6 @@ class WalkService : Service(), LocationListener {
         const val ACTION_START = "com.derechagav.walk.START"
         const val ACTION_END = "com.derechagav.walk.END"
         const val ACTION_PLAY_PAUSE = "com.derechagav.walk.PLAY_PAUSE"
-        const val ACTION_BACK = "com.derechagav.walk.BACK"
-        const val ACTION_FORWARD = "com.derechagav.walk.FORWARD"
         private const val NOTIFICATION_ID = 2
         private const val INTERVAL_MILLIS = 1_000L
         private const val LAST_FIX_MAX_AGE_MILLIS = 30_000L

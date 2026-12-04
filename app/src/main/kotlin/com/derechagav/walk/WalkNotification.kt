@@ -17,7 +17,7 @@ import com.derechagav.stories.portraitArt
 /**
  * The walk's notification. Until the walk's first story it says "Starting your walk", with
  * Cancel. From then on it's a media notification for the story in [nowPlaying], tied to the
- * walk's media [session], with back and forward 10 seconds and play/pause. Android shows media
+ * walk's media [session], with play/pause. Android shows media
  * notifications on the lock screen, and even if notifications aren't allowed. It has no End walk,
  * as ending a walk asks first, in the app.
  */
@@ -39,13 +39,12 @@ fun walkNotification(context: Context, started: Boolean, nowPlaying: NowPlaying?
             .addAction(action(context, R.drawable.ic_stop, R.string.walk_cancel, WalkService.ACTION_END))
             .build()
     }
-    // Android 13 and later take the buttons from the media session; earlier versions show these.
+    // Android 13 and later take the button from the media session; earlier versions show this.
     return builder
         .setContentTitle(nowPlaying.story.person)
         .setContentText(nowPlaying.street)
         .setLargeIcon(portraitArt(context, nowPlaying.story.person, size = 256))
-        .setStyle(Notification.MediaStyle().setMediaSession(session).setShowActionsInCompactView(0, 1, 2))
-        .addAction(action(context, R.drawable.ic_replay_10, R.string.player_back_10, WalkService.ACTION_BACK))
+        .setStyle(Notification.MediaStyle().setMediaSession(session).setShowActionsInCompactView(0))
         .addAction(
             if (nowPlaying.playing) {
                 action(context, R.drawable.ic_pause, R.string.player_pause, WalkService.ACTION_PLAY_PAUSE)
@@ -53,7 +52,6 @@ fun walkNotification(context: Context, started: Boolean, nowPlaying: NowPlaying?
                 action(context, R.drawable.ic_play, R.string.player_play, WalkService.ACTION_PLAY_PAUSE)
             },
         )
-        .addAction(action(context, R.drawable.ic_forward_10, R.string.player_forward_10, WalkService.ACTION_FORWARD))
         .build()
 }
 

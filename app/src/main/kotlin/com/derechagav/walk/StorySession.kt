@@ -5,12 +5,10 @@ import android.content.Intent
 import android.media.MediaMetadata
 import android.media.session.MediaSession
 import android.media.session.PlaybackState
-import android.os.Bundle
 import android.view.KeyEvent
 import androidx.compose.runtime.snapshotFlow
 import androidx.compose.runtime.snapshots.Snapshot
 import androidx.core.content.IntentCompat
-import com.derechagav.R
 import com.derechagav.stories.NowPlaying
 import com.derechagav.stories.Playback
 import com.derechagav.stories.portraitArt
@@ -21,8 +19,9 @@ import kotlinx.coroutines.launch
 /**
  * The walk's media session, which shows the story playing on the lock screen and in Android's
  * media controls, and takes their buttons and earbud and headphone buttons. It shows what's in
- * [playback], and calls [onChange] when the story, or whether it's playing, changes. There's no
- * End walk here: ending a walk asks first, in the app.
+ * [playback], and calls [onChange] when the story, or whether it's playing, changes. It has only
+ * play and pause: ending a walk asks first, in the app, and skipping waits for recorded stories,
+ * which will be scrubbed along the timeline instead.
  */
 class StorySession(
     private val context: Context,
@@ -49,13 +48,6 @@ class StorySession(
         }
 
         override fun onPause() = playback.pause()
-
-        override fun onCustomAction(action: String, extras: Bundle?) {
-            when (action) {
-                ACTION_BACK -> playback.skipBack()
-                ACTION_FORWARD -> playback.skipForward()
-            }
-        }
 
         // Earbuds and headphones have one button, which plays and pauses. Android's own handling
         // of it waits to see if it's pressed twice, so it's handled here.
@@ -119,9 +111,6 @@ class StorySession(
                 if (playing) 1f else 0f,
             )
             .setActions(PlaybackState.ACTION_PLAY or PlaybackState.ACTION_PAUSE or PlaybackState.ACTION_PLAY_PAUSE)
-            // Android 13 and later show these beside play/pause, as there's no previous or next.
-            .addCustomAction(ACTION_BACK, context.getString(R.string.player_back_10), R.drawable.ic_replay_10)
-            .addCustomAction(ACTION_FORWARD, context.getString(R.string.player_forward_10), R.drawable.ic_forward_10)
             .build()
     }
 
@@ -138,10 +127,5 @@ class StorySession(
         writes.dispose()
         scope.cancel()
         session.release()
-    }
-
-    companion object {
-        const val ACTION_BACK = "com.derechagav.walk.BACK"
-        const val ACTION_FORWARD = "com.derechagav.walk.FORWARD"
     }
 }
