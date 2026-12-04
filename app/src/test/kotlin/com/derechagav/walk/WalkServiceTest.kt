@@ -3,7 +3,11 @@ package com.derechagav.walk
 import android.Manifest.permission.ACCESS_FINE_LOCATION
 import android.content.ComponentName
 import android.content.Context
+import android.app.Notification
 import android.app.NotificationManager
+import android.content.Intent
+import android.media.AudioManager
+import android.media.session.MediaSession
 import android.content.pm.ServiceInfo
 import android.location.Location
 import android.location.LocationManager
@@ -86,12 +90,19 @@ class WalkServiceTest {
         shadowOf(Looper.getMainLooper()).idle()
     }
 
-    /** Taps End walk on the notification. */
-    private fun tapEndWalk() {
-        val endWalk = shadowOf(service.get()).lastForegroundNotification.actions.single()
-        service.withIntent(shadowOf(endWalk.actionIntent).savedIntent).startCommand(0, 2)
+    /** The walk's notification as it is now. */
+    private fun notification(): Notification =
+        shadowOf(app.getSystemService(NotificationManager::class.java)).allNotifications.last()
+
+    /** Taps the button on the notification with this [title]. */
+    private fun tap(title: String) {
+        val action = notification().actions.single { it.title == title }
+        service.withIntent(shadowOf(action.actionIntent).savedIntent).startCommand(0, 2)
         shadowOf(Looper.getMainLooper()).idle()
     }
+
+    /** Taps End walk on the notification, which says Cancel before the first story. */
+    private fun tapEndWalk() = tap(notification().actions.last().title.toString())
 
     /** Sends [fixes] as the phone's GPS would, one a second. */
     private fun walkAlong(fixes: List<Fix>) {
@@ -124,14 +135,42 @@ class WalkServiceTest {
     }
 
     @Test
-    fun `once the first story starts, the notification says Walk in progress with End walk`() {
+    fun `once a story plays, the notification is a media notification with the person, the street and controls`() {
         startWalk()
 
         walkAlong(alongNordau)
 
-        val notification = shadowOf(app.getSystemService(NotificationManager::class.java)).allNotifications.last()
-        assertEquals("Walk in progress", shadowOf(notification).contentTitle)
-        assertEquals("End walk", notification.actions.single().title)
+        val notification = notification()
+        assertEquals("Max Nordau", shadowOf(notification).contentTitle)
+        assertEquals("Nordau Avenue", shadowOf(notification).contentText)
+        assertNotNull(notification.extras.getParcelable(Notification.EXTRA_MEDIA_SESSION, MediaSession.Token::class.java))
+        assertEquals(
+            listOf("Back 10 seconds", "Pause", "Forward 10 seconds", "End walk"),
+            notification.actions.map { it.title },
+        )
+    }
+
+    @Test
+    fun `Pause on the notification pauses the story, and Play carries on`() {
+        startWalk()
+        walkAlong(alongNordau)
+
+        tap("Pause")
+
+        assertFalse(walk.playback.nowPlaying!!.playing)
+        tap("Play")
+        assertTrue(walk.playback.nowPlaying!!.playing)
+    }
+
+    @Test
+    fun `unplugging headphones or disconnecting earbuds pauses the story`() {
+        startWalk()
+        walkAlong(alongNordau)
+
+        app.sendBroadcast(Intent(AudioManager.ACTION_AUDIO_BECOMING_NOISY))
+        shadowOf(Looper.getMainLooper()).idle()
+
+        assertFalse(walk.playback.nowPlaying!!.playing)
     }
 
     @Test
