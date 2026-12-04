@@ -10,6 +10,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import com.derechagav.location.rememberLocationPermission
+import com.derechagav.map.CentreOnMe
 import com.derechagav.map.MapLongPress
 import com.derechagav.map.MapScreen
 import com.derechagav.map.TelAvivMap
@@ -42,8 +43,8 @@ import com.derechagav.walk.rememberWalk
  */
 @Composable
 fun AppScreens(
-    map: @Composable (Modifier, showMyLocation: Boolean, onLongPress: MapLongPress) -> Unit =
-        { modifier, showMyLocation, onLongPress -> TelAvivMap(modifier, showMyLocation, onLongPress) },
+    map: @Composable (Modifier, showMyLocation: Boolean, onLongPress: MapLongPress, centreOnMe: CentreOnMe) -> Unit =
+        { modifier, showMyLocation, onLongPress, centreOnMe -> TelAvivMap(modifier, showMyLocation, onLongPress, centreOnMe) },
     streets: @Composable () -> List<Street>? = { rememberStreetShapes() },
     stories: @Composable () -> Stories? = { rememberStories() },
     walk: @Composable () -> Walk = { rememberWalk() },

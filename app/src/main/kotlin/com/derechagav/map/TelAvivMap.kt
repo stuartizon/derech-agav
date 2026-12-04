@@ -6,6 +6,7 @@ import android.view.HapticFeedbackConstants
 import androidx.compose.ui.graphics.toArgb
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
@@ -21,6 +22,7 @@ import com.derechagav.streets.LatLon
 import com.derechagav.ui.theme.Bougainvillea
 import org.maplibre.android.MapLibre
 import org.maplibre.android.camera.CameraPosition
+import org.maplibre.android.camera.CameraUpdateFactory
 import org.maplibre.android.geometry.LatLng
 import org.maplibre.android.geometry.LatLngBounds
 import org.maplibre.android.location.LocationComponentActivationOptions
@@ -52,13 +54,15 @@ private const val FINGER_REACH_DP = 24
  * The offline map of Tel Aviv, drawn by MapLibre from the bundled map file and style. With
  * [showMyLocation], a pink dot shows where the user is. MapLibre stops following location when
  * the map stops, so it's used only while the app is on screen. A long press goes to
- * [onLongPress], and the phone gives a short buzz when it does something with it.
+ * [onLongPress], and the phone gives a short buzz when it does something with it. Each request
+ * from [centreOnMe] moves the map to where the user is.
  */
 @Composable
 fun TelAvivMap(
     modifier: Modifier = Modifier,
     showMyLocation: Boolean = false,
     onLongPress: MapLongPress = { _, _ -> false },
+    centreOnMe: CentreOnMe = CentreOnMe(),
 ) {
     val context = LocalContext.current
     val currentOnLongPress by rememberUpdatedState(onLongPress)
@@ -80,6 +84,10 @@ fun TelAvivMap(
             lifecycle.removeObserver(observer)
             mapView.onDestroy()
         }
+    }
+
+    LaunchedEffect(centreOnMe, mapView) {
+        centreOnMe.requests.collect { mapView.centreOnMe() }
     }
 
     AndroidView(factory = { mapView }, modifier = modifier, update = { it.showMyLocation(showMyLocation) })
@@ -129,9 +137,24 @@ private fun youAreHere(context: Context): LocationComponentOptions {
         .build()
 }
 
-private fun createMapView(context: Context, onLongPress: MapLongPress): MapView {
+private fun createMapView(context: Context, onLongPress: MapLongPress): TelAvivMapView {
     MapLibre.getInstance(context)
-    return MapView(context).apply {
+    return TelAvivMapView(context, onLongPress)
+}
+
+/**
+ * MapLibre's map view, set up for Tel Aviv: it can't move past the map file's edges, and can
+ * move to where the user is.
+ */
+private class TelAvivMapView(context: Context, onLongPress: MapLongPress) : MapView(context) {
+    /**
+     * Whether the map is gliding to where the user is. Changing MapLibre's camera limits stops
+     * any glide in its tracks, so they're set for where it ends before it starts, and left
+     * alone until it ends.
+     */
+    private var centring = false
+
+    init {
         onCreate(null)
         getMapAsync { map ->
             map.addOnMapLongClickListener { point ->
@@ -148,27 +171,53 @@ private fun createMapView(context: Context, onLongPress: MapLongPress): MapView 
                 isRotateGesturesEnabled = false
                 isTiltGesturesEnabled = false
             }
-            val limitCamera = { map.limitCamera(width, height, resources.displayMetrics.density) }
-            addOnLayoutChangeListener { _, _, _, _, _, _, _, _, _ -> limitCamera() }
-            map.addOnCameraMoveListener { limitCamera() }
+            addOnLayoutChangeListener { _, _, _, _, _, _, _, _, _ -> limitCamera(map) }
+            map.addOnCameraMoveListener { if (!centring) limitCamera(map) }
             map.setMaxZoomPreference(TelAvivCamera.MAX_ZOOM)
             map.cameraPosition = CameraPosition.Builder()
                 .target(LatLng(TelAvivCamera.START_LAT, TelAvivCamera.START_LON))
                 .zoom(TelAvivCamera.START_ZOOM)
                 .build()
-            limitCamera()
+            limitCamera(map)
             map.setStyle(Style.Builder().fromUri("asset://${MapAssets.STYLE}"))
         }
     }
+
+    /**
+     * Moves the map to where the user is, zooming in to street level if it's further out. Does
+     * nothing until the phone knows where they are.
+     */
+    fun centreOnMe() {
+        getMapAsync { map ->
+            val dot = map.locationComponent
+            if (!dot.isLocationComponentActivated) return@getMapAsync
+            val here = dot.lastKnownLocation ?: return@getMapAsync
+            val zoom = max(map.cameraPosition.zoom, TelAvivCamera.STREET_ZOOM)
+            limitCamera(map, zoom)
+            centring = true
+            val done = object : MapLibreMap.CancelableCallback {
+                override fun onFinish() = finished()
+                override fun onCancel() = finished()
+                private fun finished() {
+                    centring = false
+                    limitCamera(map)
+                }
+            }
+            map.animateCamera(CameraUpdateFactory.newLatLngZoom(LatLng(here.latitude, here.longitude), zoom), done)
+        }
+    }
+
+    private fun limitCamera(map: MapLibreMap, zoom: Double = map.cameraPosition.zoom) =
+        map.limitCamera(width, height, resources.displayMetrics.density, zoom)
 }
 
-/** Keeps the map file's edges out of view, at the camera's current zoom. */
-private fun MapLibreMap.limitCamera(widthPx: Int, heightPx: Int, density: Float) {
+/** Keeps the map file's edges out of view at this [zoom]. */
+private fun MapLibreMap.limitCamera(widthPx: Int, heightPx: Int, density: Float, zoom: Double) {
     if (widthPx == 0 || heightPx == 0) return
     val width = widthPx / density
     val height = heightPx / density
     setMinZoomPreference(TelAvivCamera.minZoomFor(width, height))
-    val area = TelAvivCamera.targetAreaFor(width, height, cameraPosition.zoom)
+    val area = TelAvivCamera.targetAreaFor(width, height, zoom)
     setLatLngBoundsForCameraTarget(LatLngBounds.from(area.north, area.east, area.south, area.west))
 }
 
@@ -181,6 +230,9 @@ object TelAvivCamera {
     const val START_LAT = 32.0779
     const val START_LON = 34.7742
     const val START_ZOOM = 13.5
+
+    /** Close enough to read the main street names around you, with a few blocks in view. */
+    const val STREET_ZOOM = 15.0
 
     // The map file goes up to zoom 15; MapLibre draws closer zooms from it.
     const val MAX_ZOOM = 18.0

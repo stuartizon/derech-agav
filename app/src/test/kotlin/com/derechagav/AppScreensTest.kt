@@ -8,6 +8,7 @@ import android.provider.Settings
 import androidx.activity.ComponentActivity
 import androidx.compose.foundation.layout.Box
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.snapshots.Snapshot
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
@@ -31,6 +32,7 @@ import androidx.compose.ui.test.isDialog
 import androidx.compose.ui.test.swipeDown
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.Lifecycle
+import com.derechagav.map.CentreOnMe
 import com.derechagav.map.MapLongPress
 import android.Manifest.permission.POST_NOTIFICATIONS
 import com.derechagav.stories.Narrator
@@ -65,13 +67,17 @@ class AppScreensTest {
     /** Whether the map was last asked to show where the user is. */
     private var mapShowsLocation = false
 
+    /** How many times the map has been asked to move to where the user is. */
+    private var mapCentreRequests = 0
+
     /** What the map does with a long press. */
     private var mapLongPress: MapLongPress = { _, _ -> false }
 
     // MapLibre draws with OpenGL, which Robolectric can't run, so tests use a stand-in.
-    private val standInMap = @Composable { modifier: Modifier, showMyLocation: Boolean, onLongPress: MapLongPress ->
+    private val standInMap = @Composable { modifier: Modifier, showMyLocation: Boolean, onLongPress: MapLongPress, centreOnMe: CentreOnMe ->
         mapShowsLocation = showMyLocation
         mapLongPress = onLongPress
+        LaunchedEffect(centreOnMe) { centreOnMe.requests.collect { mapCentreRequests++ } }
         Box(modifier.testTag("map"))
     }
 
@@ -501,6 +507,24 @@ class AppScreensTest {
 
         composeRule.onAllNodesWithText("Start a walk").assertCountEquals(0)
         composeRule.onNodeWithText("Allow").assertIsDisplayed()
+    }
+
+    @Test
+    fun `once location is allowed, the map's My location button moves it to where you are`() {
+        shadowOf(app).grantPermissions(ACCESS_FINE_LOCATION, ACCESS_COARSE_LOCATION)
+        openMap()
+
+        composeRule.onNodeWithContentDescription("My location").performClick()
+        composeRule.waitForIdle()
+
+        assertEquals(1, mapCentreRequests)
+    }
+
+    @Test
+    fun `without location, the map has no My location button`() {
+        openMap()
+
+        composeRule.onAllNodesWithContentDescription("My location").assertCountEquals(0)
     }
 
     @Test
