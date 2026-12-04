@@ -1,7 +1,6 @@
 package com.derechagav.stories
 
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import kotlin.math.roundToInt
@@ -66,8 +65,8 @@ class Playback(private val narrator: Narrator) {
     var nowPlaying: NowPlaying? by mutableStateOf(null)
         private set
 
-    /** How many stories have started since it was made, counting each time one starts. */
-    var storiesStarted by mutableIntStateOf(0)
+    /** The streets whose stories have started since it was made, in order, once each time one starts. */
+    var started: List<String> by mutableStateOf(emptyList())
         private set
 
     private val played = mutableSetOf<String>()
@@ -151,7 +150,7 @@ class Playback(private val narrator: Narrator) {
 
     private fun start(story: Story, street: String) {
         played += story.entry
-        storiesStarted++
+        started = started + street
         position = 0
         nowPlaying = NowPlaying(story, street, playing = true, progress = 0f)
         speak(story, street, from = 0)

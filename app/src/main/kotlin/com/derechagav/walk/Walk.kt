@@ -37,10 +37,13 @@ class Walk(
     var inProgress by mutableStateOf(false)
         private set
 
-    private var storiesBefore by mutableIntStateOf(0)
+    private var startedBefore by mutableIntStateOf(0)
 
-    /** How many stories have started on this walk, or on the last one once it's ended. */
-    val storiesHeard: Int get() = playback.storiesStarted - storiesBefore
+    /**
+     * How many streets' stories have started on this walk, or on the last one once it's ended.
+     * Playing a street's story again doesn't count it twice.
+     */
+    val storiesHeard: Int get() = playback.started.drop(startedBefore).distinct().size
 
     /**
      * How many whole minutes it's been since this walk's first story started, as the walk only
@@ -78,7 +81,7 @@ class Walk(
     suspend fun start() {
         if (inProgress) return
         firstStoryAt = null
-        storiesBefore = playback.storiesStarted
+        startedBefore = playback.started.size
         inProgress = true
         finding = true
         val streets = streets ?: loadStreets().also { streets = it }

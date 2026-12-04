@@ -138,6 +138,19 @@ class WalkTest {
     }
 
     @Test
+    fun `playing a story again doesn't count its street twice`() {
+        runBlocking { walk.start() }
+        fixes.forEach(walk::onFix)
+        val heard = walk.storiesHeard
+        val story = walk.playback.nowPlaying!!
+
+        walk.playback.play(story.story, story.street)
+        walk.playback.play(story.story, story.street)
+
+        assertEquals(heard, walk.storiesHeard)
+    }
+
+    @Test
     fun `a new walk counts from nothing again`() {
         runBlocking { walk.start() }
         fixes.forEach(walk::onFix)
