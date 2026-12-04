@@ -231,8 +231,8 @@ object TelAvivCamera {
     const val START_LON = 34.7742
     const val START_ZOOM = 13.5
 
-    /** Close enough to read the street names around you. */
-    const val STREET_ZOOM = 16.0
+    /** Close enough to read the main street names around you, with a few blocks in view. */
+    const val STREET_ZOOM = 15.0
 
     // The map file goes up to zoom 15; MapLibre draws closer zooms from it.
     const val MAX_ZOOM = 18.0
