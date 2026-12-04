@@ -12,7 +12,6 @@ import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotNull
-import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -69,13 +68,14 @@ class StorySessionTest {
     }
 
     @Test
-    fun `while a story plays, the lock screen shows only the street, and how long the story is`() {
+    fun `while a story plays, the lock screen shows the street over the app's name, and how long the story is`() {
         playDizengoff()
 
         assertEquals(PlaybackState.STATE_PLAYING, session.state.state)
         val metadata = session.metadata!!
         assertEquals("Dizengoff Street", metadata.getString(MediaMetadata.METADATA_KEY_TITLE))
-        assertNull(metadata.getString(MediaMetadata.METADATA_KEY_ARTIST))
+        // The phone shows "Unknown" on the lock screen if there's no second line.
+        assertEquals("Derech Agav", metadata.getString(MediaMetadata.METADATA_KEY_ARTIST))
         assertEquals(playback.nowPlaying!!.durationSeconds * 1000L, metadata.getLong(MediaMetadata.METADATA_KEY_DURATION))
         assertNotNull(metadata.getBitmap(MediaMetadata.METADATA_KEY_ART))
     }
