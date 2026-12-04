@@ -59,7 +59,8 @@ import kotlinx.coroutines.flow.first
  * when the map opens, and fades after a few seconds or as soon as the map is touched, which
  * OpenStreetMap's attribution guidelines allow.
  *
- * Until the user allows [location], a banner asks for it. It has no way to dismiss it, since the
+ * Until the user allows [location], a banner asks for it, and once it's allowed a My location
+ * button in the top right corner moves the map back to where the user is. It has no way to dismiss it, since the
  * app can't do anything without location, and it stays after the user declines. While there's a
  * story [nowPlaying], a mini player floats near the bottom of the map. Tapping it slides the full player up over
  * everything, and swiping that down, its arrow or Back slides it away again, following the
@@ -127,7 +128,16 @@ fun MapScreen(
             .onAnyTouch { creditShown = false },
     ) {
         map(Modifier.fillMaxSize(), location.granted, onMapLongPress, centreOnMe)
-        if (!location.granted) {
+        if (location.granted) {
+            // Material's 16 dp margin for a floating action button.
+            MyLocationButton(
+                onClick = centreOnMe::centre,
+                modifier = Modifier
+                    .align(Alignment.TopEnd)
+                    .statusBarsPadding()
+                    .padding(16.dp),
+            )
+        } else {
             LocationBanner(
                 onAllow = location.request,
                 modifier = Modifier

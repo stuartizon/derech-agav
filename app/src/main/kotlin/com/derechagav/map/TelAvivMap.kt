@@ -6,6 +6,7 @@ import android.view.HapticFeedbackConstants
 import androidx.compose.ui.graphics.toArgb
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
@@ -21,6 +22,7 @@ import com.derechagav.streets.LatLon
 import com.derechagav.ui.theme.Bougainvillea
 import org.maplibre.android.MapLibre
 import org.maplibre.android.camera.CameraPosition
+import org.maplibre.android.camera.CameraUpdateFactory
 import org.maplibre.android.geometry.LatLng
 import org.maplibre.android.geometry.LatLngBounds
 import org.maplibre.android.location.LocationComponentActivationOptions
@@ -52,7 +54,8 @@ private const val FINGER_REACH_DP = 24
  * The offline map of Tel Aviv, drawn by MapLibre from the bundled map file and style. With
  * [showMyLocation], a pink dot shows where the user is. MapLibre stops following location when
  * the map stops, so it's used only while the app is on screen. A long press goes to
- * [onLongPress], and the phone gives a short buzz when it does something with it.
+ * [onLongPress], and the phone gives a short buzz when it does something with it. Each request
+ * from [centreOnMe] moves the map to where the user is.
  */
 @Composable
 fun TelAvivMap(
@@ -83,6 +86,10 @@ fun TelAvivMap(
         }
     }
 
+    LaunchedEffect(centreOnMe.requests) {
+        if (centreOnMe.requests > 0) mapView.centreOnMe()
+    }
+
     AndroidView(factory = { mapView }, modifier = modifier, update = { it.showMyLocation(showMyLocation) })
 }
 
@@ -108,6 +115,20 @@ private fun MapView.showMyLocation(show: Boolean) {
                 dot.isLocationComponentEnabled = false
             }
         }
+    }
+}
+
+/**
+ * Moves the map to where the user is, zooming in to street level if it's further out. Does
+ * nothing until the phone knows where they are.
+ */
+private fun MapView.centreOnMe() {
+    getMapAsync { map ->
+        val dot = map.locationComponent
+        if (!dot.isLocationComponentActivated) return@getMapAsync
+        val here = dot.lastKnownLocation ?: return@getMapAsync
+        val zoom = max(map.cameraPosition.zoom, TelAvivCamera.STREET_ZOOM)
+        map.animateCamera(CameraUpdateFactory.newLatLngZoom(LatLng(here.latitude, here.longitude), zoom))
     }
 }
 
@@ -182,6 +203,9 @@ object TelAvivCamera {
     const val START_LAT = 32.0779
     const val START_LON = 34.7742
     const val START_ZOOM = 13.5
+
+    /** Close enough to read the street names around you. */
+    const val STREET_ZOOM = 16.0
 
     // The map file goes up to zoom 15; MapLibre draws closer zooms from it.
     const val MAX_ZOOM = 18.0
