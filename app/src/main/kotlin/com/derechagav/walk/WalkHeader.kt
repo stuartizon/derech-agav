@@ -13,7 +13,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
-import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -25,7 +24,7 @@ import com.derechagav.ui.theme.InkMuted
 
 /**
  * The top of the full player during a walk: the arrow that [onMinimize]s it, and "WALK IN
- * PROGRESS" over the minutes walked and the streets heard. While the walk is [starting], before
+ * PROGRESS" over the minutes walked. While the walk is [starting], before
  * its first story, there's nothing to minimize to, so it just says "STARTING YOUR WALK".
  */
 @Composable
@@ -56,11 +55,7 @@ fun WalkHeader(progress: WalkProgress, starting: Boolean, onMinimize: () -> Unit
                 color = InkMuted,
             )
             if (!starting) Text(
-                text = stringResource(
-                    R.string.walk_progress,
-                    stringResource(R.string.walk_minutes, progress.minutes),
-                    pluralStringResource(R.plurals.walk_streets, progress.storiesHeard, progress.storiesHeard),
-                ),
+                text = stringResource(R.string.walk_minutes, progress.minutes),
                 fontFamily = BrandFontFamily,
                 fontWeight = FontWeight.Bold,
                 fontSize = 14.sp,
