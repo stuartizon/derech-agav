@@ -44,9 +44,9 @@ import com.derechagav.walk.rememberWalk
  */
 @Composable
 fun AppScreens(
-    map: @Composable (Modifier, showMyLocation: Boolean, onLongPress: MapLongPress, centreOnMe: CentreOnMe, unlocked: Set<String>) -> Unit =
-        { modifier, showMyLocation, onLongPress, centreOnMe, unlocked ->
-            TelAvivMap(modifier, showMyLocation, onLongPress, centreOnMe, unlocked)
+    map: @Composable (Modifier, showMyLocation: Boolean, onLongPress: MapLongPress, centreOnMe: CentreOnMe, visited: Set<String>) -> Unit =
+        { modifier, showMyLocation, onLongPress, centreOnMe, visited ->
+            TelAvivMap(modifier, showMyLocation, onLongPress, centreOnMe, visited)
         },
     streets: @Composable () -> List<Street>? = { rememberStreetShapes() },
     stories: @Composable () -> Stories? = { rememberStories() },
@@ -89,7 +89,7 @@ fun AppScreens(
                 onStartWalk = startWalk,
                 onEndWalk = { WalkService.end(context) },
                 onChooseStreet = theWalk::choose,
-                unlocked = theWalk.unlockedStreets,
+                visited = theWalk.visitedStreets,
             )
         } else {
             OnboardingScreen(onGetStarted = { showMap = true })
