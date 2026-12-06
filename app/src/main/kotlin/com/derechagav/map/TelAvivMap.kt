@@ -105,7 +105,10 @@ fun TelAvivMap(
 
 /**
  * Draws the [colored] streets in pink, once the style has loaded. The style has a layer for them,
- * drawing the streets as its streets layer does, but only those the app names here.
+ * drawing the streets as its streets layer does, but only those the app names here. It's a layer
+ * of its own, over the white streets, rather than a pink-or-white color rule on the streets layer,
+ * because within one layer a white street can be drawn over a pink one where they cross, cutting
+ * the walked street at junctions. A layer of its own keeps the pink on top.
  */
 private fun MapView.colorIn(colored: Set<String>) {
     getMapAsync { map ->
