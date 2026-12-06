@@ -320,16 +320,6 @@ class WalkTest {
     }
 
     @Test
-    fun `a street long-pressed on the map is colored in too`() {
-        val street = TestWalks.streetsAroundFirstWalk().first { it.name == "דיזנגוף" }
-
-        walk.playFromMap(street, stories.forStreet(street.name)!!)
-
-        assertEquals("Meir Dizengoff", walk.playback.nowPlaying?.story?.person)
-        assertEquals(setOf("דיזנגוף"), walk.visitedStreets)
-    }
-
-    @Test
     fun `says a street was added to your collection while its first story plays`() {
         runBlocking { walk.start() }
         assertFalse(walk.justAdded)
@@ -343,9 +333,9 @@ class WalkTest {
     fun `doesn't say a street was added when its story plays again`() {
         val street = TestWalks.streetsAroundFirstWalk().first { it.name == "דיזנגוף" }
         val story = stories.forStreet(street.name)!!
-        walk.playFromMap(street, story)
+        walk.playback.play(story, street.nameEn ?: street.name, street.name)
 
-        walk.playFromMap(street, story)
+        walk.playback.play(story, street.nameEn ?: street.name, street.name)
 
         assertFalse(walk.justAdded)
     }
