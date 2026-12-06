@@ -296,7 +296,7 @@ class WalkTest {
 
         fixes.take(60).forEach(walk::onFix)
 
-        assertEquals(setOf("שדרות נורדאו"), walk.heardStreets)
+        assertEquals(setOf("שדרות נורדאו"), walk.unlockedStreets)
     }
 
     @Test
@@ -306,17 +306,17 @@ class WalkTest {
 
         walk.choose(walk.choices.first { it.street.nameEn == "Ben Yehuda" })
 
-        assertEquals(setOf("בן יהודה"), walk.heardStreets)
+        assertEquals(setOf("בן יהודה"), walk.unlockedStreets)
     }
 
     @Test
-    fun `heard streets stay colored in after the walk ends`() {
+    fun `unlocked streets stay colored in after the walk ends`() {
         runBlocking { walk.start() }
         fixes.forEach(walk::onFix)
 
         walk.end()
 
-        assertEquals(setOf("שדרות נורדאו"), walk.heardStreets)
+        assertEquals(setOf("שדרות נורדאו"), walk.unlockedStreets)
     }
 
     @Test
@@ -326,6 +326,6 @@ class WalkTest {
         walk.playFromMap(street, stories.forStreet(street.name)!!)
 
         assertEquals("Meir Dizengoff", walk.playback.nowPlaying?.story?.person)
-        assertEquals(setOf("דיזנגוף"), walk.heardStreets)
+        assertEquals(setOf("דיזנגוף"), walk.unlockedStreets)
     }
 }

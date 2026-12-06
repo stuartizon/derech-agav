@@ -80,7 +80,7 @@ class Walk(
      * name. Playing a street's story unlocks it, so these are colored in on the map, the one
      * you're on included. They aren't kept once the app closes yet.
      */
-    val heardStreets: Set<String> get() = playback.started.toSet()
+    val unlockedStreets: Set<String> get() = playback.started.toSet()
 
     /** Plays the story of a [street] picked on the map, at once, which colors it in too. */
     fun playFromMap(street: Street, story: Story) = playback.play(story, street.nameEn ?: street.name, street.name)
