@@ -1,0 +1,27 @@
+name: App pull request closed
+
+# Each App build of a pull request publishes its APK to a pre-release of its
+# own. Delete it, and its tag, once the pull request closes or merges.
+on:
+  pull_request:
+    types: [closed]
+
+jobs:
+  delete-release:
+    name: Delete the pull request's debug build
+    if: github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      TAG: pr-${{ github.event.pull_request.number }}
+    steps:
+      - name: Delete the pre-release and its tag
+        run: |
+          if gh release view "$TAG" > /dev/null 2>&1; then
+            gh release delete "$TAG" --yes --cleanup-tag
+          else
+            echo "No pre-release $TAG, so nothing to delete."
+          fi

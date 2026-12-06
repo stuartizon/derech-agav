@@ -63,31 +63,67 @@ jobs:
   publish:
     name: Publish debug APK
     needs: build
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    # Builds of main replace the APK on the "latest" pre-release. Builds of a
+    # pull request put it on a pre-release of its own and link it from the pull
+    # request. Pull requests from forks can't write to the repo, so skip those.
+    if: >-
+      (github.event_name == 'push' && github.ref == 'refs/heads/main') ||
+      (github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository)
     runs-on: ubuntu-latest
     permissions:
       contents: write
+      pull-requests: write
     env:
       GH_TOKEN: ${{ github.token }}
       GH_REPO: ${{ github.repository }}
+      PR: ${{ github.event.pull_request.number }}
+      HEAD_SHA: ${{ github.event.pull_request.head.sha }}
     steps:
       - uses: actions/download-artifact@v8
         with:
           name: derech-agav-debug-apk
           path: apk
 
-      - name: Point the latest tag at this commit
+      - name: Choose the release
         run: |
-          gh api -X PATCH "repos/$GH_REPO/git/refs/tags/latest" -f sha="$GITHUB_SHA" -F force=true \
-            || gh api "repos/$GH_REPO/git/refs" -f ref=refs/tags/latest -f sha="$GITHUB_SHA"
+          if [ -n "$PR" ]; then
+            echo "TAG=pr-$PR" >> "$GITHUB_ENV"
+            echo "TITLE=Debug build of pull request #$PR" >> "$GITHUB_ENV"
+            echo "NOTES=Debug build of ${GITHUB_SHA::7} from #$PR. Replaced on every build of the pull request, and deleted when it closes." >> "$GITHUB_ENV"
+          else
+            echo "TAG=latest" >> "$GITHUB_ENV"
+            echo "TITLE=Latest debug build" >> "$GITHUB_ENV"
+            echo "NOTES=Debug build of ${GITHUB_SHA::7} from main. Replaced on every build of main." >> "$GITHUB_ENV"
+          fi
 
-      - name: Replace the APK on the latest pre-release
+      - name: Point the tag at this commit
+        run: |
+          gh api -X PATCH "repos/$GH_REPO/git/refs/tags/$TAG" -f sha="$GITHUB_SHA" -F force=true \
+            || gh api "repos/$GH_REPO/git/refs" -f ref="refs/tags/$TAG" -f sha="$GITHUB_SHA"
+
+      - name: Replace the APK on the pre-release
         run: |
           cp apk/*.apk derech-agav-debug.apk
-          notes="Debug build of ${GITHUB_SHA::7} from main. Replaced on every build of main."
-          if gh release view latest > /dev/null 2>&1; then
-            gh release edit latest --prerelease --title "Latest debug build" --notes "$notes"
+          if gh release view "$TAG" > /dev/null 2>&1; then
+            gh release edit "$TAG" --prerelease --title "$TITLE" --notes "$NOTES"
           else
-            gh release create latest --prerelease --title "Latest debug build" --notes "$notes" --verify-tag
+            gh release create "$TAG" --prerelease --title "$TITLE" --notes "$NOTES" --verify-tag
           fi
-          gh release upload latest derech-agav-debug.apk --clobber
+          gh release upload "$TAG" derech-agav-debug.apk --clobber
+
+      - name: Link the APK from the pull request
+        if: env.PR != ''
+        run: |
+          # One comment per pull request, found by this marker and edited on
+          # each build, so the link is always in the same place.
+          marker="<!-- debug-apk -->"
+          url="https://github.com/$GH_REPO/releases/download/$TAG/derech-agav-debug.apk"
+          body="$marker
+          📱 [Download the debug APK]($url) built from ${HEAD_SHA::7}. Open the link on your phone to install it over any other debug build."
+          id=$(gh api "repos/$GH_REPO/issues/$PR/comments?per_page=100" \
+            --jq "[.[] | select(.body | startswith(\"$marker\"))][0].id // empty")
+          if [ -n "$id" ]; then
+            gh api -X PATCH "repos/$GH_REPO/issues/comments/$id" -f body="$body"
+          else
+            gh api "repos/$GH_REPO/issues/$PR/comments" -f body="$body"
+          fi
