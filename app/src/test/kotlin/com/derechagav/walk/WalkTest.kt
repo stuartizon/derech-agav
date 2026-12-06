@@ -328,4 +328,25 @@ class WalkTest {
         assertEquals("Meir Dizengoff", walk.playback.nowPlaying?.story?.person)
         assertEquals(setOf("דיזנגוף"), walk.heardStreets)
     }
+
+    @Test
+    fun `says a street was added to your collection while its first story plays`() {
+        runBlocking { walk.start() }
+        assertFalse(walk.justAdded)
+
+        walkFixes(40, 55)
+
+        assertTrue(walk.justAdded)
+    }
+
+    @Test
+    fun `doesn't say a street was added when its story plays again`() {
+        val street = TestWalks.streetsAroundFirstWalk().first { it.name == "דיזנגוף" }
+        val story = stories.forStreet(street.name)!!
+        walk.playFromMap(street, story)
+
+        walk.playFromMap(street, story)
+
+        assertFalse(walk.justAdded)
+    }
 }

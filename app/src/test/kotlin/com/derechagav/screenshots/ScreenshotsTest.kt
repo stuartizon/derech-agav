@@ -207,6 +207,26 @@ class ScreenshotsTest {
     }
 
     @Test
+    fun `full player as a walk's story adds its street to your collection`() {
+        composeRule.setContent {
+            DerechAgavTheme {
+                FullPlayer(
+                    nowPlaying = NowPlaying(
+                        story = Story(entry = "דיזנגוף, מאיר", person = "Meir Dizengoff", text = DIZENGOFF_STORY),
+                        street = "Dizengoff",
+                        playing = true,
+                        progress = 0.02f,
+                    ),
+                    controls = PlayerControls(),
+                    onMinimize = {},
+                    walk = WalkProgress(minutes = 12, storiesHeard = 5, justAdded = true),
+                )
+            }
+        }
+        capture("full-player-walk-added")
+    }
+
+    @Test
     fun `full player at the start of a walk`() {
         composeRule.setContent {
             DerechAgavTheme {
