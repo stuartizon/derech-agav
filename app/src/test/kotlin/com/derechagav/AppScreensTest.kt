@@ -435,7 +435,9 @@ class AppScreensTest {
     fun `pause in the full player pauses the story`() {
         openFullPlayer()
 
-        composeRule.onNodeWithContentDescription("Pause").performScrollTo().performClick()
+        // Scrolled only as far as the button, End walk would cover it, so scroll on to the text.
+        composeRule.onNodeWithText("The first mayor.").performScrollTo()
+        composeRule.onNodeWithContentDescription("Pause").performClick()
 
         composeRule.onNodeWithContentDescription("Play").assertIsDisplayed()
     }
