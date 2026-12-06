@@ -21,8 +21,8 @@ interface Narrator {
 
 /**
  * The story in the player: the [story], the name of the [street] it's playing for, whether it's
- * [playing], how far through it is from 0 to 1, and whether it has [finished]. [streetId] tells
- * the street apart from others, where its English name might not.
+ * [playing], how far through it is from 0 to 1, and whether it has [finished]. [streetName] is
+ * the street's Hebrew name, which tells it apart from others where its English name might not.
  */
 data class NowPlaying(
     val story: Story,
@@ -30,7 +30,7 @@ data class NowPlaying(
     val playing: Boolean,
     val progress: Float,
     val finished: Boolean = false,
-    val streetId: String = street,
+    val streetName: String = street,
 ) {
     /**
      * About how long the story takes to read at normal speed. Text to speech doesn't say how long
@@ -68,8 +68,8 @@ class Playback(private val narrator: Narrator) {
         private set
 
     /**
-     * The ids of the streets whose stories have started since it was made, in order, once each
-     * time one starts.
+     * The Hebrew names of the streets whose stories have started since it was made, in order,
+     * once each time one starts.
      */
     var started: List<String> by mutableStateOf(emptyList())
         private set
@@ -79,24 +79,24 @@ class Playback(private val narrator: Narrator) {
     private var position = 0
 
     /**
-     * Tells the player you're on the street named [street], told apart from others by [streetId],
+     * Tells the player you're on the street named [street], with the Hebrew name [streetName],
      * whose story is [story], if any.
      */
-    fun onStreet(story: Story?, street: String, streetId: String = street) {
+    fun onStreet(story: Story?, street: String, streetName: String = street) {
         if (story == null || story.entry in played) return
         val current = nowPlaying
         if (current == null || current.finished) {
-            start(story, street, streetId)
+            start(story, street, streetName)
         } else {
-            next = NowPlaying(story, street, playing = true, progress = 0f, streetId = streetId)
+            next = NowPlaying(story, street, playing = true, progress = 0f, streetName = streetName)
         }
     }
 
     /**
-     * Plays the story of the street named [street], told apart from others by [streetId], now, in
+     * Plays the story of the street named [street], with the Hebrew name [streetName], now, in
      * place of whatever's playing, even if it has played before.
      */
-    fun play(story: Story, street: String, streetId: String = street) = start(story, street, streetId)
+    fun play(story: Story, street: String, streetName: String = street) = start(story, street, streetName)
 
     /** Pauses the story, plays it on from where it paused, or plays it again once finished. */
     fun playPause() {
@@ -106,7 +106,7 @@ class Playback(private val narrator: Narrator) {
                 narrator.stop()
                 nowPlaying = current.copy(playing = false)
             }
-            current.finished -> start(current.story, current.street, current.streetId)
+            current.finished -> start(current.story, current.street, current.streetName)
             else -> {
                 nowPlaying = current.copy(playing = true)
                 speak(current.story, current.street, from = position)
@@ -156,11 +156,11 @@ class Playback(private val narrator: Narrator) {
         if (current.playing) speak(current.story, current.street, from = position)
     }
 
-    private fun start(story: Story, street: String, streetId: String) {
+    private fun start(story: Story, street: String, streetName: String) {
         played += story.entry
-        started = started + streetId
+        started = started + streetName
         position = 0
-        nowPlaying = NowPlaying(story, street, playing = true, progress = 0f, streetId = streetId)
+        nowPlaying = NowPlaying(story, street, playing = true, progress = 0f, streetName = streetName)
         speak(story, street, from = 0)
     }
 
@@ -182,7 +182,7 @@ class Playback(private val narrator: Narrator) {
         val following = next
         next = null
         if (following != null && following.story.entry !in played) {
-            start(following.story, following.street, following.streetId)
+            start(following.story, following.street, following.streetName)
         } else {
             position = nowPlaying?.story?.text?.length ?: 0
             nowPlaying = nowPlaying?.copy(playing = false, progress = 1f, finished = true)

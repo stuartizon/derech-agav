@@ -144,8 +144,8 @@ class WalkTest {
         val heard = walk.storiesHeard
         val story = walk.playback.nowPlaying!!
 
-        walk.playback.play(story.story, story.street, story.streetId)
-        walk.playback.play(story.story, story.street, story.streetId)
+        walk.playback.play(story.story, story.street, story.streetName)
+        walk.playback.play(story.story, story.street, story.streetName)
 
         assertEquals(heard, walk.storiesHeard)
     }
