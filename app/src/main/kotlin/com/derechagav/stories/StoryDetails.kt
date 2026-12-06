@@ -1,9 +1,6 @@
 package com.derechagav.stories
 
-import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.BoxWithConstraints
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -21,12 +18,9 @@ import com.derechagav.ui.theme.BrandFontFamily
 import com.derechagav.ui.theme.Ink
 import com.derechagav.ui.theme.InkMuted
 
-/**
- * The portrait, name, street, progress, controls and text of the story [nowPlaying], saying when
- * its street has [justAdded] to your collection.
- */
+/** The portrait, name, street, progress, controls and text of the story [nowPlaying]. */
 @Composable
-fun StoryDetails(nowPlaying: NowPlaying, controls: PlayerControls, justAdded: Boolean = false) {
+fun StoryDetails(nowPlaying: NowPlaying, controls: PlayerControls) {
     BoxWithConstraints(
         contentAlignment = Alignment.Center,
         modifier = Modifier
@@ -43,30 +37,22 @@ fun StoryDetails(nowPlaying: NowPlaying, controls: PlayerControls, justAdded: Bo
                 .shadow(12.dp, RoundedCornerShape(24.dp)),
         )
     }
-    Row(
-        verticalAlignment = Alignment.Bottom,
-        horizontalArrangement = Arrangement.spacedBy(12.dp),
+    Text(
+        text = nowPlaying.story.person,
+        fontFamily = BrandFontFamily,
+        fontWeight = FontWeight.ExtraBold,
+        fontSize = 26.sp,
+        lineHeight = 29.sp,
+        color = Ink,
         modifier = Modifier.padding(start = 28.dp, top = 18.dp, end = 28.dp),
-    ) {
-        Column(Modifier.weight(1f)) {
-            Text(
-                text = nowPlaying.story.person,
-                fontFamily = BrandFontFamily,
-                fontWeight = FontWeight.ExtraBold,
-                fontSize = 26.sp,
-                lineHeight = 29.sp,
-                color = Ink,
-            )
-            Text(
-                text = nowPlaying.street,
-                fontFamily = BrandFontFamily,
-                fontSize = 14.sp,
-                color = InkMuted,
-                modifier = Modifier.padding(top = 3.dp),
-            )
-        }
-        if (justAdded) AddedToCollectionChip(Modifier.padding(bottom = 1.dp))
-    }
+    )
+    Text(
+        text = nowPlaying.street,
+        fontFamily = BrandFontFamily,
+        fontSize = 14.sp,
+        color = InkMuted,
+        modifier = Modifier.padding(start = 28.dp, top = 3.dp, end = 28.dp),
+    )
     StoryProgress(nowPlaying, Modifier.padding(start = 28.dp, top = 14.dp, end = 28.dp))
     PlaybackControls(nowPlaying, controls, Modifier.padding(start = 22.dp, top = 2.dp, end = 22.dp))
     StoryText(
