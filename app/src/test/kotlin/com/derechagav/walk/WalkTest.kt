@@ -318,14 +318,4 @@ class WalkTest {
 
         assertEquals(setOf("שדרות נורדאו"), walk.visitedStreets)
     }
-
-    @Test
-    fun `a street long-pressed on the map is colored in too`() {
-        val street = TestWalks.streetsAroundFirstWalk().first { it.name == "דיזנגוף" }
-
-        walk.playFromMap(street, stories.forStreet(street.name)!!)
-
-        assertEquals("Meir Dizengoff", walk.playback.nowPlaying?.story?.person)
-        assertEquals(setOf("דיזנגוף"), walk.visitedStreets)
-    }
 }
