@@ -87,8 +87,8 @@ class Walk(
      * collection.
      */
     val justAdded: Boolean get() {
-        val id = playback.nowPlaying?.streetId ?: return false
-        return playback.started.lastOrNull() == id && playback.started.indexOf(id) == playback.started.lastIndex
+        val name = playback.nowPlaying?.streetName ?: return false
+        return playback.started.lastOrNull() == name && playback.started.indexOf(name) == playback.started.lastIndex
     }
 
     /** Plays the story of a [street] picked on the map, at once, which colors it in too. */
