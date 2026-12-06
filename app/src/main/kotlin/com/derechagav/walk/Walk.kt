@@ -9,7 +9,6 @@ import androidx.compose.ui.platform.LocalContext
 import com.derechagav.DerechAgavApplication
 import com.derechagav.stories.Playback
 import com.derechagav.stories.Stories
-import com.derechagav.stories.Story
 import com.derechagav.streets.Fix
 import com.derechagav.streets.Street
 import com.derechagav.streets.StreetDetector
@@ -76,14 +75,11 @@ class Walk(
     private var street: Street? = null
 
     /**
-     * The streets whose stories have started since the app opened, on walks or not, by Hebrew
-     * name. Playing a street's story counts as visiting it, so these are colored in on the map, the one
+     * The streets whose stories have started on walks since the app opened, by Hebrew name.
+     * Playing a street's story counts as visiting it, so these are colored in on the map, the one
      * you're on included. They aren't kept once the app closes yet.
      */
     val visitedStreets: Set<String> get() = playback.started.toSet()
-
-    /** Plays the story of a [street] picked on the map, at once, which colors it in too. */
-    fun playFromMap(street: Street, story: Story) = playback.play(story, street.nameEn ?: street.name, street.name)
 
     /**
      * Starts a walk, which is in progress at once. It listens for streets once the street shapes

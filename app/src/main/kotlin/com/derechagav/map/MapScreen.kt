@@ -64,11 +64,10 @@ import kotlinx.coroutines.flow.first
  * app can't do anything without location, and it stays after the user declines. While there's a
  * story [nowPlaying], a mini player floats near the bottom of the map. Tapping it slides the full player up over
  * everything, and swiping that down, its arrow or Back slides it away again, following the
- * finger while it's dragged. A long press on the map goes to
- * [onMapLongPress], and the [visited] streets, by Hebrew name, are drawn in pink.
+ * finger while it's dragged. The [visited] streets, by Hebrew name, are drawn in pink.
  *
- * Once [location] is allowed, a Start a walk button sits above the mini player and goes to
- * [onStartWalk]; until then the banner is the way to allow it. Once a [walk] starts, the full
+ * Once [location] is allowed and no walk is in progress, a Start a walk button at the bottom goes
+ * to [onStartWalk]; until then the banner is the way to allow it. Once a [walk] starts, the full
  * player opens, with the walk at its top and End walk, going to [onEndWalk], at its bottom. A
  * street chosen there, when the walk can't tell which you're on, goes to [onChooseStreet]. Until
  * the walk's first story there's nothing to minimize to, so the full player stays open, and Back
@@ -76,10 +75,9 @@ import kotlinx.coroutines.flow.first
  */
 @Composable
 fun MapScreen(
-    map: @Composable (Modifier, showMyLocation: Boolean, onLongPress: MapLongPress, centreOnMe: CentreOnMe, visited: Set<String>) -> Unit,
+    map: @Composable (Modifier, showMyLocation: Boolean, centreOnMe: CentreOnMe, visited: Set<String>) -> Unit,
     location: LocationPermission,
     modifier: Modifier = Modifier,
-    onMapLongPress: MapLongPress = { _, _ -> false },
     nowPlaying: NowPlaying? = null,
     controls: PlayerControls = PlayerControls(),
     walk: WalkProgress? = null,
@@ -128,7 +126,7 @@ fun MapScreen(
             .onSizeChanged { sheet.travel = it.height.toFloat().coerceAtLeast(1f) }
             .onAnyTouch { creditShown = false },
     ) {
-        map(Modifier.fillMaxSize(), location.granted, onMapLongPress, centreOnMe, visited)
+        map(Modifier.fillMaxSize(), location.granted, centreOnMe, visited)
         if (location.granted) {
             // Material's 16 dp margin for a floating action button.
             MyLocationButton(
@@ -169,7 +167,7 @@ fun MapScreen(
                     onClick = onStartWalk,
                     modifier = Modifier
                         .align(Alignment.CenterHorizontally)
-                        .padding(bottom = if (nowPlaying != null) 12.dp else 16.dp),
+                        .padding(bottom = 16.dp),
                 )
             }
             // Hidden once the full player covers it, so there's only one of each button.
