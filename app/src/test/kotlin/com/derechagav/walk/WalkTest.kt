@@ -289,4 +289,79 @@ class WalkTest {
         )
         assertTrue(spoken.isEmpty())
     }
+
+    @Test
+    fun `colors in each street as its story starts, with the one you're on as the current street`() {
+        runBlocking { walk.start() }
+
+        fixes.forEach(walk::onFix)
+
+        assertEquals(setOf("שדרות נורדאו", "דיזנגוף"), walk.heardStreets)
+        assertEquals("דיזנגוף", walk.currentStreet)
+    }
+
+    @Test
+    fun `colors in a chosen street`() {
+        runBlocking { walk.start() }
+        walkFixes(1000, 1000)
+
+        walk.choose(walk.choices.first { it.street.nameEn == "Ben Yehuda" })
+
+        assertEquals(setOf("בן יהודה"), walk.heardStreets)
+        assertEquals("בן יהודה", walk.currentStreet)
+    }
+
+    @Test
+    fun `heard streets stay colored in after the walk ends, with no current street`() {
+        runBlocking { walk.start() }
+        fixes.forEach(walk::onFix)
+
+        walk.end()
+
+        assertEquals(setOf("שדרות נורדאו", "דיזנגוף"), walk.heardStreets)
+        assertEquals(null, walk.currentStreet)
+    }
+
+    @Test
+    fun `a street long-pressed on the map is colored in too`() {
+        val street = TestWalks.streetsAroundFirstWalk().first { it.name == "דיזנגוף" }
+
+        walk.playFromMap(street, stories.forStreet(street.name)!!)
+
+        assertEquals("Meir Dizengoff", walk.playback.nowPlaying?.story?.person)
+        assertEquals(setOf("דיזנגוף"), walk.heardStreets)
+        assertEquals(null, walk.currentStreet)
+    }
+
+    @Test
+    fun `says a street was added to your collection while its first story plays`() {
+        runBlocking { walk.start() }
+        assertFalse(walk.justAdded)
+
+        walkFixes(40, 55)
+
+        assertTrue(walk.justAdded)
+    }
+
+    @Test
+    fun `doesn't say a street was added when its story plays again`() {
+        val street = TestWalks.streetsAroundFirstWalk().first { it.name == "דיזנגוף" }
+        val story = stories.forStreet(street.name)!!
+        walk.playFromMap(street, story)
+
+        walk.playFromMap(street, story)
+
+        assertFalse(walk.justAdded)
+    }
+
+    @Test
+    fun `stops saying a street was added once another story plays`() {
+        val streets = TestWalks.streetsAroundFirstWalk()
+        val dizengoff = streets.first { it.name == "דיזנגוף" }
+        walk.playFromMap(dizengoff, stories.forStreet(dizengoff.name)!!)
+
+        walk.playback.play(stories.forStreet("בן יהודה")!!, "Ben Yehuda")
+
+        assertFalse(walk.justAdded)
+    }
 }
