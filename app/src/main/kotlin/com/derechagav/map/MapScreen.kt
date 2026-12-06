@@ -65,7 +65,7 @@ import kotlinx.coroutines.flow.first
  * story [nowPlaying], a mini player floats near the bottom of the map. Tapping it slides the full player up over
  * everything, and swiping that down, its arrow or Back slides it away again, following the
  * finger while it's dragged. A long press on the map goes to
- * [onMapLongPress].
+ * [onMapLongPress], and the [visited] streets, by Hebrew name, are drawn in pink.
  *
  * Once [location] is allowed, a Start a walk button sits above the mini player and goes to
  * [onStartWalk]; until then the banner is the way to allow it. Once a [walk] starts, the full
@@ -76,7 +76,7 @@ import kotlinx.coroutines.flow.first
  */
 @Composable
 fun MapScreen(
-    map: @Composable (Modifier, showMyLocation: Boolean, onLongPress: MapLongPress, centreOnMe: CentreOnMe) -> Unit,
+    map: @Composable (Modifier, showMyLocation: Boolean, onLongPress: MapLongPress, centreOnMe: CentreOnMe, visited: Set<String>) -> Unit,
     location: LocationPermission,
     modifier: Modifier = Modifier,
     onMapLongPress: MapLongPress = { _, _ -> false },
@@ -86,6 +86,7 @@ fun MapScreen(
     onStartWalk: () -> Unit = {},
     onEndWalk: () -> Unit = {},
     onChooseStreet: (StreetChoice) -> Unit = {},
+    visited: Set<String> = emptySet(),
 ) {
     var creditShown by rememberSaveable { mutableStateOf(true) }
     val centreOnMe = remember { CentreOnMe() }
@@ -127,7 +128,7 @@ fun MapScreen(
             .onSizeChanged { sheet.travel = it.height.toFloat().coerceAtLeast(1f) }
             .onAnyTouch { creditShown = false },
     ) {
-        map(Modifier.fillMaxSize(), location.granted, onMapLongPress, centreOnMe)
+        map(Modifier.fillMaxSize(), location.granted, onMapLongPress, centreOnMe, visited)
         if (location.granted) {
             // Material's 16 dp margin for a floating action button.
             MyLocationButton(

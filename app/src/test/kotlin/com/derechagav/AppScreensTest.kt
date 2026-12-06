@@ -70,12 +70,16 @@ class AppScreensTest {
     /** How many times the map has been asked to move to where the user is. */
     private var mapCentreRequests = 0
 
+    /** The visited streets the map was last asked to color in. */
+    private var mapVisited = emptySet<String>()
+
     /** What the map does with a long press. */
     private var mapLongPress: MapLongPress = { _, _ -> false }
 
     // MapLibre draws with OpenGL, which Robolectric can't run, so tests use a stand-in.
-    private val standInMap = @Composable { modifier: Modifier, showMyLocation: Boolean, onLongPress: MapLongPress, centreOnMe: CentreOnMe ->
+    private val standInMap = @Composable { modifier: Modifier, showMyLocation: Boolean, onLongPress: MapLongPress, centreOnMe: CentreOnMe, visited: Set<String> ->
         mapShowsLocation = showMyLocation
+        mapVisited = visited
         mapLongPress = onLongPress
         LaunchedEffect(centreOnMe) { centreOnMe.requests.collect { mapCentreRequests++ } }
         Box(modifier.testTag("map"))
@@ -465,6 +469,15 @@ class AppScreensTest {
 
         assertEquals(listOf("You're on Dizengoff, named after Meir Dizengoff. The first mayor."), spoken)
         composeRule.onNodeWithText("Meir Dizengoff").assertIsDisplayed()
+    }
+
+    @Test
+    fun `a long-pressed street's story colors it in on the map`() {
+        openMap()
+
+        longPressNearDizengoff()
+
+        assertEquals(setOf(dizengoff.name), mapVisited)
     }
 
     @Test

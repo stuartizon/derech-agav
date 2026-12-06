@@ -47,7 +47,7 @@ class ScreenshotsTest {
     val composeRule = createComposeRule()
 
     // MapLibre draws with OpenGL, which Robolectric can't run, so the map is a plain stand-in.
-    private val standInMap = @Composable { modifier: Modifier, _: Boolean, _: MapLongPress, _: CentreOnMe ->
+    private val standInMap = @Composable { modifier: Modifier, _: Boolean, _: MapLongPress, _: CentreOnMe, _: Set<String> ->
         Box(modifier.background(SeaMist), contentAlignment = Alignment.Center) {
             Text("The map is drawn on a phone only", color = Ink)
         }

@@ -78,4 +78,16 @@ class MapAssetsTest {
             assets.open(path).use { assertTrue("$font has no font file", it.read() >= 0) }
         }
     }
+
+    @Test
+    fun `visited streets are drawn over the streets, under their names`() {
+        val layers = style().getJSONArray("layers")
+        val ids = (0 until layers.length()).map { layers.getJSONObject(it).getString("id") }
+
+        assertEquals(
+            listOf("streets", "visited-streets", "street-labels"),
+            ids.filter { it in setOf("streets", "visited-streets", "street-labels") },
+        )
+        assertEquals(ids.indexOf("streets") + 1, ids.indexOf("visited-streets"))
+    }
 }

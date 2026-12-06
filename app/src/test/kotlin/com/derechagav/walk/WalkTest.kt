@@ -144,8 +144,8 @@ class WalkTest {
         val heard = walk.storiesHeard
         val story = walk.playback.nowPlaying!!
 
-        walk.playback.play(story.story, story.street)
-        walk.playback.play(story.story, story.street)
+        walk.playback.play(story.story, story.street, story.streetName)
+        walk.playback.play(story.story, story.street, story.streetName)
 
         assertEquals(heard, walk.storiesHeard)
     }
@@ -288,5 +288,44 @@ class WalkTest {
             walk.choices.map { it.street.nameEn }.containsAll(listOf("Sderot David Ben Gurion", "Ben Yehuda")),
         )
         assertTrue(spoken.isEmpty())
+    }
+
+    @Test
+    fun `colors in a street as its story starts`() {
+        runBlocking { walk.start() }
+
+        fixes.take(60).forEach(walk::onFix)
+
+        assertEquals(setOf("שדרות נורדאו"), walk.visitedStreets)
+    }
+
+    @Test
+    fun `colors in a chosen street`() {
+        runBlocking { walk.start() }
+        walkFixes(1000, 1000)
+
+        walk.choose(walk.choices.first { it.street.nameEn == "Ben Yehuda" })
+
+        assertEquals(setOf("בן יהודה"), walk.visitedStreets)
+    }
+
+    @Test
+    fun `visited streets stay colored in after the walk ends`() {
+        runBlocking { walk.start() }
+        fixes.forEach(walk::onFix)
+
+        walk.end()
+
+        assertEquals(setOf("שדרות נורדאו"), walk.visitedStreets)
+    }
+
+    @Test
+    fun `a street long-pressed on the map is colored in too`() {
+        val street = TestWalks.streetsAroundFirstWalk().first { it.name == "דיזנגוף" }
+
+        walk.playFromMap(street, stories.forStreet(street.name)!!)
+
+        assertEquals("Meir Dizengoff", walk.playback.nowPlaying?.story?.person)
+        assertEquals(setOf("דיזנגוף"), walk.visitedStreets)
     }
 }
