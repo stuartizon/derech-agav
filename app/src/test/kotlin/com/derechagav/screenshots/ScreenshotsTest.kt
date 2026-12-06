@@ -10,7 +10,6 @@ import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onRoot
 import com.derechagav.location.LocationPermission
 import com.derechagav.map.CentreOnMe
-import com.derechagav.map.MapLongPress
 import com.derechagav.map.MapScreen
 import com.derechagav.onboarding.OnboardingScreen
 import com.derechagav.stories.FullPlayer
@@ -47,7 +46,7 @@ class ScreenshotsTest {
     val composeRule = createComposeRule()
 
     // MapLibre draws with OpenGL, which Robolectric can't run, so the map is a plain stand-in.
-    private val standInMap = @Composable { modifier: Modifier, _: Boolean, _: MapLongPress, _: CentreOnMe, _: Set<String> ->
+    private val standInMap = @Composable { modifier: Modifier, _: Boolean, _: CentreOnMe, _: Set<String> ->
         Box(modifier.background(SeaMist), contentAlignment = Alignment.Center) {
             Text("The map is drawn on a phone only", color = Ink)
         }
@@ -81,25 +80,6 @@ class ScreenshotsTest {
             DerechAgavTheme { MapScreen(map = standInMap, location = LocationPermission(granted = true) {}) }
         }
         capture("map-location-allowed")
-    }
-
-    @Test
-    fun `map outside a walk, playing a long-pressed street's story`() {
-        composeRule.setContent {
-            DerechAgavTheme {
-                MapScreen(
-                    map = standInMap,
-                    location = LocationPermission(granted = true) {},
-                    nowPlaying = NowPlaying(
-                        story = Story(entry = "דיזנגוף, מאיר", person = "Meir Dizengoff", text = "The first mayor."),
-                        street = "Dizengoff",
-                        playing = true,
-                        progress = 0.45f,
-                    ),
-                )
-            }
-        }
-        capture("map-story-outside-walk")
     }
 
     @Test
@@ -141,26 +121,6 @@ class ScreenshotsTest {
             }
         }
         capture("map-walk-story-finished")
-    }
-
-    @Test
-    fun `map outside a walk, with a finished story`() {
-        composeRule.setContent {
-            DerechAgavTheme {
-                MapScreen(
-                    map = standInMap,
-                    location = LocationPermission(granted = true) {},
-                    nowPlaying = NowPlaying(
-                        story = Story(entry = "דיזנגוף, מאיר", person = "Meir Dizengoff", text = "The first mayor."),
-                        street = "Dizengoff",
-                        playing = false,
-                        progress = 1f,
-                        finished = true,
-                    ),
-                )
-            }
-        }
-        capture("map-story-finished-outside-walk")
     }
 
     @Test

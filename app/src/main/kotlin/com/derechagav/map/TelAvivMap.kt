@@ -2,14 +2,11 @@ package com.derechagav.map
 
 import android.annotation.SuppressLint
 import android.content.Context
-import android.view.HapticFeedbackConstants
 import androidx.compose.ui.graphics.toArgb
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.viewinterop.AndroidView
@@ -18,7 +15,6 @@ import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import com.derechagav.R
 import com.derechagav.location.hasLocationPermission
-import com.derechagav.streets.LatLon
 import com.derechagav.ui.theme.Bougainvillea
 import org.maplibre.android.MapLibre
 import org.maplibre.android.camera.CameraPosition
@@ -44,32 +40,20 @@ import kotlin.math.pow
 import kotlin.math.tan
 
 /**
- * Handles a long press on the map [at] a point, where anything within [reachMetres] of it is
- * under the finger. Answers whether it did something with it.
- */
-typealias MapLongPress = (at: LatLon, reachMetres: Double) -> Boolean
-
-/** About how far from the middle of a fingertip a long press reaches, in dp. */
-private const val FINGER_REACH_DP = 24
-
-/**
  * The offline map of Tel Aviv, drawn by MapLibre from the bundled map file and style. With
  * [showMyLocation], a pink dot shows where the user is. MapLibre stops following location when
- * the map stops, so it's used only while the app is on screen. A long press goes to
- * [onLongPress], and the phone gives a short buzz when it does something with it. Each request
+ * the map stops, so it's used only while the app is on screen. Each request
  * from [centreOnMe] moves the map to where the user is. The [visited] streets, by Hebrew name, are drawn in pink.
  */
 @Composable
 fun TelAvivMap(
     modifier: Modifier = Modifier,
     showMyLocation: Boolean = false,
-    onLongPress: MapLongPress = { _, _ -> false },
     centreOnMe: CentreOnMe = CentreOnMe(),
     visited: Set<String> = emptySet(),
 ) {
     val context = LocalContext.current
-    val currentOnLongPress by rememberUpdatedState(onLongPress)
-    val mapView = remember { createMapView(context) { at, reach -> currentOnLongPress(at, reach) } }
+    val mapView = remember { createMapView(context) }
     val lifecycle = LocalLifecycleOwner.current.lifecycle
 
     DisposableEffect(lifecycle, mapView) {
@@ -167,16 +151,16 @@ private fun youAreHere(context: Context): LocationComponentOptions {
         .build()
 }
 
-private fun createMapView(context: Context, onLongPress: MapLongPress): TelAvivMapView {
+private fun createMapView(context: Context): TelAvivMapView {
     MapLibre.getInstance(context)
-    return TelAvivMapView(context, onLongPress)
+    return TelAvivMapView(context)
 }
 
 /**
  * MapLibre's map view, set up for Tel Aviv: it can't move past the map file's edges, and can
  * move to where the user is.
  */
-private class TelAvivMapView(context: Context, onLongPress: MapLongPress) : MapView(context) {
+private class TelAvivMapView(context: Context) : MapView(context) {
     /**
      * Whether the map is gliding to where the user is. Changing MapLibre's camera limits stops
      * any glide in its tracks, so they're set for where it ends before it starts, and left
@@ -187,13 +171,6 @@ private class TelAvivMapView(context: Context, onLongPress: MapLongPress) : MapV
     init {
         onCreate(null)
         getMapAsync { map ->
-            map.addOnMapLongClickListener { point ->
-                val reach = map.projection.getMetersPerPixelAtLatitude(point.latitude) *
-                    FINGER_REACH_DP * resources.displayMetrics.density
-                onLongPress(LatLon(point.latitude, point.longitude), reach).also { handled ->
-                    if (handled) performHapticFeedback(HapticFeedbackConstants.LONG_PRESS)
-                }
-            }
             map.uiSettings.apply {
                 // The screen has its own OpenStreetMap credit, which fades soon after the map opens.
                 isLogoEnabled = false

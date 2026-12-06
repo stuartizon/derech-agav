@@ -33,7 +33,6 @@ import androidx.compose.ui.test.swipeDown
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.Lifecycle
 import com.derechagav.map.CentreOnMe
-import com.derechagav.map.MapLongPress
 import android.Manifest.permission.POST_NOTIFICATIONS
 import com.derechagav.stories.Narrator
 import com.derechagav.stories.Playback
@@ -73,14 +72,10 @@ class AppScreensTest {
     /** The visited streets the map was last asked to color in. */
     private var mapVisited = emptySet<String>()
 
-    /** What the map does with a long press. */
-    private var mapLongPress: MapLongPress = { _, _ -> false }
-
     // MapLibre draws with OpenGL, which Robolectric can't run, so tests use a stand-in.
-    private val standInMap = @Composable { modifier: Modifier, showMyLocation: Boolean, onLongPress: MapLongPress, centreOnMe: CentreOnMe, visited: Set<String> ->
+    private val standInMap = @Composable { modifier: Modifier, showMyLocation: Boolean, centreOnMe: CentreOnMe, visited: Set<String> ->
         mapShowsLocation = showMyLocation
         mapVisited = visited
-        mapLongPress = onLongPress
         LaunchedEffect(centreOnMe) { centreOnMe.requests.collect { mapCentreRequests++ } }
         Box(modifier.testTag("map"))
     }
@@ -96,9 +91,6 @@ class AppScreensTest {
         nameEn = null,
         lines = listOf(listOf(LatLon(32.0779, 34.7745), LatLon(32.0800, 34.7745))),
     )
-
-    /** Whether streets can be played from the map. */
-    private var playFromMap = true
 
     /** The stories, from a small stand-in for the guide. */
     private val standInStories = Stories.fromJson(
@@ -135,10 +127,7 @@ class AppScreensTest {
         composeRule.setContent {
             AppScreens(
                 map = standInMap,
-                streets = { listOf(dizengoff, noStory) },
-                stories = { standInStories },
                 walk = { walk },
-                canPlayFromMap = { playFromMap },
             )
         }
         composeRule.onNodeWithText("Get started").performClick()
@@ -184,7 +173,7 @@ class AppScreensTest {
 
     @Test
     fun `starts on onboarding`() {
-        composeRule.setContent { AppScreens(map = standInMap, streets = { null }) }
+        composeRule.setContent { AppScreens(map = standInMap, walk = { walk }) }
 
         composeRule.onNodeWithText("Get started").assertIsDisplayed()
         composeRule.onAllNodesWithTag("map").assertCountEquals(0)
@@ -192,7 +181,7 @@ class AppScreensTest {
 
     @Test
     fun `get started opens the map`() {
-        composeRule.setContent { AppScreens(map = standInMap, streets = { null }) }
+        composeRule.setContent { AppScreens(map = standInMap, walk = { walk }) }
 
         composeRule.onNodeWithText("Get started").performClick()
 
@@ -202,7 +191,7 @@ class AppScreensTest {
 
     @Test
     fun `the map credits OpenStreetMap when it opens, then the credit fades`() {
-        composeRule.setContent { AppScreens(map = standInMap, streets = { null }) }
+        composeRule.setContent { AppScreens(map = standInMap, walk = { walk }) }
         composeRule.onNodeWithText("Get started").performClick()
 
         composeRule.onNodeWithText("© OpenStreetMap contributors").assertIsDisplayed()
@@ -215,7 +204,7 @@ class AppScreensTest {
 
     @Test
     fun `touching the map fades the OpenStreetMap credit at once`() {
-        composeRule.setContent { AppScreens(map = standInMap, streets = { null }) }
+        composeRule.setContent { AppScreens(map = standInMap, walk = { walk }) }
         composeRule.onNodeWithText("Get started").performClick()
         composeRule.onNodeWithText("© OpenStreetMap contributors").assertIsDisplayed()
 
@@ -361,20 +350,26 @@ class AppScreensTest {
         composeRule.onAllNodesWithText("Allow precise location").assertCountEquals(0)
     }
 
+    /** Starts a walk, hears Dizengoff's story on it, and minimizes the full player to the mini player. */
+    private fun hearDizengoffAndMinimize() {
+        startWalk()
+        hearDizengoff()
+        composeRule.onNodeWithContentDescription("Minimize").performClick()
+        composeRule.waitForIdle()
+    }
+
     @Test
     fun `pause in the mini player pauses the story`() {
-        openMap()
-        longPressNearDizengoff()
+        hearDizengoffAndMinimize()
 
         composeRule.onNodeWithContentDescription("Pause").performClick()
 
         composeRule.onNodeWithContentDescription("Play").assertIsDisplayed()
     }
 
-    /** Opens the map, plays Dizengoff's story from it, and taps the mini player. */
+    /** Hears Dizengoff's story on a walk, minimizes it, then taps the mini player. */
     private fun openFullPlayer() {
-        openMap()
-        longPressNearDizengoff()
+        hearDizengoffAndMinimize()
         composeRule.onNodeWithText("Meir Dizengoff").performClick()
         composeRule.waitForIdle()
     }
@@ -440,7 +435,9 @@ class AppScreensTest {
     fun `pause in the full player pauses the story`() {
         openFullPlayer()
 
-        composeRule.onNodeWithContentDescription("Pause").performScrollTo().performClick()
+        // Scrolled only as far as the button, End walk would cover it, so scroll on to the text.
+        composeRule.onNodeWithText("The first mayor.").performScrollTo()
+        composeRule.onNodeWithContentDescription("Pause").performClick()
 
         composeRule.onNodeWithContentDescription("Play").assertIsDisplayed()
     }
@@ -454,52 +451,15 @@ class AppScreensTest {
         composeRule.onNodeWithContentDescription("Play again").assertIsDisplayed()
     }
 
-    /** Long-presses the map about 19 m east of Dizengoff, nearer the street with no story beside it. */
-    private fun longPressNearDizengoff(): Boolean {
-        val handled = mapLongPress(LatLon(32.0790, 34.7744), 20.0)
-        composeRule.waitForIdle()
-        return handled
-    }
-
     @Test
-    fun `long-pressing a street on the map plays its story`() {
-        openMap()
+    fun `a story heard on a walk colors its street in on the map`() {
+        startWalk()
 
-        assertTrue(longPressNearDizengoff())
-
-        assertEquals(listOf("You're on Dizengoff, named after Meir Dizengoff. The first mayor."), spoken)
-        composeRule.onNodeWithText("Meir Dizengoff").assertIsDisplayed()
-    }
-
-    @Test
-    fun `a long-pressed street's story colors it in on the map`() {
-        openMap()
-
-        longPressNearDizengoff()
+        hearDizengoff()
 
         assertEquals(setOf(dizengoff.name), mapVisited)
     }
 
-    @Test
-    fun `long-pressing the map far from any street plays nothing`() {
-        openMap()
-
-        assertFalse(mapLongPress(LatLon(32.0900, 34.7900), 20.0))
-
-        assertTrue(spoken.isEmpty())
-    }
-
-    @Test
-    fun `streets can't be played from the map where they aren't allowed`() {
-        playFromMap = false
-        openMap()
-
-        assertFalse(longPressNearDizengoff())
-
-        assertTrue(spoken.isEmpty())
-    }
-
-    /** The walk service the app last asked to start, end or do something else, if any. */
     private fun walkServiceAction(): String? {
         val intent = shadowOf(app).nextStartedService ?: return null
         assertEquals(WalkService::class.java.name, intent.component?.className)
@@ -635,7 +595,7 @@ class AppScreensTest {
     fun `the walk's header shows the minutes walked`() {
         startWalk()
 
-        longPressNearDizengoff()
+        hearDizengoff()
 
         composeRule.onNodeWithText("0 min").assertIsDisplayed()
         composeRule.onNodeWithText("Meir Dizengoff").assertIsDisplayed()
@@ -645,7 +605,7 @@ class AppScreensTest {
     fun `during a walk, the map has no Start a walk or End walk button`() {
         shadowOf(app).grantPermissions(ACCESS_FINE_LOCATION, ACCESS_COARSE_LOCATION)
         startWalk()
-        longPressNearDizengoff()
+        hearDizengoff()
 
         composeRule.onNodeWithContentDescription("Minimize").performClick()
         composeRule.waitForIdle()
@@ -671,7 +631,7 @@ class AppScreensTest {
     fun `once the first story starts, the full player says the walk is in progress and can be minimized`() {
         startWalk()
 
-        longPressNearDizengoff()
+        hearDizengoff()
 
         composeRule.onNodeWithText("WALK IN PROGRESS").assertIsDisplayed()
         composeRule.onNodeWithText("End walk").assertIsDisplayed()
@@ -703,7 +663,7 @@ class AppScreensTest {
     @Test
     fun `End walk after a story asks first`() {
         startWalk()
-        longPressNearDizengoff()
+        hearDizengoff()
 
         composeRule.onNodeWithText("End walk").performClick()
         composeRule.waitForIdle()
@@ -715,7 +675,7 @@ class AppScreensTest {
     @Test
     fun `Keep walking carries on with the walk`() {
         startWalk()
-        longPressNearDizengoff()
+        hearDizengoff()
         composeRule.onNodeWithText("End walk").performClick()
 
         dialogButton("Keep walking").performClick()
@@ -729,7 +689,7 @@ class AppScreensTest {
     @Test
     fun `ending the walk in the dialog ends it`() {
         startWalk()
-        longPressNearDizengoff()
+        hearDizengoff()
         composeRule.onNodeWithText("End walk").performClick()
 
         dialogButton("End walk").performClick()
@@ -741,7 +701,7 @@ class AppScreensTest {
     @Test
     fun `once the walk ends, the player goes, leaving the map`() {
         startWalk()
-        longPressNearDizengoff()
+        hearDizengoff()
 
         walk.end()
         composeRule.waitForIdle()
@@ -767,6 +727,13 @@ class AppScreensTest {
             walk.onFix(Fix(32.0785, 34.7742, accuracy = 5f, speed = 0f, bearing = null))
             now += 1_000L
         }
+        composeRule.waitForIdle()
+    }
+
+    /** Stands on Dizengoff and says so in the full player, which plays its story. */
+    private fun hearDizengoff() {
+        standOnDizengoff(seconds = 2)
+        composeRule.onNodeWithText("Dizengoff").performClick()
         composeRule.waitForIdle()
     }
 
