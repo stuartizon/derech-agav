@@ -57,7 +57,7 @@ private const val FINGER_REACH_DP = 24
  * [showMyLocation], a pink dot shows where the user is. MapLibre stops following location when
  * the map stops, so it's used only while the app is on screen. A long press goes to
  * [onLongPress], and the phone gives a short buzz when it does something with it. Each request
- * from [centreOnMe] moves the map to where the user is. The [colored] streets are drawn in pink.
+ * from [centreOnMe] moves the map to where the user is. The [colored] streets, by Hebrew name, are drawn in pink.
  */
 @Composable
 fun TelAvivMap(
@@ -65,7 +65,7 @@ fun TelAvivMap(
     showMyLocation: Boolean = false,
     onLongPress: MapLongPress = { _, _ -> false },
     centreOnMe: CentreOnMe = CentreOnMe(),
-    colored: ColoredStreets = ColoredStreets(),
+    colored: Set<String> = emptySet(),
 ) {
     val context = LocalContext.current
     val currentOnLongPress by rememberUpdatedState(onLongPress)
@@ -104,19 +104,18 @@ fun TelAvivMap(
 }
 
 /**
- * Draws the [colored] streets in pink, once the style has loaded. The style has a layer for each
- * color, drawing the streets as its streets layer does, but only those the app names here.
+ * Draws the [colored] streets in pink, once the style has loaded. The style has a layer for them,
+ * drawing the streets as its streets layer does, but only those the app names here.
  */
-private fun MapView.colorIn(colored: ColoredStreets) {
+private fun MapView.colorIn(colored: Set<String>) {
     getMapAsync { map ->
         map.getStyle { style ->
             val streets = style.getLayerAs<LineLayer>("streets")?.filter ?: return@getStyle
-            fun named(names: Collection<String>) = Expression.all(
+            val named = Expression.all(
                 streets,
-                Expression.`in`(Expression.get("name"), Expression.literal(names.toTypedArray<Any>())),
+                Expression.`in`(Expression.get("name"), Expression.literal(colored.toTypedArray<Any>())),
             )
-            style.getLayerAs<LineLayer>("heard-streets")?.setFilter(named(colored.heard))
-            style.getLayerAs<LineLayer>("current-street")?.setFilter(named(listOfNotNull(colored.current)))
+            style.getLayerAs<LineLayer>("heard-streets")?.setFilter(named)
         }
     }
 }

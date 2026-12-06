@@ -11,7 +11,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import com.derechagav.location.rememberLocationPermission
 import com.derechagav.map.CentreOnMe
-import com.derechagav.map.ColoredStreets
 import com.derechagav.map.MapLongPress
 import com.derechagav.map.MapScreen
 import com.derechagav.map.TelAvivMap
@@ -45,7 +44,7 @@ import com.derechagav.walk.rememberWalk
  */
 @Composable
 fun AppScreens(
-    map: @Composable (Modifier, showMyLocation: Boolean, onLongPress: MapLongPress, centreOnMe: CentreOnMe, colored: ColoredStreets) -> Unit =
+    map: @Composable (Modifier, showMyLocation: Boolean, onLongPress: MapLongPress, centreOnMe: CentreOnMe, colored: Set<String>) -> Unit =
         { modifier, showMyLocation, onLongPress, centreOnMe, colored ->
             TelAvivMap(modifier, showMyLocation, onLongPress, centreOnMe, colored)
         },
@@ -90,7 +89,7 @@ fun AppScreens(
                 onStartWalk = startWalk,
                 onEndWalk = { WalkService.end(context) },
                 onChooseStreet = theWalk::choose,
-                colored = ColoredStreets(theWalk.heardStreets, theWalk.currentStreet),
+                colored = theWalk.heardStreets,
             )
         } else {
             OnboardingScreen(onGetStarted = { showMap = true })

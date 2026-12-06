@@ -73,17 +73,14 @@ class Walk(
     private var streets: List<Street>? = null
     private var stories: Stories? = null
     private var detector: StreetDetector? = null
-    private var street: Street? by mutableStateOf(null)
+    private var street: Street? = null
 
     /**
      * The streets whose stories have started since the app opened, on walks or not, by Hebrew
-     * name. Playing a street's story unlocks it, so these are colored in on the map. They aren't
-     * kept once the app closes yet.
+     * name. Playing a street's story unlocks it, so these are colored in on the map, the one
+     * you're on included. They aren't kept once the app closes yet.
      */
     val heardStreets: Set<String> get() = playback.started.toSet()
-
-    /** The street you're on, by Hebrew name, while a walk is in progress and knows it. */
-    val currentStreet: String? get() = street?.takeIf { inProgress }?.name
 
     /**
      * Whether the story playing is its street's first, so the street has just been added to your
