@@ -70,16 +70,16 @@ class AppScreensTest {
     /** How many times the map has been asked to move to where the user is. */
     private var mapCentreRequests = 0
 
-    /** The streets the map was last asked to color in. */
-    private var mapColored = emptySet<String>()
+    /** The unlocked streets the map was last asked to color in. */
+    private var mapUnlocked = emptySet<String>()
 
     /** What the map does with a long press. */
     private var mapLongPress: MapLongPress = { _, _ -> false }
 
     // MapLibre draws with OpenGL, which Robolectric can't run, so tests use a stand-in.
-    private val standInMap = @Composable { modifier: Modifier, showMyLocation: Boolean, onLongPress: MapLongPress, centreOnMe: CentreOnMe, colored: Set<String> ->
+    private val standInMap = @Composable { modifier: Modifier, showMyLocation: Boolean, onLongPress: MapLongPress, centreOnMe: CentreOnMe, unlocked: Set<String> ->
         mapShowsLocation = showMyLocation
-        mapColored = colored
+        mapUnlocked = unlocked
         mapLongPress = onLongPress
         LaunchedEffect(centreOnMe) { centreOnMe.requests.collect { mapCentreRequests++ } }
         Box(modifier.testTag("map"))
@@ -477,7 +477,7 @@ class AppScreensTest {
 
         longPressNearDizengoff()
 
-        assertEquals(setOf(dizengoff.name), mapColored)
+        assertEquals(setOf(dizengoff.name), mapUnlocked)
     }
 
     @Test

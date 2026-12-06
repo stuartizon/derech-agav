@@ -80,14 +80,14 @@ class MapAssetsTest {
     }
 
     @Test
-    fun `heard streets are drawn over the streets, under their names`() {
+    fun `unlocked streets are drawn over the streets, under their names`() {
         val layers = style().getJSONArray("layers")
         val ids = (0 until layers.length()).map { layers.getJSONObject(it).getString("id") }
 
         assertEquals(
-            listOf("streets", "heard-streets", "street-labels"),
-            ids.filter { it in setOf("streets", "heard-streets", "street-labels") },
+            listOf("streets", "unlocked-streets", "street-labels"),
+            ids.filter { it in setOf("streets", "unlocked-streets", "street-labels") },
         )
-        assertEquals(ids.indexOf("streets") + 1, ids.indexOf("heard-streets"))
+        assertEquals(ids.indexOf("streets") + 1, ids.indexOf("unlocked-streets"))
     }
 }

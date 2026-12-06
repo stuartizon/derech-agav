@@ -57,7 +57,7 @@ private const val FINGER_REACH_DP = 24
  * [showMyLocation], a pink dot shows where the user is. MapLibre stops following location when
  * the map stops, so it's used only while the app is on screen. A long press goes to
  * [onLongPress], and the phone gives a short buzz when it does something with it. Each request
- * from [centreOnMe] moves the map to where the user is. The [colored] streets, by Hebrew name, are drawn in pink.
+ * from [centreOnMe] moves the map to where the user is. The [unlocked] streets, by Hebrew name, are drawn in pink.
  */
 @Composable
 fun TelAvivMap(
@@ -65,7 +65,7 @@ fun TelAvivMap(
     showMyLocation: Boolean = false,
     onLongPress: MapLongPress = { _, _ -> false },
     centreOnMe: CentreOnMe = CentreOnMe(),
-    colored: Set<String> = emptySet(),
+    unlocked: Set<String> = emptySet(),
 ) {
     val context = LocalContext.current
     val currentOnLongPress by rememberUpdatedState(onLongPress)
@@ -98,27 +98,27 @@ fun TelAvivMap(
         modifier = modifier,
         update = {
             it.showMyLocation(showMyLocation)
-            it.colorIn(colored)
+            it.colorIn(unlocked)
         },
     )
 }
 
 /**
- * Draws the [colored] streets in pink, once the style has loaded. The style has a layer for them,
+ * Draws the [unlocked] streets in pink, once the style has loaded. The style has a layer for them,
  * drawing the streets as its streets layer does, but only those the app names here. It's a layer
  * of its own, over the white streets, rather than a pink-or-white color rule on the streets layer,
  * because within one layer a white street can be drawn over a pink one where they cross, cutting
  * the walked street at junctions. A layer of its own keeps the pink on top.
  */
-private fun MapView.colorIn(colored: Set<String>) {
+private fun MapView.colorIn(unlocked: Set<String>) {
     getMapAsync { map ->
         map.getStyle { style ->
             val streets = style.getLayerAs<LineLayer>("streets")?.filter ?: return@getStyle
             val named = Expression.all(
                 streets,
-                Expression.`in`(Expression.get("name"), Expression.literal(colored.toTypedArray<Any>())),
+                Expression.`in`(Expression.get("name"), Expression.literal(unlocked.toTypedArray<Any>())),
             )
-            style.getLayerAs<LineLayer>("heard-streets")?.setFilter(named)
+            style.getLayerAs<LineLayer>("unlocked-streets")?.setFilter(named)
         }
     }
 }
