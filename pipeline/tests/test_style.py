@@ -72,7 +72,7 @@ def test_uses_the_palette(style: dict[str, Any]) -> None:
     assert layer(style, "parks")["paint"]["fill-color"] == PARK
     assert layer(style, "streets")["paint"]["line-color"] == WHITE
     assert layer(style, "street-casings")["paint"]["line-color"] == STREET_CASING
-    assert layer(style, "unlocked-streets")["paint"]["line-color"] == WALKED_PINK
+    assert layer(style, "visited-streets")["paint"]["line-color"] == WALKED_PINK
     labels = layer(style, "street-labels")["paint"]
     assert labels["text-color"] == INK
     assert labels["text-halo-color"] == WHITE
@@ -130,11 +130,11 @@ def test_colors_in_streets_the_app_names_over_the_streets_under_their_names(
     order = [item["id"] for item in style["layers"]]
     streets = layer(style, "streets")
 
-    colored = layer(style, "unlocked-streets")
+    colored = layer(style, "visited-streets")
 
-    # One color for every unlocked street, the one you're on included.
+    # One color for every visited street, the one you're on included.
     assert "current-street" not in order
-    assert order.index("streets") + 1 == order.index("unlocked-streets")
+    assert order.index("streets") + 1 == order.index("visited-streets")
     # The app fills in the names; until then they match no street.
     assert colored["filter"] == [*streets["filter"], ["in", ["get", "name"], ["literal", []]]]
     assert colored["paint"]["line-width"] == streets["paint"]["line-width"]

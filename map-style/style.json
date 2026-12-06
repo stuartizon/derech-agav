@@ -406,7 +406,7 @@
       }
     },
     {
-      "id": "unlocked-streets",
+      "id": "visited-streets",
       "source": "tel-aviv",
       "source-layer": "roads",
       "type": "line",
