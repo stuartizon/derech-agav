@@ -570,6 +570,25 @@
               ]
             ]
           ]
+        ],
+        [
+          "==",
+          [
+            "to-number",
+            [
+              "coalesce",
+              [
+                "get",
+                "name_en"
+              ],
+              [
+                "get",
+                "name"
+              ]
+            ],
+            -1
+          ],
+          -1
         ]
       ],
       "layout": {

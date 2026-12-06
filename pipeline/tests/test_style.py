@@ -138,3 +138,13 @@ def test_colors_in_streets_the_app_names_over_the_streets_under_their_names(
     # The app fills in the names; until then they match no street.
     assert colored["filter"] == [*streets["filter"], ["in", ["get", "name"], ["literal", []]]]
     assert colored["paint"]["line-width"] == streets["paint"]["line-width"]
+
+
+def test_leaves_streets_named_only_with_a_number_unlabelled(style: dict[str, Any]) -> None:
+    labels = layer(style, "street-labels")
+    label = labels["layout"]["text-field"]
+
+    # Unnamed streets carry a municipal number such as "1063", which means nothing to a walker.
+    # Style expressions have no regex, so a label that converts to a number is the test for it.
+    assert labels["filter"][0] == "all"
+    assert ["==", ["to-number", label, -1], -1] in labels["filter"][1:]
