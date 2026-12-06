@@ -291,13 +291,12 @@ class WalkTest {
     }
 
     @Test
-    fun `colors in a street as its story starts, as the street you're on`() {
+    fun `colors in a street as its story starts`() {
         runBlocking { walk.start() }
 
         fixes.take(60).forEach(walk::onFix)
 
         assertEquals(setOf("שדרות נורדאו"), walk.heardStreets)
-        assertEquals("שדרות נורדאו", walk.currentStreet)
     }
 
     @Test
@@ -308,18 +307,16 @@ class WalkTest {
         walk.choose(walk.choices.first { it.street.nameEn == "Ben Yehuda" })
 
         assertEquals(setOf("בן יהודה"), walk.heardStreets)
-        assertEquals("בן יהודה", walk.currentStreet)
     }
 
     @Test
-    fun `heard streets stay colored in after the walk ends, with no current street`() {
+    fun `heard streets stay colored in after the walk ends`() {
         runBlocking { walk.start() }
         fixes.forEach(walk::onFix)
 
         walk.end()
 
         assertEquals(setOf("שדרות נורדאו"), walk.heardStreets)
-        assertEquals(null, walk.currentStreet)
     }
 
     @Test
@@ -330,7 +327,6 @@ class WalkTest {
 
         assertEquals("Meir Dizengoff", walk.playback.nowPlaying?.story?.person)
         assertEquals(setOf("דיזנגוף"), walk.heardStreets)
-        assertEquals(null, walk.currentStreet)
     }
 
     @Test

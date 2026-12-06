@@ -21,7 +21,7 @@ INK = "#1E2A3A"
 WHITE = "#FFFFFF"
 SAND = "#F7EEDC"
 PINK = "#E0408A"
-LIGHT_PINK = "#FADAE9"
+WALKED_PINK = "#F8BBD7"
 
 
 @pytest.fixture(scope="module")
@@ -72,8 +72,7 @@ def test_uses_the_palette(style: dict[str, Any]) -> None:
     assert layer(style, "parks")["paint"]["fill-color"] == PARK
     assert layer(style, "streets")["paint"]["line-color"] == WHITE
     assert layer(style, "street-casings")["paint"]["line-color"] == STREET_CASING
-    assert layer(style, "heard-streets")["paint"]["line-color"] == LIGHT_PINK
-    assert layer(style, "current-street")["paint"]["line-color"] == PINK
+    assert layer(style, "heard-streets")["paint"]["line-color"] == WALKED_PINK
     labels = layer(style, "street-labels")["paint"]
     assert labels["text-color"] == INK
     assert labels["text-halo-color"] == WHITE
@@ -131,10 +130,11 @@ def test_colors_in_streets_the_app_names_over_the_streets_under_their_names(
     order = [item["id"] for item in style["layers"]]
     streets = layer(style, "streets")
 
+    colored = layer(style, "heard-streets")
+
+    # One color for every heard street, the one you're on included.
+    assert "current-street" not in order
     assert order.index("streets") + 1 == order.index("heard-streets")
-    assert order.index("heard-streets") + 1 == order.index("current-street")
-    for layer_id in ["heard-streets", "current-street"]:
-        colored = layer(style, layer_id)
-        # The app fills in the names; until then they match no street.
-        assert colored["filter"] == [*streets["filter"], ["in", ["get", "name"], ["literal", []]]]
-        assert colored["paint"]["line-width"] == streets["paint"]["line-width"]
+    # The app fills in the names; until then they match no street.
+    assert colored["filter"] == [*streets["filter"], ["in", ["get", "name"], ["literal", []]]]
+    assert colored["paint"]["line-width"] == streets["paint"]["line-width"]
