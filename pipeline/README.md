@@ -36,11 +36,35 @@ The map isn't committed to the repo ([ADR 0004](../docs/adr/0004-maplibre-with-o
 ./go build-street-shapes # writes pipeline/out/streets.geojson and checks it
 ```
 
-Each feature is one street: all the OpenStreetMap ways with the same Hebrew `name`, joined into a `MultiLineString`, with `name`, `name_en` (the commonest `name:en` of its ways, or `null`) and `osm_way_ids` properties. It has only walkable highways, so no motorways or trunk roads, and no service roads with names that describe them, like the Central Bus Station's ramps ("Floor 2") and car park entrances, and only streets inside Tel Aviv-Yafo's municipal boundary from OpenStreetMap; a way that crosses the city line is kept whole. The code is in `src/derech_agav_pipeline/street_shapes/`, and the tests in `street_shapes_checks/` check the real file: that well-known streets are there with English names, that the neighbouring towns aren't, and that it fits a 5 MB budget.
+Each feature is one street: all the OpenStreetMap ways with the same Hebrew `name`, joined into a `MultiLineString`, with its permanent `id` (see [Street IDs](#street-ids)), `name`, `name_en` (the commonest `name:en` of its ways, or `null`) and `osm_way_ids` properties. It has only walkable highways, so no motorways or trunk roads, and no service roads with names that describe them, like the Central Bus Station's ramps ("Floor 2") and car park entrances, and only streets inside Tel Aviv-Yafo's municipal boundary from OpenStreetMap; a way that crosses the city line is kept whole. The code is in `src/derech_agav_pipeline/street_shapes/`, and the tests in `street_shapes_checks/` check the real file: that well-known streets are there with English names, that the neighbouring towns aren't, that every street has an ID, and that it fits a 5 MB budget.
 
 The publish-map job publishes `streets.geojson` in the same release as the map. The app pins it in `app/street-shapes.properties`, the same way as the map, and bundles it.
 
-The file isn't committed. The **publish-map** job builds and checks it too, and attaches it to the same release as the map. Permanent street IDs and neighbourhoods come later.
+The file isn't committed. The **publish-map** job builds and checks it too, and attaches it to the same release as the map. Neighbourhoods come later.
+
+## Street IDs
+
+The app saves the streets you've walked by ID, so each street has an ID that never changes ([ADR 0016](../docs/adr/0016-publish-content-as-versioned-json.md), [ADR 0027](../docs/adr/0027-street-ids-from-the-national-street-register.md)). OpenStreetMap has no ID for a street, only for its ways, which are split and merged all the time. So a street's ID is its code in the national street register, which the Population and Immigration Authority publishes [on data.gov.il](https://data.gov.il/dataset/israel-streets-synom), with other names for each street, such as old spellings, and the number a street had before it was named.
+
+`fetch-street-register` saves Tel Aviv-Yafo's rows of the register to `sources/street-register.json`, sorted by code. Each row is a `code`, the street's `official_code`, and a `name`: the row whose code is the official code has the official name, and the others are other names for it. The register changes when streets are named, so run this by hand now and then, and commit the result. data.gov.il turns away some cloud machines, so run it on your own computer:
+
+```sh
+./go fetch-street-register  # rewrites pipeline/sources/street-register.json
+```
+
+`assign-street-ids` gives every street in `out/streets.geojson` that has no ID yet one, in the committed ID register `sources/street-ids.json`, keeping the rows already there. It's run by hand after `./go build-street-shapes` says a street has no ID:
+
+```sh
+./go assign-street-ids  # updates pipeline/sources/street-ids.json, and lists the new rows to check
+```
+
+Each row is a `street` (the Hebrew name in OpenStreetMap), its `id`, the official name for its code in `register`, or `null`, and how it was matched in `match`:
+
+1. `"same name"`: the street's name is an official or other name in the register.
+2. `"similar name"`: the names are the same once Hebrew points, punctuation, word order, titles like "הרב", and ו and י are set aside, and then street types like "סמטת" too, as long as only one code fits.
+3. `"own"`: anything else, like bridges, most squares and newly named streets, gets an ID of our own, from 100000 up, so it can't clash with a code.
+
+Streets that share a code share the ID only if they touch, so that they're really one street in pieces, like ז'בוטינסקי and שביל ז'בוטינסקי. Separate places with one name get their own IDs, since walking one shouldn't color in the other: the place with a street whose name is in the register keeps the code. Check the `"similar name"` and `"own"` rows by hand before they're published. To fix one, change its `id` or `register` and set `match` to `"checked"`. Rows are never changed or removed once published, even if the street leaves OpenStreetMap, so an ID never changes meaning. A renamed street gets a new row, which usually finds the same code through the register's other names.
 
 ## The street guide
 

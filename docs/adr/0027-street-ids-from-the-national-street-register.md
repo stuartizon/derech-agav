@@ -1,0 +1,27 @@
+# 0027. Take street IDs from the national street register
+
+Date: 2026-12-07
+
+## Context
+
+The app saves the streets you've walked on the phone ([0010](0010-no-accounts-progress-on-the-phone.md)), keyed by each street's permanent ID ([0016](0016-publish-content-as-versioned-json.md)). The street shapes are built from OpenStreetMap, which has no ID for a street, only for its ways, and ways are split, merged and renamed all the time. Names alone aren't stable either: OpenStreetMap's mappers fix spellings, and numbered streets get named.
+
+## Decision
+
+- A street's ID is its **code (סמל רחוב) in the national street register**, which the Population and Immigration Authority publishes on data.gov.il for free public use, with other names for each street. Tel Aviv-Yafo's rows are fetched by hand into `pipeline/sources/street-register.json` and committed.
+- The pipeline keeps a committed **ID register**, `pipeline/sources/street-ids.json`, of OpenStreetMap street name to ID. Streets are matched to the register by Hebrew name, exactly or after setting aside spelling, punctuation, word order, titles and street types, and the leftovers are checked by hand.
+- Streets the register doesn't have, such as bridges, squares and newly named streets, get **IDs of our own**, from 100000 up.
+- Streets that share a code share the ID only if they **touch**. Separate places with one name get separate IDs, because walking one shouldn't color in the other.
+- Rows of the ID register are **never changed or removed** once published. Building the street shapes fails if a street has no ID.
+
+## Alternatives considered
+
+- **IDs of our own for every street.** Simpler, but the register already knows that "1096" is now "גילוץ דבורה ומנחם", and that "גולומב" and "גולומוב" are one street, so its codes survive renames that our own IDs would need a person to notice.
+- **OpenStreetMap way or relation IDs.** Ways change too often, and few streets have relations.
+
+## Consequences
+
+- Most streets (about 87%) get their ID without a person checking. About 220 need checking by hand the first time, and new streets now and then after that.
+- A new street in OpenStreetMap stops the street shapes being published until it has an ID.
+- data.gov.il turns away some cloud machines, so the register is fetched on a person's computer, not in CI.
+- The codes also tie each street to other government data, such as addresses, if that's ever useful.
