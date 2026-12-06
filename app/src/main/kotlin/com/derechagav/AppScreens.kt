@@ -11,6 +11,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import com.derechagav.location.rememberLocationPermission
 import com.derechagav.map.CentreOnMe
+import com.derechagav.map.ColoredStreets
 import com.derechagav.map.MapLongPress
 import com.derechagav.map.MapScreen
 import com.derechagav.map.TelAvivMap
@@ -36,15 +37,18 @@ import com.derechagav.walk.rememberWalk
  * Start a walk on the map starts the walk service and opens the full player, and during a walk
  * each street's story plays as you walk onto it, with the phone locked too. Outside a walk nothing plays by itself.
  * Long-pressing a street on the map plays its story at once, for the streets [canPlayFromMap]
- * allows. For now that's every street; later it may be only the streets you've walked. Leaving
+ * allows. For now that's every street; later it may be only the streets you've walked. A
+ * street's story starting colors it in on the map, whether it played on a walk or not. Leaving
  * the app outside a walk pauses the story.
  *
  * Onboarding shows on every launch for now; remembering it has been seen comes later.
  */
 @Composable
 fun AppScreens(
-    map: @Composable (Modifier, showMyLocation: Boolean, onLongPress: MapLongPress, centreOnMe: CentreOnMe) -> Unit =
-        { modifier, showMyLocation, onLongPress, centreOnMe -> TelAvivMap(modifier, showMyLocation, onLongPress, centreOnMe) },
+    map: @Composable (Modifier, showMyLocation: Boolean, onLongPress: MapLongPress, centreOnMe: CentreOnMe, colored: ColoredStreets) -> Unit =
+        { modifier, showMyLocation, onLongPress, centreOnMe, colored ->
+            TelAvivMap(modifier, showMyLocation, onLongPress, centreOnMe, colored)
+        },
     streets: @Composable () -> List<Street>? = { rememberStreetShapes() },
     stories: @Composable () -> Stories? = { rememberStories() },
     walk: @Composable () -> Walk = { rememberWalk() },
@@ -71,7 +75,7 @@ fun AppScreens(
                     val picked = allStories?.let { stories ->
                         nearest?.to(at, within = reach) { canPlayFromMap(it) && stories.forStreet(it.name) != null }
                     }
-                    if (picked != null) playback.play(allStories.forStreet(picked.name)!!, picked.nameEn ?: picked.name)
+                    if (picked != null) theWalk.playFromMap(picked, allStories.forStreet(picked.name)!!)
                     picked != null
                 },
                 nowPlaying = playback.nowPlaying,
@@ -86,6 +90,7 @@ fun AppScreens(
                 onStartWalk = startWalk,
                 onEndWalk = { WalkService.end(context) },
                 onChooseStreet = theWalk::choose,
+                colored = ColoredStreets(theWalk.heardStreets, theWalk.currentStreet),
             )
         } else {
             OnboardingScreen(onGetStarted = { showMap = true })

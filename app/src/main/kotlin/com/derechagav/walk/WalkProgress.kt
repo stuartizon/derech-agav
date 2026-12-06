@@ -8,7 +8,8 @@ import kotlinx.coroutines.delay
 /**
  * How a walk in progress is going: the whole [minutes] since it started, the [storiesHeard], and
  * the streets you might be on, as [choices], while it can't tell which before its first story,
- * whether it's still [finding] where you are, and whether it's found you, but [offStreet].
+ * whether it's still [finding] where you are, whether it's found you, but [offStreet], and whether
+ * the story playing has [justAdded] its street to your collection.
  */
 data class WalkProgress(
     val minutes: Int,
@@ -16,6 +17,7 @@ data class WalkProgress(
     val choices: List<StreetChoice> = emptyList(),
     val finding: Boolean = false,
     val offStreet: Boolean = false,
+    val justAdded: Boolean = false,
 )
 
 /**
@@ -31,7 +33,7 @@ fun rememberWalkProgress(walk: Walk): WalkProgress? {
             delay(TICK_MILLIS)
         }
     }
-    return WalkProgress(minutes, walk.storiesHeard, walk.choices, walk.finding, walk.offStreet)
+    return WalkProgress(minutes, walk.storiesHeard, walk.choices, walk.finding, walk.offStreet, walk.justAdded)
 }
 
 /** How often the minutes are checked, so the count goes up within a second of each minute. */

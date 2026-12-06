@@ -33,6 +33,7 @@ import androidx.compose.ui.test.swipeDown
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.Lifecycle
 import com.derechagav.map.CentreOnMe
+import com.derechagav.map.ColoredStreets
 import com.derechagav.map.MapLongPress
 import android.Manifest.permission.POST_NOTIFICATIONS
 import com.derechagav.stories.Narrator
@@ -70,12 +71,16 @@ class AppScreensTest {
     /** How many times the map has been asked to move to where the user is. */
     private var mapCentreRequests = 0
 
+    /** The streets the map was last asked to color in. */
+    private var mapColored = ColoredStreets()
+
     /** What the map does with a long press. */
     private var mapLongPress: MapLongPress = { _, _ -> false }
 
     // MapLibre draws with OpenGL, which Robolectric can't run, so tests use a stand-in.
-    private val standInMap = @Composable { modifier: Modifier, showMyLocation: Boolean, onLongPress: MapLongPress, centreOnMe: CentreOnMe ->
+    private val standInMap = @Composable { modifier: Modifier, showMyLocation: Boolean, onLongPress: MapLongPress, centreOnMe: CentreOnMe, colored: ColoredStreets ->
         mapShowsLocation = showMyLocation
+        mapColored = colored
         mapLongPress = onLongPress
         LaunchedEffect(centreOnMe) { centreOnMe.requests.collect { mapCentreRequests++ } }
         Box(modifier.testTag("map"))
@@ -465,6 +470,15 @@ class AppScreensTest {
 
         assertEquals(listOf("You're on Dizengoff, named after Meir Dizengoff. The first mayor."), spoken)
         composeRule.onNodeWithText("Meir Dizengoff").assertIsDisplayed()
+    }
+
+    @Test
+    fun `a long-pressed street's story colors it in on the map`() {
+        openMap()
+
+        longPressNearDizengoff()
+
+        assertEquals(ColoredStreets(heard = setOf(dizengoff.name)), mapColored)
     }
 
     @Test

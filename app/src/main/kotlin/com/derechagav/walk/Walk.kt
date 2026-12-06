@@ -9,6 +9,7 @@ import androidx.compose.ui.platform.LocalContext
 import com.derechagav.DerechAgavApplication
 import com.derechagav.stories.Playback
 import com.derechagav.stories.Stories
+import com.derechagav.stories.Story
 import com.derechagav.streets.Fix
 import com.derechagav.streets.Street
 import com.derechagav.streets.StreetDetector
@@ -72,7 +73,29 @@ class Walk(
     private var streets: List<Street>? = null
     private var stories: Stories? = null
     private var detector: StreetDetector? = null
-    private var street: Street? = null
+    private var street: Street? by mutableStateOf(null)
+
+    /**
+     * The streets whose stories have started since the app opened, on walks or not, by Hebrew
+     * name. Playing a street's story unlocks it, so these are colored in on the map. They aren't
+     * kept once the app closes yet.
+     */
+    val heardStreets: Set<String> get() = playback.started.toSet()
+
+    /** The street you're on, by Hebrew name, while a walk is in progress and knows it. */
+    val currentStreet: String? get() = street?.takeIf { inProgress }?.name
+
+    /**
+     * Whether the story playing is its street's first, so the street has just been added to your
+     * collection.
+     */
+    val justAdded: Boolean get() {
+        val id = playback.nowPlaying?.streetId ?: return false
+        return playback.started.lastOrNull() == id && playback.started.indexOf(id) == playback.started.lastIndex
+    }
+
+    /** Plays the story of a [street] picked on the map, at once, which colors it in too. */
+    fun playFromMap(street: Street, story: Story) = playback.play(story, street.nameEn ?: street.name, street.name)
 
     /**
      * Starts a walk, which is in progress at once. It listens for streets once the street shapes
@@ -98,7 +121,7 @@ class Walk(
         offStreet = !finding && detector.current == null && detector.nearby.isEmpty()
         if (found == null || found.name == street?.name) return
         street = found
-        playback.onStreet(stories?.forStreet(found.name), found.nameEn ?: found.name)
+        playback.onStreet(stories?.forStreet(found.name), found.nameEn ?: found.name, found.name)
         noteFirstStory()
     }
 
@@ -113,7 +136,7 @@ class Walk(
     fun choose(choice: StreetChoice) {
         choices = emptyList()
         street = choice.street
-        playback.play(choice.story, choice.street.nameEn ?: choice.street.name)
+        playback.play(choice.story, choice.street.nameEn ?: choice.street.name, choice.street.name)
         noteFirstStory()
     }
 

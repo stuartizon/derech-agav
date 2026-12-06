@@ -10,6 +10,7 @@ import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onRoot
 import com.derechagav.location.LocationPermission
 import com.derechagav.map.CentreOnMe
+import com.derechagav.map.ColoredStreets
 import com.derechagav.map.MapLongPress
 import com.derechagav.map.MapScreen
 import com.derechagav.onboarding.OnboardingScreen
@@ -47,7 +48,7 @@ class ScreenshotsTest {
     val composeRule = createComposeRule()
 
     // MapLibre draws with OpenGL, which Robolectric can't run, so the map is a plain stand-in.
-    private val standInMap = @Composable { modifier: Modifier, _: Boolean, _: MapLongPress, _: CentreOnMe ->
+    private val standInMap = @Composable { modifier: Modifier, _: Boolean, _: MapLongPress, _: CentreOnMe, _: ColoredStreets ->
         Box(modifier.background(SeaMist), contentAlignment = Alignment.Center) {
             Text("The map is drawn on a phone only", color = Ink)
         }
@@ -204,6 +205,26 @@ class ScreenshotsTest {
             }
         }
         capture("full-player-walk")
+    }
+
+    @Test
+    fun `full player as a walk's story adds its street to your collection`() {
+        composeRule.setContent {
+            DerechAgavTheme {
+                FullPlayer(
+                    nowPlaying = NowPlaying(
+                        story = Story(entry = "דיזנגוף, מאיר", person = "Meir Dizengoff", text = DIZENGOFF_STORY),
+                        street = "Dizengoff",
+                        playing = true,
+                        progress = 0.02f,
+                    ),
+                    controls = PlayerControls(),
+                    onMinimize = {},
+                    walk = WalkProgress(minutes = 12, storiesHeard = 5, justAdded = true),
+                )
+            }
+        }
+        capture("full-player-walk-added")
     }
 
     @Test

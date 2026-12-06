@@ -32,6 +32,8 @@ import org.maplibre.android.location.modes.RenderMode
 import org.maplibre.android.maps.MapLibreMap
 import org.maplibre.android.maps.MapView
 import org.maplibre.android.maps.Style
+import org.maplibre.android.style.expressions.Expression
+import org.maplibre.android.style.layers.LineLayer
 import kotlin.math.PI
 import kotlin.math.atan
 import kotlin.math.exp
@@ -55,7 +57,7 @@ private const val FINGER_REACH_DP = 24
  * [showMyLocation], a pink dot shows where the user is. MapLibre stops following location when
  * the map stops, so it's used only while the app is on screen. A long press goes to
  * [onLongPress], and the phone gives a short buzz when it does something with it. Each request
- * from [centreOnMe] moves the map to where the user is.
+ * from [centreOnMe] moves the map to where the user is. The [colored] streets are drawn in pink.
  */
 @Composable
 fun TelAvivMap(
@@ -63,6 +65,7 @@ fun TelAvivMap(
     showMyLocation: Boolean = false,
     onLongPress: MapLongPress = { _, _ -> false },
     centreOnMe: CentreOnMe = CentreOnMe(),
+    colored: ColoredStreets = ColoredStreets(),
 ) {
     val context = LocalContext.current
     val currentOnLongPress by rememberUpdatedState(onLongPress)
@@ -90,7 +93,32 @@ fun TelAvivMap(
         centreOnMe.requests.collect { mapView.centreOnMe() }
     }
 
-    AndroidView(factory = { mapView }, modifier = modifier, update = { it.showMyLocation(showMyLocation) })
+    AndroidView(
+        factory = { mapView },
+        modifier = modifier,
+        update = {
+            it.showMyLocation(showMyLocation)
+            it.colorIn(colored)
+        },
+    )
+}
+
+/**
+ * Draws the [colored] streets in pink, once the style has loaded. The style has a layer for each
+ * color, drawing the streets as its streets layer does, but only those the app names here.
+ */
+private fun MapView.colorIn(colored: ColoredStreets) {
+    getMapAsync { map ->
+        map.getStyle { style ->
+            val streets = style.getLayerAs<LineLayer>("streets")?.filter ?: return@getStyle
+            fun named(names: Collection<String>) = Expression.all(
+                streets,
+                Expression.`in`(Expression.get("name"), Expression.literal(names.toTypedArray<Any>())),
+            )
+            style.getLayerAs<LineLayer>("heard-streets")?.setFilter(named(colored.heard))
+            style.getLayerAs<LineLayer>("current-street")?.setFilter(named(listOfNotNull(colored.current)))
+        }
+    }
 }
 
 /** Shows or hides the "you're here" dot, once the style has loaded. The map doesn't follow it. */

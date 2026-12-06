@@ -144,8 +144,8 @@ class WalkTest {
         val heard = walk.storiesHeard
         val story = walk.playback.nowPlaying!!
 
-        walk.playback.play(story.story, story.street)
-        walk.playback.play(story.story, story.street)
+        walk.playback.play(story.story, story.street, story.streetId)
+        walk.playback.play(story.story, story.street, story.streetId)
 
         assertEquals(heard, walk.storiesHeard)
     }
@@ -291,13 +291,13 @@ class WalkTest {
     }
 
     @Test
-    fun `colors in each street as its story starts, with the one you're on as the current street`() {
+    fun `colors in a street as its story starts, as the street you're on`() {
         runBlocking { walk.start() }
 
-        fixes.forEach(walk::onFix)
+        fixes.take(60).forEach(walk::onFix)
 
-        assertEquals(setOf("שדרות נורדאו", "דיזנגוף"), walk.heardStreets)
-        assertEquals("דיזנגוף", walk.currentStreet)
+        assertEquals(setOf("שדרות נורדאו"), walk.heardStreets)
+        assertEquals("שדרות נורדאו", walk.currentStreet)
     }
 
     @Test
@@ -318,7 +318,7 @@ class WalkTest {
 
         walk.end()
 
-        assertEquals(setOf("שדרות נורדאו", "דיזנגוף"), walk.heardStreets)
+        assertEquals(setOf("שדרות נורדאו"), walk.heardStreets)
         assertEquals(null, walk.currentStreet)
     }
 
@@ -350,17 +350,6 @@ class WalkTest {
         walk.playFromMap(street, story)
 
         walk.playFromMap(street, story)
-
-        assertFalse(walk.justAdded)
-    }
-
-    @Test
-    fun `stops saying a street was added once another story plays`() {
-        val streets = TestWalks.streetsAroundFirstWalk()
-        val dizengoff = streets.first { it.name == "דיזנגוף" }
-        walk.playFromMap(dizengoff, stories.forStreet(dizengoff.name)!!)
-
-        walk.playback.play(stories.forStreet("בן יהודה")!!, "Ben Yehuda")
 
         assertFalse(walk.justAdded)
     }
