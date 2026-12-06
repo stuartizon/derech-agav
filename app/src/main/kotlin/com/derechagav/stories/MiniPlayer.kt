@@ -28,10 +28,17 @@ import com.derechagav.ui.theme.SeaMist
 /**
  * A slim player floating over the map, as in a music app: the person's portrait, their name and
  * the street, a play/pause button and a thin progress line underneath. Once the story has
- * finished, the button plays it again. Tapping anywhere else opens the full player.
+ * finished, the button plays it again. Tapping anywhere else opens the full player. While a
+ * street's first story plays, [justAdded], it says the street is collected in place of its name.
  */
 @Composable
-fun MiniPlayer(nowPlaying: NowPlaying, onPlayPause: () -> Unit, onOpen: () -> Unit, modifier: Modifier = Modifier) {
+fun MiniPlayer(
+    nowPlaying: NowPlaying,
+    onPlayPause: () -> Unit,
+    onOpen: () -> Unit,
+    modifier: Modifier = Modifier,
+    justAdded: Boolean = false,
+) {
     Surface(
         color = Sea,
         contentColor = Color.White,
@@ -62,15 +69,19 @@ fun MiniPlayer(nowPlaying: NowPlaying, onPlayPause: () -> Unit, onOpen: () -> Un
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,
                     )
-                    Text(
-                        text = nowPlaying.street,
-                        fontFamily = BrandFontFamily,
-                        fontSize = 13.sp,
-                        lineHeight = 17.sp,
-                        color = SeaMist,
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis,
-                    )
+                    if (justAdded) {
+                        CollectedNote()
+                    } else {
+                        Text(
+                            text = nowPlaying.street,
+                            fontFamily = BrandFontFamily,
+                            fontSize = 13.sp,
+                            lineHeight = 17.sp,
+                            color = SeaMist,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis,
+                        )
+                    }
                 }
                 MiniPlayPauseButton(nowPlaying, onPlayPause)
             }

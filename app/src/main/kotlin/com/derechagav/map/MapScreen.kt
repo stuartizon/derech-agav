@@ -177,6 +177,7 @@ fun MapScreen(
                     onPlayPause = controls.onPlayPause,
                     onOpen = sheet::open,
                     modifier = Modifier.padding(start = 10.dp, end = 10.dp, bottom = 18.dp),
+                    justAdded = walk?.justAdded == true,
                 )
             }
         }

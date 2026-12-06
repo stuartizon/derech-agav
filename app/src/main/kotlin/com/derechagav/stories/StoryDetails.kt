@@ -65,7 +65,7 @@ fun StoryDetails(nowPlaying: NowPlaying, controls: PlayerControls, justAdded: Bo
                 modifier = Modifier.padding(top = 3.dp),
             )
         }
-        if (justAdded) AddedToCollectionChip(Modifier.padding(bottom = 1.dp))
+        if (justAdded) CollectedChip(Modifier.padding(bottom = 1.dp))
     }
     StoryProgress(nowPlaying, Modifier.padding(start = 28.dp, top = 14.dp, end = 28.dp))
     PlaybackControls(nowPlaying, controls, Modifier.padding(start = 22.dp, top = 2.dp, end = 22.dp))

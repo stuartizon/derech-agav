@@ -23,6 +23,9 @@ val Bougainvillea = Color(0xFFE0408A)
 val BougainvilleaDark = Color(0xFFA8256A)
 val BougainvilleaMist = Color(0xFFFCE3EF)
 
+/** The soft pink of streets you've visited on the map, so saying a street is collected matches it. */
+val BougainvilleaSoft = Color(0xFFF8BBD7)
+
 val Sunshine = Color(0xFFF5C242)
 val SunshineDark = Color(0xFF8A6410)
 val SunshineMist = Color(0xFFFFF1C7)
@@ -30,7 +33,3 @@ val SunshineMist = Color(0xFFFFF1C7)
 val Ink = Color(0xFF1E2A3A)
 val InkMuted = Color(0xFF4A5568)
 val InkSubtle = Color(0xFF5A6472)
-
-/** The "Added to your collection" chip, the one touch of green, so it reads as done. */
-val Mint = Color(0xFFDDF0E3)
-val MintDark = Color(0xFF1F6B40)
