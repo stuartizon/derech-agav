@@ -1,11 +1,13 @@
 """Tests for giving each street a permanent ID from the national street register."""
 
 import json
+import urllib.parse
 from pathlib import Path
 
 from shapely.geometry import LineString, MultiLineString
 
 from derech_agav_pipeline.street_ids.assign import FIRST_OWN_ID, assign_ids, write_ids
+from derech_agav_pipeline.street_ids.fetch import fetch_register
 
 
 def register_row(code: int, name: str, official_code: int | None = None) -> dict:
@@ -148,3 +150,47 @@ def test_writes_one_row_per_line_sorted_by_street(tmp_path: Path) -> None:
         '    {"street": "דיזנגוף", "id": 404, "register": "דיזנגוף", "match": "same name"}\n'
         "  ]\n}\n"
     )
+
+
+def test_fetches_tel_aviv_s_rows_of_the_register(tmp_path: Path) -> None:
+    urls = []
+
+    def get_json(url: str) -> dict:
+        urls.append(url)
+        return {
+            "success": True,
+            "result": {
+                "total": 2,
+                "records": [
+                    {
+                        "_id": 9,
+                        "city_code": 5000,
+                        "city_name": "תל אביב - יפו",
+                        "street_code": "10001",
+                        "street_name": " דיזינגוף ",
+                        "street_name_status": "synonym of 404",
+                        "official_code": 404,
+                    },
+                    {
+                        "_id": 8,
+                        "city_code": 5000,
+                        "city_name": "תל אביב - יפו",
+                        "street_code": "404",
+                        "street_name": "דיזנגוף",
+                        "street_name_status": "official",
+                        "official_code": 404,
+                    },
+                ],
+            },
+        }
+
+    out = tmp_path / "street-register.json"
+    rows = fetch_register(out, get_json=get_json)
+
+    assert "city_code" in urllib.parse.unquote(urls[0])
+    # Sorted by code, so the file only changes when the register does.
+    assert rows == [
+        {"code": 404, "official_code": 404, "name": "דיזנגוף"},
+        {"code": 10001, "official_code": 404, "name": "דיזינגוף"},
+    ]
+    assert json.loads(out.read_text())["rows"] == rows
