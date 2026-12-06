@@ -82,6 +82,15 @@ class Walk(
      */
     val heardStreets: Set<String> get() = playback.started.toSet()
 
+    /**
+     * Whether the story playing is its street's first, so the street has just been added to your
+     * collection.
+     */
+    val justAdded: Boolean get() {
+        val id = playback.nowPlaying?.streetId ?: return false
+        return playback.started.lastOrNull() == id && playback.started.indexOf(id) == playback.started.lastIndex
+    }
+
     /** Plays the story of a [street] picked on the map, at once, which colors it in too. */
     fun playFromMap(street: Street, story: Story) = playback.play(story, street.nameEn ?: street.name, street.name)
 

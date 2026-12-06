@@ -30,3 +30,7 @@ val SunshineMist = Color(0xFFFFF1C7)
 val Ink = Color(0xFF1E2A3A)
 val InkMuted = Color(0xFF4A5568)
 val InkSubtle = Color(0xFF5A6472)
+
+/** The "Added to your collection" chip, the one touch of green, so it reads as done. */
+val Mint = Color(0xFFDDF0E3)
+val MintDark = Color(0xFF1F6B40)

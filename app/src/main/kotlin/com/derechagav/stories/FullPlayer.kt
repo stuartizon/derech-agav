@@ -39,7 +39,8 @@ import com.derechagav.walk.WalkProgress
  * hidden behind it. The arrow at the top left [onMinimize]s it to the mini player; dragging it
  * down is up to the [PlayerSheet] it's in.
  *
- * During a [walk], the top says how the walk is going, and an End walk button floats at the
+ * During a [walk], the top says how the walk is going, the story says when it has just added its
+ * street to your collection, and an End walk button floats at the
  * bottom, over the story's text, which can scroll clear of it. Before the walk's first story
  * there's nothing [nowPlaying], so it asks which street you're on, to [onChooseStreet], listing
  * the streets once the walk has found you; on a street with no story, it says the story is on its
@@ -88,7 +89,7 @@ fun FullPlayer(
                 nowPlaying != null -> StreetHeader(street = nowPlaying.street, onMinimize = onMinimize)
             }
             if (nowPlaying != null) {
-                StoryDetails(nowPlaying, controls)
+                StoryDetails(nowPlaying, controls, justAdded = walk?.justAdded == true)
             } else if (walk != null && (walk.finding || walk.offStreet || walk.choices.isNotEmpty())) {
                 StreetPicker(walk.choices, walk.offStreet, onChooseStreet, Modifier.padding(top = 28.dp))
             } else {
