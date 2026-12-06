@@ -103,6 +103,26 @@ class ScreenshotsTest {
     }
 
     @Test
+    fun `map during a walk, as a story adds its street to your collection`() {
+        composeRule.setContent {
+            DerechAgavTheme {
+                MapScreen(
+                    map = standInMap,
+                    location = LocationPermission(granted = true) {},
+                    nowPlaying = NowPlaying(
+                        story = Story(entry = "דיזנגוף, מאיר", person = "Meir Dizengoff", text = "The first mayor."),
+                        street = "Dizengoff",
+                        playing = true,
+                        progress = 0.45f,
+                    ),
+                    walk = WalkProgress(minutes = 12, storiesHeard = 5, justAdded = true),
+                )
+            }
+        }
+        capture("map-walk-story-added")
+    }
+
+    @Test
     fun `map during a walk, between stories`() {
         composeRule.setContent {
             DerechAgavTheme {

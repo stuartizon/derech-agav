@@ -367,6 +367,22 @@ class AppScreensTest {
         composeRule.onNodeWithContentDescription("Play").assertIsDisplayed()
     }
 
+    @Test
+    fun `a street's first story on a walk says it's collected in the full player`() {
+        startWalk()
+        hearDizengoff()
+
+        composeRule.onNodeWithText("Collected").assertIsDisplayed()
+    }
+
+    @Test
+    fun `a street's first story on a walk says it's collected in the mini player, in place of the street`() {
+        hearDizengoffAndMinimize()
+
+        composeRule.onNodeWithText("Collected").assertIsDisplayed()
+        composeRule.onAllNodesWithText("Dizengoff").assertCountEquals(0)
+    }
+
     /** Hears Dizengoff's story on a walk, minimizes it, then taps the mini player. */
     private fun openFullPlayer() {
         hearDizengoffAndMinimize()
