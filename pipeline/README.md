@@ -8,7 +8,7 @@ The pipeline works from three outside sources:
 
 | Source | What it gives us | How it gets here | Kept in |
 | --- | --- | --- | --- |
-| [OpenStreetMap](https://www.openstreetmap.org), from the [Geofabrik extract for Israel](https://download.geofabrik.de/asia/israel-and-palestine.html) | The offline map, and the street shapes the app works out your street from | `./go download-osm`, in CI on every map build | Not committed: it's large and changes daily |
+| [OpenStreetMap](https://www.openstreetmap.org), from the [Geofabrik extract for Israel](https://download.geofabrik.de/asia/israel-and-palestine.html) | The offline map, and the street shapes the app works out your street from | `./go download-osm`, in CI on every map build | Not committed, as it's large and changes daily. CI keeps each extract it builds from on Cloudflare R2 |
 | The Tel Aviv-Yafo Municipality's [street guide](https://he.wikisource.org/wiki/מדריך_רחובות_תל_אביב_יפו), on Hebrew Wikisource | The text the stories start from, one entry per street namesake | `./go fetch-street-guide`, by hand | `raw/street-guide.json`, parsed |
 | The national [street register](https://data.gov.il/he/datasets/population_authority/israel-streets-synom), on data.gov.il | Official street codes, which become the permanent street IDs | `./go fetch-street-register`, by hand on your own computer, since data.gov.il turns away some cloud machines | `raw/street-register.json` |
 
@@ -20,11 +20,11 @@ The pipeline works from three outside sources:
 - `street-matches.json`: the guide entry for each street (see [Matching it to the streets](#matching-it-to-the-streets)).
 - `street-ids.json`: the permanent ID of each street (see [Street IDs](#street-ids)).
 
-The map and the street shapes aren't committed. CI builds them from OpenStreetMap and publishes them as a release that the app pins (see [The map](#the-map)).
+The map and the street shapes aren't committed. CI builds them from OpenStreetMap and uploads them to Cloudflare R2, with the extract they were built from, and the app pins them (see [The map](#the-map)).
 
 ## How the steps fit together
 
-Blue steps run in CI, and yellow steps are run by hand, with their output committed. Each step is a `./go` command, apart from publishing the release. Arrows join steps to the files they read and write.
+Blue steps run in CI, and yellow steps are run by hand, with their output committed. Each step is a `./go` command, apart from the uploads to R2. Arrows join steps to the files they read and write.
 
 ```mermaid
 flowchart TD
@@ -35,7 +35,8 @@ flowchart TD
     downloadOsm["download-osm"]
     buildMap["build-map"]
     buildShapes["build-street-shapes"]
-    publish["Publish a release"]
+    keepOsm["Upload to R2"]
+    publish["Upload to R2"]
     fetchRegister["fetch-street-register"]
     assignIds["assign-street-ids"]
     fetchGuide["fetch-street-guide"]
@@ -50,27 +51,29 @@ flowchart TD
     guide("raw/street-guide.json")
     english("processed/street-guide.en.json")
     matches("processed/street-matches.json")
-    release("Map release:<br>tel-aviv.pmtiles<br>streets.geojson")
+    r2osm("Cloudflare R2:<br>raw/osm")
+    r2app("Cloudflare R2:<br>app/map and app/streets")
     app[["The app"]]
 
     osm --> downloadOsm --> extract --> buildMap & buildShapes
+    extract --> keepOsm --> r2osm
     ids --> buildShapes
     buildMap --> tiles
     buildShapes --> shapes
-    tiles & shapes --> publish --> release
+    tiles & shapes --> publish --> r2app
     datagov --> fetchRegister --> register
     shapes -- "built on your computer" --> assignIds
     register --> assignIds --> ids
     wikisource --> fetchGuide --> guide
     guide --> translate --> english
-    release -- "pinned by hand" --> app
-    release -- "the pinned street shapes" --> match
+    r2app -- "pinned by hand" --> app
+    r2app -- "the pinned street shapes" --> match
     guide --> match --> matches
     english & matches --> app
 
     classDef ci fill:#7FB8E6,stroke:#1D5FA8,color:#1E2A3A
     classDef hand fill:#F5C242,stroke:#B8860B,color:#1E2A3A
-    class downloadOsm,buildMap,buildShapes,publish ci
+    class downloadOsm,keepOsm,buildMap,buildShapes,publish ci
     class fetchRegister,assignIds,fetchGuide,translate,match hand
 ```
 
@@ -81,7 +84,7 @@ The app bundles the map, the street shapes, the matches and the translation when
 | Step | Runs | Why |
 | --- | --- | --- |
 | `check` | In CI on every pull request | Lints and tests the code on a small hand-made map, so it needs nothing from outside |
-| `download-osm`, `build-map`, `build-street-shapes` | In CI's **publish-map** job, after a merge to `main` that changes their code or `processed/street-ids.json`, or when started by hand from the Actions tab | OpenStreetMap changes every day and is too large to commit, so CI builds from the latest extract and publishes a release. The app only takes a new one when someone pins it in a pull request |
+| `download-osm`, `build-map`, `build-street-shapes` | In CI's **publish-map** job, after a merge to `main` that changes their code or `processed/street-ids.json`, or when started by hand from the Actions tab | OpenStreetMap changes every day and is too large to commit, so CI builds from the latest extract and uploads the results to R2, keeping the extract too. The app only takes new ones when someone pins them in a pull request |
 | `fetch-street-guide` | By hand | The guide is a 2005 book that rarely changes, and its parsed text is reviewed in a pull request |
 | `fetch-street-register` | By hand, on your own computer | data.gov.il turns away some cloud machines. The register changes only when streets are named |
 | `translate-street-guide` | By hand | Each run costs money, and the translation is reviewed in a pull request |
