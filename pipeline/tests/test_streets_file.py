@@ -101,7 +101,8 @@ def test_writes_one_row_per_line_sorted_by_street(tmp_path: Path) -> None:
         '    {"street": "בצלאל", "id": 1020, "register_name": "בצלאל", "id_matched_by": "checked", '
         '"guide_entry": null, "guide_entry_matched_by": "checked"},\n'
         '    {"street": "דיזנגוף", "id": 404, "register_name": "דיזנגוף", '
-        '"id_matched_by": "checked", "guide_entry": "דיזנגוף", "guide_entry_matched_by": "checked"}\n'
+        '"id_matched_by": "checked", "guide_entry": "דיזנגוף", '
+        '"guide_entry_matched_by": "checked"}\n'
         "  ]\n}\n"
     )
     assert read_rows(path) == [bezalel, DIZENGOFF]
