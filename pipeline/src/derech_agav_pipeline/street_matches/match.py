@@ -10,17 +10,12 @@ punctuation, street types and titles set aside. A street matches an entry when:
    spelled without ו and י, or the street's words are some of the entry's, as in "ריינס"
    and "ריינס, יצחק יעקב" ("similar name").
 
-Anything else is left for a person (or Claude) to check by hand. A checked row is kept as it
-is on later runs, so hand fixes stick.
+Anything else is left for a person (or Claude) to check by hand.
 """
 
-import json
 import re
 import unicodedata
-from pathlib import Path
 from typing import NamedTuple
-
-from ..streets_file import read_rows, write_rows
 
 # Hebrew points and cantillation marks, as in "אַבּוּדַרהם".
 _POINTS = re.compile("[֑-ׇ]")
@@ -97,11 +92,11 @@ def _plain_words(name: str) -> frozenset[str]:
     return frozenset(_plain(word) for word in words(name))
 
 
-def match_streets(streets: list[str], entries: list[dict], checked: list[dict]) -> list[dict]:
-    """Match each street to an entry, keeping the rows already checked by hand.
+def match_streets(streets: list[str], entries: list[dict]) -> list[dict]:
+    """Match each street to an entry.
 
     Returns one row per street, in the order given: the street, its entry's name or None,
-    and how it matched: "same name", "similar name", "checked" or "none".
+    and how it matched: "same name", "similar name" or "none".
     """
     # Entries with a story, by name. A name two entries share can't say which is meant.
     told: dict[str, int] = {}
@@ -122,12 +117,8 @@ def match_streets(streets: list[str], entries: list[dict], checked: list[dict]) 
                 if not name.startswith("רחוב"):
                     names.append(_Name(words(name), _plain_words(name), target, False))
 
-    by_street = {row["street"]: row for row in checked if row["match"] == "checked"}
     rows = []
     for street in streets:
-        if street in by_street:
-            rows.append(by_street[street])
-            continue
         entry, how = _match(street, names)
         rows.append({"street": street, "entry": entry, "match": how})
     return rows
@@ -163,27 +154,3 @@ def _match(street: str, names: list[_Name]) -> tuple[str | None, str]:
     if len(similar) == 1:
         return similar.pop(), "similar name"
     return None, "none"
-
-
-def write_matches(shapes_path: Path, guide_path: Path, streets_path: Path) -> list[dict]:
-    """Match the streets in a street shapes file to the guide, in the streets file.
-
-    Rows checked by hand are kept. Every street needs a row, with its ID, already.
-    Returns the matches, as `match_streets` does.
-    """
-    features = json.loads(shapes_path.read_text())["features"]
-    streets = sorted(feature["properties"]["name"] for feature in features)
-    entries = json.loads(guide_path.read_text())["entries"]
-    rows = {row["street"]: row for row in read_rows(streets_path)}
-    missing = [street for street in streets if street not in rows]
-    if missing:
-        raise ValueError(f"These streets have no ID yet, so run assign-street-ids: {missing}")
-    checked = [
-        {"street": row["street"], "entry": row["entry"], "match": row["entry_match"]}
-        for row in rows.values()
-    ]
-    matches = match_streets(streets, entries, checked)
-    for match in matches:
-        rows[match["street"]].update(entry=match["entry"], entry_match=match["match"])
-    write_rows(streets_path, list(rows.values()))
-    return matches

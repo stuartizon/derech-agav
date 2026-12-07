@@ -60,7 +60,17 @@ def test_fills_in_a_new_street_whose_names_are_the_same() -> None:
 def test_leaves_anything_less_sure_for_a_person_to_check() -> None:
     rows = add_rows({"רוטשילד": line(0), "גשר יהודית": line(0.01)}, REGISTER, ENTRIES, [DIZENGOFF])
 
+    # Sorted by street.
     assert rows == [
+        # Not in the register or the guide: an ID of our own, and no story.
+        {
+            "street": "גשר יהודית",
+            "id": FIRST_OWN_ID,
+            "register": None,
+            "register_match": "to check",
+            "entry": None,
+            "entry_match": "to check",
+        },
         DIZENGOFF,
         # Similar names: the code and the entry it proposes need checking.
         {
@@ -69,15 +79,6 @@ def test_leaves_anything_less_sure_for_a_person_to_check() -> None:
             "register": "שדרות רוטשילד",
             "register_match": "to check",
             "entry": "רוטשילד, בנימין אדמונד דה, הברון",
-            "entry_match": "to check",
-        },
-        # Not in the register or the guide: an ID of our own, and no story.
-        {
-            "street": "גשר יהודית",
-            "id": FIRST_OWN_ID,
-            "register": None,
-            "register_match": "to check",
-            "entry": None,
             "entry_match": "to check",
         },
     ]

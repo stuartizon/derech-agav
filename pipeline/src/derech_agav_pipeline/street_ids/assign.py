@@ -18,20 +18,14 @@ Streets that share a code share the ID only if they touch, or nearly (within 100
 they're really one street in pieces, like ז'בוטינסקי and שביל ז'בוטינסקי. Walking one of two
 separate places with one name shouldn't color in the other, so the others get IDs of their own.
 
-Rows already in the ID register are never changed or removed, so an ID never changes meaning.
-Rows can be fixed by hand before they're first published.
+Existing rows are never changed or removed, so an ID never changes meaning.
 """
 
-import json
 import re
 import unicodedata
 from collections.abc import Callable, Mapping
-from pathlib import Path
 
-from shapely.geometry import shape
 from shapely.geometry.base import BaseGeometry
-
-from ..streets_file import read_rows, write_rows
 
 # IDs of our own start here. The register's codes for Tel Aviv-Yafo are all below 10,000.
 FIRST_OWN_ID = 100_000
@@ -133,12 +127,11 @@ def _match(name: str, register: list[dict]) -> tuple[int | None, str]:
 def assign_ids(
     streets: Mapping[str, BaseGeometry], register: list[dict], existing: list[dict]
 ) -> list[dict]:
-    """Give each street an ID, keeping the rows already in the ID register.
+    """Give each street an ID, keeping the `existing` rows.
 
     `streets` are the street shapes by Hebrew name, and `register` the street register's rows.
-    Returns the rows of the ID register, sorted by street: the street, its ID, the official
-    name for its code or None, and how it matched: "same name", "similar name" or "own", or
-    "checked" if fixed by hand.
+    Returns every row, sorted by street: the street, its ID, the official name for its code
+    or None, and how it matched: "same name", "similar name" or "own" for a new row.
     """
     official = {row["code"]: row["name"] for row in register if row["code"] == row["official_code"]}
     rows = {row["street"]: row for row in existing}
@@ -202,41 +195,3 @@ def _places(names: list[str], streets: Mapping[str, BaseGeometry]) -> list[set[s
         merged = {name}.union(*touching)
         places = [place for place in places if place not in touching] + [merged]
     return places
-
-
-def write_ids(shapes_path: Path, register_path: Path, streets_path: Path) -> list[dict]:
-    """Give the streets in a street shapes file IDs, in the streets file.
-
-    Rows already in the file are kept as they are. New rows have no story yet.
-    Returns the rows of the ID register, as `assign_ids` does.
-    """
-    features = json.loads(shapes_path.read_text())["features"]
-    streets = {f["properties"]["name"]: shape(f["geometry"]) for f in features}
-    register = json.loads(register_path.read_text())["rows"]
-    rows = {row["street"]: row for row in read_rows(streets_path)}
-    existing = [
-        {
-            "street": r["street"],
-            "id": r["id"],
-            "register": r["register"],
-            "match": r["register_match"],
-        }
-        for r in rows.values()
-    ]
-    ids = assign_ids(streets, register, existing)
-    no_story = {"entry": None, "entry_match": "none"}
-    write_rows(
-        streets_path,
-        [
-            {
-                "street": row["street"],
-                "id": row["id"],
-                "register": row["register"],
-                "register_match": row["match"],
-                "entry": rows.get(row["street"], no_story)["entry"],
-                "entry_match": rows.get(row["street"], no_story)["entry_match"],
-            }
-            for row in ids
-        ],
-    )
-    return ids

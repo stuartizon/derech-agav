@@ -132,8 +132,9 @@ def test_adds_rows_for_new_streets(fixture_extract: Path, tmp_path: Path) -> Non
         "id": 404,
         "register": "דיזנגוף",
         "register_match": "same name",
+        # Only the surname is in the street's name, so the entry needs checking.
         "entry": "דיזנגוף, מאיר",
-        "entry_match": "same name",
+        "entry_match": "to check",
     }
     features = json.loads(out.read_text())["features"]
     assert {f["properties"]["id"] for f in features} == {row["id"] for row in rows.values()}

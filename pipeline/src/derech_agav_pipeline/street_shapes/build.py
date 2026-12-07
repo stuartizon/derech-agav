@@ -7,7 +7,6 @@ wherever their tags change, so the ways are grouped back together by name.
 
 import json
 from collections import Counter, defaultdict
-from collections.abc import Mapping
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -19,6 +18,8 @@ from osmium.osm import NODE, WAY, Area, Way
 from shapely.geometry import LineString, MultiLineString, mapping
 from shapely.geometry.base import BaseGeometry
 from shapely.ops import linemerge, unary_union
+
+from ..streets_file import add_rows, read_rows, write_rows
 
 # Tel Aviv-Yafo's Wikidata ID, which picks out its municipal boundary in OpenStreetMap.
 TEL_AVIV_YAFO_WIKIDATA = "Q33935"
@@ -107,17 +108,29 @@ def read_streets(osm_path: Path, city: BaseGeometry) -> list[Street]:
     return [_street(name, ways[name]) for name in sorted(ways)]
 
 
-def build_streets(osm_path: Path, out_path: Path, ids: Mapping[str, int]) -> list[Street]:
+def build_streets(
+    osm_path: Path, register_path: Path, guide_path: Path, streets_path: Path, out_path: Path
+) -> tuple[list[Street], list[dict]]:
     """Build the city's streets from an extract and write them as GeoJSON.
 
-    Each street gets its permanent ID from `ids`, by Hebrew name, or None if it has none yet.
+    Each street gets its permanent ID from its row in the streets file. A new street gets a
+    new row there first, from the street register and the street guide, to check by hand.
+    Returns the streets and the new rows.
     """
     streets = read_streets(osm_path, read_city(osm_path))
+    register = json.loads(register_path.read_text())["rows"]
+    entries = json.loads(guide_path.read_text())["entries"]
+    old = read_rows(streets_path)
+    rows = add_rows({street.name: street.geometry for street in streets}, register, entries, old)
+    write_rows(streets_path, rows)
+
+    ids = {row["street"]: row["id"] for row in rows}
     out_path.parent.mkdir(parents=True, exist_ok=True)
-    features = [_feature(street, ids.get(street.name)) for street in streets]
+    features = [_feature(street, ids[street.name]) for street in streets]
     collection = {"type": "FeatureCollection", "features": features}
     out_path.write_text(json.dumps(collection, ensure_ascii=False, separators=(",", ":")))
-    return streets
+    known = {row["street"] for row in old}
+    return streets, [row for row in rows if row["street"] not in known]
 
 
 def _street(name: str, ways: list[tuple[int, str | None, LineString]]) -> Street:
@@ -132,7 +145,7 @@ def _street(name: str, ways: list[tuple[int, str | None, LineString]]) -> Street
     )
 
 
-def _feature(street: Street, street_id: int | None) -> dict[str, object]:
+def _feature(street: Street, street_id: int) -> dict[str, object]:
     geometry = shapely.transform(street.geometry, lambda xy: xy.round(_PRECISION))
     return {
         "type": "Feature",
