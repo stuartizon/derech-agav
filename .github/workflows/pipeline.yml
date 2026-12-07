@@ -38,7 +38,7 @@ jobs:
   publish-map:
     name: Build and publish the Tel Aviv map and street shapes
     needs: check
-    if: github.event_name == 'push'
+    if: github.event_name != 'pull_request'
     runs-on: ubuntu-latest
     concurrency:
       group: publish-map
@@ -122,26 +122,3 @@ jobs:
           } >> "$GITHUB_STEP_SUMMARY"
 
 
-  # Temporary, removed before merging: moves the files uploaded while testing this change
-  # into the bucket's folders.
-  move-to-folders:
-    name: Move test uploads into the bucket's folders
-    if: github.event_name == 'workflow_dispatch'
-    runs-on: ubuntu-latest
-    permissions:
-      contents: read
-    env:
-      AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
-      AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
-      AWS_DEFAULT_REGION: auto
-      AWS_REQUEST_CHECKSUM_CALCULATION: when_required
-      AWS_RESPONSE_CHECKSUM_VALIDATION: when_required
-      R2_ENDPOINT: https://${{ vars.R2_ACCOUNT_ID }}.r2.cloudflarestorage.com
-      R2_PUBLIC_URL: ${{ vars.R2_PUBLIC_URL }}
-    steps:
-      - name: Move
-        run: |
-          # Copying a file this big needs object tagging, which R2 lacks, and the extract
-          # isn't kept yet anyway, so delete it.
-          aws s3 rm --endpoint-url "$R2_ENDPOINT" --recursive s3://derech-agav/osm/
-          aws s3 ls --endpoint-url "$R2_ENDPOINT" --recursive s3://derech-agav/
