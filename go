@@ -16,7 +16,8 @@ usage() {
     echo "  test [args]          Build the test map, then run the tests (arguments go to pytest)"
     echo
     echo "Map and street shapes, from OpenStreetMap, in Docker:"
-    echo "  download-osm         Download the OpenStreetMap extract for Israel that pipeline/raw/osm.properties pins"
+    echo "  download-osm         Download the OpenStreetMap extract for Israel that pipeline/raw/osm.properties pins,"
+    echo "                       to pipeline/israel.osm.pbf, which git ignores"
     echo "  download-latest-osm  Download today's OpenStreetMap extract for Israel from Geofabrik instead"
     echo "  build-map            Build pipeline/out/tel-aviv.pmtiles from that extract, and check it"
     echo "  build-street-shapes [--add-new-streets]"
