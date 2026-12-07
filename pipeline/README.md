@@ -24,7 +24,10 @@ The map and the street shapes aren't committed. CI builds them from the pinned e
 
 ## How the steps fit together
 
-Blue steps run in CI, and yellow steps are run by hand, with their output committed. Each step is a `./go` command, apart from uploading to R2 and opening the pull request. Arrows join steps to the files they read and write.
+Each step is a `./go` command, apart from uploading to R2 and opening the pull request. Arrows join steps to the files they read and write. In the diagrams:
+
+- **Steps** are blue when they run in CI, and yellow when they're run by hand.
+- **Files** are pink when they're on Cloudflare R2, white when they're committed to the repo, and dashed when they're made during a run and not kept.
 
 ### Building the map and the street shapes
 
@@ -37,13 +40,13 @@ flowchart TD
     buildShapes["build-street-shapes"]
     publish["Upload to R2"]
 
-    r2osm("Cloudflare R2:<br>raw/osm")
+    r2osm("raw/osm/&lt;sha256&gt;.osm.pbf")
     pin("raw/osm.properties")
     ids("processed/street-ids.json")
-    extract("israel.osm.pbf<br>not committed")
-    tiles("out/tel-aviv.pmtiles<br>not committed")
-    shapes("out/streets.geojson<br>not committed")
-    r2app("Cloudflare R2:<br>app/map and app/streets")
+    extract("israel.osm.pbf")
+    tiles("out/tel-aviv.pmtiles")
+    shapes("out/streets.geojson")
+    r2app("app/map/&lt;sha256&gt;.pmtiles<br>app/streets/&lt;sha256&gt;.geojson")
     app[["The app"]]
 
     r2osm & pin --> downloadOsm --> extract --> buildMap & buildShapes
@@ -54,7 +57,13 @@ flowchart TD
     r2app -- "pinned by hand" --> app
 
     classDef ci fill:#7FB8E6,stroke:#1D5FA8,color:#1E2A3A
+    classDef r2 fill:#F8BBD7,stroke:#E0408A,color:#1E2A3A
+    classDef repo fill:#FFFFFF,stroke:#1E2A3A,color:#1E2A3A
+    classDef temp fill:#F7EEDC,stroke:#1E2A3A,stroke-dasharray:4 3,color:#1E2A3A
     class downloadOsm,buildMap,buildShapes,publish ci
+    class r2osm,r2app r2
+    class pin,ids repo
+    class extract,tiles,shapes temp
 ```
 
 ### Refreshing the OpenStreetMap data
@@ -70,8 +79,8 @@ flowchart TD
     check["build-map and<br>build-street-shapes,<br>to check them"]
     pr["Open a pull request"]
 
-    extract("israel.osm.pbf<br>not committed")
-    r2osm("Cloudflare R2:<br>raw/osm")
+    extract("israel.osm.pbf")
+    r2osm("raw/osm/&lt;sha256&gt;.osm.pbf")
     pin("raw/osm.properties")
 
     osm --> downloadLatest --> extract --> keep --> r2osm
@@ -79,7 +88,13 @@ flowchart TD
     keep --> pr -- "changes" --> pin
 
     classDef ci fill:#7FB8E6,stroke:#1D5FA8,color:#1E2A3A
+    classDef r2 fill:#F8BBD7,stroke:#E0408A,color:#1E2A3A
+    classDef repo fill:#FFFFFF,stroke:#1E2A3A,color:#1E2A3A
+    classDef temp fill:#F7EEDC,stroke:#1E2A3A,stroke-dasharray:4 3,color:#1E2A3A
     class downloadLatest,keep,check,pr ci
+    class r2osm r2
+    class pin repo
+    class extract temp
 ```
 
 ### Street IDs and stories
@@ -97,8 +112,8 @@ flowchart TD
     translate["translate-street-guide"]
     match["match-streets"]
 
-    shapes("Street shapes from<br>the pinned extract")
-    appShapes("Street shapes<br>the app pins")
+    shapes("out/streets.geojson,<br>built from the pinned extract")
+    appShapes("app/streets/&lt;sha256&gt;.geojson,<br>the street shapes the app pins")
     register("raw/street-register.json")
     ids("processed/street-ids.json")
     guide("raw/street-guide.json")
@@ -113,7 +128,13 @@ flowchart TD
     english & matches --> app
 
     classDef hand fill:#F5C242,stroke:#B8860B,color:#1E2A3A
+    classDef r2 fill:#F8BBD7,stroke:#E0408A,color:#1E2A3A
+    classDef repo fill:#FFFFFF,stroke:#1E2A3A,color:#1E2A3A
+    classDef temp fill:#F7EEDC,stroke:#1E2A3A,stroke-dasharray:4 3,color:#1E2A3A
     class fetchRegister,assignIds,fetchGuide,translate,match hand
+    class appShapes r2
+    class register,ids,guide,english,matches repo
+    class shapes temp
 ```
 
 The app bundles the map, the street shapes, the matches and the translation when it's built. It doesn't read the street guide or the register. `processed/street-ids.json` goes into the street shapes, which carry each street's ID.
