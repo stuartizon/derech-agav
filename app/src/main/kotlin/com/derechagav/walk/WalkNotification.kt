@@ -26,7 +26,7 @@ fun walkNotification(context: Context, started: Boolean, nowPlaying: NowPlaying?
         NotificationChannel(CHANNEL_ID, context.getString(R.string.walk_channel), NotificationManager.IMPORTANCE_LOW),
     )
     val builder = Notification.Builder(context, CHANNEL_ID)
-        .setSmallIcon(R.drawable.ic_walk)
+        .setSmallIcon(R.drawable.ic_notification)
         .setContentIntent(openAppIntent(context))
         .setOngoing(true)
     if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
