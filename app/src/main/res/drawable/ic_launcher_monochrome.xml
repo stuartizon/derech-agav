@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- One-color launcher icon for Android's themed icons: the sea, faint, and the walk. The streets and coastline are traced from OpenStreetMap: walked Frishman and Dizengoff form the letter dalet. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path
+        android:fillAlpha="0.3"
+        android:fillColor="#FF000000"
+        android:pathData="M27.7 22.5L28.9 19.6L29.1 15.6L27.9 13.5L25.6 11.8L28.5 11.6L31.7 9.8L34.6 4.3L27.6 1.2L25.2 -0.4L24.6 -1.5L23.2 -5.8L25.0 -17.4L26.2 -19.4L27.0 -19.3L24.5 -8.4L25.2 -3.2L27.9 -0.2L31.5 1.7L33.5 -1.1L36.0 -13.1L29.2 -13.7L28.8 -14.7L29.6 -15.2L41.0 -13.4L43.6 -20.0L-20.0 -20.0L-20.0 128.0L-7.2 128.0L-6.8 126.2L-8.0 123.6L-5.0 122.7L-0.4 119.8L0.8 118.3L2.3 114.1L2.3 106.8L4.6 99.9L6.1 92.7L4.9 90.4L7.1 88.7L9.6 82.8L9.7 75.6L12.3 74.2L15.2 69.9L16.5 66.8L16.6 63.0L15.9 60.3L13.3 58.3L13.4 57.5L14.2 57.7L18.1 54.0L19.4 51.3L19.7 45.8L24.1 37.8L25.4 31.7L24.1 28.6L24.3 26.5L27.7 22.5Z" />
+    <path
+        android:pathData="M45.1 40.5L71.1 41.5L76.3 67.5 M71.1 41.5L74.7 41.7"
+        android:strokeColor="#FF000000"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:strokeWidth="6.5" />
+</vector>
