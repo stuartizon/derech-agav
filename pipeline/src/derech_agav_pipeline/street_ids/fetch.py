@@ -8,7 +8,7 @@ from pathlib import Path
 
 # The Population and Immigration Authority's list of streets, with each street's other names,
 # on data.gov.il. It's updated daily, for free public use.
-SOURCE = "https://data.gov.il/dataset/israel-streets-synom"
+SOURCE = "https://data.gov.il/he/datasets/population_authority/israel-streets-synom"
 API = "https://data.gov.il/api/3/action/datastore_search"
 RESOURCE = "bf185c7f-1a4e-4662-88c5-fa118a244bda"
 # Tel Aviv-Yafo's locality code.

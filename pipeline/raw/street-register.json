@@ -1,5 +1,5 @@
 {
-  "source": "https://data.gov.il/dataset/israel-streets-synom",
+  "source": "https://data.gov.il/he/datasets/population_authority/israel-streets-synom",
   "rows": [
     {"code": 101, "official_code": 101, "name": "רדינג"},
     {"code": 102, "official_code": 102, "name": "בן הלל מרדכי"},
