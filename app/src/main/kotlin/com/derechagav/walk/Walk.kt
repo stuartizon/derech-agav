@@ -105,7 +105,7 @@ class Walk(
         offStreet = !finding && detector.current == null && detector.nearby.isEmpty()
         if (found == null || found.name == street?.name) return
         street = found
-        playback.onStreet(stories?.forStreet(found.name), found.nameEn ?: found.name, found.name)
+        playback.onStreet(stories?.forStreet(found), found.nameEn ?: found.name, found.name)
         noteFirstStory()
     }
 
@@ -131,7 +131,7 @@ class Walk(
     private fun choicesFrom(detector: StreetDetector): List<StreetChoice> {
         if (detector.current != null || storiesHeard > 0) return emptyList()
         val nearby = detector.nearby.mapNotNull { street ->
-            stories?.forStreet(street.name)?.let { StreetChoice(street, it) }
+            stories?.forStreet(street)?.let { StreetChoice(street, it) }
         }
         return if (nearby.toSet() == choices.toSet()) choices else nearby
     }

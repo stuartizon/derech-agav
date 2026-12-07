@@ -6,7 +6,10 @@ import org.json.JSONObject
 /** Reads the street shapes that the pipeline builds as streets.geojson. */
 object StreetShapes {
 
-    /** Each feature is one street, with `name`, an optional `name_en` and a MultiLineString. */
+    /**
+     * Each feature is one street, with `name`, an optional `name_en`, an optional `story` and a
+     * MultiLineString.
+     */
     fun fromGeoJson(json: String): List<Street> {
         val features = JSONObject(json).getJSONArray("features")
         return (0 until features.length()).map { i ->
@@ -15,11 +18,14 @@ object StreetShapes {
             val lines = feature.getJSONObject("geometry").getJSONArray("coordinates")
             Street(
                 name = properties.getString("name"),
-                nameEn = if (properties.isNull("name_en")) null else properties.getString("name_en"),
+                nameEn = properties.stringOrNull("name_en"),
                 lines = (0 until lines.length()).map { lines.getJSONArray(it).toLatLons() },
+                story = properties.stringOrNull("story"),
             )
         }
     }
+
+    private fun JSONObject.stringOrNull(key: String) = if (isNull(key)) null else getString(key)
 
     // GeoJSON positions are [longitude, latitude].
     private fun JSONArray.toLatLons() = (0 until length()).map { i ->

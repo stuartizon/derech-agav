@@ -108,7 +108,7 @@ flowchart TD
     class register,guide,english repo
 ```
 
-The app bundles the map, the street shapes, `processed/streets.json` and the translated guide.
+The app bundles the map, the street shapes and the translated guide.
 
 ## What runs in CI and what's run by hand
 
@@ -174,7 +174,7 @@ The **Refresh OpenStreetMap data** workflow brings in new data. It runs on the f
 ./go build-street-shapes --add-new-streets  # also adds rows to processed/streets.json for new streets
 ```
 
-Each feature is one street: all the OpenStreetMap ways with the same Hebrew `name`, joined into a `MultiLineString`, with its permanent `id` (see [Street IDs](#street-ids)), `name`, `name_en` (the commonest `name:en` of its ways, or `null`) and `osm_way_ids` properties. It has only walkable highways, so no motorways or trunk roads, and no service roads with names that describe them, like the Central Bus Station's ramps ("Floor 2") and car park entrances, and only streets inside Tel Aviv-Yafo's municipal boundary from OpenStreetMap; a way that crosses the city line is kept whole. The code is in `src/derech_agav_pipeline/street_shapes/`, and the tests in `street_shapes_checks/` check the real file: that well-known streets are there with English names, that the neighbouring towns aren't, that every street's row is checked, and that it fits a 5 MB budget.
+Each feature is one street: all the OpenStreetMap ways with the same Hebrew `name`, joined into a `MultiLineString`, with its permanent `id` (see [Street IDs](#street-ids)), `story` (the key of the street guide entry that tells its story, which the app looks up in the translated guide, or `null`), `name`, `name_en` (the commonest `name:en` of its ways, or `null`) and `osm_way_ids` properties. It has only walkable highways, so no motorways or trunk roads, and no service roads with names that describe them, like the Central Bus Station's ramps ("Floor 2") and car park entrances, and only streets inside Tel Aviv-Yafo's municipal boundary from OpenStreetMap; a way that crosses the city line is kept whole. The code is in `src/derech_agav_pipeline/street_shapes/`, and the tests in `street_shapes_checks/` check the real file: that well-known streets are there with English names, that the neighbouring towns aren't, that every street's row is checked, and that it fits a 5 MB budget.
 
 The publish-map job uploads `streets.geojson` to R2 with the map. The app pins it in `app/street-shapes.properties`, the same way as the map, and bundles it.
 

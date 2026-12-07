@@ -97,6 +97,7 @@ def test_writes_the_streets_as_geojson(fixture_extract: Path, tmp_path: Path) ->
     dizengoff = next(f for f in features if f["properties"]["name"] == "דיזנגוף")
     assert dizengoff["properties"] == {
         "id": 404,
+        "story": "דיזנגוף, מאיר",
         "name": "דיזנגוף",
         "name_en": "Dizengoff Street",
         "osm_way_ids": DIZENGOFF_WAYS,
@@ -123,6 +124,26 @@ def test_gives_each_street_the_id_in_its_row(fixture_extract: Path, tmp_path: Pa
     features = json.loads(out.read_text())["features"]
     ids = {f["properties"]["name"]: f["properties"]["id"] for f in features}
     assert ids["ביאליק"] == 1234
+
+
+def test_gives_each_street_the_story_in_its_row(fixture_extract: Path, tmp_path: Path) -> None:
+    bialik = {
+        "street": "ביאליק",
+        "id": 1234,
+        "register_name": None,
+        "id_matched_by": "by hand",
+        "guide_entry": "ביאליק, חיים נחמן",
+        "guide_entry_matched_by": "by hand",
+        "checked": True,
+    }
+    hahaskala = {**bialik, "street": "ההשכלה", "id": 1235, "guide_entry": None}
+
+    _, out = build(fixture_extract, tmp_path, [bialik, hahaskala])
+
+    features = json.loads(out.read_text())["features"]
+    stories = {f["properties"]["name"]: f["properties"]["story"] for f in features}
+    assert stories["ביאליק"] == "ביאליק, חיים נחמן"
+    assert stories["ההשכלה"] is None
 
 
 def test_adds_rows_for_new_streets(fixture_extract: Path, tmp_path: Path) -> None:
