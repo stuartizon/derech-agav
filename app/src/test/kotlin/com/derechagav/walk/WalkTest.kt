@@ -36,17 +36,11 @@ class WalkTest {
 
     /** Stories for the first two streets of the first walk, and the two at the corner where it waits. */
     private val stories = Stories.fromJson(
-        streets = """{"streets": [
-            {"street": "שדרות נורדאו", "guide_entry": "נורדאו, מקס, ד\"ר", "guide_entry_matched_by": "same name"},
-            {"street": "דיזנגוף", "guide_entry": "דיזנגוף, מאיר", "guide_entry_matched_by": "checked"},
-            {"street": "שדרות דוד בן גוריון", "guide_entry": "בן גוריון, דוד", "guide_entry_matched_by": "checked"},
-            {"street": "בן יהודה", "guide_entry": "בן יהודה, אליעזר", "guide_entry_matched_by": "checked"}
-        ]}""",
-        guide = """{"entries": [
+        """{"entries": [
             {"he_name": "נורדאו, מקס, ד\"ר", "name": "Max Nordau", "text": "A Zionist leader."},
             {"he_name": "דיזנגוף, מאיר", "name": "Meir Dizengoff", "text": "The first mayor."},
-            {"he_name": "בן גוריון, דוד", "name": "David Ben-Gurion", "text": "The first prime minister."},
-            {"he_name": "בן יהודה, אליעזר", "name": "Eliezer Ben-Yehuda", "text": "He revived Hebrew."}
+            {"he_name": "בן גוריון דוד", "name": "David Ben-Gurion", "text": "The first prime minister."},
+            {"he_name": "בן יהודה אליעזר", "name": "Eliezer Ben-Yehuda", "text": "He revived Hebrew."}
         ]}""",
     )
 
@@ -127,7 +121,7 @@ class WalkTest {
 
     @Test
     fun `counts the stories heard on this walk only`() {
-        walk.playback.play(stories.forStreet("דיזנגוף")!!, "Dizengoff")
+        walk.playback.play(stories.forStreet(TestWalks.streetsAroundFirstWalk().first { it.name == "דיזנגוף" })!!, "Dizengoff")
         walk.playback.skipForward()
         runBlocking { walk.start() }
         assertEquals(0, walk.storiesHeard)
@@ -210,7 +204,7 @@ class WalkTest {
 
         walkFixes(1000, 1012)
 
-        assertTrue(walk.choices.all { stories.forStreet(it.street.name) == it.story })
+        assertTrue(walk.choices.all { stories.forStreet(it.street) == it.story })
     }
 
     @Test

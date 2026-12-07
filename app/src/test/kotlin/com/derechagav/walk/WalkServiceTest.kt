@@ -59,8 +59,7 @@ class WalkServiceTest {
     }
 
     private val stories = Stories.fromJson(
-        streets = """{"streets": [{"street": "שדרות נורדאו", "guide_entry": "נורדאו, מקס, ד\"ר", "guide_entry_matched_by": "same name"}]}""",
-        guide = """{"entries": [{"he_name": "נורדאו, מקס, ד\"ר", "name": "Max Nordau", "text": "A Zionist leader."}]}""",
+        """{"entries": [{"he_name": "נורדאו, מקס, ד\"ר", "name": "Max Nordau", "text": "A Zionist leader."}]}""",
     )
 
     private val walk = Walk(

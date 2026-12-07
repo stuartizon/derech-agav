@@ -56,11 +56,12 @@ class MapAssetsTest {
     }
 
     @Test
-    fun `the stories are bundled`() {
+    fun `the street shapes point to the bundled stories`() {
         fun read(path: String) = assets.open(path).bufferedReader().readText()
-        val stories = Stories.fromJson(streets = read(MapAssets.STREETS), guide = read(MapAssets.STORIES))
+        val dizengoff = StreetShapes.fromGeoJson(read(MapAssets.STREET_SHAPES)).first { it.name == "דיזנגוף" }
+        val stories = Stories.fromJson(read(MapAssets.STORIES))
 
-        assertEquals("Meir Dizengoff", stories.forStreet("דיזנגוף")?.person)
+        assertEquals("Meir Dizengoff", stories.forStreet(dizengoff)?.person)
     }
 
     @Test

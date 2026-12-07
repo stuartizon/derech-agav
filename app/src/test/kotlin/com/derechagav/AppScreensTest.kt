@@ -85,6 +85,7 @@ class AppScreensTest {
         name = "דיזנגוף",
         nameEn = "Dizengoff",
         lines = listOf(listOf(LatLon(32.0779, 34.7742), LatLon(32.0800, 34.7742))),
+        story = "דיזנגוף, מאיר",
     )
     private val noStory = Street(
         name = "1063",
@@ -94,8 +95,7 @@ class AppScreensTest {
 
     /** The stories, from a small stand-in for the guide. */
     private val standInStories = Stories.fromJson(
-        streets = """{"streets": [{"street": "דיזנגוף", "guide_entry": "דיזנגוף, מאיר", "guide_entry_matched_by": "checked"}]}""",
-        guide = """{"entries": [{"he_name": "דיזנגוף, מאיר", "name": "Meir Dizengoff", "text": "The first mayor."}]}""",
+        """{"entries": [{"he_name": "דיזנגוף, מאיר", "name": "Meir Dizengoff", "text": "The first mayor."}]}""",
     )
 
     /** What a stand-in for text to speech was asked to say. */
