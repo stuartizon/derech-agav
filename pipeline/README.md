@@ -2,6 +2,28 @@
 
 The offline content pipeline, in Python ([ADR 0013](../docs/adr/0013-build-the-content-pipeline-in-python.md)). It runs in CI ([ADR 0019](../docs/adr/0019-build-and-publish-content-in-ci.md)), and can be run locally while developing.
 
+## Data sources
+
+The pipeline works from three outside sources:
+
+| Source | What it gives us | How it gets here | Kept in |
+| --- | --- | --- | --- |
+| [OpenStreetMap](https://www.openstreetmap.org), from the [Geofabrik extract for Israel](https://download.geofabrik.de/asia/israel-and-palestine.html) | The offline map, and the street shapes the app works out your street from | `./go download-osm`, in CI on every map build | Not committed: it's large and changes daily |
+| The Tel Aviv-Yafo Municipality's [street guide](https://he.wikisource.org/wiki/מדריך_רחובות_תל_אביב_יפו), on Hebrew Wikisource | The text the stories start from, one entry per street namesake | `./go fetch-street-guide`, by hand | `raw/street-guide.json`, parsed |
+| The national [street register](https://data.gov.il/dataset/israel-streets-synom), on data.gov.il | Official street codes, which become the permanent street IDs | `./go fetch-street-register`, by hand on your own computer, since data.gov.il turns away some cloud machines | `raw/street-register.json` |
+
+`raw/` holds only copies of outside data, written by the fetch commands. Don't edit them by hand; fetch them again.
+
+`processed/` holds what our code makes from the sources, with fixes made by hand that later runs keep:
+
+- `street-guide.en.json`: the guide's English translation (see [Translating it](#translating-it)).
+- `street-matches.json`: the guide entry for each street (see [Matching it to the streets](#matching-it-to-the-streets)).
+- `street-ids.json`: the permanent ID of each street (see [Street IDs](#street-ids)).
+
+The map and the street shapes aren't committed. CI builds them from OpenStreetMap and publishes them as a release that the app pins (see [The map](#the-map)).
+
+## Running it
+
 It runs in Docker, so the only thing to install is [Docker](https://docs.docker.com/get-docker/). `Dockerfile` pins the Python environment: Python, [uv](https://docs.astral.sh/uv/) and the locked dependencies. Planetiler runs in its own container, from its official image pinned in `docker-compose.yml` at the root of the repo. Both mount the repo, and `./go` at the root of the repo wraps the commands. CI runs the same commands. From the root of the repo:
 
 ```sh
@@ -13,13 +35,6 @@ It runs in Docker, so the only thing to install is [Docker](https://docs.docker.
 `./go test` first builds a small test map from the hand-made extract in `tests/osm_fixture.py`, through the same four steps, and the tests check it. Running pytest on its own needs that map, so use `./go test`. Each command rebuilds the Python image first if its Dockerfile or dependencies changed.
 
 For anything else, `docker compose run --rm pipeline <command>` runs it in the image. They run in `pipeline/`, so paths are relative to it.
-
-The data the pipeline works from is committed in two folders:
-
-- `raw/` holds copies of outside data, which only a fetch command writes: the national street register (`./go fetch-street-register`) and the parsed street guide (`./go fetch-street-guide`). Don't edit them by hand; fetch them again.
-- `processed/` holds what our code makes from those, with fixes made by hand that later runs keep: the guide's English translation, the guide entry for each street, and the permanent street IDs.
-
-OpenStreetMap is raw data too, but it's large and changes daily, so it's downloaded when needed (`./go download-osm`) and not committed.
 
 ## The map
 
