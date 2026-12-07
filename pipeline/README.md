@@ -17,7 +17,7 @@ The pipeline works from three outside sources:
 `processed/` holds what our code makes from the sources, with fixes made by hand that later runs keep:
 
 - `street-guide.en.json`: the guide's English translation (see [Translating it](#translating-it)).
-- `street-index.json`: one row for each street, with its permanent ID (see [Street IDs](#street-ids)) and the guide entry that tells its story (see [Matching it to the streets](#matching-it-to-the-streets)), each with how it was matched. The refresh workflow adds rows for new streets, for a person to check (see [Checking new streets](#checking-new-streets)).
+- `street-index.json`: one row for each street, with its permanent ID (see [Street IDs](#street-ids)), the guide entry that tells its story (see [Matching it to the streets](#matching-it-to-the-streets)), each with how it was matched, and its English name (see [English names](#english-names)). The refresh workflow adds rows for new streets, for a person to check (see [Checking new streets](#checking-new-streets)).
 
 The map and the street shapes aren't committed. CI builds them from the pinned extract and uploads them to Cloudflare R2, and the app pins them (see [The map](#the-map)).
 
@@ -125,9 +125,9 @@ They're all in one Python project because they share code, and the street shapes
 
 ### Checking new streets
 
-A street with no row in `processed/street-index.json`, because it's new in OpenStreetMap or was renamed there, gets one when the street shapes are built with `--add-new-streets`, as the refresh workflow does. Without it, the build fails until the street has a row. Where its name is the same as a name in the register, or as an entry in the guide, that part says `"same name"`. Otherwise it says `"similar name"`, `"own"` for an ID of our own, or `"none"` for no story found. Each row also has `checked`, which is `true` only when both parts are `"same name"`, and `false` for a person to check. The street shapes checks fail while any street's row has `"checked": false`, and so does `./go check`, so nothing unchecked is published.
+A street with no row in `processed/street-index.json`, because it's new in OpenStreetMap or was renamed there, gets one when the street shapes are built with `--add-new-streets`, as the refresh workflow does. Without it, the build fails until the street has a row. Where its name is the same as a name in the register, or as an entry in the guide, that part says `"same name"`. Otherwise it says `"similar name"`, `"own"` for an ID of our own, or `"none"` for no story found. Its English name is OpenStreetMap's. Each row also has `checked`, which is `true` only when both parts are `"same name"` and it has an English name (or is a numbered street), and `false` for a person to check. The street shapes checks fail while any street's row has `"checked": false`, and so does `./go check`, so nothing unchecked is published.
 
-The refresh workflow's pull request brings in the new rows, and says how many need checking. On its branch, for each row with `"checked": false`, fix the `id` and `register_name` (see [Street IDs](#street-ids)) or the `guide_entry` (see [Matching it to the streets](#matching-it-to-the-streets)) if they're wrong, setting that part's `_matched_by` to `"by hand"`, and set `checked` to `true`. Pushing that runs CI on the pull request. If the street is new in the register too, run `./go fetch-street-register` on your own computer first.
+The refresh workflow's pull request brings in the new rows, and says how many need checking. On its branch, for each row with `"checked": false`, fix the `id` and `register_name` (see [Street IDs](#street-ids)) or the `guide_entry` (see [Matching it to the streets](#matching-it-to-the-streets)) if they're wrong, setting that part's `_matched_by` to `"by hand"`, check the `name_en` against the rules in [English names](#english-names), and set `checked` to `true`. Pushing that runs CI on the pull request. If the street is new in the register too, run `./go fetch-street-register` on your own computer first.
 
 Rows are never changed or removed once they're there, so a street keeps its ID and story when the guide or the register changes. A new copy of the guide needs `./go translate-street-guide` run again, which only redoes the entries that changed, and the committed checks fail if a row's entry is no longer in the guide.
 
@@ -174,7 +174,7 @@ The **Refresh OpenStreetMap data** workflow brings in new data. It runs on the f
 ./go build-street-shapes --add-new-streets  # also adds rows to processed/street-index.json for new streets
 ```
 
-Each feature is one street: all the OpenStreetMap ways with the same Hebrew `name`, joined into a `MultiLineString`, with its permanent `id` (see [Street IDs](#street-ids)), `story` (the key of the street guide entry that tells its story, which the app looks up in the translated guide, or `null`), `name`, `name_en` (the commonest `name:en` of its ways, or `null`) and `osm_way_ids` properties. It has only walkable highways, so no motorways or trunk roads, and no service roads with names that describe them, like the Central Bus Station's ramps ("Floor 2") and car park entrances, and only streets inside Tel Aviv-Yafo's municipal boundary from OpenStreetMap; a way that crosses the city line is kept whole. The code is in `src/derech_agav_pipeline/street_shapes/`, and the tests in `street_shapes_checks/` check the real file: that well-known streets are there with English names, that the neighbouring towns aren't, that every street's row is checked, and that it fits a 5 MB budget.
+Each feature is one street: all the OpenStreetMap ways with the same Hebrew `name`, joined into a `MultiLineString`, with its permanent `id` (see [Street IDs](#street-ids)), `story` (the key of the street guide entry that tells its story, which the app looks up in the translated guide, or `null`), `name`, `name_en` (its English name from its row in the street index, or `null`; see [English names](#english-names)) and `osm_way_ids` properties. It has only walkable highways, so no motorways or trunk roads, and no service roads with names that describe them, like the Central Bus Station's ramps ("Floor 2") and car park entrances, and only streets inside Tel Aviv-Yafo's municipal boundary from OpenStreetMap; a way that crosses the city line is kept whole. The code is in `src/derech_agav_pipeline/street_shapes/`, and the tests in `street_shapes_checks/` check the real file: that well-known streets are there with English names, that the neighbouring towns aren't, that every street's row is checked, and that it fits a 5 MB budget.
 
 The publish-map job uploads `streets.geojson` to R2 with the map. The app pins it in `app/street-shapes.properties`, the same way as the map, and bundles it.
 
@@ -199,6 +199,19 @@ The app saves the streets you've walked by ID, so each street has an ID that nev
 A new row is checked automatically only when its ID and its story both matched by `"same name"` (see [Checking new streets](#checking-new-streets)). A row fixed by hand says `"by hand"`.
 
 Streets that share a code share the ID only if they touch, or nearly (within 100 m, since pieces of one street in OpenStreetMap often stop short of each other), so that they're really one street in pieces, like ז'בוטינסקי and שביל ז'בוטינסקי. Separate places with one name get their own IDs, since walking one shouldn't color in the other: the place with a street whose name is in the register keeps the code. To fix a row, change its `id` or `register_name` and set `id_matched_by` to `"by hand"`. Rows are never changed or removed once published, even if the street leaves OpenStreetMap, so an ID never changes meaning. A renamed street gets a new row, which usually finds the same code through the register's other names.
+
+## English names
+
+Each row of `processed/street-index.json` has the street's English name in `name_en`, which the app shows and says, and `name_en_from`, which says where it came from: `"OpenStreetMap"`, `"by hand"`, or `"none"` ([ADR 0030](../docs/adr/0030-our-own-english-street-names.md)). A new row takes the commonest `name:en` of its ways in OpenStreetMap. OpenStreetMap's English names have typos, names written surname first and the odd wrong person, and the city's own English names are in capitals and surname first, so a person checks each one, and changes it by hand where it breaks these rules:
+
+- A street is just its name, as people say it: Dizengoff, not Dizengoff Street.
+- Other kinds of street say what they are, in English, after the name: Rothschild Boulevard (שדרות), Habima Square (כיכר), Namir Road (דרך), Antebi Alley (סמטת), Reading Path (שביל, משעול), Wauchope Bridge, Carlebach Tunnel, Ayalon Promenade (טיילת) and Cinematheque Plaza (רחבת).
+- People are given name first, spelled the way they spelled it themselves, or as they're best known in English: Shimon Avidan, Oskar Schindler, Yigal Allon, Elisabeth Bergner.
+- Titles in the Hebrew name are kept, in English: Dr., Prof., Rabbi (for הרב and רבי), Judge and General. Talmudic sages keep Rav, Rabban and Rabbenu. A place of origin is "of": Benjamin of Tudela.
+- Hebrew words are written as OpenStreetMap mostly writes them, with ה as Ha joined to the next word: HaYarkon, HaHagana Road. Places and people with a usual English name take it: Jaffa, Tiberias, Plato, Aristotle.
+- A numbered street has no English name, since its number is the same in English.
+
+`tests/test_committed_streets.py` checks the parts of this a test can: that every named street has an English name, with no "Street" and no words in capitals. The street's English name comes from the Hebrew name, OpenStreetMap and the guide's Hebrew entry, not from the translation, so the street index doesn't depend on the translation.
 
 ## The street guide
 

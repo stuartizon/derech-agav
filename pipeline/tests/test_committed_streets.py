@@ -85,8 +85,13 @@ def test_english_names_follow_the_naming_rules() -> None:
         for row in rows()
         if row["name_en"]
         and (
-            # Written in capitals, like the city's own list.
-            any(len(word) > 3 and word.isupper() for word in row["name_en"].split())
+            # Written in capitals, like the city's own list. Initials, like Y.L. Peretz, are fine.
+            any(
+                len(letters) > 3 and letters.isupper()
+                for letters in (
+                    "".join(filter(str.isalpha, word)) for word in row["name_en"].split()
+                )
+            )
             # The kind of street goes unsaid, as on the map's signs: Dizengoff, not Dizengoff
             # Street.
             or any(word in {"Street", "St.", "Rehov"} for word in row["name_en"].split())
