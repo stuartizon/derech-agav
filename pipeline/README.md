@@ -108,7 +108,7 @@ flowchart TD
     class register,guide,english repo
 ```
 
-The app bundles the map, the street shapes, `processed/streets.json` and the translation when it's built. It doesn't read the street guide or the register.
+The app bundles the map, the street shapes, `processed/streets.json` and the translated guide.
 
 ## What runs in CI and what's run by hand
 
