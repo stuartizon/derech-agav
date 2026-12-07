@@ -30,3 +30,4 @@ One file per decision, numbered in sequence. See [0001](0001-record-architecture
 | [0024](0024-narrate-with-gemini-tts-names-in-pointed-hebrew.md) | Narrate with Gemini TTS, with Hebrew names written in pointed Hebrew |
 | [0025](0025-say-plainly-what-location-is-for.md) | Say plainly what location is for, and that it never leaves the phone |
 | [0026](0026-android-media-session-for-lock-screen-controls.md) | Android's own media session for lock screen and earbud controls |
+| [0027](0027-street-ids-from-the-national-street-register.md) | Take street IDs from the national street register |

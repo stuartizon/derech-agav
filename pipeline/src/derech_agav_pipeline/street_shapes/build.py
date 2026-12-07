@@ -7,6 +7,7 @@ wherever their tags change, so the ways are grouped back together by name.
 
 import json
 from collections import Counter, defaultdict
+from collections.abc import Mapping
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -106,11 +107,15 @@ def read_streets(osm_path: Path, city: BaseGeometry) -> list[Street]:
     return [_street(name, ways[name]) for name in sorted(ways)]
 
 
-def build_streets(osm_path: Path, out_path: Path) -> list[Street]:
-    """Build the city's streets from an extract and write them as GeoJSON."""
+def build_streets(osm_path: Path, out_path: Path, ids: Mapping[str, int]) -> list[Street]:
+    """Build the city's streets from an extract and write them as GeoJSON.
+
+    Each street gets its permanent ID from `ids`, by Hebrew name, or None if it has none yet.
+    """
     streets = read_streets(osm_path, read_city(osm_path))
     out_path.parent.mkdir(parents=True, exist_ok=True)
-    collection = {"type": "FeatureCollection", "features": [_feature(s) for s in streets]}
+    features = [_feature(street, ids.get(street.name)) for street in streets]
+    collection = {"type": "FeatureCollection", "features": features}
     out_path.write_text(json.dumps(collection, ensure_ascii=False, separators=(",", ":")))
     return streets
 
@@ -127,11 +132,12 @@ def _street(name: str, ways: list[tuple[int, str | None, LineString]]) -> Street
     )
 
 
-def _feature(street: Street) -> dict[str, object]:
+def _feature(street: Street, street_id: int | None) -> dict[str, object]:
     geometry = shapely.transform(street.geometry, lambda xy: xy.round(_PRECISION))
     return {
         "type": "Feature",
         "properties": {
+            "id": street_id,
             "name": street.name,
             "name_en": street.name_en,
             "osm_way_ids": street.osm_way_ids,

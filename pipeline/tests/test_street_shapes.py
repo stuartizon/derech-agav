@@ -66,7 +66,7 @@ def test_keeps_a_way_across_the_city_line_whole(streets: dict[str, Street]) -> N
 def test_writes_the_streets_as_geojson(fixture_extract: Path, tmp_path: Path) -> None:
     out = tmp_path / "streets.geojson"
 
-    build_streets(fixture_extract, out)
+    build_streets(fixture_extract, out, ids={"דיזנגוף": 404})
 
     collection = json.loads(out.read_text())
     assert collection["type"] == "FeatureCollection"
@@ -76,6 +76,7 @@ def test_writes_the_streets_as_geojson(fixture_extract: Path, tmp_path: Path) ->
     assert names == sorted(names)
     dizengoff = next(f for f in features if f["properties"]["name"] == "דיזנגוף")
     assert dizengoff["properties"] == {
+        "id": 404,
         "name": "דיזנגוף",
         "name_en": "Dizengoff Street",
         "osm_way_ids": DIZENGOFF_WAYS,
@@ -84,3 +85,14 @@ def test_writes_the_streets_as_geojson(fixture_extract: Path, tmp_path: Path) ->
         "type": "MultiLineString",
         "coordinates": [[[34.774, 32.074], [34.774, 32.078], [34.774, 32.082]]],
     }
+
+
+def test_leaves_the_id_empty_for_a_street_not_in_the_id_register(
+    fixture_extract: Path, tmp_path: Path
+) -> None:
+    out = tmp_path / "streets.geojson"
+
+    build_streets(fixture_extract, out, ids={})
+
+    features = json.loads(out.read_text())["features"]
+    assert {feature["properties"]["id"] for feature in features} == {None}

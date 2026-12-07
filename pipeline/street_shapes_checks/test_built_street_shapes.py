@@ -62,3 +62,9 @@ def test_leaves_out_ramps_and_car_park_entrances(features: list[dict]) -> None:
     # "Floor 1" and so on, and "Entrance to the car park".
     names = [f["properties"]["name"] for f in features]
     assert [n for n in names if n.startswith(("קומה ", "כניסה לחני"))] == []
+
+
+def test_every_street_has_a_permanent_id(features: list[dict]) -> None:
+    missing = [f["properties"]["name"] for f in features if f["properties"]["id"] is None]
+
+    assert missing == [], "Run ./go assign-street-ids to give these streets IDs"

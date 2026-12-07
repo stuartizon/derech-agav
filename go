@@ -19,6 +19,13 @@ usage() {
     echo "  download-osm         Download the latest OpenStreetMap extract for Israel"
     echo "  build-map            Build pipeline/out/tel-aviv.pmtiles from that extract, and check it"
     echo "  build-street-shapes  Build the street shapes, pipeline/out/streets.geojson, from that extract, and check them"
+    echo
+    echo "Street IDs, in Docker:"
+    echo "  fetch-street-register"
+    echo "                       Fetch Tel Aviv's rows of the national street register from data.gov.il into"
+    echo "                       pipeline/sources/street-register.json"
+    echo "  assign-street-ids    Give the streets in pipeline/out/streets.geojson that have no ID yet one, in"
+    echo "                       pipeline/sources/street-ids.json, keeping the IDs already there"
     echo "  validate-style       Check map-style/style.json against the MapLibre style spec (needs Node)"
     echo
     echo "Street guide, from Wikisource, in Docker:"
@@ -124,8 +131,18 @@ case "$command" in
         ;;
     build-street-shapes)
         need_osm
-        pipeline uv run --locked build-street-shapes israel.osm.pbf out/streets.geojson
+        pipeline uv run --locked build-street-shapes israel.osm.pbf sources/street-ids.json out/streets.geojson
         pipeline uv run --locked pytest street_shapes_checks
+        ;;
+    fetch-street-register)
+        pipeline uv run --locked fetch-street-register sources/street-register.json
+        ;;
+    assign-street-ids)
+        if [ ! -f pipeline/out/streets.geojson ]; then
+            echo "error: pipeline/out/streets.geojson not found. Run ./go build-street-shapes first." >&2
+            exit 1
+        fi
+        pipeline uv run --locked assign-street-ids out/streets.geojson sources/street-register.json sources/street-ids.json
         ;;
     fetch-street-guide)
         pipeline uv run --locked fetch-street-guide sources/street-guide.json
