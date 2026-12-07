@@ -13,6 +13,17 @@ def rows() -> list[dict]:
     return json.loads((PIPELINE / "processed/streets.json").read_text())["streets"]
 
 
+def test_no_row_is_left_to_check() -> None:
+    to_check = [
+        row["street"] for row in rows() if "to check" in (row["register_match"], row["entry_match"])
+    ]
+
+    assert to_check == [], (
+        "Check these streets' rows in pipeline/processed/streets.json: fix the ID or the entry "
+        'if they\'re wrong, and set "register_match" and "entry_match" to "checked"'
+    )
+
+
 def test_has_one_row_per_street_and_says_how_each_part_matched() -> None:
     streets = rows()
 

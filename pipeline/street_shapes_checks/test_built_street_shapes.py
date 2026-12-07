@@ -4,6 +4,11 @@ from pathlib import Path
 
 from shapely.geometry import Point, shape
 
+from derech_agav_pipeline.streets_file import read_rows
+
+# The streets file, which building the street shapes adds rows to for new streets.
+STREETS_FILE = Path(__file__).parents[1] / "processed/streets.json"
+
 # The street shapes are loaded into memory on the phone, so they should stay small.
 SIZE_BUDGET = 5_000_000
 
@@ -64,7 +69,13 @@ def test_leaves_out_ramps_and_car_park_entrances(features: list[dict]) -> None:
     assert [n for n in names if n.startswith(("קומה ", "כניסה לחני"))] == []
 
 
-def test_every_street_has_a_permanent_id(features: list[dict]) -> None:
-    missing = [f["properties"]["name"] for f in features if f["properties"]["id"] is None]
+def test_every_street_has_a_checked_row(features: list[dict]) -> None:
+    rows = {row["street"]: row for row in read_rows(STREETS_FILE)}
+    names = [f["properties"]["name"] for f in features]
+    matches = {name: (rows[name]["register_match"], rows[name]["entry_match"]) for name in names}
+    to_check = [name for name in names if "to check" in matches[name]]
 
-    assert missing == [], "Run ./go assign-street-ids to give these streets IDs"
+    assert to_check == [], (
+        "Check these streets' new rows in pipeline/processed/streets.json: fix the ID or the "
+        'entry if they\'re wrong, and set "register_match" and "entry_match" to "checked"'
+    )

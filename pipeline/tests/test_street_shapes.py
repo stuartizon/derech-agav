@@ -6,6 +6,7 @@ import pytest
 from osmium.osm.mutable import Node, Way
 
 from derech_agav_pipeline.street_shapes.build import Street, build_streets, read_city, read_streets
+from derech_agav_pipeline.streets_file import read_rows, write_rows
 
 from .osm_fixture import BIALIK_IN_THE_CITY, CITY, DIZENGOFF_WAYS, JABOTINSKY_ACROSS_THE_CITY_LINE
 
@@ -63,10 +64,27 @@ def test_keeps_a_way_across_the_city_line_whole(streets: dict[str, Street]) -> N
     assert jabotinsky.geometry.bounds[2] == pytest.approx(34.805)
 
 
-def test_writes_the_streets_as_geojson(fixture_extract: Path, tmp_path: Path) -> None:
+def build(fixture_extract: Path, tmp_path: Path, rows: list[dict]) -> tuple[Path, Path]:
+    """Build the fixture's street shapes with these rows, and return the two files."""
+    register = tmp_path / "street-register.json"
+    register.write_text(
+        json.dumps({"rows": [{"code": 404, "official_code": 404, "name": "דיזנגוף"}]})
+    )
+    guide = tmp_path / "street-guide.json"
+    guide.write_text(
+        json.dumps(
+            {"entries": [{"name": "דיזנגוף, מאיר", "other_names": [], "see": None, "text": "T."}]}
+        )
+    )
+    streets_file = tmp_path / "streets.json"
+    write_rows(streets_file, rows)
     out = tmp_path / "streets.geojson"
+    build_streets(fixture_extract, register, guide, streets_file, out)
+    return streets_file, out
 
-    build_streets(fixture_extract, out, ids={"דיזנגוף": 404})
+
+def test_writes_the_streets_as_geojson(fixture_extract: Path, tmp_path: Path) -> None:
+    _, out = build(fixture_extract, tmp_path, [])
 
     collection = json.loads(out.read_text())
     assert collection["type"] == "FeatureCollection"
@@ -87,12 +105,35 @@ def test_writes_the_streets_as_geojson(fixture_extract: Path, tmp_path: Path) ->
     }
 
 
-def test_leaves_the_id_empty_for_a_street_not_in_the_id_register(
-    fixture_extract: Path, tmp_path: Path
-) -> None:
-    out = tmp_path / "streets.geojson"
+def test_gives_each_street_the_id_in_its_row(fixture_extract: Path, tmp_path: Path) -> None:
+    bialik = {
+        "street": "ביאליק",
+        "id": 1234,
+        "register": None,
+        "register_match": "checked",
+        "entry": None,
+        "entry_match": "checked",
+    }
 
-    build_streets(fixture_extract, out, ids={})
+    _, out = build(fixture_extract, tmp_path, [bialik])
 
     features = json.loads(out.read_text())["features"]
-    assert {feature["properties"]["id"] for feature in features} == {None}
+    ids = {f["properties"]["name"]: f["properties"]["id"] for f in features}
+    assert ids["ביאליק"] == 1234
+
+
+def test_adds_rows_for_new_streets(fixture_extract: Path, tmp_path: Path) -> None:
+    streets_file, out = build(fixture_extract, tmp_path, [])
+
+    rows = {row["street"]: row for row in read_rows(streets_file)}
+    assert set(rows) == {"דיזנגוף", "נמיר", "ביאליק", "ז'בוטינסקי", "ההשכלה"}
+    assert rows["דיזנגוף"] == {
+        "street": "דיזנגוף",
+        "id": 404,
+        "register": "דיזנגוף",
+        "register_match": "same name",
+        "entry": "דיזנגוף, מאיר",
+        "entry_match": "same name",
+    }
+    features = json.loads(out.read_text())["features"]
+    assert {f["properties"]["id"] for f in features} == {row["id"] for row in rows.values()}
