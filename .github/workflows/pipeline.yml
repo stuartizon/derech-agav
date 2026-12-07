@@ -1,9 +1,9 @@
 name: Pipeline
 
 # check: lint, type check and test the pipeline on a small fixture map, on every change.
-# publish-map: build the real map and street shapes from OpenStreetMap, check them and publish
-# them to Cloudflare R2, when either build changes on main, or when run by hand from the Actions
-# tab on any branch.
+# publish-map: build the real map and street shapes from the pinned OpenStreetMap extract, check
+# them and publish them to Cloudflare R2, when either build or the pin changes on main, or when
+# run by hand from the Actions tab on any branch.
 
 on:
   pull_request:
@@ -67,29 +67,16 @@ jobs:
               pipeline/src/derech_agav_pipeline/map pipeline/map_checks \
               pipeline/src/derech_agav_pipeline/street_shapes pipeline/street_shapes_checks \
               pipeline/src/derech_agav_pipeline/street_ids pipeline/processed/street-ids.json \
+              pipeline/raw/osm.properties \
               pipeline/Dockerfile pipeline/uv.lock docker-compose.yml; then
             echo "map=true" >> "$GITHUB_OUTPUT"
           else
             echo "The map and street shapes builds didn't change, so there's nothing new to publish." >> "$GITHUB_STEP_SUMMARY"
           fi
 
-      - name: Download the OpenStreetMap extract
+      - name: Download the pinned OpenStreetMap extract
         if: steps.changed.outputs.map
         run: ./go download-osm
-
-      - name: Keep the extract on R2
-        if: steps.changed.outputs.map
-        run: |
-          # Before building, so the extract is kept even if the build or its checks fail,
-          # and every map can be traced back to the OpenStreetMap data it was built from.
-          {
-            echo "Built by run $GITHUB_RUN_ID on $GITHUB_REF_NAME from this OpenStreetMap extract, $(numfmt --to=si --suffix=B "$(stat -c %s pipeline/israel.osm.pbf)"):"
-            echo
-            echo '```'
-            .github/scripts/upload-to-r2 pipeline/israel.osm.pbf raw/osm osm.pbf
-            echo '```'
-            echo
-          } >> "$GITHUB_STEP_SUMMARY"
 
       - name: Build and check the map
         if: steps.changed.outputs.map
@@ -108,6 +95,8 @@ jobs:
           map_pin=$(.github/scripts/upload-to-r2 "$map" app/map pmtiles)
           streets_pin=$(.github/scripts/upload-to-r2 "$streets" app/streets geojson)
           {
+            echo "Built by run $GITHUB_RUN_ID on $GITHUB_REF_NAME from the OpenStreetMap extract pinned in pipeline/raw/osm.properties, $(sed -n 's/^url=//p' pipeline/raw/osm.properties)."
+            echo
             echo "tel-aviv.pmtiles, $(numfmt --to=si --suffix=B "$(stat -c %s "$map")"). To ship it, put these lines in app/map.properties:"
             echo
             echo '```'
@@ -119,6 +108,6 @@ jobs:
             echo '```'
             echo "$streets_pin"
             echo '```'
-          } >> "$GITHUB_STEP_SUMMARY"
+          } | tee -a "$GITHUB_STEP_SUMMARY"
 
 

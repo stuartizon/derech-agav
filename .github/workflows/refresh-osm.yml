@@ -1,0 +1,99 @@
+name: Refresh OpenStreetMap data
+
+# Downloads today's OpenStreetMap extract for Israel from Geofabrik, keeps it on Cloudflare R2
+# and opens a pull request that pins it in pipeline/raw/osm.properties. Every map and street
+# shapes build uses the pinned extract, so new OpenStreetMap data only comes in this way.
+# Runs on the first of each month, and by hand from the Actions tab.
+
+on:
+  schedule:
+    - cron: "17 4 1 * *"
+  workflow_dispatch:
+
+jobs:
+  refresh:
+    name: Pin today's OpenStreetMap extract
+    runs-on: ubuntu-latest
+    concurrency:
+      group: refresh-osm
+      cancel-in-progress: false
+    permissions:
+      contents: write
+      pull-requests: write
+    env:
+      AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+      AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+      AWS_DEFAULT_REGION: auto
+      # R2 rejects the checksums newer AWS CLIs send by default.
+      AWS_REQUEST_CHECKSUM_CALCULATION: when_required
+      AWS_RESPONSE_CHECKSUM_VALIDATION: when_required
+      R2_ENDPOINT: https://${{ vars.R2_ACCOUNT_ID }}.r2.cloudflarestorage.com
+      R2_PUBLIC_URL: ${{ vars.R2_PUBLIC_URL }}
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Download today's extract
+        run: ./go download-latest-osm
+
+      - name: Keep it on R2 and pin it
+        id: pin
+        run: |
+          pin=$(.github/scripts/upload-to-r2 pipeline/israel.osm.pbf raw/osm osm.pbf)
+          echo "$pin"
+          url=$(sed -n 's/^url=//p' <<< "$pin")
+          sha256=$(sed -n 's/^sha256=//p' <<< "$pin")
+          sed -i -e "s|^url=.*|url=$url|" -e "s|^sha256=.*|sha256=$sha256|" pipeline/raw/osm.properties
+          if git diff --quiet; then
+            echo "Geofabrik's extract hasn't changed since the pinned one, so there's nothing to refresh." | tee -a "$GITHUB_STEP_SUMMARY"
+          else
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      # A pull request opened by this workflow doesn't start other workflows, so the map and
+      # street shapes are built and checked here, and the result goes in its description.
+      - name: Build and check the map
+        id: map
+        if: steps.pin.outputs.changed
+        continue-on-error: true
+        run: ./go build-map
+
+      - name: Build and check the street shapes
+        id: streets
+        if: steps.pin.outputs.changed
+        continue-on-error: true
+        run: ./go build-street-shapes
+
+      - name: Open a pull request
+        if: steps.pin.outputs.changed
+        env:
+          GH_TOKEN: ${{ github.token }}
+          MAP: ${{ steps.map.outcome }}
+          STREETS: ${{ steps.streets.outcome }}
+        run: |
+          today=$(date -u +%Y-%m-%d)
+          branch="refresh-osm-$today"
+          run_url="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+          result() { if [ "$1" = success ]; then echo "passed"; else echo "**failed** ([run log]($run_url))"; fi; }
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch -c "$branch"
+          git add pipeline/raw/osm.properties
+          git commit -m "⬆️ Refresh the OpenStreetMap data to $today"
+          git push -u origin "$branch"
+
+          {
+            echo "Pins Geofabrik's OpenStreetMap extract for Israel from $today, $(numfmt --to=si --suffix=B "$(stat -c %s pipeline/israel.osm.pbf)"), kept on R2. Merging it rebuilds the map and street shapes from it on \`main\`."
+            echo
+            echo "[This run]($run_url) built them from it to check them:"
+            echo
+            echo "- Map checks $(result "$MAP")"
+            echo "- Street shapes checks $(result "$STREETS")"
+            echo
+            if [ "$STREETS" != success ]; then
+              echo "If a street has no ID, check out this branch and run \`./go download-osm\`, \`./go build-street-shapes\` and \`./go assign-street-ids\`, check the new rows, and commit them here."
+              echo
+            fi
+            echo "After merging, pin the new map and street shapes in the app, and run \`./go match-streets\` in the same pull request (see pipeline/README.md)."
+          } > body.md
+          gh pr create --base main --head "$branch" --title "⬆️ Refresh the OpenStreetMap data to $today" --body-file body.md

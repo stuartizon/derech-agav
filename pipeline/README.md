@@ -8,11 +8,11 @@ The pipeline works from three outside sources:
 
 | Source | What it gives us | How it gets here | Kept in |
 | --- | --- | --- | --- |
-| [OpenStreetMap](https://www.openstreetmap.org), from the [Geofabrik extract for Israel](https://download.geofabrik.de/asia/israel-and-palestine.html) | The offline map, and the street shapes the app works out your street from | `./go download-osm`, in CI on every map build | Not committed, as it's large and changes daily. CI keeps each extract it builds from on Cloudflare R2 |
+| [OpenStreetMap](https://www.openstreetmap.org), from the [Geofabrik extract for Israel](https://download.geofabrik.de/asia/israel-and-palestine.html) | The offline map, and the street shapes the app works out your street from | The **Refresh OpenStreetMap data** workflow, monthly or by hand | Cloudflare R2, as it's too large to commit. `raw/osm.properties` pins the extract every build uses |
 | The Tel Aviv-Yafo Municipality's [street guide](https://he.wikisource.org/wiki/מדריך_רחובות_תל_אביב_יפו), on Hebrew Wikisource | The text the stories start from, one entry per street namesake | `./go fetch-street-guide`, by hand | `raw/street-guide.json`, parsed |
 | The national [street register](https://data.gov.il/he/datasets/population_authority/israel-streets-synom), on data.gov.il | Official street codes, which become the permanent street IDs | `./go fetch-street-register`, by hand on your own computer, since data.gov.il turns away some cloud machines | `raw/street-register.json` |
 
-`raw/` holds only copies of outside data, written by the fetch commands. Don't edit them by hand; fetch them again.
+`raw/` holds only copies of outside data, written by the fetch commands and the refresh workflow, or a pin to one. Don't edit them by hand; fetch them again.
 
 `processed/` holds what our code makes from the sources, with fixes made by hand that later runs keep:
 
@@ -20,71 +20,114 @@ The pipeline works from three outside sources:
 - `street-matches.json`: the guide entry for each street (see [Matching it to the streets](#matching-it-to-the-streets)).
 - `street-ids.json`: the permanent ID of each street (see [Street IDs](#street-ids)).
 
-The map and the street shapes aren't committed. CI builds them from OpenStreetMap and uploads them to Cloudflare R2, with the extract they were built from, and the app pins them (see [The map](#the-map)).
+The map and the street shapes aren't committed. CI builds them from the pinned extract and uploads them to Cloudflare R2, and the app pins them (see [The map](#the-map)).
 
 ## How the steps fit together
 
-Blue steps run in CI, and yellow steps are run by hand, with their output committed. Each step is a `./go` command, apart from the uploads to R2. Arrows join steps to the files they read and write.
+Steps are grey, and each is a `./go` command, apart from uploading to R2. Arrows join steps to the files they read and write. Files are blue when they're committed to the repo, pink when they're on Cloudflare R2, and dashed when they're made during a run and not kept.
+
+### Building the map and the street shapes
+
+This runs in CI when the map or street shapes code, the street IDs or the pin change. It builds from the pinned extract, so the same commit always gives the same map and street shapes, and both come from the same OpenStreetMap data.
 
 ```mermaid
 flowchart TD
-    osm[("OpenStreetMap")]
-    wikisource[("Street guide<br>on Wikisource")]
-    datagov[("Street register<br>on data.gov.il")]
-
-    downloadOsm["download-osm"]
     buildMap["build-map"]
     buildShapes["build-street-shapes"]
-    keepOsm["Upload to R2"]
     publish["Upload to R2"]
+
+    r2osm("raw/osm/&lt;sha256&gt;.osm.pbf")
+    ids("processed/street-ids.json")
+    tiles("out/tel-aviv.pmtiles")
+    shapes("out/streets.geojson")
+    r2app("app/map/&lt;sha256&gt;.pmtiles<br>app/streets/&lt;sha256&gt;.geojson")
+
+    r2osm --> buildMap & buildShapes
+    ids --> buildShapes
+    buildMap --> tiles
+    buildShapes --> shapes
+    tiles & shapes --> publish --> r2app
+
+    classDef step fill:#E8E8E8,stroke:#6B6B6B,color:#1E2A3A
+    classDef r2 fill:#F8BBD7,stroke:#E0408A,color:#1E2A3A
+    classDef repo fill:#7FB8E6,stroke:#1D5FA8,color:#1E2A3A
+    classDef temp fill:#F7EEDC,stroke:#1E2A3A,stroke-dasharray:4 3,color:#1E2A3A
+    class buildMap,buildShapes,publish step
+    class r2osm,r2app r2
+    class ids repo
+    class tiles,shapes temp
+```
+
+### Refreshing the OpenStreetMap data
+
+This runs in CI on the first of each month, or by hand. It's the only way new OpenStreetMap data comes in. It builds the map and street shapes from the new extract only to check them, and says in its pull request whether they passed. Merging that pull request changes the pin, which runs the build above.
+
+```mermaid
+flowchart TD
+    osm[("OpenStreetMap,<br>from Geofabrik")]
+
+    keep["Upload to R2"]
+    check["build-map and<br>build-street-shapes,<br>to check them"]
+
+    r2osm("raw/osm/&lt;sha256&gt;.osm.pbf")
+
+    osm --> keep --> r2osm --> check
+
+    classDef step fill:#E8E8E8,stroke:#6B6B6B,color:#1E2A3A
+    classDef r2 fill:#F8BBD7,stroke:#E0408A,color:#1E2A3A
+    classDef repo fill:#7FB8E6,stroke:#1D5FA8,color:#1E2A3A
+    classDef temp fill:#F7EEDC,stroke:#1E2A3A,stroke-dasharray:4 3,color:#1E2A3A
+    class keep,check step
+    class r2osm r2
+```
+
+### Street IDs and stories
+
+These are run by hand and committed. Street IDs and matches read the street shapes, so they need catching up after a refresh (see [Keeping them in step](#keeping-them-in-step)).
+
+```mermaid
+flowchart TD
+    datagov[("Street register<br>on data.gov.il")]
+    wikisource[("Street guide<br>on Wikisource")]
+
     fetchRegister["fetch-street-register"]
     assignIds["assign-street-ids"]
     fetchGuide["fetch-street-guide"]
     translate["translate-street-guide"]
     match["match-streets"]
 
-    extract("israel.osm.pbf<br>not committed")
-    tiles("out/tel-aviv.pmtiles<br>not committed")
-    shapes("out/streets.geojson<br>not committed")
+    shapes("out/streets.geojson,<br>built from the pinned extract")
+    appShapes("app/streets/&lt;sha256&gt;.geojson,<br>the street shapes the app pins")
     register("raw/street-register.json")
     ids("processed/street-ids.json")
     guide("raw/street-guide.json")
     english("processed/street-guide.en.json")
     matches("processed/street-matches.json")
-    r2osm("Cloudflare R2:<br>raw/osm")
-    r2app("Cloudflare R2:<br>app/map and app/streets")
-    app[["The app"]]
 
-    osm --> downloadOsm --> extract --> buildMap & buildShapes
-    extract --> keepOsm --> r2osm
-    ids --> buildShapes
-    buildMap --> tiles
-    buildShapes --> shapes
-    tiles & shapes --> publish --> r2app
-    datagov --> fetchRegister --> register
-    shapes -- "built on your computer" --> assignIds
-    register --> assignIds --> ids
-    wikisource --> fetchGuide --> guide
-    guide --> translate --> english
-    r2app -- "pinned by hand" --> app
-    r2app -- "the pinned street shapes" --> match
-    guide --> match --> matches
-    english & matches --> app
+    datagov --> fetchRegister --> register --> assignIds --> ids
+    shapes --> assignIds
+    wikisource --> fetchGuide --> guide --> translate --> english
+    guide & appShapes --> match --> matches
 
-    classDef ci fill:#7FB8E6,stroke:#1D5FA8,color:#1E2A3A
-    classDef hand fill:#F5C242,stroke:#B8860B,color:#1E2A3A
-    class downloadOsm,keepOsm,buildMap,buildShapes,publish ci
-    class fetchRegister,assignIds,fetchGuide,translate,match hand
+    classDef step fill:#E8E8E8,stroke:#6B6B6B,color:#1E2A3A
+    classDef r2 fill:#F8BBD7,stroke:#E0408A,color:#1E2A3A
+    classDef repo fill:#7FB8E6,stroke:#1D5FA8,color:#1E2A3A
+    classDef temp fill:#F7EEDC,stroke:#1E2A3A,stroke-dasharray:4 3,color:#1E2A3A
+    class fetchRegister,assignIds,fetchGuide,translate,match step
+    class appShapes r2
+    class register,ids,guide,english,matches repo
+    class shapes temp
 ```
 
-The app bundles the map, the street shapes, the matches and the translation when it's built. It doesn't read the street guide or the register.
+The app bundles the map, the street shapes, the matches and the translation when it's built. It doesn't read the street guide or the register. `processed/street-ids.json` goes into the street shapes, which carry each street's ID.
 
 ## What runs in CI and what's run by hand
 
 | Step | Runs | Why |
 | --- | --- | --- |
 | `check` | In CI on every pull request | Lints and tests the code on a small hand-made map, so it needs nothing from outside |
-| `download-osm`, `build-map`, `build-street-shapes` | In CI's **publish-map** job, after a merge to `main` that changes their code or `processed/street-ids.json`, or when started by hand from the Actions tab | OpenStreetMap changes every day and is too large to commit, so CI builds from the latest extract and uploads the results to R2, keeping the extract too. The app only takes new ones when someone pins them in a pull request |
+| **Refresh OpenStreetMap data** | In CI, on the first of each month, or when started by hand from the Actions tab | OpenStreetMap changes every day, so new data comes in on purpose, in a pull request you can review, rather than with whatever else merges |
+| `download-osm`, `build-map`, `build-street-shapes` | In CI's **publish-map** job, after a merge to `main` that changes their code, the pinned extract or `processed/street-ids.json`, or when started by hand from the Actions tab | The extract is too large to commit, so CI builds from the pinned one and uploads the results to R2. The app only takes new ones when someone pins them in a pull request |
 | `fetch-street-guide` | By hand | The guide is a 2005 book that rarely changes, and its parsed text is reviewed in a pull request |
 | `fetch-street-register` | By hand, on your own computer | data.gov.il turns away some cloud machines. The register changes only when streets are named |
 | `translate-street-guide` | By hand | Each run costs money, and the translation is reviewed in a pull request |
@@ -95,11 +138,12 @@ They're all in one Python project because they share code, and the street IDs an
 
 ### Keeping them in step
 
-The committed files are made from one build of the street shapes, but the street shapes are built again from a newer OpenStreetMap whenever **publish-map** runs. This is what keeps them in step:
+The street IDs and the matches are made from the street shapes, so they only need catching up when the street shapes change: when new OpenStreetMap data is pinned.
 
-- **A new street in OpenStreetMap** has no row in `processed/street-ids.json`, so the street shapes checks fail and **publish-map** publishes nothing. To fix it, run `./go download-osm`, `./go build-street-shapes` and `./go assign-street-ids`, check the new rows, and merge them. That merge runs **publish-map** again.
-- **New street shapes pinned in the app** may have streets that `processed/street-matches.json` doesn't list, or renamed ones, since matches go by Hebrew name. Those streets have no story until you run `./go match-streets` and commit the result. Nothing checks this yet, so run it in the same pull request that pins the new street shapes.
+- **Refreshing OpenStreetMap.** The refresh workflow builds the map and street shapes from the new extract and says in its pull request whether their checks passed. A pull request opened by a workflow doesn't start CI, so this is its only check. If a new or renamed street has no row in `processed/street-ids.json`, the street shapes checks fail: check out the pull request's branch, run `./go download-osm`, `./go build-street-shapes` and `./go assign-street-ids`, check the new rows, and commit them there. Merging it runs **publish-map**. Then, in the pull request that pins the new map and street shapes in the app, run `./go match-streets` too, since new or renamed streets have no story until you do. Nothing checks this yet.
 - **A new copy of the guide** needs `./go translate-street-guide` and `./go match-streets` run again. The translation only redoes the entries that changed.
+
+A change to the pipeline's code never needs either, since it builds from the same extract.
 
 ## Running it
 
@@ -120,13 +164,19 @@ For anything else, `docker compose run --rm pipeline <command>` runs it in the i
 `build-map` builds the offline Tel Aviv map, `tel-aviv.pmtiles`, from an OpenStreetMap extract with [Planetiler](https://github.com/onthegomap/planetiler) ([ADR 0004](../docs/adr/0004-maplibre-with-offline-openstreetmap-tiles.md)):
 
 ```sh
-./go download-osm        # the latest Geofabrik extract for Israel, to pipeline/israel.osm.pbf
+./go download-osm        # the pinned OpenStreetMap extract for Israel, to pipeline/israel.osm.pbf
 ./go build-map           # writes pipeline/out/tel-aviv.pmtiles and checks it
 ```
 
 `./go build-map` runs four steps, each in its own container: `build-sea` (Python) builds the sea from the coastline, `build-city-edge` (Python) builds the land outside Tel Aviv-Yafo and the city limit from its municipal boundary, so the style can set the city apart from its neighbours, Planetiler builds the tiles with the schema in `src/derech_agav_pipeline/map/planetiler.yml`, which also sets the map's bounds and zooms, and `check-map` (Python) checks the result. They share files through the mounted repo. Then the tests in `map_checks/` check the real map: that real streets have English names, the sea and beaches are where they should be, Ramat Gan is outside the city, and it fits the 20 MB size budget. To upgrade Planetiler, change its image version and digest in `docker-compose.yml`.
 
-The map isn't committed to the repo ([ADR 0004](../docs/adr/0004-maplibre-with-offline-openstreetmap-tiles.md)). The **publish-map** job of the Pipeline workflow builds it from the latest extract, checks it and uploads it to Cloudflare R2 ([ADR 0028](../docs/adr/0028-keep-map-files-on-r2-by-content-hash.md)). Each file is stored under its own SHA-256, such as `app/map/<sha256>.pmtiles`, under `app/` with everything else the app downloads. The OpenStreetMap extract it builds from goes up first, as `raw/osm/<sha256>.osm.pbf`, even if the build then fails, so any map can be traced back to its source; the run summary links it, so a URL always gives the same bytes. It runs when a change to the map build merges to `main`, or when you run the Pipeline workflow by hand from the Actions tab, on any branch. The app pins one map in `app/map.properties`; to ship a new map, copy the two lines from the run's summary into that file in a pull request, and say in the description what changed and the new size. Gradle downloads the pinned file when it builds the app and fails if its SHA-256 doesn't match.
+The map isn't committed to the repo ([ADR 0004](../docs/adr/0004-maplibre-with-offline-openstreetmap-tiles.md)). The **publish-map** job of the Pipeline workflow builds it from the pinned extract, checks it and uploads it to Cloudflare R2 ([ADR 0028](../docs/adr/0028-keep-map-files-on-r2-by-content-hash.md)). Each file is stored under its own SHA-256, such as `app/map/<sha256>.pmtiles`, under `app/` with everything else the app downloads, so a URL always gives the same bytes. It runs when a change to the map build or the pinned extract merges to `main`, or when you run the Pipeline workflow by hand from the Actions tab, on any branch. The app pins one map in `app/map.properties`; to ship a new map, copy the two lines from the run's summary into that file in a pull request, and say in the description what changed and the new size. Gradle downloads the pinned file when it builds the app and fails if its SHA-256 doesn't match.
+
+### The OpenStreetMap extract
+
+Every build uses the extract that `raw/osm.properties` pins, by URL and SHA-256 ([ADR 0029](../docs/adr/0029-build-the-map-from-a-pinned-openstreetmap-extract.md)), so a build of the same commit always gives the same map and street shapes, wherever it runs. `./go download-osm` downloads it and checks it. Geofabrik only keeps today's extract, so the pinned ones are kept on R2, as `raw/osm/<sha256>.osm.pbf`.
+
+The **Refresh OpenStreetMap data** workflow brings in new data. It runs on the first of each month, or by hand from the Actions tab. It downloads today's extract from Geofabrik (`./go download-latest-osm`), uploads it to R2, builds the map and street shapes from it to check them, and opens a pull request that changes the pin, saying whether the checks passed. If the extract hasn't changed, it does nothing. See [Keeping them in step](#keeping-them-in-step) for what to do with the pull request.
 
 ## The street shapes
 

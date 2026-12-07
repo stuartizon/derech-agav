@@ -16,7 +16,8 @@ usage() {
     echo "  test [args]          Build the test map, then run the tests (arguments go to pytest)"
     echo
     echo "Map and street shapes, from OpenStreetMap, in Docker:"
-    echo "  download-osm         Download the latest OpenStreetMap extract for Israel"
+    echo "  download-osm         Download the OpenStreetMap extract for Israel that pipeline/raw/osm.properties pins"
+    echo "  download-latest-osm  Download today's OpenStreetMap extract for Israel from Geofabrik instead"
     echo "  build-map            Build pipeline/out/tel-aviv.pmtiles from that extract, and check it"
     echo "  build-street-shapes  Build the street shapes, pipeline/out/streets.geojson, from that extract, and check them"
     echo
@@ -74,15 +75,15 @@ need_osm() {
     fi
 }
 
-# Downloads the street shapes that app/street-shapes.properties pins to pipeline/out/, and
-# checks them against its SHA-256.
-download_pinned_street_shapes() {
-    local url sha256
-    url=$(sed -n 's/^url=//p' app/street-shapes.properties)
-    sha256=$(sed -n 's/^sha256=//p' app/street-shapes.properties)
-    mkdir -p pipeline/out
-    curl -fsSL --retry 5 --retry-all-errors --retry-delay 15 -o pipeline/out/pinned-streets.geojson "$url"
-    echo "$sha256  pipeline/out/pinned-streets.geojson" | sha256sum --check --quiet
+# Downloads the file that a properties file pins, with url= and sha256= lines, and checks it
+# against its SHA-256.
+download_pinned() {
+    local properties=$1 file=$2 url sha256
+    url=$(sed -n 's/^url=//p' "$properties")
+    sha256=$(sed -n 's/^sha256=//p' "$properties")
+    mkdir -p "$(dirname "$file")"
+    curl -fsSL --retry 5 --retry-all-errors --retry-delay 15 -o "$file" "$url"
+    echo "$sha256  $file" | sha256sum --check --quiet
 }
 
 lint() {
@@ -121,6 +122,9 @@ case "$command" in
         test "$@"
         ;;
     download-osm)
+        download_pinned pipeline/raw/osm.properties pipeline/israel.osm.pbf
+        ;;
+    download-latest-osm)
         curl -fsSL --retry 5 --retry-all-errors --retry-delay 15 -o pipeline/israel.osm.pbf \
             https://download.geofabrik.de/asia/israel-and-palestine-latest.osm.pbf
         ;;
@@ -152,7 +156,7 @@ case "$command" in
         pipeline uv run --locked translate-street-guide raw/street-guide.json processed/street-guide.en.json "$@"
         ;;
     match-streets)
-        download_pinned_street_shapes
+        download_pinned app/street-shapes.properties pipeline/out/pinned-streets.geojson
         pipeline uv run --locked match-streets out/pinned-streets.geojson raw/street-guide.json processed/street-matches.json
         ;;
     validate-style)
