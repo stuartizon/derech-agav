@@ -9,9 +9,6 @@ on:
   schedule:
     - cron: "17 4 1 * *"
   workflow_dispatch:
-  # Temporary, to pin the first extract from this pull request. Remove before merging.
-  pull_request:
-    paths: [.github/workflows/refresh-osm.yml]
 
 jobs:
   refresh:
@@ -67,7 +64,7 @@ jobs:
         run: ./go build-street-shapes
 
       - name: Open a pull request
-        if: steps.pin.outputs.changed && github.event_name != 'pull_request'
+        if: steps.pin.outputs.changed
         env:
           GH_TOKEN: ${{ github.token }}
           MAP: ${{ steps.map.outcome }}
