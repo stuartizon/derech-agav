@@ -17,7 +17,7 @@ The pipeline works from three outside sources:
 `processed/` holds what our code makes from the sources, with fixes made by hand that later runs keep:
 
 - `street-guide.en.json`: the guide's English translation (see [Translating it](#translating-it)).
-- `streets.json`: one row for each street, with its permanent ID (see [Street IDs](#street-ids)) and the guide entry that tells its story (see [Matching it to the streets](#matching-it-to-the-streets)), each with how it was matched. The refresh workflow adds rows for new streets, for a person to check (see [Checking new streets](#checking-new-streets)).
+- `street-index.json`: one row for each street, with its permanent ID (see [Street IDs](#street-ids)) and the guide entry that tells its story (see [Matching it to the streets](#matching-it-to-the-streets)), each with how it was matched. The refresh workflow adds rows for new streets, for a person to check (see [Checking new streets](#checking-new-streets)).
 
 The map and the street shapes aren't committed. CI builds them from the pinned extract and uploads them to Cloudflare R2, and the app pins them (see [The map](#the-map)).
 
@@ -27,7 +27,7 @@ Steps are grey, and each is a `./go` command, apart from uploading to R2. Arrows
 
 ### Building the map and the street shapes
 
-This runs in CI when the map or street shapes code, `processed/streets.json` or the pin change. It builds from the pinned extract, so the same commit always gives the same map and street shapes, and both come from the same OpenStreetMap data. `build-street-shapes` only reads `processed/streets.json`, and gives each street the ID in its row. A street with no row fails the build. Since the extract is pinned, new streets only come with a refresh, which adds their rows (see below), or a change to which streets the build takes.
+This runs in CI when the map or street shapes code, `processed/street-index.json` or the pin change. It builds from the pinned extract, so the same commit always gives the same map and street shapes, and both come from the same OpenStreetMap data. `build-street-shapes` only reads `processed/street-index.json`, and gives each street the ID in its row. A street with no row fails the build. Since the extract is pinned, new streets only come with a refresh, which adds their rows (see below), or a change to which streets the build takes.
 
 ```mermaid
 flowchart TD
@@ -35,12 +35,12 @@ flowchart TD
     buildShapes["build-street-shapes"]
 
     r2osm("raw/osm/&lt;sha256&gt;.osm.pbf")
-    streets("processed/streets.json")
+    streetIndex("processed/street-index.json")
     tiles("app/map/&lt;sha256&gt;.pmtiles")
-    shapes("app/streets/&lt;sha256&gt;.geojson")
+    shapes("app/street-shapes/&lt;sha256&gt;.geojson")
 
     r2osm --> buildMap & buildShapes
-    streets --> buildShapes
+    streetIndex --> buildShapes
     buildMap --> tiles
     buildShapes --> shapes
 
@@ -49,12 +49,12 @@ flowchart TD
     classDef repo fill:#7FB8E6,stroke:#1D5FA8,color:#1E2A3A
     class buildMap,buildShapes step
     class r2osm,tiles,shapes r2
-    class streets repo
+    class streetIndex repo
 ```
 
 ### Refreshing the OpenStreetMap data
 
-This runs in CI on the first of each month, or by hand. It's the only way new OpenStreetMap data comes in. It builds the map and street shapes from the new extract to check them, with `build-street-shapes --add-new-streets`, which adds a row to `processed/streets.json` for each new street, from the register and the guide. Then it opens a pull request that changes the pin, with those rows to check, and says whether the checks passed. Merging that pull request runs the build above.
+This runs in CI on the first of each month, or by hand. It's the only way new OpenStreetMap data comes in. It builds the map and street shapes from the new extract to check them, with `build-street-shapes --add-new-streets`, which adds a row to `processed/street-index.json` for each new street, from the register and the guide. Then it opens a pull request that changes the pin, with those rows to check, and says whether the checks passed. Merging that pull request runs the build above.
 
 ```mermaid
 flowchart TD
@@ -67,11 +67,11 @@ flowchart TD
     r2osm("raw/osm/&lt;sha256&gt;.osm.pbf")
     register("raw/street-register.json")
     guide("raw/street-guide.json")
-    streets("processed/streets.json,<br>with rows for new streets")
+    streetIndex("processed/street-index.json,<br>with rows for new streets")
 
     osm --> keep --> r2osm --> buildMap & buildShapes
     register & guide --> buildShapes
-    buildShapes --> streets
+    buildShapes --> streetIndex
 
     classDef step fill:#E8E8E8,stroke:#6B6B6B,color:#1E2A3A
     classDef r2 fill:#F8BBD7,stroke:#E0408A,color:#1E2A3A
@@ -116,7 +116,7 @@ The app bundles the map, the street shapes and the translated guide.
 | --- | --- | --- |
 | `check` | In CI on every pull request | Lints and tests the code on a small hand-made map, so it needs nothing from outside |
 | **Refresh OpenStreetMap data** | In CI, on the first of each month, or when started by hand from the Actions tab | OpenStreetMap changes every day, so new data comes in on purpose, in a pull request you can review, rather than with whatever else merges |
-| `download-osm`, `build-map`, `build-street-shapes` | In CI's **publish-map** job, after a merge to `main` that changes their code, the pinned extract or `processed/streets.json`, or when started by hand from the Actions tab | The extract is too large to commit, so CI builds from the pinned one and uploads the results to R2. The app only takes new ones when someone pins them in a pull request |
+| `download-osm`, `build-map`, `build-street-shapes` | In CI's **publish-map** job, after a merge to `main` that changes their code, the pinned extract or `processed/street-index.json`, or when started by hand from the Actions tab | The extract is too large to commit, so CI builds from the pinned one and uploads the results to R2. The app only takes new ones when someone pins them in a pull request |
 | `fetch-street-guide` | By hand | The guide is a 2005 book that rarely changes, and its parsed text is reviewed in a pull request |
 | `fetch-street-register` | By hand, on your own computer | data.gov.il turns away some cloud machines. The register changes only when streets are named |
 | `translate-street-guide` | By hand | Each run costs money, and the translation is reviewed in a pull request |
@@ -125,7 +125,7 @@ They're all in one Python project because they share code, and the street shapes
 
 ### Checking new streets
 
-A street with no row in `processed/streets.json`, because it's new in OpenStreetMap or was renamed there, gets one when the street shapes are built with `--add-new-streets`, as the refresh workflow does. Without it, the build fails until the street has a row. Where its name is the same as a name in the register, or as an entry in the guide, that part says `"same name"`. Otherwise it says `"similar name"`, `"own"` for an ID of our own, or `"none"` for no story found. Each row also has `checked`, which is `true` only when both parts are `"same name"`, and `false` for a person to check. The street shapes checks fail while any street's row has `"checked": false`, and so does `./go check`, so nothing unchecked is published.
+A street with no row in `processed/street-index.json`, because it's new in OpenStreetMap or was renamed there, gets one when the street shapes are built with `--add-new-streets`, as the refresh workflow does. Without it, the build fails until the street has a row. Where its name is the same as a name in the register, or as an entry in the guide, that part says `"same name"`. Otherwise it says `"similar name"`, `"own"` for an ID of our own, or `"none"` for no story found. Each row also has `checked`, which is `true` only when both parts are `"same name"`, and `false` for a person to check. The street shapes checks fail while any street's row has `"checked": false`, and so does `./go check`, so nothing unchecked is published.
 
 The refresh workflow's pull request brings in the new rows, and says how many need checking. On its branch, for each row with `"checked": false`, fix the `id` and `register_name` (see [Street IDs](#street-ids)) or the `guide_entry` (see [Matching it to the streets](#matching-it-to-the-streets)) if they're wrong, setting that part's `_matched_by` to `"by hand"`, and set `checked` to `true`. Pushing that runs CI on the pull request. If the street is new in the register too, run `./go fetch-street-register` on your own computer first.
 
@@ -171,7 +171,7 @@ The **Refresh OpenStreetMap data** workflow brings in new data. It runs on the f
 ```sh
 ./go download-osm        # if you haven't already
 ./go build-street-shapes # writes pipeline/out/streets.geojson and checks it
-./go build-street-shapes --add-new-streets  # also adds rows to processed/streets.json for new streets
+./go build-street-shapes --add-new-streets  # also adds rows to processed/street-index.json for new streets
 ```
 
 Each feature is one street: all the OpenStreetMap ways with the same Hebrew `name`, joined into a `MultiLineString`, with its permanent `id` (see [Street IDs](#street-ids)), `story` (the key of the street guide entry that tells its story, which the app looks up in the translated guide, or `null`), `name`, `name_en` (the commonest `name:en` of its ways, or `null`) and `osm_way_ids` properties. It has only walkable highways, so no motorways or trunk roads, and no service roads with names that describe them, like the Central Bus Station's ramps ("Floor 2") and car park entrances, and only streets inside Tel Aviv-Yafo's municipal boundary from OpenStreetMap; a way that crosses the city line is kept whole. The code is in `src/derech_agav_pipeline/street_shapes/`, and the tests in `street_shapes_checks/` check the real file: that well-known streets are there with English names, that the neighbouring towns aren't, that every street's row is checked, and that it fits a 5 MB budget.
@@ -190,7 +190,7 @@ The app saves the streets you've walked by ID, so each street has an ID that nev
 ./go fetch-street-register  # rewrites pipeline/raw/street-register.json
 ```
 
-`build-street-shapes --add-new-streets` gives every street that has no row in `processed/streets.json` an ID, in a new row, keeping the rows already there. Each row is a `street` (the Hebrew name in OpenStreetMap), its `id`, the official name for its code in `register_name`, or `null`, and how it was matched in `id_matched_by`, followed by its story (see [Matching it to the streets](#matching-it-to-the-streets)). The ID is matched like this:
+`build-street-shapes --add-new-streets` gives every street that has no row in `processed/street-index.json` an ID, in a new row, keeping the rows already there. Each row is a `street` (the Hebrew name in OpenStreetMap), its `id`, the official name for its code in `register_name`, or `null`, and how it was matched in `id_matched_by`, followed by its story (see [Matching it to the streets](#matching-it-to-the-streets)). The ID is matched like this:
 
 1. `"same name"`: the street's name is an official or other name in the register.
 2. `"similar name"`: the names are the same once Hebrew points, punctuation, word order, titles like "הרב", and ו and י are set aside, and then street types like "סמטת" too, as long as only one code fits.

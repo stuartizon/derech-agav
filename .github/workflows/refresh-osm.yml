@@ -2,7 +2,7 @@ name: Refresh OpenStreetMap data
 
 # Downloads today's OpenStreetMap extract for Israel from Geofabrik, keeps it on Cloudflare R2
 # and opens a pull request that pins it in pipeline/raw/osm.properties, with rows for any new
-# streets in pipeline/processed/streets.json to check. Every map and street shapes build uses
+# streets in pipeline/processed/street-index.json to check. Every map and street shapes build uses
 # the pinned extract, so new OpenStreetMap data only comes in this way.
 # Runs on the first of each month, and by hand from the Actions tab.
 
@@ -80,7 +80,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git switch -c "$branch"
-          git add pipeline/raw/osm.properties pipeline/processed/streets.json
+          git add pipeline/raw/osm.properties pipeline/processed/street-index.json
           git commit -m "⬆️ Refresh the OpenStreetMap data to $today"
           git push -u origin "$branch"
 
@@ -92,9 +92,9 @@ jobs:
             echo "- Map checks $(result "$MAP")"
             echo "- Street shapes checks $(result "$STREETS")"
             echo
-            to_check=$(jq '[.streets[] | select(.checked | not)] | length' pipeline/processed/streets.json)
+            to_check=$(jq '[.streets[] | select(.checked | not)] | length' pipeline/processed/street-index.json)
             if [ "$to_check" != 0 ]; then
-              echo "**$to_check new streets have rows to check** in \`pipeline/processed/streets.json\`: look for \`\"checked\": false\`. For each, fix the \`id\` and \`register_name\` or the \`guide_entry\` if they're wrong, setting that part's \`_matched_by\` to \`\"by hand\"\`, and set \`checked\` to \`true\`. Pushing to this branch runs CI, which fails until every row is checked."
+              echo "**$to_check new streets have rows to check** in \`pipeline/processed/street-index.json\`: look for \`\"checked\": false\`. For each, fix the \`id\` and \`register_name\` or the \`guide_entry\` if they're wrong, setting that part's \`_matched_by\` to \`\"by hand\"\`, and set \`checked\` to \`true\`. Pushing to this branch runs CI, which fails until every row is checked."
               echo
             fi
             echo "After merging, pin the new map and street shapes in the app (see pipeline/README.md)."

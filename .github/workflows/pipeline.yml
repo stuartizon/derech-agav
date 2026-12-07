@@ -67,7 +67,7 @@ jobs:
               pipeline/src/derech_agav_pipeline/map pipeline/map_checks \
               pipeline/src/derech_agav_pipeline/street_shapes pipeline/street_shapes_checks \
               pipeline/src/derech_agav_pipeline/street_ids pipeline/src/derech_agav_pipeline/street_matches \
-              pipeline/src/derech_agav_pipeline/streets_file.py pipeline/processed/streets.json \
+              pipeline/src/derech_agav_pipeline/street_index.py pipeline/processed/street-index.json \
               pipeline/raw/osm.properties \
               pipeline/Dockerfile pipeline/uv.lock docker-compose.yml; then
             echo "map=true" >> "$GITHUB_OUTPUT"
@@ -94,7 +94,7 @@ jobs:
           map=pipeline/out/tel-aviv.pmtiles
           streets=pipeline/out/streets.geojson
           map_pin=$(.github/scripts/upload-to-r2 "$map" app/map pmtiles)
-          streets_pin=$(.github/scripts/upload-to-r2 "$streets" app/streets geojson)
+          streets_pin=$(.github/scripts/upload-to-r2 "$streets" app/street-shapes geojson)
           {
             echo "Built by run $GITHUB_RUN_ID on $GITHUB_REF_NAME from the OpenStreetMap extract pinned in pipeline/raw/osm.properties, $(sed -n 's/^url=//p' pipeline/raw/osm.properties)."
             echo

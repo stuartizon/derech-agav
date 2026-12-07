@@ -4,10 +4,10 @@ from pathlib import Path
 
 from shapely.geometry import Point, shape
 
-from derech_agav_pipeline.streets_file import read_rows
+from derech_agav_pipeline.street_index import read_rows
 
-# The streets file, which building the street shapes adds rows to for new streets.
-STREETS_FILE = Path(__file__).parents[1] / "processed/streets.json"
+# The street index, which building the street shapes adds rows to for new streets.
+STREET_INDEX = Path(__file__).parents[1] / "processed/street-index.json"
 
 # The street shapes are loaded into memory on the phone, so they should stay small.
 SIZE_BUDGET = 5_000_000
@@ -70,11 +70,11 @@ def test_leaves_out_ramps_and_car_park_entrances(features: list[dict]) -> None:
 
 
 def test_every_street_has_a_checked_row(features: list[dict]) -> None:
-    rows = {row["street"]: row for row in read_rows(STREETS_FILE)}
+    rows = {row["street"]: row for row in read_rows(STREET_INDEX)}
     names = [f["properties"]["name"] for f in features]
     to_check = [name for name in names if not rows[name]["checked"]]
 
     assert to_check == [], (
-        "Check these streets' new rows in pipeline/processed/streets.json, fix the ID or the "
+        "Check these streets' new rows in pipeline/processed/street-index.json, fix the ID or the "
         'guide entry if they\'re wrong (and say "by hand"), and set "checked" to true'
     )

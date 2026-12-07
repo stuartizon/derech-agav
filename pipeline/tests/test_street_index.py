@@ -1,11 +1,11 @@
-"""Tests for adding rows for new streets to the streets file."""
+"""Tests for adding rows for new streets to the street index."""
 
 from pathlib import Path
 
 from shapely.geometry import LineString, MultiLineString
 
 from derech_agav_pipeline.street_ids.assign import FIRST_OWN_ID
-from derech_agav_pipeline.streets_file import add_rows, read_rows, write_rows
+from derech_agav_pipeline.street_index import add_rows, read_rows, write_rows
 
 
 def line(x: float) -> MultiLineString:
@@ -89,7 +89,7 @@ def test_leaves_anything_less_sure_for_a_person_to_check() -> None:
 
 
 def test_writes_one_row_per_line_sorted_by_street(tmp_path: Path) -> None:
-    path = tmp_path / "streets.json"
+    path = tmp_path / "street-index.json"
     bezalel = {
         **DIZENGOFF,
         "street": "בצלאל",

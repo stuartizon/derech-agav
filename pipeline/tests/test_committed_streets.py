@@ -1,4 +1,4 @@
-"""Checks on the committed streets file, which is edited by hand."""
+"""Checks on the committed street index, which is edited by hand."""
 
 import json
 from collections import Counter
@@ -10,14 +10,14 @@ PIPELINE = Path(__file__).parents[1]
 
 
 def rows() -> list[dict]:
-    return json.loads((PIPELINE / "processed/streets.json").read_text())["streets"]
+    return json.loads((PIPELINE / "processed/street-index.json").read_text())["streets"]
 
 
 def test_every_row_is_checked() -> None:
     to_check = [row["street"] for row in rows() if not row["checked"]]
 
     assert to_check == [], (
-        "Check these streets' rows in pipeline/processed/streets.json, fix the ID or the "
+        "Check these streets' rows in pipeline/processed/street-index.json, fix the ID or the "
         'guide entry if they\'re wrong (and say "by hand"), and set "checked" to true'
     )
 

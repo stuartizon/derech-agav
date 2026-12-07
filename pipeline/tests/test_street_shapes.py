@@ -5,8 +5,8 @@ import osmium
 import pytest
 from osmium.osm.mutable import Node, Way
 
+from derech_agav_pipeline.street_index import read_rows, write_rows
 from derech_agav_pipeline.street_shapes.build import Street, build_streets, read_city, read_streets
-from derech_agav_pipeline.streets_file import read_rows, write_rows
 
 from .osm_fixture import BIALIK_IN_THE_CITY, CITY, DIZENGOFF_WAYS, JABOTINSKY_ACROSS_THE_CITY_LINE
 
@@ -78,11 +78,11 @@ def build(
             {"entries": [{"name": "דיזנגוף, מאיר", "other_names": [], "see": None, "text": "T."}]}
         )
     )
-    streets_file = tmp_path / "streets.json"
-    write_rows(streets_file, rows)
+    street_index = tmp_path / "street-index.json"
+    write_rows(street_index, rows)
     out = tmp_path / "streets.geojson"
-    build_streets(fixture_extract, register, guide, streets_file, out, add_new_streets)
-    return streets_file, out
+    build_streets(fixture_extract, register, guide, street_index, out, add_new_streets)
+    return street_index, out
 
 
 def test_writes_the_streets_as_geojson(fixture_extract: Path, tmp_path: Path) -> None:
@@ -147,9 +147,9 @@ def test_gives_each_street_the_story_in_its_row(fixture_extract: Path, tmp_path:
 
 
 def test_adds_rows_for_new_streets(fixture_extract: Path, tmp_path: Path) -> None:
-    streets_file, out = build(fixture_extract, tmp_path, [])
+    street_index, out = build(fixture_extract, tmp_path, [])
 
-    rows = {row["street"]: row for row in read_rows(streets_file)}
+    rows = {row["street"]: row for row in read_rows(street_index)}
     assert set(rows) == {"דיזנגוף", "נמיר", "ביאליק", "ז'בוטינסקי", "ההשכלה"}
     assert rows["דיזנגוף"] == {
         "street": "דיזנגוף",
@@ -165,11 +165,11 @@ def test_adds_rows_for_new_streets(fixture_extract: Path, tmp_path: Path) -> Non
     assert {f["properties"]["id"] for f in features} == {row["id"] for row in rows.values()}
 
 
-def test_only_reads_the_streets_file_unless_asked_to_add_new_streets(
+def test_only_reads_the_street_index_unless_asked_to_add_new_streets(
     fixture_extract: Path, tmp_path: Path
 ) -> None:
     with pytest.raises(ValueError, match="--add-new-streets") as error:
         build(fixture_extract, tmp_path, [], add_new_streets=False)
 
     assert "ההשכלה" in str(error.value)
-    assert read_rows(tmp_path / "streets.json") == []
+    assert read_rows(tmp_path / "street-index.json") == []
