@@ -1,18 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- The dalet from the themed launcher icon, cropped to fill a notification icon. Android uses only its alpha. -->
+<!-- A rounded square with a straight dalet cut out of it. Android uses only its alpha. -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="24dp"
     android:height="24dp"
-    android:viewportWidth="52"
-    android:viewportHeight="52">
-    <group
-        android:translateX="-28.2"
-        android:translateY="-28">
-        <path
-            android:pathData="M36.0 38.4L66.0 39.6L68.7 58.0L72.4 69.6 M66.0 39.6L70.2 39.8"
-            android:strokeColor="#FFFFFFFF"
-            android:strokeWidth="6.5"
-            android:strokeLineCap="round"
-            android:strokeLineJoin="round" />
-    </group>
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:fillType="evenOdd"
+        android:pathData="M7.5 2H16.5A5.5 5.5 0 0 1 22 7.5V16.5A5.5 5.5 0 0 1 16.5 22H7.5A5.5 5.5 0 0 1 2 16.5V7.5A5.5 5.5 0 0 1 7.5 2Z M6.2 6.7H17.8A1.3 1.3 0 0 1 17.8 9.3H16.8V17.5A1.3 1.3 0 0 1 14.2 17.5V9.3H6.2A1.3 1.3 0 0 1 6.2 6.7Z" />
 </vector>
