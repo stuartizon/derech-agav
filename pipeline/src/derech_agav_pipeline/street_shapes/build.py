@@ -19,7 +19,7 @@ from shapely.geometry import LineString, MultiLineString, mapping
 from shapely.geometry.base import BaseGeometry
 from shapely.ops import linemerge, unary_union
 
-from ..streets_file import add_rows, read_rows, write_rows
+from ..street_index import add_rows, read_rows, write_rows
 
 # Tel Aviv-Yafo's Wikidata ID, which picks out its municipal boundary in OpenStreetMap.
 TEL_AVIV_YAFO_WIKIDATA = "Q33935"

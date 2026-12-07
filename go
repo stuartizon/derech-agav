@@ -22,7 +22,7 @@ usage() {
     echo "  build-street-shapes [--add-new-streets]"
     echo "                       Build the street shapes, pipeline/out/streets.geojson, from that extract, and check"
     echo "                       them; with --add-new-streets, first add rows for new streets to"
-    echo "                       pipeline/processed/streets.json, to check by hand"
+    echo "                       pipeline/processed/street-index.json, to check by hand"
     echo "  validate-style       Check map-style/style.json against the MapLibre style spec (needs Node)"
     echo
     echo "Street register, from data.gov.il, in Docker:"
@@ -135,7 +135,7 @@ case "$command" in
     build-street-shapes)
         need_osm
         pipeline uv run --locked build-street-shapes israel.osm.pbf raw/street-register.json raw/street-guide.json \
-            processed/streets.json out/streets.geojson "$@"
+            processed/street-index.json out/streets.geojson "$@"
         pipeline uv run --locked pytest street_shapes_checks
         ;;
     fetch-street-register)
