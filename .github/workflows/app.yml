@@ -6,8 +6,8 @@ on:
       - "app/**"
       - "schema/**"
       - "map-style/**"
-      - "pipeline/sources/street-matches.json"
-      - "pipeline/sources/street-guide.en.json"
+      - "pipeline/sources/processed/street-matches.json"
+      - "pipeline/sources/processed/street-guide.en.json"
       - "go"
       - ".github/workflows/app.yml"
   push:
@@ -16,8 +16,8 @@ on:
       - "app/**"
       - "schema/**"
       - "map-style/**"
-      - "pipeline/sources/street-matches.json"
-      - "pipeline/sources/street-guide.en.json"
+      - "pipeline/sources/processed/street-matches.json"
+      - "pipeline/sources/processed/street-guide.en.json"
       - "go"
       - ".github/workflows/app.yml"
 

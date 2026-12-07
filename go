@@ -23,18 +23,18 @@ usage() {
     echo "Street IDs, in Docker:"
     echo "  fetch-street-register"
     echo "                       Fetch Tel Aviv's rows of the national street register from data.gov.il into"
-    echo "                       pipeline/sources/street-register.json"
+    echo "                       pipeline/sources/raw/street-register.json"
     echo "  assign-street-ids    Give the streets in pipeline/out/streets.geojson that have no ID yet one, in"
-    echo "                       pipeline/sources/street-ids.json, keeping the IDs already there"
+    echo "                       pipeline/sources/processed/street-ids.json, keeping the IDs already there"
     echo "  validate-style       Check map-style/style.json against the MapLibre style spec (needs Node)"
     echo
     echo "Street guide, from Wikisource, in Docker:"
-    echo "  fetch-street-guide   Fetch and parse the municipal street guide into pipeline/sources/street-guide.json, and check it"
+    echo "  fetch-street-guide   Fetch and parse the municipal street guide into pipeline/sources/raw/street-guide.json, and check it"
     echo "  translate-street-guide [NAME...]"
-    echo "                       Translate the guide's entries, or only the named ones, into pipeline/sources/street-guide.en.json"
+    echo "                       Translate the guide's entries, or only the named ones, into pipeline/sources/processed/street-guide.en.json"
     echo "                       with Claude (needs ANTHROPIC_API_KEY; costs money, and skips entries already translated)"
     echo "  match-streets        Match the guide's entries to the street shapes the app pins, into"
-    echo "                       pipeline/sources/street-matches.json, keeping the rows checked by hand"
+    echo "                       pipeline/sources/processed/street-matches.json, keeping the rows checked by hand"
     echo
     echo "App, with Gradle:"
     echo "  app-build            Build the debug APK"
@@ -131,29 +131,29 @@ case "$command" in
         ;;
     build-street-shapes)
         need_osm
-        pipeline uv run --locked build-street-shapes israel.osm.pbf sources/street-ids.json out/streets.geojson
+        pipeline uv run --locked build-street-shapes israel.osm.pbf sources/processed/street-ids.json out/streets.geojson
         pipeline uv run --locked pytest street_shapes_checks
         ;;
     fetch-street-register)
-        pipeline uv run --locked fetch-street-register sources/street-register.json
+        pipeline uv run --locked fetch-street-register sources/raw/street-register.json
         ;;
     assign-street-ids)
         if [ ! -f pipeline/out/streets.geojson ]; then
             echo "error: pipeline/out/streets.geojson not found. Run ./go build-street-shapes first." >&2
             exit 1
         fi
-        pipeline uv run --locked assign-street-ids out/streets.geojson sources/street-register.json sources/street-ids.json
+        pipeline uv run --locked assign-street-ids out/streets.geojson sources/raw/street-register.json sources/processed/street-ids.json
         ;;
     fetch-street-guide)
-        pipeline uv run --locked fetch-street-guide sources/street-guide.json
+        pipeline uv run --locked fetch-street-guide sources/raw/street-guide.json
         pipeline uv run --locked pytest street_guide_checks
         ;;
     translate-street-guide)
-        pipeline uv run --locked translate-street-guide sources/street-guide.json sources/street-guide.en.json "$@"
+        pipeline uv run --locked translate-street-guide sources/raw/street-guide.json sources/processed/street-guide.en.json "$@"
         ;;
     match-streets)
         download_pinned_street_shapes
-        pipeline uv run --locked match-streets out/pinned-streets.geojson sources/street-guide.json sources/street-matches.json
+        pipeline uv run --locked match-streets out/pinned-streets.geojson sources/raw/street-guide.json sources/processed/street-matches.json
         ;;
     validate-style)
         npx --yes --package @maplibre/maplibre-gl-style-spec@26.5.1 gl-style-validate map-style/style.json
