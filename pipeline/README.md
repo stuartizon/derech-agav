@@ -23,7 +23,7 @@ The map and the street shapes aren't committed. CI builds them from the pinned e
 
 ## How the steps fit together
 
-Steps are grey, and each is a `./go` command, apart from uploading to R2. Arrows join steps to the files they read and write. Files are blue when they're committed to the repo, pink when they're on Cloudflare R2, and dashed when they're made during a run and not kept.
+Steps are grey, and each is a `./go` command, apart from uploading to R2. Arrows join steps to the files they read and write. Files are blue when they're committed to the repo, and pink when they're on Cloudflare R2. A step that writes to R2 builds the file locally first, and CI uploads it.
 
 ### Building the map and the street shapes
 
@@ -33,28 +33,23 @@ This runs in CI when the map or street shapes code, `processed/streets.json` or 
 flowchart TD
     buildMap["build-map"]
     buildShapes["build-street-shapes"]
-    publish["Upload to R2"]
 
     r2osm("raw/osm/&lt;sha256&gt;.osm.pbf")
     streets("processed/streets.json")
-    tiles("out/tel-aviv.pmtiles")
-    shapes("out/streets.geojson")
-    r2app("app/map/&lt;sha256&gt;.pmtiles<br>app/streets/&lt;sha256&gt;.geojson")
+    tiles("app/map/&lt;sha256&gt;.pmtiles")
+    shapes("app/streets/&lt;sha256&gt;.geojson")
 
     r2osm --> buildMap & buildShapes
     streets --> buildShapes
     buildMap --> tiles
     buildShapes --> shapes
-    tiles & shapes --> publish --> r2app
 
     classDef step fill:#E8E8E8,stroke:#6B6B6B,color:#1E2A3A
     classDef r2 fill:#F8BBD7,stroke:#E0408A,color:#1E2A3A
     classDef repo fill:#7FB8E6,stroke:#1D5FA8,color:#1E2A3A
-    classDef temp fill:#F7EEDC,stroke:#1E2A3A,stroke-dasharray:4 3,color:#1E2A3A
-    class buildMap,buildShapes,publish step
-    class r2osm,r2app r2
+    class buildMap,buildShapes step
+    class r2osm,tiles,shapes r2
     class streets repo
-    class tiles,shapes temp
 ```
 
 ### Refreshing the OpenStreetMap data
@@ -79,7 +74,6 @@ flowchart TD
     classDef step fill:#E8E8E8,stroke:#6B6B6B,color:#1E2A3A
     classDef r2 fill:#F8BBD7,stroke:#E0408A,color:#1E2A3A
     classDef repo fill:#7FB8E6,stroke:#1D5FA8,color:#1E2A3A
-    classDef temp fill:#F7EEDC,stroke:#1E2A3A,stroke-dasharray:4 3,color:#1E2A3A
     class keep,check step
     class r2osm r2
     class register,guide,streets repo
@@ -108,7 +102,6 @@ flowchart TD
     classDef step fill:#E8E8E8,stroke:#6B6B6B,color:#1E2A3A
     classDef r2 fill:#F8BBD7,stroke:#E0408A,color:#1E2A3A
     classDef repo fill:#7FB8E6,stroke:#1D5FA8,color:#1E2A3A
-    classDef temp fill:#F7EEDC,stroke:#1E2A3A,stroke-dasharray:4 3,color:#1E2A3A
     class fetchRegister,fetchGuide,translate step
     class register,guide,english repo
 ```
