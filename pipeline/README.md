@@ -207,13 +207,13 @@ The app saves the streets you've walked by ID, so each street has an ID that nev
 ./go assign-street-ids  # updates pipeline/processed/streets.json, and lists the new rows to check
 ```
 
-Each row in `processed/streets.json` is a `street` (the Hebrew name in OpenStreetMap), its `id`, the official name for its code in `register`, or `null`, and how it was matched in `register_match`, followed by its story (see [Matching it to the streets](#matching-it-to-the-streets)). A new row has no story until `./go match-streets` runs. The ID is matched like this:
+Each row in `processed/streets.json` is a `street` (the Hebrew name in OpenStreetMap), its `id`, the official name for its code in `register_name`, or `null`, and how the ID was matched in `id_matched_by`, followed by its story (see [Matching it to the streets](#matching-it-to-the-streets)). A new row has no story until `./go match-streets` runs. The ID is matched like this:
 
 1. `"same name"`: the street's name is an official or other name in the register.
 2. `"similar name"`: the names are the same once Hebrew points, punctuation, word order, titles like "הרב", and ו and י are set aside, and then street types like "סמטת" too, as long as only one code fits.
 3. `"own"`: anything else, like bridges, most squares and newly named streets, gets an ID of our own, from 100000 up, so it can't clash with a code.
 
-Streets that share a code share the ID only if they touch, or nearly (within 100 m, since pieces of one street in OpenStreetMap often stop short of each other), so that they're really one street in pieces, like ז'בוטינסקי and שביל ז'בוטינסקי. Separate places with one name get their own IDs, since walking one shouldn't color in the other: the place with a street whose name is in the register keeps the code. Check the `"similar name"` and `"own"` rows by hand before they're published. To fix one, change its `id` or `register` and set `register_match` to `"checked"`. Rows are never changed or removed once published, even if the street leaves OpenStreetMap, so an ID never changes meaning. A renamed street gets a new row, which usually finds the same code through the register's other names.
+Streets that share a code share the ID only if they touch, or nearly (within 100 m, since pieces of one street in OpenStreetMap often stop short of each other), so that they're really one street in pieces, like ז'בוטינסקי and שביל ז'בוטינסקי. Separate places with one name get their own IDs, since walking one shouldn't color in the other: the place with a street whose name is in the register keeps the code. Check the `"similar name"` and `"own"` rows by hand before they're published. To fix one, change its `id` or `register_name` and set `id_matched_by` to `"checked"`. Rows are never changed or removed once published, even if the street leaves OpenStreetMap, so an ID never changes meaning. A renamed street gets a new row, which usually finds the same code through the register's other names.
 
 ## The street guide
 
@@ -250,7 +250,7 @@ Each English entry has the `letter` and Hebrew name (`he_name`) of the entry it 
 
 ### Matching it to the streets
 
-`match-streets` links each street in the street shapes to its entry in the guide, by comparing their Hebrew names, in the `entry` and `entry_match` of its row in `processed/streets.json`. Every street needs a row already, from `./go assign-street-ids`. It matches the street shapes the app pins in `app/street-shapes.properties`, which `./go` downloads first, so the matches are for the streets the app knows. Run it by hand after a new guide or new street shapes, and commit the result:
+`match-streets` links each street in the street shapes to its entry in the guide, by comparing their Hebrew names, in the `guide_entry` and `guide_entry_matched_by` of its row in `processed/streets.json`. Every street needs a row already, from `./go assign-street-ids`. It matches the street shapes the app pins in `app/street-shapes.properties`, which `./go` downloads first, so the matches are for the streets the app knows. Run it by hand after a new guide or new street shapes, and commit the result:
 
 ```sh
 ./go match-streets  # updates pipeline/processed/streets.json, and lists what's left over
@@ -263,6 +263,6 @@ The two sources write names differently: "שדרות רוטשילד" in OpenStre
 
 A pointer leads to the entry it points to. An entry whose name another entry shares, like the two called "יעקב", is never matched automatically, since the name can't say which is meant.
 
-Anything else is left with `"entry_match": "none"` for a person, or Claude, to check by hand. Set its `entry` to the entry's Hebrew `name` exactly as `street-guide.json` has it, or leave it `null` when the street has no entry, and set `entry_match` to `"checked"`. A later run keeps checked rows as they are, so hand fixes stick, and works out every other row again. To overrule a wrong automatic match, check it in the same way.
+Anything else is left with `"guide_entry_matched_by": "none"` for a person, or Claude, to check by hand. Set its `guide_entry` to the entry's Hebrew `name` exactly as `street-guide.json` has it, or leave it `null` when the street has no entry, and set `guide_entry_matched_by` to `"checked"`. A later run keeps checked rows as they are, so hand fixes stick, and works out every other row again. To overrule a wrong automatic match, check it in the same way.
 
 The run lists the streets still to check, and the guide's entries with no street. Most streets with no entry are numbered streets, bridges, parks and squares, or were named after the guide was printed in 2005. Most entries with no street are for streets that have since been renamed or aren't walkable, and photo captions the parser took for entries.

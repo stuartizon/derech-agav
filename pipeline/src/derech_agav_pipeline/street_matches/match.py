@@ -179,11 +179,17 @@ def write_matches(shapes_path: Path, guide_path: Path, streets_path: Path) -> li
     if missing:
         raise ValueError(f"These streets have no ID yet, so run assign-street-ids: {missing}")
     checked = [
-        {"street": row["street"], "entry": row["entry"], "match": row["entry_match"]}
+        {
+            "street": row["street"],
+            "entry": row["guide_entry"],
+            "match": row["guide_entry_matched_by"],
+        }
         for row in rows.values()
     ]
     matches = match_streets(streets, entries, checked)
     for match in matches:
-        rows[match["street"]].update(entry=match["entry"], entry_match=match["match"])
+        rows[match["street"]].update(
+            guide_entry=match["entry"], guide_entry_matched_by=match["match"]
+        )
     write_rows(streets_path, list(rows.values()))
     return matches

@@ -1,9 +1,10 @@
 """The streets file, processed/streets.json: what we know about each street, by Hebrew name.
 
 Each row is a street in the street shapes, by its Hebrew name in OpenStreetMap, with its
-permanent `id`, the official `register` name for it and how it matched the street register
-(`register_match`), and the street guide `entry` that tells its story and how it matched the
-guide (`entry_match`). Rows are fixed by hand, so later runs keep what's there.
+permanent `id`, the official `register_name` for that ID in the street register, and how the
+ID was matched (`id_matched_by`), then the `guide_entry` that tells its story, by its Hebrew
+heading in the street guide, and how that was matched (`guide_entry_matched_by`). Rows are
+fixed by hand, so later runs keep what's there.
 """
 
 import json

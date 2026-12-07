@@ -142,8 +142,9 @@ def test_adds_rows_to_the_streets_file_keeping_their_stories(tmp_path: Path) -> 
     register.write_text(json.dumps({"rows": REGISTER}))
     out = tmp_path / "streets.json"
     out.write_text(
-        '{"streets": [{"street": "דיזנגוף", "id": 404, "register": "דיזנגוף", '
-        '"register_match": "same name", "entry": "דיזנגוף, מאיר", "entry_match": "same name"}]}'
+        '{"streets": [{"street": "דיזנגוף", "id": 404, "register_name": "דיזנגוף", '
+        '"id_matched_by": "same name", "guide_entry": "דיזנגוף, מאיר", '
+        '"guide_entry_matched_by": "same name"}]}'
     )
 
     write_ids(shapes, register, out)
@@ -151,10 +152,11 @@ def test_adds_rows_to_the_streets_file_keeping_their_stories(tmp_path: Path) -> 
     # One row per line, sorted by street. A new street has no story until it's matched.
     assert out.read_text() == (
         '{\n  "streets": [\n'
-        '    {"street": "בצלאל", "id": 1020, "register": "בצלאל", "register_match": "same name", '
-        '"entry": null, "entry_match": "none"},\n'
-        '    {"street": "דיזנגוף", "id": 404, "register": "דיזנגוף", '
-        '"register_match": "same name", "entry": "דיזנגוף, מאיר", "entry_match": "same name"}\n'
+        '    {"street": "בצלאל", "id": 1020, "register_name": "בצלאל", '
+        '"id_matched_by": "same name", "guide_entry": null, "guide_entry_matched_by": "none"},\n'
+        '    {"street": "דיזנגוף", "id": 404, "register_name": "דיזנגוף", '
+        '"id_matched_by": "same name", "guide_entry": "דיזנגוף, מאיר", '
+        '"guide_entry_matched_by": "same name"}\n'
         "  ]\n}\n"
     )
 

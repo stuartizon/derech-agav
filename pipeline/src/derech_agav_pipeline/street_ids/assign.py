@@ -218,23 +218,25 @@ def write_ids(shapes_path: Path, register_path: Path, streets_path: Path) -> lis
         {
             "street": r["street"],
             "id": r["id"],
-            "register": r["register"],
-            "match": r["register_match"],
+            "register": r["register_name"],
+            "match": r["id_matched_by"],
         }
         for r in rows.values()
     ]
     ids = assign_ids(streets, register, existing)
-    no_story = {"entry": None, "entry_match": "none"}
+    no_story = {"guide_entry": None, "guide_entry_matched_by": "none"}
     write_rows(
         streets_path,
         [
             {
                 "street": row["street"],
                 "id": row["id"],
-                "register": row["register"],
-                "register_match": row["match"],
-                "entry": rows.get(row["street"], no_story)["entry"],
-                "entry_match": rows.get(row["street"], no_story)["entry_match"],
+                "register_name": row["register"],
+                "id_matched_by": row["match"],
+                "guide_entry": rows.get(row["street"], no_story)["guide_entry"],
+                "guide_entry_matched_by": rows.get(row["street"], no_story)[
+                    "guide_entry_matched_by"
+                ],
             }
             for row in ids
         ],

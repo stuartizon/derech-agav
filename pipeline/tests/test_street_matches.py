@@ -125,7 +125,7 @@ def test_updates_the_streets_file_and_keeps_the_checked_ones(tmp_path: Path) -> 
     guide = tmp_path / "street-guide.json"
     guide.write_text(json.dumps({"entries": [REINES, YIGAL_ALLON, YIGAL_MOSSINSOHN]}))
     out = tmp_path / "streets.json"
-    ids = {"register": None, "register_match": "own"}
+    ids = {"register_name": None, "id_matched_by": "own"}
     out.write_text(
         json.dumps(
             {
@@ -134,10 +134,16 @@ def test_updates_the_streets_file_and_keeps_the_checked_ones(tmp_path: Path) -> 
                         "street": "יגאל",
                         "id": 100000,
                         **ids,
-                        "entry": "יגאל אלון",
-                        "entry_match": "checked",
+                        "guide_entry": "יגאל אלון",
+                        "guide_entry_matched_by": "checked",
                     },
-                    {"street": "ריינס", "id": 100001, **ids, "entry": None, "entry_match": "none"},
+                    {
+                        "street": "ריינס",
+                        "id": 100001,
+                        **ids,
+                        "guide_entry": None,
+                        "guide_entry_matched_by": "none",
+                    },
                 ]
             }
         )
@@ -146,13 +152,19 @@ def test_updates_the_streets_file_and_keeps_the_checked_ones(tmp_path: Path) -> 
     write_matches(shapes, guide, out)
 
     assert json.loads(out.read_text())["streets"] == [
-        {"street": "יגאל", "id": 100000, **ids, "entry": "יגאל אלון", "entry_match": "checked"},
+        {
+            "street": "יגאל",
+            "id": 100000,
+            **ids,
+            "guide_entry": "יגאל אלון",
+            "guide_entry_matched_by": "checked",
+        },
         {
             "street": "ריינס",
             "id": 100001,
             **ids,
-            "entry": "ריינס, יצחק יעקב",
-            "entry_match": "similar name",
+            "guide_entry": "ריינס, יצחק יעקב",
+            "guide_entry_matched_by": "similar name",
         },
     ]
 
