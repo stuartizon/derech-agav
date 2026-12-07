@@ -103,13 +103,11 @@ flowchart TD
     guide("raw/street-guide.json")
     english("processed/street-guide.en.json")
     matches("processed/street-matches.json")
-    app[["The app"]]
 
     datagov --> fetchRegister --> register --> assignIds --> ids
     shapes --> assignIds
     wikisource --> fetchGuide --> guide --> translate --> english
     guide & appShapes --> match --> matches
-    english & matches --> app
 
     classDef step fill:#E8E8E8,stroke:#6B6B6B,color:#1E2A3A
     classDef r2 fill:#F8BBD7,stroke:#E0408A,color:#1E2A3A
