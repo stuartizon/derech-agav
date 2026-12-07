@@ -54,7 +54,7 @@ Icons are [Material Symbols](https://fonts.google.com/icons) Rounded, filled, co
 - Icon-only buttons are **flat** circles, such as the player's minimize arrow and the banner's ×. The play/pause button in the full player is a large filled circle in pink.
 - Cards that float over the map, such as the banner and the mini player, have the same soft shadow, as does End walk.
 
-**Logo and app icon:** not designed yet. The canvas shows a placeholder (a rounded sign-blue tile with a winding white road, a pink centre line and a yellow sun), which is not the final mark.
+**App icon:** a corner of Tel Aviv, traced from the real map. Frishman, from Ben Yehuda to just past Dizengoff, and Dizengoff below it are colored in pink, as walked streets are, and together they form the letter ד (dalet), the first letter of דרך. There's no location dot, and the letter is centered. The background is a deeper sand than the app's, so the white streets show at small sizes. The themed icon on Android 13 and later is the dalet alone. A logo for outside the app isn't designed yet.
 
 **Portraits** are illustrated with AI ([0017](adr/0017-ai-portraits-from-photos-where-possible.md)): restrained styling for sombre subjects, symbolic images where there's no photo, and no invented faces for revered rabbis.
 
