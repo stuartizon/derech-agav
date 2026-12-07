@@ -88,6 +88,87 @@ def test_never_matches_entries_that_share_a_name() -> None:
     assert matched(["יעקב זרובבל"], [zerubavel, steinberg]) == {"יעקב זרובבל": (None, "none")}
 
 
+<<<<<<< HEAD
+=======
+def test_keeps_checked_rows_as_they_are() -> None:
+    checked = [
+        {"street": "יגאל", "entry": "יגאל אלון", "match": "checked"},
+        {"street": "גשר הקריה", "entry": None, "match": "checked"},
+    ]
+
+    assert matched(["יגאל", "גשר הקריה"], [YIGAL_ALLON, YIGAL_MOSSINSOHN], checked) == {
+        "יגאל": ("יגאל אלון", "checked"),
+        "גשר הקריה": (None, "checked"),
+    }
+
+
+def test_drops_checked_rows_for_streets_that_are_gone() -> None:
+    checked = [{"street": "רחוב שהיה", "entry": None, "match": "checked"}]
+
+    assert matched(["ריינס"], [REINES], checked) == {"ריינס": ("ריינס, יצחק יעקב", "similar name")}
+
+
+def test_updates_the_streets_file_and_keeps_the_checked_ones(tmp_path: Path) -> None:
+    shapes = tmp_path / "streets.geojson"
+    shapes.write_text(
+        json.dumps(
+            {
+                "type": "FeatureCollection",
+                "features": [
+                    {"type": "Feature", "properties": {"name": n}, "geometry": None}
+                    for n in ["יגאל", "ריינס"]
+                ],
+            }
+        )
+    )
+    guide = tmp_path / "street-guide.json"
+    guide.write_text(json.dumps({"entries": [REINES, YIGAL_ALLON, YIGAL_MOSSINSOHN]}))
+    out = tmp_path / "streets.json"
+    ids = {"register_name": None, "id_matched_by": "own"}
+    out.write_text(
+        json.dumps(
+            {
+                "streets": [
+                    {
+                        "street": "יגאל",
+                        "id": 100000,
+                        **ids,
+                        "guide_entry": "יגאל אלון",
+                        "guide_entry_matched_by": "checked",
+                    },
+                    {
+                        "street": "ריינס",
+                        "id": 100001,
+                        **ids,
+                        "guide_entry": None,
+                        "guide_entry_matched_by": "none",
+                    },
+                ]
+            }
+        )
+    )
+
+    write_matches(shapes, guide, out)
+
+    assert json.loads(out.read_text())["streets"] == [
+        {
+            "street": "יגאל",
+            "id": 100000,
+            **ids,
+            "guide_entry": "יגאל אלון",
+            "guide_entry_matched_by": "checked",
+        },
+        {
+            "street": "ריינס",
+            "id": 100001,
+            **ids,
+            "guide_entry": "ריינס, יצחק יעקב",
+            "guide_entry_matched_by": "similar name",
+        },
+    ]
+
+
+>>>>>>> origin/main
 def test_keeps_titles_when_a_name_is_only_a_title() -> None:
     # "אלוף" is a rank, and also the name of a street and an entry about it.
     assert matched(["אלוף"], [entry("אלוף")]) == {"אלוף": ("אלוף", "same name")}

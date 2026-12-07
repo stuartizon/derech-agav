@@ -13,6 +13,7 @@ def rows() -> list[dict]:
     return json.loads((PIPELINE / "processed/streets.json").read_text())["streets"]
 
 
+<<<<<<< HEAD
 def test_every_row_is_checked() -> None:
     to_check = [row["street"] for row in rows() if not row["checked"]]
 
@@ -22,6 +23,8 @@ def test_every_row_is_checked() -> None:
     )
 
 
+=======
+>>>>>>> origin/main
 def test_has_one_row_per_street_and_says_how_each_part_matched() -> None:
     streets = rows()
 
@@ -29,14 +32,24 @@ def test_has_one_row_per_street_and_says_how_each_part_matched() -> None:
     assert {row["id_matched_by"] for row in streets} <= {
         "same name",
         "similar name",
+<<<<<<< HEAD
         "own",
         "by hand",
+=======
+        "checked",
+        "own",
+>>>>>>> origin/main
     }
     assert {row["guide_entry_matched_by"] for row in streets} <= {
         "same name",
         "similar name",
+<<<<<<< HEAD
         "none",
         "by hand",
+=======
+        "checked",
+        "none",
+>>>>>>> origin/main
     }
 
 

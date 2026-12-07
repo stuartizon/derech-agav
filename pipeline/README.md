@@ -17,7 +17,11 @@ The pipeline works from three outside sources:
 `processed/` holds what our code makes from the sources, with fixes made by hand that later runs keep:
 
 - `street-guide.en.json`: the guide's English translation (see [Translating it](#translating-it)).
+<<<<<<< HEAD
 - `streets.json`: one row for each street, with its permanent ID (see [Street IDs](#street-ids)) and the guide entry that tells its story (see [Matching it to the streets](#matching-it-to-the-streets)), each with how it was matched. Building the street shapes adds rows for new streets, for a person to check (see [Checking new streets](#checking-new-streets)).
+=======
+- `streets.json`: one row for each street, with its permanent ID (see [Street IDs](#street-ids)) and the guide entry that tells its story (see [Matching it to the streets](#matching-it-to-the-streets)), each with how it was matched.
+>>>>>>> origin/main
 
 The map and the street shapes aren't committed. CI builds them from the pinned extract and uploads them to Cloudflare R2, and the app pins them (see [The map](#the-map)).
 
@@ -36,16 +40,23 @@ flowchart TD
     publish["Upload to R2"]
 
     r2osm("raw/osm/&lt;sha256&gt;.osm.pbf")
+<<<<<<< HEAD
     register("raw/street-register.json")
     guide("raw/street-guide.json")
+=======
+>>>>>>> origin/main
     streets("processed/streets.json")
     tiles("out/tel-aviv.pmtiles")
     shapes("out/streets.geojson")
     r2app("app/map/&lt;sha256&gt;.pmtiles<br>app/streets/&lt;sha256&gt;.geojson")
 
     r2osm --> buildMap & buildShapes
+<<<<<<< HEAD
     register & guide --> buildShapes
     buildShapes <--> streets
+=======
+    streets --> buildShapes
+>>>>>>> origin/main
     buildMap --> tiles
     buildShapes --> shapes
     tiles & shapes --> publish --> r2app
@@ -56,7 +67,11 @@ flowchart TD
     classDef temp fill:#F7EEDC,stroke:#1E2A3A,stroke-dasharray:4 3,color:#1E2A3A
     class buildMap,buildShapes,publish step
     class r2osm,r2app r2
+<<<<<<< HEAD
     class register,guide,streets repo
+=======
+    class streets repo
+>>>>>>> origin/main
     class tiles,shapes temp
 ```
 
@@ -99,21 +114,42 @@ flowchart TD
     translate["translate-street-guide"]
 
     register("raw/street-register.json")
+<<<<<<< HEAD
     guide("raw/street-guide.json")
     english("processed/street-guide.en.json")
 
     datagov --> fetchRegister --> register
     wikisource --> fetchGuide --> guide --> translate --> english
+=======
+    streets("processed/streets.json")
+    guide("raw/street-guide.json")
+    english("processed/street-guide.en.json")
+
+    datagov --> fetchRegister --> register --> assignIds --> streets
+    shapes --> assignIds
+    wikisource --> fetchGuide --> guide --> translate --> english
+    guide & appShapes --> match --> streets
+>>>>>>> origin/main
 
     classDef step fill:#E8E8E8,stroke:#6B6B6B,color:#1E2A3A
     classDef r2 fill:#F8BBD7,stroke:#E0408A,color:#1E2A3A
     classDef repo fill:#7FB8E6,stroke:#1D5FA8,color:#1E2A3A
     classDef temp fill:#F7EEDC,stroke:#1E2A3A,stroke-dasharray:4 3,color:#1E2A3A
+<<<<<<< HEAD
     class fetchRegister,fetchGuide,translate step
     class register,guide,english repo
 ```
 
 The app bundles the map, the street shapes, `processed/streets.json` and the translation when it's built. It doesn't read the street guide or the register.
+=======
+    class fetchRegister,assignIds,fetchGuide,translate,match step
+    class appShapes r2
+    class register,streets,guide,english repo
+    class shapes temp
+```
+
+The app bundles the map, the street shapes, `processed/streets.json` and the translation when it's built. It doesn't read the street guide or the register. The IDs in `processed/streets.json` go into the street shapes too, which carry each street's ID.
+>>>>>>> origin/main
 
 ## What runs in CI and what's run by hand
 
@@ -132,7 +168,12 @@ They're all in one Python project because they share code, and the street shapes
 
 A street with no row in `processed/streets.json`, because it's new in OpenStreetMap or was renamed there, gets one when the street shapes are built. Where its name is the same as a name in the register, or as an entry in the guide, that part says `"same name"`. Otherwise it says `"similar name"`, `"own"` for an ID of our own, or `"none"` for no story found. Each row also has `checked`, which is `true` only when both parts are `"same name"`, and `false` for a person to check. The street shapes checks fail while any street's row has `"checked": false`, and so does `./go check`, so nothing unchecked is published.
 
+<<<<<<< HEAD
 The refresh workflow's pull request brings in the new rows, and says how many need checking. On its branch, for each row with `"checked": false`, fix the `id` and `register_name` (see [Street IDs](#street-ids)) or the `guide_entry` (see [Matching it to the streets](#matching-it-to-the-streets)) if they're wrong, setting that part's `_matched_by` to `"by hand"`, and set `checked` to `true`. Pushing that runs CI on the pull request. If the street is new in the register too, run `./go fetch-street-register` on your own computer first.
+=======
+- **Refreshing OpenStreetMap.** The refresh workflow builds the map and street shapes from the new extract and says in its pull request whether their checks passed. A pull request opened by a workflow doesn't start CI, so this is its only check. If a new or renamed street has no row in `processed/streets.json`, the street shapes checks fail: check out the pull request's branch, run `./go download-osm`, `./go build-street-shapes` and `./go assign-street-ids`, check the new rows, and commit them there. Merging it runs **publish-map**. Then, in the pull request that pins the new map and street shapes in the app, run `./go match-streets` too, since new or renamed streets have no story until you do. Nothing checks this yet.
+- **A new copy of the guide** needs `./go translate-street-guide` and `./go match-streets` run again. The translation only redoes the entries that changed.
+>>>>>>> origin/main
 
 Rows are never changed or removed once they're there, so a street keeps its ID and story when the guide or the register changes. A new copy of the guide needs `./go translate-street-guide` run again, which only redoes the entries that changed, and the committed checks fail if a row's entry is no longer in the guide.
 
@@ -194,15 +235,29 @@ The app saves the streets you've walked by ID, so each street has an ID that nev
 ./go fetch-street-register  # rewrites pipeline/raw/street-register.json
 ```
 
+<<<<<<< HEAD
 `build-street-shapes` gives every street that has no row in `processed/streets.json` an ID, in a new row, keeping the rows already there. Each row is a `street` (the Hebrew name in OpenStreetMap), its `id`, the official name for its code in `register_name`, or `null`, and how it was matched in `id_matched_by`, followed by its story (see [Matching it to the streets](#matching-it-to-the-streets)). The ID is matched like this:
+=======
+`assign-street-ids` gives every street in `out/streets.geojson` that has no ID yet one, with a new row in `processed/streets.json`, keeping the rows already there. It's run by hand after `./go build-street-shapes` says a street has no ID:
+
+```sh
+./go assign-street-ids  # updates pipeline/processed/streets.json, and lists the new rows to check
+```
+
+Each row in `processed/streets.json` is a `street` (the Hebrew name in OpenStreetMap), its `id`, the official name for its code in `register_name`, or `null`, and how the ID was matched in `id_matched_by`, followed by its story (see [Matching it to the streets](#matching-it-to-the-streets)). A new row has no story until `./go match-streets` runs. The ID is matched like this:
+>>>>>>> origin/main
 
 1. `"same name"`: the street's name is an official or other name in the register.
 2. `"similar name"`: the names are the same once Hebrew points, punctuation, word order, titles like "הרב", and ו and י are set aside, and then street types like "סמטת" too, as long as only one code fits.
 3. `"own"`: anything else, like bridges, most squares and newly named streets, gets an ID of our own, from 100000 up, so it can't clash with a code.
 
+<<<<<<< HEAD
 A new row is checked automatically only when its ID and its story both matched by `"same name"` (see [Checking new streets](#checking-new-streets)). A row fixed by hand says `"by hand"`.
 
 Streets that share a code share the ID only if they touch, or nearly (within 100 m, since pieces of one street in OpenStreetMap often stop short of each other), so that they're really one street in pieces, like ז'בוטינסקי and שביל ז'בוטינסקי. Separate places with one name get their own IDs, since walking one shouldn't color in the other: the place with a street whose name is in the register keeps the code. To fix a row, change its `id` or `register_name` and set `id_matched_by` to `"by hand"`. Rows are never changed or removed once published, even if the street leaves OpenStreetMap, so an ID never changes meaning. A renamed street gets a new row, which usually finds the same code through the register's other names.
+=======
+Streets that share a code share the ID only if they touch, or nearly (within 100 m, since pieces of one street in OpenStreetMap often stop short of each other), so that they're really one street in pieces, like ז'בוטינסקי and שביל ז'בוטינסקי. Separate places with one name get their own IDs, since walking one shouldn't color in the other: the place with a street whose name is in the register keeps the code. Check the `"similar name"` and `"own"` rows by hand before they're published. To fix one, change its `id` or `register_name` and set `id_matched_by` to `"checked"`. Rows are never changed or removed once published, even if the street leaves OpenStreetMap, so an ID never changes meaning. A renamed street gets a new row, which usually finds the same code through the register's other names.
+>>>>>>> origin/main
 
 ## The street guide
 
@@ -239,13 +294,27 @@ Each English entry has the `letter` and Hebrew name (`he_name`) of the entry it 
 
 ### Matching it to the streets
 
+<<<<<<< HEAD
 When `build-street-shapes` adds a row for a new street, it also links the street to its entry in the guide, by comparing their Hebrew names, in the row's `guide_entry` and `guide_entry_matched_by`. The two sources write names differently: "שדרות רוטשילד" in OpenStreetMap is "רוטשילד, בנימין אדמונד דה, הברון" in the guide. So names are compared as sets of words, without Hebrew points, punctuation, street types like "שדרות" or "סמטת", or titles like "הרב" or "ד\"ר". A street matches an entry when:
+=======
+`match-streets` links each street in the street shapes to its entry in the guide, by comparing their Hebrew names, in the `guide_entry` and `guide_entry_matched_by` of its row in `processed/streets.json`. Every street needs a row already, from `./go assign-street-ids`. It matches the street shapes the app pins in `app/street-shapes.properties`, which `./go` downloads first, so the matches are for the streets the app knows. Run it by hand after a new guide or new street shapes, and commit the result:
+
+```sh
+./go match-streets  # updates pipeline/processed/streets.json, and lists what's left over
+```
+
+The two sources write names differently: "שדרות רוטשילד" in OpenStreetMap is "רוטשילד, בנימין אדמונד דה, הברון" in the guide. So names are compared as sets of words, without Hebrew points, punctuation, street types like "שדרות" or "סמטת", or titles like "הרב" or "ד\"ר". A street matches an entry when:
+>>>>>>> origin/main
 
 1. their words are the same (`"same name"`), or else
 2. only one entry is similar (`"similar name"`): spelled the same once ו and י are left out, or with the street's words among the entry's, as in "ריינס" and "ריינס, יצחק יעקב". The guide's other names for an entry count here too.
 
 A pointer leads to the entry it points to. An entry whose name another entry shares, like the two called "יעקב", is never matched automatically, since the name can't say which is meant.
 
+<<<<<<< HEAD
 A street with no entry says `"none"`. A new row with anything but `"same name"` is left with `"checked": false` for a person, or Claude, to check (see [Checking new streets](#checking-new-streets)). To fix one, set its `guide_entry` to the entry's Hebrew `name` exactly as `street-guide.json` has it, or `null` when the street has no entry, and set `guide_entry_matched_by` to `"by hand"`.
+=======
+Anything else is left with `"guide_entry_matched_by": "none"` for a person, or Claude, to check by hand. Set its `guide_entry` to the entry's Hebrew `name` exactly as `street-guide.json` has it, or leave it `null` when the street has no entry, and set `guide_entry_matched_by` to `"checked"`. A later run keeps checked rows as they are, so hand fixes stick, and works out every other row again. To overrule a wrong automatic match, check it in the same way.
+>>>>>>> origin/main
 
 Most streets with no entry are numbered streets, bridges, parks and squares, or were named after the guide was printed in 2005. Most entries with no street are for streets that have since been renamed or aren't walkable, and photo captions the parser took for entries.

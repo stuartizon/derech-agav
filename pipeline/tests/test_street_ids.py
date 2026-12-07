@@ -131,6 +131,39 @@ def test_a_new_street_in_another_place_does_not_take_an_existing_street_s_id() -
     }
 
 
+<<<<<<< HEAD
+=======
+def test_adds_rows_to_the_streets_file_keeping_their_stories(tmp_path: Path) -> None:
+    shapes = tmp_path / "streets.geojson"
+    features = [
+        {"type": "Feature", "properties": {"name": name}, "geometry": geometry.__geo_interface__}
+        for name, geometry in [("דיזנגוף", line(0)), ("בצלאל", line(0.01))]
+    ]
+    shapes.write_text(json.dumps({"type": "FeatureCollection", "features": features}))
+    register = tmp_path / "street-register.json"
+    register.write_text(json.dumps({"rows": REGISTER}))
+    out = tmp_path / "streets.json"
+    out.write_text(
+        '{"streets": [{"street": "דיזנגוף", "id": 404, "register_name": "דיזנגוף", '
+        '"id_matched_by": "same name", "guide_entry": "דיזנגוף, מאיר", '
+        '"guide_entry_matched_by": "same name"}]}'
+    )
+
+    write_ids(shapes, register, out)
+
+    # One row per line, sorted by street. A new street has no story until it's matched.
+    assert out.read_text() == (
+        '{\n  "streets": [\n'
+        '    {"street": "בצלאל", "id": 1020, "register_name": "בצלאל", '
+        '"id_matched_by": "same name", "guide_entry": null, "guide_entry_matched_by": "none"},\n'
+        '    {"street": "דיזנגוף", "id": 404, "register_name": "דיזנגוף", '
+        '"id_matched_by": "same name", "guide_entry": "דיזנגוף, מאיר", '
+        '"guide_entry_matched_by": "same name"}\n'
+        "  ]\n}\n"
+    )
+
+
+>>>>>>> origin/main
 def test_fetches_tel_aviv_s_rows_of_the_register(tmp_path: Path) -> None:
     urls = []
 
