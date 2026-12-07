@@ -22,7 +22,7 @@ CI publishes each build of the map and street shapes as a GitHub release, and th
 
 ## Consequences
 
-- Each build adds an extract to the bucket, unless it hasn't changed since the last one. Old extracts can be deleted if storage ever matters.
+- Each build adds an extract to the bucket, unless it hasn't changed since the last one.
 - Building from a pinned extract, rather than the latest one, becomes possible later, since extracts are kept.
 - Old files can be deleted from the bucket by hand if needed, as long as no pin points at them.
 - Publishing a map needs the R2 secrets, so it only works in this repo's CI, not from forks.
