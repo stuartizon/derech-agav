@@ -2,7 +2,7 @@ name: Pipeline
 
 # check: lint, type check and test the pipeline on a small fixture map, on every change.
 # publish-map: build the real map and street shapes from OpenStreetMap, check them and publish
-# them as a release, when either build changes on main, or when run by hand from the Actions
+# them to Cloudflare R2, when either build changes on main, or when run by hand from the Actions
 # tab on any branch.
 
 on:
@@ -44,10 +44,16 @@ jobs:
       group: publish-map
       cancel-in-progress: false
     permissions:
-      contents: write
+      contents: read
     env:
-      GH_TOKEN: ${{ github.token }}
-      GH_REPO: ${{ github.repository }}
+      AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+      AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+      AWS_DEFAULT_REGION: auto
+      # R2 rejects the checksums newer AWS CLIs send by default.
+      AWS_REQUEST_CHECKSUM_CALCULATION: when_required
+      AWS_RESPONSE_CHECKSUM_VALIDATION: when_required
+      R2_ENDPOINT: https://${{ vars.R2_ACCOUNT_ID }}.r2.cloudflarestorage.com
+      R2_PUBLIC_URL: ${{ vars.R2_PUBLIC_URL }}
     steps:
       - uses: actions/checkout@v7
         with:
@@ -78,34 +84,41 @@ jobs:
         if: steps.changed.outputs.map
         run: ./go build-street-shapes
 
-      - name: Publish the map and street shapes as a versioned release
+      - name: Publish the map and street shapes to R2
         if: steps.changed.outputs.map
         run: |
-          # Each build is its own release, so the app can pin one. GitHub releases are a
-          # stopgap until the map moves to R2. The street shapes are built from the
-          # same extract, so they match the map.
-          tag="map-$(date -u +%F)-$GITHUB_RUN_NUMBER"
-          file=pipeline/out/tel-aviv.pmtiles
+          # Each file is stored under its own SHA-256, so a key always holds the same bytes
+          # and the app can pin it. Files the app downloads go under app/, apart from the
+          # pipeline's own inputs and steps on the way.
+          upload() {
+            local file=$1 folder=$2 extension=$3 sha256 key
+            sha256=$(sha256sum "$file" | cut -d' ' -f1)
+            key="$folder/$sha256.$extension"
+            if ! aws s3api head-object --endpoint-url "$R2_ENDPOINT" --bucket derech-agav --key "$key" > /dev/null 2>&1; then
+              aws s3 cp --endpoint-url "$R2_ENDPOINT" --no-progress \
+                --cache-control "public, max-age=31536000, immutable" "$file" "s3://derech-agav/$key" >&2
+            fi
+            echo "url=$R2_PUBLIC_URL/$key"
+            echo "sha256=$sha256"
+          }
+          map=pipeline/out/tel-aviv.pmtiles
           streets=pipeline/out/streets.geojson
-          size=$(stat -c %s "$file")
-          streets_size=$(stat -c %s "$streets")
-          streets_count=$(jq '.features | length' "$streets")
+          map_pin=$(upload "$map" app/map pmtiles)
+          streets_pin=$(upload "$streets" app/streets geojson)
           {
-            echo "tel-aviv.pmtiles, $(numfmt --to=si --suffix=B "$size") ($size bytes), built from the latest Geofabrik Israel extract by run $GITHUB_RUN_ID on $GITHUB_REF_NAME."
+            echo "Built by run $GITHUB_RUN_ID on $GITHUB_REF_NAME from the latest Geofabrik Israel extract."
             echo
-            echo "To ship it, put these lines in app/map.properties:"
-            echo
-            echo '```'
-            echo "url=https://github.com/$GH_REPO/releases/download/$tag/tel-aviv.pmtiles"
-            echo "sha256=$(sha256sum "$file" | cut -d' ' -f1)"
-            echo '```'
-            echo
-            echo "streets.geojson, the shapes of $streets_count streets, $(numfmt --to=si --suffix=B "$streets_size") ($streets_size bytes), from the same extract. To ship it, put these lines in app/street-shapes.properties:"
+            echo "tel-aviv.pmtiles, $(numfmt --to=si --suffix=B "$(stat -c %s "$map")"). To ship it, put these lines in app/map.properties:"
             echo
             echo '```'
-            echo "url=https://github.com/$GH_REPO/releases/download/$tag/streets.geojson"
-            echo "sha256=$(sha256sum "$streets" | cut -d' ' -f1)"
+            echo "$map_pin"
             echo '```'
-          } > notes.md
-          gh release create "$tag" "$file" "$streets" --prerelease --target "$GITHUB_SHA" --title "Map $tag" --notes-file notes.md
-          cat notes.md >> "$GITHUB_STEP_SUMMARY"
+            echo
+            echo "streets.geojson, the shapes of $(jq '.features | length' "$streets") streets, $(numfmt --to=si --suffix=B "$(stat -c %s "$streets")"). To ship it, put these lines in app/street-shapes.properties:"
+            echo
+            echo '```'
+            echo "$streets_pin"
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+
+
