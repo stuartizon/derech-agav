@@ -14,8 +14,8 @@ A street in the street shapes gets a code when its name is:
 
 Anything else gets an ID of our own, from FIRST_OWN_ID up, so it can't clash with a code.
 
-Streets that share a code share the ID only if they touch, so that they're really one street
-in pieces, like ז'בוטינסקי and שביל ז'בוטינסקי. Walking one of two separate places with one
+Streets that share a code share the ID only if they touch, or nearly (within 100 m), so that
+they're really one street in pieces, like ז'בוטינסקי and שביל ז'בוטינסקי. Walking one of two separate places with one
 name shouldn't color in the other, so the others get IDs of their own.
 
 Rows already in the ID register are never changed or removed, so an ID never changes meaning.
@@ -34,8 +34,9 @@ from shapely.geometry.base import BaseGeometry
 # IDs of our own start here. The register's codes for Tel Aviv-Yafo are all below 10,000.
 FIRST_OWN_ID = 100_000
 
-# Streets this close, in degrees (about 2 m), touch.
-_TOUCHING = 0.00002
+# Streets this close, in degrees (about 100 m), touch. Pieces of one street in OpenStreetMap
+# often stop short of each other, at a junction, a square or a gap in the mapping.
+_TOUCHING = 0.001
 
 # Hebrew points and cantillation marks, as in "אַבּוּדַרהם".
 _POINTS = re.compile("[֑-ׇ]")
