@@ -9,13 +9,9 @@ from .build import build_streets
 def street_shapes_main() -> None:
     parser = argparse.ArgumentParser(description="Build Tel Aviv-Yafo's street shapes.")
     parser.add_argument("osm", type=Path, help="OpenStreetMap extract (.osm.pbf)")
-<<<<<<< HEAD
     parser.add_argument("register", type=Path, help="the street register, from data.gov.il")
     parser.add_argument("guide", type=Path, help="the parsed Hebrew street guide")
     parser.add_argument("streets", type=Path, help="the streets file to add new streets to")
-=======
-    parser.add_argument("ids", type=Path, help="the streets file, with each street's ID")
->>>>>>> origin/main
     parser.add_argument("out", type=Path, help="GeoJSON file to write")
     args = parser.parse_args()
     streets, new = build_streets(args.osm, args.register, args.guide, args.streets, args.out)

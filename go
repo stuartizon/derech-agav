@@ -27,23 +27,12 @@ usage() {
     echo "  fetch-street-register"
     echo "                       Fetch Tel Aviv's rows of the national street register from data.gov.il into"
     echo "                       pipeline/raw/street-register.json"
-<<<<<<< HEAD
-=======
-    echo "  assign-street-ids    Give the streets in pipeline/out/streets.geojson that have no ID yet one, in"
-    echo "                       pipeline/processed/streets.json, keeping the IDs already there"
-    echo "  validate-style       Check map-style/style.json against the MapLibre style spec (needs Node)"
->>>>>>> origin/main
     echo
     echo "Street guide, from Wikisource, in Docker:"
     echo "  fetch-street-guide   Fetch and parse the municipal street guide into pipeline/raw/street-guide.json, and check it"
     echo "  translate-street-guide [NAME...]"
     echo "                       Translate the guide's entries, or only the named ones, into pipeline/processed/street-guide.en.json"
     echo "                       with Claude (needs ANTHROPIC_API_KEY; costs money, and skips entries already translated)"
-<<<<<<< HEAD
-=======
-    echo "  match-streets        Match the guide's entries to the street shapes the app pins, in"
-    echo "                       pipeline/processed/streets.json, keeping the matches checked by hand"
->>>>>>> origin/main
     echo
     echo "App, with Gradle:"
     echo "  app-build            Build the debug APK"
@@ -143,27 +132,13 @@ case "$command" in
         ;;
     build-street-shapes)
         need_osm
-<<<<<<< HEAD
         pipeline uv run --locked build-street-shapes israel.osm.pbf raw/street-register.json raw/street-guide.json \
             processed/streets.json out/streets.geojson
-=======
-        pipeline uv run --locked build-street-shapes israel.osm.pbf processed/streets.json out/streets.geojson
->>>>>>> origin/main
         pipeline uv run --locked pytest street_shapes_checks
         ;;
     fetch-street-register)
         pipeline uv run --locked fetch-street-register raw/street-register.json
         ;;
-<<<<<<< HEAD
-=======
-    assign-street-ids)
-        if [ ! -f pipeline/out/streets.geojson ]; then
-            echo "error: pipeline/out/streets.geojson not found. Run ./go build-street-shapes first." >&2
-            exit 1
-        fi
-        pipeline uv run --locked assign-street-ids out/streets.geojson raw/street-register.json processed/streets.json
-        ;;
->>>>>>> origin/main
     fetch-street-guide)
         pipeline uv run --locked fetch-street-guide raw/street-guide.json
         pipeline uv run --locked pytest street_guide_checks
@@ -171,13 +146,6 @@ case "$command" in
     translate-street-guide)
         pipeline uv run --locked translate-street-guide raw/street-guide.json processed/street-guide.en.json "$@"
         ;;
-<<<<<<< HEAD
-=======
-    match-streets)
-        download_pinned app/street-shapes.properties pipeline/out/pinned-streets.geojson
-        pipeline uv run --locked match-streets out/pinned-streets.geojson raw/street-guide.json processed/streets.json
-        ;;
->>>>>>> origin/main
     validate-style)
         npx --yes --package @maplibre/maplibre-gl-style-spec@26.5.1 gl-style-validate map-style/style.json
         ;;

@@ -17,8 +17,6 @@ import re
 import unicodedata
 from typing import NamedTuple
 
-from ..streets_file import read_rows, write_rows
-
 # Hebrew points and cantillation marks, as in "אַבּוּדַרהם".
 _POINTS = re.compile("[֑-ׇ]")
 # What separates words in a name, besides spaces. Quotes stay, inside a word, since they mark
@@ -156,36 +154,3 @@ def _match(street: str, names: list[_Name]) -> tuple[str | None, str]:
     if len(similar) == 1:
         return similar.pop(), "similar name"
     return None, "none"
-<<<<<<< HEAD
-=======
-
-
-def write_matches(shapes_path: Path, guide_path: Path, streets_path: Path) -> list[dict]:
-    """Match the streets in a street shapes file to the guide, in the streets file.
-
-    Rows checked by hand are kept. Every street needs a row, with its ID, already.
-    Returns the matches, as `match_streets` does.
-    """
-    features = json.loads(shapes_path.read_text())["features"]
-    streets = sorted(feature["properties"]["name"] for feature in features)
-    entries = json.loads(guide_path.read_text())["entries"]
-    rows = {row["street"]: row for row in read_rows(streets_path)}
-    missing = [street for street in streets if street not in rows]
-    if missing:
-        raise ValueError(f"These streets have no ID yet, so run assign-street-ids: {missing}")
-    checked = [
-        {
-            "street": row["street"],
-            "entry": row["guide_entry"],
-            "match": row["guide_entry_matched_by"],
-        }
-        for row in rows.values()
-    ]
-    matches = match_streets(streets, entries, checked)
-    for match in matches:
-        rows[match["street"]].update(
-            guide_entry=match["entry"], guide_entry_matched_by=match["match"]
-        )
-    write_rows(streets_path, list(rows.values()))
-    return matches
->>>>>>> origin/main

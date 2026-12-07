@@ -27,8 +27,6 @@ from collections.abc import Callable, Mapping
 
 from shapely.geometry.base import BaseGeometry
 
-from ..streets_file import read_rows, write_rows
-
 # IDs of our own start here. The register's codes for Tel Aviv-Yafo are all below 10,000.
 FIRST_OWN_ID = 100_000
 
@@ -197,46 +195,3 @@ def _places(names: list[str], streets: Mapping[str, BaseGeometry]) -> list[set[s
         merged = {name}.union(*touching)
         places = [place for place in places if place not in touching] + [merged]
     return places
-<<<<<<< HEAD
-=======
-
-
-def write_ids(shapes_path: Path, register_path: Path, streets_path: Path) -> list[dict]:
-    """Give the streets in a street shapes file IDs, in the streets file.
-
-    Rows already in the file are kept as they are. New rows have no story yet.
-    Returns the rows of the ID register, as `assign_ids` does.
-    """
-    features = json.loads(shapes_path.read_text())["features"]
-    streets = {f["properties"]["name"]: shape(f["geometry"]) for f in features}
-    register = json.loads(register_path.read_text())["rows"]
-    rows = {row["street"]: row for row in read_rows(streets_path)}
-    existing = [
-        {
-            "street": r["street"],
-            "id": r["id"],
-            "register": r["register_name"],
-            "match": r["id_matched_by"],
-        }
-        for r in rows.values()
-    ]
-    ids = assign_ids(streets, register, existing)
-    no_story = {"guide_entry": None, "guide_entry_matched_by": "none"}
-    write_rows(
-        streets_path,
-        [
-            {
-                "street": row["street"],
-                "id": row["id"],
-                "register_name": row["register"],
-                "id_matched_by": row["match"],
-                "guide_entry": rows.get(row["street"], no_story)["guide_entry"],
-                "guide_entry_matched_by": rows.get(row["street"], no_story)[
-                    "guide_entry_matched_by"
-                ],
-            }
-            for row in ids
-        ],
-    )
-    return ids
->>>>>>> origin/main
