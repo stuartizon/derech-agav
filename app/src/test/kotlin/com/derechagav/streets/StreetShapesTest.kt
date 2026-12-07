@@ -13,7 +13,7 @@ import org.robolectric.annotation.Config
 class StreetShapesTest {
 
     @Test
-    fun `reads each street's names, story and lines from GeoJSON`() {
+    fun `reads each street's ID, names, story and lines from GeoJSON`() {
         val streets = StreetShapes.fromGeoJson(
             """
             {"type":"FeatureCollection","features":[
@@ -25,6 +25,7 @@ class StreetShapesTest {
             """,
         )
 
+        assertEquals(listOf(404, 1063), streets.map { it.id })
         assertEquals(listOf("דיזנגוף", "1063"), streets.map { it.name })
         assertEquals("Dizengoff", streets[0].nameEn)
         assertNull(streets[1].nameEn)

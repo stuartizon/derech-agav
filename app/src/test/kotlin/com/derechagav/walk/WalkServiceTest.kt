@@ -22,6 +22,9 @@ import com.derechagav.stories.Playback
 import com.derechagav.stories.Stories
 import com.derechagav.streets.Fix
 import com.derechagav.streets.TestWalks
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -37,6 +40,7 @@ import org.robolectric.RuntimeEnvironment
 import org.robolectric.Shadows.shadowOf
 import org.robolectric.android.controller.ServiceController
 import org.robolectric.annotation.Config
+import java.io.File
 import java.time.Duration
 
 @RunWith(RobolectricTestRunner::class)
@@ -62,10 +66,18 @@ class WalkServiceTest {
         """{"entries": [{"he_name": "נורדאו, מקס, ד\"ר", "name": "Max Nordau", "text": "A Zionist leader."}]}""",
     )
 
+    /** Where the walk keeps its walked streets, in a file of the test's own. */
+    private val storeJob = Job()
+
     private val walk = Walk(
         playback = Playback(narrator),
         loadStreets = { TestWalks.streetsAroundFirstWalk() },
         loadStories = { stories },
+        walked = WalkedStreets(
+            File.createTempFile("walked-streets", ".json").also { it.delete() },
+            CoroutineScope(Dispatchers.IO + storeJob),
+        ),
+        scope = CoroutineScope(Dispatchers.IO + Job()),
     )
 
     /** The start of the first walk, along Nordau. */
@@ -81,6 +93,7 @@ class WalkServiceTest {
     @After
     fun tearDown() {
         if (::service.isInitialized) service.destroy()
+        storeJob.cancel()
     }
 
     private fun startWalk() {

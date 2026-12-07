@@ -5,7 +5,13 @@ import com.derechagav.stories.Playback
 import com.derechagav.stories.Stories
 import com.derechagav.streets.Fix
 import com.derechagav.streets.TestWalks
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.cancelAndJoin
+import kotlinx.coroutines.joinAll
 import kotlinx.coroutines.runBlocking
+import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
@@ -13,6 +19,7 @@ import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
+import java.io.File
 
 // Reading the street shapes needs Robolectric's org.json.
 @RunWith(RobolectricTestRunner::class)
@@ -47,12 +54,35 @@ class WalkTest {
     /** The time now, for a stand-in clock, in milliseconds. */
     private var now = 1_000_000L
 
-    private val walk = Walk(
+    /** The file the walked streets are kept in, which a reopened app reads again. */
+    private val walkedFile = File.createTempFile("walked-streets", ".json").also { it.delete() }
+
+    /** Where the walked streets file is read and written, until the app closes. */
+    private var storeJob = Job()
+
+    /** Saving each walked street, which the app finishes before it closes. */
+    private val saves = Job()
+
+    private fun newWalk() = Walk(
         playback = Playback(narrator),
         loadStreets = { TestWalks.streetsAroundFirstWalk() },
         loadStories = { stories },
+        walked = WalkedStreets(walkedFile, CoroutineScope(Dispatchers.IO + storeJob)),
+        scope = CoroutineScope(Dispatchers.IO + saves),
         clock = { now },
     )
+
+    private val walk = newWalk()
+
+    /** Closes the app once it has saved what it was saving, so another can read the same file. */
+    private fun closeApp() = runBlocking {
+        saves.children.toList().joinAll()
+        storeJob.cancelAndJoin()
+        storeJob = Job()
+    }
+
+    @After
+    fun closeStore() = storeJob.cancel()
 
     /** The first walk's fixes along Nordau, then down Dizengoff. */
     private val fixes = TestWalks.firstWalk()
@@ -311,5 +341,30 @@ class WalkTest {
         walk.end()
 
         assertEquals(setOf("שדרות נורדאו"), walk.visitedStreets)
+    }
+
+    @Test
+    fun `walked streets stay colored in after the app closes and opens again`() {
+        runBlocking { walk.start() }
+        fixes.take(60).forEach(walk::onFix)
+        closeApp()
+
+        val reopened = newWalk()
+        runBlocking { reopened.loadWalked() }
+
+        assertEquals(setOf("שדרות נורדאו"), reopened.visitedStreets)
+    }
+
+    @Test
+    fun `a chosen street stays colored in after the app closes and opens again`() {
+        runBlocking { walk.start() }
+        walkFixes(1000, 1000)
+        walk.choose(walk.choices.first { it.street.nameEn == "Ben Yehuda" })
+        closeApp()
+
+        val reopened = newWalk()
+        runBlocking { reopened.loadWalked() }
+
+        assertEquals(setOf("בן יהודה"), reopened.visitedStreets)
     }
 }
