@@ -36,21 +36,17 @@ flowchart TD
     buildShapes["build-street-shapes"]
     publish["Upload to R2"]
 
-    pin("raw/osm.properties")
     r2osm("raw/osm/&lt;sha256&gt;.osm.pbf")
     ids("processed/street-ids.json")
     tiles("out/tel-aviv.pmtiles")
     shapes("out/streets.geojson")
     r2app("app/map/&lt;sha256&gt;.pmtiles<br>app/streets/&lt;sha256&gt;.geojson")
-    app[["The app"]]
 
-    pin -. "pins" .-> r2osm
     r2osm --> buildMap & buildShapes
     ids --> buildShapes
     buildMap --> tiles
     buildShapes --> shapes
     tiles & shapes --> publish --> r2app
-    r2app -- "pinned by hand" --> app
 
     classDef step fill:#E8E8E8,stroke:#6B6B6B,color:#1E2A3A
     classDef r2 fill:#F8BBD7,stroke:#E0408A,color:#1E2A3A
@@ -58,7 +54,7 @@ flowchart TD
     classDef temp fill:#F7EEDC,stroke:#1E2A3A,stroke-dasharray:4 3,color:#1E2A3A
     class buildMap,buildShapes,publish step
     class r2osm,r2app r2
-    class pin,ids repo
+    class ids repo
     class tiles,shapes temp
 ```
 
