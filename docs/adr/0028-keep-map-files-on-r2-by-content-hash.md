@@ -11,7 +11,7 @@ CI publishes each build of the map and street shapes as a GitHub release, and th
 - The **publish-map** job uploads the map and the street shapes to one public Cloudflare R2 bucket, `derech-agav`, instead of making a release.
 - The bucket has three top-level folders, named like the pipeline's: `raw/` for inputs fetched from elsewhere, `processed/` for steps on the way, and `app/` for the files the app downloads. Only `app/` and `raw/` are used so far.
 - Each file is stored under its own SHA-256, such as `app/map/<sha256>.pmtiles` and `app/streets/<sha256>.geojson`. A key always holds the same bytes, so files are never overwritten, uploading the same file twice does nothing, and they can be cached forever.
-- The job also uploads the **OpenStreetMap extract** each build was made from, as `raw/osm/<sha256>.osm.pbf`, and the run's summary links it.
+- The job also uploads the **OpenStreetMap extract** each build was made from, as `raw/osm/<sha256>.osm.pbf`, straight after downloading it, so it's kept even if the build or its checks fail. The run's summary links it.
 - The app's pins stay as they are, a URL and a SHA-256, and the run's summary prints them ready to paste.
 - Files are served from the bucket's public `r2.dev` URL for now, which Cloudflare rate limits and means for testing. That's enough, since only builds download them. They move to a custom domain once there is one, which only changes the URLs.
 - CI uploads with the AWS CLI on the runner, using an R2 API token limited to the bucket, kept in the repo's Actions secrets.
