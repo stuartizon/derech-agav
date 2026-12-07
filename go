@@ -19,8 +19,10 @@ usage() {
     echo "  download-osm         Download the OpenStreetMap extract for Israel that pipeline/raw/osm.properties pins"
     echo "  download-latest-osm  Download today's OpenStreetMap extract for Israel from Geofabrik instead"
     echo "  build-map            Build pipeline/out/tel-aviv.pmtiles from that extract, and check it"
-    echo "  build-street-shapes  Build the street shapes, pipeline/out/streets.geojson, from that extract, adding rows"
-    echo "                       for new streets to pipeline/processed/streets.json, and check them"
+    echo "  build-street-shapes [--add-new-streets]"
+    echo "                       Build the street shapes, pipeline/out/streets.geojson, from that extract, and check"
+    echo "                       them; with --add-new-streets, first add rows for new streets to"
+    echo "                       pipeline/processed/streets.json, to check by hand"
     echo "  validate-style       Check map-style/style.json against the MapLibre style spec (needs Node)"
     echo
     echo "Street register, from data.gov.il, in Docker:"
@@ -133,7 +135,7 @@ case "$command" in
     build-street-shapes)
         need_osm
         pipeline uv run --locked build-street-shapes israel.osm.pbf raw/street-register.json raw/street-guide.json \
-            processed/streets.json out/streets.geojson
+            processed/streets.json out/streets.geojson "$@"
         pipeline uv run --locked pytest street_shapes_checks
         ;;
     fetch-street-register)

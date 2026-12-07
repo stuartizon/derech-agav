@@ -63,7 +63,7 @@ jobs:
         id: streets
         if: steps.pin.outputs.changed
         continue-on-error: true
-        run: ./go build-street-shapes
+        run: ./go build-street-shapes --add-new-streets
 
       - name: Open a pull request
         if: steps.pin.outputs.changed

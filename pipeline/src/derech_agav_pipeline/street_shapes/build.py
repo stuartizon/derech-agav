@@ -109,27 +109,41 @@ def read_streets(osm_path: Path, city: BaseGeometry) -> list[Street]:
 
 
 def build_streets(
-    osm_path: Path, register_path: Path, guide_path: Path, streets_path: Path, out_path: Path
+    osm_path: Path,
+    register_path: Path,
+    guide_path: Path,
+    streets_path: Path,
+    out_path: Path,
+    add_new_streets: bool = False,
 ) -> tuple[list[Street], list[dict]]:
     """Build the city's streets from an extract and write them as GeoJSON.
 
-    Each street gets its permanent ID from its row in the streets file. A new street gets a
-    new row there first, from the street register and the street guide, to check by hand.
-    Returns the streets and the new rows.
+    Each street gets its permanent ID from its row in the streets file. A street with no row
+    fails the build, unless `add_new_streets` is set: then it gets a new row there, from the
+    street register and the street guide, to check by hand. Returns the streets and the new
+    rows.
     """
     streets = read_streets(osm_path, read_city(osm_path))
-    register = json.loads(register_path.read_text())["rows"]
-    entries = json.loads(guide_path.read_text())["entries"]
     old = read_rows(streets_path)
-    rows = add_rows({street.name: street.geometry for street in streets}, register, entries, old)
-    write_rows(streets_path, rows)
+    known = {row["street"] for row in old}
+    missing = [street.name for street in streets if street.name not in known]
+    if missing and not add_new_streets:
+        raise ValueError(
+            f"These streets have no row in {streets_path}: {', '.join(missing)}. "
+            "Run ./go build-street-shapes --add-new-streets to add them, then check the rows."
+        )
+    rows = old
+    if missing:
+        register = json.loads(register_path.read_text())["rows"]
+        entries = json.loads(guide_path.read_text())["entries"]
+        rows = add_rows({s.name: s.geometry for s in streets}, register, entries, old)
+        write_rows(streets_path, rows)
 
     ids = {row["street"]: row["id"] for row in rows}
     out_path.parent.mkdir(parents=True, exist_ok=True)
     features = [_feature(street, ids[street.name]) for street in streets]
     collection = {"type": "FeatureCollection", "features": features}
     out_path.write_text(json.dumps(collection, ensure_ascii=False, separators=(",", ":")))
-    known = {row["street"] for row in old}
     return streets, [row for row in rows if row["street"] not in known]
 
 

@@ -11,10 +11,17 @@ def street_shapes_main() -> None:
     parser.add_argument("osm", type=Path, help="OpenStreetMap extract (.osm.pbf)")
     parser.add_argument("register", type=Path, help="the street register, from data.gov.il")
     parser.add_argument("guide", type=Path, help="the parsed Hebrew street guide")
-    parser.add_argument("streets", type=Path, help="the streets file to add new streets to")
+    parser.add_argument("streets", type=Path, help="the streets file, streets.json")
     parser.add_argument("out", type=Path, help="GeoJSON file to write")
+    parser.add_argument(
+        "--add-new-streets",
+        action="store_true",
+        help="add rows for streets that have none to the streets file, to check by hand",
+    )
     args = parser.parse_args()
-    streets, new = build_streets(args.osm, args.register, args.guide, args.streets, args.out)
+    streets, new = build_streets(
+        args.osm, args.register, args.guide, args.streets, args.out, args.add_new_streets
+    )
 
     for row in new:
         id_note = row["register_name"] or "an ID of our own"
