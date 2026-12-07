@@ -32,6 +32,7 @@ flowchart TD
     wikisource[("Street guide<br>on Wikisource")]
     datagov[("Street register<br>on data.gov.il")]
 
+    downloadOsm["download-osm"]
     buildMap["build-map"]
     buildShapes["build-street-shapes"]
     fetchRegister["fetch-street-register"]
@@ -40,6 +41,7 @@ flowchart TD
     translate["translate-street-guide"]
     match["match-streets"]
 
+    extract("israel.osm.pbf<br>not committed")
     register("raw/street-register.json")
     ids("processed/street-ids.json")
     guide("raw/street-guide.json")
@@ -48,7 +50,7 @@ flowchart TD
     release("Map release:<br>tel-aviv.pmtiles<br>streets.geojson")
     app[["The app"]]
 
-    osm --> buildMap & buildShapes
+    osm --> downloadOsm --> extract --> buildMap & buildShapes
     ids --> buildShapes
     buildMap & buildShapes --> release
     datagov --> fetchRegister --> register
@@ -63,7 +65,7 @@ flowchart TD
 
     classDef ci fill:#7FB8E6,stroke:#1D5FA8,color:#1E2A3A
     classDef hand fill:#F5C242,stroke:#B8860B,color:#1E2A3A
-    class buildMap,buildShapes ci
+    class downloadOsm,buildMap,buildShapes ci
     class fetchRegister,assignIds,fetchGuide,translate,match hand
 ```
 
