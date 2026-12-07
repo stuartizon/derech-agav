@@ -14,10 +14,10 @@ class StoriesTest {
 
     private val streets = """
         {"streets": [
-          {"street": "דיזנגוף", "entry": "דיזנגוף, מאיר", "entry_match": "checked"},
-          {"street": "כיכר דיזנגוף", "entry": "דיזנגוף, מאיר", "entry_match": "similar name"},
-          {"street": "לסל", "entry": "לסל, פרדיננד", "entry_match": "similar name"},
-          {"street": "1063", "entry": null, "entry_match": "checked"}
+          {"street": "דיזנגוף", "guide_entry": "דיזנגוף, מאיר", "guide_entry_matched_by": "checked"},
+          {"street": "כיכר דיזנגוף", "guide_entry": "דיזנגוף, מאיר", "guide_entry_matched_by": "similar name"},
+          {"street": "לסל", "guide_entry": "לסל, פרדיננד", "guide_entry_matched_by": "similar name"},
+          {"street": "1063", "guide_entry": null, "guide_entry_matched_by": "checked"}
         ]}
     """.trimIndent()
 

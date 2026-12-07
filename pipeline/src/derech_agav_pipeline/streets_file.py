@@ -1,9 +1,9 @@
 """The streets file, processed/streets.json: what we know about each street, by Hebrew name.
 
 Each row is a street in the street shapes, by its Hebrew name in OpenStreetMap, with its
-permanent `id`, the official `register` name for it and how it matched the street register
-(`register_match`), and the street guide `entry` that tells its story and how it matched the
-guide (`entry_match`).
+permanent `id`, the official `register_name` for that ID in the street register, and how the
+ID was matched (`id_matched_by`), then the `guide_entry` that tells its story, by its Hebrew
+heading in the street guide, and how that was matched (`guide_entry_matched_by`).
 
 Building the street shapes adds a row for each new street. It fills in what it's sure of,
 where the names are the same, and marks anything else "to check" for a person. Rows already
@@ -42,7 +42,7 @@ def add_rows(
     are the same, and "to check" otherwise.
     """
     existing = [
-        {"street": r["street"], "id": r["id"], "register": r["register"], "match": "checked"}
+        {"street": r["street"], "id": r["id"], "register": r["register_name"], "match": "checked"}
         for r in rows
     ]
     known = {row["street"] for row in rows}
@@ -52,10 +52,10 @@ def add_rows(
         {
             "street": row["street"],
             "id": row["id"],
-            "register": row["register"],
-            "register_match": _sure(row["match"]),
-            "entry": matches[row["street"]]["entry"],
-            "entry_match": _sure(matches[row["street"]]["match"]),
+            "register_name": row["register"],
+            "id_matched_by": _sure(row["match"]),
+            "guide_entry": matches[row["street"]]["entry"],
+            "guide_entry_matched_by": _sure(matches[row["street"]]["match"]),
         }
         for row in assign_ids(streets, register, existing)
         if row["street"] not in known

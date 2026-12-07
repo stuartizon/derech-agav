@@ -94,7 +94,7 @@ class AppScreensTest {
 
     /** The stories, from a small stand-in for the guide. */
     private val standInStories = Stories.fromJson(
-        streets = """{"streets": [{"street": "דיזנגוף", "entry": "דיזנגוף, מאיר", "entry_match": "checked"}]}""",
+        streets = """{"streets": [{"street": "דיזנגוף", "guide_entry": "דיזנגוף, מאיר", "guide_entry_matched_by": "checked"}]}""",
         guide = """{"entries": [{"he_name": "דיזנגוף, מאיר", "name": "Meir Dizengoff", "text": "The first mayor."}]}""",
     )
 

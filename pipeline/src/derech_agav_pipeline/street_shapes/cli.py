@@ -17,11 +17,11 @@ def street_shapes_main() -> None:
     streets, new = build_streets(args.osm, args.register, args.guide, args.streets, args.out)
 
     for row in new:
-        id_note = row["register"] or "an ID of our own"
-        entry_note = row["entry"] or "no story"
+        id_note = row["register_name"] or "an ID of our own"
+        entry_note = row["guide_entry"] or "no story"
         print(
-            f"New: {row['street']}: {row['id']}, {id_note} ({row['register_match']}); "
-            f"{entry_note} ({row['entry_match']})"
+            f"New: {row['street']}: {row['id']}, {id_note} ({row['id_matched_by']}); "
+            f"{entry_note} ({row['guide_entry_matched_by']})"
         )
     size = args.out.stat().st_size / 1e6
     print(f"Wrote {args.out}: {len(streets)} streets, {len(new)} new, {size:.1f} MB")

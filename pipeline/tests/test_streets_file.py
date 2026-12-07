@@ -26,16 +26,16 @@ ENTRIES = [entry("דיזנגוף"), entry("רוטשילד, בנימין אדמו
 DIZENGOFF = {
     "street": "דיזנגוף",
     "id": 404,
-    "register": "דיזנגוף",
-    "register_match": "checked",
-    "entry": "דיזנגוף",
-    "entry_match": "checked",
+    "register_name": "דיזנגוף",
+    "id_matched_by": "checked",
+    "guide_entry": "דיזנגוף",
+    "guide_entry_matched_by": "checked",
 }
 
 
 def test_keeps_the_rows_already_there() -> None:
     # Including the row for a street that's no longer in OpenStreetMap.
-    gone = {**DIZENGOFF, "street": "רחוב שנעלם", "id": FIRST_OWN_ID, "register": None}
+    gone = {**DIZENGOFF, "street": "רחוב שנעלם", "id": FIRST_OWN_ID, "register_name": None}
 
     rows = add_rows({"דיזנגוף": line(0)}, REGISTER, ENTRIES, [DIZENGOFF, gone])
 
@@ -49,10 +49,10 @@ def test_fills_in_a_new_street_whose_names_are_the_same() -> None:
         {
             "street": "דיזנגוף",
             "id": 404,
-            "register": "דיזנגוף",
-            "register_match": "same name",
-            "entry": "דיזנגוף",
-            "entry_match": "same name",
+            "register_name": "דיזנגוף",
+            "id_matched_by": "same name",
+            "guide_entry": "דיזנגוף",
+            "guide_entry_matched_by": "same name",
         }
     ]
 
@@ -66,36 +66,42 @@ def test_leaves_anything_less_sure_for_a_person_to_check() -> None:
         {
             "street": "גשר יהודית",
             "id": FIRST_OWN_ID,
-            "register": None,
-            "register_match": "to check",
-            "entry": None,
-            "entry_match": "to check",
+            "register_name": None,
+            "id_matched_by": "to check",
+            "guide_entry": None,
+            "guide_entry_matched_by": "to check",
         },
         DIZENGOFF,
         # Similar names: the code and the entry it proposes need checking.
         {
             "street": "רוטשילד",
             "id": 1103,
-            "register": "שדרות רוטשילד",
-            "register_match": "to check",
-            "entry": "רוטשילד, בנימין אדמונד דה, הברון",
-            "entry_match": "to check",
+            "register_name": "שדרות רוטשילד",
+            "id_matched_by": "to check",
+            "guide_entry": "רוטשילד, בנימין אדמונד דה, הברון",
+            "guide_entry_matched_by": "to check",
         },
     ]
 
 
 def test_writes_one_row_per_line_sorted_by_street(tmp_path: Path) -> None:
     path = tmp_path / "streets.json"
-    bezalel = {**DIZENGOFF, "street": "בצלאל", "id": 1020, "register": "בצלאל", "entry": None}
+    bezalel = {
+        **DIZENGOFF,
+        "street": "בצלאל",
+        "id": 1020,
+        "register_name": "בצלאל",
+        "guide_entry": None,
+    }
 
     write_rows(path, [DIZENGOFF, bezalel])
 
     assert path.read_text() == (
         '{\n  "streets": [\n'
-        '    {"street": "בצלאל", "id": 1020, "register": "בצלאל", "register_match": "checked", '
-        '"entry": null, "entry_match": "checked"},\n'
-        '    {"street": "דיזנגוף", "id": 404, "register": "דיזנגוף", "register_match": "checked", '
-        '"entry": "דיזנגוף", "entry_match": "checked"}\n'
+        '    {"street": "בצלאל", "id": 1020, "register_name": "בצלאל", "id_matched_by": "checked", '
+        '"guide_entry": null, "guide_entry_matched_by": "checked"},\n'
+        '    {"street": "דיזנגוף", "id": 404, "register_name": "דיזנגוף", '
+        '"id_matched_by": "checked", "guide_entry": "דיזנגוף", "guide_entry_matched_by": "checked"}\n'
         "  ]\n}\n"
     )
     assert read_rows(path) == [bezalel, DIZENGOFF]

@@ -32,8 +32,8 @@ class Stories(private val byStreet: Map<String, Story>) {
             }
             val rows = JSONObject(streets).getJSONArray("streets")
             val byStreet = (0 until rows.length()).map(rows::getJSONObject).mapNotNull { street ->
-                if (street.isNull("entry")) return@mapNotNull null
-                val story = stories[street.getString("entry")] ?: return@mapNotNull null
+                if (street.isNull("guide_entry")) return@mapNotNull null
+                val story = stories[street.getString("guide_entry")] ?: return@mapNotNull null
                 street.getString("street") to story
             }.toMap()
             return Stories(byStreet)
