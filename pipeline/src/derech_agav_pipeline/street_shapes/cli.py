@@ -22,6 +22,7 @@ def street_shapes_main() -> None:
         print(
             f"New: {row['street']}: {row['id']}, {id_note} ({row['id_matched_by']}); "
             f"{entry_note} ({row['guide_entry_matched_by']})"
+            + ("" if row["checked"] else ", to check")
         )
     size = args.out.stat().st_size / 1e6
     print(f"Wrote {args.out}: {len(streets)} streets, {len(new)} new, {size:.1f} MB")

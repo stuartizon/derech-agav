@@ -130,9 +130,9 @@ They're all in one Python project because they share code, and the street shapes
 
 ### Checking new streets
 
-A street with no row in `processed/streets.json`, because it's new in OpenStreetMap or was renamed there, gets one when the street shapes are built. Where its name is the same as a name in the register, or as an entry in the guide, that part is filled in as `"same name"`. Anything less sure is marked `"to check"`: a similar name, an ID of our own, or no story found. The street shapes checks fail while any street's row says `"to check"`, and so does `./go check`, so nothing unchecked is published.
+A street with no row in `processed/streets.json`, because it's new in OpenStreetMap or was renamed there, gets one when the street shapes are built. Where its name is the same as a name in the register, or as an entry in the guide, that part says `"same name"`. Otherwise it says `"similar name"`, `"own"` for an ID of our own, or `"none"` for no story found. Each row also has `checked`, which is `true` only when both parts are `"same name"`, and `false` for a person to check. The street shapes checks fail while any street's row has `"checked": false`, and so does `./go check`, so nothing unchecked is published.
 
-The refresh workflow's pull request brings in the new rows, and says how many need checking. On its branch, for each row with `"to check"`, fix the `id` and `register_name` (see [Street IDs](#street-ids)) or the `guide_entry` (see [Matching it to the streets](#matching-it-to-the-streets)) if they're wrong, and set `id_matched_by` and `guide_entry_matched_by` to `"checked"`. Pushing that runs CI on the pull request. If the street is new in the register too, run `./go fetch-street-register` on your own computer first.
+The refresh workflow's pull request brings in the new rows, and says how many need checking. On its branch, for each row with `"checked": false`, fix the `id` and `register_name` (see [Street IDs](#street-ids)) or the `guide_entry` (see [Matching it to the streets](#matching-it-to-the-streets)) if they're wrong, setting that part's `_matched_by` to `"by hand"`, and set `checked` to `true`. Pushing that runs CI on the pull request. If the street is new in the register too, run `./go fetch-street-register` on your own computer first.
 
 Rows are never changed or removed once they're there, so a street keeps its ID and story when the guide or the register changes. A new copy of the guide needs `./go translate-street-guide` run again, which only redoes the entries that changed, and the committed checks fail if a row's entry is no longer in the guide.
 
@@ -198,11 +198,11 @@ The app saves the streets you've walked by ID, so each street has an ID that nev
 
 1. `"same name"`: the street's name is an official or other name in the register.
 2. `"similar name"`: the names are the same once Hebrew points, punctuation, word order, titles like "הרב", and ו and י are set aside, and then street types like "סמטת" too, as long as only one code fits.
-3. Anything else, like bridges, most squares and newly named streets, gets an ID of our own, from 100000 up, so it can't clash with a code.
+3. `"own"`: anything else, like bridges, most squares and newly named streets, gets an ID of our own, from 100000 up, so it can't clash with a code.
 
-Only a `"same name"` match is taken as it is. A new row with anything else says `"to check"` (see [Checking new streets](#checking-new-streets)). Rows from before the build did this also say `"similar name"` or `"own"`, for an ID of our own, and were checked when they were added.
+A new row is checked automatically only when its ID and its story both matched by `"same name"` (see [Checking new streets](#checking-new-streets)). A row fixed by hand says `"by hand"`.
 
-Streets that share a code share the ID only if they touch, or nearly (within 100 m, since pieces of one street in OpenStreetMap often stop short of each other), so that they're really one street in pieces, like ז'בוטינסקי and שביל ז'בוטינסקי. Separate places with one name get their own IDs, since walking one shouldn't color in the other: the place with a street whose name is in the register keeps the code. To fix a row, change its `id` or `register_name` and set `id_matched_by` to `"checked"`. Rows are never changed or removed once published, even if the street leaves OpenStreetMap, so an ID never changes meaning. A renamed street gets a new row, which usually finds the same code through the register's other names.
+Streets that share a code share the ID only if they touch, or nearly (within 100 m, since pieces of one street in OpenStreetMap often stop short of each other), so that they're really one street in pieces, like ז'בוטינסקי and שביל ז'בוטינסקי. Separate places with one name get their own IDs, since walking one shouldn't color in the other: the place with a street whose name is in the register keeps the code. To fix a row, change its `id` or `register_name` and set `id_matched_by` to `"by hand"`. Rows are never changed or removed once published, even if the street leaves OpenStreetMap, so an ID never changes meaning. A renamed street gets a new row, which usually finds the same code through the register's other names.
 
 ## The street guide
 
@@ -246,6 +246,6 @@ When `build-street-shapes` adds a row for a new street, it also links the street
 
 A pointer leads to the entry it points to. An entry whose name another entry shares, like the two called "יעקב", is never matched automatically, since the name can't say which is meant.
 
-Only a `"same name"` match is taken as it is. A new row with a similar name, or no entry, says `"to check"`, for a person, or Claude, to check (see [Checking new streets](#checking-new-streets)). Set its `guide_entry` to the entry's Hebrew `name` exactly as `street-guide.json` has it, or `null` when the street has no entry, and set `guide_entry_matched_by` to `"checked"`. Rows from before the build did this also say `"similar name"` or `"none"`, and were checked when they were added. To overrule a wrong match, fix it and set it to `"checked"` in the same way.
+A street with no entry says `"none"`. A new row with anything but `"same name"` is left with `"checked": false` for a person, or Claude, to check (see [Checking new streets](#checking-new-streets)). To fix one, set its `guide_entry` to the entry's Hebrew `name` exactly as `street-guide.json` has it, or `null` when the street has no entry, and set `guide_entry_matched_by` to `"by hand"`.
 
 Most streets with no entry are numbered streets, bridges, parks and squares, or were named after the guide was printed in 2005. Most entries with no street are for streets that have since been renamed or aren't walkable, and photo captions the parser took for entries.

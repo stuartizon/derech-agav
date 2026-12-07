@@ -92,9 +92,9 @@ jobs:
             echo "- Map checks $(result "$MAP")"
             echo "- Street shapes checks $(result "$STREETS")"
             echo
-            to_check=$(jq '[.streets[] | select(.id_matched_by == "to check" or .guide_entry_matched_by == "to check")] | length' pipeline/processed/streets.json)
+            to_check=$(jq '[.streets[] | select(.checked | not)] | length' pipeline/processed/streets.json)
             if [ "$to_check" != 0 ]; then
-              echo "**$to_check new streets have rows to check** in \`pipeline/processed/streets.json\`: look for \`\"to check\"\`. For each, fix the \`id\` and \`register_name\` or the \`guide_entry\` if they're wrong, and set \`id_matched_by\` and \`guide_entry_matched_by\` to \`\"checked\"\`. Pushing to this branch runs CI, which fails until every row is checked."
+              echo "**$to_check new streets have rows to check** in \`pipeline/processed/streets.json\`: look for \`\"checked\": false\`. For each, fix the \`id\` and \`register_name\` or the \`guide_entry\` if they're wrong, setting that part's \`_matched_by\` to \`\"by hand\"\`, and set \`checked\` to \`true\`. Pushing to this branch runs CI, which fails until every row is checked."
               echo
             fi
             echo "After merging, pin the new map and street shapes in the app (see pipeline/README.md)."
