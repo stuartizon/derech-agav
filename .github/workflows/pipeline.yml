@@ -84,12 +84,11 @@ jobs:
         if: steps.changed.outputs.map
         run: ./go build-street-shapes
 
-      - name: Publish the extract, map and street shapes to R2
+      - name: Publish the map and street shapes to R2
         if: steps.changed.outputs.map
         run: |
           # Each file is stored under its own SHA-256, so a key always holds the same bytes
-          # and the app can pin it. The extract goes up too, so every map can be traced back
-          # to the OpenStreetMap data it was built from.
+          # and the app can pin it.
           upload() {
             local file=$1 folder=$2 extension=$3 sha256 key
             sha256=$(sha256sum "$file" | cut -d' ' -f1)
@@ -101,18 +100,12 @@ jobs:
             echo "url=$R2_PUBLIC_URL/$key"
             echo "sha256=$sha256"
           }
-          osm=pipeline/israel.osm.pbf
           map=pipeline/out/tel-aviv.pmtiles
           streets=pipeline/out/streets.geojson
-          osm_pin=$(upload "$osm" osm osm.pbf)
           map_pin=$(upload "$map" map pmtiles)
           streets_pin=$(upload "$streets" streets geojson)
           {
-            echo "Built by run $GITHUB_RUN_ID on $GITHUB_REF_NAME from this OpenStreetMap extract, $(numfmt --to=si --suffix=B "$(stat -c %s "$osm")"):"
-            echo
-            echo '```'
-            echo "$osm_pin"
-            echo '```'
+            echo "Built by run $GITHUB_RUN_ID on $GITHUB_REF_NAME from the latest Geofabrik Israel extract."
             echo
             echo "tel-aviv.pmtiles, $(numfmt --to=si --suffix=B "$(stat -c %s "$map")"). To ship it, put these lines in app/map.properties:"
             echo
