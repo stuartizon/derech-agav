@@ -32,10 +32,11 @@ Location-dependent behaviour, such as street detection and unlocking, should be 
 
 ## CI
 
-GitHub Actions runs two workflows, each only when its own files change, and a small third one to tidy up after pull requests. Both call the same `./go` commands you run locally.
+GitHub Actions runs two workflows, each only when its own files change, a monthly one to refresh the OpenStreetMap data, and a small one to tidy up after pull requests. They call the same `./go` commands you run locally.
 
 - **App** (`app/`, `schema/`, `map-style/`, and the stories in `pipeline/processed/`): builds the debug APK, runs Android lint and the unit tests. On `main` it also replaces the APK on the [Latest debug build](https://github.com/stuartizon/derech-agav/releases/tag/latest) pre-release. On a pull request it puts the APK on a `pr-<number>` pre-release and posts, then keeps updating, one comment on the pull request linking to it. The unit tests check each screen against its committed screenshot ([ADR 0022](docs/adr/0022-commit-screenshots-of-the-screens.md)). If a check fails, the run's `reports` artifact shows before, difference and after.
-- **Pipeline** (`pipeline/`, `schema/`, `map-style/`): the **check** job lints, type checks and tests the pipeline on a small hand-made map, and validates the map style. Then, on `main` when the map or street shapes build changed, or when run by hand from the Actions tab, the **publish-map** job builds the real Tel Aviv map and street shapes from OpenStreetMap, checks them and uploads them to Cloudflare R2 for the app to pin, with the OpenStreetMap extract they were built from (see [pipeline/README.md](pipeline/README.md#the-map)).
+- **Pipeline** (`pipeline/`, `schema/`, `map-style/`): the **check** job lints, type checks and tests the pipeline on a small hand-made map, and validates the map style. Then, on `main` when the map or street shapes build changed, or when run by hand from the Actions tab, the **publish-map** job builds the real Tel Aviv map and street shapes from the pinned OpenStreetMap extract, checks them and uploads them to Cloudflare R2 for the app to pin (see [pipeline/README.md](pipeline/README.md#the-map)).
+- **Refresh OpenStreetMap data** (on the first of each month, or by hand from the Actions tab): downloads today's OpenStreetMap extract, keeps it on R2, builds and checks the map and street shapes from it, and opens a pull request that pins it (see [pipeline/README.md](pipeline/README.md#the-openstreetmap-extract)).
 - **App pull request closed**: when a pull request closes or merges, deletes its `pr-<number>` pre-release and tag.
 
 ## Commit messages

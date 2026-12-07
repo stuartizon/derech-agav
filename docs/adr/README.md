@@ -32,3 +32,4 @@ One file per decision, numbered in sequence. See [0001](0001-record-architecture
 | [0026](0026-android-media-session-for-lock-screen-controls.md) | Android's own media session for lock screen and earbud controls |
 | [0027](0027-street-ids-from-the-national-street-register.md) | Take street IDs from the national street register |
 | [0028](0028-keep-map-files-on-r2-by-content-hash.md) | Keep map files and their OpenStreetMap extract on R2, by content hash |
+| [0029](0029-build-the-map-from-a-pinned-openstreetmap-extract.md) | Build the map from a pinned OpenStreetMap extract |
