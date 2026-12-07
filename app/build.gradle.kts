@@ -186,7 +186,7 @@ abstract class CopyStories : DefaultTask() {
 
 val copyStories = tasks.register<CopyStories>("copyStories") {
     sources.from(
-        file("../pipeline/processed/street-matches.json"),
+        file("../pipeline/processed/streets.json"),
         file("../pipeline/processed/street-guide.en.json"),
     )
     assetsDir = layout.buildDirectory.dir("generated/stories-assets")

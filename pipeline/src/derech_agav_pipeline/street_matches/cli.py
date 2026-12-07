@@ -14,7 +14,7 @@ def street_matches_main() -> None:
     )
     parser.add_argument("shapes", type=Path, help="the street shapes, streets.geojson")
     parser.add_argument("guide", type=Path, help="the parsed Hebrew guide")
-    parser.add_argument("out", type=Path, help="JSON file of matches to update")
+    parser.add_argument("out", type=Path, help="the streets file to update, streets.json")
     args = parser.parse_args()
     rows = write_matches(args.shapes, args.guide, args.out)
 

@@ -12,12 +12,12 @@ import org.robolectric.annotation.Config
 @Config(sdk = [34])
 class StoriesTest {
 
-    private val matches = """
+    private val streets = """
         {"streets": [
-          {"street": "דיזנגוף", "entry": "דיזנגוף, מאיר", "match": "checked"},
-          {"street": "כיכר דיזנגוף", "entry": "דיזנגוף, מאיר", "match": "similar name"},
-          {"street": "לסל", "entry": "לסל, פרדיננד", "match": "similar name"},
-          {"street": "1063", "entry": null, "match": "checked"}
+          {"street": "דיזנגוף", "guide_entry": "דיזנגוף, מאיר", "guide_entry_matched_by": "checked"},
+          {"street": "כיכר דיזנגוף", "guide_entry": "דיזנגוף, מאיר", "guide_entry_matched_by": "similar name"},
+          {"street": "לסל", "guide_entry": "לסל, פרדיננד", "guide_entry_matched_by": "similar name"},
+          {"street": "1063", "guide_entry": null, "guide_entry_matched_by": "checked"}
         ]}
     """.trimIndent()
 
@@ -30,7 +30,7 @@ class StoriesTest {
         ]}
     """.trimIndent()
 
-    private val stories = Stories.fromJson(matches = matches, guide = guide)
+    private val stories = Stories.fromJson(streets = streets, guide = guide)
 
     @Test
     fun `a street matched to a guide entry has that entry's English story`() {
@@ -50,13 +50,13 @@ class StoriesTest {
     }
 
     @Test
-    fun `a street that isn't in the matches has no story`() {
+    fun `a street that isn't in the streets file has no story`() {
         assertNull(stories.forStreet("רחוב שאינו קיים"))
     }
 
     @Test
     fun `an entry with no translation has no story`() {
-        val untranslated = Stories.fromJson(matches = matches, guide = """{"entries": []}""")
+        val untranslated = Stories.fromJson(streets = streets, guide = """{"entries": []}""")
 
         assertNull(untranslated.forStreet("דיזנגוף"))
     }

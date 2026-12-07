@@ -109,7 +109,7 @@ def test_drops_checked_rows_for_streets_that_are_gone() -> None:
     assert matched(["ריינס"], [REINES], checked) == {"ריינס": ("ריינס, יצחק יעקב", "similar name")}
 
 
-def test_writes_one_row_per_street_and_keeps_the_checked_ones(tmp_path: Path) -> None:
+def test_updates_the_streets_file_and_keeps_the_checked_ones(tmp_path: Path) -> None:
     shapes = tmp_path / "streets.geojson"
     shapes.write_text(
         json.dumps(
@@ -124,16 +124,48 @@ def test_writes_one_row_per_street_and_keeps_the_checked_ones(tmp_path: Path) ->
     )
     guide = tmp_path / "street-guide.json"
     guide.write_text(json.dumps({"entries": [REINES, YIGAL_ALLON, YIGAL_MOSSINSOHN]}))
-    out = tmp_path / "street-matches.json"
+    out = tmp_path / "streets.json"
+    ids = {"register_name": None, "id_matched_by": "own"}
     out.write_text(
-        json.dumps({"streets": [{"street": "יגאל", "entry": "יגאל אלון", "match": "checked"}]})
+        json.dumps(
+            {
+                "streets": [
+                    {
+                        "street": "יגאל",
+                        "id": 100000,
+                        **ids,
+                        "guide_entry": "יגאל אלון",
+                        "guide_entry_matched_by": "checked",
+                    },
+                    {
+                        "street": "ריינס",
+                        "id": 100001,
+                        **ids,
+                        "guide_entry": None,
+                        "guide_entry_matched_by": "none",
+                    },
+                ]
+            }
+        )
     )
 
     write_matches(shapes, guide, out)
 
     assert json.loads(out.read_text())["streets"] == [
-        {"street": "יגאל", "entry": "יגאל אלון", "match": "checked"},
-        {"street": "ריינס", "entry": "ריינס, יצחק יעקב", "match": "similar name"},
+        {
+            "street": "יגאל",
+            "id": 100000,
+            **ids,
+            "guide_entry": "יגאל אלון",
+            "guide_entry_matched_by": "checked",
+        },
+        {
+            "street": "ריינס",
+            "id": 100001,
+            **ids,
+            "guide_entry": "ריינס, יצחק יעקב",
+            "guide_entry_matched_by": "similar name",
+        },
     ]
 
 

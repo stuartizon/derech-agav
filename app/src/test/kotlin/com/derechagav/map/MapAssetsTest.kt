@@ -58,7 +58,7 @@ class MapAssetsTest {
     @Test
     fun `the stories are bundled`() {
         fun read(path: String) = assets.open(path).bufferedReader().readText()
-        val stories = Stories.fromJson(matches = read(MapAssets.STREET_MATCHES), guide = read(MapAssets.STORIES))
+        val stories = Stories.fromJson(streets = read(MapAssets.STREETS), guide = read(MapAssets.STORIES))
 
         assertEquals("Meir Dizengoff", stories.forStreet("דיזנגוף")?.person)
     }
