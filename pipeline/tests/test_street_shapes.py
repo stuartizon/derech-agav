@@ -116,6 +116,8 @@ def test_gives_each_street_the_id_in_its_row(fixture_extract: Path, tmp_path: Pa
         "id_matched_by": "by hand",
         "guide_entry": None,
         "guide_entry_matched_by": "none",
+        "name_en": "Bialik",
+        "name_en_from": "by hand",
         "checked": True,
     }
 
@@ -134,6 +136,8 @@ def test_gives_each_street_the_story_in_its_row(fixture_extract: Path, tmp_path:
         "id_matched_by": "by hand",
         "guide_entry": "ביאליק, חיים נחמן",
         "guide_entry_matched_by": "by hand",
+        "name_en": "Bialik",
+        "name_en_from": "by hand",
         "checked": True,
     }
     hahaskala = {**bialik, "street": "ההשכלה", "id": 1235, "guide_entry": None}
@@ -144,6 +148,31 @@ def test_gives_each_street_the_story_in_its_row(fixture_extract: Path, tmp_path:
     stories = {f["properties"]["name"]: f["properties"]["story"] for f in features}
     assert stories["ביאליק"] == "ביאליק, חיים נחמן"
     assert stories["ההשכלה"] is None
+
+
+def test_gives_each_street_the_english_name_in_its_row(
+    fixture_extract: Path, tmp_path: Path
+) -> None:
+    # OpenStreetMap has no English name for Bialik, and calls Dizengoff "Dizengoff Street".
+    bialik = {
+        "street": "ביאליק",
+        "id": 1234,
+        "register_name": None,
+        "id_matched_by": "by hand",
+        "guide_entry": None,
+        "guide_entry_matched_by": "none",
+        "name_en": "Bialik",
+        "name_en_from": "by hand",
+        "checked": True,
+    }
+    dizengoff = {**bialik, "street": "דיזנגוף", "id": 404, "name_en": "Dizengoff"}
+
+    _, out = build(fixture_extract, tmp_path, [bialik, dizengoff])
+
+    features = json.loads(out.read_text())["features"]
+    names_en = {f["properties"]["name"]: f["properties"]["name_en"] for f in features}
+    assert names_en["ביאליק"] == "Bialik"
+    assert names_en["דיזנגוף"] == "Dizengoff"
 
 
 def test_adds_rows_for_new_streets(fixture_extract: Path, tmp_path: Path) -> None:
@@ -158,6 +187,8 @@ def test_adds_rows_for_new_streets(fixture_extract: Path, tmp_path: Path) -> Non
         "id_matched_by": "same name",
         "guide_entry": "דיזנגוף, מאיר",
         "guide_entry_matched_by": "similar name",
+        "name_en": "Dizengoff Street",
+        "name_en_from": "OpenStreetMap",
         # Only the surname is in the street's name, so the entry needs checking.
         "checked": False,
     }
