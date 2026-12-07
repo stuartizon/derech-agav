@@ -14,10 +14,10 @@ It runs in Docker, so the only thing to install is [Docker](https://docs.docker.
 
 For anything else, `docker compose run --rm pipeline <command>` runs it in the image. They run in `pipeline/`, so paths are relative to it.
 
-The data the pipeline works from is committed in `sources/`, in two folders:
+The data the pipeline works from is committed in two folders:
 
-- `sources/raw/` holds copies of outside data, which only a fetch command writes: the national street register (`./go fetch-street-register`) and the parsed street guide (`./go fetch-street-guide`). Don't edit them by hand; fetch them again.
-- `sources/processed/` holds what our code makes from those, with fixes made by hand that later runs keep: the guide's English translation, the guide entry for each street, and the permanent street IDs.
+- `raw/` holds copies of outside data, which only a fetch command writes: the national street register (`./go fetch-street-register`) and the parsed street guide (`./go fetch-street-guide`). Don't edit them by hand; fetch them again.
+- `processed/` holds what our code makes from those, with fixes made by hand that later runs keep: the guide's English translation, the guide entry for each street, and the permanent street IDs.
 
 OpenStreetMap is raw data too, but it's large and changes daily, so it's downloaded when needed (`./go download-osm`) and not committed.
 
@@ -53,16 +53,16 @@ The file isn't committed. The **publish-map** job builds and checks it too, and 
 
 The app saves the streets you've walked by ID, so each street has an ID that never changes ([ADR 0016](../docs/adr/0016-publish-content-as-versioned-json.md), [ADR 0027](../docs/adr/0027-street-ids-from-the-national-street-register.md)). OpenStreetMap has no ID for a street, only for its ways, which are split and merged all the time. So a street's ID is its code in the national street register, which the Population and Immigration Authority publishes [on data.gov.il](https://data.gov.il/dataset/israel-streets-synom), with other names for each street, such as old spellings, and the number a street had before it was named.
 
-`fetch-street-register` saves Tel Aviv-Yafo's rows of the register to `sources/raw/street-register.json`, sorted by code. Each row is a `code`, the street's `official_code`, and a `name`: the row whose code is the official code has the official name, and the others are other names for it. The register changes when streets are named, so run this by hand now and then, and commit the result. data.gov.il turns away some cloud machines, so run it on your own computer:
+`fetch-street-register` saves Tel Aviv-Yafo's rows of the register to `raw/street-register.json`, sorted by code. Each row is a `code`, the street's `official_code`, and a `name`: the row whose code is the official code has the official name, and the others are other names for it. The register changes when streets are named, so run this by hand now and then, and commit the result. data.gov.il turns away some cloud machines, so run it on your own computer:
 
 ```sh
-./go fetch-street-register  # rewrites pipeline/sources/raw/street-register.json
+./go fetch-street-register  # rewrites pipeline/raw/street-register.json
 ```
 
-`assign-street-ids` gives every street in `out/streets.geojson` that has no ID yet one, in the committed ID register `sources/processed/street-ids.json`, keeping the rows already there. It's run by hand after `./go build-street-shapes` says a street has no ID:
+`assign-street-ids` gives every street in `out/streets.geojson` that has no ID yet one, in the committed ID register `processed/street-ids.json`, keeping the rows already there. It's run by hand after `./go build-street-shapes` says a street has no ID:
 
 ```sh
-./go assign-street-ids  # updates pipeline/sources/processed/street-ids.json, and lists the new rows to check
+./go assign-street-ids  # updates pipeline/processed/street-ids.json, and lists the new rows to check
 ```
 
 Each row is a `street` (the Hebrew name in OpenStreetMap), its `id`, the official name for its code in `register`, or `null`, and how it was matched in `match`:
@@ -75,10 +75,10 @@ Streets that share a code share the ID only if they touch, or nearly (within 100
 
 ## The street guide
 
-`fetch-street-guide` fetches the Tel Aviv-Yafo Municipality's street guide (*מדריך הרחובות*) from its Hebrew [Wikisource copy](https://he.wikisource.org/wiki/מדריך_רחובות_תל_אביב_יפו) and parses it into `sources/raw/street-guide.json`, the text the stories start from ([ADR 0018](../docs/adr/0018-content-sources-and-credits.md)). The guide is a 2005 book that rarely changes, so the parsed file is committed: later steps and reviews work from it, and CI doesn't need Wikisource. Run this by hand when you change the parser, or to take in Wikisource's edits, and commit the result:
+`fetch-street-guide` fetches the Tel Aviv-Yafo Municipality's street guide (*מדריך הרחובות*) from its Hebrew [Wikisource copy](https://he.wikisource.org/wiki/מדריך_רחובות_תל_אביב_יפו) and parses it into `raw/street-guide.json`, the text the stories start from ([ADR 0018](../docs/adr/0018-content-sources-and-credits.md)). The guide is a 2005 book that rarely changes, so the parsed file is committed: later steps and reviews work from it, and CI doesn't need Wikisource. Run this by hand when you change the parser, or to take in Wikisource's edits, and commit the result:
 
 ```sh
-./go fetch-street-guide  # rewrites pipeline/sources/raw/street-guide.json and checks it
+./go fetch-street-guide  # rewrites pipeline/raw/street-guide.json and checks it
 ```
 
 The guide has one Wikisource page per letter, and `src/derech_agav_pipeline/street_guide/fetch.py` asks the MediaWiki API for the latest revision of each in one request. Every entry records the `revision` it came from, so if a rebuild picks up an edit on Wikisource, the diff of `street-guide.json` shows it.
@@ -96,7 +96,7 @@ Letters נ to ת were pasted into Wikisource from the PDF without tidying, so th
 
 ### Translating it
 
-`translate-street-guide` translates the guide's entries into English with Claude, into `sources/processed/street-guide.en.json` ([ADR 0023](../docs/adr/0023-translate-the-street-guide-with-claude.md)). Each run costs money, so it's run by hand, not in CI, and the result is committed and reviewed in a pull request. It needs an Anthropic API key in `ANTHROPIC_API_KEY`:
+`translate-street-guide` translates the guide's entries into English with Claude, into `processed/street-guide.en.json` ([ADR 0023](../docs/adr/0023-translate-the-street-guide-with-claude.md)). Each run costs money, so it's run by hand, not in CI, and the result is committed and reviewed in a pull request. It needs an Anthropic API key in `ANTHROPIC_API_KEY`:
 
 ```sh
 export ANTHROPIC_API_KEY=...
@@ -108,10 +108,10 @@ Each English entry has the `letter` and Hebrew name (`he_name`) of the entry it 
 
 ### Matching it to the streets
 
-`match-streets` links each street in the street shapes to its entry in the guide, by comparing their Hebrew names, into `sources/processed/street-matches.json`. It matches the street shapes the app pins in `app/street-shapes.properties`, which `./go` downloads first, so the matches are for the streets the app knows. Run it by hand after a new guide or new street shapes, and commit the result:
+`match-streets` links each street in the street shapes to its entry in the guide, by comparing their Hebrew names, into `processed/street-matches.json`. It matches the street shapes the app pins in `app/street-shapes.properties`, which `./go` downloads first, so the matches are for the streets the app knows. Run it by hand after a new guide or new street shapes, and commit the result:
 
 ```sh
-./go match-streets  # updates pipeline/sources/processed/street-matches.json, and lists what's left over
+./go match-streets  # updates pipeline/processed/street-matches.json, and lists what's left over
 ```
 
 The two sources write names differently: "שדרות רוטשילד" in OpenStreetMap is "רוטשילד, בנימין אדמונד דה, הברון" in the guide. So names are compared as sets of words, without Hebrew points, punctuation, street types like "שדרות" or "סמטת", or titles like "הרב" or "ד\"ר". A street matches an entry when:

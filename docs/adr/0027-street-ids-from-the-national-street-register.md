@@ -8,8 +8,8 @@ The app saves the streets you've walked on the phone ([0010](0010-no-accounts-pr
 
 ## Decision
 
-- A street's ID is its **code (סמל רחוב) in the national street register**, which the Population and Immigration Authority publishes on data.gov.il for free public use, with other names for each street. Tel Aviv-Yafo's rows are fetched by hand into `pipeline/sources/raw/street-register.json` and committed.
-- The pipeline keeps a committed **ID register**, `pipeline/sources/processed/street-ids.json`, of OpenStreetMap street name to ID. Streets are matched to the register by Hebrew name, exactly or after setting aside spelling, punctuation, word order, titles and street types, and the leftovers are checked by hand.
+- A street's ID is its **code (סמל רחוב) in the national street register**, which the Population and Immigration Authority publishes on data.gov.il for free public use, with other names for each street. Tel Aviv-Yafo's rows are fetched by hand into `pipeline/raw/street-register.json` and committed.
+- The pipeline keeps a committed **ID register**, `pipeline/processed/street-ids.json`, of OpenStreetMap street name to ID. Streets are matched to the register by Hebrew name, exactly or after setting aside spelling, punctuation, word order, titles and street types, and the leftovers are checked by hand.
 - Streets the register doesn't have, such as bridges, squares and newly named streets, get **IDs of our own**, from 100000 up.
 - Streets that share a code share the ID only if they **touch**, or nearly: within 100 m, since pieces of one street in OpenStreetMap often stop short of each other at a junction. Separate places with one name get separate IDs, because walking one shouldn't color in the other.
 - Rows of the ID register are **never changed or removed** once published. Building the street shapes fails if a street has no ID.

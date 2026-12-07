@@ -4,7 +4,7 @@ from pathlib import Path
 import pytest
 
 # `./go fetch-street-guide` fetches and parses the real guide here, then runs these checks on it.
-BUILT_GUIDE = Path(__file__).parents[1] / "sources/raw/street-guide.json"
+BUILT_GUIDE = Path(__file__).parents[1] / "raw/street-guide.json"
 
 
 @pytest.fixture(scope="session")

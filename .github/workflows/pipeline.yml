@@ -59,7 +59,7 @@ jobs:
           if [ "$GITHUB_EVENT_NAME" = workflow_dispatch ] || ! git diff --quiet HEAD^ HEAD -- \
               pipeline/src/derech_agav_pipeline/map pipeline/map_checks \
               pipeline/src/derech_agav_pipeline/street_shapes pipeline/street_shapes_checks \
-              pipeline/src/derech_agav_pipeline/street_ids pipeline/sources/processed/street-ids.json \
+              pipeline/src/derech_agav_pipeline/street_ids pipeline/processed/street-ids.json \
               pipeline/Dockerfile pipeline/uv.lock docker-compose.yml; then
             echo "map=true" >> "$GITHUB_OUTPUT"
           else

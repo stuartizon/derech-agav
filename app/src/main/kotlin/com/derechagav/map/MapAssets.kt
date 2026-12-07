@@ -10,9 +10,9 @@ object MapAssets {
     /** The street shapes, for working out which street you're on. */
     const val STREET_SHAPES = "streets/streets.geojson"
 
-    /** Which street guide entry each street is named after, from pipeline/sources. */
+    /** Which street guide entry each street is named after, from pipeline/processed. */
     const val STREET_MATCHES = "stories/street-matches.json"
 
-    /** The street guide's entries in English, from pipeline/sources. */
+    /** The street guide's entries in English, from pipeline/processed. */
     const val STORIES = "stories/street-guide.en.json"
 }
