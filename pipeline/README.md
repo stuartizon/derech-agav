@@ -24,10 +24,7 @@ The map and the street shapes aren't committed. CI builds them from the pinned e
 
 ## How the steps fit together
 
-Each step is a `./go` command, apart from uploading to R2 and opening the pull request. Arrows join steps to the files they read and write. In the diagrams:
-
-- **Steps** are blue when they run in CI, and yellow when they're run by hand.
-- **Files** are pink when they're on Cloudflare R2, white when they're committed to the repo, and dashed when they're made during a run and not kept.
+Steps are grey, and each is a `./go` command, apart from uploading to R2 and opening the pull request. Arrows join steps to the files they read and write. Files are blue when they're committed to the repo, pink when they're on Cloudflare R2, and dashed when they're made during a run and not kept.
 
 ### Building the map and the street shapes
 
@@ -35,35 +32,34 @@ This runs in CI when the map or street shapes code, the street IDs or the pin ch
 
 ```mermaid
 flowchart TD
-    downloadOsm["download-osm"]
     buildMap["build-map"]
     buildShapes["build-street-shapes"]
     publish["Upload to R2"]
 
-    r2osm("raw/osm/&lt;sha256&gt;.osm.pbf")
     pin("raw/osm.properties")
+    r2osm("raw/osm/&lt;sha256&gt;.osm.pbf")
     ids("processed/street-ids.json")
-    extract("israel.osm.pbf")
     tiles("out/tel-aviv.pmtiles")
     shapes("out/streets.geojson")
     r2app("app/map/&lt;sha256&gt;.pmtiles<br>app/streets/&lt;sha256&gt;.geojson")
     app[["The app"]]
 
-    r2osm & pin --> downloadOsm --> extract --> buildMap & buildShapes
+    pin -. "pins" .-> r2osm
+    r2osm --> buildMap & buildShapes
     ids --> buildShapes
     buildMap --> tiles
     buildShapes --> shapes
     tiles & shapes --> publish --> r2app
     r2app -- "pinned by hand" --> app
 
-    classDef ci fill:#7FB8E6,stroke:#1D5FA8,color:#1E2A3A
+    classDef step fill:#E8E8E8,stroke:#6B6B6B,color:#1E2A3A
     classDef r2 fill:#F8BBD7,stroke:#E0408A,color:#1E2A3A
-    classDef repo fill:#FFFFFF,stroke:#1E2A3A,color:#1E2A3A
+    classDef repo fill:#7FB8E6,stroke:#1D5FA8,color:#1E2A3A
     classDef temp fill:#F7EEDC,stroke:#1E2A3A,stroke-dasharray:4 3,color:#1E2A3A
-    class downloadOsm,buildMap,buildShapes,publish ci
+    class buildMap,buildShapes,publish step
     class r2osm,r2app r2
     class pin,ids repo
-    class extract,tiles,shapes temp
+    class tiles,shapes temp
 ```
 
 ### Refreshing the OpenStreetMap data
@@ -79,22 +75,19 @@ flowchart TD
     check["build-map and<br>build-street-shapes,<br>to check them"]
     pr["Open a pull request"]
 
-    extract("israel.osm.pbf")
     r2osm("raw/osm/&lt;sha256&gt;.osm.pbf")
     pin("raw/osm.properties")
 
-    osm --> downloadLatest --> extract --> keep --> r2osm
-    extract --> check --> pr
-    keep --> pr -- "changes" --> pin
+    osm --> downloadLatest --> keep --> r2osm --> check --> pr
+    pr -- "changes" --> pin
 
-    classDef ci fill:#7FB8E6,stroke:#1D5FA8,color:#1E2A3A
+    classDef step fill:#E8E8E8,stroke:#6B6B6B,color:#1E2A3A
     classDef r2 fill:#F8BBD7,stroke:#E0408A,color:#1E2A3A
-    classDef repo fill:#FFFFFF,stroke:#1E2A3A,color:#1E2A3A
+    classDef repo fill:#7FB8E6,stroke:#1D5FA8,color:#1E2A3A
     classDef temp fill:#F7EEDC,stroke:#1E2A3A,stroke-dasharray:4 3,color:#1E2A3A
-    class downloadLatest,keep,check,pr ci
+    class downloadLatest,keep,check,pr step
     class r2osm r2
     class pin repo
-    class extract temp
 ```
 
 ### Street IDs and stories
@@ -127,11 +120,11 @@ flowchart TD
     guide & appShapes --> match --> matches
     english & matches --> app
 
-    classDef hand fill:#F5C242,stroke:#B8860B,color:#1E2A3A
+    classDef step fill:#E8E8E8,stroke:#6B6B6B,color:#1E2A3A
     classDef r2 fill:#F8BBD7,stroke:#E0408A,color:#1E2A3A
-    classDef repo fill:#FFFFFF,stroke:#1E2A3A,color:#1E2A3A
+    classDef repo fill:#7FB8E6,stroke:#1D5FA8,color:#1E2A3A
     classDef temp fill:#F7EEDC,stroke:#1E2A3A,stroke-dasharray:4 3,color:#1E2A3A
-    class fetchRegister,assignIds,fetchGuide,translate,match hand
+    class fetchRegister,assignIds,fetchGuide,translate,match step
     class appShapes r2
     class register,ids,guide,english,matches repo
     class shapes temp
