@@ -7,8 +7,8 @@ import org.json.JSONObject
 object StreetShapes {
 
     /**
-     * Each feature is one street, with `name`, an optional `name_en`, an optional `story` and a
-     * MultiLineString.
+     * Each feature is one street, with an `id`, `name`, an optional `name_en`, an optional `story`
+     * and a MultiLineString.
      */
     fun fromGeoJson(json: String): List<Street> {
         val features = JSONObject(json).getJSONArray("features")
@@ -21,6 +21,7 @@ object StreetShapes {
                 nameEn = properties.stringOrNull("name_en"),
                 lines = (0 until lines.length()).map { lines.getJSONArray(it).toLatLons() },
                 story = properties.stringOrNull("story"),
+                id = if (properties.isNull("id")) null else properties.getInt("id"),
             )
         }
     }

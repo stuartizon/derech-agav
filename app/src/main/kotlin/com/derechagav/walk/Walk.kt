@@ -12,6 +12,10 @@ import com.derechagav.stories.Stories
 import com.derechagav.streets.Fix
 import com.derechagav.streets.Street
 import com.derechagav.streets.StreetDetector
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.launch
+import java.time.Instant
+import java.time.ZoneId
 
 /**
  * A walk. While one is [inProgress], each street you walk onto plays its story through
@@ -26,13 +30,22 @@ import com.derechagav.streets.StreetDetector
  * The app's screens share the same one, to show what's playing and to start and end walks. It
  * loads the street shapes and the stories with [loadStreets] and [loadStories] the first time a
  * walk needs them, and tells the time with [clock], in milliseconds.
+ *
+ * Each street whose story starts is saved in [walked], in [scope], so it stays colored in once
+ * the app closes.
  */
 class Walk(
     val playback: Playback,
     private val loadStreets: suspend () -> List<Street>,
     private val loadStories: suspend () -> Stories,
+    private val walked: WalkedStreets,
+    private val scope: CoroutineScope,
     private val clock: () -> Long = System::currentTimeMillis,
 ) {
+    init {
+        playback.onStart = ::saveWalked
+    }
+
     /** Whether a walk is in progress. */
     var inProgress by mutableStateOf(false)
         private set
@@ -74,12 +87,35 @@ class Walk(
     private var detector: StreetDetector? = null
     private var street: Street? = null
 
+    /** The Hebrew names of the streets walked before the app opened, once [loadWalked] has read them. */
+    private var walkedBefore: Set<String> by mutableStateOf(emptySet())
+
     /**
-     * The streets whose stories have started on walks since the app opened, by Hebrew name.
-     * Playing a street's story counts as visiting it, so these are colored in on the map, the one
-     * you're on included. They aren't kept once the app closes yet.
+     * The streets you've walked, by Hebrew name: those whose stories have started on walks since
+     * the app opened, and those walked before it, once [loadWalked] has read them. Playing a
+     * street's story counts as walking it, so these are colored in on the map, the one you're on
+     * included.
      */
-    val visitedStreets: Set<String> get() = playback.started.toSet()
+    val visitedStreets: Set<String> get() = walkedBefore + playback.started
+
+    /**
+     * Reads the streets walked before the app opened, by ID, and finds their names in the street
+     * shapes, as the map colors streets in by name.
+     */
+    suspend fun loadWalked() {
+        val ids = walked.all().keys
+        if (ids.isEmpty()) return
+        walkedBefore = streets().filter { it.id in ids }.map { it.name }.toSet()
+    }
+
+    /** Saves the street named [streetName], whose story has just started, as walked today. */
+    private fun saveWalked(streetName: String) {
+        val id = streets?.firstOrNull { it.name == streetName }?.id ?: return
+        val today = Instant.ofEpochMilli(clock()).atZone(ZoneId.systemDefault()).toLocalDate()
+        scope.launch { walked.add(id, today) }
+    }
+
+    private suspend fun streets(): List<Street> = streets ?: loadStreets().also { streets = it }
 
     /**
      * Starts a walk, which is in progress at once. It listens for streets once the street shapes
@@ -91,7 +127,7 @@ class Walk(
         startedBefore = playback.started.size
         inProgress = true
         finding = true
-        val streets = streets ?: loadStreets().also { streets = it }
+        val streets = streets()
         if (stories == null) stories = loadStories()
         if (inProgress && detector == null) detector = StreetDetector(streets)
     }
