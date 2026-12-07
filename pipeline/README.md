@@ -22,6 +22,75 @@ The pipeline works from three outside sources:
 
 The map and the street shapes aren't committed. CI builds them from OpenStreetMap and publishes them as a release that the app pins (see [The map](#the-map)).
 
+## How the steps fit together
+
+Blue steps run in CI, and yellow steps are run by hand, with their output committed. Each step is a `./go` command.
+
+```mermaid
+flowchart TD
+    osm[("OpenStreetMap")]
+    wikisource[("Street guide<br>on Wikisource")]
+    datagov[("Street register<br>on data.gov.il")]
+
+    buildMap["build-map"]
+    buildShapes["build-street-shapes"]
+    fetchRegister["fetch-street-register"]
+    assignIds["assign-street-ids"]
+    fetchGuide["fetch-street-guide"]
+    translate["translate-street-guide"]
+    match["match-streets"]
+
+    register("raw/street-register.json")
+    ids("processed/street-ids.json")
+    guide("raw/street-guide.json")
+    english("processed/street-guide.en.json")
+    matches("processed/street-matches.json")
+    release("Map release:<br>tel-aviv.pmtiles<br>streets.geojson")
+    app[["The app"]]
+
+    osm --> buildMap & buildShapes
+    ids --> buildShapes
+    buildMap & buildShapes --> release
+    datagov --> fetchRegister --> register
+    buildShapes -. "streets with no ID" .-> assignIds
+    register --> assignIds --> ids
+    wikisource --> fetchGuide --> guide
+    guide --> translate --> english
+    release -- "pinned by hand" --> app
+    release -- "the pinned street shapes" --> match
+    guide --> match --> matches
+    english & matches --> app
+
+    classDef ci fill:#7FB8E6,stroke:#1D5FA8,color:#1E2A3A
+    classDef hand fill:#F5C242,stroke:#B8860B,color:#1E2A3A
+    class buildMap,buildShapes ci
+    class fetchRegister,assignIds,fetchGuide,translate,match hand
+```
+
+The app bundles the map, the street shapes, the matches and the translation when it's built. It doesn't read the street guide or the register.
+
+## What runs in CI and what's run by hand
+
+| Step | Runs | Why |
+| --- | --- | --- |
+| `check` | In CI on every pull request | Lints and tests the code on a small hand-made map, so it needs nothing from outside |
+| `download-osm`, `build-map`, `build-street-shapes` | In CI's **publish-map** job, after a merge to `main` that changes their code or `processed/street-ids.json`, or when started by hand from the Actions tab | OpenStreetMap changes every day and is too large to commit, so CI builds from the latest extract and publishes a release. The app only takes a new one when someone pins it in a pull request |
+| `fetch-street-guide` | By hand | The guide is a 2005 book that rarely changes, and its parsed text is reviewed in a pull request |
+| `fetch-street-register` | By hand, on your own computer | data.gov.il turns away some cloud machines. The register changes only when streets are named |
+| `translate-street-guide` | By hand | Each run costs money, and the translation is reviewed in a pull request |
+| `assign-street-ids` | By hand | IDs are permanent, so a person checks the new ones before they're published |
+| `match-streets` | By hand | A person checks the streets it couldn't match, and those fixes are kept |
+
+They're all in one Python project because they share code, and the street IDs and the matches both depend on the street shapes.
+
+### Keeping them in step
+
+The committed files are made from one build of the street shapes, but the street shapes are built again from a newer OpenStreetMap whenever **publish-map** runs. This is what keeps them in step:
+
+- **A new street in OpenStreetMap** has no row in `processed/street-ids.json`, so the street shapes checks fail and **publish-map** publishes nothing. To fix it, run `./go download-osm`, `./go build-street-shapes` and `./go assign-street-ids`, check the new rows, and merge them. That merge runs **publish-map** again.
+- **New street shapes pinned in the app** may have streets that `processed/street-matches.json` doesn't list, or renamed ones, since matches go by Hebrew name. Those streets have no story until you run `./go match-streets` and commit the result. Nothing checks this yet, so run it in the same pull request that pins the new street shapes.
+- **A new copy of the guide** needs `./go translate-street-guide` and `./go match-streets` run again. The translation only redoes the entries that changed.
+
 ## Running it
 
 It runs in Docker, so the only thing to install is [Docker](https://docs.docker.com/get-docker/). `Dockerfile` pins the Python environment: Python, [uv](https://docs.astral.sh/uv/) and the locked dependencies. Planetiler runs in its own container, from its official image pinned in `docker-compose.yml` at the root of the repo. Both mount the repo, and `./go` at the root of the repo wraps the commands. CI runs the same commands. From the root of the repo:
