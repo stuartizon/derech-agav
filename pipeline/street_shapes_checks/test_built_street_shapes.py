@@ -72,13 +72,9 @@ def test_leaves_out_ramps_and_car_park_entrances(features: list[dict]) -> None:
 def test_every_street_has_a_checked_row(features: list[dict]) -> None:
     rows = {row["street"]: row for row in read_rows(STREETS_FILE)}
     names = [f["properties"]["name"] for f in features]
-    matches = {
-        name: (rows[name]["id_matched_by"], rows[name]["guide_entry_matched_by"]) for name in names
-    }
-    to_check = [name for name in names if "to check" in matches[name]]
+    to_check = [name for name in names if not rows[name]["checked"]]
 
     assert to_check == [], (
-        "Check these streets' new rows in pipeline/processed/streets.json: fix the ID or the "
-        "guide entry if they're wrong, and set id_matched_by and guide_entry_matched_by "
-        'to "checked"'
+        "Check these streets' new rows in pipeline/processed/streets.json, fix the ID or the "
+        'guide entry if they\'re wrong (and say "by hand"), and set "checked" to true'
     )

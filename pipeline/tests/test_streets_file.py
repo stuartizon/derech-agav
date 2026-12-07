@@ -27,9 +27,10 @@ DIZENGOFF = {
     "street": "דיזנגוף",
     "id": 404,
     "register_name": "דיזנגוף",
-    "id_matched_by": "checked",
+    "id_matched_by": "same name",
     "guide_entry": "דיזנגוף",
-    "guide_entry_matched_by": "checked",
+    "guide_entry_matched_by": "by hand",
+    "checked": True,
 }
 
 
@@ -53,6 +54,7 @@ def test_fills_in_a_new_street_whose_names_are_the_same() -> None:
             "id_matched_by": "same name",
             "guide_entry": "דיזנגוף",
             "guide_entry_matched_by": "same name",
+            "checked": True,
         }
     ]
 
@@ -67,9 +69,10 @@ def test_leaves_anything_less_sure_for_a_person_to_check() -> None:
             "street": "גשר יהודית",
             "id": FIRST_OWN_ID,
             "register_name": None,
-            "id_matched_by": "to check",
+            "id_matched_by": "own",
             "guide_entry": None,
-            "guide_entry_matched_by": "to check",
+            "guide_entry_matched_by": "none",
+            "checked": False,
         },
         DIZENGOFF,
         # Similar names: the code and the entry it proposes need checking.
@@ -77,9 +80,10 @@ def test_leaves_anything_less_sure_for_a_person_to_check() -> None:
             "street": "רוטשילד",
             "id": 1103,
             "register_name": "שדרות רוטשילד",
-            "id_matched_by": "to check",
+            "id_matched_by": "similar name",
             "guide_entry": "רוטשילד, בנימין אדמונד דה, הברון",
-            "guide_entry_matched_by": "to check",
+            "guide_entry_matched_by": "similar name",
+            "checked": False,
         },
     ]
 
@@ -98,11 +102,12 @@ def test_writes_one_row_per_line_sorted_by_street(tmp_path: Path) -> None:
 
     assert path.read_text() == (
         '{\n  "streets": [\n'
-        '    {"street": "בצלאל", "id": 1020, "register_name": "בצלאל", "id_matched_by": "checked", '
-        '"guide_entry": null, "guide_entry_matched_by": "checked"},\n'
+        '    {"street": "בצלאל", "id": 1020, "register_name": "בצלאל", '
+        '"id_matched_by": "same name", "guide_entry": null, "guide_entry_matched_by": "by hand", '
+        '"checked": true},\n'
         '    {"street": "דיזנגוף", "id": 404, "register_name": "דיזנגוף", '
-        '"id_matched_by": "checked", "guide_entry": "דיזנגוף", '
-        '"guide_entry_matched_by": "checked"}\n'
+        '"id_matched_by": "same name", "guide_entry": "דיזנגוף", '
+        '"guide_entry_matched_by": "by hand", "checked": true}\n'
         "  ]\n}\n"
     )
     assert read_rows(path) == [bezalel, DIZENGOFF]

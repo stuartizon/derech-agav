@@ -110,9 +110,10 @@ def test_gives_each_street_the_id_in_its_row(fixture_extract: Path, tmp_path: Pa
         "street": "ביאליק",
         "id": 1234,
         "register_name": None,
-        "id_matched_by": "checked",
+        "id_matched_by": "by hand",
         "guide_entry": None,
-        "guide_entry_matched_by": "checked",
+        "guide_entry_matched_by": "none",
+        "checked": True,
     }
 
     _, out = build(fixture_extract, tmp_path, [bialik])
@@ -132,9 +133,10 @@ def test_adds_rows_for_new_streets(fixture_extract: Path, tmp_path: Path) -> Non
         "id": 404,
         "register_name": "דיזנגוף",
         "id_matched_by": "same name",
-        # Only the surname is in the street's name, so the entry needs checking.
         "guide_entry": "דיזנגוף, מאיר",
-        "guide_entry_matched_by": "to check",
+        "guide_entry_matched_by": "similar name",
+        # Only the surname is in the street's name, so the entry needs checking.
+        "checked": False,
     }
     features = json.loads(out.read_text())["features"]
     assert {f["properties"]["id"] for f in features} == {row["id"] for row in rows.values()}
