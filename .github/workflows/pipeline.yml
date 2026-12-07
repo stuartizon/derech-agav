@@ -126,3 +126,38 @@ jobs:
             echo "$streets_pin"
             echo '```'
           } >> "$GITHUB_STEP_SUMMARY"
+
+  # Temporary, removed before merging: copies the files the app pins today from their GitHub
+  # releases to R2, byte for byte, so the pins can move without changing the map.
+  copy-pins-to-r2:
+    name: Copy the pinned map and street shapes to R2
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    env:
+      AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+      AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+      AWS_DEFAULT_REGION: auto
+      AWS_REQUEST_CHECKSUM_CALCULATION: when_required
+      AWS_RESPONSE_CHECKSUM_VALIDATION: when_required
+      R2_ENDPOINT: https://${{ vars.R2_ACCOUNT_ID }}.r2.cloudflarestorage.com
+      R2_PUBLIC_URL: ${{ vars.R2_PUBLIC_URL }}
+    steps:
+      - uses: actions/checkout@v7
+      - name: Copy
+        run: |
+          copy() {
+            local pin=$1 folder=$2 extension=$3 url sha256
+            url=$(sed -n 's/^url=//p' "$pin")
+            sha256=$(sed -n 's/^sha256=//p' "$pin")
+            curl -fsSL --retry 5 -o file "$url"
+            echo "$sha256  file" | sha256sum --check --quiet
+            aws s3 cp --endpoint-url "$R2_ENDPOINT" --no-progress \
+              --cache-control "public, max-age=31536000, immutable" file "s3://derech-agav/$folder/$sha256.$extension"
+            curl -fsSL -o check "$R2_PUBLIC_URL/$folder/$sha256.$extension"
+            echo "$sha256  check" | sha256sum --check --quiet
+            echo "$pin: url=$R2_PUBLIC_URL/$folder/$sha256.$extension" >> "$GITHUB_STEP_SUMMARY"
+          }
+          copy app/map.properties map pmtiles
+          copy app/street-shapes.properties streets geojson
