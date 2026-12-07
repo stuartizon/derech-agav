@@ -27,20 +27,6 @@
         android:strokeLineCap="round"
         android:strokeLineJoin="round"
         android:strokeWidth="4.5" />
-    <!-- streets -->
-    <path
-        android:pathData=""
-        android:strokeColor="#FFFFFFFF"
-        android:strokeLineCap="round"
-        android:strokeLineJoin="round"
-        android:strokeWidth="5.0" />
-    <!-- streets -->
-    <path
-        android:pathData=""
-        android:strokeColor="#FFFFFFFF"
-        android:strokeLineCap="round"
-        android:strokeLineJoin="round"
-        android:strokeWidth="7.0" />
     <!-- walk -->
     <path
         android:pathData="M45.1 40.5L71.1 41.5L76.3 67.5 M71.1 41.5L74.7 41.7"
