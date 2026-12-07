@@ -64,7 +64,9 @@ def test_keeps_a_way_across_the_city_line_whole(streets: dict[str, Street]) -> N
     assert jabotinsky.geometry.bounds[2] == pytest.approx(34.805)
 
 
-def build(fixture_extract: Path, tmp_path: Path, rows: list[dict]) -> tuple[Path, Path]:
+def build(
+    fixture_extract: Path, tmp_path: Path, rows: list[dict], add_new_streets: bool = True
+) -> tuple[Path, Path]:
     """Build the fixture's street shapes with these rows, and return the two files."""
     register = tmp_path / "street-register.json"
     register.write_text(
@@ -79,7 +81,7 @@ def build(fixture_extract: Path, tmp_path: Path, rows: list[dict]) -> tuple[Path
     streets_file = tmp_path / "streets.json"
     write_rows(streets_file, rows)
     out = tmp_path / "streets.geojson"
-    build_streets(fixture_extract, register, guide, streets_file, out)
+    build_streets(fixture_extract, register, guide, streets_file, out, add_new_streets)
     return streets_file, out
 
 
@@ -140,3 +142,13 @@ def test_adds_rows_for_new_streets(fixture_extract: Path, tmp_path: Path) -> Non
     }
     features = json.loads(out.read_text())["features"]
     assert {f["properties"]["id"] for f in features} == {row["id"] for row in rows.values()}
+
+
+def test_only_reads_the_streets_file_unless_asked_to_add_new_streets(
+    fixture_extract: Path, tmp_path: Path
+) -> None:
+    with pytest.raises(ValueError, match="--add-new-streets") as error:
+        build(fixture_extract, tmp_path, [], add_new_streets=False)
+
+    assert "ההשכלה" in str(error.value)
+    assert read_rows(tmp_path / "streets.json") == []
