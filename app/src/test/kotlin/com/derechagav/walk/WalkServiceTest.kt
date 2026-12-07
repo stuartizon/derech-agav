@@ -16,6 +16,7 @@ import android.location.LocationManager.NETWORK_PROVIDER
 import android.os.Looper
 import android.os.SystemClock
 import com.derechagav.DerechAgavApplication
+import com.derechagav.R
 import com.derechagav.stories.Narrator
 import com.derechagav.stories.Playback
 import com.derechagav.stories.Stories
@@ -132,6 +133,15 @@ class WalkServiceTest {
         assertEquals("Starting your walk", shadowOf(notification).contentTitle)
         assertEquals("Cancel", notification.actions.single().title)
         assertTrue(walk.inProgress)
+    }
+
+    @Test
+    fun `the walk notification shows the app's dalet as its small icon`() {
+        startWalk()
+        assertEquals(R.drawable.ic_notification, shadowOf(service.get()).lastForegroundNotification.smallIcon.resId)
+
+        walkAlong(alongNordau)
+        assertEquals(R.drawable.ic_notification, notification().smallIcon.resId)
     }
 
     @Test
