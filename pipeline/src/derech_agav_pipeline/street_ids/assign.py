@@ -15,8 +15,8 @@ A street in the street shapes gets a code when its name is:
 Anything else gets an ID of our own, from FIRST_OWN_ID up, so it can't clash with a code.
 
 Streets that share a code share the ID only if they touch, or nearly (within 100 m), so that
-they're really one street in pieces, like ז'בוטינסקי and שביל ז'בוטינסקי. Walking one of two separate places with one
-name shouldn't color in the other, so the others get IDs of their own.
+they're really one street in pieces, like ז'בוטינסקי and שביל ז'בוטינסקי. Walking one of two
+separate places with one name shouldn't color in the other, so the others get IDs of their own.
 
 Rows already in the ID register are never changed or removed, so an ID never changes meaning.
 Rows can be fixed by hand before they're first published.
