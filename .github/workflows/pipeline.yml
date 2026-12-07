@@ -141,7 +141,7 @@ jobs:
     steps:
       - name: Move
         run: |
-          aws s3 mv --endpoint-url "$R2_ENDPOINT" --recursive s3://derech-agav/map/ s3://derech-agav/app/map/
-          aws s3 mv --endpoint-url "$R2_ENDPOINT" --recursive s3://derech-agav/streets/ s3://derech-agav/app/streets/
-          aws s3 mv --endpoint-url "$R2_ENDPOINT" --recursive s3://derech-agav/osm/ s3://derech-agav/raw/osm/
+          # Copying a file this big needs object tagging, which R2 lacks, and the extract
+          # isn't kept yet anyway, so delete it.
+          aws s3 rm --endpoint-url "$R2_ENDPOINT" --recursive s3://derech-agav/osm/
           aws s3 ls --endpoint-url "$R2_ENDPOINT" --recursive s3://derech-agav/
