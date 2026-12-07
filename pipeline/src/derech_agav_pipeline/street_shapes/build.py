@@ -118,7 +118,8 @@ def build_streets(
 ) -> tuple[list[Street], list[dict]]:
     """Build the city's streets from an extract and write them as GeoJSON.
 
-    Each street gets its permanent ID from its row in the streets file. A street with no row
+    Each street gets its permanent ID and its story's guide entry from its row in the streets
+    file. A street with no row
     fails the build, unless `add_new_streets` is set: then it gets a new row there, from the
     street register and the street guide, to check by hand. Returns the streets and the new
     rows.
@@ -139,9 +140,9 @@ def build_streets(
         rows = add_rows({s.name: s.geometry for s in streets}, register, entries, old)
         write_rows(streets_path, rows)
 
-    ids = {row["street"]: row["id"] for row in rows}
+    by_street = {row["street"]: row for row in rows}
     out_path.parent.mkdir(parents=True, exist_ok=True)
-    features = [_feature(street, ids[street.name]) for street in streets]
+    features = [_feature(street, by_street[street.name]) for street in streets]
     collection = {"type": "FeatureCollection", "features": features}
     out_path.write_text(json.dumps(collection, ensure_ascii=False, separators=(",", ":")))
     return streets, [row for row in rows if row["street"] not in known]
@@ -159,12 +160,15 @@ def _street(name: str, ways: list[tuple[int, str | None, LineString]]) -> Street
     )
 
 
-def _feature(street: Street, street_id: int) -> dict[str, object]:
+def _feature(street: Street, row: dict) -> dict[str, object]:
     geometry = shapely.transform(street.geometry, lambda xy: xy.round(_PRECISION))
     return {
         "type": "Feature",
         "properties": {
-            "id": street_id,
+            "id": row["id"],
+            # The key of the street guide entry that tells the street's story, if it has one.
+            # The app looks the story up in the translated guide by this key.
+            "story": row["guide_entry"],
             "name": street.name,
             "name_en": street.name_en,
             "osm_way_ids": street.osm_way_ids,
