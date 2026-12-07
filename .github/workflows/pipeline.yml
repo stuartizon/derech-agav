@@ -38,7 +38,7 @@ jobs:
   publish-map:
     name: Build and publish the Tel Aviv map and street shapes
     needs: check
-    if: github.event_name != 'pull_request'
+    if: github.event_name == 'push'
     runs-on: ubuntu-latest
     concurrency:
       group: publish-map
@@ -88,7 +88,8 @@ jobs:
         if: steps.changed.outputs.map
         run: |
           # Each file is stored under its own SHA-256, so a key always holds the same bytes
-          # and the app can pin it.
+          # and the app can pin it. Files the app downloads go under app/, apart from the
+          # pipeline's own inputs and steps on the way.
           upload() {
             local file=$1 folder=$2 extension=$3 sha256 key
             sha256=$(sha256sum "$file" | cut -d' ' -f1)
@@ -102,8 +103,8 @@ jobs:
           }
           map=pipeline/out/tel-aviv.pmtiles
           streets=pipeline/out/streets.geojson
-          map_pin=$(upload "$map" map pmtiles)
-          streets_pin=$(upload "$streets" streets geojson)
+          map_pin=$(upload "$map" app/map pmtiles)
+          streets_pin=$(upload "$streets" app/streets geojson)
           {
             echo "Built by run $GITHUB_RUN_ID on $GITHUB_REF_NAME from the latest Geofabrik Israel extract."
             echo
@@ -120,3 +121,27 @@ jobs:
             echo '```'
           } >> "$GITHUB_STEP_SUMMARY"
 
+
+  # Temporary, removed before merging: moves the files uploaded while testing this change
+  # into the bucket's folders.
+  move-to-folders:
+    name: Move test uploads into the bucket's folders
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    env:
+      AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+      AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+      AWS_DEFAULT_REGION: auto
+      AWS_REQUEST_CHECKSUM_CALCULATION: when_required
+      AWS_RESPONSE_CHECKSUM_VALIDATION: when_required
+      R2_ENDPOINT: https://${{ vars.R2_ACCOUNT_ID }}.r2.cloudflarestorage.com
+      R2_PUBLIC_URL: ${{ vars.R2_PUBLIC_URL }}
+    steps:
+      - name: Move
+        run: |
+          aws s3 mv --endpoint-url "$R2_ENDPOINT" --recursive s3://derech-agav/map/ s3://derech-agav/app/map/
+          aws s3 mv --endpoint-url "$R2_ENDPOINT" --recursive s3://derech-agav/streets/ s3://derech-agav/app/streets/
+          aws s3 mv --endpoint-url "$R2_ENDPOINT" --recursive s3://derech-agav/osm/ s3://derech-agav/raw/osm/
+          aws s3 ls --endpoint-url "$R2_ENDPOINT" --recursive s3://derech-agav/
