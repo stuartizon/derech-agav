@@ -24,7 +24,7 @@ The map and the street shapes aren't committed. CI builds them from OpenStreetMa
 
 ## How the steps fit together
 
-Blue steps run in CI, and yellow steps are run by hand, with their output committed. Each step is a `./go` command.
+Blue steps run in CI, and yellow steps are run by hand, with their output committed. Each step is a `./go` command, apart from publishing the release. Arrows join steps to the files they read and write.
 
 ```mermaid
 flowchart TD
@@ -35,6 +35,7 @@ flowchart TD
     downloadOsm["download-osm"]
     buildMap["build-map"]
     buildShapes["build-street-shapes"]
+    publish["Publish a release"]
     fetchRegister["fetch-street-register"]
     assignIds["assign-street-ids"]
     fetchGuide["fetch-street-guide"]
@@ -42,6 +43,8 @@ flowchart TD
     match["match-streets"]
 
     extract("israel.osm.pbf<br>not committed")
+    tiles("out/tel-aviv.pmtiles<br>not committed")
+    shapes("out/streets.geojson<br>not committed")
     register("raw/street-register.json")
     ids("processed/street-ids.json")
     guide("raw/street-guide.json")
@@ -52,9 +55,11 @@ flowchart TD
 
     osm --> downloadOsm --> extract --> buildMap & buildShapes
     ids --> buildShapes
-    buildMap & buildShapes --> release
+    buildMap --> tiles
+    buildShapes --> shapes
+    tiles & shapes --> publish --> release
     datagov --> fetchRegister --> register
-    buildShapes -. "streets with no ID" .-> assignIds
+    shapes -- "built on your computer" --> assignIds
     register --> assignIds --> ids
     wikisource --> fetchGuide --> guide
     guide --> translate --> english
@@ -65,7 +70,7 @@ flowchart TD
 
     classDef ci fill:#7FB8E6,stroke:#1D5FA8,color:#1E2A3A
     classDef hand fill:#F5C242,stroke:#B8860B,color:#1E2A3A
-    class downloadOsm,buildMap,buildShapes ci
+    class downloadOsm,buildMap,buildShapes,publish ci
     class fetchRegister,assignIds,fetchGuide,translate,match hand
 ```
 
