@@ -1,5 +1,8 @@
 package com.derechagav.screenshots
 
+import android.graphics.Bitmap
+import android.graphics.Canvas
+import android.graphics.drawable.AdaptiveIconDrawable
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.material3.Text
@@ -8,6 +11,8 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onRoot
+import androidx.test.core.app.ApplicationProvider
+import com.derechagav.R
 import com.derechagav.location.LocationPermission
 import com.derechagav.map.CentreOnMe
 import com.derechagav.map.MapScreen
@@ -237,6 +242,22 @@ class ScreenshotsTest {
         street = Street(name = name, nameEn = nameEn, lines = emptyList()),
         story = Story(entry = name, person = person, text = ""),
     )
+
+    @Test
+    fun appIcon() {
+        val icon = ApplicationProvider.getApplicationContext<android.content.Context>()
+            .getDrawable(R.mipmap.ic_launcher) as AdaptiveIconDrawable
+        captureDrawable(icon, "app-icon")
+        captureDrawable(icon.monochrome!!, "app-icon-themed")
+    }
+
+    /** Draws a drawable at 432 px, four times the launcher icon's 108 dp layer, mask and all. */
+    private fun captureDrawable(drawable: android.graphics.drawable.Drawable, name: String) {
+        val bitmap = Bitmap.createBitmap(432, 432, Bitmap.Config.ARGB_8888)
+        drawable.setBounds(0, 0, 432, 432)
+        drawable.draw(Canvas(bitmap))
+        bitmap.captureRoboImage("${roborazziSystemPropertyOutputDirectory()}/$name.png")
+    }
 
     private fun capture(name: String) {
         composeRule.onRoot().captureRoboImage("${roborazziSystemPropertyOutputDirectory()}/$name.png")
