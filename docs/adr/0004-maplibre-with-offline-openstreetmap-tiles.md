@@ -2,6 +2,8 @@
 
 Date: 2026-11-28
 
+The map file has since moved from GitHub releases to R2, as planned here: see [0028](0028-keep-map-files-on-r2-by-content-hash.md).
+
 ## Context
 
 The design calls for a bright, illustrated-map look inspired by Tel Aviv: sand, sea, white streets, light pink for streets you've walked, a pink "you are here" dot and tappable street labels. The map has to cover real geography, zoom and pan smoothly, and work without a connection. It covers Tel Aviv-Yafo only, so the map data should be small, probably tens of MB, though that needs measuring.
