@@ -24,17 +24,14 @@ The map and the street shapes aren't committed. CI builds them from the pinned e
 
 ## How the steps fit together
 
-Blue steps run in CI, and yellow steps are run by hand, with their output committed. Each step is a `./go` command, apart from the refresh workflow and the upload to R2. Arrows join steps to the files they read and write.
+Blue steps run in CI, and yellow steps are run by hand, with their output committed. Each step is a `./go` command, apart from uploading to R2 and opening the pull request. Arrows join steps to the files they read and write.
 
-### The map and the street shapes
+### Building the map and the street shapes
 
-CI builds these from the pinned extract, so the same commit always gives the same map and street shapes, and both come from the same OpenStreetMap data. New data only comes in through a pull request from the refresh workflow.
+This runs in CI when the map or street shapes code, the street IDs or the pin change. It builds from the pinned extract, so the same commit always gives the same map and street shapes, and both come from the same OpenStreetMap data.
 
 ```mermaid
 flowchart TD
-    osm[("OpenStreetMap")]
-
-    refresh["Refresh OpenStreetMap data<br>monthly or by hand"]
     downloadOsm["download-osm"]
     buildMap["build-map"]
     buildShapes["build-street-shapes"]
@@ -49,8 +46,6 @@ flowchart TD
     r2app("Cloudflare R2:<br>app/map and app/streets")
     app[["The app"]]
 
-    osm --> refresh --> r2osm
-    refresh -- "pull request" --> pin
     r2osm & pin --> downloadOsm --> extract --> buildMap & buildShapes
     ids --> buildShapes
     buildMap --> tiles
@@ -59,12 +54,37 @@ flowchart TD
     r2app -- "pinned by hand" --> app
 
     classDef ci fill:#7FB8E6,stroke:#1D5FA8,color:#1E2A3A
-    class refresh,downloadOsm,buildMap,buildShapes,publish ci
+    class downloadOsm,buildMap,buildShapes,publish ci
+```
+
+### Refreshing the OpenStreetMap data
+
+This runs in CI on the first of each month, or by hand. It's the only way new OpenStreetMap data comes in. It builds the map and street shapes from the new extract only to check them, and says in its pull request whether they passed. Merging that pull request changes the pin, which runs the build above.
+
+```mermaid
+flowchart TD
+    osm[("OpenStreetMap,<br>from Geofabrik")]
+
+    downloadLatest["download-latest-osm"]
+    keep["Upload to R2"]
+    check["build-map and<br>build-street-shapes,<br>to check them"]
+    pr["Open a pull request"]
+
+    extract("israel.osm.pbf<br>not committed")
+    r2osm("Cloudflare R2:<br>raw/osm")
+    pin("raw/osm.properties")
+
+    osm --> downloadLatest --> extract --> keep --> r2osm
+    extract --> check --> pr
+    keep --> pr -- "changes" --> pin
+
+    classDef ci fill:#7FB8E6,stroke:#1D5FA8,color:#1E2A3A
+    class downloadLatest,keep,check,pr ci
 ```
 
 ### Street IDs and stories
 
-These are made by hand and committed, and read the street shapes built above.
+These are run by hand and committed. Street IDs and matches read the street shapes, so they need catching up after a refresh (see [Keeping them in step](#keeping-them-in-step)).
 
 ```mermaid
 flowchart TD
