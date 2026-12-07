@@ -6,22 +6,32 @@ import com.derechagav.stories.TextToSpeechNarrator
 import com.derechagav.stories.loadStories
 import com.derechagav.streets.loadStreetShapes
 import com.derechagav.walk.Walk
+import com.derechagav.walk.WalkedStreets
+import androidx.datastore.dataStoreFile
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.SupervisorJob
 
 /** The app, which holds what lasts as long as its process, whether or not a screen is showing. */
 class DerechAgavApplication : Application() {
 
     private var currentWalk: Walk? = null
 
+    /** Work that lasts as long as the app, such as saving the streets you've walked. */
+    private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
+
     /**
      * The walk, shared by the app's screens and the walk service, so stories carry on with the
-     * screen off. It reads stories aloud with the phone's own text to speech. Tests can swap in
-     * one with stand-ins.
+     * screen off. It reads stories aloud with the phone's own text to speech, and keeps the
+     * streets you've walked in a file of the app's own. Tests can swap in one with stand-ins.
      */
     var walk: Walk
         get() = currentWalk ?: Walk(
             playback = Playback(TextToSpeechNarrator(this)),
             loadStreets = { loadStreetShapes(this) },
             loadStories = { loadStories(this) },
+            walked = WalkedStreets(dataStoreFile("walked-streets.json"), scope),
+            scope = scope,
         ).also { currentWalk = it }
         set(value) {
             currentWalk = value

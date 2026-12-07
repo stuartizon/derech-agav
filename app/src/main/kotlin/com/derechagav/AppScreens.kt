@@ -1,6 +1,7 @@
 package com.derechagav
 
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -27,7 +28,8 @@ import com.derechagav.walk.rememberWalk
  *
  * Start a walk on the map starts the walk service and opens the full player, and during a walk
  * each street's story plays as you walk onto it, with the phone locked too. Stories play only on
- * a walk. A street's story starting colors it in on the map.
+ * a walk. A street's story starting colors it in on the map, and it stays colored in after the
+ * app closes.
  *
  * Onboarding shows on every launch for now; remembering it has been seen comes later.
  */
@@ -44,6 +46,7 @@ fun AppScreens(
         if (showMap) {
             val location = rememberLocationPermission()
             val theWalk = walk()
+            LaunchedEffect(theWalk) { theWalk.loadWalked() }
             val playback = theWalk.playback
             val context = LocalContext.current
             val startWalk = rememberStartWalk()

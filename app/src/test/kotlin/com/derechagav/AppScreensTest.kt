@@ -42,7 +42,12 @@ import com.derechagav.streets.LatLon
 import com.derechagav.streets.Street
 import com.derechagav.walk.Walk
 import com.derechagav.walk.WalkService
+import com.derechagav.walk.WalkedStreets
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.runBlocking
+import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotSame
@@ -55,6 +60,8 @@ import org.robolectric.RobolectricTestRunner
 import org.robolectric.Shadows.shadowOf
 import org.robolectric.annotation.Config
 import org.robolectric.util.ReflectionHelpers
+import java.io.File
+import java.time.LocalDate
 
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [34])
@@ -86,6 +93,7 @@ class AppScreensTest {
         nameEn = "Dizengoff",
         lines = listOf(listOf(LatLon(32.0779, 34.7742), LatLon(32.0800, 34.7742))),
         story = "דיזנגוף, מאיר",
+        id = 404,
     )
     private val noStory = Street(
         name = "1063",
@@ -112,11 +120,23 @@ class AppScreensTest {
     /** The time now, for a stand-in clock, in milliseconds. */
     private var now = 1_000_000L
 
+    /** Where the walked streets are kept, in a file of the test's own. */
+    private val storeJob = Job()
+    private val walked = WalkedStreets(
+        File.createTempFile("walked-streets", ".json").also { it.delete() },
+        CoroutineScope(Dispatchers.IO + storeJob),
+    )
+
+    @After
+    fun closeStore() = storeJob.cancel()
+
     /** The walk, with the stand-ins. */
     private val walk = Walk(
         playback = Playback(standInNarrator),
         loadStreets = { listOf(dizengoff, noStory) },
         loadStories = { standInStories },
+        walked = walked,
+        scope = CoroutineScope(Dispatchers.IO + Job()),
         clock = { now },
     )
 
@@ -456,6 +476,16 @@ class AppScreensTest {
         startWalk()
 
         hearDizengoff()
+
+        assertEquals(setOf(dizengoff.name), mapVisited)
+    }
+
+    @Test
+    fun `streets walked before are colored in on the map when it opens`() {
+        runBlocking { walked.add(404, LocalDate.of(2026, 12, 7)) }
+
+        openMap()
+        composeRule.waitUntil { mapVisited.isNotEmpty() }
 
         assertEquals(setOf(dizengoff.name), mapVisited)
     }

@@ -74,6 +74,9 @@ class Playback(private val narrator: Narrator) {
     var started: List<String> by mutableStateOf(emptyList())
         private set
 
+    /** Called with the Hebrew name of each street as its story starts. */
+    var onStart: (streetName: String) -> Unit = {}
+
     private val played = mutableSetOf<String>()
     private var next: NowPlaying? = null
     private var position = 0
@@ -159,6 +162,7 @@ class Playback(private val narrator: Narrator) {
     private fun start(story: Story, street: String, streetName: String) {
         played += story.entry
         started = started + streetName
+        onStart(streetName)
         position = 0
         nowPlaying = NowPlaying(story, street, playing = true, progress = 0f, streetName = streetName)
         speak(story, street, from = 0)
