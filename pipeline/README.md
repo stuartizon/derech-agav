@@ -78,7 +78,7 @@ flowchart TD
     classDef repo fill:#7FB8E6,stroke:#1D5FA8,color:#1E2A3A
     class keep,buildMap,buildShapes step
     class r2osm r2
-    class register,guide,streets repo
+    class register,guide,streetIndex repo
 ```
 
 ### The street register and the street guide
