@@ -2,6 +2,107 @@
 
 The offline content pipeline, in Python ([ADR 0013](../docs/adr/0013-build-the-content-pipeline-in-python.md)). It runs in CI ([ADR 0019](../docs/adr/0019-build-and-publish-content-in-ci.md)), and can be run locally while developing.
 
+## Data sources
+
+The pipeline works from three outside sources:
+
+| Source | What it gives us | How it gets here | Kept in |
+| --- | --- | --- | --- |
+| [OpenStreetMap](https://www.openstreetmap.org), from the [Geofabrik extract for Israel](https://download.geofabrik.de/asia/israel-and-palestine.html) | The offline map, and the street shapes the app works out your street from | `./go download-osm`, in CI on every map build | Not committed, as it's large and changes daily. CI keeps each extract it builds from on Cloudflare R2 |
+| The Tel Aviv-Yafo Municipality's [street guide](https://he.wikisource.org/wiki/מדריך_רחובות_תל_אביב_יפו), on Hebrew Wikisource | The text the stories start from, one entry per street namesake | `./go fetch-street-guide`, by hand | `raw/street-guide.json`, parsed |
+| The national [street register](https://data.gov.il/he/datasets/population_authority/israel-streets-synom), on data.gov.il | Official street codes, which become the permanent street IDs | `./go fetch-street-register`, by hand on your own computer, since data.gov.il turns away some cloud machines | `raw/street-register.json` |
+
+`raw/` holds only copies of outside data, written by the fetch commands. Don't edit them by hand; fetch them again.
+
+`processed/` holds what our code makes from the sources, with fixes made by hand that later runs keep:
+
+- `street-guide.en.json`: the guide's English translation (see [Translating it](#translating-it)).
+- `street-matches.json`: the guide entry for each street (see [Matching it to the streets](#matching-it-to-the-streets)).
+- `street-ids.json`: the permanent ID of each street (see [Street IDs](#street-ids)).
+
+The map and the street shapes aren't committed. CI builds them from OpenStreetMap and uploads them to Cloudflare R2, with the extract they were built from, and the app pins them (see [The map](#the-map)).
+
+## How the steps fit together
+
+Blue steps run in CI, and yellow steps are run by hand, with their output committed. Each step is a `./go` command, apart from the uploads to R2. Arrows join steps to the files they read and write.
+
+```mermaid
+flowchart TD
+    osm[("OpenStreetMap")]
+    wikisource[("Street guide<br>on Wikisource")]
+    datagov[("Street register<br>on data.gov.il")]
+
+    downloadOsm["download-osm"]
+    buildMap["build-map"]
+    buildShapes["build-street-shapes"]
+    keepOsm["Upload to R2"]
+    publish["Upload to R2"]
+    fetchRegister["fetch-street-register"]
+    assignIds["assign-street-ids"]
+    fetchGuide["fetch-street-guide"]
+    translate["translate-street-guide"]
+    match["match-streets"]
+
+    extract("israel.osm.pbf<br>not committed")
+    tiles("out/tel-aviv.pmtiles<br>not committed")
+    shapes("out/streets.geojson<br>not committed")
+    register("raw/street-register.json")
+    ids("processed/street-ids.json")
+    guide("raw/street-guide.json")
+    english("processed/street-guide.en.json")
+    matches("processed/street-matches.json")
+    r2osm("Cloudflare R2:<br>raw/osm")
+    r2app("Cloudflare R2:<br>app/map and app/streets")
+    app[["The app"]]
+
+    osm --> downloadOsm --> extract --> buildMap & buildShapes
+    extract --> keepOsm --> r2osm
+    ids --> buildShapes
+    buildMap --> tiles
+    buildShapes --> shapes
+    tiles & shapes --> publish --> r2app
+    datagov --> fetchRegister --> register
+    shapes -- "built on your computer" --> assignIds
+    register --> assignIds --> ids
+    wikisource --> fetchGuide --> guide
+    guide --> translate --> english
+    r2app -- "pinned by hand" --> app
+    r2app -- "the pinned street shapes" --> match
+    guide --> match --> matches
+    english & matches --> app
+
+    classDef ci fill:#7FB8E6,stroke:#1D5FA8,color:#1E2A3A
+    classDef hand fill:#F5C242,stroke:#B8860B,color:#1E2A3A
+    class downloadOsm,keepOsm,buildMap,buildShapes,publish ci
+    class fetchRegister,assignIds,fetchGuide,translate,match hand
+```
+
+The app bundles the map, the street shapes, the matches and the translation when it's built. It doesn't read the street guide or the register.
+
+## What runs in CI and what's run by hand
+
+| Step | Runs | Why |
+| --- | --- | --- |
+| `check` | In CI on every pull request | Lints and tests the code on a small hand-made map, so it needs nothing from outside |
+| `download-osm`, `build-map`, `build-street-shapes` | In CI's **publish-map** job, after a merge to `main` that changes their code or `processed/street-ids.json`, or when started by hand from the Actions tab | OpenStreetMap changes every day and is too large to commit, so CI builds from the latest extract and uploads the results to R2, keeping the extract too. The app only takes new ones when someone pins them in a pull request |
+| `fetch-street-guide` | By hand | The guide is a 2005 book that rarely changes, and its parsed text is reviewed in a pull request |
+| `fetch-street-register` | By hand, on your own computer | data.gov.il turns away some cloud machines. The register changes only when streets are named |
+| `translate-street-guide` | By hand | Each run costs money, and the translation is reviewed in a pull request |
+| `assign-street-ids` | By hand | IDs are permanent, so a person checks the new ones before they're published |
+| `match-streets` | By hand | A person checks the streets it couldn't match, and those fixes are kept |
+
+They're all in one Python project because they share code, and the street IDs and the matches both depend on the street shapes.
+
+### Keeping them in step
+
+The committed files are made from one build of the street shapes, but the street shapes are built again from a newer OpenStreetMap whenever **publish-map** runs. This is what keeps them in step:
+
+- **A new street in OpenStreetMap** has no row in `processed/street-ids.json`, so the street shapes checks fail and **publish-map** publishes nothing. To fix it, run `./go download-osm`, `./go build-street-shapes` and `./go assign-street-ids`, check the new rows, and merge them. That merge runs **publish-map** again.
+- **New street shapes pinned in the app** may have streets that `processed/street-matches.json` doesn't list, or renamed ones, since matches go by Hebrew name. Those streets have no story until you run `./go match-streets` and commit the result. Nothing checks this yet, so run it in the same pull request that pins the new street shapes.
+- **A new copy of the guide** needs `./go translate-street-guide` and `./go match-streets` run again. The translation only redoes the entries that changed.
+
+## Running it
+
 It runs in Docker, so the only thing to install is [Docker](https://docs.docker.com/get-docker/). `Dockerfile` pins the Python environment: Python, [uv](https://docs.astral.sh/uv/) and the locked dependencies. Planetiler runs in its own container, from its official image pinned in `docker-compose.yml` at the root of the repo. Both mount the repo, and `./go` at the root of the repo wraps the commands. CI runs the same commands. From the root of the repo:
 
 ```sh
@@ -13,13 +114,6 @@ It runs in Docker, so the only thing to install is [Docker](https://docs.docker.
 `./go test` first builds a small test map from the hand-made extract in `tests/osm_fixture.py`, through the same four steps, and the tests check it. Running pytest on its own needs that map, so use `./go test`. Each command rebuilds the Python image first if its Dockerfile or dependencies changed.
 
 For anything else, `docker compose run --rm pipeline <command>` runs it in the image. They run in `pipeline/`, so paths are relative to it.
-
-The data the pipeline works from is committed in two folders:
-
-- `raw/` holds copies of outside data, which only a fetch command writes: the national street register (`./go fetch-street-register`) and the parsed street guide (`./go fetch-street-guide`). Don't edit them by hand; fetch them again.
-- `processed/` holds what our code makes from those, with fixes made by hand that later runs keep: the guide's English translation, the guide entry for each street, and the permanent street IDs.
-
-OpenStreetMap is raw data too, but it's large and changes daily, so it's downloaded when needed (`./go download-osm`) and not committed.
 
 ## The map
 
@@ -51,7 +145,7 @@ The file isn't committed. The **publish-map** job builds and checks it too, and 
 
 ## Street IDs
 
-The app saves the streets you've walked by ID, so each street has an ID that never changes ([ADR 0016](../docs/adr/0016-publish-content-as-versioned-json.md), [ADR 0027](../docs/adr/0027-street-ids-from-the-national-street-register.md)). OpenStreetMap has no ID for a street, only for its ways, which are split and merged all the time. So a street's ID is its code in the national street register, which the Population and Immigration Authority publishes [on data.gov.il](https://data.gov.il/dataset/israel-streets-synom), with other names for each street, such as old spellings, and the number a street had before it was named.
+The app saves the streets you've walked by ID, so each street has an ID that never changes ([ADR 0016](../docs/adr/0016-publish-content-as-versioned-json.md), [ADR 0027](../docs/adr/0027-street-ids-from-the-national-street-register.md)). OpenStreetMap has no ID for a street, only for its ways, which are split and merged all the time. So a street's ID is its code in the national street register, which the Population and Immigration Authority publishes [on data.gov.il](https://data.gov.il/he/datasets/population_authority/israel-streets-synom), with other names for each street, such as old spellings, and the number a street had before it was named.
 
 `fetch-street-register` saves Tel Aviv-Yafo's rows of the register to `raw/street-register.json`, sorted by code. Each row is a `code`, the street's `official_code`, and a `name`: the row whose code is the official code has the official name, and the others are other names for it. The register changes when streets are named, so run this by hand now and then, and commit the result. data.gov.il turns away some cloud machines, so run it on your own computer:
 
