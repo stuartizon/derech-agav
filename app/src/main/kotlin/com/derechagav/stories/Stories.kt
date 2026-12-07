@@ -20,8 +20,8 @@ class Stories(private val byStreet: Map<String, Story>) {
 
     companion object {
         /**
-         * Reads the streets' [matches] to guide entries (pipeline/sources/street-matches.json) and
-         * the [guide]'s English translation (pipeline/sources/street-guide.en.json).
+         * Reads the streets' [matches] to guide entries (pipeline/processed/street-matches.json) and
+         * the [guide]'s English translation (pipeline/processed/street-guide.en.json).
          */
         fun fromJson(matches: String, guide: String): Stories {
             val entries = JSONObject(guide).getJSONArray("entries")

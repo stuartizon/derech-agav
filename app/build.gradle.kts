@@ -166,7 +166,7 @@ val copyMapFont = tasks.register<CopyMapFont>("copyMapFont") {
 }
 
 /**
- * Copies the stories from pipeline/sources into assets at stories/: which guide entry each street
+ * Copies the stories from pipeline/processed into assets at stories/: which guide entry each street
  * is named after, and the guide's entries in English.
  */
 abstract class CopyStories : DefaultTask() {
@@ -186,8 +186,8 @@ abstract class CopyStories : DefaultTask() {
 
 val copyStories = tasks.register<CopyStories>("copyStories") {
     sources.from(
-        file("../pipeline/sources/street-matches.json"),
-        file("../pipeline/sources/street-guide.en.json"),
+        file("../pipeline/processed/street-matches.json"),
+        file("../pipeline/processed/street-guide.en.json"),
     )
     assetsDir = layout.buildDirectory.dir("generated/stories-assets")
 }
