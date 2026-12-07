@@ -20,17 +20,18 @@ class Stories(private val byStreet: Map<String, Story>) {
 
     companion object {
         /**
-         * Reads the streets' [matches] to guide entries (pipeline/processed/street-matches.json) and
-         * the [guide]'s English translation (pipeline/processed/street-guide.en.json).
+         * Reads the guide entry each street is named after, from the [streets] file
+         * (pipeline/processed/streets.json), and the [guide]'s English translation
+         * (pipeline/processed/street-guide.en.json).
          */
-        fun fromJson(matches: String, guide: String): Stories {
+        fun fromJson(streets: String, guide: String): Stories {
             val entries = JSONObject(guide).getJSONArray("entries")
             val stories = (0 until entries.length()).map(entries::getJSONObject).associate { entry ->
                 val name = entry.getString("he_name")
                 name to Story(entry = name, person = entry.getString("name"), text = entry.getString("text"))
             }
-            val streets = JSONObject(matches).getJSONArray("streets")
-            val byStreet = (0 until streets.length()).map(streets::getJSONObject).mapNotNull { street ->
+            val rows = JSONObject(streets).getJSONArray("streets")
+            val byStreet = (0 until rows.length()).map(rows::getJSONObject).mapNotNull { street ->
                 if (street.isNull("entry")) return@mapNotNull null
                 val story = stories[street.getString("entry")] ?: return@mapNotNull null
                 street.getString("street") to story
@@ -43,5 +44,5 @@ class Stories(private val byStreet: Map<String, Story>) {
 /** Reads the bundled stories, in the background. */
 suspend fun loadStories(context: Context): Stories = withContext(Dispatchers.Default) {
     fun read(path: String) = context.assets.open(path).bufferedReader().use { it.readText() }
-    Stories.fromJson(matches = read(MapAssets.STREET_MATCHES), guide = read(MapAssets.STORIES))
+    Stories.fromJson(streets = read(MapAssets.STREETS), guide = read(MapAssets.STORIES))
 }

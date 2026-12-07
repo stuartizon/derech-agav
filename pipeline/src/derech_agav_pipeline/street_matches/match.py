@@ -20,6 +20,8 @@ import unicodedata
 from pathlib import Path
 from typing import NamedTuple
 
+from ..streets_file import read_rows, write_rows
+
 # Hebrew points and cantillation marks, as in "אַבּוּדַרהם".
 _POINTS = re.compile("[֑-ׇ]")
 # What separates words in a name, besides spaces. Quotes stay, inside a word, since they mark
@@ -163,16 +165,25 @@ def _match(street: str, names: list[_Name]) -> tuple[str | None, str]:
     return None, "none"
 
 
-def write_matches(shapes_path: Path, guide_path: Path, out_path: Path) -> list[dict]:
-    """Match the streets in a street shapes file to the guide, and write the matches.
+def write_matches(shapes_path: Path, guide_path: Path, streets_path: Path) -> list[dict]:
+    """Match the streets in a street shapes file to the guide, in the streets file.
 
-    Rows already in the file that were checked by hand are kept.
+    Rows checked by hand are kept. Every street needs a row, with its ID, already.
+    Returns the matches, as `match_streets` does.
     """
     features = json.loads(shapes_path.read_text())["features"]
     streets = sorted(feature["properties"]["name"] for feature in features)
     entries = json.loads(guide_path.read_text())["entries"]
-    checked = json.loads(out_path.read_text())["streets"] if out_path.exists() else []
-    rows = match_streets(streets, entries, checked)
-    lines = ",\n".join("    " + json.dumps(row, ensure_ascii=False) for row in rows)
-    out_path.write_text('{\n  "streets": [\n' + lines + "\n  ]\n}\n")
-    return rows
+    rows = {row["street"]: row for row in read_rows(streets_path)}
+    missing = [street for street in streets if street not in rows]
+    if missing:
+        raise ValueError(f"These streets have no ID yet, so run assign-street-ids: {missing}")
+    checked = [
+        {"street": row["street"], "entry": row["entry"], "match": row["entry_match"]}
+        for row in rows.values()
+    ]
+    matches = match_streets(streets, entries, checked)
+    for match in matches:
+        rows[match["street"]].update(entry=match["entry"], entry_match=match["match"])
+    write_rows(streets_path, list(rows.values()))
+    return matches

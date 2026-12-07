@@ -36,11 +36,11 @@ class WalkTest {
 
     /** Stories for the first two streets of the first walk, and the two at the corner where it waits. */
     private val stories = Stories.fromJson(
-        matches = """{"streets": [
-            {"street": "שדרות נורדאו", "entry": "נורדאו, מקס, ד\"ר", "match": "same name"},
-            {"street": "דיזנגוף", "entry": "דיזנגוף, מאיר", "match": "checked"},
-            {"street": "שדרות דוד בן גוריון", "entry": "בן גוריון, דוד", "match": "checked"},
-            {"street": "בן יהודה", "entry": "בן יהודה, אליעזר", "match": "checked"}
+        streets = """{"streets": [
+            {"street": "שדרות נורדאו", "entry": "נורדאו, מקס, ד\"ר", "entry_match": "same name"},
+            {"street": "דיזנגוף", "entry": "דיזנגוף, מאיר", "entry_match": "checked"},
+            {"street": "שדרות דוד בן גוריון", "entry": "בן גוריון, דוד", "entry_match": "checked"},
+            {"street": "בן יהודה", "entry": "בן יהודה, אליעזר", "entry_match": "checked"}
         ]}""",
         guide = """{"entries": [
             {"he_name": "נורדאו, מקס, ד\"ר", "name": "Max Nordau", "text": "A Zionist leader."},

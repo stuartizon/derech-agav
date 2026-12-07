@@ -11,7 +11,7 @@ object MapAssets {
     const val STREET_SHAPES = "streets/streets.geojson"
 
     /** Which street guide entry each street is named after, from pipeline/processed. */
-    const val STREET_MATCHES = "stories/street-matches.json"
+    const val STREETS = "stories/streets.json"
 
     /** The street guide's entries in English, from pipeline/processed. */
     const val STORIES = "stories/street-guide.en.json"

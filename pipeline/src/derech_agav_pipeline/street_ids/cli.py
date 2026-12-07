@@ -23,7 +23,7 @@ def assign_ids_main() -> None:
     parser = argparse.ArgumentParser(description="Give each street a permanent ID.")
     parser.add_argument("shapes", type=Path, help="the street shapes, streets.geojson")
     parser.add_argument("register", type=Path, help="the street register, from data.gov.il")
-    parser.add_argument("out", type=Path, help="the ID register to update")
+    parser.add_argument("out", type=Path, help="the streets file to update, streets.json")
     args = parser.parse_args()
     before = args.out.read_text() if args.out.exists() else ""
     rows = write_ids(args.shapes, args.register, args.out)
