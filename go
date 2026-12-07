@@ -19,23 +19,22 @@ usage() {
     echo "  download-osm         Download the OpenStreetMap extract for Israel that pipeline/raw/osm.properties pins"
     echo "  download-latest-osm  Download today's OpenStreetMap extract for Israel from Geofabrik instead"
     echo "  build-map            Build pipeline/out/tel-aviv.pmtiles from that extract, and check it"
-    echo "  build-street-shapes  Build the street shapes, pipeline/out/streets.geojson, from that extract, and check them"
+    echo "  build-street-shapes [--add-new-streets]"
+    echo "                       Build the street shapes, pipeline/out/streets.geojson, from that extract, and check"
+    echo "                       them; with --add-new-streets, first add rows for new streets to"
+    echo "                       pipeline/processed/streets.json, to check by hand"
+    echo "  validate-style       Check map-style/style.json against the MapLibre style spec (needs Node)"
     echo
-    echo "Street IDs, in Docker:"
+    echo "Street register, from data.gov.il, in Docker:"
     echo "  fetch-street-register"
     echo "                       Fetch Tel Aviv's rows of the national street register from data.gov.il into"
     echo "                       pipeline/raw/street-register.json"
-    echo "  assign-street-ids    Give the streets in pipeline/out/streets.geojson that have no ID yet one, in"
-    echo "                       pipeline/processed/streets.json, keeping the IDs already there"
-    echo "  validate-style       Check map-style/style.json against the MapLibre style spec (needs Node)"
     echo
     echo "Street guide, from Wikisource, in Docker:"
     echo "  fetch-street-guide   Fetch and parse the municipal street guide into pipeline/raw/street-guide.json, and check it"
     echo "  translate-street-guide [NAME...]"
     echo "                       Translate the guide's entries, or only the named ones, into pipeline/processed/street-guide.en.json"
     echo "                       with Claude (needs ANTHROPIC_API_KEY; costs money, and skips entries already translated)"
-    echo "  match-streets        Match the guide's entries to the street shapes the app pins, in"
-    echo "                       pipeline/processed/streets.json, keeping the matches checked by hand"
     echo
     echo "App, with Gradle:"
     echo "  app-build            Build the debug APK"
@@ -135,18 +134,12 @@ case "$command" in
         ;;
     build-street-shapes)
         need_osm
-        pipeline uv run --locked build-street-shapes israel.osm.pbf processed/streets.json out/streets.geojson
+        pipeline uv run --locked build-street-shapes israel.osm.pbf raw/street-register.json raw/street-guide.json \
+            processed/streets.json out/streets.geojson "$@"
         pipeline uv run --locked pytest street_shapes_checks
         ;;
     fetch-street-register)
         pipeline uv run --locked fetch-street-register raw/street-register.json
-        ;;
-    assign-street-ids)
-        if [ ! -f pipeline/out/streets.geojson ]; then
-            echo "error: pipeline/out/streets.geojson not found. Run ./go build-street-shapes first." >&2
-            exit 1
-        fi
-        pipeline uv run --locked assign-street-ids out/streets.geojson raw/street-register.json processed/streets.json
         ;;
     fetch-street-guide)
         pipeline uv run --locked fetch-street-guide raw/street-guide.json
@@ -154,10 +147,6 @@ case "$command" in
         ;;
     translate-street-guide)
         pipeline uv run --locked translate-street-guide raw/street-guide.json processed/street-guide.en.json "$@"
-        ;;
-    match-streets)
-        download_pinned app/street-shapes.properties pipeline/out/pinned-streets.geojson
-        pipeline uv run --locked match-streets out/pinned-streets.geojson raw/street-guide.json processed/streets.json
         ;;
     validate-style)
         npx --yes --package @maplibre/maplibre-gl-style-spec@26.5.1 gl-style-validate map-style/style.json

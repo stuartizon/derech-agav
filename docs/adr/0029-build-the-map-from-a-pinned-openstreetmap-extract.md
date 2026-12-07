@@ -19,7 +19,7 @@ This replaces the part of 0028 where **publish-map** uploads each extract it dow
 ## Consequences
 
 - The same commit always builds from the same data, so the map and street shapes it publishes come from one extract, and code changes can't bring in new streets.
-- New streets only arrive in a refresh pull request, so their street IDs can be assigned in that pull request, before it merges, from data that doesn't move. The street IDs and story matches are still caught up by hand.
+- New streets only arrive in a refresh pull request, so their street IDs and stories are assigned and checked in that pull request, before it merges, from data that doesn't move ([0027](0027-street-ids-from-the-national-street-register.md)).
 - Shipping new OpenStreetMap data to the app takes a refresh pull request and then a pull request that pins the new map and street shapes.
 - The refresh workflow needs **Allow GitHub Actions to create and approve pull requests** turned on in the repository's Actions settings.
 - Extracts that no pin points at can be deleted from R2.

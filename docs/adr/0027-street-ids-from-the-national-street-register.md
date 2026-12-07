@@ -9,10 +9,11 @@ The app saves the streets you've walked on the phone ([0010](0010-no-accounts-pr
 ## Decision
 
 - A street's ID is its **code (סמל רחוב) in the national street register**, which the Population and Immigration Authority publishes on data.gov.il for free public use, with other names for each street. Tel Aviv-Yafo's rows are fetched by hand into `pipeline/raw/street-register.json` and committed.
-- The pipeline keeps each street's ID in the committed **streets file**, `pipeline/processed/streets.json`: one row per OpenStreetMap street name, with its ID and how it matched the register, next to the street guide entry that tells its story. One row per street keeps the two from drifting apart. Streets are matched to the register by Hebrew name, exactly or after setting aside spelling, punctuation, word order, titles and street types, and the leftovers are checked by hand.
+- The pipeline keeps each street's ID in the committed **streets file**, `pipeline/processed/streets.json`: one row per OpenStreetMap street name, with its ID and how it matched the register, next to the street guide entry that tells its story. One row per street keeps the two from drifting apart. Streets are matched to the register by Hebrew name, exactly or after setting aside spelling, punctuation, word order, titles and street types.
+- **The street shapes build adds the rows** for streets that have none, from the committed register and street guide, but only when the refresh workflow asks it to. Every other build only reads the streets file, and fails on a street with no row. So there's no separate step to remember, and a normal build never changes a committed file. Each row says how its ID and its story were matched, and separately whether a person has checked it. A new row is checked automatically only when both matched by exact name. Otherwise the street shapes checks and the pipeline's tests fail until a person checks it. New streets only come in with a refresh of the pinned OpenStreetMap extract ([0029](0029-build-the-map-from-a-pinned-openstreetmap-extract.md)), so its pull request carries the new rows to check.
 - Streets the register doesn't have, such as bridges, squares and newly named streets, get **IDs of our own**, from 100000 up.
 - Streets that share a code share the ID only if they **touch**, or nearly: within 100 m, since pieces of one street in OpenStreetMap often stop short of each other at a junction. Separate places with one name get separate IDs, because walking one shouldn't color in the other.
-- A street's ID is **never changed and its row never removed** once published. Building the street shapes fails if a street has no ID.
+- A street's ID is **never changed and its row never removed** once published, even if the street leaves OpenStreetMap.
 
 ## Alternatives considered
 
@@ -22,6 +23,6 @@ The app saves the streets you've walked on the phone ([0010](0010-no-accounts-pr
 ## Consequences
 
 - Most streets (about 87%) get their ID without a person checking. About 220 need checking by hand the first time, and new streets now and then after that.
-- A new street in OpenStreetMap stops the street shapes being published until it has an ID.
+- A new street in OpenStreetMap stops the street shapes being published until its row is checked. Most new streets will need a quick look, since only exact names are taken as they are, and streets named since 2005 have no entry in the guide.
 - data.gov.il turns away some cloud machines, so the register is fetched on a person's computer, not in CI.
 - The codes also tie each street to other government data, such as addresses, if that's ever useful.

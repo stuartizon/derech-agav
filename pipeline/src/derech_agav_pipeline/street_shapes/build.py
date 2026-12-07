@@ -7,7 +7,6 @@ wherever their tags change, so the ways are grouped back together by name.
 
 import json
 from collections import Counter, defaultdict
-from collections.abc import Mapping
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -19,6 +18,8 @@ from osmium.osm import NODE, WAY, Area, Way
 from shapely.geometry import LineString, MultiLineString, mapping
 from shapely.geometry.base import BaseGeometry
 from shapely.ops import linemerge, unary_union
+
+from ..streets_file import add_rows, read_rows, write_rows
 
 # Tel Aviv-Yafo's Wikidata ID, which picks out its municipal boundary in OpenStreetMap.
 TEL_AVIV_YAFO_WIKIDATA = "Q33935"
@@ -107,17 +108,43 @@ def read_streets(osm_path: Path, city: BaseGeometry) -> list[Street]:
     return [_street(name, ways[name]) for name in sorted(ways)]
 
 
-def build_streets(osm_path: Path, out_path: Path, ids: Mapping[str, int]) -> list[Street]:
+def build_streets(
+    osm_path: Path,
+    register_path: Path,
+    guide_path: Path,
+    streets_path: Path,
+    out_path: Path,
+    add_new_streets: bool = False,
+) -> tuple[list[Street], list[dict]]:
     """Build the city's streets from an extract and write them as GeoJSON.
 
-    Each street gets its permanent ID from `ids`, by Hebrew name, or None if it has none yet.
+    Each street gets its permanent ID from its row in the streets file. A street with no row
+    fails the build, unless `add_new_streets` is set: then it gets a new row there, from the
+    street register and the street guide, to check by hand. Returns the streets and the new
+    rows.
     """
     streets = read_streets(osm_path, read_city(osm_path))
+    old = read_rows(streets_path)
+    known = {row["street"] for row in old}
+    missing = [street.name for street in streets if street.name not in known]
+    if missing and not add_new_streets:
+        raise ValueError(
+            f"These streets have no row in {streets_path}: {', '.join(missing)}. "
+            "Run ./go build-street-shapes --add-new-streets to add them, then check the rows."
+        )
+    rows = old
+    if missing:
+        register = json.loads(register_path.read_text())["rows"]
+        entries = json.loads(guide_path.read_text())["entries"]
+        rows = add_rows({s.name: s.geometry for s in streets}, register, entries, old)
+        write_rows(streets_path, rows)
+
+    ids = {row["street"]: row["id"] for row in rows}
     out_path.parent.mkdir(parents=True, exist_ok=True)
-    features = [_feature(street, ids.get(street.name)) for street in streets]
+    features = [_feature(street, ids[street.name]) for street in streets]
     collection = {"type": "FeatureCollection", "features": features}
     out_path.write_text(json.dumps(collection, ensure_ascii=False, separators=(",", ":")))
-    return streets
+    return streets, [row for row in rows if row["street"] not in known]
 
 
 def _street(name: str, ways: list[tuple[int, str | None, LineString]]) -> Street:
@@ -132,7 +159,7 @@ def _street(name: str, ways: list[tuple[int, str | None, LineString]]) -> Street
     )
 
 
-def _feature(street: Street, street_id: int | None) -> dict[str, object]:
+def _feature(street: Street, street_id: int) -> dict[str, object]:
     geometry = shapely.transform(street.geometry, lambda xy: xy.round(_PRECISION))
     return {
         "type": "Feature",
