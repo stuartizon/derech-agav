@@ -8,12 +8,11 @@ import kotlin.math.roundToInt
 /** Reads text aloud. */
 interface Narrator {
     /**
-     * Stops anything it's saying and reads [text] aloud from the character at [from], after a
-     * short [intro] and a pause when there is one. It calls
+     * Stops anything it's saying and reads [text] aloud from the character at [from]. It calls
      * [onProgress] with the offset in [text] of each word as it reaches it, and [onDone] when it
      * reaches the end, but neither once it's been stopped or asked to say something else.
      */
-    fun speak(text: String, from: Int, intro: String?, onProgress: (Int) -> Unit, onDone: () -> Unit)
+    fun speak(text: String, from: Int, onProgress: (Int) -> Unit, onDone: () -> Unit)
 
     /** Stops reading. */
     fun stop()
@@ -50,8 +49,8 @@ private const val SKIP_SECONDS = 10
 
 /**
  * Plays the story of each street you walk onto during a walk, through a [narrator].
- * Each story starts by saying the street and who it's named after, so someone listening with
- * headphones knows who it's about.
+ * Each story's text opens by saying the street and who it's named after, so someone listening
+ * with headphones knows who it's about.
  *
  * A story plays at once if nothing else is playing. A new street mid-story waits for the story to
  * finish, and then the story of the latest street you've walked onto plays. Each story plays only
@@ -112,7 +111,7 @@ class Playback(private val narrator: Narrator) {
             current.finished -> start(current.story, current.street, current.streetName)
             else -> {
                 nowPlaying = current.copy(playing = true)
-                speak(current.story, current.street, from = position)
+                speak(current.story, from = position)
             }
         }
     }
@@ -156,7 +155,7 @@ class Playback(private val narrator: Narrator) {
         }
         position = wordStart(text, offset.coerceAtLeast(0))
         nowPlaying = current.copy(progress = position.toFloat() / text.length, finished = false)
-        if (current.playing) speak(current.story, current.street, from = position)
+        if (current.playing) speak(current.story, from = position)
     }
 
     private fun start(story: Story, street: String, streetName: String) {
@@ -165,15 +164,13 @@ class Playback(private val narrator: Narrator) {
         onStart(streetName)
         position = 0
         nowPlaying = NowPlaying(story, street, playing = true, progress = 0f, streetName = streetName)
-        speak(story, street, from = 0)
+        speak(story, from = 0)
     }
 
-    // Paused before the text began, the story starts again with its intro.
-    private fun speak(story: Story, street: String, from: Int) {
+    private fun speak(story: Story, from: Int) {
         narrator.speak(
             text = story.text,
             from = from,
-            intro = if (from == 0) spokenIntro(street, story.person) else null,
             onProgress = { offset ->
                 position = offset
                 nowPlaying = nowPlaying?.copy(progress = offset.toFloat() / story.text.length)
@@ -199,15 +196,4 @@ private fun wordStart(text: String, offset: Int): Int {
     var start = offset
     while (start > 0 && !text[start - 1].isWhitespace()) start--
     return start
-}
-
-/**
- * What's said before a story: the [street] and the [person] or thing it's named after. A street
- * with only a Hebrew name is left out, since the English voice can't read it, and the name is
- * said once when the street and the entry have the same name.
- */
-fun spokenIntro(street: String, person: String): String = when {
-    street.any { it in '\u0590'..'\u05FF' } -> "This street is named after $person."
-    street.equals(person, ignoreCase = true) -> "You're on $street."
-    else -> "You're on $street, named after $person."
 }

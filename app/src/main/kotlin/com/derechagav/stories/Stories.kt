@@ -25,11 +25,22 @@ class Stories(private val byEntry: Map<String, Story>) {
             val entries = JSONObject(guide).getJSONArray("entries")
             val byEntry = (0 until entries.length()).map(entries::getJSONObject).associate { entry ->
                 val name = entry.getString("he_name")
-                name to Story(entry = name, person = entry.getString("name"), text = entry.getString("text"))
+                name to Story(entry = name, person = entry.getString("name"), text = openedText(entry))
             }
             return Stories(byEntry)
         }
     }
+}
+
+/**
+ * An [entry]'s text, starting with its opening, which says the street and who or what it's named
+ * after, in place of the start of the text it replaces.
+ */
+private fun openedText(entry: JSONObject): String {
+    val text = entry.getString("text")
+    val opening = entry.optString("opening").ifEmpty { return text }
+    val rest = text.removePrefix(entry.optString("replaces")).trimStart()
+    return if (rest.isEmpty()) opening else "$opening $rest"
 }
 
 /** Reads the bundled stories, in the background. */

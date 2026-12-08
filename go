@@ -36,7 +36,8 @@ usage() {
     echo "  fetch-street-guide   Fetch and parse the municipal street guide into pipeline/raw/street-guide.json, and check it"
     echo "  translate-street-guide [NAME...]"
     echo "                       Translate the guide's entries, or only the named ones, into pipeline/processed/street-guide.en.json"
-    echo "                       with Claude, and respell their names to follow the street index's English names"
+    echo "                       with Claude, respell their names to follow the street index's English names, and"
+    echo "                       write the sentence each story opens with"
     echo "                       (needs ANTHROPIC_API_KEY; costs money, and skips entries already done)"
     echo
     echo "App, with Gradle:"

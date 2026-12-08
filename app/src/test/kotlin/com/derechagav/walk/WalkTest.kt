@@ -31,7 +31,7 @@ class WalkTest {
     private var stopped = false
 
     private val narrator = object : Narrator {
-        override fun speak(text: String, from: Int, intro: String?, onProgress: (Int) -> Unit, onDone: () -> Unit) {
+        override fun speak(text: String, from: Int, onProgress: (Int) -> Unit, onDone: () -> Unit) {
             spoken += text
             stopped = false
         }

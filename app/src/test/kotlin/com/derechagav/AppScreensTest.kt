@@ -110,8 +110,8 @@ class AppScreensTest {
     private val spoken = mutableListOf<String>()
 
     private val standInNarrator = object : Narrator {
-        override fun speak(text: String, from: Int, intro: String?, onProgress: (Int) -> Unit, onDone: () -> Unit) {
-            spoken += listOfNotNull(intro, text.substring(from)).joinToString(" ")
+        override fun speak(text: String, from: Int, onProgress: (Int) -> Unit, onDone: () -> Unit) {
+            spoken += text.substring(from)
         }
 
         override fun stop() {}
@@ -807,7 +807,7 @@ class AppScreensTest {
         composeRule.onNodeWithText("Dizengoff").performClick()
         composeRule.waitForIdle()
 
-        assertEquals(listOf("You're on Dizengoff, named after Meir Dizengoff. The first mayor."), spoken)
+        assertEquals(listOf("The first mayor."), spoken)
         composeRule.onAllNodesWithText("Which street are you on?").assertCountEquals(0)
         composeRule.onNodeWithText("The first mayor.").assertExists()
     }
