@@ -62,7 +62,13 @@ you don't know.
 - Don't say someone "gave" their name to a street, as if they named it themselves.
 - Each description must fit what it's attached to. Where the text says "One of the \
 streets named for...", that's about the street, not the person or place it's named for.
-- Use only what the text says, and add no facts. Keep any years you replace, said \
+- If you replace nothing, say only the street and the name of who or what it's named for, \
+with no description, since the text goes on to describe them: "Rothschild Boulevard is \
+named for Baron Edmond de Rothschild." Don't sum up or hint at the story.
+- The streets in "streets" are separate streets, even when their names are alike. Never \
+say one is another's sign or spelling.
+- Use only what the text says, and add no facts or judgments ("young", "great", \
+"celebrated"). Keep any years you replace, said \
 naturally ("who lived from 1870 to 1949").
 - Keep it short and easy to say aloud: 25 words at most, in plain, warm American English. \
 If carrying the first sentence would make it longer, or repeat itself, replace nothing.
