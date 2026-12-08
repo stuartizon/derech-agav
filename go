@@ -19,7 +19,8 @@ usage() {
     echo "  download-osm         Download the OpenStreetMap extract for Israel that pipeline/raw/osm.properties pins,"
     echo "                       to pipeline/israel.osm.pbf, which git ignores"
     echo "  download-latest-osm  Download today's OpenStreetMap extract for Israel from Geofabrik instead"
-    echo "  build-map            Build pipeline/out/tel-aviv.pmtiles from that extract, and check it"
+    echo "  build-map            Build pipeline/out/tel-aviv.pmtiles from that extract, with the street index's"
+    echo "                       English names on the streets, and check it"
     echo "  build-street-shapes [--add-new-streets]"
     echo "                       Build the street shapes, pipeline/out/streets.geojson, from that extract, and check"
     echo "                       them; with --add-new-streets, first add rows for new streets to"
@@ -55,15 +56,17 @@ planetiler() {
     docker compose --progress quiet run --rm planetiler "$@"
 }
 
-# Builds a map in four steps, each in its own container: the sea, then the city's edge
-# (Python), the tiles (Planetiler), then the checks (Python). Paths are relative to pipeline/.
+# Builds a map in five steps, each in its own container: the sea, then the city's edge, then a
+# copy of the extract with the street index's English names (Python), the tiles (Planetiler),
+# then the checks (Python). Paths are relative to pipeline/.
 build_map() {
-    local osm=$1 out=$2
+    local osm=$1 index=$2 out=$3
     pipeline uv run --locked build-sea "$osm" "$out/sea.geojson"
     pipeline uv run --locked build-city-edge "$osm" "$out/sea.geojson" "$out"
+    pipeline uv run --locked name-streets "$osm" "$index" "$out/named.osm.pbf"
     planetiler generate-custom \
         --schema=src/derech_agav_pipeline/map/planetiler.yml \
-        --osm_path="$osm" --sea_path="$out/sea.geojson" \
+        --osm_path="$out/named.osm.pbf" --sea_path="$out/sea.geojson" \
         --outside_city_path="$out/outside-city.geojson" --city_limit_path="$out/city-limit.geojson" \
         --output="$out/tel-aviv.pmtiles" --tmpdir="$out/planetiler" --force
     pipeline uv run --locked check-map "$out/tel-aviv.pmtiles"
@@ -97,7 +100,7 @@ typecheck() {
 
 test() {
     pipeline uv run --locked python -m tests.osm_fixture out/test/fixture.osm.pbf
-    build_map out/test/fixture.osm.pbf out/test
+    build_map out/test/fixture.osm.pbf out/test/street-index.json out/test
     pipeline uv run --locked pytest "$@"
 }
 
@@ -131,7 +134,7 @@ case "$command" in
         ;;
     build-map)
         need_osm
-        build_map israel.osm.pbf out
+        build_map israel.osm.pbf processed/street-index.json out
         pipeline uv run --locked pytest map_checks
         ;;
     build-street-shapes)

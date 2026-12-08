@@ -2,6 +2,7 @@ from pathlib import Path
 
 import osmium
 import pytest
+from osmium.osm import WAY
 
 from derech_agav_pipeline.map.street_names import name_streets
 from derech_agav_pipeline.street_index import write_rows
@@ -10,7 +11,7 @@ from derech_agav_pipeline.street_index import write_rows
 def english_names(path: Path) -> dict[str, set[str | None]]:
     """The `name:en` tags of an extract's named ways, by Hebrew name."""
     names: dict[str, set[str | None]] = {}
-    for way in osmium.FileProcessor(str(path), osmium.osm.WAY):
+    for way in osmium.FileProcessor(str(path), WAY):
         if "name" in way.tags:
             names.setdefault(way.tags["name"], set()).add(way.tags.get("name:en"))
     return names

@@ -21,23 +21,20 @@ def test_covers_the_whole_city(built_map: Path) -> None:
     assert MapFile(built_map).bounds.contains(TEL_AVIV_YAFO)
 
 
-def test_has_real_streets_with_english_names(built_map: Path) -> None:
+def test_has_real_streets_with_our_english_names(built_map: Path) -> None:
     tiles = MapFile(built_map)
 
-    # Points on Dizengoff Street, Rothschild Boulevard and Yefet Street in Jaffa.
-    for (lon, lat), hebrew in [
-        ((34.77428, 32.08449), "דיזנגוף"),
-        ((34.76876, 32.06266), "שדרות רוטשילד"),
-        ((34.75603, 32.05467), "יפת"),
+    # Points on Dizengoff Street, Rothschild Boulevard and Yefet Street in Jaffa, which
+    # OpenStreetMap calls "Sderot Rothschild".
+    for (lon, lat), hebrew, english in [
+        ((34.77428, 32.08449), "דיזנגוף", "Dizengoff"),
+        ((34.76876, 32.06266), "שדרות רוטשילד", "Rothschild Boulevard"),
+        ((34.75603, 32.05467), "יפת", "Yefet"),
     ]:
-        names = {road.get("name") for road in tiles.features_at(lon, lat, zoom=15)["roads"]}
+        roads = tiles.features_at(lon, lat, zoom=15)["roads"]
+        names = {road.get("name"): road.get("name_en") for road in roads}
         assert hebrew in names, f"{hebrew} not found near {lon}, {lat}: {names}"
-        english = [
-            r.get("name_en")
-            for r in tiles.features_at(lon, lat, zoom=15)["roads"]
-            if r.get("name") == hebrew
-        ]
-        assert any(english), f"{hebrew} has no English name"
+        assert names[hebrew] == english, f"{hebrew} is labelled {names[hebrew]}"
 
 
 def test_the_sea_is_west_of_the_beach(built_map: Path) -> None:
