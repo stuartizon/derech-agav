@@ -117,6 +117,16 @@ class TestOpenStories:
         open_stories(*paths, opener)
         assert opener.asked == [(BIALIK["he_name"], ["Bialik Square"])]
 
+    def test_keeps_an_opening_that_carries_the_words_it_replaces_in_another_form(
+        self, tmp_path: Path
+    ) -> None:
+        paths = write_files(tmp_path, [BIALIK], ROWS)
+        reply = {
+            "opening": "Bialik Street remembers Hayim Nahman Bialik, a poet and a translator.",
+            "replaces": "Poet and translator.",
+        }
+        assert open_stories(*paths, FakeOpener({BIALIK["he_name"]: reply})) != []
+
     @pytest.mark.parametrize(
         "reply",
         [
@@ -125,6 +135,11 @@ class TestOpenStories:
             # No em dashes or interpuncts in what the app shows.
             {"opening": "Bialik Street — named for a poet.", "replaces": "Poet and translator."},
             {"opening": "Bialik Street · a poet.", "replaces": "Poet and translator."},
+            # It has to keep every word that matters from what it replaces, so nothing's lost.
+            {
+                "opening": "Bialik Street is named for the poet Hayim Nahman Bialik.",
+                "replaces": "Poet and translator.",
+            },
             # It has to name the street.
             {"opening": "He was a poet.", "replaces": "Poet and translator."},
         ],
