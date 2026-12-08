@@ -211,6 +211,46 @@ def respell_guide(
     return made
 
 
+def follow_street_titles(index_path: Path, en_path: Path) -> list[tuple[str, dict]]:
+    """Spell each entry's title as its street spells it, where it's the same name.
+
+    Claude respells only people's names, so a place's title can keep another spelling,
+    such as Zikhron Ya'akov for the street Zichron Ya'akov. A title follows its street when
+    both have the same words, each spelled closely, so a translated name (Hyssop for Ezov)
+    or another form of a person's name (Max Bodenheimer for Dr. Bodenheimer) stays.
+    Returns each change made, with the Hebrew name of its entry.
+    """
+    rows = json.loads(index_path.read_text())["streets"]
+    english = json.loads(en_path.read_text())
+    streets: dict[str, set[str]] = {}
+    for r in rows:
+        if r["guide_entry"] and r["name_en"]:
+            streets.setdefault(r["guide_entry"], set()).add(r["name_en"])
+
+    made = []
+    for i, entry in enumerate(english["entries"]):
+        names = streets.get(entry["he_name"], set())
+        if len(names) != 1:
+            continue
+        (street,) = names
+        title = entry["name"]
+        if title == street or not _same_words(title, street):
+            continue
+        change = {"from": title, "to": street}
+        english["entries"][i], _ = apply_changes(entry, [change])
+        made.append((entry["he_name"], change))
+    en_path.write_text(json.dumps(english, ensure_ascii=False, indent=2) + "\n")
+    return made
+
+
+def _same_words(title: str, street: str) -> bool:
+    """Whether a title and a street name are the same words, each spelled closely."""
+    a, b = title.split(), street.split()
+    return len(a) == len(b) and all(
+        SequenceMatcher(None, x.lower(), y.lower()).ratio() >= 0.5 for x, y in zip(a, b)
+    )
+
+
 def spellings_hash(spellings: dict) -> str:
     """A hash of everything a respelling depends on: the spellings, the prompt and the model."""
     inputs = {"spellings": spellings, "prompt": PROMPT, "model": MODEL}

@@ -4,7 +4,7 @@ import argparse
 from pathlib import Path
 
 from .fetch import fetch_guide
-from .respell import ClaudeRespeller, respell_guide
+from .respell import ClaudeRespeller, follow_street_titles, respell_guide
 from .translate import ClaudeTranslator, translate_guide
 
 
@@ -34,3 +34,5 @@ def translate_main() -> None:
     print(f"Wrote {args.out}: {len(entries)} entries in English")
     changes = respell_guide(args.guide, args.index, args.out, ClaudeRespeller(), names, workers=8)
     print(f"Respelled {len(changes)} names to follow the streets")
+    for he_name, change in follow_street_titles(args.index, args.out):
+        print(f"{he_name}: title {change['from']} → {change['to']}")
