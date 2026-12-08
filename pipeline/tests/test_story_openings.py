@@ -152,6 +152,29 @@ class TestOpenStories:
         assert len(opener.asked) == 1
         assert entries(paths[1])[BIALIK["he_name"]]["opening"] == BIALIK_OPENING["opening"]
 
+    @pytest.mark.parametrize(
+        "reply",
+        [
+            # An opening can end partway through a sentence, if the text it replaces does too.
+            {
+                "opening": "Bialik Street is named for Hayim Nahman Bialik, poet and translator,",
+                "replaces": "Poet and translator,",
+                "text": "Poet and translator, born in Ukraine.",
+            },
+            # Words it takes in from what it replaces may well come up again later in the text.
+            {
+                "opening": "Bialik Street is named for H. N. Bialik, a poet born in Ukraine.",
+                "replaces": "A poet born in Ukraine.",
+                "text": "A poet born in Ukraine. He left, as a poet born in Ukraine often did.",
+            },
+        ],
+    )
+    def test_keeps_an_opening_that_fits(self, tmp_path: Path, reply: dict) -> None:
+        reply = dict(reply)
+        entry = {**BIALIK, "text": reply.pop("text")}
+        paths = write_files(tmp_path, [entry], ROWS)
+        assert open_stories(*paths, FakeOpener({BIALIK["he_name"]: reply})) != []
+
     def test_keeps_an_opening_that_carries_the_words_it_replaces_in_another_form(
         self, tmp_path: Path
     ) -> None:
