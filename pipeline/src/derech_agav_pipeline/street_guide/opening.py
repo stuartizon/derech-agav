@@ -1,9 +1,9 @@
-"""Write the sentence each story opens with, which says what street you're on and who or what
-it's named after, and reads on into the story.
+"""Write the sentence or two each story opens with, which say what street you're on and who or
+what it's named after, and read on into the story.
 
 The translated guide entries start in the middle of things, often with a fragment such as
-"Poet, writer and translator.", so this asks Claude for an opening sentence that names the
-street, or every street, the story is told on, and takes the place of the start of the text,
+"Poet, writer and translator.", so this asks Claude for an opening of a sentence or two that names
+the street, or every street, the story is told on, and takes the place of the start of the text,
 keeping every word that matters from what it replaces, so the story loses nothing.
 The opening and the text it replaces are kept beside the translation, not written into it, so
 translating or respelling the text again doesn't lose them.
@@ -23,72 +23,60 @@ from typing import Any
 from .translate import MODEL
 
 PROMPT = """\
-You write the first sentence of a short story about a Tel Aviv street's name. The app reads \
-it aloud to someone walking down the street, with headphones on, and shows it as the start \
-of the story's text.
+You write the opening of a short story about a Tel Aviv street's name. The app reads it \
+aloud to someone walking down the street, with headphones on, and shows it as the start of \
+the story's text.
 
 You get the story's title and text, translated from the Tel Aviv-Yafo Municipality's street \
 guide, "streets": the English names of the streets it's told on, and "shape": how to begin.
 
-Write one sentence that says which street this is and who or what it's named after, and \
-that leads into the text, so the story reads on from it. It usually takes in the text's \
-first sentence or fragment, such as "Poet, writer and translator." Then return "replaces": \
-the exact start of the text that the opening takes the place of, word for word, or "" if \
-the opening goes before the text as it is.
-
-Replace only a fragment or a short sentence whose every fact the opening can carry, keeping \
-its words: "Poet, writer and translator." can become "Bialik Street is named for Hayim \
-Nahman Bialik, poet, writer and translator." If the first sentence is long or full of \
-facts, replace nothing: write a short opening that leads into it, and leave it as it is.
+Write one or two short sentences, so the story reads on from them:
+1. The first says which street this is and who or what it's named for.
+2. The text often begins with a fragment, such as "Poet, writer and translator." Take it in, \
+either in the first sentence ("Bialik Street is named for Hayim Nahman Bialik, poet, writer \
+and translator.") or as a second sentence of its own ("He was a poet, writer and \
+translator."), keeping all its words and facts.
+Return "replaces": the exact start of the text that the opening takes the place of, word \
+for word. If the text begins with a full sentence that reads on well, or a long one, replace \
+nothing (""): write only the first sentence, naming the street and who or what it's named \
+for without describing them, since the text goes on to.
 
 - Name every street in "streets", spelled as given. A plain name can take "Street" \
-("Bialik Street"). For several streets, name them all, or name one and say what the others \
-are ("Nordau Boulevard, and Nordau Alley").
-- Where the street's name is a Hebrew word and the title is its English meaning, give the \
-meaning straight after the name, in a few words, instead of following "shape": "HaTamar \
-means the date palm...", "Mazal Akrav is Hebrew for Scorpio..." \
-Never put the meaning at the end ("which is what HaTamar means in Hebrew"), and never say \
-"takes its name from" a word and then explain the word. Use "the" and lower case where \
-English would ("the date palm").
-- Begin the way "shape" says. Each story gets one of a few shapes, so that a walk's \
-stories don't all begin alike. Follow it unless it really doesn't fit, and never start \
-with "You're on".
-- Say what a Hebrew name means once, not twice.
+("Bialik Street"). For several streets, name them all ("Nordau Boulevard and Nordau Alley \
+are..."). They're separate streets, even when their names are alike, and you don't know \
+where they are, so don't say "beside it" or "off it".
+- Begin the way "shape" says, so that a walk's stories don't all begin alike.
+- Where the street's name is a Hebrew word and the title is its English meaning, instead \
+begin with the meaning, once, straight after the name: "HaTamar means the date palm.", \
+"Mazal Akrav is Hebrew for Scorpio, one of..." Never put it at the end ("which is what \
+HaTamar means").
+- Don't say a name twice for nothing. Where the street is the person's full name, never \
+write "Chaim Vital Street is named for Chaim Vital." Write "This is Chaim Vital Street." \
+and take in the fragment as a second sentence ("He was a kabbalist..."), or say it once \
+with what the text says of them ("Chaim Vital Street remembers the kabbalist Chaim Vital.").
 - If the text begins by saying what kind of street this is ("One of the streets whose \
-names are connected with..."), replace nothing: name the street and what it's named for, \
-and let the text go on from there.
-- Don't say where streets are, or where they are from each other ("beside it", "off it"): \
-you don't know.
+names are connected with..."), that's about the street, not who or what it's named for: \
+replace nothing.
 - Don't say someone "gave" their name to a street, as if they named it themselves.
-- Each description must fit what it's attached to. Where the text says "One of the \
-streets named for...", that's about the street, not the person or place it's named for.
-- If you replace nothing, say only the street and the name of who or what it's named for, \
-with no description, since the text goes on to describe them: "Rothschild Boulevard is \
-named for Baron Edmond de Rothschild." Don't sum up or hint at the story.
-- The streets in "streets" are separate streets, even when their names are alike. Never \
-say one is another's sign or spelling.
 - Use only what the text says, and add no facts or judgments ("young", "great", \
-"celebrated"). Keep any years you replace, said \
-naturally ("who lived from 1870 to 1949").
-- Keep it short and easy to say aloud: 25 words at most, in plain, warm American English. \
-If carrying the first sentence would make it longer, or repeat itself, replace nothing.
+"celebrated"). Keep any years you take in, said naturally ("He lived from 1870 to 1949.").
+- Keep each sentence short and easy to say aloud, in plain, warm American English, and the \
+whole opening to 40 words at most.
 - Use commas, not em dashes, and no interpuncts.
 
 If you get "rejected", it's an opening you wrote for this story before, and why it didn't \
 fit. Write one that fixes that."""
 
 # The most words an opening may have, since a long one is hard to follow by ear.
-MAX_WORDS = 25
+MAX_WORDS = 40
 
 # How an opening may begin. Each story gets one, picked from its name, so a walk's stories
 # don't all begin alike, as they do when Claude writes each one on its own.
 SHAPES = [
-    'Start with the street: "Bialik Street is named for Hayim Nahman Bialik, poet..."',
-    "Start with who it's named for: \"Hayim Nahman Bialik, poet..., is the namesake of Bialik "
-    'Street." For a place, thing or idea, start with the street instead.'
-    'Start with the street remembering: "Bialik Street remembers Hayim Nahman Bialik, poet..."',
-    "Start with the walk: \"As you walk Bialik Street, you're on a street named for Hayim "
-    'Nahman Bialik, poet..." For a place, thing or idea, start with the street instead.',
+    'Start with the street: "Bialik Street is named for Hayim Nahman Bialik..."',
+    "Start with who it's named for, if a person: \"Hayim Nahman Bialik is the namesake of "
+    'Bialik Street." For a place, thing or idea, start with the street instead.',
+    'Start with the street remembering: "Bialik Street remembers Hayim Nahman Bialik..."',
 ]
 
 _SCHEMA = {
