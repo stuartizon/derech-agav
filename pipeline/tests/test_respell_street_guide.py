@@ -185,6 +185,18 @@ class TestRespellGuide:
         assert len(entry["spellings_hash"]) == 64
 
 
+    def test_asks_about_several_entries_at_once(self, tmp_path: Path) -> None:
+        paths = write_files(tmp_path, [AVIASAF, DIZENGOFF], [AVIASAF_EN, DIZENGOFF_EN], ROWS)
+        respell = FakeRespeller({"אביאסף": [{"from": "Abiasaph", "to": "Aviasaf"}]})
+        changes = respell_guide(*paths, respell, workers=4)
+
+        assert sorted(name for name, _ in respell.asked) == ["אביאסף", "דיזנגוף, מאיר"]
+        assert changes == [("אביאסף", {"from": "Abiasaph", "to": "Aviasaf"})]
+        aviasaf, dizengoff = json.loads(paths[2].read_text())["entries"]
+        assert aviasaf["name"] == "Aviasaf"
+        assert "spellings_hash" in dizengoff
+
+
 class FakeMessages:
     def __init__(self, reply: str, stop_reason: str = "end_turn") -> None:
         self.reply, self.stop_reason = reply, stop_reason
