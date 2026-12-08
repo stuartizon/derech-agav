@@ -172,6 +172,13 @@ class TestOpenStories:
                 "opening": "Bialik Street is named for the poet Hayim Nahman Bialik.",
                 "replaces": "Poet and translator.",
             },
+            # Long openings are hard to follow by ear.
+            {
+                "opening": "Bialik Street is named for Hayim Nahman Bialik, "
+                + "a poet, " * 15
+                + "and translator.",
+                "replaces": "",
+            },
             # It has to name the street.
             {"opening": "He was a poet.", "replaces": "Poet and translator."},
         ],
