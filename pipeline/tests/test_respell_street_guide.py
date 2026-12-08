@@ -96,6 +96,14 @@ class TestApplyChanges:
         assert unused == [{"from": "Nowhere", "to": "Somewhere"}]
 
 
+    def test_turns_down_changes_that_arent_respellings(self) -> None:
+        entry = english("יעקב", "Yaakov Steinberg", "Yaakov Steinberg, poet.")
+        changes = [{"from": "Steinberg", "to": "Zerubavel"}, {"from": "Yaakov", "to": "Ya'akov"}]
+        changed, unused = apply_changes(entry, changes)
+        assert changed["name"] == "Ya'akov Steinberg"
+        assert unused == [{"from": "Steinberg", "to": "Zerubavel"}]
+
+
 class FakeRespeller:
     """Changes what it's told to, and remembers which entries it was asked about."""
 
