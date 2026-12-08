@@ -135,6 +135,8 @@ layers:
           - key: class
             tag_value: highway
           - key: name
+          # Our own English name from the street index, which `name-streets` writes over
+          # OpenStreetMap's before Planetiler runs.
           - key: name_en
             tag_value: name:en
 
