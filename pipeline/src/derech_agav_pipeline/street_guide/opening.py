@@ -44,9 +44,12 @@ facts, replace nothing: write a short opening that leads into it, and leave it a
 - Name every street in "streets", spelled as given. A plain name can take "Street" \
 ("Bialik Street"). For several streets, name them all, or name one and say what the others \
 are ("Nordau Boulevard, and the alley off it").
-- Where the street's name is Hebrew and the title is its English meaning or another \
-form, say both, so the listener knows they're one: "Ezov is Hebrew for hyssop", "HaTamar \
-means the date palm". Use "the" and lower case where English would ("the date palm").
+- Where the street's name is a Hebrew word and the title is its English meaning, give the \
+meaning straight after the name, in a few words, whatever the shape: "HaTamar, the date \
+palm, gives its name to...", "This is HaTamar Street. HaTamar means the date palm..." \
+Never put the meaning at the end ("which is what HaTamar means in Hebrew"), and never say \
+"takes its name from" a word and then explain the word. Use "the" and lower case where \
+English would ("the date palm").
 - Begin the way "shape" says. Each story gets one of a few shapes, so that a walk's \
 stories don't all begin alike. Follow it unless it really doesn't fit, and never start \
 with "You're on".
