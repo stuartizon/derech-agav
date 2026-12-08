@@ -238,6 +238,16 @@ def _problem(reply: dict, text: str, streets: list[str]) -> str | None:
     """Why an opening can't be used, or None if it can."""
     if not text.startswith(reply["replaces"]):
         return f"the text doesn't start with {reply['replaces']!r}"
+    rest = text.removeprefix(reply["replaces"]).lstrip()
+    if (
+        reply["replaces"]
+        and rest
+        and not (rest[0].isupper() or rest[0].isdigit() or rest[0] in "\"“'(")
+    ):
+        return "it replaces part of a sentence: replace whole sentences only"
+    repeated = _shared_words(reply["opening"], rest[:200])
+    if repeated:
+        return f"it says {repeated!r}, which the text then says again"
     if len(reply["opening"].split()) > MAX_WORDS:
         return f"it's longer than {MAX_WORDS} words: replace nothing and keep it short"
     if "—" in reply["opening"] or "·" in reply["opening"]:
@@ -262,6 +272,19 @@ _SMALL_WORDS = {
 def _words(text: str) -> set[str]:
     """The words in a text that carry its facts, lower case."""
     return {w for w in re.findall(r"[\w'’-]+", text.lower()) if w not in _SMALL_WORDS}
+
+
+def _shared_words(opening: str, text: str, length: int = 5) -> str | None:
+    """A run of `length` words that the opening and the start of the text both have, if any."""
+
+    def runs(words: list[str]) -> set[tuple[str, ...]]:
+        return {tuple(words[i : i + length]) for i in range(len(words) - length + 1)}
+
+    def words(s: str) -> list[str]:
+        return re.findall(r"[\w'’-]+", s.lower())
+
+    shared = runs(words(opening)) & runs(words(text))
+    return " ".join(min(shared)) if shared else None
 
 
 def _without_kind(street: str) -> str:
