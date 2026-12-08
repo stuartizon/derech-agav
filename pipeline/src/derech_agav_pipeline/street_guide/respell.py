@@ -33,16 +33,18 @@ idea.
 names. Many are false alarms: the same letters can be an ordinary word, a month or another \
 person, so check what the Hebrew means where it appears.
 
-Return the changes to make to the English name and text, so that a name that refers to \
-the same person or place as a street is spelled as the street spells it.
+Return the changes to make to the English name and text, so that the name of a person \
+who has a street is spelled as the street spells it.
 
+- People only. Places, groups, events, books, ideas and ordinary words stay as the text \
+has them, even when a street is named after them: "Haganah", "Beersheba" and "Mishnah" \
+stay, though the streets are HaHagana, Be'er Sheva and HaMishna.
 - Change spelling only: the same Hebrew name written in English with other letters, such \
 as "Abiasaph" to "Aviasaf", "Neeman" to "Ne'eman" or "Abravanel" to "Abarbanel". Never \
-swap one form of a name for another: "Yarkon River", "King Saul", "Avicenna", "Jerusalem" \
-and "Solomon" stay, even when the street is HaYarkon, Shaul HaMelekh, Ibn Sina, Jerusalem \
-Boulevard or Shlomo.
+swap one form of a name for another: "King Saul", "Avicenna" and \
+"Solomon" stay, even when the street is Shaul HaMelech, Ibn Sina or Shlomo.
 - A street name's kind word, such as Boulevard, Square, Road, Alley, Path, Bridge or \
-Promenade, belongs to the street, not to the person or place: respell "Rotschild" to \
+Promenade, belongs to the street, not to the person: respell "Rotschild" to \
 "Rothschild", and don't add "Boulevard". Titles such as Dr. or Rabbi stay as the text has \
 them.
 - Keep the parts of a person's name that the street leaves out: if the street is \
