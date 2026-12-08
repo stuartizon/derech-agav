@@ -36,13 +36,18 @@ BIALIK_OPENING = {
 
 
 class FakeOpener:
-    def __init__(self, replies: dict[str, dict] | None = None) -> None:
-        self.replies = replies or {}
-        self.asked: list[tuple[str, list[str]]] = []
+    """Answers with each story's replies in turn, the last one again once they run out."""
 
-    def __call__(self, entry: dict, streets: list[str]) -> dict:
+    def __init__(self, replies: dict[str, dict | list[dict]] | None = None) -> None:
+        self.replies = {k: v if isinstance(v, list) else [v] for k, v in (replies or {}).items()}
+        self.asked: list[tuple[str, list[str]]] = []
+        self.told: list[dict | None] = []
+
+    def __call__(self, entry: dict, streets: list[str], rejected: dict | None = None) -> dict:
         self.asked.append((entry["he_name"], streets))
-        return self.replies.get(entry["he_name"], {"opening": "An opening.", "replaces": ""})
+        self.told.append(rejected)
+        replies = self.replies.get(entry["he_name"], [{"opening": "An opening.", "replaces": ""}])
+        return replies[min(len(self.told) - 1, len(replies) - 1)]
 
 
 def write_files(tmp_path: Path, entries: list[dict], rows: list[dict]) -> tuple[Path, Path]:
@@ -126,6 +131,32 @@ class TestOpenStories:
             "replaces": "Poet and translator.",
         }
         assert open_stories(*paths, FakeOpener({BIALIK["he_name"]: reply})) != []
+
+    def test_asks_once_more_with_what_was_wrong(self, tmp_path: Path) -> None:
+        paths = write_files(tmp_path, [BIALIK], ROWS)
+        wrong = {
+            "opening": "Bialik Street is named for a poet.",
+            "replaces": "Poet and translator.",
+        }
+        opener = FakeOpener({BIALIK["he_name"]: [wrong, BIALIK_OPENING]})
+
+        made = open_stories(*paths, opener)
+
+        assert made == [(BIALIK["he_name"], BIALIK_OPENING["opening"])]
+        assert opener.told[0] is None
+        assert opener.told[1] is not None
+        assert opener.told[1]["opening"] == wrong["opening"]
+        assert "translator" in opener.told[1]["problem"]
+
+    def test_small_words_can_go(self, tmp_path: Path) -> None:
+        tarmav = english('תרמ"ב', "Tarmav", "In this year, 1882, much happened.")
+        rows = [row('תרמ"ב', "Tarmav", 'תרמ"ב')]
+        paths = write_files(tmp_path, [tarmav], rows)
+        reply = {
+            "opening": "Tarmav is the year 1882, when much happened.",
+            "replaces": "In this year, 1882, much happened.",
+        }
+        assert open_stories(*paths, FakeOpener({tarmav["he_name"]: reply})) != []
 
     @pytest.mark.parametrize(
         "reply",
