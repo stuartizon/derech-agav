@@ -149,6 +149,22 @@ class TestOpenStories:
         assert opener.told[1]["opening"] == wrong["opening"]
         assert "translator" in opener.told[1]["problem"]
 
+    def test_carries_on_past_a_story_claude_cant_open(self, tmp_path: Path) -> None:
+        paths = write_files(tmp_path, [BIALIK, SHABAZI], ROWS)
+
+        class Failing(FakeOpener):
+            def __call__(
+                self, entry: dict, streets: list[str], rejected: dict | None = None
+            ) -> dict:
+                if entry["he_name"] == BIALIK["he_name"]:
+                    raise RuntimeError("Claude stopped with max_tokens")
+                return super().__call__(entry, streets, rejected)
+
+        made = open_stories(*paths, Failing())
+
+        assert [name for name, _ in made] == [SHABAZI["he_name"]]
+        assert "opening" not in entries(paths[1])[BIALIK["he_name"]]
+
     def test_small_words_can_go(self, tmp_path: Path) -> None:
         tarmav = english('תרמ"ב', "Tarmav", "In this year, 1882, much happened.")
         rows = [row('תרמ"ב', "Tarmav", 'תרמ"ב')]
