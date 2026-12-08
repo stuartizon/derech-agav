@@ -108,7 +108,9 @@ class FakeRespeller:
         return self.changes.get(hebrew["name"], [])
 
 
-def write_files(tmp_path: Path, guide: list[dict], en: list[dict], rows: list[dict]) -> tuple:
+def write_files(
+    tmp_path: Path, guide: list[dict], en: list[dict], rows: list[dict]
+) -> tuple[Path, Path, Path]:
     guide_path = tmp_path / "he.json"
     guide_path.write_text(json.dumps({"source": "s", "credit": "c", "entries": guide}))
     index_path = tmp_path / "index.json"

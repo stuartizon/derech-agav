@@ -16,7 +16,7 @@ The guide's English translation names the people streets are named after, so it 
 
 Each row of the street index has the street's English name, `name_en`, and where it came from, `name_en_from`. It starts as OpenStreetMap's name, and a person checks it against written rules and changes it by hand where it's wrong. The street shapes build writes it into the street shapes, so the app shows it. The rules are in [pipeline/README.md](../../pipeline/README.md#english-names).
 
-The street's name is decided from the Hebrew name, OpenStreetMap and the guide's Hebrew entry, not from the translation, so the street index doesn't depend on the translation. The translation follows the street's spelling instead, so a person is spelled the same in the story as on the street.
+The street's name is decided from the Hebrew name, OpenStreetMap and the guide's Hebrew entry, not from the translation, so the street index doesn't depend on the translation. The translation follows the street's spelling instead, so a person is spelled the same in the story as on the street. `translate-street-guide` respells it: Claude is asked only which names in an entry to respell to match its streets and the streets its Hebrew text mentions, and the code makes the changes, so the translation isn't redone.
 
 ## Alternatives considered
 
