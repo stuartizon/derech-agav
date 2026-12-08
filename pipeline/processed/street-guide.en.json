@@ -5085,7 +5085,7 @@
       "name": "Heroes",
       "text": "This is one of the streets connected with the Yishuv's struggle and the War of Independence. Twelve of the fighters in the battles of 1948 were awarded the title \"Hero of Israel,\" but the name surely refers to many others as well who risked their lives, about four thousand of whom fell (about two thousand civilians were also killed). Other streets commemorating the struggle for independence include HaArba'a, HaGibor HaAlmoni, HaGeisot, HaTet-Zayin, HaLochamim, HaKovshim, HaLamed-He, HaMaavak, HaMagen, HaMaarakha, HaMishlatim, HaSayarim, HaPortsim, HaPalmach, HaKalaim, HaRekhesh and HaShlosha.",
       "spellings_hash": "c475e78dce393f528c0d3acfcc547e4b39e0e8d3717ce28591928c11a08208d5",
-      "opening": "As you walk HaGiborim Street, you're on a street whose name means the heroes.",
+      "opening": "HaGiborim means the heroes.",
       "replaces": "",
       "opening_hash": "8a0b789dbc85b4e485e6df62a2c72478887345bff1c8715d0a058eaf8046d17e"
     },
@@ -5703,7 +5703,7 @@
       "name": "Pilots",
       "text": "The street was originally meant to commemorate three pilots who fell in the War of Independence: David Sprinzak, Matti Sukenik and Modi Alon. The first two fell while defending Tel Aviv against Egyptian shelling from the sea. In the end, however, it was decided to name it in honor of those who guard the country's skies and serve those who come to it and leave it by air. The road, at the eastern edge of Tel Aviv, leads to Ben Gurion Airport in Lod, the country's main gateway.",
       "spellings_hash": "ab5eb9ae159619dc0e9ea67cbc7602ac5ec31c178ff02ce15ac178ea61f75062",
-      "opening": "As you walk HaTayasim Street, you're on a street whose name means the pilots, and its story begins with three of them.",
+      "opening": "HaTayasim means the pilots.",
       "replaces": "",
       "opening_hash": "7eecb777f79e67ac66530b05baeada4e7231c82d29e11072c72c51ab525aa8fb"
     },
@@ -9311,7 +9311,7 @@
       "name": "Eizik Charif",
       "text": "The nickname of Rabbi Yehoshua Isaac Shapira, the greatest authority on Jewish law of his generation. He served as rabbi in several towns in Poland and Germany, among them Slonim, Kalvarija and Tykocin. The books of questions and answers (responsa) he wrote included Emek Yehoshua and Nahalat Yehoshua. His other books include Sfat HaNahal, a collection of sermons; Noam Yerushalmi, novel interpretations of the Jerusalem Talmud; and Marbeh Tevunah, commentaries on the legends of the Sages. The street was named on the 100th anniversary of the death of the rabbi, whom many called \"the prince of Torah of his generation.\"",
       "spellings_hash": "2d995f94691f57996e27d85a81a3933594514877f455dd5e9c92588a2e414705",
-      "opening": "Walking Isaac Charif Street, you're on a street bearing the nickname of Rabbi Yehoshua Isaac Shapira, the greatest authority on Jewish law of his generation.",
+      "opening": "Isaac Charif Street is named for the nickname of Rabbi Yehoshua Isaac Shapira, the greatest authority on Jewish law of his generation.",
       "replaces": "The nickname of Rabbi Yehoshua Isaac Shapira, the greatest authority on Jewish law of his generation.",
       "opening_hash": "aa5dca3565dabaf5fcf6b3129d02aadbb3b0064b2c95578fd14ec309a074690b"
     },
@@ -9632,7 +9632,7 @@
       "name": "Dr. Saul Tchernichovsky",
       "text": "One of the greatest Hebrew poets, who was also a prolific translator. He was born in Russia, and his first poems were published in 1892. He studied medicine in Germany and Switzerland and received his doctorate in 1905. He worked as a country doctor, and during World War I he was an army doctor. From 1922 he lived in Berlin, where he made his living from translating and editing. In 1931 he immigrated to the Land of Israel and settled in Jerusalem, and in 1934 he moved to Tel Aviv, where he worked as a pediatrician in the city's schools. A year later, when he turned 60, he was made an honorary citizen of Tel Aviv. He wrote ballads and long poems, idylls and poems of the homeland. He sought to blend Jewish culture with world culture. He translated ancient literature (the Epic of Gilgamesh, Homer) and modern literature (Longfellow, Goethe). The street was named on the fourth anniversary of his death. The Tel Aviv Municipality awards a translation prize in his name.",
       "spellings_hash": "6d67c28e5984416850f436f4768d86fafd14ed208384e16f1f760dc5e095e0a6",
-      "opening": "As you walk Tchernichovsky Street, it's named for Dr. Saul Tchernichovsky, one of the greatest Hebrew poets, who was also a prolific translator.",
+      "opening": "Tchernichovsky Street is named for Dr. Saul Tchernichovsky, one of the greatest Hebrew poets, who was also a prolific translator.",
       "replaces": "One of the greatest Hebrew poets, who was also a prolific translator.",
       "opening_hash": "883d719e5cd1c531d318b3d0ae3392d9fd92f3e24f37ea3c1bdc042b30992fbe"
     },
@@ -10697,7 +10697,7 @@
       "name": "Kaf Gimel Yordei HaSira",
       "text": "In memory of 23 young members of the Haganah, seven of them from Tel Aviv, who vanished without a trace during World War II. They volunteered for a mission ordered by the British army and were sent out under the command of a British officer, Anthony Palmer, to sabotage the oil refineries in Tripoli, in northern Lebanon. The aim was to cut off vital fuel from the French Vichy government, which ruled Lebanon and collaborated with the Nazis. The boat, the Sea Lion, set sail under heavy secrecy on May 18, 1941, and was never heard from again. The public remembers them as the 23, because no one knew anything about their mission, and certainly not about the British officer who was with them.",
       "spellings_hash": "1c7e865b849ef328385642a0d9a725f5f50ed57926eca93ddfeb43efd45f71f0",
-      "opening": "As you walk Kaf Gimel Yordei HaSira, Hebrew for the 23 who went down in the boat, you're on a street named in their memory.",
+      "opening": "Kaf Gimel Yordei HaSira means the 23 who went down in the boat.",
       "replaces": "",
       "opening_hash": "2014fc17c4388bea4de11526eae9d4e914a6755eed1c7bf8dd9a30b868eef731"
     },
@@ -13699,8 +13699,8 @@
       "name": "Mordechai Namir",
       "text": "Member of the Knesset, Minister of Labor in the Israeli government, and the fifth mayor of Tel Aviv. He was born in Ukraine, was one of the Prisoners of Zion in the Soviet Union, and immigrated to the Land of Israel in 1924. Before the founding of the state he was active in the Histadrut, and later he served as Israel's envoy to the Soviet Union. From 1951 to 1969 he was a member of the Knesset, and at the same time he was secretary-general of the Histadrut from 1951 to 1956, Minister of Labor from 1956 to 1959, and mayor of Tel Aviv from 1959 to 1969. He was made an honorary citizen of the city in 1973. Within the city limits, the road named after him was formerly called Haifa Road.",
       "spellings_hash": "b56604742468c02392677ebaebc560b4fc75dba6ab65c805729dc72eff7c3277",
-      "opening": "As you walk Namir Road, you're on a road named for Mordechai Namir.",
-      "replaces": "",
+      "opening": "Namir Road is named for Mordechai Namir, member of the Knesset, Minister of Labor in the Israeli government, and the fifth mayor of Tel Aviv.",
+      "replaces": "Member of the Knesset, Minister of Labor in the Israeli government, and the fifth mayor of Tel Aviv.",
       "opening_hash": "040fdcd8b80bb4986938f914ac4aa677d3b54aa9916aa449bfed4280e27f5b2c"
     },
     {
@@ -15961,8 +15961,8 @@
       "name": "Zina Dizengoff",
       "text": "Named after Zina Dizengoff (1872–1930), wife of Dizengoff, the first mayor of Tel Aviv, who was active in the city's social life. The name was given to the square in 1934, during the lifetime of her husband the mayor, but the square's dedication ceremony was held in 1938.",
       "spellings_hash": "c3323038f3de5034e20b641dff6adbadadfe35015be92819eca4d3a17883aaef",
-      "opening": "As you walk through Dizengoff Square, you're in a square named for Zina Dizengoff.",
-      "replaces": "",
+      "opening": "Dizengoff Square is named after Zina Dizengoff (1872–1930), wife of Dizengoff, the first mayor of Tel Aviv, who was active in the city's social life.",
+      "replaces": "Named after Zina Dizengoff (1872–1930), wife of Dizengoff, the first mayor of Tel Aviv, who was active in the city's social life.",
       "opening_hash": "42c79f746f555f8bb2da7b3802676961504986f161269e364a16d757cb6794a9"
     },
     {
