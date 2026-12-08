@@ -195,6 +195,16 @@ class TestOpenStories:
                 + "and translator.",
                 "replaces": "",
             },
+            # What it replaces has to end where a sentence does, or the story goes on mid-sentence.
+            {
+                "opening": "Bialik Street is named for Hayim Nahman Bialik, poet and translator, born in Ukraine.",
+                "replaces": "Poet and translator. Born",
+            },
+            # An opening that replaces nothing mustn't say what the text then says again.
+            {
+                "opening": "Bialik Street is named for Hayim Nahman Bialik, poet and translator.",
+                "replaces": "",
+            },
             # It has to name the street.
             {"opening": "He was a poet.", "replaces": "Poet and translator."},
         ],
