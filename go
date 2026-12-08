@@ -35,7 +35,8 @@ usage() {
     echo "  fetch-street-guide   Fetch and parse the municipal street guide into pipeline/raw/street-guide.json, and check it"
     echo "  translate-street-guide [NAME...]"
     echo "                       Translate the guide's entries, or only the named ones, into pipeline/processed/street-guide.en.json"
-    echo "                       with Claude (needs ANTHROPIC_API_KEY; costs money, and skips entries already translated)"
+    echo "                       with Claude, and respell their names to follow the street index's English names"
+    echo "                       (needs ANTHROPIC_API_KEY; costs money, and skips entries already done)"
     echo
     echo "App, with Gradle:"
     echo "  app-build            Build the debug APK"
@@ -147,7 +148,7 @@ case "$command" in
         pipeline uv run --locked pytest street_guide_checks
         ;;
     translate-street-guide)
-        pipeline uv run --locked translate-street-guide raw/street-guide.json processed/street-guide.en.json "$@"
+        pipeline uv run --locked translate-street-guide raw/street-guide.json processed/street-index.json processed/street-guide.en.json "$@"
         ;;
     validate-style)
         npx --yes --package @maplibre/maplibre-gl-style-spec@26.5.1 gl-style-validate map-style/style.json

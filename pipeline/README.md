@@ -97,16 +97,20 @@ flowchart TD
     register("raw/street-register.json")
     guide("raw/street-guide.json")
     english("processed/street-guide.en.json")
+    index("processed/street-index.json")
 
     datagov --> fetchRegister --> register
     wikisource --> fetchGuide --> guide --> translate --> english
+    index --> translate
 
     classDef step fill:#E8E8E8,stroke:#6B6B6B,color:#1E2A3A
     classDef r2 fill:#F8BBD7,stroke:#E0408A,color:#1E2A3A
     classDef repo fill:#7FB8E6,stroke:#1D5FA8,color:#1E2A3A
     class fetchRegister,fetchGuide,translate step
-    class register,guide,english repo
+    class register,guide,english,index repo
 ```
+
+The translation reads the street index for its English street names, so the stories spell names the way the streets do (see [Translating it](#translating-it)). The street index never reads the translation.
 
 The app bundles the map, the street shapes and the translated guide.
 
@@ -208,7 +212,7 @@ Each row of `processed/street-index.json` has the street's English name in `name
 - Other kinds of street say what they are, in English, after the name: Rothschild Boulevard (שדרות), Habima Square (כיכר), Namir Road (דרך), Antebi Alley (סמטת), Reading Path (שביל, משעול), Wauchope Bridge, Carlebach Tunnel, Ayalon Promenade (טיילת) and Cinematheque Plaza (רחבת).
 - People are given name first. OpenStreetMap's spelling stays unless it misspells how a well-known person wrote their own name: Shimon Avidan, Oskar Schindler, Yigal Allon, Elisabeth Bergner, Schnitzler. A Russian -ov stays -ov (Sokolov, not Sokolow), and a famous street keeps its usual spelling (Shenkin, Levinsky).
 - Titles in the Hebrew name are kept, in English: Dr., Prof., Rabbi (for הרב and רבי), Judge and General. Talmudic sages keep Rav, Rabban and Rabbenu.
-- Everything else stays in Hebrew, written as OpenStreetMap mostly writes it, with ה as Ha joined to the next word: HaYarkon, HaHagana Road, Shaul HaMelekh, Haggai HaNavi, Binyamin MiTudela. English is used only where people already know the English name: King George, Jaffa, Tiberias, Plato, Aristotle. The story can explain a Hebrew name.
+- Everything else stays in Hebrew, written as OpenStreetMap mostly writes it, with ה as Ha joined to the next word: HaYarkon, HaHagana Road, Shaul HaMelech, Haggai HaNavi, Binyamin MiTudela. English is used only where people already know the English name: King George, Jaffa, Tiberias, Plato, Aristotle. The story can explain a Hebrew name. Where א or ע splits a doubled vowel, an apostrophe goes between them (Ya'akov, Ze'ev, Be'er Sheva, HaMa'apilim), so English readers don't read one long vowel; other vowel pairs run together (Noam). צ is written Tz (HaChalutzim), and both כ and ח are written Ch (HaMelech, Chaim), unless a name has a set English spelling (Bar Kokhba, Smuts, Noah, Hebron, Yitzhak), is the usual English name of a place in Israel (Hadera, Tel Hai, Nahal Oz), is Arabic (Naguib Mahfouz), or is how a well-known person wrote their own name (Hannah Szenes, Nahum Gutman).
 - A numbered street has no English name, since its number is the same in English.
 
 `tests/test_committed_streets.py` checks the parts of this a test can: that every named street has an English name, with no "Street" and no words in capitals. The street's English name comes from the Hebrew name, OpenStreetMap and the guide's Hebrew entry, not from the translation, so the street index doesn't depend on the translation.
@@ -244,7 +248,11 @@ export ANTHROPIC_API_KEY=...
 ./go translate-street-guide                                    # every entry not yet translated
 ```
 
+To run it without your own computer, start the **Translate street guide** workflow from the Actions tab on your branch. It uses the `ANTHROPIC_API_KEY` repository secret and commits the result back to the branch, even if the run fails partway.
+
 Each English entry has the `letter` and Hebrew name (`he_name`) of the entry it translates, its English `name` and `text`, and an `input_hash` of the Hebrew, the prompt and the model. A run skips entries whose hash is already in the file, so after a parser fix or a Wikisource edit it only translates the entries that changed, and it drops translations of entries that are gone. Changing the prompt or the model in `src/derech_agav_pipeline/street_guide/translate.py` changes every hash, so the next run translates everything again. Pointers to other entries have no text and aren't translated.
+
+The same run then respells names in the English to follow the streets' English names in the [street index](#english-names), so the story of the street called Aviasaf isn't about "Abiasaph". For each entry it tells Claude the English names of the streets named after it, and of the other streets whose Hebrew name, or whose namesake's surname, appears in the Hebrew text. Claude answers with only the names to respell, such as "Abiasaph" to "Aviasaf", and the code makes those changes to every whole word in the entry's `name` and `text`. Only people's names are respelled, and only their spelling: places, groups and words such as "Haganah" and "Beersheba" stay as the translation has them, and so do other forms of a name, such as "King Saul" and "Avicenna", even though their streets are HaHagana, Be'er Sheva, Shaul HaMelech and Ibn Sina. It asks about eight entries at once, prints every change as it makes it, to check in the pull request, and saves after each entry, so a stopped run carries on where it left off. Each respelled entry has a `spellings_hash` of the street names it followed, the respelling prompt and the model, so a run only respells again the entries whose streets have been renamed, or that were translated again. The prompt is in `src/derech_agav_pipeline/street_guide/respell.py`.
 
 ### Matching it to the streets
 

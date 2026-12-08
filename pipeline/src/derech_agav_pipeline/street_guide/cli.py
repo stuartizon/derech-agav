@@ -4,6 +4,7 @@ import argparse
 from pathlib import Path
 
 from .fetch import fetch_guide
+from .respell import ClaudeRespeller, respell_guide
 from .translate import ClaudeTranslator, translate_guide
 
 
@@ -20,11 +21,16 @@ def street_guide_main() -> None:
 
 def translate_main() -> None:
     parser = argparse.ArgumentParser(
-        description="Translate the street guide's entries into English with Claude."
+        description="Translate the street guide's entries into English with Claude, and "
+        "respell their names to follow the streets' English names."
     )
     parser.add_argument("guide", type=Path, help="the parsed Hebrew guide")
+    parser.add_argument("index", type=Path, help="the street index, with English street names")
     parser.add_argument("out", type=Path, help="JSON file of translations to update")
-    parser.add_argument("names", nargs="*", help="translate only these entries, by Hebrew name")
+    parser.add_argument("names", nargs="*", help="only these entries, by Hebrew name")
     args = parser.parse_args()
-    entries = translate_guide(args.guide, args.out, ClaudeTranslator(), args.names or None)
+    names = args.names or None
+    entries = translate_guide(args.guide, args.out, ClaudeTranslator(), names)
     print(f"Wrote {args.out}: {len(entries)} entries in English")
+    changes = respell_guide(args.guide, args.index, args.out, ClaudeRespeller(), names, workers=8)
+    print(f"Respelled {len(changes)} names to follow the streets")
