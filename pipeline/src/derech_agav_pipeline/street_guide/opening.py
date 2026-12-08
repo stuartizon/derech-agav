@@ -8,8 +8,10 @@ keeping every word that matters from what it replaces, so the story loses nothin
 The opening and the text it replaces are kept beside the translation, not written into it, so
 translating or respelling the text again doesn't lose them.
 
-Each opening records a hash of the story's English, its streets, the prompt and the model,
-so a run only asks again about stories that have changed.
+Each opening records a hash of the story's English and its streets, so a run only asks again
+about stories that have changed, and about openings that no longer pass the checks. Changing the
+prompt or the model doesn't write every opening again, because that costs money: to write some
+again, take their `opening_hash` out.
 """
 
 import hashlib
@@ -161,7 +163,7 @@ def open_stories(
         if not told_on or (names is not None and entry["he_name"] not in names):
             continue
         key = opening_hash(entry, told_on)
-        if entry.get("opening_hash") != key:
+        if entry.get("opening_hash") != key or _problem(entry, entry["text"], told_on):
             todo.append((i, told_on, key))
 
     made = []
@@ -221,16 +223,8 @@ def shape_for(he_name: str) -> str:
 
 
 def opening_hash(entry: dict, streets: list[str]) -> str:
-    """A hash of everything an opening depends on: the story, its streets, the prompt and the
-    model."""
-    inputs = {
-        "name": entry["name"],
-        "text": entry["text"],
-        "streets": streets,
-        "prompt": PROMPT,
-        "shape": shape_for(entry["he_name"]),
-        "model": MODEL,
-    }
+    """A hash of the story and its streets, which an opening has to be written again for."""
+    inputs = {"name": entry["name"], "text": entry["text"], "streets": streets}
     return hashlib.sha256(json.dumps(inputs, ensure_ascii=False).encode()).hexdigest()
 
 
