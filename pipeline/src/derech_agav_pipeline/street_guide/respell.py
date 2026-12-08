@@ -244,12 +244,20 @@ def follow_street_titles(index_path: Path, en_path: Path) -> list[tuple[str, dic
 
 
 def _same_words(title: str, street: str) -> bool:
-    """Whether a title and a street name are the same words, each spelled closely."""
+    """Whether a title and a street name are the same words, each spelled closely.
+
+    A street that adds Ha to a word (HaShofar for Shofar) is left out, because the title's
+    word is then usually ordinary English that the text uses too.
+    """
     a, b = title.split(), street.split()
     return len(a) == len(b) and all(
-        SequenceMatcher(None, x.lower(), y.lower()).ratio() >= 0.5
+        _has_ha(x) == _has_ha(y) and SequenceMatcher(None, x.lower(), y.lower()).ratio() >= 0.7
         for x, y in zip(a, b, strict=True)
     )
+
+
+def _has_ha(word: str) -> bool:
+    return re.match(r"Ha[A-Z]", word) is not None
 
 
 def spellings_hash(spellings: dict) -> str:
