@@ -5,10 +5,13 @@ permanent `id`, the official `register_name` for that ID in the street register,
 ID was matched (`id_matched_by`), then the `guide_entry` that tells its story, by its Hebrew
 heading in the street guide, and how that was matched (`guide_entry_matched_by`): by the
 "same name" or a "similar name", "own" for an ID of our own, "none" for no entry, or "by hand".
-Last, `checked` says whether a person has checked the row.
+Then comes the street's English name, `name_en`, which the app and the map show, and where it
+came from (`name_en_from`): "OpenStreetMap", "by hand", or "none" for no name. Last, `checked`
+says whether a person has checked the row.
 
-Building the street shapes adds a row for each new street. Where both names are the same it's
-checked already, and anything else is left for a person to check. Rows already in the file are
+Building the street shapes adds a row for each new street, with OpenStreetMap's English name.
+Where both names are the same and it has an English name, it's checked already, and anything
+else is left for a person to check. Rows already in the file are
 kept as they are, so an ID never changes and hand fixes stick.
 """
 
@@ -35,13 +38,18 @@ def write_rows(path: Path, rows: list[dict]) -> None:
 
 
 def add_rows(
-    streets: Mapping[str, BaseGeometry], register: list[dict], entries: list[dict], rows: list[dict]
+    streets: Mapping[str, BaseGeometry],
+    names_en: Mapping[str, str | None],
+    register: list[dict],
+    entries: list[dict],
+    rows: list[dict],
 ) -> list[dict]:
     """Add a row for each street that has none, and return every row, sorted by street.
 
-    `streets` are the street shapes by Hebrew name, `register` the street register's rows and
-    `entries` the street guide's. A new row is checked only if both its ID and its entry
-    matched by the same name.
+    `streets` are the street shapes by Hebrew name, `names_en` their English names in
+    OpenStreetMap, `register` the street register's rows and `entries` the street guide's. A new
+    row is checked only if both its ID and its entry matched by the same name, and it has an
+    English name or is a numbered street, whose number needs none.
     """
     existing = [
         {"street": r["street"], "id": r["id"], "register": r["register_name"], "match": "checked"}
@@ -51,16 +59,24 @@ def add_rows(
     new_streets = sorted(streets.keys() - known)
     matches = {match["street"]: match for match in match_streets(new_streets, entries)}
     new = [
-        {
-            "street": row["street"],
-            "id": row["id"],
-            "register_name": row["register"],
-            "id_matched_by": row["match"],
-            "guide_entry": matches[row["street"]]["entry"],
-            "guide_entry_matched_by": matches[row["street"]]["match"],
-            "checked": row["match"] == matches[row["street"]]["match"] == "same name",
-        }
+        _new_row(row, matches[row["street"]], names_en.get(row["street"]))
         for row in assign_ids(streets, register, existing)
         if row["street"] not in known
     ]
     return sorted([*rows, *new], key=lambda row: row["street"])
+
+
+def _new_row(id_row: dict, match: dict, name_en: str | None) -> dict:
+    street = id_row["street"]
+    return {
+        "street": street,
+        "id": id_row["id"],
+        "register_name": id_row["register"],
+        "id_matched_by": id_row["match"],
+        "guide_entry": match["entry"],
+        "guide_entry_matched_by": match["match"],
+        "name_en": name_en,
+        "name_en_from": "OpenStreetMap" if name_en else "none",
+        "checked": id_row["match"] == match["match"] == "same name"
+        and (name_en is not None or street.isdigit()),
+    }

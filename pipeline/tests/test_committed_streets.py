@@ -63,3 +63,41 @@ def test_every_matched_entry_is_one_entry_with_text_in_the_guide() -> None:
     ]
 
     assert wrong == []
+
+
+def test_every_named_street_has_an_english_name() -> None:
+    # A numbered street, like 1019, is the same number in English.
+    missing = [
+        row["street"] for row in rows() if row["name_en"] is None and not row["street"].isdigit()
+    ]
+
+    assert missing == [], (
+        "Give these streets an English name in pipeline/processed/street-index.json, "
+        '(and say "by hand")'
+    )
+    assert {row["name_en_from"] for row in rows()} <= {"OpenStreetMap", "by hand", "none"}
+
+
+def test_english_names_follow_the_naming_rules() -> None:
+    # The rules are in pipeline/README.md, under "English names".
+    wrong = [
+        row["name_en"]
+        for row in rows()
+        if row["name_en"]
+        and (
+            # Written in capitals, like the city's own list. Initials, like Y.L. Peretz, are fine.
+            any(
+                len(letters) > 3 and letters.isupper()
+                for letters in (
+                    "".join(filter(str.isalpha, word)) for word in row["name_en"].split()
+                )
+            )
+            # The kind of street goes unsaid, as on the map's signs: Dizengoff, not Dizengoff
+            # Street.
+            or any(word in {"Street", "St.", "Rehov"} for word in row["name_en"].split())
+            or row["name_en"] != row["name_en"].strip()
+            or "  " in row["name_en"]
+        )
+    ]
+
+    assert wrong == []
