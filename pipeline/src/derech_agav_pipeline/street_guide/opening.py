@@ -88,7 +88,7 @@ SHAPES = [
     'Street." For a place, thing or idea, start with the street instead.'
     'Start with the street remembering: "Bialik Street remembers Hayim Nahman Bialik, poet..."',
     "Start with the walk: \"As you walk Bialik Street, you're on a street named for Hayim "
-    'Nahman Bialik, poet..."',
+    'Nahman Bialik, poet..." For a place, thing or idea, start with the street instead.',
 ]
 
 _SCHEMA = {
