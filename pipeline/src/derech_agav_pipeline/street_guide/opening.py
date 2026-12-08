@@ -78,7 +78,9 @@ SHAPES = [
     'Start with the street: "Bialik Street is named for Hayim Nahman Bialik..."',
     "Start with who it's named for, if a person: \"Hayim Nahman Bialik is the namesake of "
     'Bialik Street." For a place, thing or idea, start with the street instead.',
-    'Start with the street remembering: "Bialik Street remembers Hayim Nahman Bialik..."',
+    "Start with the street remembering, if it's named for a person: \"Bialik Street remembers "
+    "Hayim Nahman Bialik...\" A place, thing or idea that still exists isn't remembered: say the "
+    "street is named for it.",
 ]
 
 _SCHEMA = {
