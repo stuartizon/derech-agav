@@ -1,0 +1,213 @@
+"""Tests for respelling the translated street guide to follow the streets' English names."""
+
+import json
+from pathlib import Path
+from types import SimpleNamespace
+
+import pytest
+
+from derech_agav_pipeline.street_guide.respell import (
+    ClaudeRespeller,
+    apply_changes,
+    respell_guide,
+    street_spellings,
+)
+
+
+def hebrew(name: str, text: str, see: str | None = None) -> dict:
+    return {
+        "name": name,
+        "other_names": [],
+        "street_type": None,
+        "born": None,
+        "died": None,
+        "see": see,
+        "text": text,
+        "letter": name[0],
+        "revision": 1,
+    }
+
+
+def english(he_name: str, name: str, text: str) -> dict:
+    return {"letter": he_name[0], "he_name": he_name, "input_hash": "h", "name": name, "text": text}
+
+
+def row(street: str, name_en: str | None, guide_entry: str | None = None) -> dict:
+    return {
+        "street": street,
+        "id": 1,
+        "register_name": street,
+        "id_matched_by": "same name",
+        "guide_entry": guide_entry,
+        "guide_entry_matched_by": "same name",
+        "name_en": name_en,
+        "name_en_from": "OpenStreetMap",
+        "checked": True,
+    }
+
+
+AVIASAF = hebrew("אביאסף", "מבני קורח, ראו גם דיזנגוף.")
+AVIASAF_EN = english("אביאסף", "Abiasaph", "One of the sons of Korah; see also Dizengof.")
+DIZENGOFF = hebrew("דיזנגוף, מאיר", "ראש העירייה הראשון.")
+DIZENGOFF_EN = english("דיזנגוף, מאיר", "Meir Dizengoff", "The first mayor.")
+ROWS = [
+    row("אביאסף", "Aviasaf", "אביאסף"),
+    row("דיזנגוף", "Dizengoff", "דיזנגוף, מאיר"),
+    row("כיכר דיזנגוף", "Dizengoff Square", "דיזנגוף, מאיר"),
+    row("1063", None),
+]
+
+
+class TestStreetSpellings:
+    def test_lists_the_streets_named_after_the_entry(self) -> None:
+        spellings = street_spellings(DIZENGOFF, ROWS)
+        assert spellings["streets"] == ["Dizengoff", "Dizengoff Square"]
+
+    def test_lists_other_streets_the_hebrew_text_mentions(self) -> None:
+        spellings = street_spellings(AVIASAF, ROWS)
+        assert spellings["streets"] == ["Aviasaf"]
+        assert {"hebrew": "דיזנגוף", "english": "Dizengoff"} in spellings["mentioned"]
+
+    def test_finds_a_mention_with_a_hebrew_prefix_letter(self) -> None:
+        entry = hebrew("אביאסף", "גר ברחוב, ובדיזנגוף.")
+        assert {"hebrew": "דיזנגוף", "english": "Dizengoff"} in street_spellings(entry, ROWS)[
+            "mentioned"
+        ]
+
+    def test_doesnt_find_a_name_inside_another_word(self) -> None:
+        entry = hebrew("אביאסף", "דיזנגופים רבים.")
+        assert street_spellings(entry, ROWS)["mentioned"] == []
+
+    def test_leaves_out_streets_with_no_english_name(self) -> None:
+        entry = hebrew("אביאסף", "ליד 1063.")
+        assert street_spellings(entry, ROWS)["mentioned"] == []
+
+
+class TestApplyChanges:
+    def test_replaces_every_whole_word_in_the_name_and_text(self) -> None:
+        entry = english("אביאסף", "Abiasaph", "Abiasaph's father; Abiasaph again; Abiasaphite.")
+        changed, unused = apply_changes(entry, [{"from": "Abiasaph", "to": "Aviasaf"}])
+        assert changed["name"] == "Aviasaf"
+        assert changed["text"] == "Aviasaf's father; Aviasaf again; Abiasaphite."
+        assert unused == []
+
+    def test_reports_changes_whose_text_isnt_there(self) -> None:
+        _, unused = apply_changes(AVIASAF_EN, [{"from": "Nowhere", "to": "Somewhere"}])
+        assert unused == [{"from": "Nowhere", "to": "Somewhere"}]
+
+
+class FakeRespeller:
+    """Changes what it's told to, and remembers which entries it was asked about."""
+
+    def __init__(self, changes: dict[str, list[dict]] | None = None) -> None:
+        self.changes = changes or {}
+        self.asked: list[tuple[str, dict]] = []
+
+    def __call__(self, hebrew: dict, english: dict, spellings: dict) -> list[dict]:
+        self.asked.append((hebrew["name"], spellings))
+        return self.changes.get(hebrew["name"], [])
+
+
+def write_files(tmp_path: Path, guide: list[dict], en: list[dict], rows: list[dict]) -> tuple:
+    guide_path = tmp_path / "he.json"
+    guide_path.write_text(json.dumps({"source": "s", "credit": "c", "entries": guide}))
+    index_path = tmp_path / "index.json"
+    index_path.write_text(json.dumps({"streets": rows}))
+    en_path = tmp_path / "en.json"
+    en_path.write_text(json.dumps({"model": "m", "entries": en}))
+    return guide_path, index_path, en_path
+
+
+class TestRespellGuide:
+    def test_respells_entries_and_writes_them(self, tmp_path: Path) -> None:
+        paths = write_files(tmp_path, [AVIASAF, DIZENGOFF], [AVIASAF_EN, DIZENGOFF_EN], ROWS)
+        respell = FakeRespeller(
+            {
+                "אביאסף": [
+                    {"from": "Abiasaph", "to": "Aviasaf"},
+                    {"from": "Dizengof", "to": "Dizengoff"},
+                ]
+            }
+        )
+        changes = respell_guide(*paths, respell)
+
+        aviasaf, dizengoff = json.loads(paths[2].read_text())["entries"]
+        assert aviasaf["name"] == "Aviasaf"
+        assert aviasaf["text"] == "One of the sons of Korah; see also Dizengoff."
+        assert dizengoff["text"] == DIZENGOFF_EN["text"]
+        assert len(aviasaf["spellings_hash"]) == 64
+        assert changes == [
+            ("אביאסף", {"from": "Abiasaph", "to": "Aviasaf"}),
+            ("אביאסף", {"from": "Dizengof", "to": "Dizengoff"}),
+        ]
+
+    def test_tells_claude_the_street_spellings(self, tmp_path: Path) -> None:
+        paths = write_files(tmp_path, [AVIASAF], [AVIASAF_EN], ROWS)
+        respell = FakeRespeller()
+        respell_guide(*paths, respell)
+        [(name, spellings)] = respell.asked
+        assert name == "אביאסף"
+        assert spellings == street_spellings(AVIASAF, ROWS)
+
+    def test_skips_entries_already_respelled_with_the_same_spellings(self, tmp_path: Path) -> None:
+        paths = write_files(tmp_path, [AVIASAF, DIZENGOFF], [AVIASAF_EN, DIZENGOFF_EN], ROWS)
+        respell_guide(*paths, FakeRespeller())
+
+        respell = FakeRespeller()
+        respell_guide(*paths, respell)
+        assert respell.asked == []
+
+    def test_respells_again_when_a_street_name_changes(self, tmp_path: Path) -> None:
+        paths = write_files(tmp_path, [AVIASAF, DIZENGOFF], [AVIASAF_EN, DIZENGOFF_EN], ROWS)
+        respell_guide(*paths, FakeRespeller())
+
+        renamed = [row("אביאסף", "Avi'asaf", "אביאסף"), *ROWS[1:]]
+        paths[1].write_text(json.dumps({"streets": renamed}))
+        respell = FakeRespeller()
+        respell_guide(*paths, respell)
+        assert [name for name, _ in respell.asked] == ["אביאסף"]
+
+    def test_respells_only_the_named_entries(self, tmp_path: Path) -> None:
+        paths = write_files(tmp_path, [AVIASAF, DIZENGOFF], [AVIASAF_EN, DIZENGOFF_EN], ROWS)
+        respell = FakeRespeller()
+        respell_guide(*paths, respell, names=["דיזנגוף, מאיר"])
+        assert [name for name, _ in respell.asked] == ["דיזנגוף, מאיר"]
+
+    def test_skips_entries_with_no_street_spellings(self, tmp_path: Path) -> None:
+        lonely = hebrew("אחר", "טקסט.")
+        paths = write_files(tmp_path, [lonely], [english("אחר", "Other", "Text.")], ROWS)
+        respell = FakeRespeller()
+        respell_guide(*paths, respell)
+        assert respell.asked == []
+        [entry] = json.loads(paths[2].read_text())["entries"]
+        assert len(entry["spellings_hash"]) == 64
+
+
+class FakeMessages:
+    def __init__(self, reply: str, stop_reason: str = "end_turn") -> None:
+        self.reply, self.stop_reason = reply, stop_reason
+        self.requests: list[dict] = []
+
+    def create(self, **request: object) -> SimpleNamespace:
+        self.requests.append(request)
+        block = SimpleNamespace(type="text", text=self.reply)
+        return SimpleNamespace(content=[block], stop_reason=self.stop_reason)
+
+
+class TestClaudeRespeller:
+    def test_sends_both_languages_and_the_spellings_and_reads_the_changes(self) -> None:
+        messages = FakeMessages('{"changes": [{"from": "Abiasaph", "to": "Aviasaf"}]}')
+        respell = ClaudeRespeller(SimpleNamespace(messages=messages))
+        spellings = street_spellings(AVIASAF, ROWS)
+
+        assert respell(AVIASAF, AVIASAF_EN, spellings) == [{"from": "Abiasaph", "to": "Aviasaf"}]
+        [request] = messages.requests
+        prompt = json.dumps(request["messages"], ensure_ascii=False)
+        for part in (AVIASAF["text"], AVIASAF_EN["text"], "Aviasaf", "Dizengoff"):
+            assert part in prompt
+        assert request["output_config"]["format"]["type"] == "json_schema"
+
+    def test_fails_when_claude_doesn_t_finish(self) -> None:
+        respell = ClaudeRespeller(SimpleNamespace(messages=FakeMessages("{", "max_tokens")))
+        with pytest.raises(RuntimeError, match="max_tokens"):
+            respell(AVIASAF, AVIASAF_EN, street_spellings(AVIASAF, ROWS))
