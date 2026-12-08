@@ -28,7 +28,7 @@ it aloud to someone walking down the street, with headphones on, and shows it as
 of the story's text.
 
 You get the story's title and text, translated from the Tel Aviv-Yafo Municipality's street \
-guide, and "streets": the English names of the streets it's told on.
+guide, "streets": the English names of the streets it's told on, and "shape": how to begin.
 
 Write one sentence that says which street this is and who or what it's named after, and \
 that leads into the text, so the story reads on from it. It usually takes in the text's \
@@ -47,10 +47,28 @@ are ("Nordau Boulevard, and the alley off it").
 - Where the street's name is Hebrew and the title is its English meaning or another \
 form, say both, so the listener knows they're one: "Ezov is Hebrew for hyssop", "HaTamar \
 means the date palm". Use "the" and lower case where English would ("the date palm").
-- Vary how you begin, as a good guide would. Don't start with "You're on".
-- Use only what the text says. Add no facts, and leave out the years in brackets.
+- Begin the way "shape" says. Each story gets one of a few shapes, so that a walk's \
+stories don't all begin alike. Follow it unless it really doesn't fit, and never start \
+with "You're on".
+- Say what a Hebrew name means once, not twice.
+- Each description must fit what it's attached to. Where the text says "One of the \
+streets named for...", that's about the street, not the person or place it's named for.
+- Use only what the text says, and add no facts. Keep any years you replace, said \
+naturally ("who lived from 1870 to 1949").
 - Keep it short and easy to say aloud: under 30 words, in plain, warm American English.
 - Use commas, not em dashes, and no interpuncts."""
+
+# How an opening may begin. Each story gets one, picked from its name, so a walk's stories
+# don't all begin alike, as they do when Claude writes each one on its own.
+SHAPES = [
+    'Start with the street: "Bialik Street is named for Hayim Nahman Bialik, poet..."',
+    "Start with who or what it's named for: \"Hayim Nahman Bialik, poet..., gave his name to "
+    'Bialik Street."',
+    'Start with "This is": "This is Bialik Street, named for Hayim Nahman Bialik, poet..."',
+    'Start with the street remembering: "Bialik Street remembers Hayim Nahman Bialik, poet..."',
+    "Start with the walk: \"As you walk Bialik Street, you're on a street named for Hayim "
+    'Nahman Bialik, poet..."',
+]
 
 _SCHEMA = {
     "type": "object",
@@ -83,7 +101,12 @@ class ClaudeOpener:
         self._client = client
 
     def __call__(self, entry: dict, streets: list[str]) -> dict:
-        story = {"name": entry["name"], "text": entry["text"], "streets": streets}
+        story = {
+            "name": entry["name"],
+            "text": entry["text"],
+            "streets": streets,
+            "shape": shape_for(entry["he_name"]),
+        }
         response = self._client.messages.create(
             model=MODEL,
             max_tokens=4000,
@@ -161,6 +184,12 @@ def open_stories(
     return made
 
 
+def shape_for(he_name: str) -> str:
+    """The shape a story's opening takes, the same every time for the same story."""
+    digest = hashlib.sha256(he_name.encode()).digest()
+    return SHAPES[int.from_bytes(digest[:4]) % len(SHAPES)]
+
+
 def opening_hash(entry: dict, streets: list[str]) -> str:
     """A hash of everything an opening depends on: the story, its streets, the prompt and the
     model."""
@@ -169,6 +198,7 @@ def opening_hash(entry: dict, streets: list[str]) -> str:
         "text": entry["text"],
         "streets": streets,
         "prompt": PROMPT,
+        "shape": shape_for(entry["he_name"]),
         "model": MODEL,
     }
     return hashlib.sha256(json.dumps(inputs, ensure_ascii=False).encode()).hexdigest()
