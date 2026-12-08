@@ -31,25 +31,30 @@ This runs in CI when the map or street shapes code, `processed/street-index.json
 
 ```mermaid
 flowchart TD
-    buildMap["build-map"]
-    buildShapes["build-street-shapes"]
-
     r2osm("raw/osm/&lt;sha256&gt;.osm.pbf")
     streetIndex("processed/street-index.json")
+
+    subgraph build [" "]
+        direction LR
+        buildMap["build-map"]
+        buildShapes["build-street-shapes"]
+    end
+
     tiles("app/map/&lt;sha256&gt;.pmtiles")
     shapes("app/street-shapes/&lt;sha256&gt;.geojson")
 
-    r2osm --> buildMap & buildShapes
-    streetIndex --> buildMap & buildShapes
+    r2osm & streetIndex --> build
     buildMap --> tiles
     buildShapes --> shapes
 
     classDef step fill:#E8E8E8,stroke:#6B6B6B,color:#1E2A3A
     classDef r2 fill:#F8BBD7,stroke:#E0408A,color:#1E2A3A
     classDef repo fill:#7FB8E6,stroke:#1D5FA8,color:#1E2A3A
+    classDef both fill:none,stroke:#B0B0B0
     class buildMap,buildShapes step
     class r2osm,tiles,shapes r2
     class streetIndex repo
+    class build both
 ```
 
 ### Refreshing the OpenStreetMap data
