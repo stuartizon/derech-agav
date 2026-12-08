@@ -206,7 +206,7 @@ Each row of `processed/street-index.json` has the street's English name in `name
 
 - A street is just its name, as people say it: Dizengoff, not Dizengoff Street.
 - Other kinds of street say what they are, in English, after the name: Rothschild Boulevard (שדרות), Habima Square (כיכר), Namir Road (דרך), Antebi Alley (סמטת), Reading Path (שביל, משעול), Wauchope Bridge, Carlebach Tunnel, Ayalon Promenade (טיילת) and Cinematheque Plaza (רחבת).
-- People are given name first, spelled the way they spelled it themselves, or as they're best known in English: Shimon Avidan, Oskar Schindler, Yigal Allon, Elisabeth Bergner.
+- People are given name first. OpenStreetMap's spelling stays unless it misspells how a well-known person wrote their own name: Shimon Avidan, Oskar Schindler, Yigal Allon, Elisabeth Bergner, Schnitzler. A Russian -ov stays -ov (Sokolov, not Sokolow), and a famous street keeps its usual spelling (Shenkin, Levinsky).
 - Titles in the Hebrew name are kept, in English: Dr., Prof., Rabbi (for הרב and רבי), Judge and General. Talmudic sages keep Rav, Rabban and Rabbenu.
 - Everything else stays in Hebrew, written as OpenStreetMap mostly writes it, with ה as Ha joined to the next word: HaYarkon, HaHagana Road, Shaul HaMelekh, Haggai HaNavi, Binyamin MiTudela. English is used only where people already know the English name: King George, Jaffa, Tiberias, Plato, Aristotle. The story can explain a Hebrew name.
 - A numbered street has no English name, since its number is the same in English.
