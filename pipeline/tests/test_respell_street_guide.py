@@ -9,6 +9,7 @@ import pytest
 from derech_agav_pipeline.street_guide.respell import (
     ClaudeRespeller,
     apply_changes,
+    follow_street_titles,
     respell_guide,
     street_spellings,
 )
@@ -231,3 +232,53 @@ class TestClaudeRespeller:
         respell = ClaudeRespeller(SimpleNamespace(messages=FakeMessages("{", "max_tokens")))
         with pytest.raises(RuntimeError, match="max_tokens"):
             respell(AVIASAF, AVIASAF_EN, street_spellings(AVIASAF, ROWS))
+
+
+def test_titles_follow_their_street_when_spelled_another_way(tmp_path: Path) -> None:
+    en_path = tmp_path / "en.json"
+    index_path = tmp_path / "index.json"
+    zichron = english("זכרון יעקב", "Zikhron Ya'akov", "Zikhron Ya'akov was founded in 1882.")
+    index_path.write_text(
+        json.dumps(
+            {
+                "streets": [
+                    row("זכרון יעקב", "Zichron Ya'akov", "זכרון יעקב"),
+                    row("אזוב", "Ezov", "אזוב"),
+                    row("השופר", "HaShofar", "השופר"),
+                    row("מור", "Mor", "מור"),
+                    row("בודנהיימר", "Dr. Bodenheimer", "בודנהיימר"),
+                    row("כיכר דיזנגוף", "Dizengoff Square", "דיזנגוף, מאיר"),
+                ]
+            }
+        )
+    )
+    en_path.write_text(
+        json.dumps(
+            {
+                "entries": [
+                    zichron,
+                    english("אזוב", "Hyssop", "A plant."),
+                    english("השופר", "Shofar", "The Shofar is blown."),
+                    english("מור", "Myrrh", "A resin."),
+                    english("בודנהיימר", "Max Bodenheimer", "A Zionist."),
+                    DIZENGOFF_EN,
+                ]
+            }
+        )
+    )
+
+    made = follow_street_titles(index_path, en_path)
+
+    entries = json.loads(en_path.read_text())["entries"]
+    assert entries[0]["name"] == "Zichron Ya'akov"
+    assert entries[0]["text"] == "Zichron Ya'akov was founded in 1882."
+    # Translated names, a word the street adds Ha to, another form of a person's name, and
+    # a street with fewer words than the title stay as they are.
+    assert [e["name"] for e in entries[1:]] == [
+        "Hyssop",
+        "Shofar",
+        "Myrrh",
+        "Max Bodenheimer",
+        "Meir Dizengoff",
+    ]
+    assert made == [("זכרון יעקב", {"from": "Zikhron Ya'akov", "to": "Zichron Ya'akov"})]

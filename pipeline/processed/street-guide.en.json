@@ -285,7 +285,7 @@
       "letter": "א",
       "he_name": "אהלי יעקב",
       "input_hash": "27f1a5ed49a4d8b1670be1936a503a9845c8cb0fe959dc9d50818c75abe705b9",
-      "name": "Ohalei Yaakov",
+      "name": "Ohalei Ya'akov",
       "text": "The title of a book by Rabbi Jacob Rosenheim (1870–1965), one of the founders of the World Agudath Israel Organization, who served as its president from 1929 until his death. Born in Germany, he founded a publishing house that printed religious books and bought a newspaper that served as a mouthpiece for Haredi Judaism. He emigrated from Germany to Britain in 1933 and to the United States in 1940. In his final years he lived in Tel Aviv and supported his party's integration into the institutions of government.",
       "spellings_hash": "af1a3dff9437688fc76d0e0c4285cf49af65155872b37d8b260d95a81aa05900"
     },
@@ -405,7 +405,7 @@
       "letter": "א",
       "he_name": "אור החיים",
       "input_hash": "a72117c87f904a0e3e5949e8d6d72c020fb2c7884b794ad9eb941d935884ff54",
-      "name": "Or HaChaim",
+      "name": "Or HaChayim",
       "text": "The name of a book by Rabbi Chaim ben Atar, a popular commentary on the Torah that contains Kabbalistic elements. Nearby are other streets named after books, among them the Kuzari.",
       "spellings_hash": "4aefa917f95ab3d24c1dce626e922cec5915f9ab5999ca6e260a1a4148167061"
     },
@@ -477,15 +477,15 @@
       "letter": "א",
       "he_name": "אחווה",
       "input_hash": "3ef4055dbd95527b7e91cac16ccf500ec9f5703b4d07ed34a2bf1e2caf26cb4b",
-      "name": "Ahva",
-      "text": "A Hebrew neighborhood on the outskirts of Jaffa, north of Neve Tzedek. It was built in 1899 by a mutual aid association (or \"lodge\") of that name, founded in Jerusalem in 1890. Its founders were A. A. Kahana and Y. HaCohen Milner. It was called the Sha'arei Ahva neighborhood. Agnon describes living there in his story \"Etzel Hemdat\" (\"At Hemdat's\"). The writer S. Ben-Zion lived there. Rabbi A. I. HaCohen Kook lived nearby when he arrived in the Land of Israel in 1904.",
+      "name": "Achva",
+      "text": "A Hebrew neighborhood on the outskirts of Jaffa, north of Neve Tzedek. It was built in 1899 by a mutual aid association (or \"lodge\") of that name, founded in Jerusalem in 1890. Its founders were A. A. Kahana and Y. HaCohen Milner. It was called the Sha'arei Achva neighborhood. Agnon describes living there in his story \"Etzel Hemdat\" (\"At Hemdat's\"). The writer S. Ben-Zion lived there. Rabbi A. I. HaCohen Kook lived nearby when he arrived in the Land of Israel in 1904.",
       "spellings_hash": "02a2286147a554b4dc02d21bba9f6d691bba34e266f514d78aed1569f08f9d0d"
     },
     {
       "letter": "א",
       "he_name": "אחוזת בית",
       "input_hash": "d08a0b24095a0649b656cbca07fd3d6c16364a72f4a5c964beb1a0a617b9ffad",
-      "name": "Ahuzat Bayit",
+      "name": "Achuzat Bayit",
       "text": "The society that founded a neighborhood of this name, which became Tel Aviv. Its name is symbolic, as it says in the Bible: \"in a house of the land of your possession\" (Leviticus 14). It was established in 1906, and at its first general meeting, held at the Yeshurun Club in Jaffa, the society's committee was elected: chairman Akiva Arieh Weiss and members Dov Berger, Yehezkel Danin, David Hayutman and David Smilansky. The cornerstone of the first house was laid in 1909. A year later, a proposal raised by Menachem Shenkin to call the city Tel Aviv was accepted. The name is that of the place where the exiles lived in Babylonia, on the River Chebar (Ezekiel 3), and also that of literary works that drew on the biblical place name, above all the most famous of them, N. Sokolov's poetic translation of Herzl's book Altneuland.",
       "spellings_hash": "f82730eff446cc94a24b0e31e55fa7d28fc0f3578f4dcecebf8a97d0d99dfb75"
     },
@@ -597,8 +597,8 @@
       "letter": "א",
       "he_name": "איל\"ן",
       "input_hash": "2d2e304f3b516c477fdc6000afaa8f3f060e24de5a4dd1b5bdd9012d30760cea",
-      "name": "ILAN",
-      "text": "The Israeli Organization for Handicapped Children (ILAN). It was founded in the 1950s to raise donations from the public and help families whose children had contracted infantile paralysis (polio). It was later converted to providing assistance to children with cerebral palsy and their families.",
+      "name": "Ilan",
+      "text": "The Israeli Organization for Handicapped Children (Ilan). It was founded in the 1950s to raise donations from the public and help families whose children had contracted infantile paralysis (polio). It was later converted to providing assistance to children with cerebral palsy and their families.",
       "spellings_hash": "0132444445a4a6a8cbc52ab4a2d4f133013fef03de5ba64ce778000221bb19e3"
     },
     {
@@ -637,7 +637,7 @@
       "letter": "א",
       "he_name": "משה איסֶרליש",
       "input_hash": "7705e24f51aa76acafcfe122dfde2e0a1ae0abd0c4b149b0b34629c44c59edc1",
-      "name": "Moses Isserles",
+      "name": "Moshe Isserles",
       "text": "One of the greatest halakhic decisors (authorities on Jewish law), known by the acronym of his name, the Rema. He was born in Kraków, Poland, and served as a rabbi there. He was a member of the Council of Four Lands. He is known as the one who \"spread a tablecloth\" over the Shulchan Arukh (\"Set Table\"), the book by Rabbi Joseph Karo: that is, he published additions setting out the customs and legal practices of Eastern European Jews that were missing from Karo's book.",
       "spellings_hash": "aa4afb10c855b06b451c7def339ae5085f133df1213a9631b4e3b1e9077cd8da"
     },
@@ -749,8 +749,8 @@
       "letter": "א",
       "he_name": "אלוף בצלות",
       "input_hash": "87a2395b27d7f8498f7d342ad29c6e5c20826accfba39c97ee5f8461ab562d2d",
-      "name": "Aluf Batzlot",
-      "text": "Half the title of a work by Hayim Nahman Bialik, \"Aluf Batzlot ve-Aluf Shum\" (\"The Onion Chief and the Garlic Chief\"), in which the poet developed a folk tale about the wise and the would-be wise. It is no coincidence that the street is near the market, with its vegetable stalls, onions among them. The work was published as a separate book with illustrations by Yael Lior.",
+      "name": "Aluf Batzlut",
+      "text": "Half the title of a work by Hayim Nahman Bialik, \"Aluf Batzlut ve-Aluf Shum\" (\"The Onion Chief and the Garlic Chief\"), in which the poet developed a folk tale about the wise and the would-be wise. It is no coincidence that the street is near the market, with its vegetable stalls, onions among them. The work was published as a separate book with illustrations by Yael Lior.",
       "spellings_hash": "f2a6e2f358d801c405bcd08a2bf2fe058ff1684ed92f6566034570cdf2bb04f7"
     },
     {
@@ -893,7 +893,7 @@
       "letter": "א",
       "he_name": "אלעזר בן יוסֵי",
       "input_hash": "a25cb6970c1a06a5046a9c7f69ed4d7308511fbc6f2f93bcec73a8a4b743bd29",
-      "name": "Elazar ben Yossi",
+      "name": "Elazar Ben Yossi",
       "text": "One of the greatest of the \"masters of Aggadah\" and one of the last seven disciples of Rabbi Akiva. He was among the sages of Usha. Only one saying of his was preserved in the Mishnah. He left behind rules by which the Aggadah is to be interpreted, much as the Halakha is. Rabbi Elazar ben Shimon said of him: \"Wherever you find the words of Rabbi Eliezer, son of Rabbi Yose the Galilean, in the Aggadah, make your ear like a funnel\" (Hullin 89).",
       "spellings_hash": "56edc6ce80c46900fe4c8801a86c2fa9416567c099bfe8c4cbb1277bc6289a7f"
     },
@@ -1437,8 +1437,8 @@
       "letter": "ב",
       "he_name": "בדולח",
       "input_hash": "673333024044c654c0ab7ae38a3b5f0025f54214dcc50beaf79d2da90dfee3da",
-      "name": "Bdolah",
-      "text": "A symbolic name. Bdolah is a type of transparent or semi-transparent mineral: quartz, or silicon dioxide. The Bible mentions it among the treasures of the land of Havilah: \"And the gold of that land is good; there is bdolah and the onyx stone\" (Genesis 2). Today it is known as a fine type of clear glass.\n\n(After the street was named, a Nahal outpost of the same name was established in the southern Gaza Strip. Some of the moshav's permanent residents were evacuees from Yamit.)",
+      "name": "Bdolach",
+      "text": "A symbolic name. Bdolach is a type of transparent or semi-transparent mineral: quartz, or silicon dioxide. The Bible mentions it among the treasures of the land of Havilah: \"And the gold of that land is good; there is bdolah and the onyx stone\" (Genesis 2). Today it is known as a fine type of clear glass.\n\n(After the street was named, a Nahal outpost of the same name was established in the southern Gaza Strip. Some of the moshav's permanent residents were evacuees from Yamit.)",
       "spellings_hash": "c583789ee4ce5b6bca8b4ad5aca9414b2721131bc35d3925e5f33146d1873669"
     },
     {
@@ -1453,7 +1453,7 @@
       "letter": "ב",
       "he_name": "בובר שלמה",
       "input_hash": "22c90d04aac3d071e4e1f74037f088bdd25736cbf24504ec0788d3df817bbc27",
-      "name": "Solomon Buber",
+      "name": "Shlomo Buber",
       "text": "A scholar of midrashic and aggadic literature. He was born in and worked in Lviv, Poland. He collected surviving fragments of midrashim and edited and printed scholarly editions of midrashim that had lain hidden away until his time. His editions of the midrashic collections Tanhuma on the Torah, based on manuscripts found in libraries around the world, Lekach Tov, Sekhel Tov and Midrash Aggadah on the Torah won him great acclaim. Besides the midrashim, he brought about the printing of lost books by Rashi and wrote about Jewish sages and leaders in Lviv. His grandson, who grew up in his home, was the philosopher Martin Buber.",
       "spellings_hash": "bfbadd6804f26fa56e330eab8cd200c72a6bc5ae482b9fc8b8a541e7abc2b90e"
     },
@@ -1637,8 +1637,8 @@
       "letter": "ב",
       "he_name": "ביריה",
       "input_hash": "fd5a13d84bb4cbbc47811c9132ef2b2eb76e28894d41a237aa5b350a3f9fefb4",
-      "name": "Biria",
-      "text": "A community in the Galilee near Safed, and one of the places where Jews lived for many hundreds of years. Rabbi Joseph Karo, author of the Shulchan Aruch, later lived in the town of Biria, which is mentioned as far back as the Talmud. The modern community was founded in 1945 by the Bnei Akiva movement on land belonging to Baron Rothschild. It was a focal point of clashes with the British authorities in the final years of the Mandate. An immigrants' moshav established there in 1949 was abandoned, and it was rebuilt in 1971.",
+      "name": "Birya",
+      "text": "A community in the Galilee near Safed, and one of the places where Jews lived for many hundreds of years. Rabbi Joseph Karo, author of the Shulchan Aruch, later lived in the town of Birya, which is mentioned as far back as the Talmud. The modern community was founded in 1945 by the Bnei Akiva movement on land belonging to Baron Rothschild. It was a focal point of clashes with the British authorities in the final years of the Mandate. An immigrants' moshav established there in 1949 was abandoned, and it was rebuilt in 1971.",
       "spellings_hash": "2323b2a6ba652072ed94d348c166c37edc4b88743296b3079a5ebe5cdce7d2d6"
     },
     {
@@ -1821,7 +1821,7 @@
       "letter": "ב",
       "he_name": "בית רֵעים",
       "input_hash": "4aa90439eef984cbed19e30de88800e603273b30b227e3aab4209cd8cabafb4c",
-      "name": "Beit Re'im",
+      "name": "Beit Reim",
       "text": "The original name of a kibbutz in the northern Negev, near the Gaza Strip. It was founded in 1949 by members of the Scouts, some of them from Tel Aviv. Its name was changed to Tel Re'im, and today it is called Re'im. It took in immigrants from Europe and North Africa, as well as groups from youth movements.",
       "spellings_hash": "e64c07d520976ff577db7a808d75363338d86253c2c2646b541827785e40310f"
     },
@@ -1845,7 +1845,7 @@
       "letter": "ב",
       "he_name": "בִּכּורי ציון",
       "input_hash": "3b0e0cb3674fd4c891355d0f0a1f12b6a537475ac48ccb974f8c88398661a88b",
-      "name": "Bikkurei Zion",
+      "name": "Bikurei Tzion",
       "text": "The title of one of the books by Rabbi Yosef Zvi HaLevi (1874–1960), who was head of the rabbinical court in Jaffa, in the nearby settlements and in Tel Aviv. He was acting Ashkenazi chief rabbi of Jaffa, serving alongside Rabbi Meir Hai Uziel. When the Turks expelled the Jews of Jaffa during World War I, he went with them, and he returned in 1918 with the British. From then on, for 41 years, he headed the rabbinate office for all communities in Tel Aviv. His other books include Va-Tomar Zion, Tiv Kiddushin, Torat HaShmita VeHaProzbul and Torat HaKorbanot. He received the Israel Prize for Torah Literature in 5718 (1958).",
       "spellings_hash": "14e70550d8d633724baba30435b13c053611e10385a243af15849589ff3410fe"
     },
@@ -2501,7 +2501,7 @@
       "letter": "ב",
       "he_name": "בת חן",
       "input_hash": "b46ebb758a587786099b3e4a8dcbef6c2ebfd1e627c3c68b845acb9ea2a54ba9",
-      "name": "Bat Hen",
+      "name": "Bat Chen",
       "text": "An alley off Tzahal Street in Tzahala, a housing project for career army personnel established in the early 1950s. \"Hen\" is the Hebrew acronym for the Women's Corps of the IDF.",
       "spellings_hash": "23f2ea4a8d44a1ce541c1553795879f01d30324e520f754e9c648f06fbacfd79"
     },
@@ -2549,8 +2549,8 @@
       "letter": "ב",
       "he_name": "בת ציון",
       "input_hash": "d195c453ff7b4fe2968cffc1d7f2ea9fdf21ad1b80f474626aec73d978249cd5",
-      "name": "Bat Zion",
-      "text": "A symbolic name. An epithet for the tribe of Judah, in whose territory Jerusalem (that is, Zion) lay. The phrase “Bat Zion” (“Daughter of Zion”) appears several times in the Bible: “The virgin daughter of Zion despises you and laughs you to scorn; the daughter of Jerusalem shakes her head at you” (2 Kings 19); “And the daughter of Zion is left like a booth in a vineyard” (Isaiah 1); “Say to the daughter of Zion: Behold, your salvation comes” (Isaiah 62); “the voice of the daughter of Zion, gasping for breath” (Jeremiah 4).",
+      "name": "Bat Tzion",
+      "text": "A symbolic name. An epithet for the tribe of Judah, in whose territory Jerusalem (that is, Zion) lay. The phrase “Bat Tzion” (“Daughter of Zion”) appears several times in the Bible: “The virgin daughter of Zion despises you and laughs you to scorn; the daughter of Jerusalem shakes her head at you” (2 Kings 19); “And the daughter of Zion is left like a booth in a vineyard” (Isaiah 1); “Say to the daughter of Zion: Behold, your salvation comes” (Isaiah 62); “the voice of the daughter of Zion, gasping for breath” (Jeremiah 4).",
       "spellings_hash": "6fd4192501d939629b3183a511dabd6c1317bf3fb9d3e3cc743369844d6e2f86"
     },
     {
@@ -2597,7 +2597,7 @@
       "letter": "ג",
       "he_name": "גבעון",
       "input_hash": "a6dffbe0343f8712805e8b7cae43e8851b8dc967f5258fb6e68c1e50933a7edb",
-      "name": "Gibeon",
+      "name": "Givon",
       "text": "An ancient city that was not destroyed during the conquest of the land because its inhabitants tricked Joshua son of Nun: a delegation sent on their behalf appeared before him in worn-out shoes, as if it had come from a faraway land, and he agreed to make peace with them. It was here that the young men of Saul and of David began a deadly contest, in the course of which Avner son of Ner killed Asael son of Zeruiah. (From the mid-1970s to the mid-1980s, this was the name of a temporary settlement that existed until its residents moved to Givat Ze'ev and to a new settlement beside it, Givon HaHadasha, a community founded in 1979.)",
       "spellings_hash": "36d9a0e6a91d207e64e431076fa876c9e79eadd50f8acab636dfb3024b22b92e"
     },
@@ -2629,7 +2629,7 @@
       "letter": "ג",
       "he_name": "גבעת כֹּחַ",
       "input_hash": "ce8f27c925ae0a819ae65529b26750371dff4c700203d3df10973107b447496c",
-      "name": "Givat Koah",
+      "name": "Givat Koach",
       "text": "A hill in the Shephelah between Rosh HaAyin and Beit Nehemia, where a hard battle was fought during the War of Independence in which 28 fighters were killed (28 is written in Hebrew letters as kaf-het, which spells koah). (Also a moshav founded in 1950 by immigrants from Yemen to commemorate them; a memorial to them rises on a hill east of the moshav.)",
       "spellings_hash": "f8d1cb3287972b09f06ce3059aa9fc25886bfe0a856035d0c2ba4c17c5901932"
     },
@@ -3021,7 +3021,7 @@
       "letter": "ג",
       "he_name": "גלעינית",
       "input_hash": "764f3115daa33491826ec97dce53f090d7ecc7abde7fa9ef2ab41f1601e2278b",
-      "name": "Gal'init",
+      "name": "Galinit",
       "text": "A wild annual plant with blue, white or purple flowers. It grows in batha scrubland in the southern Coastal Plain and in the Negev. It belongs to the borage family, which is common in tropical or temperate regions and is characterized by bristles or hairs. Gliksberg",
       "spellings_hash": "b20b9df159b740d835b9a8f397b00f57ac7eb6428431f9f64411466f34ce8927"
     },
@@ -3229,8 +3229,8 @@
       "letter": "ד",
       "he_name": "דגניה",
       "input_hash": "bdd0d3813e48cddfee9b64bd64ee0b799e8ad247d8704071f7429a2dc8849867",
-      "name": "Degania",
-      "text": "The first kvutza (a small collective settlement), at the southern end of the Sea of Galilee, which is why it was called \"the mother of the kvutzot.\" It began in 1909 and with the \"Hadera Commune\" from 1910. In 1920 another kvutza, Degania Bet, was founded in the northern Jordan Valley (since then, the \"mother of the kvutzot\" has been Degania Alef). During the War of Independence, the Syrians attacked both Deganias with tanks and were driven back; one of the Syrian tanks still stands at the entrance to Degania Alef and serves as a symbol of the heroic stand of the few against the many.",
+      "name": "Deganya",
+      "text": "The first kvutza (a small collective settlement), at the southern end of the Sea of Galilee, which is why it was called \"the mother of the kvutzot.\" It began in 1909 and with the \"Hadera Commune\" from 1910. In 1920 another kvutza, Deganya Bet, was founded in the northern Jordan Valley (since then, the \"mother of the kvutzot\" has been Deganya Alef). During the War of Independence, the Syrians attacked both Deganias with tanks and were driven back; one of the Syrian tanks still stands at the entrance to Deganya Alef and serves as a symbol of the heroic stand of the few against the many.",
       "spellings_hash": "c89ff6bbb6073bbee19719b96b37409a8aa2a21d6647a4443e896cda67ae5916"
     },
     {
@@ -3437,7 +3437,7 @@
       "letter": "ד",
       "he_name": "דם המכבים",
       "input_hash": "8eb5d1385304be863fe98e5c0cf14153dc15f0a665764a1cdf256b4ca7d19601",
-      "name": "Dam HaMakabim",
+      "name": "Dam HaMacabim",
       "text": "One of the flower names chosen for the streets of the border refugees' neighborhood to commemorate those who fell in the War of Independence. In Israel, this plant's flowers are indeed as red as blood. Despite its name (\"Blood of the Maccabees\") and its spread throughout the Old World, it originally comes from Australia. It blooms in the spring.",
       "spellings_hash": "685869692361adaa1e788aa2c2f67a3f8ad5a2435e1bf2d6ad1ce6688da675a6"
     },
@@ -3525,7 +3525,7 @@
       "letter": "ה",
       "he_name": "הא באייר",
       "input_hash": "90e539f17264a08f46708818f2f11d282e02639b2e4f8c37fa1745f8132e8ff8",
-      "name": "Hey BeIyar",
+      "name": "Hei BeIyar",
       "text": "One of the streets whose names are connected with the rebirth of Israel and the War of Independence. The fifth of Iyar is the day on which the independent State of Israel was declared in 1948: on this day, Friday, May 14, David Ben-Gurion read the Declaration of Independence before the members of the People's Council at Dizengoff House, the old Tel Aviv Museum on Rothschild Boulevard, and was the first to sign it. The next day, the British Mandate's rule in the Land of Israel came to an end.",
       "spellings_hash": "3328697bdcb7373f218d25bd244d30ed2ea9dd2349d59efef8188dcd7ede1418"
     },
@@ -3565,7 +3565,7 @@
       "letter": "ה",
       "he_name": "האוּמנים",
       "input_hash": "7679b5962b44b5d943583d3546969e2275c1a18fbf427b4904d55531c9eba47f",
-      "name": "HaUmanim",
+      "name": "HaOmanim",
       "text": "A symbolic name meaning \"the craftsmen.\" Craftsmen, too, put a measure of creativity into their work; it is no accident that the Hebrew words for art (omanut) and craftsmanship (umanut) are so close. The street is in an area of workshops; nearby is Tuval Street.",
       "spellings_hash": "9c248b8e20ec1d4db81239f1bfceae34638f31aeb5d47dd1a81bd7b8193de1c2"
     },
@@ -3637,7 +3637,7 @@
       "letter": "ה",
       "he_name": "האקליפטוס",
       "input_hash": "5e81fbbafb25a5c1a9062277e29ada91573ff10a689d351d78ad31094dc3dff1",
-      "name": "HaEkaliptus",
+      "name": "HaEucalyptus",
       "text": "A tall tree native to Australia. It was brought to the Land of Israel as early as the Templers. Because it was considered a tree that could help drain swamps, which claimed human lives through malaria in the early days of Zionism, many saplings were brought in from the time the first moshavot were founded. It is the second most important forest tree in the country. It is worth noting that there are eucalyptus species in the world that reach a height of one hundred meters, but there are also shrubs; some species are suited to afforestation because of their rapid growth, and others to semi-arid regions.",
       "spellings_hash": "33b42fc7580c99afbab4c41b1c4a8edfbfc1aa862b454623e1d6ae4a09e32d51"
     },
@@ -3901,8 +3901,8 @@
       "letter": "ה",
       "he_name": "הדסה",
       "input_hash": "579ae7a4be0ab57a75e0746598b7739c307a916e10a0d76e44f889defd84fa6d",
-      "name": "Hadassah",
-      "text": "The Women's Zionist Organization of America. It was founded in 1912, headed by Henrietta Szold, and was named after Esther's Hebrew name. It is the largest Jewish women's organization in the world, and today it is part of the World Zionist Organization. In the Land of Israel it established a network of hospitals, health institutions, nursing schools and a school lunch program. The motto inscribed on the banner of the Hadassah Medical Organization, founded in 1922, was \"the healing of the daughter of my people\" (Jeremiah 8). Among other things, it initiated the university hospital in Jerusalem that bears its name. Until 1931, Hadassah Hospital in Tel Aviv was part of the women's organization; it was then transferred to the municipality (it was named after the third mayor, Rokach, and was eventually merged into Ichilov). City Hall stands next to what was once Hadassah Garden, which was also named after the organization and is today Gan Ha'ir.",
+      "name": "Hadassa",
+      "text": "The Women's Zionist Organization of America. It was founded in 1912, headed by Henrietta Szold, and was named after Esther's Hebrew name. It is the largest Jewish women's organization in the world, and today it is part of the World Zionist Organization. In the Land of Israel it established a network of hospitals, health institutions, nursing schools and a school lunch program. The motto inscribed on the banner of the Hadassa Medical Organization, founded in 1922, was \"the healing of the daughter of my people\" (Jeremiah 8). Among other things, it initiated the university hospital in Jerusalem that bears its name. Until 1931, Hadassa Hospital in Tel Aviv was part of the women's organization; it was then transferred to the municipality (it was named after the third mayor, Rokach, and was eventually merged into Ichilov). City Hall stands next to what was once Hadassa Garden, which was also named after the organization and is today Gan Ha'ir.",
       "spellings_hash": "fca38c64a35b5ba8828b52e1ab9a31b49f4667918a494f36688bfc8c753c0811"
     },
     {
@@ -4021,8 +4021,8 @@
       "letter": "ה",
       "he_name": "הושע",
       "input_hash": "67f87a2e12039d5845ad52354c547fea097f5185e13dae6c589a3b4cc2f6ac45",
-      "name": "Hosea",
-      "text": "One of the literary prophets, and the first of the books of the Twelve Minor Prophets. He prophesied \"in the days of Uzziah, Jotham, Ahaz, and Hezekiah, kings of Judah, and in the days of Jeroboam the son of Joash, king of Israel\" (Hosea 1). The book has 13 chapters, most of them prophecies of wrath and condemnation of sins.",
+      "name": "Hoshea",
+      "text": "One of the literary prophets, and the first of the books of the Twelve Minor Prophets. He prophesied \"in the days of Uzziah, Jotham, Ahaz, and Hezekiah, kings of Judah, and in the days of Jeroboam the son of Joash, king of Israel\" (Hoshea 1). The book has 13 chapters, most of them prophecies of wrath and condemnation of sins.",
       "spellings_hash": "f44b9691c1838124d2a01974be2c3f21f4959ce6b37790bd52e6368e24ecc8a0"
     },
     {
@@ -4085,7 +4085,7 @@
       "letter": "ה",
       "he_name": "החותרים",
       "input_hash": "a75b5f44775b1be330c48000ab292a896827f2b7e030fa1612f54e65f96bacbe",
-      "name": "HaHotrim",
+      "name": "HaChotrim",
       "text": "A symbolic name – those who struggled to come closer to a longed-for goal, referring to the ma'apilim, the clandestine immigrants who strove to reach the Land of Israel despite the obstacles. (A kibbutz on the seashore, south of Haifa in the shadow of Mount Carmel, bears this name. The founding group that established it was organized in 1942 and settled at its current site ten years later.)",
       "spellings_hash": "a90ca6eea2c4b968f66f42b71d0a12f7e419b67b282adaa2214a251d29e272dc"
     },
@@ -4093,7 +4093,7 @@
       "letter": "ה",
       "he_name": "החיזיון",
       "input_hash": "524909669d956275d8c87e4e7c45fbd24baa9ec40e9c0bdc20ae782f9f0095dc",
-      "name": "HaHizayon",
+      "name": "HaChizayon",
       "text": "An occurrence, and by extension, a performance or a sight. Nearby are streets named after playwrights such as An-sky, Goldfaden and others.",
       "spellings_hash": "e7eff443c5c6b48aefbac00cac652b0f107558769afdcb3f8c7cd55e182d37f0"
     },
@@ -4101,7 +4101,7 @@
       "letter": "ה",
       "he_name": "החיטה",
       "input_hash": "5506764f49ec8acc36703578639ca39c05e8c5463a90ae194951b233ae31f019",
-      "name": "HaHita",
+      "name": "HaChita",
       "text": "A cultivated plant that provides humankind with the bulk of its bread, quite literally. Wheat has been grown for thousands of years, and it is one of the Seven Species with which the Land of Israel was blessed. In 1906, Aaron Aaronsohn discovered wild wheat, or \"the mother of wheat,\" in the Galilee; it was perhaps the original plant from which the cultivated varieties developed.",
       "spellings_hash": "ecc620995f3a71588090b217c0fe83d85c816efc49ed2639b2722a79c1ca504c"
     },
@@ -4117,7 +4117,7 @@
       "letter": "ה",
       "he_name": "החלוצים",
       "input_hash": "5405e2fc02bad7f6abaabc904dd1ac3d1166db84d4c7b83fdc85816fdf923920",
-      "name": "HaHalutzim",
+      "name": "HaChalutzim",
       "text": "Those who go at the head of the camp, the first to act in science and in every difficult undertaking. This is what the settlers of the Land of Israel from the first waves of immigration (aliyot), beginning in the last quarter of the 19th century, were called: they chose to work the land and earn their bread from it. Later the name came to be used for groups of penniless young people who organized in the Diaspora with the help of the Zionist movement and trained themselves for agricultural work before immigrating to the Land of Israel.",
       "spellings_hash": "ea3cf03792cd1eaa86644a5856a6f38403981363f3a2ef2aad1eebb7fbd3f0ef"
     },
@@ -4125,7 +4125,7 @@
       "letter": "ה",
       "he_name": "החלפנים",
       "input_hash": "ce9d8c2b20787249c2ae8f6a9c9cec6fd2c17991f6e05181246de65159f4f3b0",
-      "name": "HaHalfanim",
+      "name": "HaChalfanim",
       "text": "Moneychangers: people who exchange the coins and banknotes of different countries. On this street, which was close to Jaffa Port, Jews and Muslims, Christians and Armenians sat and changed money for the newcomers arriving at this port.",
       "spellings_hash": "7790023bd338daa0c37b8f076ae424ea2502971b6eb4c9c3ab5a2aa65c43106c"
     },
@@ -4133,7 +4133,7 @@
       "letter": "ה",
       "he_name": "החצב",
       "input_hash": "5a07edd98770aa5655c90ad88e5dcf51142c380a243ac72887f9edf78498474f",
-      "name": "HaHatzav",
+      "name": "HaChatzav",
       "text": "A tall perennial plant with a large bulb and a cluster of flowers atop a tall stalk that can be seen from afar. It is considered the herald of autumn: the bulb, dormant through the summer, sends up the stalk and even the flowers before the air cools, while the fleshy leaves emerge only after the rains have fallen. (A moshav named after the plant was founded near Gedera in 1949.)",
       "spellings_hash": "ba7c916458d8cd5ff8e562e9b47230d87f8e3c4fea0a55b12518d5d19783e73a"
     },
@@ -4141,7 +4141,7 @@
       "letter": "ה",
       "he_name": "החצוצרה",
       "input_hash": "d0f5aa24133d1edfa9cff0f15ca7b322ddfb542bde9ba0aeffc29e8b8a1c5858",
-      "name": "HaHatzotzra",
+      "name": "HaChatzotzra",
       "text": "The trumpet is a wind instrument with a loud, ringing sound. In the past it also served a variety of military purposes; today it is sounded at flag raisings. Nearby are streets associated with music: HaKinor (the lyre) and Gittit, and formerly also HeHalil (the flute). Others are associated with the trumpet blast: HaShofar and HaKeren (the horn). Still others are associated with war: HaMagen (the shield), HaKeshet (the bow), Mavki'im and others.",
       "spellings_hash": "95abb19d7d4386ac64f0f5ea58b4cc73e3ca20e57a3556e2be4e4a6945530c15"
     },
@@ -4165,7 +4165,7 @@
       "letter": "ה",
       "he_name": "החרמש",
       "input_hash": "f81ff6267e28a7549d623fd22ebfea41f54d8e9e1a3bd8acc6ade6ed608c2b4c",
-      "name": "HaHermesh",
+      "name": "HaChermesh",
       "text": "A scythe, a hand tool for reaping. By extension, the crescent of the moon is also called by this name. Nearby are streets named after weapons of war and death, perhaps because in Christianity the Angel of Death is equipped with a scythe. (A community settlement founded in 1983 in northern Samaria also bears this name.)",
       "spellings_hash": "e4e15fb0149c258535eb28398fc03852e65dbd20e42e41dfef74d8c490530687"
     },
@@ -4181,7 +4181,7 @@
       "letter": "ה",
       "he_name": "החרש",
       "input_hash": "e271b1458634bf84b5c6665e9726f0c4c94c03b265835bae67d5c5e9d0ef61b7",
-      "name": "HaHarash",
+      "name": "HaCharash",
       "text": "A craftsman who works in wood, stone or iron. It is one of the street names drawn from the world of manual labor. As early as 1882, Bilu pioneers formed a group called \"Shivat HeHarash VeHaMasger\" (\"the Return of the Craftsman and the Smith\"), on the initiative of Michel Pines and David Yudelevich, and that was the street's name until it was split in two. Tel Aviv also once had a HaHaroshet (\"Industry\") Street, derived from the same root, which was renamed Chachami Street.",
       "spellings_hash": "c858ee9f3f0df53f3f7948b119039f6bdbc2503ae2089cab9370b97fa1a3b9c9"
     },
@@ -4197,7 +4197,7 @@
       "letter": "ה",
       "he_name": "החשמל",
       "input_hash": "9fad2966dfc342203e032dc64c4c406e295bde0d89fe534fa1b36b5aa46c2b99",
-      "name": "HaHashmal",
+      "name": "HaChashmal",
       "text": "Electricity: the energy that drives industry and lights homes and streets, which people have been generating since the 19th century. This was the site of the first power station in Tel Aviv (and in the Land of Israel), set up by Pinhas Rutenberg in 1923; it was no more than a large generator. Over the years a much larger power station, Reading, was built north of the Yarkon. Today the company's Tel Aviv offices operate here. Shvil HaOr is also nearby.",
       "spellings_hash": "d6231a59cd11915bf2d4637dbee7d9777c4345f1abe86c2dccb265654a70fb8d"
     },
@@ -4429,15 +4429,15 @@
       "letter": "ה",
       "he_name": "הל\"ה",
       "input_hash": "1147cf1ef8e3c3465f78ba6a259568a4820fae137adbf00ecac778a9726f11ac",
-      "name": "HaLamed He",
-      "text": "One of the streets whose names are linked to Israel's rebirth and the War of Independence. The thirty-five (Lamed He) Palmach and Field Corps (HISH) fighters, most of them students at the Hebrew University, who fell on their way to aid the besieged Gush Etzion bloc during the War of Independence. In January 1948, the \"Mountain Platoon,\" commanded by Danny Mass, was sent to help the bloc. At first light, residents of the nearby Arab villages surrounded them. After a hard battle that lasted many hours, down to the last bullet, all the fighters were killed. Kibbutz Netiv HaLamed He is named after them. The bloc fell on the day the state was established, May 14, 1948. The liberation of Lod and Ramla during the War of Independence was called \"Operation Danny,\" after the platoon's commander, Danny Mass.",
+      "name": "HaLamed Hei",
+      "text": "One of the streets whose names are linked to Israel's rebirth and the War of Independence. The thirty-five (Lamed He) Palmach and Field Corps (HISH) fighters, most of them students at the Hebrew University, who fell on their way to aid the besieged Gush Etzion bloc during the War of Independence. In January 1948, the \"Mountain Platoon,\" commanded by Danny Mass, was sent to help the bloc. At first light, residents of the nearby Arab villages surrounded them. After a hard battle that lasted many hours, down to the last bullet, all the fighters were killed. Kibbutz Netiv HaLamed Hei is named after them. The bloc fell on the day the state was established, May 14, 1948. The liberation of Lod and Ramla during the War of Independence was called \"Operation Danny,\" after the platoon's commander, Danny Mass.",
       "spellings_hash": "50df167c8e24b50eaf15bbfa450be4c18cc029d5e04f02416463181537dd5645"
     },
     {
       "letter": "ה",
       "he_name": "הלוחמים",
       "input_hash": "682395b3398ca0dfad30075a4c8ef3e610149a212bea7328ecd52d5d3894f289",
-      "name": "HaLohamim",
+      "name": "HaLochamim",
       "text": "One of the streets connected with the struggle of the Yishuv and the War of Independence. The fighters included veterans of the Haganah, the Irgun and Lehi, discharged soldiers of the British Army and the Jewish Brigade, partisans and survivors of the ghetto uprisings and the death camps, and immigrants, among them those who came in defiance of the British immigration restrictions. Some 4,000 of them fell in battle (as did some 2,000 civilians).",
       "spellings_hash": "c59a02050fdf567b8e01a50950ed2ad9968c2d83250e4eb4b663358e4cea58c4"
     },
@@ -4525,7 +4525,7 @@
       "letter": "ה",
       "he_name": "המִבצעים",
       "input_hash": "c9f4e9bf04de31d0d18e7e59dff06baf2b2b34bcfa2016c17ed5ff648bfc9e06",
-      "name": "HaMivtza'im",
+      "name": "HaMivtzaim",
       "text": "Named in honor of the large-scale military operations of the War of Independence. Among them were Operation Dani, which liberated Ramla and Lod, Operation Uvda, in which the IDF took control of the Eilat coast, and others. Operation Hametz, to encircle Jaffa in late April 1948, was carried out jointly by forces from the Alexandroni, Kiryati and Givati Brigades. (An Irgun force was operating in Jaffa at the same time.)",
       "spellings_hash": "caf10b9c2c2f7573474bfc515c1fe3804e5700058b4602394f41b6179e4c91d5"
     },
@@ -4589,7 +4589,7 @@
       "letter": "ה",
       "he_name": "המחוגה",
       "input_hash": "a1a89d4d2b6e7b976e794a66ba1f4fbe1e78db842d49d80974083e03f167db75",
-      "name": "HaMehuga",
+      "name": "HaMechoga",
       "text": "One of the tools of the craftsman and the draftsman: an instrument for drawing a precise circle. It is mentioned in the Bible: \"He shapes it with planes and marks it out with the compass\" (Isaiah 44), as a tool for smoothing and beautifying wood. One of the streets in the workshop area.",
       "spellings_hash": "86ffaadaf8beed5d4d9cfbfec15b5842883debcee51015154a9bd41c4f4259fc"
     },
@@ -4605,7 +4605,7 @@
       "letter": "ה",
       "he_name": "המכבש",
       "input_hash": "5babe911a6aee5a59d1d9d3c095da33057bf2427834b74ad358597e30db488ba",
-      "name": "HaMakhbesh",
+      "name": "HaMachbesh",
       "text": "A heavy vehicle used to compact the asphalt or another layer covering the road. One of the streets in the workshop area.",
       "spellings_hash": "0fb22f0d7f2f265d8dc4663ed6f83852845e906846d10d7ed9f0bf38e20d5eec"
     },
@@ -4621,7 +4621,7 @@
       "letter": "ה",
       "he_name": "המלחים",
       "input_hash": "a673566fe165c9c5b76d79ed340e61dd4a851adcffce73a1049c389d8b6aa095",
-      "name": "HaMalahim",
+      "name": "HaMalachim",
       "text": "The sailors who serve aboard ships and boats. Nearby are many streets honoring the maritime activity that took place at the port of Jaffa.",
       "spellings_hash": "e2a04d8aff26672d9765d092366cac45d9e7775ddd4661e7f42f58b85eeff350"
     },
@@ -4637,7 +4637,7 @@
       "letter": "ה",
       "he_name": "המנוע",
       "input_hash": "4aed7a901fc3e31d71b8063cecd7df2d58cc384347ba111470912833345d5639",
-      "name": "HaMano'a",
+      "name": "HaManoa",
       "text": "A general name for a machine that converts energy into mechanical work or into another form of energy. A car burns fuel in order to move, but energy may also be converted to provide heat or light, and so on. Nearby are streets with names from related fields.",
       "spellings_hash": "0027a1895c427df120c0cc3bd55027a5e30f1279728e5aaefc03078c98d8069d"
     },
@@ -4669,7 +4669,7 @@
       "letter": "ה",
       "he_name": "המערכה",
       "input_hash": "73cea923d3e9ebe168d9046b9994e85577cf5ab8893d20f9dfe21862db0ff7f8",
-      "name": "HaMa'arakha",
+      "name": "HaMa'aracha",
       "text": "In memory of the struggle waged by the Haganah and the battles in which the newly formed IDF defended Israel's independence. Nearby are streets commemorating other fighters: the Unknown Soldier, the Gallipoli fighters, and more.",
       "spellings_hash": "ccf2a9c010ff497debb57e4b29c86cfef924b6875e8efd298c7e2565f4154ccd"
     },
@@ -4773,7 +4773,7 @@
       "letter": "ה",
       "he_name": "המשמר האזרחי",
       "input_hash": "eacf3b8fdc21622bb8ce4b2e984b726375abbe688f36d1401ffe3083e502c68e",
-      "name": "HaMishmar HaEzrahi",
+      "name": "HaMishmar HaEzrachi",
       "text": "When the street was named, the name referred to the Civil Guard, a body set up by the British during World War II to help organize the home front. As terror attacks by the PLO, which began operating against Israel in 1965, intensified, a volunteer framework of the same name was established within the police, which also provided it with resources (patrol cars) and commanders.",
       "spellings_hash": "db4f4c844a3a6213d44dfd23bf3c0a7f7911ec81d3a3c2c248b0f1d51e2f3248"
     },
@@ -4813,7 +4813,7 @@
       "letter": "ה",
       "he_name": "הנגרים",
       "input_hash": "9808fe7e3ec195ac9a6328494a3b1df064de15b678f4a96f167e397f4bb4b0a5",
-      "name": "HaNaggarim",
+      "name": "HaNagarim",
       "text": "Craftsmen who work with wood, mainly making furniture. East of the street there were many carpentry workshops. Nearby are other streets with names connected to this trade: HaMasor (the saw) and HaMehugah (the compass).",
       "spellings_hash": "f61a00759d8cbba27939888fbee6b75a06241f787150db4a42f64020f1435668"
     },
@@ -4837,7 +4837,7 @@
       "letter": "ה",
       "he_name": "הנחושת",
       "input_hash": "98a3e2ed08b314ce1d0a0434c753dc90d3461260ef6a5ad6090adf15a7e84094",
-      "name": "HaNehoshet",
+      "name": "HaNechoshet",
       "text": "Copper: a metallic element that is easy to work. It is used mainly to make fine electrical wires and as the main component of the alloy bronze.",
       "spellings_hash": "06bfb5749a186462f3b37ae98698268b9741ce51af0c52d182205ab7e096906d"
     },
@@ -4877,7 +4877,7 @@
       "letter": "ה",
       "he_name": "הס, משה",
       "input_hash": "d2612303f7bb696928b1864bfe1396fd89ef6c42709b41d52eb9a26c354071fa",
-      "name": "Moses Hess",
+      "name": "Moshe Hess",
       "text": "Thinker and one of the forerunners of Zionism. Born in Germany. He became interested in the fate of his people in the wake of the Damascus blood libel, in which Moses Montefiore vigorously intervened. In his book Rome and Jerusalem he voiced strong opposition to assimilation and called for a Jewish national revival in the Land of Israel. His ideas influenced Smolenskin, Pinsker, Ahad Ha'am and others. His remains were brought to the Land of Israel and buried in the Kinneret cemetery. Kfar Hess in the Sharon, founded as a moshav in 1933, is named after him.",
       "spellings_hash": "b820de43764ddda07ed2cb1f1fe3365c89532b7acf0f6870049b3f284f57d867"
     },
@@ -5045,7 +5045,7 @@
       "letter": "ה",
       "he_name": "הפלך",
       "input_hash": "8e505281a2d7e45328d6e67d0416bb578a87a563915d9c5ec8734e6c9dfb04b1",
-      "name": "HaPelekh",
+      "name": "HaPelech",
       "text": "The pelekh is a spindle, the rod on which wool or flax threads are wound during spinning. It is also called the kishor. The Bible uses both words: \"She lays her hands to the kishor, and her palms hold the pelekh\" (Proverbs 31).",
       "spellings_hash": "b163ffd8c274daa86d3e4e8a4e764e428b4cfd8048e85a37dd4e36293180590a"
     },
@@ -5117,7 +5117,7 @@
       "letter": "ה",
       "he_name": "הצדף",
       "input_hash": "ba5f78b58b54af7ab24177616b9a7562c75d822b71d98435bfd7fa8c041ac2a8",
-      "name": "HaTsedef",
+      "name": "HaTzedef",
       "text": "The seashell, one of the types of hard covering of mollusks, which are found in great numbers in the Mediterranean Sea. When the mollusks die, the shells are carried by the waves and cast up onto the shore. Nearby are the old Jaffa Port and streets whose names are connected with the sea and seafaring.",
       "spellings_hash": "ab2f3dd4762f6235a268fd71b1c5752417ed02b0ad837dfb1b8e7701e063734c"
     },
@@ -5125,7 +5125,7 @@
       "letter": "ה",
       "he_name": "הצורפים",
       "input_hash": "0d5ac502f0566ec84bed34b5c5600303a287510a1d0a0a2f70dd41f76d49562b",
-      "name": "HaTsorfim",
+      "name": "HaTzorfim",
       "text": "Craftsmen who worked in gold and silver and were concentrated on this street near the old gate of Jaffa. The money changers worked alongside them.",
       "spellings_hash": "b75c82418714d2b15163336874b9828fa7ade96a446e57f7bb5f2cfb32c721f9"
     },
@@ -5173,7 +5173,7 @@
       "letter": "ה",
       "he_name": "הצרי",
       "input_hash": "4e8858e748697c620399b6d9d2b54cdf46de37737d6b5ba8ee0d56b6e0a806ef",
-      "name": "HaTsori",
+      "name": "HaTzori",
       "text": "A resin mentioned in the Bible among the ingredients of the incense. It was also used as a medicine: \"Is there no balm in Gilead? Is there no physician there?\" (Jeremiah 8).",
       "spellings_hash": "edfba394098ca91192686ef34aa0bce754a29a20229468ef55fc56b5bc953336"
     },
@@ -5221,7 +5221,7 @@
       "letter": "ה",
       "he_name": "הקלעים",
       "input_hash": "34fe5bcf5f4d2164af38df0aa9ceed2d142c5d7cc5235b72aac6fb61fa156006",
-      "name": "HaKala'im",
+      "name": "HaKalaim",
       "text": "One of the street names connected with the War of Independence. Named in honor of the skill of IDF soldiers in using the rifle.",
       "spellings_hash": "2b1215b6dc88c8ab93a2d0ee7ecce4bff24eccb74976b7248ea73b2308b8c68a"
     },
@@ -5229,7 +5229,7 @@
       "letter": "ה",
       "he_name": "הקנאים",
       "input_hash": "ae876e1cf94bfc41130e00eedc5249f1e17253a1d75a3cb1cec156797bd0fc99",
-      "name": "HaKana'im",
+      "name": "HaKanaim",
       "text": "The Zealots were the instigators of the revolt against the Romans that broke out in 66 CE. Their leaders, who headed the fighters during the siege of Jerusalem, were Simon bar Giyora and John of Gischala. An even more extreme group was called the Sicarii. The Zealots took positions and actions that forced even the moderates to join them. They fought the Roman army with utter self-sacrifice, until the fall of Jerusalem and the destruction of the Temple.",
       "spellings_hash": "921fcc5c81d4676f9b428573049b37375712a78af1c1d79105d9e82c5e9862c4"
     },
@@ -5373,7 +5373,7 @@
       "letter": "ה",
       "he_name": "הרוגי מלכות",
       "input_hash": "be1abfa1f637d005a45faefdab5c18e0ca37335352e9a56eead8b7eb940b62d5",
-      "name": "Harugei Malkhut",
+      "name": "Harugei Malchut",
       "text": "The ten great sages of the Land of Israel who died as martyrs for the sanctification of God's name in the 2nd century CE, after the Bar Kokhba revolt, because they insisted on teaching Torah despite the ban that the Roman emperor Hadrian had placed on it (his empire is referred to as \"the wicked kingdom\"). Among them were Rabbi Ishmael the High Priest, who kept silent despite terrible torture, lest his scream destroy the world; Rabbi Akiva, whose flesh was torn with iron combs and who breathed his last while reciting \"Shema Yisrael\"; and others who were burned together with the Torah scrolls they taught or put to death in other strange ways. The story appears in the Talmud and in early Midrashim. Those who went to the gallows under Ottoman Turkish rule and the British Mandate, from Yosef Lishanski to Avshalom Chaviv, are called the harugei malkhut of modern times.",
       "spellings_hash": "6cae1968c9ba95233dc3ad8fc827b1c39644a2986c298d48d7008eb63fec4d46"
     },
@@ -5381,7 +5381,7 @@
       "letter": "ה",
       "he_name": "הרודיון",
       "input_hash": "d0c5fe6767f1b6b4dcd78a8ce31b645f021b71555af94103b9afd30c3fce872b",
-      "name": "Herodium",
+      "name": "Herodion",
       "text": "A fortress built on the orders of King Herod atop a mountain that today bears the same name, with a settlement at its foot. Josephus records that Herod was also buried there (in 4 CE). After the fall of Jerusalem in 70 CE, the last Jewish fighters fled to three fortresses (the others being Machaerus and Masada). During the Bar Kokhba revolt, it served as the rebels' logistical headquarters.",
       "spellings_hash": "0b21586d97dd1a694ff376a58c6114eae4082f53b7046b06713b6393bef53a7b"
     },
@@ -5421,7 +5421,7 @@
       "letter": "ה",
       "he_name": "הרכב",
       "input_hash": "56c23bca5b3d20aa61162a454f135845cb7e8a0d2f53d80f47ddb8713348ac08",
-      "name": "HaRekhev",
+      "name": "HaRechev",
       "text": "A synonym for cars. Nearby are auto repair workshops and streets such as HaMiktso'a and Yad Harutsim.",
       "spellings_hash": "f4a0904dbfa5a35bc2d82dca1403b0f2e56ae8713d25fccb55e38123a70eee97"
     },
@@ -5565,7 +5565,7 @@
       "letter": "ה",
       "he_name": "השחף",
       "input_hash": "cb7f1ff07af4db63cfae4b8153f5b2da952d96bf84c91f62866e658df722bd09",
-      "name": "HaShahaf",
+      "name": "HaShachaf",
       "text": "The gull is a fairly large seabird: the little gull is 27 cm long, and the sea gull 73 cm. Its color ranges from white to gray; the head may be brown, the back black, and the bill red or yellow. It lives along the shores of lakes and seas and in harbors. Nearby are other streets whose names are connected to the sea.",
       "spellings_hash": "66e05ac015058d5f632d8b7077fd6a6837a384625d83ff8e481081a868d013e3"
     },
@@ -5581,7 +5581,7 @@
       "letter": "ה",
       "he_name": "השחר",
       "input_hash": "d2bfd89072bf50eb27913fdf6e59df9c58339daed5b89a22734f857f54054a9f",
-      "name": "HaShahar",
+      "name": "HaShachar",
       "text": "A Hebrew monthly published in Vienna, though not continuously, from 1868 to 1884 under the editorship of Peretz Smolenskin. It promoted Hebrew Enlightenment and national revival, and helped shape and spread the ideas of the Hovevei Zion movement. Its contributors included Ben Yehuda, Judah Leib Gordon (Yalag), Lilienblum and Frischmann. One of the first six streets of Tel Aviv.",
       "spellings_hash": "e691e004e4e1d33b882015807b0f267e6cf9b187dbdfc2958a9db9bb1a3bfb6e"
     },
@@ -5613,7 +5613,7 @@
       "letter": "ה",
       "he_name": "השילוח",
       "input_hash": "556bd36ed56c7e2c3af1621bfca4242130d4035acd9d43483b0ce661864f68b7",
-      "name": "HaShiloah",
+      "name": "HaShiloach",
       "text": "A Hebrew monthly founded by Ahad Ha'am in Odessa and published from 1896 to 1925. It served as a platform for the thinkers and writers of the Hebrew revival period, many of whom published their first works in it. Its editors also included Bialik and Klausner. Nearby are other streets named after journals and literary anthologies.",
       "spellings_hash": "246346ada9133e160751349ad9a857146271b930d6433542160c80f2fc78fbdc"
     },
@@ -5669,7 +5669,7 @@
       "letter": "ה",
       "he_name": "השלכת",
       "input_hash": "bfce61de2d083d38064dff91204787ca6c7748546d4c5640b6c87ec728ac03c3",
-      "name": "HaShalekhet",
+      "name": "HaShalechet",
       "text": "The yearly shedding of leaves from the trees, one of the hallmarks of autumn. The garden that first bore this name, between HaKerem Street and HaYarkon Street, was planted entirely with deciduous trees, which stand bare through the rainy season. Today it is a street in the south of the city.",
       "spellings_hash": "99ddc82ef64bda69f753bdd676f40523cb0a47c3c2c0081ec465588ffa9460b5"
     },
@@ -5749,7 +5749,7 @@
       "letter": "ה",
       "he_name": "התחייה",
       "input_hash": "00f7ef7eaa45544b96620fe7a43208cc12a9daf78b967e553690deea382f3b9e",
-      "name": "HaTehiya",
+      "name": "HaTechiya",
       "text": "Revival, a return to life. It is a symbolic name associated with an era in Hebrew culture, but it also commemorates the miracle of the Jewish people's return to the Land of Israel, a theme also reflected in the names of nearby streets: She'erit Israel, Kibbutz Galuyot, HaTkuma and others.",
       "spellings_hash": "0ed85135ee0a14b8452ae4cd63ac2b6b4399a70b452bd5f3b33e32f356666d7d"
     },
@@ -5821,7 +5821,7 @@
       "letter": "ה",
       "he_name": "התעשייה",
       "input_hash": "c6f7653734851f6877f7d54ed90be3ad676c0c5fe63472797cd8d520afa9ca17",
-      "name": "HaTaasiya",
+      "name": "HaTa'asiya",
       "text": "A collective term for manufacturing plants. Nearby are HaMelakha, HaMasger, HaTushiya and other streets, all in the workshop district.",
       "spellings_hash": "3f4251b897ed03dd3de927bc1010aae97a2ec9ed76ae1a1e4c4d5d89708ee451"
     },
@@ -5845,7 +5845,7 @@
       "letter": "ה",
       "he_name": "התשעים ושלוש",
       "input_hash": "dd899279f3b3edf3aa2b6b200aeb00e960d79e0ce147178bfeaa890546a8e9de",
-      "name": "HaTish'im VeShalosh",
+      "name": "HaTishim VeShalosh",
       "text": "One of the streets commemorating the ghetto fighters and the victims of the Holocaust. Ninety-three Jewish girls and women who, according to the story, chose to take their own lives rather than fall into the hands of Nazi soldiers in the Warsaw Ghetto in Poland, or perhaps in the Krakow Ghetto. Historical research has found no evidence for any such episode. Some researchers tend to assume that the rumor was shaped by accounts of rape and suicide from long before the 20th century, but it is known that there were also cases of suicide during the Holocaust, and there may also have been acts of rape, despite the Nazi racial laws that prohibited it.",
       "spellings_hash": "c242780c53d4076759a515079b67bed1287ca782533e76dfe316b345df9a1aac"
     },
@@ -6181,8 +6181,8 @@
       "letter": "ז",
       "he_name": "זְבוּלוּן",
       "input_hash": "a1a4a9506f2978bc89236f78482af9011c570420f42e25112c97674f38f22d1b",
-      "name": "Zebulun",
-      "text": "The street was originally named for one of the tribes of Israel, because of the blessing Jacob gave it: \"Zebulun shall dwell at the shore of the sea; and he shall be a haven for ships, and his border shall be unto Zidon\" (Genesis 49). And so it was when the land was divided: Zebulun settled in the northern part of the coastal plain. It was a tribe that traded by ship (and supported the Torah scholars of the tribe of Issachar), which is why the street sits in a commercial center. However, when streets named for the tribes were later added in Tel Aviv, this street remained a reminder of commerce, and also of the seafarers' association that operated in Tel Aviv from 1930 and took this name because it was engaged in seafaring and shipping.",
+      "name": "Zevulun",
+      "text": "The street was originally named for one of the tribes of Israel, because of the blessing Jacob gave it: \"Zevulun shall dwell at the shore of the sea; and he shall be a haven for ships, and his border shall be unto Zidon\" (Genesis 49). And so it was when the land was divided: Zevulun settled in the northern part of the coastal plain. It was a tribe that traded by ship (and supported the Torah scholars of the tribe of Issachar), which is why the street sits in a commercial center. However, when streets named for the tribes were later added in Tel Aviv, this street remained a reminder of commerce, and also of the seafarers' association that operated in Tel Aviv from 1930 and took this name because it was engaged in seafaring and shipping.",
       "spellings_hash": "572595e1a0690eeb4731efc174ed8c13385ea4e5703b1107c2d298cb14156c9a"
     },
     {
@@ -6253,7 +6253,7 @@
       "letter": "ז",
       "he_name": "זכות, משה",
       "input_hash": "47609e1179c4caf3032b7ea283a2e4a8ad0d3ecab52a4965b84b1b74aaac4f33",
-      "name": "Moses Zacuto",
+      "name": "Moshe Zacuto",
       "text": "Rabbi, kabbalist, playwright and poet. He was born in Holland, studied in Poland, and served as a preacher and rabbi in Italy. When Shabbetai Zevi appeared, he was inclined to believe in his messianic message, but he abandoned that belief once Shabbetai Zevi renounced his faith and converted to Islam. He wrote dramas on biblical and religious themes. He also wrote commentaries on the Mishnah and the Zohar, as well as poems on kabbalistic themes and piyyutim (liturgical poems).",
       "spellings_hash": "85ac14f385fafa7d0507e7a65bb14fc6b7b9e17c7ba5085080d3e156f0f75c87"
     },
@@ -6261,7 +6261,7 @@
       "letter": "ז",
       "he_name": "זכרון יעקב",
       "input_hash": "8e8a142174557bf655b84fea6bfe98268b8252a471c64a9015617eeec807e106",
-      "name": "Zikhron Ya'akov",
+      "name": "Zichron Ya'akov",
       "text": "A town at the southern end of the Carmel range, one of the communities that served as building blocks for the founding of the state. It was established in 1882 as the central colony in the network of the Baron's colonies in this area, which also included Binyamina, Bat Shlomo and Shefeya. It is named after Jacob (James), father of the renowned Benefactor. Its economy was built on the Baron's winery, which has operated there from 1893 to this day. The NILI underground, founded by members of the colony's Aaronsohn family, operated from here.",
       "spellings_hash": "71e625ec7e39b39c3caac9f61138d9b8e1954c262b7cfab207764ce558804fc4"
     },
@@ -6269,7 +6269,7 @@
       "letter": "ז",
       "he_name": "זכרון קדושים",
       "input_hash": "1e8791c81447e6e708192365928db3decefa26b50ba67358ef492bd197951a3d",
-      "name": "Zikhron Kedoshim",
+      "name": "Zichron Kedoshim",
       "text": "A solemn pledge never to let go of the memory of the six million who were murdered in the Holocaust. Many streets in Tel Aviv commemorate communities that were wiped out in the Holocaust, and there are also streets named Kedoshei HaShoah (Holocaust Martyrs), HaPartizan HaYehudi (the Jewish Partisan) and others.",
       "spellings_hash": "b511872b41fa55b606d928b88b539f7c5b3299c339426727a978137df203eddc"
     },
@@ -6461,7 +6461,7 @@
       "letter": "ח",
       "he_name": "חברה חדשה",
       "input_hash": "f8cff220b06a96493a44840abc39e792146cc46be742064ec22a11f6bb8eeaf8",
-      "name": "Hevra Hadasha",
+      "name": "Chevra Chadasha",
       "text": "This is one of the streets whose names are connected with the events that led to the founding of the state, and it lies among the streets surrounding Kikar HaMedina. The street was given its name in connection with the ideas in Herzl's Altneuland (the book that was translated into Hebrew under the title Tel Aviv). It is also the name of a neighborhood in Tel Aviv, the third after Ahuzat Bayit and Nahalat Binyamin. The neighborhood's main street was called Derekh HaYam (the Sea Road), but in 1919 Tel Aviv honored Allenby and named the street after him.",
       "spellings_hash": "8eeaa488fcbacb0544406b648bf7b978870c99f7ef81194242c8c7f0da3d7024"
     },
@@ -6477,7 +6477,7 @@
       "letter": "ח",
       "he_name": "חברת ש\"ס",
       "input_hash": "17c5b3253a47791cf81a186aaeec8ddd48a81380a931e11d28fa13de35d947d8",
-      "name": "Hevrat Shas",
+      "name": "Chevrat Shas",
       "text": "The name of the synagogue that once stood on this street. It is also the name for a study group in a beit midrash (house of study). Shas is a Hebrew acronym for the Six Orders of the Mishnah (shisha sidrei Mishnah), which worshippers who gathered to learn together would study. Such groups existed in Jewish communities in the Diaspora, mainly in Eastern Europe, until the Holocaust, and they were also found in the neighborhoods that preceded Tel Aviv.",
       "spellings_hash": "e8110d35202aeb0387085047180a0949e4f1d10d17a0ddcd8ff5fcc3e450e02d"
     },
@@ -6509,7 +6509,7 @@
       "letter": "ח",
       "he_name": "חובבי ציון",
       "input_hash": "da29592e3491ff432bfa4bc6660431aba7a20966b4199f2a39e282dd02478df9",
-      "name": "Hovevei Zion",
+      "name": "Chovevei Tzion",
       "text": "Associations whose aim was the settlement of the Land of Israel. They were founded in 1881–1896 in Russia and Eastern Europe, as well as in Central and Western Europe, and preceded Herzl's Zionist movement. They first convened at the Kattowitz Conference, where they decided to support financially the colonies and institutions that existed in the Land of Israel. The movement's leading figures were Y. Pinsker and Rabbi S. Mohilever.",
       "spellings_hash": "34d9f640b048d5dd5f95d0ae0b2dfb5a38a9becc196577a4fa7a50d4821f36b3"
     },
@@ -6533,8 +6533,8 @@
       "letter": "ח",
       "he_name": "חומה ומגדל",
       "input_hash": "09730add0ae1f8ca017b6be32d1e0d34e7d9d3473a8b43462952cf1633f8baac",
-      "name": "Homa UMigdal",
-      "text": "Homa UMigdal (\"Tower and Stockade\") is the collective name for settlements that were set up in haste during the British Mandate. They went up in areas where settlements had been planned, for example in the Beit She'an Valley (Tirat Zvi), in the Galilee (Dan, Dafna) and in the Negev, but where Arab hostility threatened their existence. The building was finished within a single day: thanks to advance organization, wooden boards and coils of barbed wire were brought to the chosen spot, and within a few hours a watchtower and a wooden wall filled with gravel were put up, with a fence around them. Among the settlements founded during the Arab Revolt were Tel Amal (Nir David, 1936), Ein Gev (1937), Hanita (1938), and Negba, Dan, Dafna and Dalia (1939).",
+      "name": "Choma UMigdal",
+      "text": "Choma UMigdal (\"Tower and Stockade\") is the collective name for settlements that were set up in haste during the British Mandate. They went up in areas where settlements had been planned, for example in the Beit She'an Valley (Tirat Zvi), in the Galilee (Dan, Dafna) and in the Negev, but where Arab hostility threatened their existence. The building was finished within a single day: thanks to advance organization, wooden boards and coils of barbed wire were brought to the chosen spot, and within a few hours a watchtower and a wooden wall filled with gravel were put up, with a fence around them. Among the settlements founded during the Arab Revolt were Tel Amal (Nir David, 1936), Ein Gev (1937), Hanita (1938), and Negba, Dan, Dafna and Dalia (1939).",
       "spellings_hash": "6f3d8d2fe2910dad40f1b49638fd81b1c0fb3a32089089911032afe058f181dc"
     },
     {
@@ -6573,8 +6573,8 @@
       "letter": "ח",
       "he_name": "חֲזָק",
       "input_hash": "c1b54eb4bfe57aa942ae203e3844e8f2b9b19c3d750b3270ea1223693dd3a210",
-      "name": "Hazak",
-      "text": "An imperative meaning \"be strong,\" like Ematz (\"be courageous\"; a nearby street) and Haskel (\"be wise\"). In the Bible, the command appears in a religious or national context: \"Be strong and of good courage\" (Joshua 1), and \"Be strong, and let us be strong for our people and for the cities of our God\" (2 Samuel 10). When the reading of each of the Five Books of the Torah is completed in the synagogue, the congregation proclaims: \"Hazak, hazak, venitchazek\" (\"Be strong, be strong, and let us be strengthened\").",
+      "name": "Chazak",
+      "text": "An imperative meaning \"be strong,\" like Ematz (\"be courageous\"; a nearby street) and Haskel (\"be wise\"). In the Bible, the command appears in a religious or national context: \"Be strong and of good courage\" (Joshua 1), and \"Be strong, and let us be strong for our people and for the cities of our God\" (2 Samuel 10). When the reading of each of the Five Books of the Torah is completed in the synagogue, the congregation proclaims: \"Chazak, hazak, venitchazek\" (\"Be strong, be strong, and let us be strengthened\").",
       "spellings_hash": "84b40305e0d037f83f94b4ab9d99ee4b23f441e2188ebc6b9865a99f08b7902a"
     },
     {
@@ -6653,7 +6653,7 @@
       "letter": "ח",
       "he_name": "חיל המשמר",
       "input_hash": "c2e69f6cd9d1565df8f8774c50361a772d10175fbaf8e4bd525e87c0d6d07cd1",
-      "name": "Hel HaMishmar",
+      "name": "Cheil HaMishmar",
       "text": "The Guard Corps: non-combat defense units of older volunteers in the War of Independence, meant to protect the towns and villages. When the war broke out, it numbered 25,000 men and women, who gave support to the field forces. The street was formerly called Him Street, the corps' Hebrew acronym; nearby are Hish, Mishmar HaGvul and HaMishmar HaEzrahi Streets.",
       "spellings_hash": "22abb4adad3beed2d776903ce9b77d5b3ab5b5b469a652462bb3d616493bcffa"
     },
@@ -6701,8 +6701,8 @@
       "letter": "ח",
       "he_name": "חי\"ש",
       "input_hash": "5c29df8ec2d021724a78855ee3f967c7fafef6c0de82873384e75154722fdd94",
-      "name": "HISH",
-      "text": "An acronym for Hel Sadeh (Field Corps), one of the Haganah's units. The Haganah was founded to defend the Hebrew settlements, while this formation, established in the 1940s, was meant to operate outside the Jewish settlements, as a kind of \"forward defense.\" Its members trained after working hours and on Saturdays, and their combat training was relatively good. When the War of Independence broke out, HISH had about ten thousand members, who were absorbed into the various brigades. Nearby are the streets Heil HaMishmar, Mishmar HaGvul and HaMishmar HaEzrahi.",
+      "name": "Chish",
+      "text": "An acronym for Hel Sadeh (Field Corps), one of the Haganah's units. The Haganah was founded to defend the Hebrew settlements, while this formation, established in the 1940s, was meant to operate outside the Jewish settlements, as a kind of \"forward defense.\" Its members trained after working hours and on Saturdays, and their combat training was relatively good. When the War of Independence broke out, Chish had about ten thousand members, who were absorbed into the various brigades. Nearby are the streets Heil HaMishmar, Mishmar HaGvul and HaMishmar HaEzrahi.",
       "spellings_hash": "9e7d7627cdf9c73d67b49f3cce42dbdb5a6ce8ded494fc9aa874a6e7ebf342dc"
     },
     {
@@ -6717,7 +6717,7 @@
       "letter": "ח",
       "he_name": "חכמי אתונה",
       "input_hash": "b5e32776ce33dfd87cfb2840e0d6ca396099c9c1eb3064ae8ba9bfd4e3464f78",
-      "name": "Hakhmei Atuna",
+      "name": "Chachmei Atuna",
       "text": "The great philosophers, playwrights and poets who were active in this important cultural center of Greece, mainly from the 5th century BCE onward. While in Jerusalem the great teachers of human morality, the prophets, arose, in Athens they concerned themselves with being and nothingness, with knowledge, and with questions of aesthetics. The phrase \"Elders of Athens\" appears in the Gemara in one of the stories about Rabbi Joshua ben Hananiah, who was challenged to prove that he was wiser than they were; the story contains no philosophical struggle, only clever wordplay met with clever wordplay in return.",
       "spellings_hash": "a14bdebf27e20df1437525bd2e921505eb4f7fcfcbb74484c40371496ef1d4d2"
     },
@@ -6749,7 +6749,7 @@
       "letter": "ח",
       "he_name": "חכמי קַיְרוּ אַן",
       "input_hash": "f1cddb381c2646f52a162de1784ec3df39a1af3ac4abe5ac2d835ff6f21078bb",
-      "name": "Hachmei Kairouan",
+      "name": "Chachmei Kiroan",
       "text": "An important Jewish center in Tunisia, Kairouan is the city where the first university founded by Muslims was established. Jews lived there from the 7th century CE onward. The city's sages included Rabbi Nissim ben Jacob and his son, Rabbi Jacob ben Nissim (11th century). Eldad HaDeni also reached the city on his travels.",
       "spellings_hash": "88b9d097d1fad7ad349cb6ad7e85b6a7a7fe769cff63ef55c2805f60ea4cb245"
     },
@@ -6845,7 +6845,7 @@
       "letter": "ח",
       "he_name": "חָפֵץ חַיִּים",
       "input_hash": "67b09a2656ab67a4dd245f39d2417b3deee47006123746547db7cffc520f51e6",
-      "name": "Chofetz Chaim",
+      "name": "Chafetz Chaim",
       "text": "The title of a book by Rabbi Israel Meir HaCohen (1839–1933), head of the Radin yeshiva and one of the most prominent halakhic authorities of the generation before the Holocaust. He was known for his great humility and stressed the moral side of everyday conduct. This book deals mainly with the laws against slander and gossip, and its title comes from the biblical verse: \"Who is the man who desires life, who loves many days to see good? Keep your tongue from evil, and your lips from speaking deceit\" (Psalms 34). The best known of his books, the Mishnah Berurah, is a commentary on the Shulchan Arukh, Orach Chaim. The religious kibbutz Hafetz Haim, south of Gedera, which was founded in 1944, is named after him. Nearby are other streets named after books, Ma'avar Yabok and Chayei Adam, and they too serve as a reminder of the link between life and death because of the nearby cemetery.",
       "spellings_hash": "02095efb37bbd0add3bb9773f706e67ff58f523dfaad370809aefe8daf20a539"
     },
@@ -6861,8 +6861,8 @@
       "letter": "ח",
       "he_name": "חצור",
       "input_hash": "51cca477d3f23a65eceebd6ae0eade13d7a05851641cc58338b22a4458b630d9",
-      "name": "Hazor",
-      "text": "The name of ancient cities. The better known of them was a Canaanite city in the Galilee – \"for Hazor formerly was the head of all those kingdoms\" (Joshua 11) – and the other was in Judah: \"and Hazor-hadattah, and Kerioth-hezron, which is Hazor\" (Joshua 15). The first threatened the tribes of Israel until the war fought by Barak and Deborah the prophetess. Today there is the town of Hatzor HaGlilit, near Rosh Pinna and the ancient mound of Tel Hazor, and Kibbutz Hatzor-Ashdod (founded in 1937, moved to its permanent site in 1946), not far from Gan Yavne.",
+      "name": "Hatzor",
+      "text": "The name of ancient cities. The better known of them was a Canaanite city in the Galilee – \"for Hatzor formerly was the head of all those kingdoms\" (Joshua 11) – and the other was in Judah: \"and Hatzor-hadattah, and Kerioth-hezron, which is Hatzor\" (Joshua 15). The first threatened the tribes of Israel until the war fought by Barak and Deborah the prophetess. Today there is the town of Hatzor HaGlilit, near Rosh Pinna and the ancient mound of Tel Hatzor, and Kibbutz Hatzor-Ashdod (founded in 1937, moved to its permanent site in 1946), not far from Gan Yavne.",
       "spellings_hash": "5088c7fcff3a93e20787d06da022e9198ee2a06ec894e48452b78df2470eced1"
     },
     {
@@ -6885,8 +6885,8 @@
       "letter": "ח",
       "he_name": "חֵרוּ תֵנוּ",
       "input_hash": "2008fe3e250678f4beebbd182466db7bb84ffdb4d1faf205118f0625e8ac6a42",
-      "name": "Herutenu",
-      "text": "The street's name alludes to the first freedom, from slavery in Egypt, which appears in the phrase \"Zman Herutenu\" (\"the season of our freedom\"), one of the names of Passover (the Festival of Freedom), which falls in the month of Nisan. Nearby are streets bearing the names of the Hebrew months; only Nisan is missing, because a person named Nissan Cohen has been commemorated in Tel Aviv. In place of the month's name, this allusive phrase was chosen.",
+      "name": "Cherutenu",
+      "text": "The street's name alludes to the first freedom, from slavery in Egypt, which appears in the phrase \"Zman Cherutenu\" (\"the season of our freedom\"), one of the names of Passover (the Festival of Freedom), which falls in the month of Nisan. Nearby are streets bearing the names of the Hebrew months; only Nisan is missing, because a person named Nissan Cohen has been commemorated in Tel Aviv. In place of the month's name, this allusive phrase was chosen.",
       "spellings_hash": "f0edada7433075437a2f0fc4d25d82e59474a7b3538481dd92c65a3ebcffdd9e"
     },
     {
@@ -6901,7 +6901,7 @@
       "letter": "ח",
       "he_name": "חשון",
       "input_hash": "a67fdfe050342f44ebf509ae486d6fb412e782b57f974699ab75af6725c5f8ca",
-      "name": "Heshvan",
+      "name": "Cheshvan",
       "text": "The second month of the Hebrew calendar, between Tishrei and Kislev, and the eighth in the ancient calendar that began with Nisan. It is also called \"Yerah Bul.\" It is one of the Hebrew months whose number of days is not fixed: it has either 29 or 30 days. Its actual name is Marheshvan. Its zodiac sign is Scorpio. It is the only month in the Hebrew year with no holiday or festival, and no days of mourning or remembrance observed by the Jewish people as a whole.",
       "spellings_hash": "17c7484e5b51b79bba5b0f8628afecd683999c47f305c62512a5257623a89fb7"
     },
@@ -7213,8 +7213,8 @@
       "letter": "י",
       "he_name": "יד חרוצים",
       "input_hash": "267a7d56b1470246c34d6e8bd6051745011ae9eeb4db8c7b61b234ffc970310b",
-      "name": "Yad Harutzim",
-      "text": "An expression alluding to someone who is diligent in their work. \"But the hand of the diligent maketh rich\" (Proverbs 10). A symbolic name, alluding to the activity in the workshops and garages located on the street, which requires manual labor. Nearby are streets such as HaMasger and Yegia Kapayim. A book titled Yad Harutzim, about the Hebrew calendar, was written by Abraham Zahalon in 1595.",
+      "name": "Yad Charutzim",
+      "text": "An expression alluding to someone who is diligent in their work. \"But the hand of the diligent maketh rich\" (Proverbs 10). A symbolic name, alluding to the activity in the workshops and garages located on the street, which requires manual labor. Nearby are streets such as HaMasger and Yegia Kapayim. A book titled Yad Charutzim, about the Hebrew calendar, was written by Abraham Zahalon in 1595.",
       "spellings_hash": "5f0d74caa3298710c0c426c82da1d67f9888c362cc75e944ce12a84468610505"
     },
     {
@@ -7301,7 +7301,7 @@
       "letter": "י",
       "he_name": "יהושע בן נון",
       "input_hash": "a84fc3ceb78ceebe2ad55949e06d493154c27e37475b237c261ff446b1b63d5b",
-      "name": "Joshua Bin Nun",
+      "name": "Yehoshua Bin Nun",
       "text": "Military commander and prophet, the leader who stood at the head of the people during the crossing of the Jordan, the conquest of the Land and its division among the tribes. A member of the tribe of Ephraim, he was the faithful disciple and successor of Moses, and one of the 12 spies, the only one besides Caleb son of Jephunneh who did not \"bring up an evil report of the land.\" He defeated the peoples of Canaan and passed on to the people the Torah he had received from Moses. According to one legend told about him, he brought Rahab the Canaanite, who helped in the conquest of Jericho, to repentance, converted her and took her as his wife; among the sons of their daughters were Jeremiah, Hulda and Ezekiel.",
       "spellings_hash": "6cdf95424a9092ad526e2e448aab5caa50fb5b233cd58103d886b08d58bd5086"
     },
@@ -7333,8 +7333,8 @@
       "letter": "י",
       "he_name": "יואל",
       "input_hash": "a84541df451226585e69ebfb4f6ae9df8ac58884432442cfb842d4ea171f5598",
-      "name": "Joel",
-      "text": "One of the literary prophets, whose prophecies were recorded in books of their own. He prophesied in Jerusalem. His book is the second of the Twelve Minor Prophets. In his prophecy he drew on the destructive phenomenon of locusts, which struck the land with particular force in his day. He ended his prophecy with a promise that became the words of a song: \"And it shall come to pass on that day that the mountains shall drip with sweet wine [...] But Judah shall abide forever, and Jerusalem from generation to generation\" (Joel 4).",
+      "name": "Yoel",
+      "text": "One of the literary prophets, whose prophecies were recorded in books of their own. He prophesied in Jerusalem. His book is the second of the Twelve Minor Prophets. In his prophecy he drew on the destructive phenomenon of locusts, which struck the land with particular force in his day. He ended his prophecy with a promise that became the words of a song: \"And it shall come to pass on that day that the mountains shall drip with sweet wine [...] But Judah shall abide forever, and Jerusalem from generation to generation\" (Yoel 4).",
       "spellings_hash": "79ac1a7df1ce242f13edfe22331eba261b542b3c96f28b7fc687514a7efa16c5"
     },
     {
@@ -7437,7 +7437,7 @@
       "letter": "י",
       "he_name": "יוסי בן יוסי או ה־5 לספירה",
       "input_hash": "b16f412a4279a3232fe095dd9e4d9f4ee90a1e6caa4faba85cdb22aca610198e",
-      "name": "Yossi ben Yossi",
+      "name": "Yossi Ben Yossi",
       "text": "A Hebrew liturgical poet who was born and worked in the Land of Israel. He was the first of the liturgical poets known to us by name. He wove descriptions of nature into his liturgical poems, and some of them were included in prayer books, such as the \"Seder HaAvodah\" for Yom Kippur. He seldom used rhyme, and he did not sign his name in the opening letters of his lines, as the liturgical poets who came after him did.",
       "spellings_hash": "9e0c3740cd1793f6e6365ef90f34567c9992e616bc22033c15c0b5e209fa04bf"
     },
@@ -7477,7 +7477,7 @@
       "letter": "י",
       "he_name": "יוֹרֶה",
       "input_hash": "e73fa6e709e164256a796970a2bb53d103ccf5ff5fa8b2d607fdb99b90339cce",
-      "name": "Yoreh",
+      "name": "Yore",
       "text": "The first rain to fall in the Land of Israel. It may fall from Sukkot (15 Tishrei) onward; it is commonly said that if it falls in Heshvan, the year will be a rainy one. Nearby is Malkosh Street.",
       "spellings_hash": "53713e9f18ba1baa8870dd56d62128c18125f00a8f43255dfaa222fb14cfd1f0"
     },
@@ -7717,8 +7717,8 @@
       "letter": "י",
       "he_name": "יפתח",
       "input_hash": "24cf6911fe02f56a6cd54c0a4c15b612b7863b8ce2809c603dac2e803ee21ab9",
-      "name": "Yiftah",
-      "text": "A kibbutz in the Upper Galilee, in the western Galilee Panhandle. It is named after the Palmach brigade whose veterans founded it in 1948. The brigade was named for the first operation it took part in, and the name of that operation was both the underground code name of the brigade's commander, Yigal Feikowitz (Allon), and an acronym of his name and of the place where the brigade was organized, Tel Hai. The name was also \"fitting\" because the biblical judge Jephthah (Yiftah) the Gileadite was active in the north. About a third of the brigade's fighters were women. During Operation Yiftah, Kaukji's \"Liberation Army\" was driven back and Safed was liberated. The brigade's intelligence officer in the War of Independence, Rehavam Ze'evi (1926–2001), named his eldest son Yiftah Palmach.",
+      "name": "Yiftach",
+      "text": "A kibbutz in the Upper Galilee, in the western Galilee Panhandle. It is named after the Palmach brigade whose veterans founded it in 1948. The brigade was named for the first operation it took part in, and the name of that operation was both the underground code name of the brigade's commander, Yigal Feikowitz (Allon), and an acronym of his name and of the place where the brigade was organized, Tel Hai. The name was also \"fitting\" because the biblical judge Jephthah (Yiftach) the Gileadite was active in the north. About a third of the brigade's fighters were women. During Operation Yiftach, Kaukji's \"Liberation Army\" was driven back and Safed was liberated. The brigade's intelligence officer in the War of Independence, Rehavam Ze'evi (1926–2001), named his eldest son Yiftach Palmach.",
       "spellings_hash": "bf51e5dcae2c0337b710fcb8038c42f3502f11461cb131620c1f7822f94a7bf7"
     },
     {
@@ -7821,8 +7821,8 @@
       "letter": "י",
       "he_name": "ישורון",
       "input_hash": "04cbc35c51a634b37fbeb2a85d0b30e7b8d8e2694ac48897d08565f88d0531c6",
-      "name": "Jeshurun",
-      "text": "The Ahuzat Bayit society, which was the beginning of Tel Aviv, was founded at a club by this name that operated in Jaffa. Jeshurun is one of the names of the people of Israel in the Bible. It is derived from \"yashar\" (upright), the opposite of one of the meanings of Jacob's name (deceit): \"Hear, O Jacob my servant, and Israel, whom I have chosen [...] Fear not, O Jacob my servant, and Jeshurun, whom I have chosen\" (Isaiah 44).",
+      "name": "Yeshurun",
+      "text": "The Ahuzat Bayit society, which was the beginning of Tel Aviv, was founded at a club by this name that operated in Jaffa. Yeshurun is one of the names of the people of Israel in the Bible. It is derived from \"yashar\" (upright), the opposite of one of the meanings of Jacob's name (deceit): \"Hear, O Jacob my servant, and Israel, whom I have chosen [...] Fear not, O Jacob my servant, and Yeshurun, whom I have chosen\" (Isaiah 44).",
       "spellings_hash": "a9c511babcc75337c7598a56f018cf2c93a022870b353030f99d49461afb0da4"
     },
     {
@@ -7973,7 +7973,7 @@
       "letter": "כ",
       "he_name": "כּוֹכְ בֵי יְִצֶחק",
       "input_hash": "d31a6c224d11cf1b10dbde554a32b6c3a8121a11b3cc6d043f6e9b9c2fbe5942",
-      "name": "Kokhvei Yitzhak",
+      "name": "Kochvei Yitzhak",
       "text": "The name of a Hebrew literary anthology, published in Vienna, Austria, beginning in 1845 (at the same time as the anthology Kerem Chemed). Among other things, it printed translations of works by Heine and Herder, as well as works by Elazar ben Judah of Worms. Nearby are other streets named after periodicals and anthologies.",
       "spellings_hash": "4d0c0029f9c8701ba46857441cd5ea8e41cc4dfe420b38459a41e735a0562aa3"
     },
@@ -7997,7 +7997,7 @@
       "letter": "כ",
       "he_name": "כיסופים",
       "input_hash": "b57c75407e23a2b62f8a7618f7f28904ace3a96a24ffef2e188c8ec66a2aaac2",
-      "name": "Kissufim",
+      "name": "Kisufim",
       "text": "A kibbutz in the western Negev, north of Nirim and not far from the Gaza Strip. It was founded in 1951 by garin groups from youth movements in America, in a sector that suffered severe harassment from gunfire and from militants infiltrating from the Strip. The name, meaning \"longings,\" is symbolic and was meant to express the yearning for Zion felt in the Diaspora. Nearby are Revadim, Mishmar HaYarden and Atarot Streets.",
       "spellings_hash": "f959a9667f8ac3878235c8f34615398f061b7b7a172f67e60c32ebde9f3a0290"
     },
@@ -8005,8 +8005,8 @@
       "letter": "כ",
       "he_name": "כל ישראל חברים",
       "input_hash": "932ed188b7218a1a2ac32a7018347df9025cd4aeef644a916e9a271f4fa1fe62",
-      "name": "Kol Israel Haverim",
-      "text": "The Hebrew name of the Alliance Israélite Universelle, a society founded in France in 1860 to fight for the rights of Jews in the Middle East, Eastern Europe and North Africa and to provide for their education. The name comes from the Jerusalem Talmud and appears in the prayer book near the end of the Shabbat morning service, after the Torah reading: \"He who performed miracles for our ancestors and redeemed them from slavery to freedom, may He redeem us soon and gather our dispersed from the four corners of the earth; all Israel are comrades, and let us say Amen.\" The idea of founding the society took root as early as the Damascus Affair of 1840, when Montefiore and Crémieux worked to foil the blood libel and save the accused.\n\nThe driving force behind Kol Israel Haverim was Adolphe Crémieux, and the society is remembered mainly for the schools it established, including in Jaffa and Ramat Aviv; in most of them the language of instruction was French. In 1870 the society's representative, Karl Netter, founded the Mikveh Israel agricultural school.",
+      "name": "Kol Yisrael Chaverim",
+      "text": "The Hebrew name of the Alliance Israélite Universelle, a society founded in France in 1860 to fight for the rights of Jews in the Middle East, Eastern Europe and North Africa and to provide for their education. The name comes from the Jerusalem Talmud and appears in the prayer book near the end of the Shabbat morning service, after the Torah reading: \"He who performed miracles for our ancestors and redeemed them from slavery to freedom, may He redeem us soon and gather our dispersed from the four corners of the earth; all Israel are comrades, and let us say Amen.\" The idea of founding the society took root as early as the Damascus Affair of 1840, when Montefiore and Crémieux worked to foil the blood libel and save the accused.\n\nThe driving force behind Kol Yisrael Chaverim was Adolphe Crémieux, and the society is remembered mainly for the schools it established, including in Jaffa and Ramat Aviv; in most of them the language of instruction was French. In 1870 the society's representative, Karl Netter, founded the Mikveh Israel agricultural school.",
       "spellings_hash": "5da1389afb4997ace2c97c232e9ecc6b956bdf3d4f12251207115f27eada5dcd"
     },
     {
@@ -8085,7 +8085,7 @@
       "letter": "כ",
       "he_name": "כרם חמד",
       "input_hash": "115c3374cebbeff559275d704d0a9b28fc9f10a95316a3d4dd8d71abd3614c3c",
-      "name": "Kerem Hemed",
+      "name": "Kerem Chemed",
       "text": "A Hebrew periodical devoted to Jewish studies (Hokhmat Yisrael), published in Vienna from 1832. It took the place of the monthly Bikkurei Ha'Ittim, which had stopped appearing after twelve years. From 1845 the journal Kokhvei Yitzhak was also published in Vienna. Nearby there is also a street by that name, along with other streets named after periodicals.",
       "spellings_hash": "f14fd4215b79ff85049893c72b3ab774cc021ad515a7016984519fb8afc0ce65"
     },
@@ -8677,7 +8677,7 @@
       "letter": "מ",
       "he_name": "מבחר",
       "input_hash": "28620fc84e38cf3936f125689f8dc25ccc8d6bcdf7335e1a0678cd702e7d2a9f",
-      "name": "Mivhar",
+      "name": "Mivchar",
       "text": "A word meaning the best, the finest thing, as in \"and his choicest officers are drowned in the Red Sea\" (Exodus 15); but also a selection from which one can choose, and so, by extension, a collection from which the best is chosen. It was also the name of one of King David's mighty warriors. The street in the Hatikva neighborhood was given this name to replace an arbitrary letter that had identified it before.",
       "spellings_hash": "3ae4511e98d3efac7a8774c61545149aff333ceace1adff42ca057d66b456c93"
     },
@@ -8725,7 +8725,7 @@
       "letter": "מ",
       "he_name": "מגדל שָׁרשן",
       "input_hash": "1d98b15662d85c3ad488ed1f95ee8a2b2b51dff4d5990cfc07f4ad87ad2a523e",
-      "name": "Migdal Sharshan",
+      "name": "Migdal Shorshan",
       "text": "A Sidonian city that also existed during the Second Temple period and was conquered by Alexander Jannaeus in 90 BCE. It was also known as Straton's Tower. The Roman general Pompey removed it from the territory of Judea, while Augustus gave it to Herod as a gift, and Herod built Caesarea on its site.",
       "spellings_hash": "4cd9bb74f4b83e52491230ec3b81ae677a6a31bb6a5780eb0bd34019873d6e6b"
     },
@@ -8789,7 +8789,7 @@
       "letter": "מ",
       "he_name": "מדרש תנחומא",
       "input_hash": "09f239e2888c45dc6d985e6c74f0b9207f2c330d117c3d29b40606ea86e1d39a",
-      "name": "Midrash Tanhuma",
+      "name": "Midrash Tanchuma",
       "text": "A collection of midrashim on the Torah, the most widely known after Midrash Rabbah. Written in Hebrew, it is attributed to Rabbi Tanhuma bar Abba, and judging by its language it is early, probably dating from the time of the Amoraim. Each midrash opens with a question of halakhah, in order to tie halakhah to aggadah, but the simplicity of the questions shows that the aggadah is the main point, and from them the preacher ranges far afield to many other subjects.",
       "spellings_hash": "ece49d4204c148fb4641998598e180a5af9bbcf9d2ad21b757fd55200738fdeb"
     },
@@ -9101,7 +9101,7 @@
       "letter": "מ",
       "he_name": "מחרוזת",
       "input_hash": "aea8a23512b62a1e542412ddb1ce9adf85604ad96727cabe6b678d4c037055d0",
-      "name": "Mahrozet",
+      "name": "Machrozet",
       "text": "A plant that grows in the Arava and in desert areas, and is sometimes also seen along the seashore. It is a semi-prostrate species, the only one found in Israel, and its full name is mahrozet meshunetzet. Its inflorescence is yellowish with purple veins. Nearby are other streets named after plants, including Halamit, Hinanit and Pa'amonit.",
       "spellings_hash": "ecde9696adb819b9d752edef64d20f2ecd7c654c33e6fe5fa194aa9af3355298"
     },
@@ -9261,7 +9261,7 @@
       "letter": "מ",
       "he_name": "מִכְלַל יופי",
       "input_hash": "e042ead5e12f250a88350423a71037fa23281696b17197e40464b716404d2666",
-      "name": "Mikhlal Yofi",
+      "name": "Michlal Yofi",
       "text": "An epithet for Zion, describing it as a place in which all beauty is found: \"Out of Zion, the perfection of beauty\" (Psalms 50).",
       "spellings_hash": "16b5fb19298e36b320fd55cba000b0d25af85d28f445e1e761513b1deff465be"
     },
@@ -9381,8 +9381,8 @@
       "letter": "מ",
       "he_name": "מנוחה",
       "input_hash": "9fae4328a07eab85b676b45aee2300f31196cdc38aa9af83a67cc05d0f975ac1",
-      "name": "Menuha",
-      "text": "Rest and tranquility, as it is written: \"Blessed be the Lord, who has given rest to His people Israel\" (1 Kings 8). It is also the name of a moshav in the Lachish region of the Shephelah, north of Kiryat Gat, founded in 1953 by immigrants from Iraq and Kurdistan. Next to Menuha Street is Margoa Street.",
+      "name": "Menucha",
+      "text": "Rest and tranquility, as it is written: \"Blessed be the Lord, who has given rest to His people Israel\" (1 Kings 8). It is also the name of a moshav in the Lachish region of the Shephelah, north of Kiryat Gat, founded in 1953 by immigrants from Iraq and Kurdistan. Next to Menucha Street is Margoa Street.",
       "spellings_hash": "af41ce975aa784a37f2cd4ac7a6af43484b956bf86ddf808e9d128ca759c2e4b"
     },
     {
@@ -9397,7 +9397,7 @@
       "letter": "מ",
       "he_name": "מנורה",
       "input_hash": "065e42a8e642e56cd20a083fb3e36308bb874daf0f9c03ed2e3d8d4ada3f5c5e",
-      "name": "Menorah",
+      "name": "Menora",
       "text": "An ancient Hebrew symbol and one of the vessels of the Temple: the seven-branched candelabrum. The menorah was used as a decorative symbol, for example on the mosaic floors of synagogues. It was also the emblem of the \"First Judaeans,\" one of the Jewish battalions that enlisted in the British Army during World War I, and the name of the club for veterans of the battalions in Jerusalem. A comprehensive catalogue of its history, meaning and uses was published by the Israel Museum following an exhibition in 1997. It is also the name of a moshav in the Modi'im region of the Shephelah, founded in 1953. The moshav broke up, and in 1991 a community of the same name was founded not far from the same spot, between Lapid and Mattityahu. Nearby are streets named after other communities, among them Yif'at and Ginaton.",
       "spellings_hash": "6713d420e96c6edb6dd05dc3a682356546b60d1b3f550c152ebada2b8e72ed46"
     },
@@ -9437,7 +9437,7 @@
       "letter": "מ",
       "he_name": "מנשה בן ישראל",
       "input_hash": "9a5ab75ade24f5e149271ae23f9f30b7444633063d690d7126b18fed7aab7ed4",
-      "name": "Menashe ben Israel",
+      "name": "Menashe Ben Israel",
       "text": "A rabbi and scholar renowned not only among Jews. He was born to a family of conversos (Jews forced to convert to Christianity) on Madeira, which belongs to Portugal, and immigrated to Holland with his father, who returned to Judaism. Menashe, the younger son, was a preacher at 18 and set up a printing press in Amsterdam at 22. Jews and non-Jews alike would gather at his home to hear his words of wisdom, and he also wrote many books. His book Mikveh Israel (The Hope of Israel) promises that redemption will surely come, but not before the Jews are scattered throughout the whole world, in keeping with the teachings of the Ari, Rabbi Isaac Luria. In the last years of his life he worked in England to persuade that country to allow Jews to return, and failed; the Jewish community in London was renewed only in 1690, 400 years after the Jews were expelled from England.",
       "spellings_hash": "c4bcf547e9ef735fc8e3f4fbeef70a21022dad614051b71c4d16924ec988b432"
     },
@@ -9525,7 +9525,7 @@
       "letter": "מ",
       "he_name": "מענית",
       "input_hash": "fa770d54ccad66fc058cccf19f8404b6c758977385645f5b25b2e062b19e3be5",
-      "name": "Ma'anit",
+      "name": "Maonit",
       "text": "A furrow, part of a field that has been plowed. This is the name of a kibbutz on the edge of Samaria, east of Ein Shemer. The founding group first settled in 1935 at a site within the bounds of Karkur, and moved to its permanent site in 1942, near the remains of the biblical city of Arubboth and the Second Temple–era city of Narbata (one of the places where the Zealots fortified themselves during the revolt against the Romans). During the War of Independence, the Arabs besieged the kibbutz and attacked it several times.",
       "spellings_hash": "9d9f1372c9899a1ab77ec4e57012c17bc98607724dfcdced272d3524e53a1893"
     },
@@ -9581,7 +9581,7 @@
       "letter": "מ",
       "he_name": "מצפה",
       "input_hash": "dd4a20dea2cd4215397339981fb0649502617b79d3b3768cc204574d80d089b1",
-      "name": "Mitzpa",
+      "name": "Mitzpeh",
       "text": "A small moshava in the Lower Galilee, near Tiberias. Its name comes from the fact that it overlooks the Sea of Galilee. It was founded by immigrants of the Second Aliyah from Russia in 1908 (a few months before the Ahuzat Bayit neighborhood was inaugurated). Nearby are streets named after other communities, Megiddo and Gezer.",
       "spellings_hash": "204bb010ec23edfd02df24e2f9478878ee88a4e9bdeee3e2ebee27cc8d6a43de"
     },
@@ -9589,7 +9589,7 @@
       "letter": "מ",
       "he_name": "מקוה ישראל",
       "input_hash": "5e799e935463da64bcd4c895f6596bb1b8e74824be4fb7f4941f8a5f89288e67",
-      "name": "Mikveh Israel",
+      "name": "Mikve Israel",
       "text": "The first Jewish agricultural school and the first agricultural settlement founded by Jews in the Land of Israel in modern times. It was initiated in 1869 by Charles Netter, the representative of the Alliance Israélite Universelle in the country. The Turkish government agreed and allotted 2,400 dunams for establishing the school. The name was taken from the haftarah for the weekly Torah portion read in the week of the dedication ceremony: \"O Lord, the hope of Israel, all who forsake You shall be put to shame [...] for they have forsaken the fountain of living waters\" (Jeremiah 17). Today the site is a nature reserve in the heart of a densely built urban area, not far from the Holon Junction; but when it was founded in 1870 it was completely isolated. In 1898 the meeting between Herzl and the German Emperor Wilhelm II took place by the school's gate. Innovative planting experiments were carried out there (the botanical garden), the first Jewish winery in the country was established there, and more. Nearby are streets named after other settlements that are also schools: Ayanot, Ben Shemen, Shfeya.",
       "spellings_hash": "e8979c5cdcf49eef9bc0b39e6bb9c5a3c847901a39370135b354ae020f16adea"
     },
@@ -9597,7 +9597,7 @@
       "letter": "מ",
       "he_name": "מקור חיים",
       "input_hash": "446b6ab72487d6282edc08ef9cc30c8cc88507cd22f850bb2bd418ca09c4f85d",
-      "name": "Mekor Haim",
+      "name": "Makor Chaim",
       "text": "The title of a book by Solomon ibn Gabirol, presenting his own formulation of Neoplatonic philosophy. The book was written in Arabic and translated into Latin, and it became an important building block in the views of the fathers of the Christian Church. Only in the 19th century did it come to light that its author was Jewish.",
       "spellings_hash": "0671a8446da958025f5701b37e8bf2ef579f5552bf5bfdada6b01f9aba470065"
     },
@@ -9733,8 +9733,8 @@
       "letter": "מ",
       "he_name": "מרכז בעלי מלאכה",
       "input_hash": "67b696f0fe31079953caa647dd838fa6b339d70053bc681cfe981ee981a835c1",
-      "name": "Merkaz Ba'alei Melakha",
-      "text": "A neighborhood founded in 1912–1913 that became part of Tel Aviv in 1923. Its founders were craftsmen who had organized as early as 1909 with the help of Shenkin, after whom the street next to the neighborhood is named. It was first called Mahanayim, and later Ba'alei Melakha A, and it had streets named after sages who were craftsmen, such as Rabbi Yochanan HaSandlar. The street that bears this name, however, was part of Merkaz Ba'alei Melakha B.",
+      "name": "Merkaz Ba'alei Melaha",
+      "text": "A neighborhood founded in 1912–1913 that became part of Tel Aviv in 1923. Its founders were craftsmen who had organized as early as 1909 with the help of Shenkin, after whom the street next to the neighborhood is named. It was first called Mahanayim, and later Ba'alei Melakha A, and it had streets named after sages who were craftsmen, such as Rabbi Yochanan HaSandlar. The street that bears this name, however, was part of Merkaz Ba'alei Melaha B.",
       "spellings_hash": "d908f8dff243dbbefdc8f690d0c0fc97c6b581b158cde496c2b702ee962c4bca"
     },
     {
@@ -9861,7 +9861,7 @@
       "letter": "נ",
       "he_name": "נ\"ה",
       "input_hash": "454755f9452ac0a05c833f2d32de79fd12f01791fee405a7d6048b3979ebda9f",
-      "name": "Nun Heh",
+      "name": "Nun Hei",
       "text": "The number 55 in the Hebrew alphabetic numbering system.",
       "spellings_hash": "0ea5507351723349552be72b44dfd28c8cb815ed0cb02be4cb38fc95e2c46e5b"
     },
@@ -9917,7 +9917,7 @@
       "letter": "נ",
       "he_name": "נועם",
       "input_hash": "7ad533d30f287b809f770469ea55114d77d04152bc3d47b8cb5079ab73945b27",
-      "name": "No'am",
+      "name": "Noam",
       "text": "A moshav in the Lachish region, south of Kiryat Gat. It was founded in 1955 by immigrants from North Africa. Its name comes from the Bible: \"One thing have I asked of the Lord … to behold the beauty [no'am] of the Lord, and to inquire in His temple\" (Psalms 27).",
       "spellings_hash": "5aca5e9bdfecac7e68a03292639512bd6e73bfa7a146c90649462588ddfd5a93"
     },
@@ -9957,7 +9957,7 @@
       "letter": "נ",
       "he_name": "נ\"ח",
       "input_hash": "7a7edaaead982ec1b1f72953d3c5658ad6e3d81dc42480b6fb6bc23105642aa5",
-      "name": "Nun Het",
+      "name": "Nun Chet",
       "text": "In the system of counting with the letters of the Hebrew alphabet, 58.",
       "spellings_hash": "96b420420ffce40ef3800096deaa487d0005de2083f7cb78dd4f1c998dc58731"
     },
@@ -10013,15 +10013,15 @@
       "letter": "נ",
       "he_name": "נחלאות",
       "input_hash": "c852641cda8cc983d463bf2578d1c371bc95c643d853af9df37d7bcb2f1aa31a",
-      "name": "Nachlaot",
-      "text": "A farm in the Jezreel Valley, founded in 1954 not far from Kibbutz HaZorea. Nachlaot is also the name for a group of Jerusalem neighborhoods: Nahalat Ahim, Nahalat Zvi, Nahalat Tzadok, Nahalat Zion, Nahalat Shiva and Nahalat Shimon.",
+      "name": "Nahlaot",
+      "text": "A farm in the Jezreel Valley, founded in 1954 not far from Kibbutz HaZorea. Nahlaot is also the name for a group of Jerusalem neighborhoods: Nahalat Ahim, Nahalat Zvi, Nahalat Tzadok, Nahalat Zion, Nahalat Shiva and Nahalat Shimon.",
       "spellings_hash": "233718e378f15e033d8b3989b2543074b48e499f539b7c5cd92c8e3a9ba4017c"
     },
     {
       "letter": "נ",
       "he_name": "נחליאל",
       "input_hash": "863e2e071ca0cd0fb733579f9af39dabc17b979b58a5deb66faf12d16e927eb6",
-      "name": "Nahliel",
+      "name": "Nachliel",
       "text": "The first neighborhood established near Hadera, which became part of Hadera when Hadera received city status. It was founded in 1912 by immigrants from Yemen and given a name expressing their move to a land of streams of water (Numbers 21:19).",
       "spellings_hash": "3786a1647fe3a68f25b59b3b0b4f178cf5532c48d51be04f43e89cfd764bf90f"
     },
@@ -10037,7 +10037,7 @@
       "letter": "נ",
       "he_name": "נחלת יצחק",
       "input_hash": "92c06e1ab5274ecfc6ac474223c105a6ae6b9eed78d24b7d73680fdbe06b59a7",
-      "name": "Nahalat Yitzhak",
+      "name": "Nachalat Yitzhak",
       "text": "A neighborhood east of Tel Aviv, built in 1925 by immigrants from Lithuania, among them Y. Ziman, who made their homes there. It was named after Yitzhak Elchanan Spektor, the rabbi of the city of Kovno (Kaunas) in the last third of the 19th century. The street is named after the neighborhood, which was annexed to Tel Aviv only in 1958, and the name also attached itself to the nearby cemetery.",
       "spellings_hash": "b80adf7a8866ff111df22b12b9068c8f0cdea9731a3fdc8543036064b51ff0a1"
     },
@@ -10045,7 +10045,7 @@
       "letter": "נ",
       "he_name": "נחמה",
       "input_hash": "50c4eb21e6f45867e25397f23273bdd9b92471f7c8dfe5d3c9414345ae94f598",
-      "name": "Nehama",
+      "name": "Nechama",
       "text": "Hope; balm for a grieving soul. Nearby are Ditza and Segula Streets.",
       "spellings_hash": "feca27a46a13eac9c54ceb94036a248e97076ec7aef8b44132c695bfee16ee28"
     },
@@ -10117,8 +10117,8 @@
       "letter": "נ",
       "he_name": "ניל\"י",
       "input_hash": "3b63e22866e41c8c520bbae1668b6c87d834e111e15a1f970b2a291a93ea3bf4",
-      "name": "NILI",
-      "text": "An acronym for Netzah Yisrael Lo Yeshaker (\"The Eternal One of Israel will not lie\"), the organization that operated in the Land of Israel during World War I and gathered intelligence for the British army. In the face of the Turkish government's harsh decrees, the group's members – natives of the colonies in Samaria and Judea – chose to help Britain conquer the country. The organization was led by Aaron Aaronsohn, Sarah Aaronsohn, Avshalom Feinberg and Yosef Lishanski. Feinberg was killed in a clash with Bedouins near Rafah on his way to Egypt, where the British were encamped. The Turks arrested Sarah Aaronsohn and tortured her, and fearing that she would be violated or that she would not withstand the torture, she shot herself with a Turkish officer's pistol. Other members were caught, among them Lishanski, who escaped from custody and sought refuge among members of HaShomer; they debated whether to turn him in or kill him, and in the end they wounded him. He fled, was caught, and the Turks hanged him in Damascus together with Na'aman Belkind, also a NILI member. The moshav Givat Nili, not far from Zikhron Ya'akov, founded in 1953 by immigrants from Iraq, Tunisia and Turkey, is named after the organization. (The community of Nili near Modi'in was founded in 1981 by a core group of settlers established by Idit and Yehiam Padan.)",
+      "name": "Nili",
+      "text": "An acronym for Netzah Yisrael Lo Yeshaker (\"The Eternal One of Israel will not lie\"), the organization that operated in the Land of Israel during World War I and gathered intelligence for the British army. In the face of the Turkish government's harsh decrees, the group's members – natives of the colonies in Samaria and Judea – chose to help Britain conquer the country. The organization was led by Aaron Aaronsohn, Sarah Aaronsohn, Avshalom Feinberg and Yosef Lishanski. Feinberg was killed in a clash with Bedouins near Rafah on his way to Egypt, where the British were encamped. The Turks arrested Sarah Aaronsohn and tortured her, and fearing that she would be violated or that she would not withstand the torture, she shot herself with a Turkish officer's pistol. Other members were caught, among them Lishanski, who escaped from custody and sought refuge among members of HaShomer; they debated whether to turn him in or kill him, and in the end they wounded him. He fled, was caught, and the Turks hanged him in Damascus together with Na'aman Belkind, also a Nili member. The moshav Givat Nili, not far from Zikhron Ya'akov, founded in 1953 by immigrants from Iraq, Tunisia and Turkey, is named after the organization. (The community of Nili near Modi'in was founded in 1981 by a core group of settlers established by Idit and Yehiam Padan.)",
       "spellings_hash": "09220907afe87c1022436ae2ffa0ccb3eaf3ab57f3d4ce452165929eb8686ca7"
     },
     {
@@ -10477,7 +10477,7 @@
       "letter": "ס",
       "he_name": "סייפן",
       "input_hash": "bc2452e89a474f0e201e493677ef76ed67a23da8def4d704390fc600f82dedbe",
-      "name": "Sayfan",
+      "name": "Saifan",
       "text": "An ornamental plant of the iris family, with red, yellow or white flowers, known in other languages as gladiolus. Both names allude to a sword or blade because of the shape of the flower. In fact, the genus Gladiolus includes roughly 160 species, most of them from southern Africa and only about a third from other parts of Africa, as well as from Asia. Two wild species grow in Israel, the more common of which is the field gladiolus, which blooms pink in spring.",
       "spellings_hash": "03e205ddebaa37ac6d8f6d8297b7f24224847a349a5385fd4321c0bcf13a1011"
     },
@@ -10525,7 +10525,7 @@
       "letter": "ס",
       "he_name": "סלסילה",
       "input_hash": "653f52d7d44e5439c7c7d327d046d4105d85b179d89414dc0d78a1e88470a6fb",
-      "name": "Salsila",
+      "name": "Salsala",
       "text": "A wildflower (also grown as an ornamental) that forms white carpets of blossom in late winter and in spring. The most common species is called the common salsila (Ricotia lunaria), and a related species that grows in woodlands is the Carmel salsila. In the Bible, the word refers to a tender vine shoot, a tendril; according to another interpretation, it means a high branch of the vine: \"Pass your hand again, like a grape gatherer, over the branches\" (Jeremiah 6). Nearby are streets named after plants; HaGefen (Vine) Street is located elsewhere, along with the streets named for the Seven Species.",
       "spellings_hash": "37b505e01bef2aaf28e5181912fa7c7f4187e6454cb381ebbdf4cf2d7ae60715"
     },
@@ -10613,7 +10613,7 @@
       "letter": "ס",
       "he_name": "סנפיר",
       "input_hash": "13dbb824411465a8c98b8d89b787b057527aeed9b06ace7ca7bf6c1f3355b7a7",
-      "name": "Sanafir",
+      "name": "Snapir",
       "text": "An island at the mouth of the Gulf of Eilat, opposite Sharm el-Sheikh at the tip of the Sinai Peninsula, which helped block the waterway to Israeli ships. It was captured by the IDF, together with the entire Sinai Peninsula and Tiran Island, in Operation Kadesh and again in the Six-Day War. Nearby is Sheshet HaYamim (Six-Day War) Boulevard.",
       "spellings_hash": "fbb49c11be598528c3aaf29a0f5780ad15f7f4e7862e3c6c700a94219e09e0bd"
     },
@@ -10717,7 +10717,7 @@
       "letter": "ע",
       "he_name": "עדולם",
       "input_hash": "b22b9f99e5a6c1c3f346ed0c050c0875731b855ecf73162e77fa6c19758078c0",
-      "name": "Adullam",
+      "name": "Adulam",
       "text": "A Canaanite city in the Judean Lowlands (Shephelah), and today a region of Israel between Beit Shemesh and Beit Guvrin. Settlement of the region began in 1957, but several communities were founded earlier, among them Netiv HaLamed-He (1949).",
       "spellings_hash": "8b83d01d419b1d332053886759111577bb44c294f773fa4b4abd1b635d3e6965"
     },
@@ -10781,7 +10781,7 @@
       "letter": "ע",
       "he_name": "עולי ציון",
       "input_hash": "2511cd453e43181e47b54eece7cb2611c5e35998423d456266a5d0db506c0ce0",
-      "name": "Olei Zion",
+      "name": "Olei Tzion",
       "text": "In memory of the immigrants who arrived by ship at Jaffa Port, not far from this street, and were murdered in May 1921.",
       "spellings_hash": "4081146134ee8348bb139f491c4c1c9840cc283cd95fae84a1d7b010d58c7509"
     },
@@ -10909,7 +10909,7 @@
       "letter": "ע",
       "he_name": "עין יעקב",
       "input_hash": "fa6004e20adf19b5cbcdbd8c402076cc69db035be535057405b7694b30def0ad",
-      "name": "Ein Yaakov",
+      "name": "Ein Ya'akov",
       "text": "A collection of the aggadot (legends and lore) of the Sages from the Babylonian Talmud, compiled by Rabbi Jacob ibn Habib (1460–1516; he was born in Spain, was among those expelled from it, and died in Salonika, Greece). A moshav by this name was founded in 1950 in the Western Galilee, near Ma'alot. Its name comes from the blessing of Moses in Deuteronomy 33: \"So Israel dwells in safety, the fountain of Jacob alone.\"",
       "spellings_hash": "acda5a8de27bc7509700d4312ce8dc21b44ad216d7eba6086e4c354ac3f9c01b"
     },
@@ -11005,7 +11005,7 @@
       "letter": "ע",
       "he_name": "עמיעד",
       "input_hash": "327c8702fa72bce63fcae822f0330c7e370852ab5820db7a34920b2541f9acec",
-      "name": "Ami'ad",
+      "name": "Amiad",
       "text": "A kibbutz in the Upper Galilee, south of Rosh Pina. It was founded in 1946 by a core group of native-born Israelis who had trained with the Palmach. It was originally called HaHosHlim. During the War of Independence it served as a Palmach base. Near the kibbutz are the remains of a medieval Arab inn called \"Joseph's Pit\" (Jubb Yusuf), because according to Arab tradition this was the site of the pit into which Joseph was thrown by his brothers.",
       "spellings_hash": "8ff450133d54d2a39d9a8f153e53bc6d1df89c2fa327d6b96ed9ff3bb77dedda"
     },
@@ -11093,8 +11093,8 @@
       "letter": "ע",
       "he_name": "ענתות",
       "input_hash": "ce74886685124568342b482d8fd3319b0505fff1025da42762d7cc5fd547be35",
-      "name": "Anathoth",
-      "text": "A city of refuge in the territory of the tribe of Benjamin: \"And to the children of Aaron the priest they gave the city of refuge for the manslayer […] and from the tribe of Benjamin […] Anathoth with its pasture lands\" (Joshua 21). Among the priestly families who lived there was that of Abiathar, to whom King Solomon said: \"Go to Anathoth, to your own fields\" (1 Kings 2), and Jeremiah too was \"of the priests who were in Anathoth\" (Jeremiah 1). At least two of King David's mighty warriors came from there. The city was resettled in the days of the Return to Zion, under Ezra and Nehemiah.",
+      "name": "Anatot",
+      "text": "A city of refuge in the territory of the tribe of Benjamin: \"And to the children of Aaron the priest they gave the city of refuge for the manslayer […] and from the tribe of Benjamin […] Anatot with its pasture lands\" (Joshua 21). Among the priestly families who lived there was that of Abiathar, to whom King Solomon said: \"Go to Anatot, to your own fields\" (1 Kings 2), and Jeremiah too was \"of the priests who were in Anatot\" (Jeremiah 1). At least two of King David's mighty warriors came from there. The city was resettled in the days of the Return to Zion, under Ezra and Nehemiah.",
       "spellings_hash": "94a88737e945f887626e0a6ed1ada4639af50fa21956e77f5bf4327ba20f84ec"
     },
     {
@@ -11125,7 +11125,7 @@
       "letter": "ע",
       "he_name": "ערבי נחל",
       "input_hash": "85695d3019a897ae88733266cfd6e9bffa8727a8d3406b6c066ee8a498c62ae5",
-      "name": "Arvei Nahal",
+      "name": "Arvei Nachal",
       "text": "One of the streets named with flowery phrases in the rabbinic style. It is also one of the names for the willow (aravah), one of the Four Species over which a blessing is recited on Sukkot: \"And you shall take for yourselves […] and willows of the brook\" (Leviticus 23). The street was the northern boundary of Nahalat Yitzhak, and it borders the Ayalon River.",
       "spellings_hash": "f3c5d76d7057c892d3fbdc8a6f2737c1771c0bf5fec1dd6c33a2a6af1c8d1aeb"
     },
@@ -11149,7 +11149,7 @@
       "letter": "פ",
       "he_name": "פאת השולחן",
       "input_hash": "f23e1e94f517485f5a66a50cf160b10ddf3ee4ebe0638169f3dcea3dc4dbe173",
-      "name": "Pe'at HaShulchan",
+      "name": "Peat HaShulchan",
       "text": "A book by Rabbi Israel Ashkenazi, who was also known as the Rabbi of Shklov. The book is a commentary on the Shulchan Aruch of Rabbi Yosef Karo and deals with the religious laws connected to the Land of Israel.",
       "spellings_hash": "0b1fa414bcb5079342fac6733af7bb5b063f8e2ce027305b41b9c847f6d9651f"
     },
@@ -11229,7 +11229,7 @@
       "letter": "פ",
       "he_name": "פוריה",
       "input_hash": "6c58667b7502461ad6af2fbe1faf88c36fd0a59281a72dc3d00e2571aac9001c",
-      "name": "Poria",
+      "name": "Poriya",
       "text": "A farm from the days of the Second Aliyah, south of Tiberias and hundreds of meters above it, and later a workers' village in the Lower Galilee, founded in 1949. North of it is a regional hospital of the same name. The name also stuck to the two community settlements established north of the workers' village in the 1950s.",
       "spellings_hash": "b8f6c871479fe082ddb60978eb4688771a51f6e404dc003eecd3065a39f04eec"
     },
@@ -11245,7 +11245,7 @@
       "letter": "פ",
       "he_name": "פחד יצחק",
       "input_hash": "1cd14063b2b374f8440d9fb8a8fef1c96f132b28763636e1f33b9957b54ed5a8",
-      "name": "Pahad Yitzhak",
+      "name": "Pachad Yitzhak",
       "text": "A Talmudic encyclopedia written by Isaac ben Samuel Lampronti (1679-1756), who was also a physician and lived in the city of Ferrara in northern Italy. Its title is one of the names for God: \"And Jacob swore by the Fear of his father Isaac\" (Genesis 31). During his lifetime only one of the encyclopedia's 120 volumes was printed; the second edition had 35 volumes. In recent years it has appeared in several editions, some of them scholarly.",
       "spellings_hash": "b07f3527198fca51753c4ac905a0b8ce849e3d5d6986cc260851a7266b7e4962"
     },
@@ -11381,7 +11381,7 @@
       "letter": "פ",
       "he_name": "פיקוס",
       "input_hash": "bdea3080631f6ba8b593e2abf4a5e7a9b2847d62974b49d06534457478feb080",
-      "name": "Ficus",
+      "name": "Fikus",
       "text": "A genus of trees that includes species bearing fruit eaten by humans, such as the fig and the sycamore fig. The species planted along Tel Aviv's boulevards is called the sacred fig.",
       "spellings_hash": "3a12a7b13d188e3d5f7c4cb03bdcad574a1d117634504178143da0c85e3210aa"
     },
@@ -11477,7 +11477,7 @@
       "letter": "פ",
       "he_name": "פנואל",
       "input_hash": "e629be2802f97ed9d91d217ba9f38ab5112d7f3116b5a358dffeeebaf06f92af",
-      "name": "Penuel",
+      "name": "Pnuel",
       "text": "An ancient city in Gilead, east of the Jordan River, mentioned in the Bible as the place where Jacob prevailed over the angel (Genesis 31), a deed after which he was given the name Israel, which came to belong to both the people and the land. The city's men were put to death as punishment for refusing to feed Gideon's men. Jeroboam son of Nebat rebuilt it.",
       "spellings_hash": "022f72fb85098c3a45d028a216d39c0ca487ee676f95ea707f212dfa88ac71da"
     },
@@ -11613,7 +11613,7 @@
       "letter": "פ",
       "he_name": "פרחי אביב",
       "input_hash": "a2eecaf6378cc2dd3a8409648eac549dfcfc3f8adc04ea65d0d12778f06ef18a",
-      "name": "Pirhei Aviv",
+      "name": "Pirchei Aviv",
       "text": "At this time of year, many wildflowers bloom in the Land of Israel and across the Northern Hemisphere.",
       "spellings_hash": "779aa4ef9f9c77176f07a55d68e82d18f760c14f10fceffd74f1643000812905"
     },
@@ -11637,7 +11637,7 @@
       "letter": "פ",
       "he_name": "פרי עץ חיים",
       "input_hash": "c1d314e3460505b29599f2737a7ea52c7a6c66886ed370e2a55f3b1e3d69abeb",
-      "name": "Pri Etz Hayim",
+      "name": "Pri Etz Chaim",
       "text": "The first Hebrew periodical, published in Amsterdam in the mid-18th century. Nearby are other streets named after Hebrew periodicals and anthologies: Kokhavei Yitzhak, Kerem Hemed, HaAsif and HaShiloah.",
       "spellings_hash": "7ca26a1480343d8822f76dfdf150c4d17dc3a8090fdd6d6b933120b4ba366011"
     },
@@ -11821,8 +11821,8 @@
       "letter": "צ",
       "he_name": "צידון",
       "input_hash": "4cfac6296f9888d35bf33f42760c08629f10a88d7a4714d02da70e38661c60f1",
-      "name": "Sidon",
-      "text": "An ancient port city on the Mediterranean coast, today in Lebanon. One of the Phoenician cities, it apparently became part of the Kingdom of Tyre and regained its independence only with the fall of Assyria. In the Persian period it enjoyed autonomy, and when it rebelled, the revolt was crushed and a Persian governor was appointed over it. The kingdoms of Judah and Israel maintained friendly and commercial ties with it in the days of King David and King Solomon; Ahab, King of Israel, married Jezebel, daughter of the king of Sidon.",
+      "name": "Tzidon",
+      "text": "An ancient port city on the Mediterranean coast, today in Lebanon. One of the Phoenician cities, it apparently became part of the Kingdom of Tyre and regained its independence only with the fall of Assyria. In the Persian period it enjoyed autonomy, and when it rebelled, the revolt was crushed and a Persian governor was appointed over it. The kingdoms of Judah and Israel maintained friendly and commercial ties with it in the days of King David and King Solomon; Ahab, King of Israel, married Jezebel, daughter of the king of Tzidon.",
       "spellings_hash": "1ad26d48946a5c8d5d8e6c0b4e41f79cff8471fdcb81ecf355e91ccef3990283"
     },
     {
@@ -11861,7 +11861,7 @@
       "letter": "צ",
       "he_name": "צלילי חנינא",
       "input_hash": "96f19045f4eb494580d9009fc1823789f517072cb166656ceb4b999b70732a1d",
-      "name": "Tzlilei Hanina",
+      "name": "Tzlilei Chanina",
       "text": "The title of a book of melodies composed by Hanina Krachevsky (1877–1926), a music teacher, composer and conductor at the Herzliya Gymnasium in Tel Aviv. The book was published a year after his death. Krachevsky immigrated to the Land of Israel in 1908 and taught at a girls' school, at the Levinsky Seminary for women teachers and kindergarten teachers, and at the Hebrew Gymnasium, which became the center of his work. He founded student orchestras, both wind and string, as well as a mixed choir. At the inauguration ceremony of the Hebrew University, he conducted a choir and orchestra of 200 singers and musicians. He was the first composer to work in Tel Aviv.",
       "spellings_hash": "803b560e69b9ec0654d5205e095527369cd15bf404e8260e348a7d112d373291"
     },
@@ -11893,8 +11893,8 @@
       "letter": "צ",
       "he_name": "צמחי היהודים",
       "input_hash": "011ed032a70443215e1064666ec2be02cc438fcf6ab7965a1ea5011d50c3c822",
-      "name": "Tsimhei HaYehudim",
-      "text": "The title of a book by Dr. Immanuel Löw (1854–1944), a rabbi and scholar of the Bible and the Talmud. Born in Hungary, he was the second generation of rabbis and scholars in his family. He was ordained as a rabbi at the rabbinical seminary in Berlin and earned his doctorate from the University of Leipzig. From 1878 he served as rabbi of his native city, Szeged. In 1881 his book Aramaic Plant Names was published. His major work, Tsimhei HaYehudim (The Flora of the Jews), was published in four volumes in the 1920s and 1930s. It deals with the plants of the Bible according to the standard Linnaean system of classification, as well as the use made of each plant in Jewish law, in the Aggadah, in medicine and in works of art. He wrote other studies as well, some of which were never published and were lost in the Holocaust.",
+      "name": "Tzimchei HaYehudim",
+      "text": "The title of a book by Dr. Immanuel Löw (1854–1944), a rabbi and scholar of the Bible and the Talmud. Born in Hungary, he was the second generation of rabbis and scholars in his family. He was ordained as a rabbi at the rabbinical seminary in Berlin and earned his doctorate from the University of Leipzig. From 1878 he served as rabbi of his native city, Szeged. In 1881 his book Aramaic Plant Names was published. His major work, Tzimchei HaYehudim (The Flora of the Jews), was published in four volumes in the 1920s and 1930s. It deals with the plants of the Bible according to the standard Linnaean system of classification, as well as the use made of each plant in Jewish law, in the Aggadah, in medicine and in works of art. He wrote other studies as well, some of which were never published and were lost in the Holocaust.",
       "spellings_hash": "04540d3f71869a701fe6c61b999478071f1b55a600fd8ea55372fee0c4c9d499"
     },
     {
@@ -11957,7 +11957,7 @@
       "letter": "צ",
       "he_name": "צרעה",
       "input_hash": "730ffa2fbd0313d37e17c904284da3531a7c675e74a0c385b43ea6b56ad708ed",
-      "name": "Zorah",
+      "name": "Tzora",
       "text": "A biblical city where Samson was born. Not far from it, the spring of En-hakkore burst forth for him. With the Return to Zion, the city was resettled, and it continued to exist after the destruction of the Temple as well, until the Arab conquest. Today it is a kibbutz, founded by Palmach veterans near Beit Shemesh in 1948.",
       "spellings_hash": "c9d7efdd388afea600e26564f762792321cef1345a0113aec7cc53d2de701fdf"
     },
@@ -12037,7 +12037,7 @@
       "letter": "ק",
       "he_name": "קהילות זגלמביה",
       "input_hash": "ee7124962f2e041a0e0b8e205e9a11953765628360a530601143871e8903462b",
-      "name": "Kehilot Zaglembia",
+      "name": "Kehilat Zaglembie",
       "text": "One of the streets commemorating communities where Jewish culture and Hebrew learning flourished. Zagłębie is an industrialized region in southwestern Poland, with coal mines and steel mills. The Jewish community there, concentrated mainly in the two large cities of Będzin and Sosnowiec, once numbered about 100,000 people. Its Jews were mostly traditional, and just as much Zionist. Most of them perished in the Holocaust, in the gas chambers of Auschwitz and Birkenau, and most of the survivors immigrated to Israel. The Jews of Zagłębie produced IDF and police commanders, writers, academics and economists, government ministers, Knesset members and four Israel Prize laureates.",
       "spellings_hash": "6e92cdbf2afcd56c1b6acab084e9a30b4a9c1a139d8c9501b21440cb7f77e06d"
     },
@@ -12325,7 +12325,7 @@
       "letter": "ק",
       "he_name": "קורדובה",
       "input_hash": "7dc635f50bde1c385179ae9b370ce7da74be977434a06da7c11a0b01a880c672",
-      "name": "Córdoba",
+      "name": "Cordoba",
       "text": "An ancient city in the Andalusia region of Spain, on the banks of the Guadalquivir River, which had a Jewish community from the earliest days of the Muslim conquest in the 8th century. Among the famous Jews who lived there was Hasdai ibn Shaprut. Maimonides was born there and emigrated with his parents to Egypt at the age of 13, when the city was conquered by the Almohads; since 1964 it has had a modest monument in his memory. The Jewish community was destroyed in the riots of 1391, at the start of the Christian persecutions in which about a third of Spain's 600,000 Jews were murdered and a third converted; the remaining third was expelled about a hundred years later. A large city in Argentina also bears this name.",
       "spellings_hash": "749c84fe6b52946120ebbb2c89a0a2609b8512f63b4046d56459bb0b3c4acc90"
     },
@@ -12717,7 +12717,7 @@
       "letter": "ר",
       "he_name": "ראשית חכמה",
       "input_hash": "2e83d990a845b9f72147b3e226418d44b57dc6c9e756448394f117eebf002f3f",
-      "name": "Reshit Hokhma",
+      "name": "Reshit Chochma",
       "text": "The title of a book of ethics (musar) by Rabbi Elijah de Vidas (1550–1588), a disciple of Cordovero, who became one of the sages and kabbalists of Safed. The book's title comes from a biblical phrase, \"The beginning of wisdom is the fear of the Lord\" (Psalms 111), and it presents five qualities worth cultivating: awe, love of God, repentance, purification and humility. At its end, the author quotes from a book of aggadic midrashim with a moral purpose, Menorat HaMaor.",
       "spellings_hash": "cc4bd69c8d58c4d4ebcc7457459992af003ba0f1feaa8d7dba2e15c210b695b8"
     },
@@ -12741,7 +12741,7 @@
       "letter": "ר",
       "he_name": "רב החובל",
       "input_hash": "eab5ed2283166e4b2db9eade43fecc84b41fbf170b401b5c1aa2515b5594a473",
-      "name": "Rav HaHovel",
+      "name": "Rav HaChovel",
       "text": "The skipper, the commander of a vessel. Several other nearby streets are named after things from the same world, all of them close to Jaffa Port.",
       "spellings_hash": "0796f035169d398c78320a5af86366a140832ea708ab30780e9cd96e69d58e13"
     },
@@ -12893,7 +12893,7 @@
       "letter": "ר",
       "he_name": "רבנו ירוחם בר' משולם",
       "input_hash": "8912296ad2e179ec44cfa211718b9e497a7768676d5530b963b1151bef10ab81",
-      "name": "Rabbeinu Yerucham",
+      "name": "Rabbenu Yerucham",
       "text": "A halakhic decisor and great authority on Jewish law. He was born in Provence, and when the Jews were expelled from France in 1306 he went into exile in Toledo, Spain. He was a student of the Rosh (Rabbi Asher ben Jehiel). He wrote the books Mesharim, on laws concerning monetary matters, which he gathered from the Talmud, Maimonides and other sources; and Toldot Adam ve-Havah, on laws concerning the life of a Jew from birth to marriage and from marriage to death. The decisors who came after him, among them Rabbi Joseph Karo and Rabbi Moses Isserles, gave great weight to his halakhic rulings.",
       "spellings_hash": "378939d656f95cced6c5c5d4dc1f72a7b7c68bd247ca177aec9eb7f10f8442a5"
     },
@@ -13085,7 +13085,7 @@
       "letter": "ר",
       "he_name": "רומֶנלי, שמואל",
       "input_hash": "6fcc0b3d2360215cc55208cba974292b14ccb47c9f26cad8e0ed231d53c857a9",
-      "name": "Samuel Romanelli",
+      "name": "Shmuel Romanelli",
       "text": "Hebrew poet, playwright and translator. Born in Italy, he received a broad traditional and general education and had a command of ten languages. He spent four years traveling throughout Morocco, settled in Berlin in 1790, and from there moved to Vienna. His works include Massa ba-Arav (about his experiences in Morocco) and Ha-Kolot Yehdalun (a play).",
       "spellings_hash": "4f1f176a0f69c565e0d3829ad60b18d55ad9b5507060adb336feaa53adeb92de"
     },
@@ -13309,8 +13309,8 @@
       "letter": "ר",
       "he_name": "רמה",
       "input_hash": "922a234d388c5b5b5f0373dcd893c8e9133e3c445be5b16ef451c63f9601bb95",
-      "name": "Ramah",
-      "text": "Ramah, also called Ramathaim or Ramathaim-zophim, was a town in the territory of the tribe of Benjamin, near the road from Shechem to Jerusalem. It was the hometown of Samuel son of Elkanah, the prophet who was the last of the Judges before the monarchy began. It is believed to have stood where the Arab village of al-Ram is today. A Jewish settlement by this name was founded in the 1890s near Nabi Samwil, where tradition places Samuel's tomb, but it was abandoned during World War I. Other places by this name, various towns in the territories of Asher and Naphtali, were, as the name indicates, built on a summit or slope rising above the plain.",
+      "name": "Rama",
+      "text": "Rama, also called Ramathaim or Ramathaim-zophim, was a town in the territory of the tribe of Benjamin, near the road from Shechem to Jerusalem. It was the hometown of Samuel son of Elkanah, the prophet who was the last of the Judges before the monarchy began. It is believed to have stood where the Arab village of al-Ram is today. A Jewish settlement by this name was founded in the 1890s near Nabi Samwil, where tradition places Samuel's tomb, but it was abandoned during World War I. Other places by this name, various towns in the territories of Asher and Naphtali, were, as the name indicates, built on a summit or slope rising above the plain.",
       "spellings_hash": "d932f716646810a9963efd98a593faf9f30e9a4bd6221313fdb5071b948c9364"
     },
     {
@@ -13357,7 +13357,7 @@
       "letter": "ר",
       "he_name": "רפידים",
       "input_hash": "37efebd8f896a8ef31e85023d03feace645d7cd8eb4e773ad307105a7a923469",
-      "name": "Rephidim",
+      "name": "Refidim",
       "text": "One of the important stations on the Israelites' wanderings in the desert. In later times, a major IDF military camp in Sinai from 1967 to 1975, called Bir Gifgafa by the Egyptians.",
       "spellings_hash": "89efc8d0189d5c6c2a13b846d4a92e8657c169ff5ebe8edf88dcca63fe8970eb"
     },
@@ -13421,7 +13421,7 @@
       "letter": "ש",
       "he_name": "שארית ישראל",
       "input_hash": "59f6d8331c79fd78eb77432964881b9d70c97e3c658fb4793334bdd5a3c21ccf",
-      "name": "She'erit Israel",
+      "name": "She'erit Yisrael",
       "text": "A symbolic name for the surviving remnant (She'erit HaPleta): after the exiles and expulsions, the pogroms and campaigns of extermination against the Jewish people, the Holocaust came and cut down about a third of its members. Nearby are HaTehiya Street and Hazak and Ematz streets.",
       "spellings_hash": "35f4603f493857f8b91ea04ad3f03fe72d7d037fc658e61c2f5382e652d5dde8"
     },
@@ -13437,7 +13437,7 @@
       "letter": "ש",
       "he_name": "שבח",
       "input_hash": "ac9306981cc6a0ac9bb331029940cfa1a3794e4088c4c96c0d1a6d1a69c76b57",
-      "name": "Shevah",
+      "name": "Shevach",
       "text": "Words of praise for a success or a good deed. The street was named after a vocational high school of that name, which it bordered.",
       "spellings_hash": "892ea1f515b74614eac3ec7577b79782b0cdff14091ea873e3242bf9a9826128"
     },
@@ -13445,7 +13445,7 @@
       "letter": "ש",
       "he_name": "שָבט",
       "input_hash": "8bdab28c88b61afebe75c2fbab081da2165c8b67180b2507ca60b1b8ab00bc68",
-      "name": "Shevat",
+      "name": "Shvat",
       "text": "The fifth month of the present-day Hebrew calendar and the eleventh of the ancient one. It is always 30 days long. Its name is Assyrian in origin, and it is mentioned in the Bible, in the Book of Zechariah. Its zodiac sign is Aquarius. Its only holiday falls exactly in the middle of the month: the New Year for Trees, known as Tu BiShvat. Since 5709 (1949), this has also been the Knesset's holiday, because the Knesset first convened on that day. In ancient times the month had festive days: on the 22nd, the Roman emperor Caligula was murdered and his decree to set up his statue in the Temple was canceled; and on the 28th, Antiochus Epiphanes died, whose decrees had sparked the Hasmonean revolt.",
       "spellings_hash": "b0947c9c98cee292da404398b0fd48ca9b171143711bb40ebe07f5b817f588a2"
     },
@@ -13533,7 +13533,7 @@
       "letter": "ש",
       "he_name": "שבע השקמים",
       "input_hash": "f563ba99371e12b4ad28aeb2dfcd26ff11d0f5d85eb8b639bb1f30a02367f7ea",
-      "name": "Sheva HaShikmim",
+      "name": "Shivat HaShikmim",
       "text": "The sycamore fig is an evergreen tree of the genus Ficus, which also includes the common fig. Many sycamore figs once grew north of Jaffa, and they were put to a variety of uses. As Tel Aviv was built, little remained of them except those seven sycamores in the middle of a street called HaCarmel, in a section that later became King George Street, and the street named after them was laid out not far away. Today only six of them are left.",
       "spellings_hash": "005e6aef5cd3de3eed1b9083aaf4987e261aaf7543c5b92ebfcd99fdcb53ee7d"
     },
@@ -13805,8 +13805,8 @@
       "letter": "ש",
       "he_name": "שילה",
       "input_hash": "f77ecfc96ad28d26f9fd9d3efe8c7c3132a29b6858177aa54151ca95eb30e31f",
-      "name": "Shiloh",
-      "text": "An ancient city in the territory of the tribe of Ephraim, north of Bethel. It was to its vineyards that the men of the tribe of Benjamin were invited to seize young women (and take them as wives) when the tribes sought a way to reconcile. It served as a religious center where the Tabernacle stood, housing the Ark of the Covenant, from the days of Joshua, and it is mentioned in this context in the days of Eli the Judge; from here the Ark went out to war against the Philistines, in which it was captured. Nechemya lists the men of Shiloh among those who returned to the Land of Israel in the days of the Return to Zion, and it appears to have continued to exist in the Second Temple period and afterward as well. Today it is a Jewish community in Samaria, established in 1978 near Tel Shiloh.",
+      "name": "Shilo",
+      "text": "An ancient city in the territory of the tribe of Ephraim, north of Bethel. It was to its vineyards that the men of the tribe of Benjamin were invited to seize young women (and take them as wives) when the tribes sought a way to reconcile. It served as a religious center where the Tabernacle stood, housing the Ark of the Covenant, from the days of Joshua, and it is mentioned in this context in the days of Eli the Judge; from here the Ark went out to war against the Philistines, in which it was captured. Nechemya lists the men of Shilo among those who returned to the Land of Israel in the days of the Return to Zion, and it appears to have continued to exist in the Second Temple period and afterward as well. Today it is a Jewish community in Samaria, established in 1978 near Tel Shilo.",
       "spellings_hash": "234e405b0d7be316b3c4c6b36068312d9ffb2e7e0689a30bbd521768adb039a9"
     },
     {
@@ -13861,7 +13861,7 @@
       "letter": "ש",
       "he_name": "שלבים",
       "input_hash": "78c432a9b29bcde59e28721655080b31be1b1b45e5ba4bfca0676ffbe5254cdb",
-      "name": "Shlavim",
+      "name": "Shlabim",
       "text": "Something like the rungs of a ladder – and likewise the stages of a development.",
       "spellings_hash": "f88466d772530106d6a4c1d9d707670f1cf0b153f58222b97e469e1fd11b9bf1"
     },
@@ -13877,7 +13877,7 @@
       "letter": "ש",
       "he_name": "שלוחות",
       "input_hash": "0a1efefa06ae732438d9f52ad75f4729e18291706eac9617dd66e1842832b9e4",
-      "name": "Shluhot",
+      "name": "Shluchot",
       "text": "One of the streets whose names are connected with Israel's rebirth and the War of Independence. A kibbutz in the Beit She'an Valley, near the ancient-new town of Beit She'an. It was founded in 1948, in the midst of the War of Independence, by young people from Youth Aliyah from Central Europe.",
       "spellings_hash": "aebe0d89a742280d993c94a752ea0b9600afd96f60fbaccfe06fcfad2b771b62"
     },
@@ -13917,7 +13917,7 @@
       "letter": "ש",
       "he_name": "שלושת החיצים",
       "input_hash": "9aa2778dab914d49c0d71ff64e0a8305626757a7c737fd2781e27a2b2c0422e0",
-      "name": "Shloshet HaHitzim",
+      "name": "Shloshet HaChitzim",
       "text": "One of the streets whose names are connected with the rebirth of Israel and the War of Independence. The Three Arrows were the emblem of the Southern Front, which fought the Egyptian invader. The Egyptian forces besieged and destroyed settlements, among them Revivim, Negba and Yad Mordechai, and advanced almost as far as Ashdod, where the IDF stopped them near the bridge that commemorates the event, the Ad Halom Bridge. It is also the title of Shlomo Tanai's book about the fighting on the Southern Front in the War of Independence.",
       "spellings_hash": "4f9b414918487f1277237ead19f1270870da94d24dc99ad82ddcda2b3c7739b5"
     },
@@ -13989,15 +13989,15 @@
       "letter": "ש",
       "he_name": "שמואל הנגיד",
       "input_hash": "4f4dd53f24727a932ca94a292d4b16a3e9606945930c74713fedcf5589ef4678",
-      "name": "Samuel HaNagid",
-      "text": "Leader of the Jews of Muslim Spain, chief minister of the Kingdom of Granada, poet and Torah scholar. Born in Córdoba, he was well versed in Hebrew and Arabic, in the sciences and poetry, and in the Bible and the Quran. He was appointed vizier – minister – at the court of Habbus, king of Granada, and in 1027 he was crowned Nagid, head of the Jews. He remained in office even after the king died in 1036 and his son succeeded him, and he led the army to impose his king's rule over southern Spain. He described the wars in poems he wrote for his son, and he also sent poems to Rav Hai Gaon at the Pumbedita yeshiva, to Rabbi Hushiel and Rabbi Nissim in Kairouan, and to others. He was a patron of poets, among them Ibn Gabirol. Samuel HaNagid wrote a commentary on the Talmud, of which only a fragment survives. The titles of his surviving poetry collections echo the books of the Bible that, according to tradition, were written by King David and King Solomon: Ben Tehillim (Son of Psalms), Ben Mishlei (Son of Proverbs) and Ben Kohelet (Son of Ecclesiastes). The first contains a wide range of poems, from matters of war to love poems; the second is a book of wisdom and ethics; and the third deals with life and death, success and failure.",
+      "name": "Shmuel HaNagid",
+      "text": "Leader of the Jews of Muslim Spain, chief minister of the Kingdom of Granada, poet and Torah scholar. Born in Córdoba, he was well versed in Hebrew and Arabic, in the sciences and poetry, and in the Bible and the Quran. He was appointed vizier – minister – at the court of Habbus, king of Granada, and in 1027 he was crowned Nagid, head of the Jews. He remained in office even after the king died in 1036 and his son succeeded him, and he led the army to impose his king's rule over southern Spain. He described the wars in poems he wrote for his son, and he also sent poems to Rav Hai Gaon at the Pumbedita yeshiva, to Rabbi Hushiel and Rabbi Nissim in Kairouan, and to others. He was a patron of poets, among them Ibn Gabirol. Shmuel HaNagid wrote a commentary on the Talmud, of which only a fragment survives. The titles of his surviving poetry collections echo the books of the Bible that, according to tradition, were written by King David and King Solomon: Ben Tehillim (Son of Psalms), Ben Mishlei (Son of Proverbs) and Ben Kohelet (Son of Ecclesiastes). The first contains a wide range of poems, from matters of war to love poems; the second is a book of wisdom and ethics; and the third deals with life and death, success and failure.",
       "spellings_hash": "a51a79bf5b643e41e7be614a3863a1828ee5502eec85eeae47946f60faf1648b"
     },
     {
       "letter": "ש",
       "he_name": "שמואל ירחינאי",
       "input_hash": "c15787fc523a4ea1201b5c04583b6307989ffe5e30cd7449decc6b73c488ea99",
-      "name": "Samuel Yarchinai",
+      "name": "Shmuel Yarchinai",
       "text": "One of the first Amoraim. Born in Nehardea, he was considered the greatest sage of his generation and was recognized as the supreme authority on civil law and on the intercalation of the calendar. He was also a physician (he invented an eye ointment) and an astronomer (hence his nickname, Yarchinai, derived from yareah, \"moon\"). He set the method of study at the Nehardea academy, following the method that Rabbi Judah the Prince had introduced in the Land of Israel, just as Rav, his contemporary, did in Sura. It is commonly held that the custom of religious Jews to recite a blessing before performing each commandment began with him. From 226 he represented the Jewish community before the new Persian rulers. The saying \"Dina de-malkhuta dina\" (\"The law of the kingdom is the law\") is attributed to him, meaning that one must obey the law laid down by the authorities.",
       "spellings_hash": "a99633afdf4423e248f7c3768d2229f4fcfa5a9b4279f4b44924ce34cb5586fc"
     },
@@ -14053,8 +14053,8 @@
       "letter": "ש",
       "he_name": "שמעון בן שטח",
       "input_hash": "55f63c3034b4759d0fd174a81e51dad409d90f6f61a0154f80f32d2b21135dac",
-      "name": "Shimeon ben Shetach",
-      "text": "President of the Sanhedrin in the days of Alexander Jannaeus and Queen Salome Alexandra (Shlomtzion); it even seems he was the queen's brother. Shimeon ben Shetach was the leader of the Pharisees and clashed often with King Jannaeus. His partner was Judah ben Tabbai, the Av Beit Din (head of the court), and both were students of Joshua ben Perachiah and Nittai of Arbela. Among Ben Shetach's sayings that have been preserved is a piece of advice for judges: \"Examine the witnesses thoroughly, and be careful with your words, lest from them they learn to lie\" (Pirkei Avot 1).",
+      "name": "Shimeon Ben Shetach",
+      "text": "President of the Sanhedrin in the days of Alexander Jannaeus and Queen Salome Alexandra (Shlomtzion); it even seems he was the queen's brother. Shimeon Ben Shetach was the leader of the Pharisees and clashed often with King Jannaeus. His partner was Judah ben Tabbai, the Av Beit Din (head of the court), and both were students of Joshua ben Perachiah and Nittai of Arbela. Among Ben Shetach's sayings that have been preserved is a piece of advice for judges: \"Examine the witnesses thoroughly, and be careful with your words, lest from them they learn to lie\" (Pirkei Avot 1).",
       "spellings_hash": "ddc4a594b90af43e4d75e67cb088302a4a3249af30063d3a21262362e0d0276f"
     },
     {
@@ -14125,8 +14125,8 @@
       "letter": "ש",
       "he_name": "שמשון הגיבור",
       "input_hash": "3073abaace1bb09503af471e95b8f713a23621275d9ca55cec7be09a319b3227",
-      "name": "Samson",
-      "text": "One of the judges who delivered Israel. He was of the tribe of Dan, and was born after his mother, who was barren, was told that she would bear a son and that he must be \"a Nazirite from the womb\" [\"the child shall be a Nazirite unto God from the womb\" (Judges 13)] – which meant, above all, abstaining from alcohol. What set him apart from the other judges was that he did not lead the tribes into war but waged it himself. The enemy in his day was the Philistine people. During the struggle, the men of the tribe of Judah handed Samson over to the Philistines, and even then he struck them down and broke free. In the end a woman brought about his downfall, and even after they put out his eyes and stood him in their temple, he leaned against the pillars and brought the house down on himself and on them. Jabotinsky retold his story to drive home its lesson: to crown a king, to learn to laugh, and to stockpile iron to make weapons from it.",
+      "name": "Shimshon",
+      "text": "One of the judges who delivered Israel. He was of the tribe of Dan, and was born after his mother, who was barren, was told that she would bear a son and that he must be \"a Nazirite from the womb\" [\"the child shall be a Nazirite unto God from the womb\" (Judges 13)] – which meant, above all, abstaining from alcohol. What set him apart from the other judges was that he did not lead the tribes into war but waged it himself. The enemy in his day was the Philistine people. During the struggle, the men of the tribe of Judah handed Shimshon over to the Philistines, and even then he struck them down and broke free. In the end a woman brought about his downfall, and even after they put out his eyes and stood him in their temple, he leaned against the pillars and brought the house down on himself and on them. Jabotinsky retold his story to drive home its lesson: to crown a king, to learn to laugh, and to stockpile iron to make weapons from it.",
       "spellings_hash": "a05cf6a779465ee06c3401148a9180cee4b01a0a91af4f63bb93bfd91b942c49"
     },
     {
@@ -14181,8 +14181,8 @@
       "letter": "ש",
       "he_name": "שער ציון",
       "input_hash": "87461f9a5b23a299ab5a63ab19c24fff96737d42a02206946056d73f357b9332",
-      "name": "Sha'ar Zion",
-      "text": "Sha'ar Zion (\"Gate of Zion\"), a nickname for Jaffa, the Land of Israel's gateway to the sea for centuries, was given to the hospital that Shmerling founded in the city, and later to the first public library, which Danin helped found, and to its later incarnations. The entrance gate to the Port of Tel Aviv also bore this name when the port opened in 1936.",
+      "name": "Sha'ar Tzion",
+      "text": "Sha'ar Tzion (\"Gate of Zion\"), a nickname for Jaffa, the Land of Israel's gateway to the sea for centuries, was given to the hospital that Shmerling founded in the city, and later to the first public library, which Danin helped found, and to its later incarnations. The entrance gate to the Port of Tel Aviv also bore this name when the port opened in 1936.",
       "spellings_hash": "e5bd4caae2b4a748fafdaf0990e3c52e2300588ee4383f7d8fe921ea8f2ca90d"
     },
     {
@@ -14205,8 +14205,8 @@
       "letter": "ש",
       "he_name": "שפיה",
       "input_hash": "93878d9b421f9b309d218935739fad157fec484cce0303d90229949a395f4933",
-      "name": "Shfeya",
-      "text": "Short for Meir Shfeya, a youth village and agricultural school on the southern slope of Mount Carmel, facing Zikhron Ya'akov. It is not a person's name but a combination of the name of Mayer Amschel, founder of the Rothschild dynasty, and the name of an ancient village. It began as one of the Baron's colonies, established in 1892; in 1903 an educational institution was set up there to take in orphans of the Kishinev pogroms, and in 1917, when Tel Aviv was evacuated, a large group of students from the Herzliya Hebrew Gymnasium was sent there. The youth village was officially founded in 1923. Since then, children from all over the Diaspora have come there, from orphans of World War I to children of the Ethiopian and Russian immigration waves of the 1990s. The street was named in 1948, marking a quarter century of the village's existence. Other streets in Tel Aviv are named after institutions of a similar nature: Mikveh Israel, Ben Shemen, Ayanot.",
+      "name": "Shfiya",
+      "text": "Short for Meir Shfiya, a youth village and agricultural school on the southern slope of Mount Carmel, facing Zikhron Ya'akov. It is not a person's name but a combination of the name of Mayer Amschel, founder of the Rothschild dynasty, and the name of an ancient village. It began as one of the Baron's colonies, established in 1892; in 1903 an educational institution was set up there to take in orphans of the Kishinev pogroms, and in 1917, when Tel Aviv was evacuated, a large group of students from the Herzliya Hebrew Gymnasium was sent there. The youth village was officially founded in 1923. Since then, children from all over the Diaspora have come there, from orphans of World War I to children of the Ethiopian and Russian immigration waves of the 1990s. The street was named in 1948, marking a quarter century of the village's existence. Other streets in Tel Aviv are named after institutions of a similar nature: Mikveh Israel, Ben Shemen, Ayanot.",
       "spellings_hash": "60100b89c2c6d54ded402e913c8a8a0c8b1d67e41609befb52680abf17cd6fb6"
     },
     {
@@ -14421,8 +14421,8 @@
       "letter": "ת",
       "he_name": "תושיה",
       "input_hash": "e98a37e4aa73a47a5fcf17b0522890b12f1d41b05cc70c3872ff85eff00428cd",
-      "name": "Tushiya",
-      "text": "One of the first Hebrew publishing houses; it was founded in Warsaw at the end of the 19th century. It is also the name of an operation carried out during the war known as Operation Kadesh (the Sinai Campaign). During Operation Tushiya, IDF soldiers rescued the Jews of Port Said on November 4, 1956, and brought them to Israel.",
+      "name": "Tushia",
+      "text": "One of the first Hebrew publishing houses; it was founded in Warsaw at the end of the 19th century. It is also the name of an operation carried out during the war known as Operation Kadesh (the Sinai Campaign). During Operation Tushia, IDF soldiers rescued the Jews of Port Said on November 4, 1956, and brought them to Israel.",
       "spellings_hash": "9d156497bd6846c0d5a4904ebb2b6c838f7dfb3e83cc3192c56950dae0c5d77c"
     },
     {
@@ -14477,8 +14477,8 @@
       "letter": "ת",
       "he_name": "תמוז",
       "input_hash": "c09090011eac33e2f8732f99d45066fc5ecf14b499f1ba83357d21ea6a52059f",
-      "name": "Tammuz",
-      "text": "The fourth month of the ancient Hebrew calendar and the tenth of the modern one. It is 29 days long, and summer begins in it. Its name is connected to the ancient worship of a Sumerian-Akkadian fertility god; people of the time believed he had been an ancient shepherd who quarreled with Enkimdu, the tiller of the soil, and afterward went down to the underworld, but rose again to life every year (in spring). The Bible tells that the women were \"weeping for Tammuz\" (Ezekiel 8; in the month after it, Av). Its sign of the zodiac is Cancer. The 17th of Tammuz is a fast day, because on it the wall of Jerusalem was breached; the Temple was destroyed three weeks later, on the 9th of Av. This period of the year is called \"Bein HaMetzarim\" (Between the Straits), and it is customary not to hold celebrations such as weddings during it. In addition, on the 17th of Tammuz Moses broke the first Tablets, the daily offering was discontinued in Second Temple times, and more.",
+      "name": "Tamuz",
+      "text": "The fourth month of the ancient Hebrew calendar and the tenth of the modern one. It is 29 days long, and summer begins in it. Its name is connected to the ancient worship of a Sumerian-Akkadian fertility god; people of the time believed he had been an ancient shepherd who quarreled with Enkimdu, the tiller of the soil, and afterward went down to the underworld, but rose again to life every year (in spring). The Bible tells that the women were \"weeping for Tamuz\" (Ezekiel 8; in the month after it, Av). Its sign of the zodiac is Cancer. The 17th of Tamuz is a fast day, because on it the wall of Jerusalem was breached; the Temple was destroyed three weeks later, on the 9th of Av. This period of the year is called \"Bein HaMetzarim\" (Between the Straits), and it is customary not to hold celebrations such as weddings during it. In addition, on the 17th of Tamuz Moses broke the first Tablets, the daily offering was discontinued in Second Temple times, and more.",
       "spellings_hash": "8cfbd388798f58939d19ed3d4f25890ea140b6d0f2e685661b830a92ddf368bc"
     },
     {
@@ -14541,8 +14541,8 @@
       "letter": "ת",
       "he_name": "תרמ\"ב",
       "input_hash": "54bfb4236a51728f3b8e786c17513aa9e75016ace374b145956acd358f02932c",
-      "name": "Tarmab",
-      "text": "One of the streets named for events that led to the founding of the State. In this year of the Jewish calendar (1882), Petah Tikva and Rosh Pinna were re-established, Zikhron Ya'akov and Rishon LeZion were founded, and a group of immigrants from Yemen came to the Land of Israel. Their immigration was called \"E'eleh BeTamar\" (\"I will go up into the palm tree\"), since the Hebrew letters of \"BeTamar\" are a rearrangement of the letters of \"Tarmab\". A group of Bilu members also arrived that year. This marked the beginning of the First Aliyah and of the renewed settlement of the Land of Israel.",
+      "name": "Tarmav",
+      "text": "One of the streets named for events that led to the founding of the State. In this year of the Jewish calendar (1882), Petah Tikva and Rosh Pinna were re-established, Zikhron Ya'akov and Rishon LeZion were founded, and a group of immigrants from Yemen came to the Land of Israel. Their immigration was called \"E'eleh BeTamar\" (\"I will go up into the palm tree\"), since the Hebrew letters of \"BeTamar\" are a rearrangement of the letters of \"Tarmav\". A group of Bilu members also arrived that year. This marked the beginning of the First Aliyah and of the renewed settlement of the Land of Israel.",
       "spellings_hash": "5678ff94c90b0a42aeeeba310254302ab5b253fa97c18f4900d3b044fa25a847"
     },
     {
@@ -14565,7 +14565,7 @@
       "letter": "ת",
       "he_name": "תרצה",
       "input_hash": "7fa4608dd09cd7eb4f0062f1c606136ede6a1d53ab4154fe788add96fdd7683a",
-      "name": "Tirzah",
+      "name": "Tirza",
       "text": "One of the famous ancient cities of the Land of Israel. The city, in the territory of the tribe of Manasseh in eastern Samaria, probably near Tell el-Far'ah north of Shechem, was conquered in the days of Joshua and destroyed. Later, Jeroboam son of Nebat made it the capital of the Kingdom of Israel (1 Kings 14), and it remained the capital under the dynasty of Baasha and in the days of Omri; it again rose to prominence in the days of Jeroboam II. It was probably destroyed in the Assyrian conquest. The remains of magnificent, unfinished buildings from the 9th century BCE, uncovered in archaeological excavations, may attest to the carrying out of Omri's decision to move the capital to Samaria.",
       "spellings_hash": "3e5bee84dd8dde315737edcef27b274f38cae82a4552ee6f11be3bff1b9ceaf7"
     },
@@ -14573,7 +14573,7 @@
       "letter": "ת",
       "he_name": "תרצ\"ו",
       "input_hash": "ab38a526ae41022869be8b2566ddc0983126bae9d4f6c9bf9d333c5b6d188772",
-      "name": "Tarzav",
+      "name": "Tartzav",
       "text": "One of the streets named for events that led to the establishment of the State: in this Hebrew year (1936) the \"Disturbances\" broke out again, and the many incidents in Tel Aviv left many casualties. The \"Disturbances\" grew into the \"Arab Revolt,\" which aimed to bring Jewish immigration and settlement in the Land of Israel to a halt, and in this it did succeed: the acts of terror ended only once the British published the \"White Paper\" of 1940, the harshest of them all, which barred immigration at the very moment when the Jews of Europe had nowhere else to turn.",
       "spellings_hash": "6781fe6ed719bed928fa23025cec037911f78e7b3f5f23c08c14932dd8da16e0"
     },
@@ -14581,7 +14581,7 @@
       "letter": "ת",
       "he_name": "תש\"ח",
       "input_hash": "de4ba5ab7c6688e358b73dbc8048d6bf13bdc1e02086d1a2b17d0bb2cb45dbbe",
-      "name": "Tashah",
+      "name": "Tashach",
       "text": "One of the streets whose names are connected with the rebirth of Israel and the War of Independence. In the winter of this year (5708), war broke out with the Arabs of the country (the day after the UN partition resolution of November 29, 1947), and in the spring with the armies of the Arab states, which invaded the day after the British left the Land of Israel and the State of Israel began its sovereign life on 5 Iyar (May 14, 1948). The war lasted until the middle of 5709 (March 1949).",
       "spellings_hash": "256e86f4d6e27499050d426c9cf7d42dde745629ded2b9a9a8838da3f99345e6"
     },
