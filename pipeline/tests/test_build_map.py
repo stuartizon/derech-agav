@@ -30,11 +30,12 @@ def test_has_only_the_layers_the_map_draws(fixture_map: Path) -> None:
     assert MapFile(fixture_map).layers == LAYERS
 
 
-def test_streets_have_hebrew_and_english_names(fixture_map: Path) -> None:
+def test_streets_have_hebrew_names_and_our_english_names(fixture_map: Path) -> None:
     roads = MapFile(fixture_map).features_at(*DIZENGOFF, zoom=15)["roads"]
 
-    dizengoff = next(road for road in roads if road.get("name_en") == "Dizengoff Street")
-    assert dizengoff["name"] == "דיזנגוף"
+    # OpenStreetMap calls it "Dizengoff Street", but the street index calls it "Dizengoff".
+    dizengoff = next(road for road in roads if road.get("name") == "דיזנגוף")
+    assert dizengoff["name_en"] == "Dizengoff"
     assert dizengoff["class"] == "residential"
 
 
