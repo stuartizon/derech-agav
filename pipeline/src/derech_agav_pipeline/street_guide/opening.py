@@ -237,9 +237,12 @@ def _problem(reply: dict, text: str, streets: list[str]) -> str | None:
         reply["replaces"]
         and rest
         and not (rest[0].isupper() or rest[0].isdigit() or rest[0] in "\"“'(")
+        and reply["opening"].rstrip("\"”')").endswith((".", "!", "?"))
     ):
-        return "it replaces part of a sentence: replace whole sentences only"
-    repeated = _shared_words(reply["opening"], rest[:200])
+        return "it ends a sentence where the text goes on with the same one"
+    # Only an opening that replaces nothing can say again what the text says: one that takes
+    # in a fragment uses its words, which the text may well use again.
+    repeated = not reply["replaces"] and _shared_words(reply["opening"], rest[:200])
     if repeated:
         return f"it says {repeated!r}, which the text then says again"
     if len(reply["opening"].split()) > MAX_WORDS:
