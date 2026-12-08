@@ -184,7 +184,6 @@ class TestRespellGuide:
         [entry] = json.loads(paths[2].read_text())["entries"]
         assert len(entry["spellings_hash"]) == 64
 
-
     def test_asks_about_several_entries_at_once(self, tmp_path: Path) -> None:
         paths = write_files(tmp_path, [AVIASAF, DIZENGOFF], [AVIASAF_EN, DIZENGOFF_EN], ROWS)
         respell = FakeRespeller({"אביאסף": [{"from": "Abiasaph", "to": "Aviasaf"}]})

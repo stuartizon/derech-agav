@@ -14,6 +14,7 @@ import hashlib
 import json
 import re
 from collections.abc import Callable, Iterable
+from concurrent.futures import ThreadPoolExecutor, as_completed
 from functools import cache
 from pathlib import Path
 from typing import Any
@@ -85,7 +86,7 @@ class ClaudeRespeller:
             import anthropic
 
             # Reads ANTHROPIC_API_KEY, or the login from `ant auth login`.
-            client = anthropic.Anthropic()
+            client = anthropic.Anthropic(max_retries=6)
         self._client = client
 
     def __call__(self, hebrew: dict, english: dict, spellings: dict) -> list[dict]:
@@ -154,32 +155,52 @@ def respell_guide(
     en_path: Path,
     respell: Respell,
     names: list[str] | None = None,
+    workers: int = 1,
 ) -> list[tuple[str, dict]]:
     """Respell the translated entries, or only the named ones, and write them back.
 
+    Asks about up to `workers` entries at once, and prints each change as it's made.
     Returns each change made, with the Hebrew name of its entry.
     """
     hebrew = {e["name"]: e for e in json.loads(guide_path.read_text())["entries"]}
     rows = json.loads(index_path.read_text())["streets"]
     english = json.loads(en_path.read_text())
 
-    made = []
+    todo = []
     for i, entry in enumerate(english["entries"]):
         he = hebrew.get(entry["he_name"])
         if he is None or (names is not None and he["name"] not in names):
             continue
         spellings = street_spellings(he, rows)
         key = spellings_hash(spellings)
-        if entry.get("spellings_hash") == key:
-            continue
-        changes = respell(he, entry, spellings) if _any(spellings) else []
-        changed, unused = apply_changes(entry, changes)
-        for change in unused:
-            print(f"{he['name']}: couldn't find {change['from']!r} to change")
-        made += [(he["name"], c) for c in changes if c not in unused]
-        english["entries"][i] = {**changed, "spellings_hash": key}
-        # Write after each entry, so a failed run keeps what it has paid for.
-        en_path.write_text(json.dumps(english, ensure_ascii=False, indent=2) + "\n")
+        if entry.get("spellings_hash") != key:
+            todo.append((i, he, spellings, key))
+
+    def ask(i: int, he: dict, spellings: dict) -> list[dict]:
+        return respell(he, english["entries"][i], spellings) if _any(spellings) else []
+
+    made = []
+    pool = ThreadPoolExecutor(max_workers=workers)
+    try:
+        asked = {pool.submit(ask, i, he, spellings): (i, he, key) for i, he, spellings, key in todo}
+        for done, future in enumerate(as_completed(asked), start=1):
+            i, he, key = asked[future]
+            changes = future.result()
+            changed, unused = apply_changes(english["entries"][i], changes)
+            for change in changes:
+                if change in unused:
+                    print(f"{he['name']}: couldn't find {change['from']!r} to change", flush=True)
+                else:
+                    print(f"{he['name']}: {change['from']} → {change['to']}", flush=True)
+                    made.append((he["name"], change))
+            english["entries"][i] = {**changed, "spellings_hash": key}
+            # Write after each entry, so a failed or stopped run keeps what it has paid for.
+            en_path.write_text(json.dumps(english, ensure_ascii=False, indent=2) + "\n")
+            if done % 50 == 0:
+                print(f"{done} of {len(todo)} entries checked", flush=True)
+    finally:
+        # On a failure or Ctrl-C, don't start the entries still waiting.
+        pool.shutdown(cancel_futures=True)
     return made
 
 

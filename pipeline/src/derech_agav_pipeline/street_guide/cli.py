@@ -32,7 +32,5 @@ def translate_main() -> None:
     names = args.names or None
     entries = translate_guide(args.guide, args.out, ClaudeTranslator(), names)
     print(f"Wrote {args.out}: {len(entries)} entries in English")
-    changes = respell_guide(args.guide, args.index, args.out, ClaudeRespeller(), names)
-    for he_name, change in changes:
-        print(f"{he_name}: {change['from']} → {change['to']}")
+    changes = respell_guide(args.guide, args.index, args.out, ClaudeRespeller(), names, workers=8)
     print(f"Respelled {len(changes)} names to follow the streets")
