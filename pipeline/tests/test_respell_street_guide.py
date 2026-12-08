@@ -293,6 +293,7 @@ def test_other_stories_follow_a_respelled_title_of_more_than_one_word(tmp_path: 
                 "streets": [
                     row("זכרון יעקב", "Zichron Ya'akov", "זכרון יעקב"),
                     row("יואל", "Yoel", "יואל"),
+                    row("התחיה", "HaTechiya", "התחייה"),
                 ]
             }
         )
@@ -303,7 +304,9 @@ def test_other_stories_follow_a_respelled_title_of_more_than_one_word(tmp_path: 
                 "entries": [
                     english("זכרון יעקב", "Zikhron Ya'akov", "A town."),
                     english("יואל", "Joel", "A prophet."),
+                    english("התחייה", "HaTehiya", "Revival."),
                     english("אהרונסון", "Aaron Aaronsohn", "Born in Zikhron Ya'akov, like Joel."),
+                    english("התקומה", "HaTkuma", "Like HaTehiya nearby."),
                 ]
             }
         )
@@ -312,6 +315,8 @@ def test_other_stories_follow_a_respelled_title_of_more_than_one_word(tmp_path: 
     made = follow_street_titles(index_path, en_path)
 
     entries = json.loads(en_path.read_text())["entries"]
-    # A one-word name such as Joel can be someone else, so only longer names spread.
-    assert entries[2]["text"] == "Born in Zichron Ya'akov, like Joel."
+    # A one-word name such as Joel can be someone else, so only longer names, and Hebrew
+    # names starting with Ha, spread.
+    assert entries[3]["text"] == "Born in Zichron Ya'akov, like Joel."
+    assert entries[4]["text"] == "Like HaTechiya nearby."
     assert ("אהרונסון", {"from": "Zikhron Ya'akov", "to": "Zichron Ya'akov"}) in made
