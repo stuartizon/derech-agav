@@ -207,8 +207,8 @@ Each row of `processed/street-index.json` has the street's English name in `name
 - A street is just its name, as people say it: Dizengoff, not Dizengoff Street.
 - Other kinds of street say what they are, in English, after the name: Rothschild Boulevard (שדרות), Habima Square (כיכר), Namir Road (דרך), Antebi Alley (סמטת), Reading Path (שביל, משעול), Wauchope Bridge, Carlebach Tunnel, Ayalon Promenade (טיילת) and Cinematheque Plaza (רחבת).
 - People are given name first, spelled the way they spelled it themselves, or as they're best known in English: Shimon Avidan, Oskar Schindler, Yigal Allon, Elisabeth Bergner.
-- Titles in the Hebrew name are kept, in English: Dr., Prof., Rabbi (for הרב and רבי), Judge and General. Talmudic sages keep Rav, Rabban and Rabbenu. A place of origin is "of": Benjamin of Tudela.
-- Hebrew words are written as OpenStreetMap mostly writes them, with ה as Ha joined to the next word: HaYarkon, HaHagana Road. Places and people with a usual English name take it: Jaffa, Tiberias, Plato, Aristotle.
+- Titles in the Hebrew name are kept, in English: Dr., Prof., Rabbi (for הרב and רבי), Judge and General. Talmudic sages keep Rav, Rabban and Rabbenu.
+- Everything else stays in Hebrew, written as OpenStreetMap mostly writes it, with ה as Ha joined to the next word: HaYarkon, HaHagana Road, Shaul HaMelekh, Haggai HaNavi, Binyamin MiTudela. English is used only where people already know the English name: King George, Jaffa, Tiberias, Plato, Aristotle. The story can explain a Hebrew name.
 - A numbered street has no English name, since its number is the same in English.
 
 `tests/test_committed_streets.py` checks the parts of this a test can: that every named street has an English name, with no "Street" and no words in capitals. The street's English name comes from the Hebrew name, OpenStreetMap and the guide's Hebrew entry, not from the translation, so the street index doesn't depend on the translation.
