@@ -1,0 +1,54 @@
+name: Translate street guide
+
+# Runs ./go translate-street-guide on the branch it's started on, and commits the translation
+# back to that branch, so a long run doesn't need anyone's own computer to stay on. It costs
+# money, so it only runs by hand from the Actions tab. Needs the ANTHROPIC_API_KEY secret.
+
+on:
+  # Temporary: runs once when this file is pushed to this pull request's branch, since a new
+  # workflow can only be started by hand once it's on main. Remove before merging.
+  push:
+    branches: [claude/project-thread-9mxy79]
+    paths: [.github/workflows/translate-street-guide.yml]
+  workflow_dispatch:
+    inputs:
+      names:
+        description: "Only these entries, by Hebrew name, one per line (leave empty for all)"
+        required: false
+        default: ""
+
+jobs:
+  translate:
+    name: Translate and respell the street guide
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    concurrency:
+      group: translate-street-guide-${{ github.ref }}
+      cancel-in-progress: false
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Translate and respell
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          NAMES: ${{ inputs.names }}
+        run: |
+          mapfile -t names < <(printf '%s\n' "$NAMES" | sed '/^[[:space:]]*$/d')
+          ./go translate-street-guide "${names[@]}" | tee translate.log
+          grep -E ' → |left .* out|Respelled' translate.log >> "$GITHUB_STEP_SUMMARY" || true
+
+      # Even after a failure, keep what the run has paid for: it saves after every entry.
+      - name: Commit the translation
+        if: always()
+        run: |
+          if git diff --quiet -- pipeline/processed/street-guide.en.json; then
+            echo "Nothing changed."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add pipeline/processed/street-guide.en.json
+          git commit -m "🌐 Translate and respell the street guide"
+          git push origin "HEAD:$GITHUB_REF_NAME"
