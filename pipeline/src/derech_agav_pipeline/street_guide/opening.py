@@ -74,7 +74,6 @@ SHAPES = [
     'Start with the street: "Bialik Street is named for Hayim Nahman Bialik, poet..."',
     "Start with who or what it's named for: \"Hayim Nahman Bialik, poet..., is the namesake "
     'of Bialik Street."',
-    'Start with "This is": "This is Bialik Street, named for Hayim Nahman Bialik, poet..."',
     'Start with the street remembering: "Bialik Street remembers Hayim Nahman Bialik, poet..."',
     "Start with the walk: \"As you walk Bialik Street, you're on a street named for Hayim "
     'Nahman Bialik, poet..."',
