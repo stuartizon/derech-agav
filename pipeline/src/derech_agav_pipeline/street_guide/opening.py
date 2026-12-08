@@ -3,7 +3,8 @@ it's named after, and reads on into the story.
 
 The translated guide entries start in the middle of things, often with a fragment such as
 "Poet, writer and translator.", so this asks Claude for an opening sentence that names the
-street, or every street, the story is told on, and takes the place of the start of the text.
+street, or every street, the story is told on, and takes the place of the start of the text,
+keeping every word that matters from what it replaces, so the story loses nothing.
 The opening and the text it replaces are kept beside the translation, not written into it, so
 translating or respelling the text again doesn't lose them.
 
@@ -13,6 +14,7 @@ so a run only asks again about stories that have changed.
 
 import hashlib
 import json
+import re
 from collections.abc import Callable
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
@@ -33,6 +35,11 @@ that leads into the text, so the story reads on from it. It usually takes in the
 first sentence or fragment, such as "Poet, writer and translator." Then return "replaces": \
 the exact start of the text that the opening takes the place of, word for word, or "" if \
 the opening goes before the text as it is.
+
+Replace only a fragment or a short sentence whose every fact the opening can carry, keeping \
+its words: "Poet, writer and translator." can become "Bialik Street is named for Hayim \
+Nahman Bialik, poet, writer and translator." If the first sentence is long or full of \
+facts, replace nothing: write a short opening that leads into it, and leave it as it is.
 
 - Name every street in "streets", spelled as given. A plain name can take "Street" \
 ("Bialik Street"). For several streets, name them all, or name one and say what the others \
@@ -173,10 +180,22 @@ def _problem(reply: dict, text: str, streets: list[str]) -> str | None:
         return f"the text doesn't start with {reply['replaces']!r}"
     if "—" in reply["opening"] or "·" in reply["opening"]:
         return "it has an em dash or interpunct"
+    dropped = sorted(_words(reply["replaces"]) - _words(reply["opening"]))
+    if dropped:
+        return f"it drops {', '.join(dropped)} from what it replaces"
     missing = [s for s in streets if _without_kind(s) not in reply["opening"]]
     if missing:
         return f"it doesn't name {', '.join(missing)}"
     return None
+
+
+# Words too small to carry a fact, which an opening may drop or change.
+_SMALL_WORDS = {"and", "the", "of", "in", "a", "an", "to", "for", "on", "at", "by", "with", "as"}
+
+
+def _words(text: str) -> set[str]:
+    """The words in a text that carry its facts, lower case."""
+    return {w for w in re.findall(r"[\w'’-]+", text.lower()) if w not in _SMALL_WORDS}
 
 
 def _without_kind(street: str) -> str:
