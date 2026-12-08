@@ -5,6 +5,7 @@ import sys
 from pathlib import Path
 
 from .build import build_city_edge, build_sea, check_map
+from .street_names import name_streets
 
 
 def sea_main() -> None:
@@ -26,6 +27,18 @@ def city_edge_main() -> None:
     args = parser.parse_args()
     build_city_edge(args.osm, args.sea, args.out)
     print(f"Wrote {args.out / 'outside-city.geojson'} and {args.out / 'city-limit.geojson'}")
+
+
+def street_names_main() -> None:
+    parser = argparse.ArgumentParser(
+        description="Copy an extract with each street's English name from the street index."
+    )
+    parser.add_argument("osm", type=Path, help="OpenStreetMap extract (.osm.pbf)")
+    parser.add_argument("index", type=Path, help="street index (street-index.json)")
+    parser.add_argument("out", type=Path, help="extract to write (.osm.pbf)")
+    args = parser.parse_args()
+    named = name_streets(args.osm, args.index, args.out)
+    print(f"Wrote {args.out}, with our English names on {named} ways")
 
 
 def check_main() -> None:

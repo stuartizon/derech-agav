@@ -27,9 +27,16 @@ Steps are grey, and each is a `./go` command, apart from uploading to R2. Arrows
 
 ### Building the map and the street shapes
 
-This runs in CI when the map or street shapes code, `processed/street-index.json` or the pin change. It builds from the pinned extract, so the same commit always gives the same map and street shapes, and both come from the same OpenStreetMap data. `build-street-shapes` only reads `processed/street-index.json`, and gives each street the ID in its row. A street with no row fails the build. Since the extract is pinned, new streets only come with a refresh, which adds their rows (see below), or a change to which streets the build takes.
+This runs in CI when the map or street shapes code, `processed/street-index.json` or the pin change. It builds from the pinned extract, so the same commit always gives the same map and street shapes, and both come from the same OpenStreetMap data. `build-street-shapes` only reads `processed/street-index.json`, and gives each street the ID in its row. A street with no row fails the build. `build-map` reads it too, to label each street with its English name. Since the extract is pinned, new streets only come with a refresh, which adds their rows (see below), or a change to which streets the build takes.
 
 ```mermaid
+---
+config:
+  layout: layered
+  layered:
+    edgeRouting: straight
+    lineHops: false
+---
 flowchart TD
     buildMap["build-map"]
     buildShapes["build-street-shapes"]
@@ -40,7 +47,7 @@ flowchart TD
     shapes("app/street-shapes/&lt;sha256&gt;.geojson")
 
     r2osm --> buildMap & buildShapes
-    streetIndex --> buildShapes
+    streetIndex --> buildMap & buildShapes
     buildMap --> tiles
     buildShapes --> shapes
 
@@ -158,7 +165,7 @@ For anything else, `docker compose run --rm pipeline <command>` runs it in the i
 ./go build-map           # writes pipeline/out/tel-aviv.pmtiles and checks it
 ```
 
-`./go build-map` runs four steps, each in its own container: `build-sea` (Python) builds the sea from the coastline, `build-city-edge` (Python) builds the land outside Tel Aviv-Yafo and the city limit from its municipal boundary, so the style can set the city apart from its neighbours, Planetiler builds the tiles with the schema in `src/derech_agav_pipeline/map/planetiler.yml`, which also sets the map's bounds and zooms, and `check-map` (Python) checks the result. They share files through the mounted repo. Then the tests in `map_checks/` check the real map: that real streets have English names, the sea and beaches are where they should be, Ramat Gan is outside the city, and it fits the 20 MB size budget. To upgrade Planetiler, change its image version and digest in `docker-compose.yml`.
+`./go build-map` runs five steps, each in its own container: `build-sea` (Python) builds the sea from the coastline, `build-city-edge` (Python) builds the land outside Tel Aviv-Yafo and the city limit from its municipal boundary, so the style can set the city apart from its neighbours, `name-streets` (Python) copies the extract with each street's English name from `processed/street-index.json` in place of OpenStreetMap's `name:en`, so the map labels streets with the same names as the app (see [English names](#english-names)), Planetiler builds the tiles from that copy with the schema in `src/derech_agav_pipeline/map/planetiler.yml`, which also sets the map's bounds and zooms, and `check-map` (Python) checks the result. They share files through the mounted repo. Then the tests in `map_checks/` check the real map: that real streets have our English names, the sea and beaches are where they should be, Ramat Gan is outside the city, and it fits the 20 MB size budget. To upgrade Planetiler, change its image version and digest in `docker-compose.yml`.
 
 The map isn't committed to the repo ([ADR 0004](../docs/adr/0004-maplibre-with-offline-openstreetmap-tiles.md)). The **publish-map** job of the Pipeline workflow builds it from the pinned extract, checks it and uploads it to Cloudflare R2 ([ADR 0028](../docs/adr/0028-keep-map-files-on-r2-by-content-hash.md)). Each file is stored under its own SHA-256, such as `app/map/<sha256>.pmtiles`, under `app/` with everything else the app downloads, so a URL always gives the same bytes. It runs when a change to the map build or the pinned extract merges to `main`, or when you run the Pipeline workflow by hand from the Actions tab, on any branch. The app pins one map in `app/map.properties`; to ship a new map, copy the two lines from the run's summary into that file in a pull request, and say in the description what changed and the new size. Gradle downloads the pinned file when it builds the app and fails if its SHA-256 doesn't match.
 
@@ -206,7 +213,7 @@ Streets that share a code share the ID only if they touch, or nearly (within 100
 
 ## English names
 
-Each row of `processed/street-index.json` has the street's English name in `name_en`, which the app shows and says, and `name_en_from`, which says where it came from: `"OpenStreetMap"`, `"by hand"`, or `"none"` ([ADR 0030](../docs/adr/0030-our-own-english-street-names.md)). A new row takes the commonest `name:en` of its ways in OpenStreetMap. OpenStreetMap's English names have typos, names written surname first and the odd wrong person, and the city's own English names are in capitals and surname first, so a person checks each one, and changes it by hand where it breaks these rules:
+Each row of `processed/street-index.json` has the street's English name in `name_en`, which the app shows and says and the map labels the street with, and `name_en_from`, which says where it came from: `"OpenStreetMap"`, `"by hand"`, or `"none"` ([ADR 0030](../docs/adr/0030-our-own-english-street-names.md)). A new row takes the commonest `name:en` of its ways in OpenStreetMap. OpenStreetMap's English names have typos, names written surname first and the odd wrong person, and the city's own English names are in capitals and surname first, so a person checks each one, and changes it by hand where it breaks these rules:
 
 - A street is just its name, as people say it: Dizengoff, not Dizengoff Street.
 - Other kinds of street say what they are, in English, after the name: Rothschild Boulevard (שדרות), Habima Square (כיכר), Namir Road (דרך), Antebi Alley (סמטת), Reading Path (שביל, משעול), Wauchope Bridge, Carlebach Tunnel, Ayalon Promenade (טיילת) and Cinematheque Plaza (רחבת).

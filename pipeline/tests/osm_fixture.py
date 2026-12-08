@@ -5,6 +5,7 @@ from pathlib import Path
 import osmium
 from osmium.osm.mutable import Node, Relation, Way
 
+from derech_agav_pipeline.street_index import write_rows
 from derech_agav_pipeline.street_shapes.build import TEL_AVIV_YAFO_WIKIDATA
 
 # The coastline runs north to south along this longitude, so the land (on the
@@ -24,6 +25,15 @@ INLAND = (34.840, 32.120)
 # Tel Aviv-Yafo's municipal boundary, as west, south, east, north. Inside the map's
 # area but smaller than it, as the real one is.
 CITY = (34.760, 32.050, 34.800, 32.110)
+
+# The fixture's street index: our English name for each street, which the map labels it with.
+# Only the columns the map reads.
+STREET_INDEX = [
+    {"street": "דיזנגוף", "name_en": "Dizengoff"},
+    {"street": "ביאליק", "name_en": "Bialik"},
+    {"street": "ז'בוטינסקי", "name_en": "Ze'ev Jabotinsky"},
+    {"street": "נמיר", "name_en": None},
+]
 
 # Way IDs used by the street tests.
 DIZENGOFF_WAYS = [102, 103]
@@ -135,11 +145,19 @@ def write_fixture(path: Path) -> None:
     writer.close()
 
 
+def write_fixture_index(path: Path) -> None:
+    """Write the fixture's street index to `path`."""
+    write_rows(path, STREET_INDEX)
+
+
 if __name__ == "__main__":
     import sys
 
+    # The extract, then the street index beside it.
     out = Path(sys.argv[1])
     out.parent.mkdir(parents=True, exist_ok=True)
     out.unlink(missing_ok=True)
     write_fixture(out)
-    print(f"Wrote {out}")
+    index = out.parent / "street-index.json"
+    write_fixture_index(index)
+    print(f"Wrote {out} and {index}")
