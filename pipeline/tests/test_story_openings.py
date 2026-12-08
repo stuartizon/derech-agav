@@ -1,0 +1,162 @@
+"""Tests for writing each story's opening sentence."""
+
+import json
+from pathlib import Path
+from types import SimpleNamespace
+
+import pytest
+
+from derech_agav_pipeline.street_guide.opening import ClaudeOpener, open_stories
+
+
+def english(he_name: str, name: str, text: str) -> dict:
+    return {"letter": he_name[0], "he_name": he_name, "input_hash": "h", "name": name, "text": text}
+
+
+def row(street: str, name_en: str | None, guide_entry: str | None) -> dict:
+    return {"street": street, "name_en": name_en, "guide_entry": guide_entry}
+
+
+BIALIK = english(
+    "ביאליק, חיים נחמן", "Hayim Nahman Bialik", "Poet and translator. Born in Ukraine."
+)
+SHABAZI = english("שבזי, שלום", "Shalom Shabazi", "Poet of Yemenite Jewry. Born in Najd.")
+UNTOLD = english("אבוקה", "Avuka", "An agricultural farm.")
+ROWS = [
+    row("ביאליק", "Bialik", "ביאליק, חיים נחמן"),
+    row("שבזי", "Shabazi", "שבזי, שלום"),
+    row("סמטת שבזי", "Shabazi Alley", "שבזי, שלום"),
+    row("1063", None, None),
+]
+
+BIALIK_OPENING = {
+    "opening": "Bialik Street is named for Hayim Nahman Bialik, poet and translator.",
+    "replaces": "Poet and translator.",
+}
+
+
+class FakeOpener:
+    def __init__(self, replies: dict[str, dict] | None = None) -> None:
+        self.replies = replies or {}
+        self.asked: list[tuple[str, list[str]]] = []
+
+    def __call__(self, entry: dict, streets: list[str]) -> dict:
+        self.asked.append((entry["he_name"], streets))
+        return self.replies.get(entry["he_name"], {"opening": "An opening.", "replaces": ""})
+
+
+def write_files(tmp_path: Path, entries: list[dict], rows: list[dict]) -> tuple[Path, Path]:
+    index_path = tmp_path / "index.json"
+    index_path.write_text(json.dumps({"streets": rows}))
+    en_path = tmp_path / "en.json"
+    en_path.write_text(json.dumps({"model": "m", "entries": entries}))
+    return index_path, en_path
+
+
+def entries(en_path: Path) -> dict[str, dict]:
+    return {e["he_name"]: e for e in json.loads(en_path.read_text())["entries"]}
+
+
+class TestOpenStories:
+    def test_writes_each_storys_opening_and_the_text_it_replaces(self, tmp_path: Path) -> None:
+        paths = write_files(tmp_path, [BIALIK], ROWS)
+        made = open_stories(*paths, FakeOpener({BIALIK["he_name"]: BIALIK_OPENING}))
+
+        bialik = entries(paths[1])[BIALIK["he_name"]]
+        assert bialik["opening"] == BIALIK_OPENING["opening"]
+        assert bialik["replaces"] == "Poet and translator."
+        assert bialik["text"] == BIALIK["text"]
+        assert len(bialik["opening_hash"]) == 64
+        assert made == [(BIALIK["he_name"], BIALIK_OPENING["opening"])]
+
+    def test_tells_claude_every_street_the_story_is_told_on(self, tmp_path: Path) -> None:
+        paths = write_files(tmp_path, [SHABAZI], ROWS)
+        opener = FakeOpener()
+        open_stories(*paths, opener)
+        assert opener.asked == [(SHABAZI["he_name"], ["Shabazi", "Shabazi Alley"])]
+
+    def test_leaves_out_entries_that_tell_no_street(self, tmp_path: Path) -> None:
+        paths = write_files(tmp_path, [UNTOLD], ROWS)
+        opener = FakeOpener()
+        open_stories(*paths, opener)
+        assert opener.asked == []
+        assert "opening" not in entries(paths[1])[UNTOLD["he_name"]]
+
+    def test_only_the_named_entries(self, tmp_path: Path) -> None:
+        paths = write_files(tmp_path, [BIALIK, SHABAZI], ROWS)
+        opener = FakeOpener()
+        open_stories(*paths, opener, names=[SHABAZI["he_name"]])
+        assert [name for name, _ in opener.asked] == [SHABAZI["he_name"]]
+
+    def test_skips_stories_already_opened_from_the_same_text(self, tmp_path: Path) -> None:
+        paths = write_files(tmp_path, [BIALIK], ROWS)
+        open_stories(*paths, FakeOpener({BIALIK["he_name"]: BIALIK_OPENING}))
+
+        opener = FakeOpener()
+        open_stories(*paths, opener)
+        assert opener.asked == []
+
+    def test_opens_again_when_the_text_changes(self, tmp_path: Path) -> None:
+        paths = write_files(tmp_path, [BIALIK], ROWS)
+        open_stories(*paths, FakeOpener({BIALIK["he_name"]: BIALIK_OPENING}))
+        en = json.loads(paths[1].read_text())
+        en["entries"][0]["text"] = "Poet and translator. Born in Russia."
+        paths[1].write_text(json.dumps(en))
+
+        opener = FakeOpener({BIALIK["he_name"]: BIALIK_OPENING})
+        open_stories(*paths, opener)
+        assert len(opener.asked) == 1
+
+    def test_opens_again_when_a_street_is_renamed(self, tmp_path: Path) -> None:
+        paths = write_files(tmp_path, [BIALIK], ROWS)
+        open_stories(*paths, FakeOpener({BIALIK["he_name"]: BIALIK_OPENING}))
+        renamed = [row("ביאליק", "Bialik Square", "ביאליק, חיים נחמן")]
+        paths[0].write_text(json.dumps({"streets": renamed}))
+
+        opener = FakeOpener({BIALIK["he_name"]: BIALIK_OPENING})
+        open_stories(*paths, opener)
+        assert opener.asked == [(BIALIK["he_name"], ["Bialik Square"])]
+
+    @pytest.mark.parametrize(
+        "reply",
+        [
+            # What it replaces must be the start of the text, or the story would lose words.
+            {"opening": "Bialik Street is named for a poet.", "replaces": "Born in Ukraine."},
+            # No em dashes or interpuncts in what the app shows.
+            {"opening": "Bialik Street — named for a poet.", "replaces": "Poet and translator."},
+            {"opening": "Bialik Street · a poet.", "replaces": "Poet and translator."},
+            # It has to name the street.
+            {"opening": "He was a poet.", "replaces": "Poet and translator."},
+        ],
+    )
+    def test_leaves_out_an_opening_that_doesnt_fit(self, tmp_path: Path, reply: dict) -> None:
+        paths = write_files(tmp_path, [BIALIK], ROWS)
+        made = open_stories(*paths, FakeOpener({BIALIK["he_name"]: reply}))
+        assert made == []
+        assert "opening" not in entries(paths[1])[BIALIK["he_name"]]
+
+
+class FakeMessages:
+    def __init__(self, reply: str, stop_reason: str = "end_turn") -> None:
+        self.reply, self.stop_reason = reply, stop_reason
+        self.requests: list[dict] = []
+
+    def create(self, **request: object) -> SimpleNamespace:
+        self.requests.append(request)
+        block = SimpleNamespace(type="text", text=self.reply)
+        return SimpleNamespace(content=[block], stop_reason=self.stop_reason)
+
+
+class TestClaudeOpener:
+    def test_sends_the_story_and_its_streets_and_reads_the_opening(self) -> None:
+        messages = FakeMessages(json.dumps(BIALIK_OPENING))
+        opener = ClaudeOpener(SimpleNamespace(messages=messages))
+
+        assert opener(BIALIK, ["Bialik"]) == BIALIK_OPENING
+        sent = json.loads(messages.requests[0]["messages"][0]["content"])  # type: ignore[index]
+        assert sent == {"name": BIALIK["name"], "text": BIALIK["text"], "streets": ["Bialik"]}
+
+    def test_fails_when_claude_doesnt_finish(self) -> None:
+        opener = ClaudeOpener(SimpleNamespace(messages=FakeMessages("{", "max_tokens")))
+        with pytest.raises(RuntimeError):
+            opener(BIALIK, ["Bialik"])
