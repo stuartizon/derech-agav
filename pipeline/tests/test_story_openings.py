@@ -6,7 +6,7 @@ from types import SimpleNamespace
 
 import pytest
 
-from derech_agav_pipeline.street_guide.opening import ClaudeOpener, open_stories
+from derech_agav_pipeline.street_guide.opening import SHAPES, ClaudeOpener, open_stories, shape_for
 
 
 def english(he_name: str, name: str, text: str) -> dict:
@@ -151,6 +151,15 @@ class TestOpenStories:
         assert "opening" not in entries(paths[1])[BIALIK["he_name"]]
 
 
+class TestShapeFor:
+    def test_gives_a_story_the_same_shape_every_time(self) -> None:
+        assert shape_for("ביאליק, חיים נחמן") == shape_for("ביאליק, חיים נחמן")
+
+    def test_spreads_stories_over_the_shapes(self) -> None:
+        names = [f"entry {i}" for i in range(60)]
+        assert {shape_for(name) for name in names} == set(SHAPES)
+
+
 class FakeMessages:
     def __init__(self, reply: str, stop_reason: str = "end_turn") -> None:
         self.reply, self.stop_reason = reply, stop_reason
@@ -169,7 +178,12 @@ class TestClaudeOpener:
 
         assert opener(BIALIK, ["Bialik"]) == BIALIK_OPENING
         sent = json.loads(messages.requests[0]["messages"][0]["content"])  # type: ignore[index]
-        assert sent == {"name": BIALIK["name"], "text": BIALIK["text"], "streets": ["Bialik"]}
+        assert sent == {
+            "name": BIALIK["name"],
+            "text": BIALIK["text"],
+            "streets": ["Bialik"],
+            "shape": shape_for(BIALIK["he_name"]),
+        }
 
     def test_fails_when_claude_doesnt_finish(self) -> None:
         opener = ClaudeOpener(SimpleNamespace(messages=FakeMessages("{", "max_tokens")))
