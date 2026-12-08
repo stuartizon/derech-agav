@@ -97,16 +97,20 @@ flowchart TD
     register("raw/street-register.json")
     guide("raw/street-guide.json")
     english("processed/street-guide.en.json")
+    index("processed/street-index.json")
 
     datagov --> fetchRegister --> register
     wikisource --> fetchGuide --> guide --> translate --> english
+    index --> translate
 
     classDef step fill:#E8E8E8,stroke:#6B6B6B,color:#1E2A3A
     classDef r2 fill:#F8BBD7,stroke:#E0408A,color:#1E2A3A
     classDef repo fill:#7FB8E6,stroke:#1D5FA8,color:#1E2A3A
     class fetchRegister,fetchGuide,translate step
-    class register,guide,english repo
+    class register,guide,english,index repo
 ```
+
+The translation reads the street index for its English street names, so the stories spell names the way the streets do (see [Translating it](#translating-it)). The street index never reads the translation.
 
 The app bundles the map, the street shapes and the translated guide.
 
