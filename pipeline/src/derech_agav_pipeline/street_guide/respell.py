@@ -247,7 +247,8 @@ def _same_words(title: str, street: str) -> bool:
     """Whether a title and a street name are the same words, each spelled closely."""
     a, b = title.split(), street.split()
     return len(a) == len(b) and all(
-        SequenceMatcher(None, x.lower(), y.lower()).ratio() >= 0.5 for x, y in zip(a, b)
+        SequenceMatcher(None, x.lower(), y.lower()).ratio() >= 0.5
+        for x, y in zip(a, b, strict=True)
     )
 
 
