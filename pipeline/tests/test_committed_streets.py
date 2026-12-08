@@ -101,3 +101,35 @@ def test_english_names_follow_the_naming_rules() -> None:
     ]
 
     assert wrong == []
+
+
+def test_pieces_of_one_street_have_one_english_name() -> None:
+    # Rows with one ID are one street in pieces, often spelled two ways in OpenStreetMap, so
+    # they take one English name. A piece of another kind, like Ussishkin Bridge or Nordau
+    # Alley, says so after the name.
+    kinds = {
+        "Alley",
+        "Boulevard",
+        "Bridge",
+        "Path",
+        "Plaza",
+        "Promenade",
+        "Road",
+        "Square",
+        "Tunnel",
+    }
+
+    def name(row: dict) -> str | None:
+        words = (row["name_en"] or "").split()
+        return " ".join(words[:-1] if words and words[-1] in kinds else words) or None
+
+    names: dict[int, set[str | None]] = {}
+    for row in rows():
+        names.setdefault(row["id"], set()).add(name(row))
+
+    split = {id: sorted(n or "" for n in ids) for id, ids in names.items() if len(ids) > 1}
+
+    assert split == {}, (
+        "Give each of these streets one English name in pipeline/processed/street-index.json "
+        '(and say "by hand")'
+    )
