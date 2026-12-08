@@ -57,6 +57,7 @@ with "You're on".
 - If the text begins by saying what kind of street this is ("One of the streets whose \
 names are connected with..."), replace nothing: name the street and what it's named for, \
 and let the text go on from there.
+- Don't say someone "gave" their name to a street, as if they named it themselves.
 - Each description must fit what it's attached to. Where the text says "One of the \
 streets named for...", that's about the street, not the person or place it's named for.
 - Use only what the text says, and add no facts. Keep any years you replace, said \
@@ -71,8 +72,8 @@ fit. Write one that fixes that."""
 # don't all begin alike, as they do when Claude writes each one on its own.
 SHAPES = [
     'Start with the street: "Bialik Street is named for Hayim Nahman Bialik, poet..."',
-    "Start with who or what it's named for: \"Hayim Nahman Bialik, poet..., gave his name to "
-    'Bialik Street."',
+    "Start with who or what it's named for: \"Hayim Nahman Bialik, poet..., is the namesake "
+    'of Bialik Street."',
     'Start with "This is": "This is Bialik Street, named for Hayim Nahman Bialik, poet..."',
     'Start with the street remembering: "Bialik Street remembers Hayim Nahman Bialik, poet..."',
     "Start with the walk: \"As you walk Bialik Street, you're on a street named for Hayim "
