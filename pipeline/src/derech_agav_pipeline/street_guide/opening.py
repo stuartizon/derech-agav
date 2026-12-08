@@ -64,7 +64,7 @@ you don't know.
 streets named for...", that's about the street, not the person or place it's named for.
 - Use only what the text says, and add no facts. Keep any years you replace, said \
 naturally ("who lived from 1870 to 1949").
-- Keep it short and easy to say aloud: 30 words at most, in plain, warm American English. \
+- Keep it short and easy to say aloud: 25 words at most, in plain, warm American English. \
 If carrying the first sentence would make it longer, or repeat itself, replace nothing.
 - Use commas, not em dashes, and no interpuncts.
 
@@ -72,7 +72,7 @@ If you get "rejected", it's an opening you wrote for this story before, and why 
 fit. Write one that fixes that."""
 
 # The most words an opening may have, since a long one is hard to follow by ear.
-MAX_WORDS = 30
+MAX_WORDS = 25
 
 # How an opening may begin. Each story gets one, picked from its name, so a walk's stories
 # don't all begin alike, as they do when Claude writes each one on its own.
