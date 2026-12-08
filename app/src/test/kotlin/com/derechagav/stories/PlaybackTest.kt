@@ -171,58 +171,23 @@ class PlaybackTest {
     }
 
     @Test
-    fun `a story starts by saying the street and who it's named after`() {
-        playback.onStreet(dizengoff, "Dizengoff")
-
-        assertEquals(listOf("You're on Dizengoff, named after Meir Dizengoff."), narrator.intros)
-    }
-
-    @Test
-    fun `a street with only a Hebrew name isn't named in the intro, since the voice can't read it`() {
-        playback.onStreet(lassalle, "לסל")
-
-        assertEquals(listOf("This street is named after Ferdinand Lassalle."), narrator.intros)
-    }
-
-    @Test
-    fun `a street named the same as its entry is only named once`() {
-        val emunim = Story(entry = "אמונים", person = "Emunim", text = "From the Bible.")
-
-        playback.onStreet(emunim, "Emunim")
-
-        assertEquals(listOf("You're on Emunim."), narrator.intros)
-    }
-
-    @Test
-    fun `play after a pause part way through the story carries on without the intro`() {
-        playback.onStreet(lassalle, "Lassalle")
-        narrator.reach(9)
-        playback.playPause()
-
-        playback.playPause()
-
-        assertNull(narrator.intros.last())
-    }
-
-    @Test
-    fun `play after a pause during the intro starts again with the intro`() {
+    fun `play after a pause at the very start plays from the beginning`() {
         playback.onStreet(lassalle, "Lassalle")
         playback.playPause()
 
         playback.playPause()
 
         assertEquals(lassalle.text to 0, narrator.spoken.last())
-        assertEquals("You're on Lassalle, named after Ferdinand Lassalle.", narrator.intros.last())
     }
 
     @Test
-    fun `playing a finished story again starts with the intro`() {
+    fun `playing a finished story again plays it from the beginning`() {
         playback.onStreet(lassalle, "Lassalle")
         narrator.finish()
 
         playback.playPause()
 
-        assertEquals("You're on Lassalle, named after Ferdinand Lassalle.", narrator.intros.last())
+        assertEquals(lassalle.text to 0, narrator.spoken.last())
     }
 
     // Sixty six-letter words: word n starts at 7 × (n - 1), and 10 seconds is about 150 characters.
@@ -252,18 +217,16 @@ class PlaybackTest {
         playback.skipBack()
 
         assertEquals(longStory.text to 49, narrator.spoken.last())
-        assertNull(narrator.intros.last())
     }
 
     @Test
-    fun `back 10 seconds near the start goes back to the beginning, intro and all`() {
+    fun `back 10 seconds near the start goes back to the beginning`() {
         playback.onStreet(longStory, "Bograshov")
         narrator.reach(70)
 
         playback.skipBack()
 
         assertEquals(longStory.text to 0, narrator.spoken.last())
-        assertEquals("You're on Bograshov, named after Zvi Bograshov.", narrator.intros.last())
     }
 
     @Test
@@ -337,7 +300,6 @@ class PlaybackTest {
         playback.play(lassalle, "Lassalle")
 
         assertEquals(lassalle.text to 0, narrator.spoken.last())
-        assertEquals("You're on Lassalle, named after Ferdinand Lassalle.", narrator.intros.last())
         assertEquals(lassalle, playback.nowPlaying!!.story)
         assertEquals("Lassalle", playback.nowPlaying!!.street)
         assertTrue(playback.nowPlaying!!.playing)
@@ -371,14 +333,12 @@ class PlaybackTest {
 
     private class FakeNarrator : Narrator {
         val spoken = mutableListOf<Pair<String, Int>>()
-        val intros = mutableListOf<String?>()
         var stopped = false
         private var onProgress: (Int) -> Unit = {}
         private var onDone: () -> Unit = {}
 
-        override fun speak(text: String, from: Int, intro: String?, onProgress: (Int) -> Unit, onDone: () -> Unit) {
+        override fun speak(text: String, from: Int, onProgress: (Int) -> Unit, onDone: () -> Unit) {
             spoken += text to from
-            intros += intro
             stopped = false
             this.onProgress = onProgress
             this.onDone = onDone
