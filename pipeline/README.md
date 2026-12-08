@@ -27,7 +27,7 @@ Steps are grey, and each is a `./go` command, apart from uploading to R2. Arrows
 
 ### Building the map and the street shapes
 
-This runs in CI when the map or street shapes code, `processed/street-index.json` or the pin change. It builds from the pinned extract, so the same commit always gives the same map and street shapes, and both come from the same OpenStreetMap data. `build-street-shapes` only reads `processed/street-index.json`, and gives each street the ID in its row. A street with no row fails the build. Since the extract is pinned, new streets only come with a refresh, which adds their rows (see below), or a change to which streets the build takes.
+This runs in CI when the map or street shapes code, `processed/street-index.json` or the pin change. It builds from the pinned extract, so the same commit always gives the same map and street shapes, and both come from the same OpenStreetMap data. `build-street-shapes` only reads `processed/street-index.json`, and gives each street the ID in its row. A street with no row fails the build. `build-map` reads it too, to label each street with its English name. Since the extract is pinned, new streets only come with a refresh, which adds their rows (see below), or a change to which streets the build takes.
 
 ```mermaid
 flowchart TD
@@ -40,7 +40,7 @@ flowchart TD
     shapes("app/street-shapes/&lt;sha256&gt;.geojson")
 
     r2osm --> buildMap & buildShapes
-    streetIndex --> buildShapes
+    streetIndex --> buildMap & buildShapes
     buildMap --> tiles
     buildShapes --> shapes
 
