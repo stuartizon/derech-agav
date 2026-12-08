@@ -1,0 +1,184 @@
+"""Write the sentence each story opens with, which says what street you're on and who or what
+it's named after, and reads on into the story.
+
+The translated guide entries start in the middle of things, often with a fragment such as
+"Poet, writer and translator.", so this asks Claude for an opening sentence that names the
+street, or every street, the story is told on, and takes the place of the start of the text.
+The opening and the text it replaces are kept beside the translation, not written into it, so
+translating or respelling the text again doesn't lose them.
+
+Each opening records a hash of the story's English, its streets, the prompt and the model,
+so a run only asks again about stories that have changed.
+"""
+
+import hashlib
+import json
+from collections.abc import Callable
+from concurrent.futures import ThreadPoolExecutor, as_completed
+from pathlib import Path
+from typing import Any
+
+from .translate import MODEL
+
+PROMPT = """\
+You write the first sentence of a short story about a Tel Aviv street's name. The app reads \
+it aloud to someone walking down the street, with headphones on, and shows it as the start \
+of the story's text.
+
+You get the story's title and text, translated from the Tel Aviv-Yafo Municipality's street \
+guide, and "streets": the English names of the streets it's told on.
+
+Write one sentence that says which street this is and who or what it's named after, and \
+that leads into the text, so the story reads on from it. It usually takes in the text's \
+first sentence or fragment, such as "Poet, writer and translator." Then return "replaces": \
+the exact start of the text that the opening takes the place of, word for word, or "" if \
+the opening goes before the text as it is.
+
+- Name every street in "streets", spelled as given. A plain name can take "Street" \
+("Bialik Street"). For several streets, name them all, or name one and say what the others \
+are ("Nordau Boulevard, and the alley off it").
+- Where the street's name is Hebrew and the title is its English meaning or another \
+form, say both, so the listener knows they're one: "Ezov is Hebrew for hyssop", "HaTamar \
+means the date palm". Use "the" and lower case where English would ("the date palm").
+- Vary how you begin, as a good guide would. Don't start with "You're on".
+- Use only what the text says. Add no facts, and leave out the years in brackets.
+- Keep it short and easy to say aloud: under 30 words, in plain, warm American English.
+- Use commas, not em dashes, and no interpuncts."""
+
+_SCHEMA = {
+    "type": "object",
+    "properties": {
+        "opening": {"type": "string", "description": "The opening sentence"},
+        "replaces": {
+            "type": "string",
+            "description": "The exact start of the text it replaces, or an empty string",
+        },
+    },
+    "required": ["opening", "replaces"],
+    "additionalProperties": False,
+}
+
+# The kinds of street that follow a name, which an opening may say another way.
+_KINDS = {"Alley", "Boulevard", "Bridge", "Path", "Plaza", "Promenade", "Road", "Square", "Tunnel"}
+
+type Open = Callable[[dict, list[str]], dict]
+
+
+class ClaudeOpener:
+    """Asks the Claude API for one story's opening."""
+
+    def __init__(self, client: Any = None) -> None:
+        if client is None:
+            import anthropic
+
+            # Reads ANTHROPIC_API_KEY, or the login from `ant auth login`.
+            client = anthropic.Anthropic(max_retries=6)
+        self._client = client
+
+    def __call__(self, entry: dict, streets: list[str]) -> dict:
+        story = {"name": entry["name"], "text": entry["text"], "streets": streets}
+        response = self._client.messages.create(
+            model=MODEL,
+            max_tokens=4000,
+            system=PROMPT,
+            messages=[{"role": "user", "content": json.dumps(story, ensure_ascii=False)}],
+            output_config={
+                "effort": "low",
+                "format": {"type": "json_schema", "schema": _SCHEMA},
+            },
+        )
+        if response.stop_reason != "end_turn":
+            raise RuntimeError(f"Claude stopped with {response.stop_reason} on {entry['name']}")
+        text = next(block.text for block in response.content if block.type == "text")
+        reply = json.loads(text)
+        return {"opening": reply["opening"], "replaces": reply["replaces"]}
+
+
+def open_stories(
+    index_path: Path,
+    en_path: Path,
+    opener: Open,
+    names: list[str] | None = None,
+    workers: int = 1,
+) -> list[tuple[str, str]]:
+    """Write an opening for each story told on a street, or only the named ones.
+
+    Asks about up to `workers` stories at once, and prints each opening as it's written.
+    Returns each opening written, with the Hebrew name of its entry.
+    """
+    rows = json.loads(index_path.read_text())["streets"]
+    english = json.loads(en_path.read_text())
+    streets: dict[str, set[str]] = {}
+    for r in rows:
+        if r["guide_entry"] and r["name_en"]:
+            streets.setdefault(r["guide_entry"], set()).add(r["name_en"])
+
+    todo = []
+    for i, entry in enumerate(english["entries"]):
+        told_on = sorted(streets.get(entry["he_name"], set()))
+        if not told_on or (names is not None and entry["he_name"] not in names):
+            continue
+        key = opening_hash(entry, told_on)
+        if entry.get("opening_hash") != key:
+            todo.append((i, told_on, key))
+
+    made = []
+    pool = ThreadPoolExecutor(max_workers=workers)
+    try:
+        asked = {
+            pool.submit(opener, english["entries"][i], told_on): (i, told_on, key)
+            for i, told_on, key in todo
+        }
+        for done, future in enumerate(as_completed(asked), start=1):
+            i, told_on, key = asked[future]
+            entry, reply = english["entries"][i], future.result()
+            problem = _problem(reply, entry["text"], told_on)
+            if problem:
+                print(f"{entry['he_name']}: left out {reply['opening']!r}: {problem}", flush=True)
+                continue
+            print(f"{entry['he_name']}: {reply['opening']}", flush=True)
+            english["entries"][i] = {
+                **entry,
+                "opening": reply["opening"],
+                "replaces": reply["replaces"],
+                "opening_hash": key,
+            }
+            made.append((entry["he_name"], reply["opening"]))
+            # Write after each story, so a failed or stopped run keeps what it has paid for.
+            en_path.write_text(json.dumps(english, ensure_ascii=False, indent=2) + "\n")
+            if done % 50 == 0:
+                print(f"{done} of {len(todo)} stories opened", flush=True)
+    finally:
+        # On a failure or Ctrl-C, don't start the stories still waiting.
+        pool.shutdown(cancel_futures=True)
+    return made
+
+
+def opening_hash(entry: dict, streets: list[str]) -> str:
+    """A hash of everything an opening depends on: the story, its streets, the prompt and the
+    model."""
+    inputs = {
+        "name": entry["name"],
+        "text": entry["text"],
+        "streets": streets,
+        "prompt": PROMPT,
+        "model": MODEL,
+    }
+    return hashlib.sha256(json.dumps(inputs, ensure_ascii=False).encode()).hexdigest()
+
+
+def _problem(reply: dict, text: str, streets: list[str]) -> str | None:
+    """Why an opening can't be used, or None if it can."""
+    if not text.startswith(reply["replaces"]):
+        return f"the text doesn't start with {reply['replaces']!r}"
+    if "—" in reply["opening"] or "·" in reply["opening"]:
+        return "it has an em dash or interpunct"
+    missing = [s for s in streets if _without_kind(s) not in reply["opening"]]
+    if missing:
+        return f"it doesn't name {', '.join(missing)}"
+    return None
+
+
+def _without_kind(street: str) -> str:
+    words = street.split()
+    return " ".join(words[:-1] if len(words) > 1 and words[-1] in _KINDS else words)

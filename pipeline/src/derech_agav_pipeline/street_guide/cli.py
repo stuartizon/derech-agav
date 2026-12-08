@@ -4,6 +4,7 @@ import argparse
 from pathlib import Path
 
 from .fetch import fetch_guide
+from .opening import ClaudeOpener, open_stories
 from .respell import ClaudeRespeller, follow_street_titles, respell_guide
 from .translate import ClaudeTranslator, translate_guide
 
@@ -21,8 +22,9 @@ def street_guide_main() -> None:
 
 def translate_main() -> None:
     parser = argparse.ArgumentParser(
-        description="Translate the street guide's entries into English with Claude, and "
-        "respell their names to follow the streets' English names."
+        description="Translate the street guide's entries into English with Claude, "
+        "respell their names to follow the streets' English names, and write the "
+        "sentence each story opens with."
     )
     parser.add_argument("guide", type=Path, help="the parsed Hebrew guide")
     parser.add_argument("index", type=Path, help="the street index, with English street names")
@@ -36,3 +38,5 @@ def translate_main() -> None:
     print(f"Respelled {len(changes)} names to follow the streets")
     for he_name, change in follow_street_titles(args.index, args.out):
         print(f"{he_name}: title {change['from']} → {change['to']}")
+    openings = open_stories(args.index, args.out, ClaudeOpener(), names, workers=8)
+    print(f"Wrote {len(openings)} openings")

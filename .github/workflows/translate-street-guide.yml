@@ -32,7 +32,7 @@ jobs:
         run: |
           mapfile -t names < <(printf '%s\n' "$NAMES" | sed '/^[[:space:]]*$/d')
           ./go translate-street-guide "${names[@]}" | tee translate.log
-          grep -E ' → |left .* out|Respelled' translate.log >> "$GITHUB_STEP_SUMMARY" || true
+          grep -E ' → |left .* out|Respelled|Wrote .* openings' translate.log >> "$GITHUB_STEP_SUMMARY" || true
 
       # Even after a failure, keep what the run has paid for: it saves after every entry.
       - name: Commit the translation
