@@ -6,6 +6,7 @@ from types import SimpleNamespace
 
 import pytest
 
+from derech_agav_pipeline.street_guide import opening
 from derech_agav_pipeline.street_guide.opening import SHAPES, ClaudeOpener, open_stories, shape_for
 
 
@@ -122,6 +123,34 @@ class TestOpenStories:
         opener = FakeOpener({BIALIK["he_name"]: BIALIK_OPENING})
         open_stories(*paths, opener)
         assert opener.asked == [(BIALIK["he_name"], ["Bialik Square"])]
+
+    def test_keeps_openings_when_the_prompt_changes(
+        self, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+    ) -> None:
+        # Writing every opening again costs money, so a better prompt is only for new stories,
+        # and for openings that fail a check.
+        paths = write_files(tmp_path, [BIALIK], ROWS)
+        open_stories(*paths, FakeOpener({BIALIK["he_name"]: BIALIK_OPENING}))
+        monkeypatch.setattr(opening, "PROMPT", "A better prompt.")
+        monkeypatch.setattr(opening, "SHAPES", ["A new shape."])
+
+        opener = FakeOpener()
+        open_stories(*paths, opener)
+        assert opener.asked == []
+
+    def test_opens_again_when_an_opening_no_longer_passes_the_checks(self, tmp_path: Path) -> None:
+        paths = write_files(tmp_path, [BIALIK], ROWS)
+        open_stories(*paths, FakeOpener({BIALIK["he_name"]: BIALIK_OPENING}))
+        en = json.loads(paths[1].read_text())
+        en["entries"][0]["opening"] = (
+            "Bialik Street — named for Hayim Nahman Bialik, poet and translator."
+        )
+        paths[1].write_text(json.dumps(en))
+
+        opener = FakeOpener({BIALIK["he_name"]: BIALIK_OPENING})
+        open_stories(*paths, opener)
+        assert len(opener.asked) == 1
+        assert entries(paths[1])[BIALIK["he_name"]]["opening"] == BIALIK_OPENING["opening"]
 
     def test_keeps_an_opening_that_carries_the_words_it_replaces_in_another_form(
         self, tmp_path: Path
