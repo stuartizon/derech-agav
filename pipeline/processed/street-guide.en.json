@@ -615,7 +615,7 @@
       "name": "Hyssop",
       "text": "A strongly scented plant. It is mentioned as a figure for someone of no importance: \"What will the hyssops on the wall say?\" The leaves of several species are used as a spice, to flavor drinks and sauces, and essential oils for the cosmetics industry are extracted from the flowers, leaves and young stems. Dried parts of the plant are ground into a powder used as a spice, za'atar.",
       "spellings_hash": "cd63504e9d110e388262f4c6cb3bfc2b1d93cb234f1e48569c607017f47d6ae0",
-      "opening": "Ezov is Hebrew for the hyssop, and Ezov Street is named for this strongly scented plant.",
+      "opening": "Ezov is Hebrew for the hyssop, a strongly scented plant.",
       "replaces": "A strongly scented plant.",
       "opening_hash": "a9aaf1641c5321e73474a8a5cf8386f569dd79f22467de7a645a971ed855f164"
     },
@@ -1016,8 +1016,8 @@
       "name": "Aluf Batzlut",
       "text": "Half the title of a work by Hayim Nahman Bialik, \"Aluf Batzlut ve-Aluf Shum\" (\"The Onion Chief and the Garlic Chief\"), in which the poet developed a folk tale about the wise and the would-be wise. It is no coincidence that the street is near the market, with its vegetable stalls, onions among them. The work was published as a separate book with illustrations by Yael Lior.",
       "spellings_hash": "f2a6e2f358d801c405bcd08a2bf2fe058ff1684ed92f6566034570cdf2bb04f7",
-      "opening": "Aluf Batzlut Street remembers a work by Hayim Nahman Bialik.",
-      "replaces": "",
+      "opening": "Aluf Batzlut Street takes its name from half the title of a work by Hayim Nahman Bialik, \"Aluf Batzlut ve-Aluf Shum\" (\"The Onion Chief and the Garlic Chief\"),",
+      "replaces": "Half the title of a work by Hayim Nahman Bialik, \"Aluf Batzlut ve-Aluf Shum\" (\"The Onion Chief and the Garlic Chief\"),",
       "opening_hash": "ce1c933cabe93b3917f864842817a7840054765ae3a646c1b6e4e8a9f39cca32"
     },
     {
@@ -1103,7 +1103,10 @@
       "input_hash": "e7fcae2f063effdf8ff0e2e1831da6840977052e83e812bf79f99c889a59bc52",
       "name": "Elikum",
       "text": "The pen name of Prof. Heinrich Elyakim Loewe (1869-1951), librarian, scholar and bibliographer. He was born in Germany and earned a doctorate in history (1894) at the University of Berlin. He founded Zionist societies and published the newspaper The Jewish People, as well as a monthly called Zion. In 1899 he was appointed a librarian at the University of Berlin, and in 1905 he submitted a memorandum to the Zionist Congress on establishing a national library in Jerusalem. He immigrated to the Land of Israel in 1933, settled in Tel Aviv and succeeded Azar as director of the Sha'ar Tzion municipal library. He held this post until the age of 79, in 1948. He wrote a book called The Languages of the Jews, as well as studies of Jewish folklore and Jewish humor.",
-      "spellings_hash": "78d8b4910cf4c2886158526a9e1bc1b5b7a79b1fab0ee3dd8e8bd9b78a491c4b"
+      "spellings_hash": "78d8b4910cf4c2886158526a9e1bc1b5b7a79b1fab0ee3dd8e8bd9b78a491c4b",
+      "opening": "Elikum Street is named for the pen name of Prof. Heinrich Elyakim Loewe (1869-1951), librarian, scholar and bibliographer.",
+      "replaces": "The pen name of Prof. Heinrich Elyakim Loewe (1869-1951), librarian, scholar and bibliographer.",
+      "opening_hash": "699b86b29f38c2b777e5a2c83a1fc1cd829852e55e937c913c82fc30d7f5a3e1"
     },
     {
       "letter": "א",
@@ -2060,8 +2063,9 @@
       "name": "Buki Ben Yagli",
       "text": "The pen name under which Dr. Judah Leib Katzenelson (1846-1917) signed his works, taken from the name of a prince of the tribe of Dan (Numbers 34:22). He was born, worked and died in Russia, and visited the Land of Israel. He was a physician and researcher as well as a writer, and the editor-in-chief of the Jewish Encyclopedia in Russian. He was one of the founders of the Society of Lovers of the Hebrew Language in Russia. He wrote studies on medical knowledge in the Talmud and praised the return to working the land in his story \"The Song of the Nightingale,\" among other works.",
       "spellings_hash": "cd794eb178ddd11f3208604c26de9bc8c332752056f8b89863371044dfd647dd",
-      "opening": "Buki Ben Yagli Street is named for Buki Ben Yagli.",
-      "replaces": ""
+      "opening": "Buki Ben Yagli Street is named for the pen name under which Dr. Judah Leib Katzenelson (1846-1917) signed his works, taken from the name of a prince of the tribe of Dan (Numbers 34:22).",
+      "replaces": "The pen name under which Dr. Judah Leib Katzenelson (1846-1917) signed his works, taken from the name of a prince of the tribe of Dan (Numbers 34:22).",
+      "opening_hash": "fbb266ec6375ba54cd185f35726116795386a8e0ddca8c3c8f62ca191206bceb"
     },
     {
       "letter": "ב",
@@ -2383,7 +2387,7 @@
       "name": "Yatzker House",
       "text": "A house in the nearby Arab neighborhood of Abu Kabir, where the Yatzker family, dairy farmers who had immigrated from Russia, lived. In the house, which today overlooks Kibbutz Galuyot Street, Jews were murdered by Arabs during the riots of 5681 (1921). In addition to the father, Yehuda Yatzker, 54, and his son Avraham, 19, the writers Y. H. Brenner, 40, Zvi Schatz, 31, Zvi Gugig (Berggrin), 25, and Yosef Luidor, 28, whose body disappeared, were murdered that day, May 2, 1921.",
       "spellings_hash": "57525beb285fe64cd1408ad92e095dba2a94e54276db61331ffc4f763a403652",
-      "opening": "Beit Yitzkar means the Yatzker House, and this street is named for it.",
+      "opening": "Beit Yitzkar means the Yatzker House.",
       "replaces": "",
       "opening_hash": "57627c75c124e8180ebbe1afb25d71147d8ba3e3fe8ce83b368055f9c9cd279b"
     },
@@ -3426,8 +3430,8 @@
       "name": "Bat Ayin",
       "text": "The book by Rabbi Avraham Dov of Ovruch (d. 1841?), who served as a rabbi in Zhytomyr and Ovruch. He immigrated to the Land of Israel in 1832 and headed the Hasidim living in Safed. After the severe earthquake of 1837, which he miraculously survived, he worked to rebuild the community. His book, which contains the best of his sermons, bears a symbolic name: bat ayin means something especially precious. Ayin is the eye, the organ of sight. The center of the eye is called bavat ha-ayin or bat ayin, as the expression appears in the Bible: \"Keep me as the apple of the eye\" (Psalms 17). (Ayin also means a source of water, a spring. Bat Ayin is also the name of a community settlement founded in the Judean Hills near Kfar Etzion in 1989.)",
       "spellings_hash": "97414456a137305a56594f9ef851ec6e1ec8055cdd798ed79bd328abe8d0503c",
-      "opening": "Bat Ayin Street is named for a book by Rabbi Avraham Dov of Ovruch.",
-      "replaces": "",
+      "opening": "Bat Ayin Street is named for the book by Rabbi Avraham Dov of Ovruch (d. 1841?), who served as a rabbi in Zhytomyr and Ovruch.",
+      "replaces": "The book by Rabbi Avraham Dov of Ovruch (d. 1841?), who served as a rabbi in Zhytomyr and Ovruch.",
       "opening_hash": "f65a7b22056d4258cb7a2789b13188fe78aeb8519e151b98bcf1a542f8e62633"
     },
     {
@@ -3514,8 +3518,9 @@
       "name": "Givon",
       "text": "An ancient city that was not destroyed during the conquest of the land because its inhabitants tricked Joshua son of Nun: a delegation sent on their behalf appeared before him in worn-out shoes, as if it had come from a faraway land, and he agreed to make peace with them. It was here that the young men of Saul and of David began a deadly contest, in the course of which Avner son of Ner killed Asael son of Zeruiah. (From the mid-1970s to the mid-1980s, this was the name of a temporary settlement that existed until its residents moved to Givat Ze'ev and to a new settlement beside it, Givon HaHadasha, a community founded in 1979.)",
       "spellings_hash": "36d9a0e6a91d207e64e431076fa876c9e79eadd50f8acab636dfb3024b22b92e",
-      "opening": "Givon Street is named for Givon, an ancient city that was not destroyed during the conquest of the land.",
-      "replaces": "An ancient city that was not destroyed during the conquest of the land"
+      "opening": "Givon Street is named for an ancient city that was not destroyed during the conquest of the land",
+      "replaces": "An ancient city that was not destroyed during the conquest of the land",
+      "opening_hash": "c737e294b7097e23b278903f0d002b5c20547ec074a84daf3076697895eca0ac"
     },
     {
       "letter": "ג",
@@ -3546,7 +3551,7 @@
       "name": "Ammunition Hill",
       "text": "A site in northern Jerusalem where a fierce battle was fought during the Six-Day War. The site was a Jordanian army compound, and a paratrooper battalion was assigned to capture it. The heroism and sacrifice shown there made the compound's name one of the symbols of that war. The site has been adapted for educational visits, and memorial ceremonies are held there on the anniversary of the liberation of Jerusalem.",
       "spellings_hash": "560c697e2fb994f78899c307204ea1db630c6042f4095878ca1b752a8428ec2d",
-      "opening": "Givat HaTachmoshet means Ammunition Hill, and the street remembers a site in northern Jerusalem where a fierce battle was fought during the Six-Day War.",
+      "opening": "Givat HaTachmoshet means Ammunition Hill, a site in northern Jerusalem where a fierce battle was fought during the Six-Day War.",
       "replaces": "A site in northern Jerusalem where a fierce battle was fought during the Six-Day War.",
       "opening_hash": "715a9a0f6b29e879460b4c5d432fc6d2e6e81977b3e040c8a4f1718204afd803"
     },
@@ -3807,7 +3812,7 @@
       "name": "Gur Arye",
       "text": "An image used by Jacob – \"Judah is a lion's cub; from the prey, my son, you have gone up. He stooped down, he crouched like a lion, and like a lioness – who shall rouse him?\" (Genesis 48) – and the symbol of the royal house of King David. The symbolic name is connected to the street's proximity to the zoo, where lions were also kept. The expression also appears in Moses' blessing of the tribes, but for a different tribe: \"Dan is a lion's cub, that leaps forth from Bashan\" (Deuteronomy 33).",
       "spellings_hash": "6ee3ae85619536d36f2e6337fe5e3dd31f24d6e59ce4200b4525d2fe4c99c357",
-      "opening": "Gur Arye Alley means the lion's cub, named for a biblical image.",
+      "opening": "Gur Arye means the lion's cub.",
       "replaces": "",
       "opening_hash": "d0420a7a84add985f5a9379d035a8d0013057be1930fb18a638f8ec2692fa302"
     },
@@ -4644,7 +4649,7 @@
       "name": "Dam HaMacabim",
       "text": "One of the flower names chosen for the streets of the border refugees' neighborhood to commemorate those who fell in the War of Independence. In Israel, this plant's flowers are indeed as red as blood. Despite its name (\"Blood of the Maccabees\") and its spread throughout the Old World, it originally comes from Australia. It blooms in the spring.",
       "spellings_hash": "87d3457ee8702b8afcf94efc14822334eb9f5d2fd7eda038827c1678725b48d0",
-      "opening": "Dam HaMacabim Street is named for a red flower, its name meaning the blood of the Maccabees.",
+      "opening": "Dam HaMacabim means the blood of the Maccabees, a red flower.",
       "replaces": "",
       "opening_hash": "253e52766b0ce0617af2ce7adc9ddaf5912d2ae2a91b9bbaa034b7de2c065a44"
     },
@@ -4707,7 +4712,7 @@
       "name": "Palm",
       "text": "A family of trees that can be seen from afar because of their height and slender, upright form. Thanks to their handsome shape and hardiness, many of them are planted in Tel Aviv's gardens and traffic islands. Among the kinds of palm are the date palm, from which \"branches of palm trees\" (Leviticus 23) are taken for the Four Species; the doum palm, found in the Negev; and also the coconut palm and the raffia palm.",
       "spellings_hash": "0619ddb5ca4718c82bc38591397c71928ddb85e4b80ee4e4162766c2ebe3061e",
-      "opening": "Dekel means the palm, and Dekel Street is named for it.",
+      "opening": "Dekel means the palm.",
       "replaces": "",
       "opening_hash": "936d59cdc3b8f822738126c16fd3989821b129438ac8b72b34604f097065b10f"
     },
@@ -4718,8 +4723,8 @@
       "name": "Dror",
       "text": "Liberty and freedom; also the name of a small gray bird that is common in Israel and throughout the world and keeps its freedom even though it lives close to human dwellings. The brownish-gray house sparrow is also called the anqur. Besides it, Israel is home to the Jordan sparrow, which builds a large, heavy nest; the mountain sparrow, recognizable by the black spot on its white cheek; the Spanish sparrow, whose cheeks are entirely white; and the paz sparrow, which is brown.",
       "spellings_hash": "c0cd1df868059d7166434f1711ec1be902214a1c584ee189567e54aa34652283",
-      "opening": "Dror Street's name is a Hebrew word meaning liberty and freedom, and also the name of a small gray bird.",
-      "replaces": "",
+      "opening": "Dror Street takes its name from the Hebrew for liberty and freedom;",
+      "replaces": "Liberty and freedom;",
       "opening_hash": "a5d625e5e99b9642037a4abab0f7523b2bfee9e89b8b751a70729c6284e05de9"
     },
     {
@@ -4784,7 +4789,7 @@
       "name": "Bulrush",
       "text": "A plant of marshes and streams. It grows to a height of half a meter (and more), and its top bears something like an ear of grain or an umbrella-like cluster. It is often confused with the suf (reed), and both are confused with the kaneh (cane), which is not a water plant at all. The bulrush is mentioned in the Bible as a metaphor for people of low standing (Isaiah 9).",
       "spellings_hash": "adbff935e1731e63c8fb20f7ff44f841c41cd1451cca00bd6923e2ccecb999ae",
-      "opening": "HaAgmon Street takes its name from the bulrush, which is what HaAgmon means, a plant of marshes and streams.",
+      "opening": "HaAgmon means the bulrush, a plant of marshes and streams.",
       "replaces": "A plant of marshes and streams.",
       "opening_hash": "5048119e7908fda8a748eddf3f0209f7658e419b2c4d1c499a96f46fa95e5642"
     },
@@ -4943,7 +4948,7 @@
       "name": "Bronze",
       "text": "Bronze: an alloy of copper and tin, sometimes with added metallic elements such as lead and zinc, and others such as phosphorus. Bronze is strong and hard, yet easier to work than pure copper because of its relatively low melting point. It was widespread in the Land of Israel during the historical period that is therefore called the Bronze Age (before the Iron Age), and it was used to make tools, weapons and more. Nearby are HaNechoshet (Copper) and HaBarzel (Iron) Streets.",
       "spellings_hash": "2beaec6cde0261138b1b84e7d8f57203a2cbc7a84bd2d467cb743d09568c3e5c",
-      "opening": "HaArad Street, whose name means bronze, is named for the metal.",
+      "opening": "HaArad means bronze.",
       "replaces": "",
       "opening_hash": "a2e184bb85f7485531e76e2dad72297a82f2ad0259de8df022726ee2e2d335b7"
     },
@@ -4965,7 +4970,7 @@
       "name": "Grapefruit",
       "text": "The grapefruit is one of the largest citrus fruits (only the pomelo is bigger) and surely the juiciest, with a tart, bitter taste. Its Hebrew name, eshkolit, comes from eshkol, \"cluster,\" because the fruit ripens in impressive clusters on large trees that grow up to 10 meters (about 33 feet) tall.",
       "spellings_hash": "d28ffd5c29805388f30f057564ecc1b8fc0fd251de88c4dca75473db197b2c8b",
-      "opening": "HaEshkolit means the grapefruit, and this street is named for the fruit.",
+      "opening": "HaEshkolit means the grapefruit.",
       "replaces": "",
       "opening_hash": "a0eee35ae2a08899994a653d40901fec8e296dfbddb9827c3b3e3b587c45b170"
     },
@@ -5006,7 +5011,7 @@
       "name": "Cypress",
       "text": "One of the trees and flowers of the Land of Israel. An evergreen tree of the conifer order. It is mentioned in the Bible together with the cedar (1 Kings 5), as building timber (2 Chronicles 2), or among flourishing trees: \"I will set in the desert the cypress, the tidhar and the box tree together\" (Isaiah 41; Tel Aviv once also had a HaTidhar Street). Some species are silvery gray, some grow upright and some resemble fir trees; most have round cones and hard, densely packed scale leaves. Other nearby streets are also named after trees. (A moshav named Brosh was founded in the Negev in 1953.)",
       "spellings_hash": "2fd18d0ce7e620ea1c3a95732b3c27c719a62bf5d0f2aa5852546aa08c284b16",
-      "opening": "HaBrosh means the cypress, and HaBrosh Street is named for this tree, one of the trees and flowers of the Land of Israel.",
+      "opening": "HaBrosh means the cypress, one of the trees and flowers of the Land of Israel.",
       "replaces": "One of the trees and flowers of the Land of Israel.",
       "opening_hash": "fd9164b446b337a51e7a6591e0171c1db624224a66e4acb4f6758d731247e41a"
     },
@@ -5132,7 +5137,7 @@
       "name": "HaGina",
       "text": "Just as its name says: a small green space near HaChashmal Street. It is one of the names meant to evoke nature.",
       "spellings_hash": "23b5b5b260336b7a541118dd28e06188325c099115400cdfc9139dcdd096da0a",
-      "opening": "HaGina means the little garden in Hebrew, and that's what HaGina Alley is named for.",
+      "opening": "HaGina means the little garden.",
       "replaces": "",
       "opening_hash": "8104b36dd93f8b03b0295d2257f259304e587b5f03f460e59c3fa671a1ff37d7"
     },
@@ -5220,7 +5225,7 @@
       "name": "Post Office",
       "text": "During the Mandate period, the main office of this important service in Jaffa was on the nearby main street, which has been called Jerusalem Boulevard since Jaffa's union with Tel Aviv. Today, besides serving as a post office, the Jaffa office houses the Philatelic Service department, which is responsible for issuing new stamps and supplies first-day covers and other philatelic items to stamp-collecting enthusiasts.",
       "spellings_hash": "55591b6c1516dca9c380f8405d3fd2cfa679a3cf03d739af80df72c69d6e6392",
-      "opening": "HaDoar means the post office, and this street is named for it.",
+      "opening": "HaDoar means the post office.",
       "replaces": "",
       "opening_hash": "461c5ff96224d7a374fa52585e59f9a0e0fb2a4770bd2d142a0061b0ae99c165"
     },
@@ -5316,7 +5321,7 @@
       "name": "Myrtle",
       "text": "A low, fragrant evergreen shrub. It is one of the Four Species over which a blessing is recited on the Sukkot holiday, together with the etrog (citron), the lulav (palm frond) and the willow. The Bible mentions it both in this context (in the phrase \"boughs of leafy trees,\" Leviticus 23) and as one of the plants with which the desert will bloom: \"I will plant in the wilderness the cedar, the acacia and the myrtle\" (Isaiah 41). Queen Esther's Hebrew name was Hadassah. Among other peoples, this plant came to serve as a symbol of unity and even of peace.",
       "spellings_hash": "1b7fc056b45fa01f0f9e1283eb1dc3ab05d4fd0fb2a8d765d2fdb4159bd8b95d",
-      "opening": "HaHadas means the myrtle, and this street is named for it, a low, fragrant evergreen shrub.",
+      "opening": "HaHadas means the myrtle, a low, fragrant evergreen shrub.",
       "replaces": "A low, fragrant evergreen shrub.",
       "opening_hash": "9133c1218027c393fa5f15d5f3dc34c395964961f0ccaa5506306d517084ad68"
     },
@@ -5470,7 +5475,7 @@
       "name": "Olive",
       "text": "An evergreen fruit tree that lives for many years. It is one of the Seven Species with which the Land of Israel was blessed: the \"oil\" counted among them was pressed in ancient times in olive presses, under a heavy wooden beam, from the harvested fruit of the olive tree. The oil is used for seasoning, frying and cooking, as well as for lighting and other purposes. The fruit is eaten pickled, after its bitterness has been removed.",
       "spellings_hash": "aac9ab0bd006e8c5612119cb8ba4a264fde3e5f8addd713dafa1f6540a79de30",
-      "opening": "HaZayit Street, whose name means the olive, remembers an evergreen fruit tree that lives for many years.",
+      "opening": "HaZayit means the olive, an evergreen fruit tree that lives for many years.",
       "replaces": "An evergreen fruit tree that lives for many years.",
       "opening_hash": "89f66124ea207a839b6622e76ec03f6001be5abc7db52a28b9ea6d9b987c133a"
     },
@@ -5536,7 +5541,7 @@
       "name": "Wheat",
       "text": "A cultivated plant that provides humankind with the bulk of its bread, quite literally. Wheat has been grown for thousands of years, and it is one of the Seven Species with which the Land of Israel was blessed. In 1906, Aaron Aaronsohn discovered wild wheat, or \"the mother of wheat,\" in the Galilee; it was perhaps the original plant from which the cultivated varieties developed.",
       "spellings_hash": "ecc620995f3a71588090b217c0fe83d85c816efc49ed2639b2722a79c1ca504c",
-      "opening": "HaChita Street, whose name means the wheat, is named for a cultivated plant that provides humankind with the bulk of its bread, quite literally.",
+      "opening": "HaChita means the wheat, a cultivated plant that provides humankind with the bulk of its bread, quite literally.",
       "replaces": "A cultivated plant that provides humankind with the bulk of its bread, quite literally.",
       "opening_hash": "7c9b3831a3f0b76ae7167e093e4b847df0b15b3dca42a4031e9da0b12e0dc4bb"
     },
@@ -5558,7 +5563,7 @@
       "name": "Pioneers",
       "text": "Those who go at the head of the camp, the first to act in science and in every difficult undertaking. This is what the settlers of the Land of Israel from the first waves of immigration (aliyot), beginning in the last quarter of the 19th century, were called: they chose to work the land and earn their bread from it. Later the name came to be used for groups of penniless young people who organized in the Diaspora with the help of the Zionist movement and trained themselves for agricultural work before immigrating to the Land of Israel.",
       "spellings_hash": "ea3cf03792cd1eaa86644a5856a6f38403981363f3a2ef2aad1eebb7fbd3f0ef",
-      "opening": "HaChalutzim means the pioneers, and HaChalutzim Street is named for them.",
+      "opening": "HaChalutzim means the pioneers.",
       "replaces": "",
       "opening_hash": "445661f1b90a8503c6a6f52d8138f3475f00d50e373576d1f3518bba713c123f"
     },
@@ -5580,7 +5585,7 @@
       "name": "Squill",
       "text": "A tall perennial plant with a large bulb and a cluster of flowers atop a tall stalk that can be seen from afar. It is considered the herald of autumn: the bulb, dormant through the summer, sends up the stalk and even the flowers before the air cools, while the fleshy leaves emerge only after the rains have fallen. (A moshav named after the plant was founded near Gedera in 1949.)",
       "spellings_hash": "ba7c916458d8cd5ff8e562e9b47230d87f8e3c4fea0a55b12518d5d19783e73a",
-      "opening": "HaChatzav means the squill, and HaChatzav Street is named for this plant.",
+      "opening": "HaChatzav means the squill.",
       "replaces": "",
       "opening_hash": "0408c8deab041bbcdc704d65d2ab72a43e7bcea0dc1705bb23112123ad0169e2"
     },
@@ -5635,7 +5640,7 @@
       "name": "Chrysanthemum",
       "text": "A yellow, white or pink wildflower, as well as the cultivated varieties developed from it. Some of its 160 species are more common than others, among them the wild crown daisy, which turns huge areas yellow in spring. Some cultivated species have flowers 30 cm across, ten or more times the size of the common wildflower.",
       "spellings_hash": "e8a6ba130b4c0983f47c238d9a9d9f8e7e8c5d4cf18bf59c58ce457565f36bb6",
-      "opening": "HaChartzit Street is named for the chrysanthemum, which is what HaChartzit means.",
+      "opening": "HaChartzit means the chrysanthemum.",
       "replaces": "",
       "opening_hash": "81a94cb9ecdee243960b26cd5ebb4ab788c49634ecdc1745708f1c19622b6afb"
     },
@@ -5668,7 +5673,7 @@
       "name": "Electricity",
       "text": "Electricity: the energy that drives industry and lights homes and streets, which people have been generating since the 19th century. This was the site of the first power station in Tel Aviv (and in the Land of Israel), set up by Pinhas Rutenberg in 1923; it was no more than a large generator. Over the years a much larger power station, Reading, was built north of the Yarkon. Today the company's Tel Aviv offices operate here. Shvil HaOr is also nearby.",
       "spellings_hash": "d6231a59cd11915bf2d4637dbee7d9777c4345f1abe86c2dccb265654a70fb8d",
-      "opening": "HaChashmal Street, which means electricity, is named for just that.",
+      "opening": "HaChashmal means electricity.",
       "replaces": "",
       "opening_hash": "86f4bac5965cac1f2f7408aeb0fae3d0e608d683c3e707d35312a0a254e0d035"
     },
@@ -5679,7 +5684,7 @@
       "name": "HaTet Zayin",
       "text": "One of the streets whose names are connected with Israel's rebirth and the War of Independence. Named in memory of 16 members of the Haganah who were killed in War of Independence battles near Moshav Atarot and near Neve Yaakov, north of Jerusalem. A reinforcement convoy for the two communities, sent on March 24, 1948, after several Arab attacks on the moshava of Neve Yaakov had been repelled, ran into an ambush near Shuafat, and all of its fighters were killed. The road to the communities was cut off. Arab Legion forces attacked again, with the help of armored vehicles, and were driven back. The women and children were evacuated on May 10; on May 17 the fighters abandoned the communities as well. Both communities remained in Jordanian territory until the Six-Day War.",
       "spellings_hash": "a278545ba60cedf38d08bd9caabcb1394a89c1300eb4087a2e0a1acf3f6b3c9a",
-      "opening": "HaTet Zayin Street is Hebrew for the Sixteen, and it's named for sixteen fighters.",
+      "opening": "HaTet Zayin means the Sixteen.",
       "replaces": "",
       "opening_hash": "c7c1d7c7906a0d349a38d543e08af450c3346b20e4eb9048761f55825da1275d"
     },
@@ -5794,7 +5799,7 @@
       "name": "Jasmine",
       "text": "A climbing shrub whose white, yellow or red flowers, with their strong fragrance, attract various insects because of the nectar found at the base of the corolla tube. Many species have been cultivated as ornamental plants or for making perfume.",
       "spellings_hash": "5ea5f98cb5bf4a0de83fe3b4fea898e280f65e61b710bd848cade0eec168ad01",
-      "opening": "HaYasmin Street, HaYasmin means the jasmine, is named for this plant.",
+      "opening": "HaYasmin means the jasmine.",
       "replaces": "",
       "opening_hash": "bd638b8b345b87575d6148e5cfa28d965dbd6327fdb15475531edb6517a77990"
     },
@@ -5882,7 +5887,7 @@
       "name": "Conquerors",
       "text": "One of the streets whose names are connected with Israel's rebirth and the War of Independence. It honors the fallen among the liberators of Jaffa in the War of Independence: veterans of the Irgun and the Haganah, and new immigrants. The street leads south, toward Jaffa, and was formerly called Me'a She'arim Street, after the neighborhood that once stood on this site.",
       "spellings_hash": "30d9ea9ca71be3fe77336c68295f35289e6c933732a52b50dca9d0645d902e7b",
-      "opening": "HaKovshim Street remembers the conquerors, and HaKovshim means the conquerors.",
+      "opening": "HaKovshim means the conquerors.",
       "replaces": "",
       "opening_hash": "46750c488683b248c723d4a3240ebb6f6ffced2dc7b7651603309896ad482f27"
     },
@@ -5904,7 +5909,7 @@
       "name": "Violin",
       "text": "A string instrument. The most important instrument of the orchestra, for which many works have been written, and a traditional Jewish musical instrument. Many of the great violinists have been Jews. Nearby streets are named after composers.",
       "spellings_hash": "f96a4681ec1350a32b5fd34e4215881bcab0c1f4da073f1800428ddc2a4082f4",
-      "opening": "HaKinor Street, whose name means the violin, is named for a string instrument.",
+      "opening": "HaKinor means the violin, a string instrument.",
       "replaces": "A string instrument.",
       "opening_hash": "080db5c18eb31c511eea4341635cc2e6599bd93c628ea466a8f7a7d5d584de40"
     },
@@ -5945,7 +5950,7 @@
       "name": "Great Assembly",
       "text": "A body with legislative authority, whose exact nature is unclear, that operated in the Kingdom of Judah at the beginning of the Second Temple period. It had 120 elders; it may have begun with the convening of the sages by Ezra and Nechemya around 444 BCE, and it continued to function until the 3rd century BCE. It is said that the prophets handed down the Oral Torah \"to the men of the Great Assembly. They said three things: 'Be deliberate in judgment, raise up many disciples, and make a fence around the Torah'\" (Pirkei Avot 1). According to one interpretation, \"a fence around the Torah\" means clarifying the Torah's commandments orally. Shimon the Just was one of the last sages of this body; from him the Oral Torah passed to Antigonus of Sokho, and from him to the presidents of the Sanhedrin.",
       "spellings_hash": "842c142f8fcddfd0f31a1d2eaf79b7ce33d4dc27d44c9a80a8e9042d23b82498",
-      "opening": "HaKnesset HaGdola means the Great Assembly, and HaKnesset HaGdola Street is named for it.",
+      "opening": "HaKnesset HaGdola means the Great Assembly.",
       "replaces": "",
       "opening_hash": "cee481e64dbde3816bd11f0e002b12b483a121d2a2e9a72f9079614c96081874"
     },
@@ -6239,7 +6244,7 @@
       "name": "Sailors",
       "text": "The sailors who serve aboard ships and boats. Nearby are many streets honoring the maritime activity that took place at the port of Jaffa.",
       "spellings_hash": "e2a04d8aff26672d9765d092366cac45d9e7775ddd4661e7f42f58b85eeff350",
-      "opening": "HaMalachim means the sailors, and the street remembers the sailors who serve aboard ships and boats.",
+      "opening": "HaMalachim means the sailors who serve aboard ships and boats.",
       "replaces": "The sailors who serve aboard ships and boats.",
       "opening_hash": "19c6996eb744b926c60da3d668845911cf6b04a3435e4b9142c83f0d151c813a"
     },
@@ -6316,7 +6321,7 @@
       "name": "HaMif'al",
       "text": "A factory. Nearby are other streets named for work and industry: HaTnufa, HaMeretz, HaAmal, HaPatish and HaSadna.",
       "spellings_hash": "3751822467657bc9851c2f194ed2640ad0b5da586d291558bcd38579e443ba49",
-      "opening": "HaMifal is Hebrew for a factory, and HaMifal Path is named for one.",
+      "opening": "HaMifal means the factory.",
       "replaces": "A factory.",
       "opening_hash": "1d51e03047ac0a864024cd1a3631101ed7c1099bb7aa19798f9999c61e31ad46"
     },
@@ -6338,7 +6343,7 @@
       "name": "Commanders",
       "text": "The leaders of the people and commanders of the army in the hard-fought campaigns against the many enemies at the beginning of the First Temple period. The street is in Tzahala, where many streets are named after the Judges, from Shamgar son of Anath and Ehud son of Gera to Barak son of Abinoam, and after army commanders, from Jonathan son of Saul and Joab son of Zeruiah to Benaiah son of Jehoiada.",
       "spellings_hash": "7144863a528cec46533378caac0b35f3b1bc2590712bbdfa8b422ec91e4abf15",
-      "opening": "HaMatzbi'im Street remembers the commanders, which is what HaMatzbi'im means. They were the leaders of the people and commanders of the army in the hard-fought campaigns against the many enemies at the beginning of the First Temple period.",
+      "opening": "HaMatzbi'im means the commanders, the leaders of the people and commanders of the army in the hard-fought campaigns against the many enemies at the beginning of the First Temple period.",
       "replaces": "The leaders of the people and commanders of the army in the hard-fought campaigns against the many enemies at the beginning of the First Temple period.",
       "opening_hash": "10e15480ae47a1364315008a3b7b1e1b3b198e6a5415791f4919a710d646b0eb"
     },
@@ -6371,7 +6376,7 @@
       "name": "Revolt",
       "text": "Named in honor of the struggle against British Mandate rule in the Land of Israel, led by the Irgun under Menachem Begin. The Revolt is also the title of Begin's book. For part of this period, the Irgun, together with the main organization, the Haganah, and with Lehi, operated in the country as the Hebrew Resistance Movement (Tnuat HaMeri HaIvri). Both mered and meri mean an uprising against the government. The street borders the Manshiyeh neighborhood, which was part of Arab Jaffa and was liberated by Irgun and Haganah forces in the War of Independence.",
       "spellings_hash": "b011e4bc10dab07fe1d46118b549987487600d6b91b277b36504945f4d6242dd",
-      "opening": "HaMered means the revolt, and HaMered Street is named for the revolt against British rule.",
+      "opening": "HaMered means the revolt.",
       "replaces": "",
       "opening_hash": "bee47867c0745206c45127cb2e000189dd9f967ee3461920eab0934e6631f4a9"
     },
@@ -6382,7 +6387,7 @@
       "name": "Cure",
       "text": "A treatment that cures a person of illness. The street got its name because it was near the Donolo Hospital. Nearby are Menuha and Margoa Streets.",
       "spellings_hash": "b16cb1af6d3f10e221453a49cb9a134570d4777e578bdcddfb865bf62e4f2397",
-      "opening": "HaMarpe Street, whose name means the cure, is named for a treatment that cures a person of illness.",
+      "opening": "HaMarpe means the cure, a treatment that cures a person of illness.",
       "replaces": "A treatment that cures a person of illness.",
       "opening_hash": "3f5df578f62e6d4685cc15c10476a4cb7a6cff478c89d9840bbee5485cc63d53"
     },
@@ -6467,8 +6472,9 @@
       "name": "Volunteer",
       "text": "In honor of those who volunteered of their own accord for the British Army in World War II, some of them in the Jewish Brigade. A volunteer (mitnadev) is someone who takes on a task or service without pay. Nearby are streets honoring other forces that many in the Yishuv joined: HaNoter, Hel Mishmar and HISH.",
       "spellings_hash": "b2297dbe7078921a0ca7a9275a6a8dffc5c5a6c10e6d26119012a12a4b6dee19",
-      "opening": "As you walk HaMitnadev Street, meaning the volunteer, you're on a street named for volunteers.",
-      "replaces": ""
+      "opening": "HaMitnadev means the volunteer.",
+      "replaces": "",
+      "opening_hash": "978e635e9868d846899df3158efcb45872d5bee96cbc90458b43f2a0dda8a847"
     },
     {
       "letter": "ה",
@@ -6477,7 +6483,7 @@
       "name": "The Prophets",
       "text": "People through whose mouths the divine speaks, both when they foretell what is going to happen and, above all, when they preach morality. Moses is considered the greatest of the prophets. In Tel Aviv, several streets are dedicated to the literary prophets, those whose words are preserved in books of their own: Isaiah, Jeremiah, Ezekiel and the Twelve Minor Prophets. All of them are in the west of the city near the Yarkon (except Jonah). The Bible also tells of false prophets.",
       "spellings_hash": "e30201dc2ebafd23cc7b096b149635e432ad6f4e49fb797b1ffec8d95caa4b09",
-      "opening": "HaNevi'im means the prophets, and HaNevi'im Boulevard is named for them.",
+      "opening": "HaNevi'im means the prophets.",
       "replaces": "",
       "opening_hash": "50d9c2910d09223282e08799ef947669897a8a576a06f9ba668ce26a2fd10af4"
     },
@@ -6510,7 +6516,7 @@
       "name": "HaNoter",
       "text": "Guard. The name given to Jewish recruits who served under the auspices of the British Mandate police and as part of the armed forces of the Hebrew Yishuv. In effect, it was a legal arm of the Haganah in the years 1936–1947.",
       "spellings_hash": "ffaf271c5c9ad330ee6c76e4e47b73461c389688a57f569d268d0a2910815c4c",
-      "opening": "HaNoter Street is named for the guard, which is what HaNoter means in Hebrew.",
+      "opening": "HaNoter means the guard.",
       "replaces": "",
       "opening_hash": "fa79ef2482470f2f2873320731d64b67888fa94cf7147b4192cefe3809b1b043"
     },
@@ -6540,7 +6546,7 @@
       "name": "Buds",
       "text": "Buds are the small swellings on a plant's stems or a tree's branches that herald the first appearance of its flowers, as it is written: \"The buds appear in the land\" (Song of Songs 2).",
       "spellings_hash": "0f2cfac065a065790d23fbb2d65a5b81f5bb617b60600f9ec9315431ffad5586",
-      "opening": "HaNitzanim Street, whose name means the buds, is named for the small swellings that herald a plant's first flowers.",
+      "opening": "HaNitzanim means the buds.",
       "replaces": "",
       "opening_hash": "1412af391ea4778b0b5318e36dd09ff2cabdbe6d1c40654b704f093619be507d"
     },
@@ -6559,7 +6565,7 @@
       "name": "Narcissus",
       "text": "The narcissus is a perennial wild flower that grows from a bulb, and also the ornamental flower developed from it. It is called \"king of the marsh\" because it has a golden, crown-like corona and because its main habitat is heavy soils. Its name comes from Greek mythology: a youth who rejected the love of a nymph was punished by falling in love with his own reflection in the water, and he could not tear himself away from it until he fell into the stream and drowned.",
       "spellings_hash": "771a9c13807954727a67eb23aa4a50059d64a8fa0ca008abc17437943a42c12d",
-      "opening": "HaNarkis means the narcissus, and HaNarkis Street is named for this flower.",
+      "opening": "HaNarkis means the narcissus.",
       "replaces": "",
       "opening_hash": "17d007389340efab6be42e9f57da8f17dcf54824f427bdb909431cdd5463f9f1"
     },
@@ -6614,7 +6620,7 @@
       "name": "Workshop",
       "text": "A workshop. Nearby are other streets on the theme of work: HaAmal (Labor), HaPatish (The Hammer), HaManor (The Loom Beam) and others.",
       "spellings_hash": "79b6e844d21de4a46ad9bd06f2d5ca96c016cc5037685c75826fe33ca0fbecc9",
-      "opening": "HaSadna means the workshop, and that's what HaSadna Street is named for.",
+      "opening": "HaSadna means the workshop.",
       "replaces": "A workshop.",
       "opening_hash": "eb27ad5748390945d8672791564ce8c1385304ecb17f0cb415fd85b399e0de9a"
     },
@@ -6655,7 +6661,7 @@
       "name": "The Burning Bush",
       "text": "The tree or shrub that astonished Moses as he was tending Jethro's flock, because \"the bush burned with fire, and the bush was not consumed\" (Exodus 3): it burned, but the fire did not use it up. The Arabs call the desert senna, a low shrub, *sana*, but that is not the only possible identification. Some suggest the Christ's thorn jujube, the sidr, which is considered sacred in certain regions; the acacia (because of its blazing yellow flowers) or the acacia strap flower with its red blossoms; or the desert hyacinth, whose flowers glow bright yellow. There is also a doubtful identification with the holy bramble, since that plant thrives near sources of water.",
       "spellings_hash": "61683ca2f85f0557cea577bc6606820cb94156b6d0e04f8b364ab4c3d917b49d",
-      "opening": "HaSne Street is named for the burning bush, which is what HaSne means.",
+      "opening": "HaSne means the burning bush.",
       "replaces": "",
       "opening_hash": "47cd344bfb1c4f754c9e9f160b97d40b30a4022e09eed63f8aa58904ee60569c"
     },
@@ -6710,7 +6716,7 @@
       "name": "Anchor",
       "text": "A device that digs into the sand deep beneath the sea, holding a ship in place and keeping the waves from sweeping it away. Nearby are the Port of Jaffa and other streets whose names relate to seafaring: HaMifras (the sail), HaMalachim (the sailors), HaSefina (the ship) and others.",
       "spellings_hash": "c5fd81c75358600a07186b7bab9dfbfc325103ac8563d54060d72f093201e6e0",
-      "opening": "HaOgen means the anchor, and this street is named for it.",
+      "opening": "HaOgen means the anchor.",
       "replaces": "",
       "opening_hash": "2f1a614034f5229b0e4c68441cbb522e889e30b676aabc2232983a31e3015b3d"
     },
@@ -6732,7 +6738,7 @@
       "name": "Second Aliyah",
       "text": "The name of the wave of immigration to the Land of Israel in 1903–1914. It brought the Zionist-socialist pioneers from Eastern Europe. Among those who came with this aliyah were Ben-Gurion, Ben-Zvi and Eshkol; the writers Azar, Brenner, Barash and S. Ben-Zion; thinkers and artists such as A.D. Gordon, Shlomo Zemach, Orlov and Agadati; and activists in a range of fields, such as Avigur, Hoofien, Bograshov and Bloch. They founded institutions and movements, and for many years they led the Zionist movement and the State.",
       "spellings_hash": "affab79d3bea1642d3c6625f6f4968f52c0ab23fa5e60eddca6d0edbce39595b",
-      "opening": "Retzif HaAliya HaShniya means the Second Aliyah Promenade, named for the Second Aliyah.",
+      "opening": "Retzif HaAliya HaShniya means the Second Aliyah Promenade.",
       "replaces": "",
       "opening_hash": "6826765e29a412f61a5b00134a3b06845bd7919905c3b4bdfcaf44cdf1078646"
     },
@@ -6784,7 +6790,7 @@
       "name": "Hammer",
       "text": "A tool made of an iron head and a handle, used by carpenters and workshop laborers. Nearby are other streets named after tools or machine parts.",
       "spellings_hash": "a5461e360d908ccc761b224271926b6143e1adc8fb080fadbef9e7bfedb188e9",
-      "opening": "HaPatish means the hammer, and HaPatish Street is named for it.",
+      "opening": "HaPatish means the hammer.",
       "replaces": "",
       "opening_hash": "523970fd1fe40e74f70013a1489cd78909020c0c4346d0f9d19581039602ec2e"
     },
@@ -6839,7 +6845,7 @@
       "name": "Poppies",
       "text": "One of the flower names chosen for the border refugees' neighborhood because of their red color, as a reminder of those who fell in the War of Independence. The poppy is a common wildflower known mainly for its vivid red, though it also comes in purple, yellow and white. The cultivated species is called Papaver somniferum in Latin, meaning the sleep-bringing poppy, because its many seeds yield opium and its derivatives: the sedative morphine, the drugs codeine and papaverine, and others. Some people find it hard to tell apart from other red flowers.",
       "spellings_hash": "ee24f4db329c6412d26cc5479ad55247d376b1a6d543ac54ac914890d2b515a3",
-      "opening": "HaPragim means the poppies, and HaPragim Street is named for these red wildflowers.",
+      "opening": "HaPragim means the poppies.",
       "replaces": "",
       "opening_hash": "1ec746e52cae6fdac0af31f765e113e7613eaeb0daa2370ca22f8f9426914ed7"
     },
@@ -6850,7 +6856,7 @@
       "name": "Citrus Grove",
       "text": "In memory of the first private Jewish citrus grove: near the site of this street, a few kilometers from Jaffa and right next to the Arab village of Summeil, David Dov Pelman and his wife Sarah Ita built their home and planted this grove back in the days of the First Aliyah. The widow and her children went on living in the isolated house and tending the grove. In time the Arab village came to lie on Tel Aviv's eastern edge (today the corner of Arlosoroff and Ibn Gabirol Streets), and City Hall now stands where the grove once was. (Pardes is a general term for plantations of citrus trees, one of the main crops in the Land of Israel since the First Aliyah, chiefly in the Shephelah and the coastal plain.)",
       "spellings_hash": "55f5edd2f28dc4e1fec14109149a0e603666fd9906d719c5c64aa13c48b2e885",
-      "opening": "HaPardes means the citrus grove, and HaPardes Street is named for one.",
+      "opening": "HaPardes means the citrus grove.",
       "replaces": "",
       "opening_hash": "35aa624dc192fd562c204b2592851e58cfce7d1aa366107bfa8813682ed21e69"
     },
@@ -6861,7 +6867,7 @@
       "name": "The Jewish Partisan",
       "text": "Young Jews who escaped from the ghettos and fought the Nazis in Jewish or mixed units in Russia, Poland, Yugoslavia, Slovakia and elsewhere.",
       "spellings_hash": "6d256074b45c58b26e2b4acd6b716d8ff8ef656a123ae0c4fce413c78a4b24e7",
-      "opening": "HaPartisan HaYehudi Street, whose name means the Jewish partisan, is named for the Jewish partisans.",
+      "opening": "HaPartisan HaYehudi means the Jewish partisan.",
       "replaces": "",
       "opening_hash": "c14288f61b5ab16fbd033bbd632064d9c6f23c7aebf6e448ff61a7a74c0bc789"
     },
@@ -6938,7 +6944,7 @@
       "name": "Carnation",
       "text": "A wild and cultivated plant with a delicate flower, mostly in shades of pink and red, and a pleasant fragrance. Several species are used to produce essential oil.",
       "spellings_hash": "ee9f6915809f987ec93af3fa97330199a9541767b5ead22f17e8340a1f26a87c",
-      "opening": "HaZiporen means the carnation, and HaZiporen Street is named for this flower.",
+      "opening": "HaZiporen means the carnation.",
       "replaces": "",
       "opening_hash": "c19a89d9b5a410480ba0453c916aa0a4e3ed972374cb2838f4456ce5e4807bf4"
     },
@@ -6949,7 +6955,7 @@
       "name": "Caper",
       "text": "One of the most common plants in the Land of Israel, the caper is a wild shrub that survives even in desert conditions. The flowers of the thorny caper species are edible: they are picked before they open and pickled in oil or vinegar.",
       "spellings_hash": "2f9c3ce79bef828ed2569bb1ea5516b3a57cc54a5110d86b4c4ad7504bf016e3",
-      "opening": "HaTzalaf Street is named for the caper, and HaTzalaf means the caper in Hebrew.",
+      "opening": "HaTzalaf means the caper.",
       "replaces": "",
       "opening_hash": "2359f4582a241c8cff7058633195f1a97a809f96f8be4a33a31b53f629b864ec"
     },
@@ -6960,7 +6966,7 @@
       "name": "Paratroopers",
       "text": "A corps of the IDF. The model on which it was founded was a corps whose men parachuted to their objectives in wartime, or behind enemy lines for intelligence missions and other tasks. In World War II, paratroopers from the Land of Israel became famous, among them Hannah Szenes and Haviva Reik. The IDF's first impressive combat parachute drop was at the Mitla Pass during Operation Kadesh, and it was meant to trap the Egyptian army from the rear as well. Today the elite units undergo parachute training, in addition to the regular Paratroopers Brigade and the reserve units.",
       "spellings_hash": "bbf71e0470a9bd79e23afb5a7bf66310fa6baea698208846511016f0e7706b65",
-      "opening": "HaTzanchanim means the paratroopers, and this street is named for them, a corps of the IDF.",
+      "opening": "HaTzanchanim means the paratroopers, a corps of the IDF.",
       "replaces": "A corps of the IDF.",
       "opening_hash": "a6414fdb21bce7bef309f755fd3d1065b13c4443aa660f242998f214fa90528f"
     },
@@ -6993,7 +6999,7 @@
       "name": "Captain",
       "text": "The ship's captain, the commander of the vessel during a voyage; \"captain\" in foreign languages. Nearby are the old Jaffa Port and streets with names related to the sea and the ships that sail it.",
       "spellings_hash": "42e31fb2f834dda62fb5a40262320227982ebda1af4370e47d47bbf8a49c1440",
-      "opening": "HaKabarnit means the captain, and HaKabarnit Street is named for the captain of a ship.",
+      "opening": "HaKabarnit means the captain.",
       "replaces": "",
       "opening_hash": "0273f66dcdf6e9e4124b890997e843387393c58c494bd1501a3eb9d2f25a4bbd"
     },
@@ -7015,7 +7021,7 @@
       "name": "Castor Bean",
       "text": "A fairly tall wild plant that sows itself in an unusual way: its fruit bursts open and flings its seeds far away. It is known for its medicinal value, since its seeds contain castor oil, but also as a poisonous plant, since it contains a dangerous alkaloid. Today the oil extracted from it is used in the chemical industry. There are other streets named after plants nearby, but the kikayon is linked to Jaffa, as Tarshish Street is, because it appears in the Bible in a dramatic context: its sudden appearance, the relief from the sun's rays that the prophet Jonah found in it, and its withering became proverbial: \"You had pity on the kikayon, for which you did not labor, nor did you make it grow, which came up in a night and perished in a night; and should I not have pity on Nineveh, that great city, in which there are more than twelve myriads [120,000] of people [...] and much cattle?\" (Jonah 4).",
       "spellings_hash": "024686a3ee362ff6b5beba3d9c2c350f1fe060c8a35341b092cff8f486596706",
-      "opening": "HaKikayon means the castor bean, and HaKikayon Street is named for this plant.",
+      "opening": "HaKikayon means the castor bean.",
       "replaces": "",
       "opening_hash": "b00ed21151401e11a42cacadec9e77fb960eac666a3377e31e9b539c09624024"
     },
@@ -7070,7 +7076,7 @@
       "name": "Horn",
       "text": "A horn is a protrusion on the heads of some animals, mainly bovids. For thousands of years, people have worked horns into vessels for holding gunpowder and for drinking beer, and into an instrument that is blown in battle and on Rosh Hashanah. The word therefore has meanings in both the military field and music, where it also names a brass wind instrument. Nearby are streets with names from both fields. The Hebrew word keren also has meanings related to light (keren means a ray, as in the rays of the sun) and to economics (keren means a fund, as in a savings fund).",
       "spellings_hash": "aa424fb7697b1949d2f70a94f11473a4f7d5a9b35a8f548ec7b365624129e747",
-      "opening": "HaKeren means the horn, and this street is named for it.",
+      "opening": "HaKeren means the horn.",
       "replaces": "",
       "opening_hash": "7a4235a15625aeedb3eb57b87a89503b7ba05a979515cb5b33b70cdf3d63766e"
     },
@@ -7081,7 +7087,7 @@
       "name": "Rainbow",
       "text": "The rainbow: the refraction of the sun's rays as they pass through raindrops, forming a semicircle of seven bands in different colors. It is first mentioned in the Bible, in the story of the Flood: \"the bow shall be seen in the cloud: and I will remember my covenant...\" (Genesis 9). From this first meaning, the Hebrew word keshet took on further uses: part of a circle's circumference (an arc); an ancient weapon of this shape, made of wood or horn, with a string drawn taut to shoot arrows (a bow); and the bow used to play the violin and all the group of instruments named after it, the bowed instruments. The street, too, has this shape.",
       "spellings_hash": "7b8482466e492cf0aeafd7961c977ddd066f14fa1f5c55922027b055e5bfb1d5",
-      "opening": "HaKeshet means the rainbow, and HaKeshet Street is named for it.",
+      "opening": "HaKeshet means the rainbow.",
       "replaces": "",
       "opening_hash": "1f77b2ea88f714cacdee443d9c658c387a0ea40d5b8d26bd796bbab7f6810946"
     },
@@ -7092,7 +7098,7 @@
       "name": "Mount Nebo",
       "text": "A summit of a ridge east of the Dead Sea and the Jericho Valley, from which Moses looked out over the Land of Israel before his death, since he was not permitted to enter it: \"Go up into this mountain of Abarim, unto Mount Nebo, which is in the land of Moab, that is over against Jericho, and behold the land of Canaan, which I give unto the children of Israel for a possession; and die in the mount whither thou goest up [...] For thou shalt see the land before thee, but thou shalt not go thither\" (Deuteronomy 32).",
       "spellings_hash": "e16a733688103033d99c718165c0f67504ba4461d01eb276356efa7f75112e45",
-      "opening": "Har Nevo Street takes its name from Mount Nebo, which is what Har Nevo means in Hebrew.",
+      "opening": "Har Nevo means Mount Nebo.",
       "replaces": "",
       "opening_hash": "c552ae91d5ae6fc19ae026e8dcee37c2dcd358e0c3e1847495e2be1b70e88324"
     },
@@ -7155,7 +7161,7 @@
       "name": "The Rabbi of Bacharach",
       "text": "A story by Heinrich Heine about the life of the Jews in the town of Bacharach, Germany, in the Middle Ages. Heine began writing the story in 1822 and never finished it; the unfinished story has been translated into Hebrew several times since 1886 (by Ya'avetz, published in HaMelitz).",
       "spellings_hash": "7a08a36deba3fda9966678e54097f6af818937004ebb22b3fa4cc6cb8b97ead4",
-      "opening": "HaRav MiBachrach means the Rabbi of Bacharach, and this street is named for the story of that name.",
+      "opening": "HaRav MiBachrach means the Rabbi of Bacharach.",
       "replaces": "",
       "opening_hash": "a915da4cd8eb5f5563a29e522674f7764c91985a8d94afb29d69780990ca519f"
     },
@@ -7221,7 +7227,7 @@
       "name": "The Rebbe of Karlin",
       "text": "Rabbi Aaron Perlov (1746–1772), son of Jacob, known as \"the Great\" to distinguish him from Rabbi Shlomo Gottlieb (murdered in 1782), who bore the same title. Rabbi Aaron was a disciple of Dov Ber, the Maggid of Mezeritch, and spread Hasidism in Lithuania. He founded a long dynasty. (Rabbi Shlomo was his disciple and founded a dynasty in the same town.)",
       "spellings_hash": "2999016ac2bd1dcc798b97092c6eab9154af8627997812aeeba315b48be8cf26",
-      "opening": "HaRav MiKarlin Street means the Rebbe of Karlin, and it remembers the Hasidic rabbi known by that title.",
+      "opening": "HaRav MiKarlin means the Rebbe of Karlin.",
       "replaces": "",
       "opening_hash": "46a5978a624bc2476edc1828666abaae224aff356a2a95d59973d364aa18f143"
     },
@@ -7276,7 +7282,7 @@
       "name": "White Broom",
       "text": "A large wild shrub whose leaves are few or needle-like. Its species grow in the Arava, the Negev and the Judean Desert, but also on the coastal plain. The Bible mentions it in at least one place as a plant that gives shade: fleeing from Jezebel, the prophet Elijah sat down under a broom tree (1 Kings 19).",
       "spellings_hash": "43e87f9841bace864bc2cd89942e07f363ea2eba717b595eb3a87326e88d1561",
-      "opening": "HaRotem means the white broom, a large wild shrub whose leaves are few or needle-like, and HaRotem Street is named for it.",
+      "opening": "HaRotem means the white broom, a large wild shrub whose leaves are few or needle-like.",
       "replaces": "A large wild shrub whose leaves are few or needle-like.",
       "opening_hash": "17b3d8db260d70beae1e44b13b838e84b3d2da2934d3c579101024e5b7e82aeb"
     },
@@ -7309,7 +7315,7 @@
       "name": "Pomegranate",
       "text": "A small tree whose large red fruits are bursting with juice. It is one of the Seven Species with which the Land of Israel was blessed, and its name is woven into the names of many places, ancient and new, among them Ein Rimmon (Joshua 15), Geba Rimmon (Zechariah 14), and in our own day Beit Rimon (a kibbutz in the Lower Galilee), Kfar Ruman (in western Samaria) and Rimonim (in eastern Samaria), and even neighborhoods such as Gat Rimon (near Petah Tikva). It is customary to invoke it in blessings, wishing for good things as abundant as its many juicy seeds.",
       "spellings_hash": "06facf84b1427a9fa5f6a5e6b3b076239f2848dec712a2f7194747e245532dbf",
-      "opening": "HaRimon means the pomegranate, and this street is named for it, a small tree whose large red fruits are bursting with juice.",
+      "opening": "HaRimon means the pomegranate, a small tree whose large red fruits are bursting with juice.",
       "replaces": "A small tree whose large red fruits are bursting with juice.",
       "opening_hash": "5202447514841520c6eb9733c3a3e1953521464055c85aeb10daf66e7b6b574a"
     },
@@ -7342,7 +7348,7 @@
       "name": "Railway",
       "text": "The railway is a means of transportation and transport that began to develop in England in the 19th century. The first railway in the Land of Israel ran on the line from Jerusalem to Jaffa, starting in 1892. In the 1930s this street was paved along the tracks, and the second station was built on it (the first was in Jaffa).\n\nHaRekhesh is a symbolic, allusive name: it refers to the underground operations to buy weapons. With these weapons, forces of the Hebrew Yishuv fought off Arab attacks during the British Mandate, and fought the Arabs and the British on the eve of the War of Independence and during it.",
       "spellings_hash": "33043e2d1ed067f38ea166dc4c50c63c8eb942461561bd778e091bc9b5ebe789",
-      "opening": "HaRakevet Street is named for the railway, which is what HaRakevet means in Hebrew.",
+      "opening": "HaRakevet means the railway.",
       "replaces": "",
       "opening_hash": "15e405a2c2503c913e46574176e44f43a9b32b1420e2458cb8aaa25cb774a7dd"
     },
@@ -7435,7 +7441,7 @@
       "name": "HaShomer",
       "text": "A secret organization that set out to take the guarding of the moshavot, the Jewish farming colonies, out of Arab hands in order to end the dependence on them. It was founded in 1909 by members of the Second Aliyah, among them Manya and Israel Shochat, Yitzhak Ben Zvi and Alexander Zaid. It was preceded by the watchmen's organization Bar Giora. HaShomer's slogan came from the title of a poem by Yaakov Cahan (1881-1960): \"In blood and fire Judea fell, in blood and fire Judea shall rise.\" HaShomer's members founded Kfar Giladi, fought against the members of NILI, joined the Joseph Trumpeldor Labor Battalion, and more. When the Haganah was established, all of HaShomer's members joined it, but some of them continued separate underground activity.",
       "spellings_hash": "a038a58dd3458eb1f67353cc81be1be0e7cc043a44b754ab85efde929af18e45",
-      "opening": "HaShomer means the watchman, and HaShomer Street is named for the organization of that name.",
+      "opening": "HaShomer means the watchman.",
       "replaces": "",
       "opening_hash": "339c59206b68cd7690c88955815c58a6d6eee4563f18cbb8a5d92f5a3f52f20c"
     },
@@ -7457,7 +7463,7 @@
       "name": "Judge Nofech",
       "text": "The first Jewish judge to serve in Tel Aviv on behalf of the Mandate government. Yitzhak Nofech was born in Belarus, studied in Russia and Turkey, and qualified in law. He immigrated to the Land of Israel in 1919 and served as a magistrate in Jaffa. In 1923 he became a judge in Tel Aviv. He later served as legal adviser to the Tel Aviv Municipality.",
       "spellings_hash": "1c0b40f6e42b308449f5844b2d78351a4f56d371253df1685f12db3530074b27",
-      "opening": "HaShofet Nofech Street, meaning Judge Nofech, is named for Yitzhak Nofech.",
+      "opening": "HaShofet Nofech means Judge Nofech.",
       "replaces": "",
       "opening_hash": "c3df655370a7d9a62f3be846f7a9725c4060e557cc11b3e052819bf211965d3b"
     },
@@ -7479,7 +7485,7 @@
       "name": "Shofar",
       "text": "A military and ritual wind instrument made from the horn of a ram (in remembrance of the Binding of Isaac) or of an ibex. Its sound was heard at the Revelation at Mount Sinai, and in ancient times it was used to sound the alarm, to assemble the army, and also to proclaim a festival. \"Shall a shofar be blown in a city, and the people not tremble?\" asks the prophet (Amos 3). In the Bible, Rosh Hashanah is called Yom Teruah (the Day of Sounding the Shofar), because its central commandment is blowing the shofar. The shofar is blown during the Selichot days of penitence to stir people to repentance, on Rosh Hashanah in the synagogue before and during the Musaf prayer, and at the close of the Ne'ilah prayer at the end of Yom Kippur.",
       "spellings_hash": "62e8cbddfb39f6f723a6541e2afa1f71179a2b4a1c41f2265e3be441744c6120",
-      "opening": "HaShofar means the shofar, and HaShofar Street is named for it.",
+      "opening": "HaShofar means the shofar.",
       "replaces": "",
       "opening_hash": "9c171652bca49699c87f53bdc6bc5bd9d6f68283d33f20f03d3331591e257d49"
     },
@@ -7490,7 +7496,7 @@
       "name": "HaShuk",
       "text": "A market: stalls and shops on a street or in a covered alley where all kinds of goods are sold at relatively low prices. Spice shops did indeed fill this street and the nearby streets with their aromas, but some of them have since changed their character.",
       "spellings_hash": "bb68d74c1485ba363dc4ab5a8b90fc4647d316f7a9b6e024d18a86907a8fbf1c",
-      "opening": "HaShuk means the market, and HaShuk Street and HaShuk Alley are named for it.",
+      "opening": "HaShuk means the market.",
       "replaces": "",
       "opening_hash": "99710a8bee5e422775cedfba9fa72757859c4aab39a3d78554909218094917c1"
     },
@@ -7501,7 +7507,7 @@
       "name": "HaShoshanim",
       "text": "The lily is a perennial bulb plant that blooms all over the world in a wide range of species and varieties. The best known are the Madonna lily, the only species that grows wild in the Land of Israel, where it blooms on Mount Carmel and in the Upper Galilee, and the tiger lily, which is common in China and Japan. The rose (vered) is often confused with the lily (shoshan, or shoshana). What people usually grow in their gardens are roses, which have thorns and strongly fragrant flowers, not lilies.",
       "spellings_hash": "5cf1ceef22ba01ae919ad42d4673b3d5b7359966cdf43e40d800383eed016429",
-      "opening": "HaShoshanim Boulevard means the lilies, and it's named for the flower.",
+      "opening": "HaShoshanim means the lilies.",
       "replaces": "",
       "opening_hash": "c2739c0ad9885399dd0acba062c01ded052d4b0ea0ac65b6e0dd1f9193f55db1"
     },
@@ -7512,7 +7518,7 @@
       "name": "Gull",
       "text": "The gull is a fairly large seabird: the little gull is 27 cm long, and the sea gull 73 cm. Its color ranges from white to gray; the head may be brown, the back black, and the bill red or yellow. It lives along the shores of lakes and seas and in harbors. Nearby are other streets whose names are connected to the sea.",
       "spellings_hash": "66e05ac015058d5f632d8b7077fd6a6837a384625d83ff8e481081a868d013e3",
-      "opening": "HaShachaf Street is named for the gull, since HaShachaf means the gull in Hebrew.",
+      "opening": "HaShachaf means the gull.",
       "replaces": "",
       "opening_hash": "26df938bbe85834f0ac496f0460d223d07774e1f3245b7133ced0b82ec09045f"
     },
@@ -7523,7 +7529,7 @@
       "name": "Actors",
       "text": "In memory of two Jewish actors, Shimon Dzigan (1905–1980) and Israel Shumacher (1908–1961), who excelled at Yiddish humor and satire on the stage. They performed in Poland, and after World War II they immigrated to the Land of Israel and acted on its stages.",
       "spellings_hash": "1450bffe2956b413acea4305d054dcf3908542e62af3762a3e48b9e41d86577c",
-      "opening": "HaSachkanim means the actors, and this street is named for two Jewish actors, Shimon Dzigan and Israel Shumacher.",
+      "opening": "HaSachkanim means the actors.",
       "replaces": "",
       "opening_hash": "2d05633c019e7cd3f749ca8cd6546aa1f0b5b21d6334f4e3f7e5c4fa6db8b326"
     },
@@ -7545,7 +7551,7 @@
       "name": "Ear of Grain",
       "text": "The grain-bearing cluster at the top of the stalk of various cereal plants, among them wheat, barley, spelt, oats and rye.",
       "spellings_hash": "7329d06987b148f63426f679b94748be6e4598cec9ab797e009c45f75fc5b503",
-      "opening": "HaShibolet Street takes its name from a Hebrew word. HaShibolet means the ear of grain, the grain-bearing cluster at the top of the stalk of various cereal plants, among them wheat, barley, spelt, oats and rye.",
+      "opening": "HaShibolet means the ear of grain, the grain-bearing cluster at the top of the stalk of various cereal plants, among them wheat, barley, spelt, oats and rye.",
       "replaces": "The grain-bearing cluster at the top of the stalk of various cereal plants, among them wheat, barley, spelt, oats and rye.",
       "opening_hash": "0a2abbe66580ba44e681b4a2736c485b724ccad28bc8b65f1256dfd65cb00fef"
     },
@@ -7641,8 +7647,9 @@
       "name": "The Three",
       "text": "In memory of three Haganah commanders in Tel Aviv, Yehezkel Ben David, Shura Osherovitz and Yisrael Shchori, who hit a mine on July 20, 1948, near the Arab village of Jimzu while marking out the line of outposts for the defense of Ben Shemen.",
       "spellings_hash": "63ff47f170746d4829138652d8615f3605c398265440e0087a5fba8d54570c05",
-      "opening": "As you walk HaShlosha Street, Hebrew for the three, you're on a street named for three Haganah commanders in Tel Aviv.",
-      "replaces": ""
+      "opening": "HaShlosha means the three. It is in memory of three Haganah commanders in Tel Aviv,",
+      "replaces": "In memory of three Haganah commanders in Tel Aviv,",
+      "opening_hash": "b787c03a0a9d0f1a1b1fa43cc79aaa94517d83bba24b2abacf8acca9c7c81a34"
     },
     {
       "letter": "ה",
@@ -7673,7 +7680,7 @@
       "name": "Barley",
       "text": "Barley is one of the five species of grain; the others are wheat, rye, spelt and oats. It is also one of the Seven Species with which the Land of Israel was blessed. Humans may have grown barley even before they came to know wheat.",
       "spellings_hash": "db541a7dae41b73b0987e3fd570ad4d53c7e57d03795d6f3f77dcfc292f1c352",
-      "opening": "HaSeora Street is named for barley, which is what HaSeora means.",
+      "opening": "HaSeora means barley.",
       "replaces": "",
       "opening_hash": "18ac6457efbdfb2220aef4824df0b9119c6ec1a4f59cf32fa931a1b936ee118d"
     },
@@ -7684,7 +7691,7 @@
       "name": "Shephelah",
       "text": "A region of hills in the Land of Israel, lying between the coastal plain that stretches south of the Sharon region, the Judean Mountains to the east and the Samarian Mountains to the north; to its south lies the Negev. In Talmudic times its northern part was called the Lod Shephelah, and its southern part the Judean Shephelah. The name was given to a street near the old Central Bus Station, along with the names of the country's various other regions.",
       "spellings_hash": "3ccf1aeb449764527c7ad2a46c9dbbe6dbd67eb02609cc120491017680753b3e",
-      "opening": "HaShfela Street is named for the Shephelah, a region of hills in the Land of Israel.",
+      "opening": "HaShfela Street is named for the Shephelah, a region of hills in the Land of Israel,",
       "replaces": "A region of hills in the Land of Israel,",
       "opening_hash": "9e4ae03b7166791906cbaab73c0d2df106107e0ada52a0c019a88aa6d83040f6"
     },
@@ -7695,7 +7702,7 @@
       "name": "Sycamore Fig",
       "text": "A large evergreen tree related to the fig, and one of the trees and flowers of the Land of Israel. Its fruit (in Arabic: jummayz) is used as animal feed, and its wood is used for building. The street was named to commemorate the ancient trees of this species that were part of the landscape of Tel Aviv's sands. Only a few of them have survived, in Gan Yaakov near the Culture Palace and on King George Street.",
       "spellings_hash": "03bde413173823285038b8cd6cf7ad8169e1cbb0da5f46a107451af1977f4af8",
-      "opening": "HaShikma means the sycamore fig, and HaShikma Street is named for this tree.",
+      "opening": "HaShikma means the sycamore fig.",
       "replaces": "",
       "opening_hash": "e64839add57d3645d2c88207e9a5c175bb11937db604519f3ecdefed68d4484d"
     },
@@ -7706,7 +7713,7 @@
       "name": "Baton",
       "text": "A short stick held by the conductor so that the members of the orchestra or choir can follow his directions. Nearby are streets whose names come from the world of music and theater.",
       "spellings_hash": "028219899982b29676016c779e6a226bf3c2046fa5781026240ead9495ef2e7e",
-      "opening": "HaSharvit means the baton, and HaSharvit Street is named for it.",
+      "opening": "HaSharvit means the baton.",
       "replaces": "",
       "opening_hash": "367070fe994ff9915ac62400829193d351195ab4b889e43bb92e929aa369084d"
     },
@@ -7794,7 +7801,7 @@
       "name": "Date Palm",
       "text": "One of the species of palm, bearing at its top, 20 meters or more above the ground, clusters of the sweet fruit of the same name, the date. In desert regions it is one of the main sources of food. The trunk also serves as a source of food, yielding sugar and wine. The lulav, a frond that has not yet opened, is one of the Four Species over which a blessing is recited on Sukkot, together with the etrog, the myrtle and the willow. The Bible mentions it in this context, calling the lulav \"branches of palm trees\" (Leviticus 23). According to one view, this fruit is one of the Seven Species with which the Land of Israel was blessed, since the \"honey\" mentioned in that context is none other than the sugar that makes up most of the fruit's fleshy pulp; others hold that it refers to the carob.",
       "spellings_hash": "50052adb7abe213ad64b1e6ddd852c7588d0ed393e73ef7242fd885694bd6bc6",
-      "opening": "HaTamar means the date palm, and HaTamar Street is named for this tree.",
+      "opening": "HaTamar means the date palm.",
       "replaces": "",
       "opening_hash": "722da7d43b5e8557a2cc01c941043280caf622c9de0e31b13bc19977f75e882b"
     },
@@ -7816,7 +7823,7 @@
       "name": "Momentum",
       "text": "Momentum: what the application of force gives to the inanimate and the living, to ourselves, and even to a burst of creativity and to thought. HaMeretz Street is nearby.",
       "spellings_hash": "9f667eaa1681a73950da0850aaf5fc6d5699be18c28731af068333c69483d658",
-      "opening": "HaTnufa Street is named for momentum, which is what HaTnufa means in Hebrew.",
+      "opening": "HaTnufa means momentum.",
       "replaces": "",
       "opening_hash": "72a4e3772727721bb7741b1e5dca109e829bb4b6bf1da47b5a8d49c2da785aec"
     },
@@ -7846,7 +7853,7 @@
       "name": "Exhibition",
       "text": "The street leads to the site where the Levant Fair exhibition opened in 1934 under the emblem of the Flying Camel. Countries of Europe and the East displayed their products there. The exhibition grounds later moved to Rokach Boulevard.",
       "spellings_hash": "1d581d071da22a95e4ee8a525d6e0d2715fb784e3c023383bd8fb9c7c4b142a6",
-      "opening": "HaTa'arucha Street, whose name means the exhibition, is named for the Levant Fair.",
+      "opening": "HaTa'arucha means the exhibition.",
       "replaces": "",
       "opening_hash": "4b22d945fda68713188a7316f61ff6458068d1f5774f7910d3d32fa1ef3ea4a1"
     },
@@ -7890,7 +7897,7 @@
       "name": "The Ninety-Three",
       "text": "One of the streets commemorating the ghetto fighters and the victims of the Holocaust. Ninety-three Jewish girls and women who, according to the story, chose to take their own lives rather than fall into the hands of Nazi soldiers in the Warsaw Ghetto in Poland, or perhaps in the Krakow Ghetto. Historical research has found no evidence for any such episode. Some researchers tend to assume that the rumor was shaped by accounts of rape and suicide from long before the 20th century, but it is known that there were also cases of suicide during the Holocaust, and there may also have been acts of rape, despite the Nazi racial laws that prohibited it.",
       "spellings_hash": "c242780c53d4076759a515079b67bed1287ca782533e76dfe316b345df9a1aac",
-      "opening": "HaTishim VeShalosh means the Ninety-Three, and HaTishim VeShalosh Street is named for them.",
+      "opening": "HaTishim VeShalosh means the Ninety-Three.",
       "replaces": "",
       "opening_hash": "a3c3a34060652a5641494a8aedeb0484a1ec61d76bbbf7a941a052bd00c3c5e6"
     },
@@ -8189,8 +8196,9 @@
       "name": "Valencia",
       "text": "An ancient city in Spain on the Mediterranean coast (in the east of the country), and hence the name of a variety of orange grown there, which is also grown in abundance in the orange groves of the Land of Israel.",
       "spellings_hash": "bfaf0c7bb9f94c3be63b29afab87ec5657c7a6ff66ec62bdf411ecd391c8faf6",
-      "opening": "Valencia Street is named for Valencia.",
-      "replaces": ""
+      "opening": "Valencia Street is named for an ancient city in Spain on the Mediterranean coast (in the east of the country),",
+      "replaces": "An ancient city in Spain on the Mediterranean coast (in the east of the country),",
+      "opening_hash": "09d7017ee9e70ace862a02e43f60a41ca040291f59970bff2a30cca41cae685a"
     },
     {
       "letter": "ו",
@@ -8243,7 +8251,7 @@
       "name": "Rose",
       "text": "One of the most popular ornamental flowers, thanks to its hardiness, its strong fragrance and its fresh appearance even after several days. People have cultivated this plant for thousands of years: it is mentioned in the writings of the historian Herodotus and in the poems of Sappho. Different species have flowers of different shapes and colors. Some species are climbers. A common mistake is to confuse roses (vered), most of which have thorns, with lilies (shoshanim).",
       "spellings_hash": "68fb26de90cf8ff1eee626e3383756af100c0317b2af900b4a823f8b8297285a",
-      "opening": "Vered means the rose in Hebrew, and Vered Street is named for it.",
+      "opening": "Vered means the rose.",
       "replaces": "",
       "opening_hash": "428d3c19b5683dd8ad55a8802e12a8658b98392461b449ee5d941ad09946c236"
     },
@@ -8287,7 +8295,7 @@
       "name": "Vatik",
       "text": "Long-standing; someone who has been in a place of residence or work for a long time. In the Land of Israel the word serves as a kind of label that distinguishes someone who has only just immigrated to the country, an oleh (immigrant), from someone who has lived here for many years, a vatik. (Someone born in the country is called a tzabar, or sabra.)",
       "spellings_hash": "5601a8e0f3664232a7b582b5096a26242e306d0a24d51a9cf50b3db9eabfcee1",
-      "opening": "Vatik Street is named for a Hebrew word meaning long-standing, someone who has been in a place of residence or work for a long time.",
+      "opening": "Vatik means long-standing; someone who has been in a place of residence or work for a long time.",
       "replaces": "Long-standing; someone who has been in a place of residence or work for a long time.",
       "opening_hash": "c1d9fd7a065a9e5e7a8bcf6399b8b366d2f3114de6966ddf93dd4b2dda1b2d11"
     },
@@ -8320,7 +8328,7 @@
       "name": "Zeved",
       "text": "A synonym for a gift or present; not far away is Doron Street (doron also means \"gift\"). The word appears in the Bible: \"a good gift\" (Genesis 30), as Leah rejoices over her sixth son, Zevulun.",
       "spellings_hash": "099852ecc90d86255941fdf25ff134315e71c14363d7745f9eccb515bf6648f0",
-      "opening": "Zeved Street takes its name from a Hebrew word, zeved, a synonym for a gift or present.",
+      "opening": "Zeved Street takes its name from a synonym for a gift or present;",
       "replaces": "A synonym for a gift or present;",
       "opening_hash": "412cf9ff4de0ae742e23ae3780636f2aae359eb6976b83271515aa45e4d9120c"
     },
@@ -8419,8 +8427,9 @@
       "name": "Alexander Zaid",
       "text": "One of the founders of Bar-Giora and HaShomer, and a model for his generation and for generations to come. Born in Siberia, he immigrated to the Land of Israel with the first pioneers of the Second Aliyah in 1904 and worked as a guard in the moshavot. He was one of the founders of Bar-Giora (1907), HaShomer (1909) and Kfar Giladi (1916). Eliezer Smoli, whom he brought to the Galilee to work as a teacher, immortalized him in his book Anshei Bereshit (\"People of the Beginning\"). In 1926 he settled as a guard for the Jewish National Fund on the lands of Sheikh Abreik, not far from Tivon, and the information he provided led to the uncovering of ancient Beit She'arim. He was murdered by Arabs in 1938. Near the spot where he fell, overlooking the Jezreel Valley to the east, a monument was erected in his memory, sculpted by David Polus: a guard on the back of his mare.",
       "spellings_hash": "756c8acbc5b6fe73be258699cec8666e7b4e7a600798decb69656f65f958f452",
-      "opening": "Alexander Zaid Street is named for Alexander Zaid.",
-      "replaces": ""
+      "opening": "Alexander Zaid Street is named for one of the founders of Bar-Giora and HaShomer, and a model for his generation and for generations to come.",
+      "replaces": "One of the founders of Bar-Giora and HaShomer, and a model for his generation and for generations to come.",
+      "opening_hash": "9f511a39c4e8c8f84a489fbaa93ce708fa136cc1b4e3b77b108737f837c20291"
     },
     {
       "letter": "ז",
@@ -8462,7 +8471,7 @@
       "name": "Zichron Kedoshim",
       "text": "A solemn pledge never to let go of the memory of the six million who were murdered in the Holocaust. Many streets in Tel Aviv commemorate communities that were wiped out in the Holocaust, and there are also streets named Kedoshei HaShoah (Holocaust Martyrs), HaPartizan HaYehudi (the Jewish Partisan) and others.",
       "spellings_hash": "ecf2b96300187af35b3de3c1a58be44cba562ae7efc18a8bed69c8425904488a",
-      "opening": "Zichron Kedoshim means the memory of the martyrs, and this street is named for the six million murdered in the Holocaust.",
+      "opening": "Zichron Kedoshim means the memory of the martyrs.",
       "replaces": "",
       "opening_hash": "8db3ab350a8c6d8c4d9399062fc554f24c89a52c59369224633c2e060cd1e2ec"
     },
@@ -8604,8 +8613,9 @@
       "name": "Zerach",
       "text": "One of the twins whom Tamar bore to Judah son of Jacob, and the brother of Perez, who was the great-great-grandfather of Nachshon son of Aminadav, himself the great-great-grandfather of Jesse, the father of King David. The sons of Zerach were Zimri, Ethan, Heman, Calcol and Dara (1 Chronicles 2). One of the streets in the HaTikva neighborhood that were given names in place of the arbitrary letters that had designated them until the mid-1950s.",
       "spellings_hash": "a3b34a8a4ae5fc3287bceaeb5a168c328f2eb7e137ec349c21350617f119f045",
-      "opening": "Zerach Street is named for Zerach, one of the twins whom Tamar bore to Judah son of Jacob, and the brother of Perez.",
-      "replaces": ""
+      "opening": "Zerach Street is named for one of the twins whom Tamar bore to Judah son of Jacob, and the brother of Perez,",
+      "replaces": "One of the twins whom Tamar bore to Judah son of Jacob, and the brother of Perez,",
+      "opening_hash": "9ca0d2de2318304a46d842b683f232ea6df52e26b03c198d12d6653d3e2e931a"
     },
     {
       "letter": "ז",
@@ -9007,7 +9017,7 @@
       "name": "Daisy",
       "text": "A wildflower that blooms early: as early as Marcheshvan (November) it can be seen in fields and in low scrubland. Its petals are white, with a pink underside, and at their center is a yellow half-sphere. It resembles the chamomile, which blooms from spring to summer, as well as a variety of white chrysanthemum. Some people have confused it with the light-blue pimpernel.",
       "spellings_hash": "b55ed40520e36f2bbee49648fc7a678e54b42a5af96b1234c5eec2c5f0cfed5c",
-      "opening": "Chinanit means the daisy, and Chinanit Street is named for this flower.",
+      "opening": "Chinanit means the daisy.",
       "replaces": "",
       "opening_hash": "e7b3f33e387095ee9a67171b34478dc5c2b3220216a40a3974f570800e5d840d"
     },
@@ -9062,7 +9072,7 @@
       "name": "Chachmei Atuna",
       "text": "The great philosophers, playwrights and poets who were active in this important cultural center of Greece, mainly from the 5th century BCE onward. While in Jerusalem the great teachers of human morality, the prophets, arose, in Athens they concerned themselves with being and nothingness, with knowledge, and with questions of aesthetics. The phrase \"Elders of Athens\" appears in the Gemara in one of the stories about Rabbi Joshua ben Hananiah, who was challenged to prove that he was wiser than they were; the story contains no philosophical struggle, only clever wordplay met with clever wordplay in return.",
       "spellings_hash": "a14bdebf27e20df1437525bd2e921505eb4f7fcfcbb74484c40371496ef1d4d2",
-      "opening": "Chachmei Atuna means the elders of Athens, and the street is named for them.",
+      "opening": "Chachmei Atuna means the elders of Athens.",
       "replaces": "",
       "opening_hash": "a22984f69644bef098c48c423e2b9a54cf78531e9208bd321489476c469189df"
     },
@@ -9224,7 +9234,7 @@
       "name": "Righteous Among the Nations",
       "text": "Non-Jews who acted to protect Jews in their distress, or who fought to grant them rights. The term fits, for example, Emile Zola. The street was named in 1959, and it seems that the testimony heard at the Eichmann trial and afterward led to an emphasis on the term \"Righteous Among the Nations of the World\" (Hasidei Umot HaOlam) and to a second street being given that name.",
       "spellings_hash": "e4b314484cf12d8e486cd48cc4531d90268f2975c3bbffaa442b703db9822ea4",
-      "opening": "Chasidei HaUmot means the Righteous Among the Nations, and this street is named for them.",
+      "opening": "Chasidei HaUmot means the Righteous Among the Nations.",
       "replaces": "",
       "opening_hash": "28179a474432f98c9143f6af76e2541728e204a0f93cb7c6a600cd9469a0403a"
     },
@@ -9784,8 +9794,8 @@
       "name": "Yehuda HaYamit",
       "text": "\"Maritime Judea\" – an inscription on a coin issued by the Roman Empire to mark its ships' victory over the fleet of the Kingdom of Judea at the end of the Second Temple period (70 CE). In a fierce battle in the waters off Jaffa, the ships of the Kingdom of Judea were sunk, and the Romans, who saw this as a tremendous victory, issued this coin. Josephus relates that the sea cast up 4,200 bodies of drowned Jewish fighters; in addition, the Romans killed everyone who managed to swim to shore (Antiquities of the Jews 3:9). This street was formerly named after Faisal, King of Iraq, the brother of Abdullah I, King of Jordan.",
       "spellings_hash": "0320fd84a4923448ba1d94e81ee6ab191305ffbe7b5c76768c1b59f2c6e3b2de",
-      "opening": "Yehuda HaYamit Street, meaning maritime Judea, is named for an inscription on a coin.",
-      "replaces": "",
+      "opening": "Yehuda HaYamit Street, \"Maritime Judea,\" is named for",
+      "replaces": "\"Maritime Judea\" – ",
       "opening_hash": "9c5d65ac063c5d305c8a211c50bef5713ffd512f3ea8f1ee4fba0764070f2ac4"
     },
     {
@@ -10966,7 +10976,10 @@
       "input_hash": "edf00b491c7e35c86686bbb168394f4c1280a37227b8809612818030ec05adaa",
       "name": "Leah Goldberg",
       "text": "Named after Dr. Leah Goldberg (1911-1970), poet, writer and scholar. She was born in Prussia (today Poland), wandered with her parents to Russia, and settled in Lithuania in 1918. She completed a doctorate in Semitic linguistics in 1933. She immigrated to the Land of Israel in 1935 and lived in Tel Aviv. She was one of the poets of the Shlonsky circle, together with Alterman and Shlonsky. She wrote poems, including poems for children, novels (And This Is the Light, 1946), children's stories (Wonders and Marvels; My Friend from Arnon Street, named after the street where she lived), and songs, among them \"Song of the Port,\" written when the port was built in Tel Aviv and set to music by Rivka Levinson: \"Ships sail off to faraway places,/ a thousand hands unload and build...\" and the song \"Tel Aviv,\" set to music by Argov: \"Back then it still had a smell of the sea,/ of seashells, and orange peels and a heat wave before summer...\" She also adapted folktales and literary works (The Absent-Minded Man from Kfar Azar, by Marshak), translated (There Are No Butterflies Here, children's poems from the Theresienstadt ghetto; Yertle the Turtle, by Dr. Seuss), was one of the editors at the Sifriat Poalim publishing house (1944-1951), and from 1952 was a lecturer in general literature at the Hebrew University. She wrote essays on children's literature (Between a Children's Writer and His Readers), and in her research she championed the poet Avraham Ben-Yitzhak (Sonne).",
-      "spellings_hash": "dbca18af40ae2fb3bf48734b8e4f65d2b5c5f95e39b849c6b914db20cad94dde"
+      "spellings_hash": "dbca18af40ae2fb3bf48734b8e4f65d2b5c5f95e39b849c6b914db20cad94dde",
+      "opening": "Leah Goldberg Street is named after the poet, writer and scholar Dr. Leah Goldberg (1911-1970).",
+      "replaces": "Named after Dr. Leah Goldberg (1911-1970), poet, writer and scholar.",
+      "opening_hash": "9dfdb40b3e941888bc67c74ecde5f818c9c54e6493198d9a0bfacea276dee02c"
     },
     {
       "letter": "ל",
@@ -11345,8 +11358,8 @@
       "name": "H. Leivick",
       "text": "The pen name of Levi Halpern (1888-1962), a Jewish poet and playwright who wrote in Yiddish; he chose this name to set himself apart from another Jewish writer, M. L. Halpern. Born in Belarus, he was active in the Bund and was arrested in 1906. He escaped from his place of exile in Siberia and immigrated to the United States in 1913. He was already writing during his years of imprisonment and exile. Among other works, he wrote the play The Birth Pangs of the Messiah (1908); the play Der Golem (1921), whose focus is not the Maharal's creation but the brute force of the Communist revolution (it was staged at Habima); the poetry collection I Was Not in Treblinka (1945); and a dramatic poem about the",
       "spellings_hash": "ffb0ff404a7b3120c116c45d8582519fe75284223090d7395a6e3486fec9a671",
-      "opening": "H. Leivick, a Jewish poet and playwright who wrote in Yiddish, is the namesake of Leivick Street.",
-      "replaces": "",
+      "opening": "Leivick Street is named for H. Leivick, the pen name of Levi Halpern (1888-1962), a Jewish poet and playwright who wrote in Yiddish;",
+      "replaces": "The pen name of Levi Halpern (1888-1962), a Jewish poet and playwright who wrote in Yiddish;",
       "opening_hash": "56f5395f4bb2342b82cb1f2bdf9418d7898398beb2b7764d00cf2ece7d686be0"
     },
     {
@@ -11685,7 +11698,7 @@
       "name": "Mivchar",
       "text": "A word meaning the best, the finest thing, as in \"and his choicest officers are drowned in the Red Sea\" (Exodus 15); but also a selection from which one can choose, and so, by extension, a collection from which the best is chosen. It was also the name of one of King David's mighty warriors. The street in the Hatikva neighborhood was given this name to replace an arbitrary letter that had identified it before.",
       "spellings_hash": "92ca874eb4ae01f48a2234eb0de070449bacb71672192552e4912c75e0be3d59",
-      "opening": "Mivchar Street takes its name from a Hebrew word, and the text explains its meanings.",
+      "opening": "This is Mivchar Street.",
       "replaces": "",
       "opening_hash": "6539114535f5c6f7dfcb1cd8cb3523852cf24e348b2e2161734499d56a7dcd07"
     },
@@ -11729,7 +11742,7 @@
       "name": "Mevaser",
       "text": "One who is the first to announce that salvation, or rescue, is near for an individual or a group in distress; sometimes also another name for the Messiah, who is to bring the redemption. In the Bible: \"How beautiful upon the mountains are the feet of the herald who proclaims peace, who brings good tidings, who proclaims salvation\" (Isaiah 52). Nearby, to the northwest, is Moshia Street; and to the southwest, Tishbi Street: he too is one who will bring the tidings of salvation.",
       "spellings_hash": "a2062914902df6b4c7a80e3b3ac1b76365eea2d287392fba25fd798355721059",
-      "opening": "Mevaser Street is named for the herald, which is what Mevaser means in Hebrew.",
+      "opening": "Mevaser means the herald.",
       "replaces": "",
       "opening_hash": "870d6618d55a09b4bd36ddd0ddf0d2e96f175037747dd619c2bb28236eb7cf75"
     },
@@ -12031,7 +12044,7 @@
       "name": "Ghetto Fighters",
       "text": "A collective name for groups of Jews who were concentrated in crowded neighborhoods ahead of their deportation to the extermination camps during World War II, and who rose up against the Nazis. At first, many believed that the transports of Jews were indeed intended for \"resettlement\" somewhere in the East, but reports about the death camps gradually accumulated. The deliberations that preceded the uprisings were agonizing, because it was clear that there was no hope of defeating the mighty German army, and that Nazi reprisals were to be expected. It is precisely against this background that the acts of heroism by destitute, starving Jews stand out as among the most astonishing phenomena of the Holocaust period.",
       "spellings_hash": "2b291dde6efb3f88f8b21eddec298b033f04f61230af4021674ee2d1c1c0fe76",
-      "opening": "Mordei HaGetaot Street means the ghetto fighters, and it's named for them.",
+      "opening": "Mordei HaGetaot means the ghetto fighters.",
       "replaces": "",
       "opening_hash": "80444fb0de863f8dfc6b435444b5da2cf5eea583a174bcc70d5b04a8abc6004c"
     },
@@ -12042,7 +12055,7 @@
       "name": "Guide for the Perplexed",
       "text": "The philosophical work of Maimonides, in which he set out his view of the common ground between Jewish law (\"the wisdom of the Torah\") and the philosophy founded by Aristotle. The book stirred up controversy among Jews in the Middle Ages, and some even demanded that all of its author's writings be burned. The book seems to have been written so that it would be understood only by those who had studied the Written and Oral Torah, as well as the science of their day, and had reached the limits of knowledge, and therefore the beginning of perplexity. The book was written in Arabic and translated into Hebrew by a member of the second generation of the Ibn Tibbon family, with the author's approval; again by Judah Al-Harizi; and in our own time by Rabbi Yosef Kafih, an Israel Prize laureate, and again by Professor Michael Schwarz.",
       "spellings_hash": "7a7ea6985fa6d54104594cd3c92ccc6cc3a9f958a583096debab1dcd8c2da49c",
-      "opening": "Moreh Nevochim Street is named for the Guide for the Perplexed, the philosophical work of Maimonides.",
+      "opening": "Moreh Nevochim Street is named for the Guide for the Perplexed, the philosophical work of Maimonides,",
       "replaces": "The philosophical work of Maimonides,",
       "opening_hash": "343154d714919c6f6bd325d37f4c5349da450860ce1b24917103e274d613d99b"
     },
@@ -12130,7 +12143,7 @@
       "name": "Mazal Dagim",
       "text": "Pisces, one of the signs of the zodiac. It reaches the middle of the sky in the month of Adar (February–March). It lies between Andromeda and Cetus (the Whale). Its element is water. Its ruling planet is Jupiter, and also Neptune. A person born in this month is supposed to be marked by emotion and spirituality, and their motto is \"I believe.\"",
       "spellings_hash": "342ec54fb32509595123df01e2745d14da3eaab1c33b1efd23b52fe0fbb0aeed",
-      "opening": "Mazal Dagim is Hebrew for Pisces, and this street is named for it, one of the signs of the zodiac.",
+      "opening": "Mazal Dagim is Hebrew for Pisces, one of the signs of the zodiac.",
       "replaces": "Pisces, one of the signs of the zodiac.",
       "opening_hash": "45897c7554fa09a55a62d7978c371948b5c8ae61c88143a276a0f1650db29a92"
     },
@@ -12325,8 +12338,9 @@
       "name": "Zalman Maisel",
       "text": "One of the founders of the Mizrachi movement in the Land of Israel (today part of the National Religious Party) and one of those who laid the foundations of religious education in Tel Aviv-Yafo. He was born in Jerusalem, studied at a yeshiva and moved to Jaffa in 1904. He worked in commerce, was one of the founders of Kupat Am Bank and Mizrahi Bank, and was active in public life. He was one of the founders of the Tachkemoni religious school. After World War I he was one of the founders of Mizrachi in the Land of Israel and one of those who laid the foundations of the Talpiot girls' high school.",
       "spellings_hash": "8e61933b36afefa7337b79a762642c3757cab0a6d536b375d59dfd4c5775cc99",
-      "opening": "Zalman Maisel Street is named for Zalman Maisel, one of the founders of the Mizrachi movement in the Land of Israel.",
-      "replaces": ""
+      "opening": "Zalman Maisel Street is named for one of the founders of the Mizrachi movement in the Land of Israel (today part of the National Religious Party) and one of those who laid the foundations of religious education in Tel Aviv-Yafo.",
+      "replaces": "One of the founders of the Mizrachi movement in the Land of Israel (today part of the National Religious Party) and one of those who laid the foundations of religious education in Tel Aviv-Yafo.",
+      "opening_hash": "8a1237a768a18e5bbe153d7b9b2bb1b350d471310863bb17c13e834309ed7940"
     },
     {
       "letter": "מ",
@@ -12988,7 +13002,7 @@
       "name": "Pimpernel",
       "text": "An annual wildflower, light blue or deep blue, with a red center and yellow stamens. It blooms in every month of the year. Some people have confused the pimpernel with the white daisy, which has a yellow center.",
       "spellings_hash": "679736e9d81ed41701976249c3c9359a58264ea09da9a758ef976f669afb0c46",
-      "opening": "HaMarganit Street, HaMarganit means the pimpernel, is named for an annual wildflower, light blue or deep blue, with a red center and yellow stamens.",
+      "opening": "HaMarganit means the pimpernel, an annual wildflower, light blue or deep blue, with a red center and yellow stamens.",
       "replaces": "An annual wildflower, light blue or deep blue, with a red center and yellow stamens.",
       "opening_hash": "d8deba525032176d2014c4691803ef76deb81343e0b5865f6989cae65c077da4"
     },
@@ -13152,8 +13166,9 @@
       "name": "Moshe Chelouche",
       "text": "Named after Moshe Chelouche (1891–1968), a member of the Tel Aviv City Council and a son of one of the families that built the city. He grew up in Neve Tzedek, in the home of his father, Yosef Eliyahu Chelouche. At the age of twenty he was active in running the family's building-supply store. In 1928 he was elected to the City Council, and after Meir Dizengoff's death in 1936, the council members chose him as mayor; however, the Mandate authorities refused to approve his appointment, and he served in the post for only one day. That very same year he helped Bronisław Huberman found the Palestine Symphony Orchestra, which later became the Philharmonic Orchestra. Over the course of his life he held many public positions; among other things, he founded the Palestine–Poland Chamber of Commerce and the Palestine–France Friendship Association, was one of the founders of the Degel Zion sports club, served on the board of Maccabi, chaired the board of the Tel Aviv Museum, and was Bulgaria's consul general in the country (until 1940).",
       "spellings_hash": "fc2b5a285496c982e2e32666f0cb6070199c43564576e49c3d60ea85c5546acb",
-      "opening": "Moshe Chelouche Street is named for Moshe Chelouche.",
-      "replaces": ""
+      "opening": "Moshe Chelouche Street is named after Moshe Chelouche (1891–1968), a member of the Tel Aviv City Council and a son of one of the families that built the city.",
+      "replaces": "Named after Moshe Chelouche (1891–1968), a member of the Tel Aviv City Council and a son of one of the families that built the city.",
+      "opening_hash": "23f7f756f2d1e2301dbf4610d27f113959ecd116bff1848c3d03d527d9761fdd"
     },
     {
       "letter": "מ",
@@ -13442,7 +13457,7 @@
       "name": "Besor Stream",
       "text": "A seasonal stream that flows through the northern Negev and empties into the Mediterranean Sea south of Gaza. It begins in the Negev Highlands near Sde Boker and flows northwest, collecting water from other streams that descend from the Judean Mountains and the Negev Highlands. Its name comes from the Bible: \"So David went, he and the six hundred men who were with him, and came to the brook Besor\" (1 Samuel 30).",
       "spellings_hash": "b29f0d226141b7f56611379f1161930e8ee46fe755d2d75ac2062d47efa3c653",
-      "opening": "Nahal HaBsor means the Besor Stream, and the street is named for it.",
+      "opening": "Nahal HaBsor means the Besor Stream.",
       "replaces": "",
       "opening_hash": "c00f6d35a84823c5806840cffb95bf55a4625a5fdd8e17603bb16bd099619b4c"
     },
@@ -13618,8 +13633,9 @@
       "name": "Nili",
       "text": "An acronym for Netzah Yisrael Lo Yeshaker (\"The Eternal One of Israel will not lie\"), the organization that operated in the Land of Israel during World War I and gathered intelligence for the British army. In the face of the Turkish government's harsh decrees, the group's members – natives of the colonies in Samaria and Judea – chose to help Britain conquer the country. The organization was led by Aaron Aaronsohn, Sarah Aaronsohn, Avshalom Feinberg and Yosef Lishanski. Feinberg was killed in a clash with Bedouins near Rafah on his way to Egypt, where the British were encamped. The Turks arrested Sarah Aaronsohn and tortured her, and fearing that she would be violated or that she would not withstand the torture, she shot herself with a Turkish officer's pistol. Other members were caught, among them Lishanski, who escaped from custody and sought refuge among members of HaShomer; they debated whether to turn him in or kill him, and in the end they wounded him. He fled, was caught, and the Turks hanged him in Damascus together with Na'aman Belkind, also a Nili member. The moshav Givat Nili, not far from Zichron Ya'akov, founded in 1953 by immigrants from Iraq, Tunisia and Turkey, is named after the organization. (The community of Nili near Modi'in was founded in 1981 by a core group of settlers established by Idit and Yehiam Padan.)",
       "spellings_hash": "fe1c968c372946e9888b2809d0596b4716c8441dde9f9a1aa823f2cb32e647e1",
-      "opening": "Nili Street is named for Nili, an acronym for Netzah Yisrael Lo Yeshaker, \"The Eternal One of Israel will not lie.\"",
-      "replaces": "An acronym for Netzah Yisrael Lo Yeshaker (\"The Eternal One of Israel will not lie\"),"
+      "opening": "Nili Street is named for Nili, an acronym for Netzah Yisrael Lo Yeshaker (\"The Eternal One of Israel will not lie\"),",
+      "replaces": "An acronym for Netzah Yisrael Lo Yeshaker (\"The Eternal One of Israel will not lie\"),",
+      "opening_hash": "0df7844a6f2dcdc5281a0926dfa3b422679bcdf3461518cdeb4db4d02eae72a7"
     },
     {
       "letter": "נ",
@@ -13650,8 +13666,9 @@
       "name": "Nitzana",
       "text": "A ruined city from the Byzantine period, and today a site near the border between the Negev and Sinai, on the road to Egypt, whose name is ancient and which also has a place in the history of the State of Israel. The water at the site made settlement possible in ancient times. The Turks built a town here on the eve of World War I and laid a railway line to it from Beersheba. During the Mandate period it served as a border town. In the War of Independence, Nitzana, or Auja al-Hafir as it was called in Arabic, was captured; under the Armistice Agreements it was included in the demilitarized zone, and officers from Israel, Egypt and the UN met here for talks until the Sinai Campaign.",
       "spellings_hash": "d8b1cc52a2fed9eb59be8a46e6ae7a3f60220a5bbe1f14cbbd7ece12c8ae7d95",
-      "opening": "Nitzana Street is named for Nitzana, a ruined city from the Byzantine period.",
-      "replaces": "A ruined city from the Byzantine period,"
+      "opening": "Nitzana Street is named for a ruined city from the Byzantine period,",
+      "replaces": "A ruined city from the Byzantine period,",
+      "opening_hash": "639bd5373ce176c3be4ab24c7191909eec448a1809e7688feb3e45187fbb41fe"
     },
     {
       "letter": "נ",
@@ -13715,7 +13732,7 @@
       "name": "Tel Aviv Port",
       "text": "It was established in 1936, when the Arabs shut down Jaffa Port with the outbreak of the \"Arab Revolt,\" also known as the Disturbances of 1936–1939. The idea of building it arose in Tel Aviv's early years, and especially from the 1920s onward. In the months before the establishment of the State, the port played a special role as a gateway through which considerable quantities of weapons, supplies and food were brought into the city, and thousands of new immigrants arrived through it: there were days when 25 ships were anchored there at the same time. In 1965 the port ceased operating, with the completion of the port in Ashdod.",
       "spellings_hash": "ba94df741c9f6cb3c97c952a98acf1da04195eb4b74992c137cb321ca00faf16",
-      "opening": "Namal Tel Aviv is Hebrew for Tel Aviv Port, and the street is named for the port itself.",
+      "opening": "Namal Tel Aviv means Tel Aviv Port.",
       "replaces": "",
       "opening_hash": "0a898af6de361351bfe2b28abda9bcb81fa7803c4cc6aed40040210658086e01"
     },
@@ -13871,7 +13888,7 @@
       "name": "Nathan the Wise",
       "text": "A play by Gotthold Ephraim Lessing (1729–1781), the son of a Protestant pastor, who became a poet, writer and thinker and was one of the founders of the German theater. Written in 1779, the play extols tolerance; its hero is a Jew, modeled on Moses Mendelssohn. It was staged at the Habima Theater, as were other plays from Lessing's pen. As early as 1749 he had written a play called The Jews, which denounced the prejudices against them. The street was originally named after the playwright, but confusion between him and Liessin led to the decision to replace the man's name with the name of his work.",
       "spellings_hash": "6bb38d958bcf37048b275816d6fbf1b410d60611e4de6e1c7a5f59983b925bea",
-      "opening": "Natan HaChacham Street is Hebrew for Nathan the Wise, and the street is named for that work.",
+      "opening": "Natan HaChacham means Nathan the Wise.",
       "replaces": "",
       "opening_hash": "c726c66a4192d5e9ada047db73bc54ca051cba1fb03537241e7add6d43dd3e8b"
     },
@@ -13901,7 +13918,7 @@
       "name": "Groundsel",
       "text": "A common wildflower, seen in fields and along roadsides from early winter until summer, often in huge carpets of yellow blossoms. In summer the flower turns into a small white ball of seeds, a \"grandpa's head,\" which the wind carries far and wide. Across most of the country, the species that blooms is spring groundsel; in the Negev and the Arava, it is steppe groundsel, which blooms in spring; and in the sands near the sea grows Jaffa groundsel. Nearby are other streets named after flowers. (This is also the name of a town near Yehud.)",
       "spellings_hash": "922656377826f215dea3a8a2ace84bdd2df45b823e05d3f6389b08fe0b484b2f",
-      "opening": "Savyon Street is named for the groundsel; Savyon is Hebrew for this flower.",
+      "opening": "Savyon means the groundsel.",
       "replaces": "",
       "opening_hash": "423e83a4919c0b2a6825713c425a1d854097e5b1aa38394bb5165ee43aa79e29"
     },
@@ -14382,7 +14399,7 @@
       "name": "Avodat Yisrael",
       "text": "A book by Rabbi Israel ben Shabbetai of Kozienice (1740–1814) containing commentaries on the Torah and sermons on the festivals and the Passover Haggadah. Rabbi Israel was a wonder-worker, and thousands came to him to receive his blessing, among them Catholic Polish nobles. In addition to his major book, he wrote other works, including Maggid Meisharim on Tractate Shabbat and Or Yisrael on the Tikkunei Zohar. (A well-known prayer book that includes all the prayers in a scholarly edition is called Seder Avodat Yisrael.)",
       "spellings_hash": "03fc6eba3fbb28841c7d063ca2cfdb176762843bb5e3586092eec47847afcc3a",
-      "opening": "Avodat Yisrael Street is named for a book by Rabbi Israel ben Shabbetai of Kozienice, who lived from 1740 to 1814.",
+      "opening": "Avodat Yisrael Street is named for a book by Rabbi Israel ben Shabbetai of Kozienice (1740–1814)",
       "replaces": "A book by Rabbi Israel ben Shabbetai of Kozienice (1740–1814)",
       "opening_hash": "cac5c728103e1454c5fa8c683cacd3362eac3824201c7ed35e62c1979464586d"
     },
@@ -14503,8 +14520,9 @@
       "name": "Olei HaGardom",
       "text": "A collective name for those who were put to death before Israel became a state for their work on behalf of the Jewish community in the Land of Israel (the Yishuv) and the independence of the homeland. Among them are also counted Yosef Lishanski and Na'aman Belkind, members of NILI who were hanged by the Turks in Damascus on charges of spying for the British. The name originally referred to Shlomo Ben Yosef, Dov Gruner, Eliyahu Bet Zuri and Eliyahu Hakim, Yechiel Drezner, Mordechai Elkachi and Eliezer Kashani, Avshalom Chaviv, Meir Nakar and Ya'akov Weiss, fighters of the Irgun and Lehi who were sent to the gallows by the British, as well as Meir Feinstein of the Irgun and Moshe Barazani of Lehi, who were sentenced to death and blew themselves up in their death-row cell. All of them are also called the modern-day Harugei Malchut, those executed by the ruling power.",
       "spellings_hash": "a10b5d06a22aafbf06b1305f8950b24a003205fc46ef6109112e52d892d0fd83",
-      "opening": "Olei HaGardom Street is named for the Olei HaGardom.",
-      "replaces": ""
+      "opening": "This is Olei HaGardom Street, Hebrew for those who went up to the gallows.",
+      "replaces": "",
+      "opening_hash": "b745e4f9ba1dd680fc98ec45b037c2ad58671643340e4130583715ec0a3356c3"
     },
     {
       "letter": "ע",
@@ -14705,7 +14723,7 @@
       "name": "Asphodel",
       "text": "A wild perennial plant that produces a large white or pink flower at the end of winter or in spring. One species, the branched asphodel, can grow up to a meter tall.",
       "spellings_hash": "e83c71d639a4d9cbd6881a309a76f2a47e9e85bff2793698cacfb75498b853ca",
-      "opening": "Irit means the asphodel, and Irit Street is named for it.",
+      "opening": "Irit means the asphodel.",
       "replaces": "",
       "opening_hash": "27dc2f28e3a1dd3b290bdb187a4d9b56b3e7a582bcb8fe16bddb6b275ee25170"
     },
@@ -14749,7 +14767,7 @@
       "name": "Youth Aliyah",
       "text": "A rescue enterprise intended to extricate young people from Europe and bring them to the Land of Israel. It began in 1932 with an operation led by Recha Freier to bring unemployed young Jews from Germany to the Land of Israel. When the Nazis came to power in 1933, preparations for immigration were stepped up, and the organization was directed by Henrietta Szold and the Hadassah organization. From 1934, groups of young people arrived, not only from Germany but also from Austria, Czechoslovakia, Poland and Romania. By the outbreak of World War II, some 5,000 young people had been absorbed in the Land of Israel, and during the war about 10,000 more were added, among them the \"Tehran Children,\" who came from Poland via the Soviet Union and Iran. From the end of the war until the establishment of the state, about 15,000 more children and young people arrived, most of them as clandestine immigrants (ma'apilim).",
       "spellings_hash": "6e3c5c801456f06c1bcfe5983ec2ef6c15205a115e564795665a1b749daa07d4",
-      "opening": "Aliyat HaNoar means Youth Aliyah, and this street is named for it.",
+      "opening": "Aliyat HaNoar means Youth Aliyah.",
       "replaces": "",
       "opening_hash": "98c500534e157dc287dbef4a82b6b7ef10ac4545cce467d9f3076ec3c55993af"
     },
@@ -15339,7 +15357,7 @@
       "name": "Peleg",
       "text": "A small stream that drains its water into a larger one, like the stream in the Ezra neighborhood that drains into the Ayalon River near the street.",
       "spellings_hash": "9c702c4818a47581fe15401275f08ad706d4a747e1955a2ae0997733457335d3",
-      "opening": "Peleg Street takes its name from the Hebrew word for a tributary, a small stream that drains its water into a larger one.",
+      "opening": "Peleg Street takes its name from the Hebrew word for a tributary, a small stream that drains its water into a larger one,",
       "replaces": "A small stream that drains its water into a larger one,",
       "opening_hash": "06bbe1dd51f302537e1b05e2e69f03d57783ae3355ffa7dea9b0d33631750cf2"
     },
@@ -15627,7 +15645,7 @@
       "name": "Pirchei Aviv",
       "text": "At this time of year, many wildflowers bloom in the Land of Israel and across the Northern Hemisphere.",
       "spellings_hash": "779aa4ef9f9c77176f07a55d68e82d18f760c14f10fceffd74f1643000812905",
-      "opening": "Pirchei Aviv Street is named for the spring flowers, which is just what its Hebrew name means.",
+      "opening": "Pirchei Aviv means the spring flowers.",
       "replaces": "",
       "opening_hash": "79fc70fb933b3610313a2563965a64cdf38a529b316fd75c005987acb58b6df1"
     },
@@ -16138,7 +16156,7 @@
       "name": "Kedoshei HaShoah",
       "text": "One of the streets commemorating those who perished in the Holocaust. The name was given at the request of the Organization of Former Nazi Prisoners, even though the city had already commemorated Jews who fought, fell and were murdered in the Holocaust, as well as organizations, institutions and even traditions. These include the streets Mordei HaGetaot (the Ghetto Rebels), HaTishim VeShalosh (the Ninety-Three), Anielewicz, Zeitlin, Dubnov, Katzenelson and Schiper, and streets in memory of communities that were wiped out, among them Hachmei Lublin (the Sages of Lublin).",
       "spellings_hash": "a6a2f57cb5bba6b7cd35bf87ce44add064e14ad5ea00307a1648ffc0b90435f8",
-      "opening": "Kedoshei HaShoah means the martyrs of the Holocaust, and Kedoshei HaShoah Street is named for them.",
+      "opening": "Kedoshei HaShoah means the martyrs of the Holocaust.",
       "replaces": "",
       "opening_hash": "4aaa7006868a06b7c1e301a72f869af0875110ad590b5a1a584e310f554fdccf"
     },
@@ -16204,7 +16222,7 @@
       "name": "Kehilat Zaglembie",
       "text": "One of the streets commemorating communities where Jewish culture and Hebrew learning flourished. Zagłębie is an industrialized region in southwestern Poland, with coal mines and steel mills. The Jewish community there, concentrated mainly in the two large cities of Będzin and Sosnowiec, once numbered about 100,000 people. Its Jews were mostly traditional, and just as much Zionist. Most of them perished in the Holocaust, in the gas chambers of Auschwitz and Birkenau, and most of the survivors immigrated to Israel. The Jews of Zagłębie produced IDF and police commanders, writers, academics and economists, government ministers, Knesset members and four Israel Prize laureates.",
       "spellings_hash": "6e92cdbf2afcd56c1b6acab084e9a30b4a9c1a139d8c9501b21440cb7f77e06d",
-      "opening": "Kehilat Zaglembie Street, whose name means the Zagłębie community, remembers the Jews of Zagłębie in Poland.",
+      "opening": "Kehilat Zaglembie means the Zagłębie Community.",
       "replaces": "",
       "opening_hash": "ff0394280bba16646b8fbdfa715a181d99fab26cbdb7bfaf47ca28f72dd686cc"
     },
@@ -16215,7 +16233,7 @@
       "name": "Kehilat Odessa",
       "text": "One of the streets commemorating communities in which Jewish culture and Hebrew enlightenment flourished. This Russian port city on the Black Sea coast was home to the largest of the communities of southern Russia. It developed into a center of Hibbat Zion and of Zionism, and many writers and intellectuals were active there, among them Bialik, Mendele Mocher Sforim and Ahad Ha'am. Many of the pioneers of the early waves of immigration (aliyot) sailed to the Land of Israel from the port of Odessa. The city's Jews played an important role in its commerce, industry and medicine. On the eve of World War II and the Holocaust, there were some 180,000 Jews in the city, most of whom left it before the Nazi occupation.",
       "spellings_hash": "92c8aa05758b1127bf87c86df888329cc9b87aa1fb06211aa75b7218cefa0022",
-      "opening": "Kehilat Odessa Street, which means the Odessa community, is named for the Jewish community of Odessa.",
+      "opening": "Kehilat Odessa means the Odessa Community.",
       "replaces": "",
       "opening_hash": "eb1c968acdbe7763ea0a1484efc26b201af68670386765ed8b6ed08b6b48b43a"
     },
@@ -16248,7 +16266,7 @@
       "name": "Kehilat Bialystok",
       "text": "One of the streets commemorating communities where Jewish culture and the Hebrew Enlightenment flourished. In this city in northeastern Poland, Jews held an important place in the textile industry before the World War and the Holocaust. When the Nazis captured the city in June 1941, pogroms were carried out against the Jews. From 1942, the Nazis sent \"transports\" to the death camps, and the Jews began organizing to escape and defend themselves. But the struggle was hopeless. Only a few of the city's 45,000 Jews survived the Holocaust.",
       "spellings_hash": "7ddfa18ad525b7135168b7b2d2b007f77347610f19d5c7b3f935d192319cc3f0",
-      "opening": "Kehilat Bialystok Street, whose name means the Bialystok community, is named for the Jewish community of Bialystok.",
+      "opening": "Kehilat Bialystok means the Bialystok Community.",
       "replaces": "",
       "opening_hash": "9725bfc345e813a663677a1a1ad996abac11938ef59f9194abb7fbca64c978a6"
     },
@@ -16355,8 +16373,9 @@
       "name": "Kehilat Mexico",
       "text": "Commemorating the philanthropic Jews of Mexico, who donated their money to the rehabilitation of the Hatikva neighborhood. Large-scale Jewish immigration and the formation of a community in Mexico began only in the early 20th century. The Zionist movement unites most of Mexico's Jews around it. Jewish education is highly developed, and the Jewish Sports Center engages in a wide range of cultural activities and is one of the most magnificent Jewish institutions in the Americas.",
       "spellings_hash": "830d18e2ed8a57e40df2f78757c264348cce90ac3bb621accba148ccf9e41458",
-      "opening": "As you walk Kehilat Mexico Street, Hebrew for the Mexico community, you're on a street named for the Jewish community of Mexico.",
-      "replaces": ""
+      "opening": "Kehilat Mexico means the Mexico Community.",
+      "replaces": "",
+      "opening_hash": "6a67be37b71c6e8e3944e393b4d41a076bdf2c68e8bae9f59d20bb6d90bc33fe"
     },
     {
       "letter": "ק",
@@ -16398,7 +16417,7 @@
       "name": "Kehilat Aden",
       "text": "One of the streets commemorating vibrant Jewish communities that no longer exist. This port city on the Arabian Peninsula had a Jewish community in the Middle Ages and under the Ottoman Empire. When it became a British colony, the number of Jews reached its peak; some of them immigrated to the Land of Israel as early as the beginning of the 19th century, long before the \"First Aliyah\" began. When the state was founded, most of Yemen's Jews were flown to Israel via Aden in an operation called On Wings of Eagles.",
       "spellings_hash": "f1ac2ff0ae402e9aeeaff1bd4e02af6b4fd2c75e162164a094fb457df8bda3e1",
-      "opening": "Kehilat Aden Street, which means the Aden Community, is named for the Jewish community of Aden.",
+      "opening": "Kehilat Aden means the Aden Community.",
       "replaces": "",
       "opening_hash": "47ccb63de4d7a67ce8236cc8946df676994a0204fc36455bfecab2f4ae631e91"
     },
@@ -16442,7 +16461,7 @@
       "name": "Kehilat Kiev",
       "text": "One of the streets commemorating communities where Jewish culture and Hebrew learning flourished. Jews settled in this city, the capital of Ukraine, in the 8th century. Various restrictions and expulsions were their lot. In the early 20th century, the blood libel against Menahem Mendel Beilis and his trial, held in the city, caused an uproar around the world. Not far from the city lies the killing ground of Babi Yar, where thousands of the city's Jews were murdered in the Holocaust.",
       "spellings_hash": "7c8ecb2a262981ef21026dcdd9649d02757751a9ece95a3abf22a68b04e022bf",
-      "opening": "Kehilat Kiev Street, meaning the Kiev community, is named for the Jewish community of Kiev.",
+      "opening": "Kehilat Kiev means the Kiev Community.",
       "replaces": "",
       "opening_hash": "29aa1db68f5ed791cd8654087788620daa3d6789734c54fd1f34d10f319349e7"
     },
@@ -17128,7 +17147,10 @@
       "input_hash": "2e83d990a845b9f72147b3e226418d44b57dc6c9e756448394f117eebf002f3f",
       "name": "Reshit Chochma",
       "text": "The title of a book of ethics (musar) by Rabbi Elijah de Vidas (1550–1588), a disciple of Cordovero, who became one of the sages and kabbalists of Safed. The book's title comes from a biblical phrase, \"The beginning of wisdom is the fear of the Lord\" (Psalms 111), and it presents five qualities worth cultivating: awe, love of God, repentance, purification and humility. At its end, the author quotes from a book of aggadic midrashim with a moral purpose, Menorat HaMaor.",
-      "spellings_hash": "cc4bd69c8d58c4d4ebcc7457459992af003ba0f1feaa8d7dba2e15c210b695b8"
+      "spellings_hash": "cc4bd69c8d58c4d4ebcc7457459992af003ba0f1feaa8d7dba2e15c210b695b8",
+      "opening": "Reshit Chochma Street takes its name from the title of a book of ethics (musar) by Rabbi Elijah de Vidas (1550–1588), a disciple of Cordovero, who became one of the sages and kabbalists of Safed.",
+      "replaces": "The title of a book of ethics (musar) by Rabbi Elijah de Vidas (1550–1588), a disciple of Cordovero, who became one of the sages and kabbalists of Safed.",
+      "opening_hash": "fabdbe4075b447726ded56e5843dbce50a3c280ec78edbd03a3b0e60b3efc68b"
     },
     {
       "letter": "ר",
@@ -17247,7 +17269,7 @@
       "name": "Rabbi Yochanan",
       "text": "The greatest of the Land of Israel's amoraim in the second generation, regarded as the one who shaped the Jerusalem Talmud; the sages of Babylonia, too, saw him as the supreme authority. He founded a great yeshiva in Tiberias and headed it for 80 years. It was said that he had the power to raise the dead. His great disciple, Rabbi Shimon ben Lakish, or Resh Lakish, had been a highway robber in his youth; Rabbi Yochanan brought him to the yeshiva and gave him his sister in marriage, and over the years he became a colleague-disciple, that is, almost his equal. At the end of their lives they quarreled. (Dozens of sages bore this name, among them a sage from the city of Jaffa who is mentioned once in the Midrash.)",
       "spellings_hash": "6c7ade4bed8ed34097274f5559f2d4fa705ce2b64fc65bb6eff11e3139eda237",
-      "opening": "Rabbi Yochanan, the greatest of the Land of Israel's amoraim in the second generation, is the namesake of Rabbi Yochanan Street.",
+      "opening": "Rabbi Yochanan Street is named for the greatest of the Land of Israel's amoraim in the second generation,",
       "replaces": "The greatest of the Land of Israel's amoraim in the second generation,",
       "opening_hash": "094c053e3f07705fb5d06c45b4c6dad2f0fa328319ae5a213b663fe23eba4f7b"
     },
@@ -18221,7 +18243,7 @@
       "name": "Shivat HaShikmim",
       "text": "The sycamore fig is an evergreen tree of the genus Ficus, which also includes the common fig. Many sycamore figs once grew north of Jaffa, and they were put to a variety of uses. As Tel Aviv was built, little remained of them except those seven sycamores in the middle of a street called HaCarmel, in a section that later became King George Street, and the street named after them was laid out not far away. Today only six of them are left.",
       "spellings_hash": "005e6aef5cd3de3eed1b9083aaf4987e261aaf7543c5b92ebfcd99fdcb53ee7d",
-      "opening": "Shivat HaShikmim means the seven sycamores, and the street remembers a group of sycamore fig trees that once stood nearby.",
+      "opening": "Shivat HaShikmim means the seven sycamores.",
       "replaces": "",
       "opening_hash": "186a244d9a29af15a7f839aef9a13ede8dd7d944d682627ce050d5b94b339930"
     },
@@ -18556,7 +18578,7 @@
       "name": "Shibolim",
       "text": "The fruit-bearing structure of certain plants: a stalk topped by a cluster of seeds, as in cereal grains such as wheat and barley. Nearby are Dagan, Kama and Gadish Streets.",
       "spellings_hash": "9ad32eb525e5b06f29177dfe208bac3fb40f5438d9cfe02e7ffb9c46a99bc505",
-      "opening": "Shibolim Street is named for ears of grain, which is what shibolim means in Hebrew.",
+      "opening": "Shibolim means ears of grain.",
       "replaces": "",
       "opening_hash": "89e007fe1a2e63860ea7b67f075ddbf1dbf6c5ab9bda38a6dce6b2545af1b1d1"
     },
@@ -18743,7 +18765,7 @@
       "name": "Shloshet HaChitzim",
       "text": "One of the streets whose names are connected with the rebirth of Israel and the War of Independence. The Three Arrows were the emblem of the Southern Front, which fought the Egyptian invader. The Egyptian forces besieged and destroyed settlements, among them Revivim, Negba and Yad Mordechai, and advanced almost as far as Ashdod, where the IDF stopped them near the bridge that commemorates the event, the Ad Halom Bridge. It is also the title of Shlomo Tanai's book about the fighting on the Southern Front in the War of Independence.",
       "spellings_hash": "4f9b414918487f1277237ead19f1270870da94d24dc99ad82ddcda2b3c7739b5",
-      "opening": "Shloshet HaChitzim Street remembers the Three Arrows, which is what Shloshet HaChitzim means.",
+      "opening": "Shloshet HaChitzim means the Three Arrows.",
       "replaces": "",
       "opening_hash": "50643bc76ba3a82f99ae5c517b26cc6eec8af59912d3e17cdf17e07002f94a99"
     },
@@ -19004,8 +19026,9 @@
       "name": "Shemaiya",
       "text": "President of the Sanhedrin and partner of Avtalyon, head of the court, in the fourth of the pairs of Mishnaic sages; the two were disciples of Shimeon Ben Shetach and Judah ben Tabbai. Both were sons of converts, yet this did not prevent them from rising to their important position. Rulings on matters of Jewish law were almost always handed down in the names of both. Hillel the Elder studied Torah under them, and it seems that this was one of the reasons he became president of the Sanhedrin. Shemaiya advised preferring manual labor to a position of authority, and keeping as far away from those in power as possible: \"Love work, hate lordship, and do not make yourself known to the ruling power\" (Avot 1).",
       "spellings_hash": "b6e5c4cfb354f56f263c3f7a36ad2031f1b4b771e5d3eb35d33c67c734f6b22b",
-      "opening": "Shemaiya Street is named for Shemaiya.",
-      "replaces": ""
+      "opening": "Shemaiya Street is named for the president of the Sanhedrin and partner of Avtalyon, head of the court, in the fourth of the pairs of Mishnaic sages;",
+      "replaces": "President of the Sanhedrin and partner of Avtalyon, head of the court, in the fourth of the pairs of Mishnaic sages;",
+      "opening_hash": "833f87a19d2b4bba0b898b21f35c91004cd5ba66f7ae982d0861249e75d49880"
     },
     {
       "letter": "ש",
@@ -19113,7 +19136,7 @@
       "name": "Nicanor Gates",
       "text": "Magnificent doors for the Second Temple in Jerusalem, donated by a wealthy Jew from Alexandria in Egypt. The wealthy man, named Nicanor, lived in the days of Queen Salome Alexandra, and the doors his money paid for were made of Corinthian bronze. Legend has it that as Nicanor sailed from Alexandria with his precious cargo, a fierce storm broke out, and there was no choice but to throw the heavy doors into the sea. But when the ship reached Jaffa, the bronze doors floated to the surface and were brought to Jerusalem. In 1903, Nicanor's tomb was discovered on the Mount of Olives.",
       "spellings_hash": "a3fc086d1c79c0c80b231a6cf3dd06d56c2bda6f367f7427f25afb3eb3ead301",
-      "opening": "Sha'arei Nikanor means the Nicanor Gates, and the street remembers them.",
+      "opening": "Sha'arei Nikanor means the Nicanor Gates.",
       "replaces": "",
       "opening_hash": "37e956a793f2a780438ae3ab3f1eb67171cb889d1bb58dade9cba50c692ea7e4"
     },
@@ -19344,7 +19367,7 @@
       "name": "Shtei HaAchayot",
       "text": "One of the streets named for events from before the founding of the State. It commemorates two nurses who were murdered during the riots of 5696 (1936). The nurses, Nechama Tzedek and Martha Fink, were on their way to the Government Hospital in Jaffa to carry out their duties when they were murdered by Arabs.",
       "spellings_hash": "87c3b987138de00dbd232f5c7310ee4cfc81c5d1bc94f04db8d11404eed292d2",
-      "opening": "Two nurses are the namesakes of Shtei HaAchayot Street, whose name is Hebrew for the two nurses.",
+      "opening": "Shtei HaAchayot means the two nurses.",
       "replaces": "",
       "opening_hash": "0467d1d6f6ef79ba3899c5d8d919e0581abd81f4a6b7050cff81905116f20247"
     },
@@ -19443,7 +19466,7 @@
       "name": "Tut",
       "text": "A large deciduous tree with tart fruit, whose leaves feed the caterpillars of the silkworm, the insect from whose cocoons the Chinese produced silk as far back as ancient times. The name \"field mulberry\" (tut sadeh, the Hebrew for strawberry) was given to a small plant because it looks like the fruit of the tree.",
       "spellings_hash": "494b9a2a4779f9b4d4b8fdc7253ffd7f9ffc8f709afdd87f4f8366a4e40d552e",
-      "opening": "Tut Street is named for the mulberry tree, and Tut is Hebrew for mulberry.",
+      "opening": "Tut means the mulberry.",
       "replaces": "",
       "opening_hash": "3a6636c5d6305692172d0e06cdb5fe2fb3a6fd9bd924341cbb821580eff0e27a"
     },
