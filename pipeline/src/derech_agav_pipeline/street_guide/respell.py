@@ -239,6 +239,16 @@ def follow_street_titles(index_path: Path, en_path: Path) -> list[tuple[str, dic
         change = {"from": title, "to": street}
         english["entries"][i], _ = apply_changes(entry, [change])
         made.append((entry["he_name"], change))
+
+    # Other stories that mention a respelled name follow it too. A one-word name, such as
+    # Joel, can be someone else, so only longer names, and Hebrew names with Ha, spread.
+    spread = [change for _, change in made if _spreads(change["from"])]
+    for i, entry in enumerate(english["entries"]):
+        changed, unused = apply_changes(entry, spread)
+        english["entries"][i] = changed
+        made += [
+            (entry["he_name"], c) for c in spread if c not in unused and entry["name"] != c["to"]
+        ]
     en_path.write_text(json.dumps(english, ensure_ascii=False, indent=2) + "\n")
     return made
 
@@ -254,6 +264,10 @@ def _same_words(title: str, street: str) -> bool:
         _has_ha(x) == _has_ha(y) and SequenceMatcher(None, x.lower(), y.lower()).ratio() >= 0.7
         for x, y in zip(a, b, strict=True)
     )
+
+
+def _spreads(name: str) -> bool:
+    return len(name.split()) > 1 or _has_ha(name)
 
 
 def _has_ha(word: str) -> bool:
