@@ -239,6 +239,16 @@ def follow_street_titles(index_path: Path, en_path: Path) -> list[tuple[str, dic
         change = {"from": title, "to": street}
         english["entries"][i], _ = apply_changes(entry, [change])
         made.append((entry["he_name"], change))
+
+    # Other stories that mention a respelled name follow it too. A one-word name, such as
+    # Joel, can be someone else, so only longer names spread.
+    spread = [change for _, change in made if len(change["from"].split()) > 1]
+    for i, entry in enumerate(english["entries"]):
+        changed, unused = apply_changes(entry, spread)
+        english["entries"][i] = changed
+        made += [
+            (entry["he_name"], c) for c in spread if c not in unused and entry["name"] != c["to"]
+        ]
     en_path.write_text(json.dumps(english, ensure_ascii=False, indent=2) + "\n")
     return made
 
