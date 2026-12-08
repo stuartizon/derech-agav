@@ -15,6 +15,7 @@ import json
 import re
 from collections.abc import Callable, Iterable
 from concurrent.futures import ThreadPoolExecutor, as_completed
+from difflib import SequenceMatcher
 from functools import cache
 from pathlib import Path
 from typing import Any
@@ -135,10 +136,14 @@ def street_spellings(entry: dict, rows: Iterable[dict]) -> dict:
 def apply_changes(english: dict, changes: list[dict]) -> tuple[dict, list[dict]]:
     """Make each change to every whole-word match in the name and text.
 
-    Returns the changed entry, and the changes whose text wasn't found.
+    Returns the changed entry, and the changes not made: those whose text wasn't found,
+    and those that swap in a different name rather than respell the same one.
     """
     changed, unused = dict(english), []
     for change in changes:
+        if not _is_respelling(change["from"], change["to"]):
+            unused.append(change)
+            continue
         pattern = re.compile(rf"(?<!\w){re.escape(change['from'])}(?!\w)")
         found, to = False, change["to"]
         for field in ("name", "text"):
@@ -189,7 +194,7 @@ def respell_guide(
             changed, unused = apply_changes(english["entries"][i], changes)
             for change in changes:
                 if change in unused:
-                    print(f"{he['name']}: couldn't find {change['from']!r} to change", flush=True)
+                    print(f"{he['name']}: left {change['from']} → {change['to']} out", flush=True)
                 else:
                     print(f"{he['name']}: {change['from']} → {change['to']}", flush=True)
                     made.append((he["name"], change))
@@ -208,6 +213,15 @@ def spellings_hash(spellings: dict) -> str:
     """A hash of everything a respelling depends on: the spellings, the prompt and the model."""
     inputs = {"spellings": spellings, "prompt": PROMPT, "model": MODEL}
     return hashlib.sha256(json.dumps(inputs, ensure_ascii=False).encode()).hexdigest()
+
+
+def _is_respelling(old: str, new: str) -> bool:
+    """Whether two names are close enough to be one name spelled two ways.
+
+    Abiasaph and Aviasaf are, but Claude sometimes swaps in a different name, such as a
+    mentioned street's namesake for an entry's own person, and those are far apart.
+    """
+    return SequenceMatcher(None, old.lower(), new.lower()).ratio() >= 0.5
 
 
 def _any(spellings: dict) -> bool:

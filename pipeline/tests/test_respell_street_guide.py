@@ -95,7 +95,6 @@ class TestApplyChanges:
         _, unused = apply_changes(AVIASAF_EN, [{"from": "Nowhere", "to": "Somewhere"}])
         assert unused == [{"from": "Nowhere", "to": "Somewhere"}]
 
-
     def test_turns_down_changes_that_arent_respellings(self) -> None:
         entry = english("יעקב", "Yaakov Steinberg", "Yaakov Steinberg, poet.")
         changes = [{"from": "Steinberg", "to": "Zerubavel"}, {"from": "Yaakov", "to": "Ya'akov"}]
