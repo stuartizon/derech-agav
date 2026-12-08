@@ -64,11 +64,15 @@ you don't know.
 streets named for...", that's about the street, not the person or place it's named for.
 - Use only what the text says, and add no facts. Keep any years you replace, said \
 naturally ("who lived from 1870 to 1949").
-- Keep it short and easy to say aloud: under 30 words, in plain, warm American English.
+- Keep it short and easy to say aloud: 30 words at most, in plain, warm American English. \
+If carrying the first sentence would make it longer, or repeat itself, replace nothing.
 - Use commas, not em dashes, and no interpuncts.
 
 If you get "rejected", it's an opening you wrote for this story before, and why it didn't \
 fit. Write one that fixes that."""
+
+# The most words an opening may have, since a long one is hard to follow by ear.
+MAX_WORDS = 30
 
 # How an opening may begin. Each story gets one, picked from its name, so a walk's stories
 # don't all begin alike, as they do when Claude writes each one on its own.
@@ -234,6 +238,8 @@ def _problem(reply: dict, text: str, streets: list[str]) -> str | None:
     """Why an opening can't be used, or None if it can."""
     if not text.startswith(reply["replaces"]):
         return f"the text doesn't start with {reply['replaces']!r}"
+    if len(reply["opening"].split()) > MAX_WORDS:
+        return f"it's longer than {MAX_WORDS} words: replace nothing and keep it short"
     if "—" in reply["opening"] or "·" in reply["opening"]:
         return "it has an em dash or interpunct"
     dropped = sorted(_words(reply["replaces"]) - _words(reply["opening"]))
