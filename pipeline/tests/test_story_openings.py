@@ -46,7 +46,8 @@ class FakeOpener:
     def __call__(self, entry: dict, streets: list[str], rejected: dict | None = None) -> dict:
         self.asked.append((entry["he_name"], streets))
         self.told.append(rejected)
-        replies = self.replies.get(entry["he_name"], [{"opening": "An opening.", "replaces": ""}])
+        default = {"opening": " and ".join(streets) + ".", "replaces": ""}
+        replies = self.replies.get(entry["he_name"], [default])
         return replies[min(len(self.told) - 1, len(replies) - 1)]
 
 

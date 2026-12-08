@@ -45,8 +45,8 @@ facts, replace nothing: write a short opening that leads into it, and leave it a
 ("Bialik Street"). For several streets, name them all, or name one and say what the others \
 are ("Nordau Boulevard, and the alley off it").
 - Where the street's name is a Hebrew word and the title is its English meaning, give the \
-meaning straight after the name, in a few words, whatever the shape: "HaTamar, the date \
-palm, gives its name to...", "This is HaTamar Street. HaTamar means the date palm..." \
+meaning straight after the name, in a few words, instead of following "shape": "HaTamar \
+means the date palm...", "Mazal Akrav is Hebrew for Scorpio..." \
 Never put the meaning at the end ("which is what HaTamar means in Hebrew"), and never say \
 "takes its name from" a word and then explain the word. Use "the" and lower case where \
 English would ("the date palm").
@@ -54,12 +54,18 @@ English would ("the date palm").
 stories don't all begin alike. Follow it unless it really doesn't fit, and never start \
 with "You're on".
 - Say what a Hebrew name means once, not twice.
+- If the text begins by saying what kind of street this is ("One of the streets whose \
+names are connected with..."), replace nothing: name the street and what it's named for, \
+and let the text go on from there.
 - Each description must fit what it's attached to. Where the text says "One of the \
 streets named for...", that's about the street, not the person or place it's named for.
 - Use only what the text says, and add no facts. Keep any years you replace, said \
 naturally ("who lived from 1870 to 1949").
 - Keep it short and easy to say aloud: under 30 words, in plain, warm American English.
-- Use commas, not em dashes, and no interpuncts."""
+- Use commas, not em dashes, and no interpuncts.
+
+If you get "rejected", it's an opening you wrote for this story before, and why it didn't \
+fit. Write one that fixes that."""
 
 # How an opening may begin. Each story gets one, picked from its name, so a walk's stories
 # don't all begin alike, as they do when Claude writes each one on its own.
@@ -89,7 +95,7 @@ _SCHEMA = {
 # The kinds of street that follow a name, which an opening may say another way.
 _KINDS = {"Alley", "Boulevard", "Bridge", "Path", "Plaza", "Promenade", "Road", "Square", "Tunnel"}
 
-type Open = Callable[[dict, list[str]], dict]
+type Open = Callable[[dict, list[str], dict | None], dict]
 
 
 class ClaudeOpener:
@@ -103,13 +109,16 @@ class ClaudeOpener:
             client = anthropic.Anthropic(max_retries=6)
         self._client = client
 
-    def __call__(self, entry: dict, streets: list[str]) -> dict:
+    def __call__(self, entry: dict, streets: list[str], rejected: dict | None = None) -> dict:
         story = {
             "name": entry["name"],
             "text": entry["text"],
             "streets": streets,
             "shape": shape_for(entry["he_name"]),
         }
+        if rejected:
+            # An opening it wrote before, which didn't fit, and why.
+            story["rejected"] = rejected
         response = self._client.messages.create(
             model=MODEL,
             max_tokens=4000,
@@ -159,13 +168,12 @@ def open_stories(
     pool = ThreadPoolExecutor(max_workers=workers)
     try:
         asked = {
-            pool.submit(opener, english["entries"][i], told_on): (i, told_on, key)
+            pool.submit(_ask, opener, english["entries"][i], told_on): (i, told_on, key)
             for i, told_on, key in todo
         }
         for done, future in enumerate(as_completed(asked), start=1):
             i, told_on, key = asked[future]
-            entry, reply = english["entries"][i], future.result()
-            problem = _problem(reply, entry["text"], told_on)
+            entry, (reply, problem) = english["entries"][i], future.result()
             if problem:
                 print(f"{entry['he_name']}: left out {reply['opening']!r}: {problem}", flush=True)
                 continue
@@ -185,6 +193,19 @@ def open_stories(
         # On a failure or Ctrl-C, don't start the stories still waiting.
         pool.shutdown(cancel_futures=True)
     return made
+
+
+def _ask(opener: Open, entry: dict, streets: list[str]) -> tuple[dict, str | None]:
+    """Ask for an opening, and if it doesn't fit, ask once more, saying what was wrong.
+
+    Returns the last reply, and what's wrong with it, or None if it fits.
+    """
+    reply = opener(entry, streets, None)
+    problem = _problem(reply, entry["text"], streets)
+    if problem:
+        reply = opener(entry, streets, {"opening": reply["opening"], "problem": problem})
+        problem = _problem(reply, entry["text"], streets)
+    return reply, problem
 
 
 def shape_for(he_name: str) -> str:
@@ -223,7 +244,11 @@ def _problem(reply: dict, text: str, streets: list[str]) -> str | None:
 
 
 # Words too small to carry a fact, which an opening may drop or change.
-_SMALL_WORDS = {"and", "the", "of", "in", "a", "an", "to", "for", "on", "at", "by", "with", "as"}
+_SMALL_WORDS = {
+    *("a", "an", "the", "and", "or", "of", "in", "to", "for", "on", "at", "by", "with", "as"),
+    *("from", "this", "that", "these", "those", "it", "its", "is", "are", "was", "were", "be"),
+    *("which", "who", "whom", "whose", "his", "her", "their", "he", "she", "they"),
+}
 
 
 def _words(text: str) -> set[str]:
