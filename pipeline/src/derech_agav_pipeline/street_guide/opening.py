@@ -133,7 +133,7 @@ class ClaudeOpener:
             story["rejected"] = rejected
         response = self._client.messages.create(
             model=MODEL,
-            max_tokens=4000,
+            max_tokens=16000,
             system=PROMPT,
             messages=[{"role": "user", "content": json.dumps(story, ensure_ascii=False)}],
             output_config={
@@ -185,7 +185,13 @@ def open_stories(
         }
         for done, future in enumerate(as_completed(asked), start=1):
             i, told_on, key = asked[future]
-            entry, (reply, problem) = english["entries"][i], future.result()
+            entry = english["entries"][i]
+            try:
+                reply, problem = future.result()
+            except RuntimeError as error:
+                # One story Claude can't finish shouldn't stop the rest. The next run asks again.
+                print(f"{entry['he_name']}: left out: {error}", flush=True)
+                continue
             if problem:
                 print(f"{entry['he_name']}: left out {reply['opening']!r}: {problem}", flush=True)
                 continue
