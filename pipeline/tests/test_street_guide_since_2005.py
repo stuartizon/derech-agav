@@ -12,7 +12,7 @@ from derech_agav_pipeline.street_guide.fetch import fetch_guide
 from derech_agav_pipeline.street_guide.since_2005 import parse_since_2005
 
 # Hidden right-to-left and left-to-right embeddings, as pdftotext writes them.
-RLE, PDF, LRE = "‫", "‬", "‪"
+RLE, PDF, LRE = "\u202b", "\u202c", "\u202a"
 
 TITLE = f"{RLE}אישים בשמות הרחובות של תל אביב {LRE}-{PDF}יפו משנת {LRE}2005{PDF}{PDF}\n\n"
 
@@ -57,10 +57,14 @@ class TestParseSince2005:
             "",
             "רצאבי זכריה -נולד בתימן.",
             "",
-            'משפחת חלפי :שמשון ( - )1997-1912משורר.',
+            "משפחת חלפי :שמשון ( - )1997-1912משורר.",
         )
 
-        assert [e.name for e in parse_since_2005(text)] == ["בן-דוד חיים", "רצאבי זכריה", "משפחת חלפי"]
+        assert [e.name for e in parse_since_2005(text)] == [
+            "בן-דוד חיים",
+            "רצאבי זכריה",
+            "משפחת חלפי",
+        ]
 
     def test_reads_a_year_of_death_alone(self) -> None:
         text = TITLE + page("אג'ימן ישעיהו (נפטר ב – )1826-יזם ומייסד בית עולים ביפו.")
@@ -85,13 +89,17 @@ class TestParseSince2005:
         assert entry.text == "מלחין. עלה ארצה ב־1906. למד בבית המדרש."
 
     def test_joins_an_entry_that_runs_onto_the_next_page(self) -> None:
-        text = TITLE + page(
-            "אוורבוך ג'ניה ( – )1977-1909מחלוצות האדריכלות .שבה לארץ",
-        ) + page(
-            "והחלה לעבוד במחלקה הטכנית.",
-            "",
-            "אולשן יצחק ( – )1983-1895משפטן.",
-            number=2,
+        text = (
+            TITLE
+            + page(
+                "אוורבוך ג'ניה ( – )1977-1909מחלוצות האדריכלות .שבה לארץ",
+            )
+            + page(
+                "והחלה לעבוד במחלקה הטכנית.",
+                "",
+                "אולשן יצחק ( – )1983-1895משפטן.",
+                number=2,
+            )
         )
 
         first, second = parse_since_2005(text)
