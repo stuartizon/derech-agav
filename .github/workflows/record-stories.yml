@@ -47,6 +47,7 @@ jobs:
           NAMES: ${{ inputs.names }}
           AGAIN: ${{ inputs.again }}
         run: |
+          set -o pipefail
           mapfile -t names < <(printf '%s\n' "$NAMES" | sed '/^[[:space:]]*$/d')
           flags=()
           if [ "$AGAIN" = true ]; then flags+=(--again); fi

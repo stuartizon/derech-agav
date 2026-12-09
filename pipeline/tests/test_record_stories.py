@@ -5,6 +5,7 @@ import io
 import json
 import math
 import subprocess
+import threading
 import wave
 from array import array
 from pathlib import Path
@@ -12,7 +13,13 @@ from pathlib import Path
 import pytest
 
 from derech_agav_pipeline.recordings.burst import RATE, cut_burst
-from derech_agav_pipeline.recordings.record import record_stories, samples, to_mp3
+from derech_agav_pipeline.recordings.record import (
+    Busy,
+    patiently,
+    record_stories,
+    samples,
+    to_mp3,
+)
 
 WINDOW = RATE // 50  # 20 ms
 
@@ -108,13 +115,17 @@ def fake_mp3(samples: array) -> bytes:
     return samples.tobytes()
 
 
-def record(tmp_path: Path, voice: FakeVoice, names: list[str], again: bool = False) -> list[str]:
+def record(
+    tmp_path: Path, voice: FakeVoice, names: list[str], again: bool = False, workers: int = 1
+) -> list[str]:
     en, pointed = tmp_path / "en.json", tmp_path / "pointed.json"
     if not en.exists():
         en.write_text(json.dumps({"entries": [RACHEL, SHABAZI]}, ensure_ascii=False))
         pointed.write_text(json.dumps(POINTED, ensure_ascii=False))
     made, out = tmp_path / "made.json", tmp_path / "out"
-    return record_stories(en, pointed, made, out, voice, names, URL, again, encode=fake_mp3)
+    return record_stories(
+        en, pointed, made, out, voice, names, URL, again, encode=fake_mp3, workers=workers
+    )
 
 
 def test_records_the_spoken_text_and_lists_the_recording(tmp_path: Path) -> None:
@@ -162,3 +173,56 @@ def test_records_a_story_again_when_its_text_changes(tmp_path: Path) -> None:
 def test_records_a_story_again_when_asked(tmp_path: Path) -> None:
     record(tmp_path, FakeVoice(), ["Rachel"])
     assert record(tmp_path, FakeVoice(), ["Rachel"], again=True) == ["רחל"]
+
+
+class TogetherVoice(FakeVoice):
+    """A voice that only answers once two stories are being said at the same time."""
+
+    def __init__(self) -> None:
+        super().__init__()
+        self.both = threading.Barrier(2, timeout=5)
+
+    def __call__(self, text: str) -> bytes:
+        self.both.wait()
+        return super().__call__(text)
+
+
+def test_records_several_stories_at_once(tmp_path: Path) -> None:
+    names = ["Rachel", "Shalom Shabazi"]
+    assert record(tmp_path, TogetherVoice(), names, workers=2) == ["רחל", "שבזי, שלום"]
+    listed = json.loads((tmp_path / "made.json").read_text())["recordings"]
+    assert list(listed) == ["רחל", "שבזי, שלום"]
+
+
+def test_says_each_story_as_it_is_recorded(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    record(tmp_path, FakeVoice(), ["Rachel", "Shalom Shabazi"])
+    assert capsys.readouterr().out.splitlines() == ["Recorded רחל", "Recorded שבזי, שלום"]
+
+
+def busy_then(answer: bytes, times: int):
+    calls = []
+
+    def speak(text: str) -> bytes:
+        calls.append(text)
+        if len(calls) <= times:
+            raise Busy()
+        return answer
+
+    return speak
+
+
+def test_waits_and_tries_again_while_the_voice_is_busy() -> None:
+    waited: list[float] = []
+    speak = patiently(busy_then(b"take", 2), waits=[10, 20, 40], sleep=waited.append)
+    assert speak("Hello") == b"take"
+    assert waited == [10, 20]
+
+
+def test_gives_up_when_the_voice_stays_busy() -> None:
+    waited: list[float] = []
+    speak = patiently(busy_then(b"take", 3), waits=[10, 20], sleep=waited.append)
+    with pytest.raises(Busy):
+        speak("Hello")
+    assert waited == [10, 20]
