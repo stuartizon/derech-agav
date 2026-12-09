@@ -72,6 +72,12 @@
       "seconds": 103.75,
       "recording_hash": "2a487d9355098a251ead67f1da3d67c60baad25f8479172b6204b1b38620cba5"
     },
+    "בן ציון ש'": {
+      "url": "https://pub-5e092e9cf4bc41f39b4debb908ef6ee7.r2.dev/app/audio/dc1af933d212eb78f487d5661dec215f5a4e52967d16ce36012dbb2f7c5a1b0a.mp3",
+      "sha256": "dc1af933d212eb78f487d5661dec215f5a4e52967d16ce36012dbb2f7c5a1b0a",
+      "seconds": 69.03,
+      "recording_hash": "5b0c8cda65b3f25cfced2422040243152c9c3acc22a737a0eec9498bfb652736"
+    },
     "בני דן": {
       "url": "https://pub-5e092e9cf4bc41f39b4debb908ef6ee7.r2.dev/app/audio/83b5c63d62170e0d96139f95bf44451ce751c2c028549fa85d5764cc22ef2b3d.mp3",
       "sha256": "83b5c63d62170e0d96139f95bf44451ce751c2c028549fa85d5764cc22ef2b3d",
@@ -101,6 +107,12 @@
       "sha256": "8d04e15a9ae928c2ffa21b6003708345808a3542a23670b77b90ce29d9270ebc",
       "seconds": 43.42,
       "recording_hash": "fc2ebfb06cd4941982ed9e3151dd16e66b6013777de5ba1960fbf6fdea55e34c"
+    },
+    "דוד המלך": {
+      "url": "https://pub-5e092e9cf4bc41f39b4debb908ef6ee7.r2.dev/app/audio/9a4ce4a564c09c87950563c7d5a5b7ec4e66d61c1c84db53a326c6fbea10e85f.mp3",
+      "sha256": "9a4ce4a564c09c87950563c7d5a5b7ec4e66d61c1c84db53a326c6fbea10e85f",
+      "seconds": 95.9,
+      "recording_hash": "610d74788b35f0752a1d8acca00bde8ed57ac3ffeaa9925cc634ddeedcf00f55"
     },
     "דון אַבְּרָבַּנאל": {
       "url": "https://pub-5e092e9cf4bc41f39b4debb908ef6ee7.r2.dev/app/audio/cbad1eb162e391f5d733a53a3adb653738def815e997d3fca5d72db210d2f662.mp3",
