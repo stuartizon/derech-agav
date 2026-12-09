@@ -2,6 +2,8 @@ package com.derechagav
 
 import android.app.Application
 import com.derechagav.stories.Playback
+import com.derechagav.stories.RecordedNarrator
+import com.derechagav.stories.RecordingPlayer
 import com.derechagav.stories.TextToSpeechNarrator
 import com.derechagav.stories.loadStories
 import com.derechagav.streets.loadStreetShapes
@@ -22,12 +24,13 @@ class DerechAgavApplication : Application() {
 
     /**
      * The walk, shared by the app's screens and the walk service, so stories carry on with the
-     * screen off. It reads stories aloud with the phone's own text to speech, and keeps the
+     * screen off. It plays stories' recordings, or reads stories with no recording
+     * aloud with the phone's own text to speech, and keeps the
      * streets you've walked in a file of the app's own. Tests can swap in one with stand-ins.
      */
     var walk: Walk
         get() = currentWalk ?: Walk(
-            playback = Playback(TextToSpeechNarrator(this)),
+            playback = Playback(RecordedNarrator(RecordingPlayer(this), TextToSpeechNarrator(this))),
             loadStreets = { loadStreetShapes(this) },
             loadStories = { loadStories(this) },
             walked = WalkedStreets(dataStoreFile("walked-streets.json"), scope),

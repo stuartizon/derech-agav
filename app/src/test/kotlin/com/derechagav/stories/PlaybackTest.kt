@@ -293,7 +293,7 @@ class PlaybackTest {
     }
 
     /** The long story, recorded: its 419 characters take 30 seconds, about 14 a second. */
-    private val recordedStory = longStory.copy(recording = Recording("https://audio.example/bograshov.mp3", 30f))
+    private val recordedStory = longStory.copy(recording = Recording("asset:///recordings/bograshov.mp3", 30f))
 
     @Test
     fun `the times of a recorded story are its recording's`() {

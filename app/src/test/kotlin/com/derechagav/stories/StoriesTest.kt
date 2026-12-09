@@ -80,14 +80,14 @@ class StoriesTest {
     }
 
     @Test
-    fun `a story has its recording, if it has one`() {
+    fun `a story has its recording, which comes with the app, if it has one`() {
         val recordings = """
             {"recordings": {"דיזנגוף, מאיר": {"url": "https://audio.example/app/audio/abc.mp3",
               "sha256": "abc", "seconds": 101.5, "recording_hash": "h"}}}
         """.trimIndent()
         val recorded = Stories.fromJson(guide, recordings)
 
-        assertEquals(Recording("https://audio.example/app/audio/abc.mp3", 101.5f), recorded.forStreet(dizengoff)?.recording)
+        assertEquals(Recording("asset:///recordings/abc.mp3", 101.5f), recorded.forStreet(dizengoff)?.recording)
         assertNull(recorded.forStreet(street("לסל", "לסל, פרדיננד"))?.recording)
     }
 }

@@ -5,14 +5,15 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import kotlin.math.roundToInt
 
-/** Reads text aloud. */
+/** Tells stories aloud. */
 interface Narrator {
     /**
-     * Stops anything it's saying and reads [text] aloud from the character at [from]. It calls
-     * [onProgress] with the offset in [text] of each word as it reaches it, and [onDone] when it
-     * reaches the end, but neither once it's been stopped or asked to say something else.
+     * Stops anything it's saying and tells the [story] aloud from the character at [from] in its
+     * text. It calls [onProgress] with the offset in the text it has reached, as it goes, and
+     * [onDone] when it reaches the end, but neither once it's been stopped or asked to say
+     * something else.
      */
-    fun speak(text: String, from: Int, onProgress: (Int) -> Unit, onDone: () -> Unit)
+    fun speak(story: Story, from: Int, onProgress: (Int) -> Unit, onDone: () -> Unit)
 
     /** Stops reading. */
     fun stop()
@@ -32,13 +33,13 @@ data class NowPlaying(
     val streetName: String = street,
 ) {
     /**
-     * About how long the story takes to read at normal speed. Text to speech doesn't say how long
-     * it will take, so it's worked out from the length of the text.
+     * How long the story takes: its recording's length, or, for text to speech, which doesn't say
+     * how long it will take, about how long it takes at normal speed, from the length of the text.
      */
-    val durationSeconds: Int get() = (story.text.length / CHARACTERS_PER_SECOND).roundToInt()
+    val durationSeconds: Int get() = (story.text.length / story.charactersPerSecond).roundToInt()
 
-    /** About how far into the story it is, in seconds at normal speed. */
-    val elapsedSeconds: Int get() = (progress * story.text.length).roundToInt() / CHARACTERS_PER_SECOND.toInt()
+    /** About how far into the story it is, in seconds. */
+    val elapsedSeconds: Int get() = ((progress * story.text.length).roundToInt() / story.charactersPerSecond).toInt()
 }
 
 /** About how many characters text to speech reads a second at normal speed. */
@@ -133,15 +134,17 @@ class Playback(private val narrator: Narrator) {
     }
 
     /** Goes back about 10 seconds, to the start of a word. */
-    fun skipBack() = skipTo { it - (SKIP_SECONDS * CHARACTERS_PER_SECOND).toInt() }
+    fun skipBack() = skipTo { it - skipCharacters() }
 
     /** Goes forward about 10 seconds, to the start of a word, or finishes the story. */
-    fun skipForward() = skipTo { it + (SKIP_SECONDS * CHARACTERS_PER_SECOND).toInt() }
+    fun skipForward() = skipTo { it + skipCharacters() }
+
+    private fun skipCharacters(): Int = (SKIP_SECONDS * (nowPlaying?.story?.charactersPerSecond ?: 0f)).toInt()
 
     /**
      * Moves to the start of the word at the offset [target] gives for where the story's got to.
      * Text to speech can only start at a character, not a time, so skips go by about as many
-     * characters as it reads in that time, and start at a word so it doesn't read half of one.
+     * characters as are said in that time, and start at a word so it doesn't read half of one.
      * Playing, it reads on from there; paused, or finished, it waits there.
      */
     private fun skipTo(target: (Int) -> Int) {
@@ -169,7 +172,7 @@ class Playback(private val narrator: Narrator) {
 
     private fun speak(story: Story, from: Int) {
         narrator.speak(
-            text = story.text,
+            story = story,
             from = from,
             onProgress = { offset ->
                 position = offset

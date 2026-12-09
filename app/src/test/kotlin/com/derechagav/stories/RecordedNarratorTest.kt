@@ -8,7 +8,7 @@ class RecordedNarratorTest {
 
     /** 419 characters, recorded in 30 seconds. */
     private val text = (1..60).joinToString(" ") { "word%02d".format(it) }
-    private val recorded = Story("בוגרשוב", "Zvi Bograshov", text, Recording("https://audio.example/b.mp3", 30f))
+    private val recorded = Story("בוגרשוב", "Zvi Bograshov", text, Recording("asset:///recordings/b.mp3", 30f))
     private val unrecorded = recorded.copy(recording = null)
 
     private val player = FakePlayer()
@@ -25,7 +25,7 @@ class RecordedNarratorTest {
     fun `plays a story's recording`() {
         speak(recorded)
 
-        assertEquals(listOf("https://audio.example/b.mp3" to 0L), player.played)
+        assertEquals(listOf("asset:///recordings/b.mp3" to 0L), player.played)
         assertTrue(fallback.spoken.isEmpty())
     }
 
@@ -42,7 +42,7 @@ class RecordedNarratorTest {
         speak(recorded, from = 210)
 
         // 210 of 419 characters is 15.04 of 30 seconds.
-        assertEquals("https://audio.example/b.mp3" to 15_036L, player.played.single())
+        assertEquals("asset:///recordings/b.mp3" to 15_036L, player.played.single())
     }
 
     @Test
@@ -92,8 +92,8 @@ class RecordedNarratorTest {
         private var onEnd: () -> Unit = {}
         private var onError: () -> Unit = {}
 
-        override fun play(url: String, fromMillis: Long, onPosition: (Long) -> Unit, onEnd: () -> Unit, onError: () -> Unit) {
-            played += url to fromMillis
+        override fun play(uri: String, fromMillis: Long, onPosition: (Long) -> Unit, onEnd: () -> Unit, onError: () -> Unit) {
+            played += uri to fromMillis
             this.onPosition = onPosition
             this.onEnd = onEnd
             this.onError = onError
