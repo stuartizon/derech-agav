@@ -26,9 +26,14 @@ def load_pointed_names(path: Path = POINTED_NAMES) -> dict[str, str | None]:
 
 
 def spoken_text(entry: dict, pointed: Mapping[str, str | None]) -> str:
-    """The story as it's said: its opening, then its text, with names in pointed Hebrew."""
-    hebrew = {name: h for name, h in pointed.items() if h is not None}
-    return _pattern(tuple(hebrew)).sub(lambda match: hebrew[match[0]], opened_text(entry))
+    """The story as it's said: its opening, then its text, with names in pointed Hebrew.
+
+    A name said in English still matches, so that "Port Said" stays whole and its "Said"
+    isn't said as the Hebrew name.
+    """
+    return _pattern(tuple(pointed)).sub(
+        lambda match: pointed[match[0]] or match[0], opened_text(entry)
+    )
 
 
 def opened_text(entry: dict) -> str:
@@ -42,8 +47,11 @@ def opened_text(entry: dict) -> str:
 
 
 def is_name(english: str) -> bool:
-    """Whether an English name can go on the list: letters, with spaces, apostrophes and hyphens."""
-    return re.fullmatch(r"[A-Za-z][A-Za-z' -]*", english) is not None
+    """Whether an English name can go on the list: letters, with spaces, apostrophes and hyphens.
+
+    Not a possessive: the name without its "'s" is on the list, and the "'s" stays English.
+    """
+    return re.fullmatch(r"[A-Za-z][A-Za-z' -]*", english) is not None and not english.endswith("'s")
 
 
 def is_pointed(hebrew: str) -> bool:
@@ -64,7 +72,10 @@ _POINT = re.compile(r"[\u05b0-\u05bc\u05c1\u05c2\u05c7]")
 
 @cache
 def _pattern(names: tuple[str, ...]) -> re.Pattern[str]:
-    # Longest first, so "Tel Aviv" is one name, not "Tel" and "Aviv". Whole words only, but a
-    # possessive's "'s" can follow.
+    # Longest first, so "Tel Aviv" is one name, not "Tel" and "Aviv". Whole words only, and not
+    # part of a longer name joined by a hyphen or apostrophe, such as "Ben-Gurion" or "Modi'in",
+    # but a possessive's "'s" can follow.
     alternatives = "|".join(re.escape(name) for name in sorted(names, key=len, reverse=True))
-    return re.compile(rf"(?<![\w'])(?:{alternatives})(?!\w)" if names else r"(?!)")
+    if not names:
+        return re.compile(r"(?!)")
+    return re.compile(rf"(?<![\w'-])(?:{alternatives})(?!\w|-\w|'(?!s\b)\w)")
