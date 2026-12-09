@@ -66,6 +66,12 @@
       "seconds": 95.74,
       "recording_hash": "5db3749aae55cf1fd160ac602d06f0f62a38408830b3bda724e600bb0e8c403a"
     },
+    "בילו": {
+      "url": "https://pub-5e092e9cf4bc41f39b4debb908ef6ee7.r2.dev/app/audio/e31fada529d821a3fd672001ed64ac16a509951f388d3ce48c6aaf92628b9f16.mp3",
+      "sha256": "e31fada529d821a3fd672001ed64ac16a509951f388d3ce48c6aaf92628b9f16",
+      "seconds": 48.54,
+      "recording_hash": "8a21bced511170b6f8cf725c76644b4baada050a480cd984c3c438a3323351cc"
+    },
     "בלפור ארתור ג'ימס לורד": {
       "url": "https://pub-5e092e9cf4bc41f39b4debb908ef6ee7.r2.dev/app/audio/2f28dbc9f1ed17434e9879e9e83922b708fbbc10bc46e6b0f700bf8f2db5c7e6.mp3",
       "sha256": "2f28dbc9f1ed17434e9879e9e83922b708fbbc10bc46e6b0f700bf8f2db5c7e6",
@@ -228,6 +234,12 @@
       "seconds": 64.79,
       "recording_hash": "0f981af4248ee7579eeed9949cb9e24fbaa0aefa44a753e17090359e318b1cc7"
     },
+    "הצפירה": {
+      "url": "https://pub-5e092e9cf4bc41f39b4debb908ef6ee7.r2.dev/app/audio/d2a9ba92bb45529a04c21f29ce84529a298f439efdfa1916e9f1248a084fcdae.mp3",
+      "sha256": "d2a9ba92bb45529a04c21f29ce84529a298f439efdfa1916e9f1248a084fcdae",
+      "seconds": 52.56,
+      "recording_hash": "6c1582b3164e5142f37a71bc2a4050d5aa1e7f43a731cea907d610b86909b69f"
+    },
     "הקישון": {
       "url": "https://pub-5e092e9cf4bc41f39b4debb908ef6ee7.r2.dev/app/audio/93da93edd2bc83d0d552c75f9b57e55cfd397c6a9a9779cc6a3c280885b51f18.mp3",
       "sha256": "93da93edd2bc83d0d552c75f9b57e55cfd397c6a9a9779cc6a3c280885b51f18",
@@ -372,6 +384,12 @@
       "seconds": 84.04,
       "recording_hash": "badbaadd899ac7e6c3b743b21168105cee28cb770bd64a6878ff78b7078c55b0"
     },
+    "לִילְיֶנבְּלוּם, משה ליב": {
+      "url": "https://pub-5e092e9cf4bc41f39b4debb908ef6ee7.r2.dev/app/audio/7d8e49133a214026e701383f2e592345a61c806fa84a6fa7d1591779eda29641.mp3",
+      "sha256": "7d8e49133a214026e701383f2e592345a61c806fa84a6fa7d1591779eda29641",
+      "seconds": 56.45,
+      "recording_hash": "2a2ee822259582eccbe7f114cde5fa88f17b7c3e9ad951c9636b01333be1946f"
+    },
     "לאונרדו דה וינצ'י": {
       "url": "https://pub-5e092e9cf4bc41f39b4debb908ef6ee7.r2.dev/app/audio/b3beab6ce6fb95720931c95502b0882201f7b51811eb0442288887f1e756f41e.mp3",
       "sha256": "b3beab6ce6fb95720931c95502b0882201f7b51811eb0442288887f1e756f41e",
@@ -401,6 +419,12 @@
       "sha256": "318def4d9048193cc1da57ea5907771b1944224ed29d72dbba597b2486d3aa20",
       "seconds": 73.4,
       "recording_hash": "2173aeecba949717d04ad9be6a728fb614c06139096010bdc28ce1ae2aa0f33c"
+    },
+    "מונטיפיורי, משה, סֶר": {
+      "url": "https://pub-5e092e9cf4bc41f39b4debb908ef6ee7.r2.dev/app/audio/acd41e93b4f97d793a03410f19d40d1b208832faf28171a7a89085bf1fba2011.mp3",
+      "sha256": "acd41e93b4f97d793a03410f19d40d1b208832faf28171a7a89085bf1fba2011",
+      "seconds": 315.02,
+      "recording_hash": "8fc12e21e123ea81c9f5ad0f3e04ecbbb3ca1d16a21c7006e36df56a570b8fac"
     },
     "מזא\"ה, יעקב, הרב": {
       "url": "https://pub-5e092e9cf4bc41f39b4debb908ef6ee7.r2.dev/app/audio/e760440526be044dff6bef3b8962e2076f38b23d40bf7cc13545a8c0f873a5d7.mp3",
@@ -551,6 +575,12 @@
       "sha256": "575b7e66b402f25fd7f82f3c2c8def2899602c821ec50c8358de36ef413250f1",
       "seconds": 47.1,
       "recording_hash": "6b41cba6eecc53cada7585698050ff638a3c08169018dc838dc45d390e363a83"
+    },
+    "ריינס, יצחק יעקב": {
+      "url": "https://pub-5e092e9cf4bc41f39b4debb908ef6ee7.r2.dev/app/audio/b0148551388e1ad035e2c613b86d9dcd233c852cfbf2efcc0042d07706a95117.mp3",
+      "sha256": "b0148551388e1ad035e2c613b86d9dcd233c852cfbf2efcc0042d07706a95117",
+      "seconds": 43.34,
+      "recording_hash": "ddafa3f08fe11f4a7dc7998455c508aa52b7b43d8a6292e75878d391fff5ea53"
     },
     "רמז, דוד": {
       "url": "https://pub-5e092e9cf4bc41f39b4debb908ef6ee7.r2.dev/app/audio/32a2a69f843cf3e270605bd40ff97613ddac9d8b0e054cd7e9fb84d208a806c4.mp3",
