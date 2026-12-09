@@ -47,7 +47,9 @@ def fetch_guide(
     Each entry records the revision it came from, so a rebuild that picks up an edit on
     Wikisource shows up in the diff of the file. Then come the entries from the PDF of the
     streets named since 2005, if `get_since_2005` gives its text, with no revision. One with
-    the same name as an entry in the book is left out, since the book already tells it.
+    the same name as an entry in the book updates that entry in place, since the PDF is newer:
+    the entry keeps its name and letter, so the streets that tell it and its translation still
+    find it, and takes the PDF's text and years, with no revision.
     """
     get_json = get_json or _get_json
     query = {
@@ -76,12 +78,12 @@ def fetch_guide(
         for entry in parse_page(revision["slots"]["main"]["content"], letter, revision["revid"])
     ]
     if get_since_2005:
-        known = {_name_key(entry["name"]) for entry in entries}
-        entries += [
-            asdict(entry)
-            for entry in parse_since_2005(get_since_2005())
-            if _name_key(entry.name) not in known
-        ]
+        known = {_name_key(entry["name"]): entry for entry in entries}
+        for update in parse_since_2005(get_since_2005()):
+            if entry := known.get(_name_key(update.name)):
+                entry.update(text=update.text, born=update.born, died=update.died, revision=None)
+            else:
+                entries.append(asdict(update))
     out_path.parent.mkdir(parents=True, exist_ok=True)
     guide = {"source": SOURCE, "since_2005": SINCE_2005, "credit": CREDIT, "entries": entries}
     out_path.write_text(json.dumps(guide, ensure_ascii=False, indent=2) + "\n")

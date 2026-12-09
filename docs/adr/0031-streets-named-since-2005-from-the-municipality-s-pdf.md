@@ -10,7 +10,7 @@ The street guide on Wikisource is the 2005 book, so streets named since then hav
 
 ## Decision
 
-- `fetch-street-guide` adds the PDF's entries to `raw/street-guide.json`, after the book's, in the same shape, with no revision. An entry with the same name as one in the book is left out.
+- `fetch-street-guide` adds the PDF's entries to `raw/street-guide.json`, after the book's, in the same shape, with no revision. An entry with the same name as one in the book updates it, keeping the book's name, since the PDF is newer.
 - It reads the PDF with Poppler's `pdftotext`, installed in the pipeline's Docker image, which keeps Hebrew in reading order better than the Python PDF libraries we tried (pypdf jumbles it).
 - It downloads the PDF from the municipality's site, so it runs on your own computer, or reads a copy you downloaded yourself.
 - The stories credit the municipality, as for the book.
