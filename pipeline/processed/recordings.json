@@ -1,10 +1,10 @@
 {
   "recordings": {
     "אֵילת": {
-      "url": "https://pub-5e092e9cf4bc41f39b4debb908ef6ee7.r2.dev/app/audio/eb33982c4bfaf70e4102e7ea689caa7c61d1e1e3b39bf4ce3615903ebc928f82.mp3",
-      "sha256": "eb33982c4bfaf70e4102e7ea689caa7c61d1e1e3b39bf4ce3615903ebc928f82",
-      "seconds": 55.81,
-      "recording_hash": "f351e68a1e8661bbbd673944cd58079d46d25ed6a71d3119c4d1da10ea1453ed"
+      "url": "https://pub-5e092e9cf4bc41f39b4debb908ef6ee7.r2.dev/app/audio/b8dd7b057c5954adc1e5685ce9710ec40e7cc2d1ab51b6de9c14eff4a67edc29.mp3",
+      "sha256": "b8dd7b057c5954adc1e5685ce9710ec40e7cc2d1ab51b6de9c14eff4a67edc29",
+      "seconds": 50.62,
+      "recording_hash": "dfa820c7ec4a75b501072c02b7f265fc42858faa92cd969b599202213b3a8364"
     },
     "אַחַד הָעם": {
       "url": "https://pub-5e092e9cf4bc41f39b4debb908ef6ee7.r2.dev/app/audio/ef2b33afeb949b3f60aa278fa2fcb9b2ace32288ed5d94e7daaf9e1f7ef69c3e.mp3",
@@ -379,10 +379,10 @@
       "recording_hash": "6738c7bf65ee0c164c5009e632cd34489aa9c77d70fdc6a46842bd222a75e5eb"
     },
     "יפו": {
-      "url": "https://pub-5e092e9cf4bc41f39b4debb908ef6ee7.r2.dev/app/audio/73badb682035c3484f0c89a438966730c8129ffd99845fa5ee5509f95f13f440.mp3",
-      "sha256": "73badb682035c3484f0c89a438966730c8129ffd99845fa5ee5509f95f13f440",
-      "seconds": 84.04,
-      "recording_hash": "badbaadd899ac7e6c3b743b21168105cee28cb770bd64a6878ff78b7078c55b0"
+      "url": "https://pub-5e092e9cf4bc41f39b4debb908ef6ee7.r2.dev/app/audio/d2d08c3d246d60d7a3653412e42581b796f62a3b74d809f9d509cf917c93f355.mp3",
+      "sha256": "d2d08c3d246d60d7a3653412e42581b796f62a3b74d809f9d509cf917c93f355",
+      "seconds": 92.3,
+      "recording_hash": "af24093e8587a0c85b8e9c0786b2a14602de7f0252919120388c24e6a18e0f82"
     },
     "לִילְיֶנבְּלוּם, משה ליב": {
       "url": "https://pub-5e092e9cf4bc41f39b4debb908ef6ee7.r2.dev/app/audio/7d8e49133a214026e701383f2e592345a61c806fa84a6fa7d1591779eda29641.mp3",
@@ -571,10 +571,10 @@
       "recording_hash": "7f4c0bf5787ff220ff04874e8b7cf280fd93a57a2a47a92d518f5e3d205d0868"
     },
     "ריב\"ל": {
-      "url": "https://pub-5e092e9cf4bc41f39b4debb908ef6ee7.r2.dev/app/audio/575b7e66b402f25fd7f82f3c2c8def2899602c821ec50c8358de36ef413250f1.mp3",
-      "sha256": "575b7e66b402f25fd7f82f3c2c8def2899602c821ec50c8358de36ef413250f1",
-      "seconds": 47.1,
-      "recording_hash": "6b41cba6eecc53cada7585698050ff638a3c08169018dc838dc45d390e363a83"
+      "url": "https://pub-5e092e9cf4bc41f39b4debb908ef6ee7.r2.dev/app/audio/1d766021da53160c5d348c3c1690271b8ac06a4c181eb0e11b7e1b18e0445e02.mp3",
+      "sha256": "1d766021da53160c5d348c3c1690271b8ac06a4c181eb0e11b7e1b18e0445e02",
+      "seconds": 48.41,
+      "recording_hash": "ab50a69ca32ee7af45621dc45ee4d6fbbb60c0f3c9534fa5031810be3c561919"
     },
     "ריינס, יצחק יעקב": {
       "url": "https://pub-5e092e9cf4bc41f39b4debb908ef6ee7.r2.dev/app/audio/b0148551388e1ad035e2c613b86d9dcd233c852cfbf2efcc0042d07706a95117.mp3",
