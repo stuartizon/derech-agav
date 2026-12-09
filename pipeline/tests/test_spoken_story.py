@@ -61,6 +61,11 @@ def test_finds_names_with_an_apostrophe() -> None:
     assert spoken_text(entry("Her brother Ya'akov."), POINTED) == "Her brother יַעֲקֹב."
 
 
+def test_says_a_name_marked_english_in_english() -> None:
+    story = entry("Allenby met Abba.")
+    assert spoken_text(story, {"Allenby": None, "Abba": "אַבָּא"}) == "Allenby met אַבָּא."
+
+
 def test_loads_the_list(tmp_path: Path) -> None:
     path = tmp_path / "pointed-names.json"
     path.write_text(json.dumps(POINTED, ensure_ascii=False))
@@ -71,7 +76,9 @@ def test_committed_list_is_sorted_english_to_pointed_hebrew() -> None:
     pointed = load_pointed_names(POINTED_NAMES)
     assert list(pointed) == sorted(pointed, key=str.casefold)
     assert [english for english in pointed if not is_name(english)] == []
-    assert [english for english, hebrew in pointed.items() if not is_pointed(hebrew)] == []
+    # A name with no Hebrew is said in English, and stays on the list so it isn't drafted again.
+    unpointed = [e for e, hebrew in pointed.items() if hebrew is not None and not is_pointed(hebrew)]
+    assert unpointed == []
 
 
 def test_a_pointed_name_has_points_on_every_word() -> None:

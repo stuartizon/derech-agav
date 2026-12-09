@@ -90,6 +90,16 @@ def test_tells_claude_the_names_already_pointed_and_keeps_their_pointing(tmp_pat
     assert pointed["Rehovot"] == "רְחוֹבוֹת"
 
 
+def test_keeps_a_name_marked_english(tmp_path: Path) -> None:
+    paths = files(tmp_path, {"Rachel": None}, (RACHEL, RACHEL_EN))
+    pointer = FakePointer({"רחל": [name("Rachel", "רָחֵל")]})
+
+    point_names(*paths, pointer)
+
+    assert pointer.asked[0][2] == ["Rachel"]
+    assert json.loads(paths[2].read_text()) == {"Rachel": None}
+
+
 def test_leaves_out_names_not_in_the_story_or_without_points(tmp_path: Path) -> None:
     paths = files(tmp_path, {}, (RACHEL, RACHEL_EN))
     pointer = FakePointer(
