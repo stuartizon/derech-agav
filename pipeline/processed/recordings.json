@@ -1,0 +1,64 @@
+{
+  "recordings": {
+    "אבא ושרה": {
+      "url": "https://pub-5e092e9cf4bc41f39b4debb908ef6ee7.r2.dev/app/audio/a6fe5839d5a25788eaaf38013bc9dce21dc28d475c67db063e469bdcfd5037cd.mp3",
+      "sha256": "a6fe5839d5a25788eaaf38013bc9dce21dc28d475c67db063e469bdcfd5037cd",
+      "seconds": 82.42,
+      "recording_hash": "2f90b805dab091b24d2fb8c4924d2f2a6d7495fc8938e4bf2d6d0af0ebf4dd22"
+    },
+    "ביאליק חיים נחמן": {
+      "url": "https://pub-5e092e9cf4bc41f39b4debb908ef6ee7.r2.dev/app/audio/5c4a2f3bb1a4adf407deb080e1c3a12069f23d12717639f099adc3ec895cf48d.mp3",
+      "sha256": "5c4a2f3bb1a4adf407deb080e1c3a12069f23d12717639f099adc3ec895cf48d",
+      "seconds": 95.74,
+      "recording_hash": "5db3749aae55cf1fd160ac602d06f0f62a38408830b3bda724e600bb0e8c403a"
+    },
+    "דיזנגוף, מאיר": {
+      "url": "https://pub-5e092e9cf4bc41f39b4debb908ef6ee7.r2.dev/app/audio/47fe5276f5119c28920ce4e511eca90d8b9f6cf75dd416bb621c090e4842bc61.mp3",
+      "sha256": "47fe5276f5119c28920ce4e511eca90d8b9f6cf75dd416bb621c090e4842bc61",
+      "seconds": 103.3,
+      "recording_hash": "67b2644763d34d2dfe10f83801429009f2e7ddc33335aaad1e772ed146b82ba8"
+    },
+    "הרצל, בנימין זאב, ד\"ר": {
+      "url": "https://pub-5e092e9cf4bc41f39b4debb908ef6ee7.r2.dev/app/audio/6e217f9f44317fec0e933c33f4d5bbea823b91b2af78fb15c612c1e6855aa562.mp3",
+      "sha256": "6e217f9f44317fec0e933c33f4d5bbea823b91b2af78fb15c612c1e6855aa562",
+      "seconds": 158.21,
+      "recording_hash": "cf8d8ae421a7eedc213f24ace2c646a2c19f10c1090ffdc35ab64af22a0c8e1d"
+    },
+    "חנאניא יעקוב ג'ורג'": {
+      "url": "https://pub-5e092e9cf4bc41f39b4debb908ef6ee7.r2.dev/app/audio/face5272870e026feef9728de010cb6e7353ca4eeffcf9705bcdad09e26ee533.mp3",
+      "sha256": "face5272870e026feef9728de010cb6e7353ca4eeffcf9705bcdad09e26ee533",
+      "seconds": 28.18,
+      "recording_hash": "95cda56391698a3566280220409d853e6390c0333e75758ec87992e235a2197b"
+    },
+    "יוחנן בן זכאי": {
+      "url": "https://pub-5e092e9cf4bc41f39b4debb908ef6ee7.r2.dev/app/audio/6d9f5b6f6d635a560952c576b6df09e30c3ccfec7358da02a7706c6fc51b5c3c.mp3",
+      "sha256": "6d9f5b6f6d635a560952c576b6df09e30c3ccfec7358da02a7706c6fc51b5c3c",
+      "seconds": 64.08,
+      "recording_hash": "6738c7bf65ee0c164c5009e632cd34489aa9c77d70fdc6a46842bd222a75e5eb"
+    },
+    "ניל\"י": {
+      "url": "https://pub-5e092e9cf4bc41f39b4debb908ef6ee7.r2.dev/app/audio/907032a5b7ee5d783ae5b882f53ed8e9e5fd734fa7a23293dad36b6351f6645b.mp3",
+      "sha256": "907032a5b7ee5d783ae5b882f53ed8e9e5fd734fa7a23293dad36b6351f6645b",
+      "seconds": 100.51,
+      "recording_hash": "59a870c0af2315b576be866bc1d56aa143aafdf9ca81c3c87d908871b112ccef"
+    },
+    "רוטשילד, אדמונד ג'ימס": {
+      "url": "https://pub-5e092e9cf4bc41f39b4debb908ef6ee7.r2.dev/app/audio/e844a1aa4ef0feaedacca6ffa09f05ad510d4355ab8acf196e76b5cf87fd80fe.mp3",
+      "sha256": "e844a1aa4ef0feaedacca6ffa09f05ad510d4355ab8acf196e76b5cf87fd80fe",
+      "seconds": 122.04,
+      "recording_hash": "debd669883e8215b3f554124baeec6ee2ee66ce38a7d6b6daffe95b4ab080a50"
+    },
+    "רחל": {
+      "url": "https://pub-5e092e9cf4bc41f39b4debb908ef6ee7.r2.dev/app/audio/93935935e9c1bc3867237f4e08db2e2fcb070b7c87994ae918bafed8528ab996.mp3",
+      "sha256": "93935935e9c1bc3867237f4e08db2e2fcb070b7c87994ae918bafed8528ab996",
+      "seconds": 121.34,
+      "recording_hash": "7f4c0bf5787ff220ff04874e8b7cf280fd93a57a2a47a92d518f5e3d205d0868"
+    },
+    "שבזי, שלום": {
+      "url": "https://pub-5e092e9cf4bc41f39b4debb908ef6ee7.r2.dev/app/audio/03b633a6a030a6974a2becec5c3b6f0dc5098b91dd354afa17608151004a5c4a.mp3",
+      "sha256": "03b633a6a030a6974a2becec5c3b6f0dc5098b91dd354afa17608151004a5c4a",
+      "seconds": 66.12,
+      "recording_hash": "9cf35c94fe6509a954a3e8dfec192c6d5af944b15b3eb26ce1b1c19e185fb769"
+    }
+  }
+}

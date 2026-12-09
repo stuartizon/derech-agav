@@ -1,14 +1,18 @@
 """Tests for recording the stories with Gemini, and for cutting the noise at the end of a take."""
 
 import hashlib
+import io
 import json
+import math
+import subprocess
+import wave
 from array import array
 from pathlib import Path
 
 import pytest
 
 from derech_agav_pipeline.recordings.burst import RATE, cut_burst
-from derech_agav_pipeline.recordings.record import record_stories
+from derech_agav_pipeline.recordings.record import record_stories, samples, to_mp3
 
 WINDOW = RATE // 50  # 20 ms
 
@@ -37,6 +41,40 @@ def test_keeps_a_take_with_no_burst_and_trims_its_silence() -> None:
 def test_keeps_a_loud_word_too_short_to_be_a_burst() -> None:
     take = sound(2000, 50) + sound(12000, 2)
     assert cut_burst(take) == take
+
+
+def test_reads_the_samples_of_a_wav_file_without_its_header() -> None:
+    # Gemini sends a WAV file: read as samples, its header would be a loud click at the start.
+    take = sound(2000, 5)
+    wav = io.BytesIO()
+    with wave.open(wav, "wb") as out:
+        out.setnchannels(1)
+        out.setsampwidth(2)
+        out.setframerate(RATE)
+        out.writeframes(take.tobytes())
+    assert samples(wav.getvalue()) == take
+
+
+def test_reads_bare_samples_as_they_are() -> None:
+    take = sound(2000, 5)
+    assert samples(take.tobytes()) == take
+
+
+def test_an_mp3_starts_and_ends_with_half_a_second_of_silence() -> None:
+    # A 200 Hz tone, low enough for an MP3 to keep.
+    mp3 = to_mp3(
+        array("h", (round(8000 * math.sin(i * 2 * math.pi * 200 / RATE)) for i in range(RATE)))
+    )
+    decoded = subprocess.run(
+        ["ffmpeg", "-v", "error", "-i", "-", "-f", "s16le", "-ac", "1", "-ar", str(RATE), "-"],
+        input=mp3,
+        capture_output=True,
+        check=True,
+    ).stdout
+    heard = array("h", decoded)
+    loud = [i for i, x in enumerate(heard) if abs(x) > 1000]
+    assert loud[0] / RATE == pytest.approx(0.5, abs=0.07)
+    assert (len(heard) - loud[-1]) / RATE == pytest.approx(0.5, abs=0.07)
 
 
 RACHEL = {
@@ -91,7 +129,7 @@ def test_records_the_spoken_text_and_lists_the_recording(tmp_path: Path) -> None
     assert list(listed) == ["רחל"]
     assert listed["רחל"]["url"] == f"{URL}/app/audio/{sha256}.mp3"
     assert listed["רחל"]["sha256"] == sha256
-    assert listed["רחל"]["seconds"] == pytest.approx(49 / 50 + 0.5)
+    assert listed["רחל"]["seconds"] == pytest.approx(0.5 + 49 / 50 + 0.5)
     assert listed["רחל"]["recording_hash"]
 
 

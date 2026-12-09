@@ -8,10 +8,12 @@ its text, the voice or the style changes, or when asked to, for a better take.
 
 import base64
 import hashlib
+import io
 import json
 import os
 import subprocess
 import urllib.request
+import wave
 from array import array
 from collections.abc import Callable
 from pathlib import Path
@@ -27,6 +29,8 @@ STYLE = (
     "the first sentence. Words in Hebrew letters are Hebrew names: say them as a native Israeli "
     "speaker would, then carry on in English."
 )
+# Silence before the first word, so a story doesn't launch straight in.
+LEAD_SECONDS = 0.5
 # Silence after the last word, so a story doesn't stop dead.
 PAD_SECONDS = 0.5
 
@@ -35,7 +39,7 @@ Encode = Callable[[array], bytes]
 
 
 class GeminiVoice:
-    """Says text with Gemini, as 16-bit mono samples at 24 kHz. Needs GEMINI_API_KEY."""
+    """Says text with Gemini, as audio of 16-bit mono samples at 24 kHz. Needs GEMINI_API_KEY."""
 
     def __call__(self, text: str) -> bytes:
         body = {
@@ -56,12 +60,27 @@ class GeminiVoice:
         return base64.b64decode(reply["candidates"][0]["content"]["parts"][0]["inlineData"]["data"])
 
 
+def samples(audio: bytes) -> array:
+    """The samples of the audio Gemini sends: a WAV file, or bare samples.
+
+    Read as samples, a WAV file's header would be a loud click at the start of the take.
+    """
+    if audio[:4] == b"RIFF":
+        with wave.open(io.BytesIO(audio)) as wav:
+            audio = wav.readframes(wav.getnframes())
+    return array("h", audio)
+
+
 def to_mp3(samples: array) -> bytes:
-    """An MP3 of the samples, faded out over the last 30 ms and followed by a short silence."""
-    fade_from = max(0.0, len(samples) / RATE - 0.03)
+    """An MP3 of the samples, faded out over the last 30 ms, with short silences around them."""
+    fade_from = LEAD_SECONDS + max(0.0, len(samples) / RATE - 0.03)
     return subprocess.run(
         ["ffmpeg", "-v", "error", "-f", "s16le", "-ar", str(RATE), "-ac", "1", "-i", "-"]
-        + ["-af", f"afade=t=out:st={fade_from:.3f}:d=0.03,apad=pad_dur={PAD_SECONDS}"]
+        + [
+            "-af",
+            f"adelay=delays={LEAD_SECONDS * 1000:.0f}:all=1,"
+            f"afade=t=out:st={fade_from:.3f}:d=0.03,apad=pad_dur={PAD_SECONDS}",
+        ]
         + ["-b:a", "64k", "-f", "mp3", "-"],
         input=samples.tobytes(),
         capture_output=True,
@@ -103,14 +122,14 @@ def record_stories(
         key = recording_hash(text)
         if not again and recordings.get(entry["he_name"], {}).get("recording_hash") == key:
             continue
-        samples = cut_burst(array("h", speak(text)))
-        mp3 = encode(samples)
+        take = cut_burst(samples(speak(text)))
+        mp3 = encode(take)
         sha256 = hashlib.sha256(mp3).hexdigest()
         (out_dir / f"{sha256}.mp3").write_bytes(mp3)
         recordings[entry["he_name"]] = {
             "url": f"{public_url}/app/audio/{sha256}.mp3",
             "sha256": sha256,
-            "seconds": round(len(samples) / RATE + PAD_SECONDS, 2),
+            "seconds": round(LEAD_SECONDS + len(take) / RATE + PAD_SECONDS, 2),
             "recording_hash": key,
         }
         # Write after each story, so a failed run keeps what it has paid for.

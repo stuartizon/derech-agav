@@ -20,6 +20,7 @@ import com.derechagav.R
 import com.derechagav.stories.Narrator
 import com.derechagav.stories.Playback
 import com.derechagav.stories.Stories
+import com.derechagav.stories.Story
 import com.derechagav.streets.Fix
 import com.derechagav.streets.TestWalks
 import kotlinx.coroutines.CoroutineScope
@@ -55,8 +56,8 @@ class WalkServiceTest {
     private val spoken = mutableListOf<String>()
 
     private val narrator = object : Narrator {
-        override fun speak(text: String, from: Int, onProgress: (Int) -> Unit, onDone: () -> Unit) {
-            spoken += text
+        override fun speak(story: Story, from: Int, onProgress: (Int) -> Unit, onDone: () -> Unit) {
+            spoken += story.text
         }
 
         override fun stop() {}

@@ -12,4 +12,7 @@ object MapAssets {
 
     /** The street guide's entries in English, from pipeline/processed. */
     const val STORIES = "stories/street-guide.en.json"
+
+    /** Where the stories recorded so far are, from pipeline/processed. */
+    const val RECORDINGS = "stories/recordings.json"
 }

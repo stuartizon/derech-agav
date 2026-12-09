@@ -35,6 +35,7 @@ import androidx.lifecycle.Lifecycle
 import com.derechagav.map.CentreOnMe
 import android.Manifest.permission.POST_NOTIFICATIONS
 import com.derechagav.stories.Narrator
+import com.derechagav.stories.Story
 import com.derechagav.stories.Playback
 import com.derechagav.stories.Stories
 import com.derechagav.streets.Fix
@@ -110,8 +111,8 @@ class AppScreensTest {
     private val spoken = mutableListOf<String>()
 
     private val standInNarrator = object : Narrator {
-        override fun speak(text: String, from: Int, onProgress: (Int) -> Unit, onDone: () -> Unit) {
-            spoken += text.substring(from)
+        override fun speak(story: Story, from: Int, onProgress: (Int) -> Unit, onDone: () -> Unit) {
+            spoken += story.text.substring(from)
         }
 
         override fun stop() {}

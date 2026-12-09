@@ -57,9 +57,9 @@ class TextToSpeechNarrator(context: Context) : Narrator {
         main.post { chunkStarts[utteranceId]?.let(action) }
     }
 
-    override fun speak(text: String, from: Int, onProgress: (Int) -> Unit, onDone: () -> Unit) {
+    override fun speak(story: Story, from: Int, onProgress: (Int) -> Unit, onDone: () -> Unit) {
         generation++
-        val chunks = speechChunks(text, maxLength = TextToSpeech.getMaxSpeechInputLength() - 1, from = from)
+        val chunks = speechChunks(story.text, maxLength = TextToSpeech.getMaxSpeechInputLength() - 1, from = from)
         chunkStarts = chunks.associate { (start, _) -> "$generation:$start" to start }
         lastChunk = chunks.lastOrNull()?.let { (start, _) -> "$generation:$start" }
         this.onProgress = onProgress
