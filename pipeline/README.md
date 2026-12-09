@@ -278,6 +278,7 @@ What goes on the list:
 
 - Hebrew names of people and places, as Israelis say them: Ya'akov, Kinneret, Neve Tzedek, Tel Aviv, and foreign surnames Israelis say their own way, such as Dizengoff and Lilienblum.
 - Not English forms of names: Jerusalem, Jaffa, Jacob and Joseph stay English, as the text has them.
+- Write ג׳, ז׳ and צ׳ with the geresh mark (׳) right after the letter, before its vowel, as in סֶג׳ֶרָה: with an apostrophe the voice said Sejera as "Segera".
 - Pointing follows modern Israeli speech. Where the guide points a name, as in its heading "אֲבוּקה", start from that.
 
 The list only has the sample stories' names so far. Drafting the rest comes with the step that records the stories.
