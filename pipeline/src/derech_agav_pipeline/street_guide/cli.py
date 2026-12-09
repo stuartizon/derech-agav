@@ -3,21 +3,36 @@
 import argparse
 from pathlib import Path
 
-from .fetch import fetch_guide
+from .fetch import download_since_2005, fetch_guide
 from .opening import ClaudeOpener, open_stories
 from .respell import ClaudeRespeller, follow_street_titles, respell_guide
+from .since_2005 import pdf_text
 from .translate import ClaudeTranslator, translate_guide
 
 
 def street_guide_main() -> None:
     parser = argparse.ArgumentParser(
-        description="Fetch the municipal street guide from Wikisource and parse it."
+        description="Fetch the municipal street guide from Wikisource and the PDF of the "
+        "streets named since 2005, and parse them."
     )
     parser.add_argument("out", type=Path, help="JSON file to write")
+    parser.add_argument(
+        "--since-2005",
+        type=Path,
+        help="a copy of the PDF of the streets named since 2005, to use instead of downloading it",
+    )
     args = parser.parse_args()
-    entries = fetch_guide(args.out)
+    since_2005 = args.since_2005
+    entries = fetch_guide(
+        args.out,
+        get_since_2005=(lambda: pdf_text(since_2005)) if since_2005 else download_since_2005,
+    )
     pointers = sum(1 for entry in entries if entry["see"])
-    print(f"Wrote {args.out}: {len(entries)} entries, {pointers} of them pointers to others")
+    new = sum(1 for entry in entries if entry["revision"] is None)
+    print(
+        f"Wrote {args.out}: {len(entries)} entries, {pointers} of them pointers to others, "
+        f"{new} of them from the streets named since 2005"
+    )
 
 
 def translate_main() -> None:

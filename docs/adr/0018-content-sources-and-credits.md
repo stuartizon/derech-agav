@@ -2,6 +2,8 @@
 
 Date: 2026-11-28
 
+Its source for streets named since 2005 is superseded by [0031](0031-streets-named-since-2005-from-the-municipality-s-pdf.md).
+
 ## Context
 
 Stories need an authoritative account of who each street is named after, and the app needs street geometry. Both must be legally usable in a published app, with the right credits.

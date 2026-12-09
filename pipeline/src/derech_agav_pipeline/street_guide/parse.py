@@ -148,7 +148,7 @@ class Entry:
     see: str | None
     text: str
     letter: str
-    revision: int
+    revision: int | None
 
 
 def clean_wikitext(wikitext: str) -> str:
@@ -168,7 +168,7 @@ def clean_wikitext(wikitext: str) -> str:
     # Whatever markup is left is a link or template that was never closed.
     text = _UNCLOSED.sub("", text.replace("'''", ""))
     paragraphs = re.split(r"\n\s*\n", text)
-    lines = (_tidy(_join_lines(p)) for p in paragraphs)
+    lines = (tidy(_join_lines(p)) for p in paragraphs)
     return "\n\n".join(_SPACES.sub(" ", line) for line in lines if line)
 
 
@@ -318,7 +318,7 @@ def _join_lines(paragraph: str) -> str:
     )
 
 
-def _tidy(text: str) -> str:
+def tidy(text: str) -> str:
     text = _CROSS_REFERENCE.sub("", text)
     text = _NUMBER_AFTER_MAQAF.sub(r"\1\3\2 ", text)
     text = _SPACE_AFTER_MAQAF.sub(r"\1", text)

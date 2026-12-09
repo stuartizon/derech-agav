@@ -165,7 +165,9 @@ def open_stories(
         if not told_on or (names is not None and entry["he_name"] not in names):
             continue
         key = opening_hash(entry, told_on)
-        if entry.get("opening_hash") != key or _problem(entry, entry["text"], told_on):
+        if entry.get("opening_hash") != key or _problem(
+            entry, entry["text"], told_on, entry["name"]
+        ):
             todo.append((i, told_on, key))
 
     made = []
@@ -211,10 +213,10 @@ def _ask(opener: Open, entry: dict, streets: list[str]) -> tuple[dict, str | Non
     Returns the last reply, and what's wrong with it, or None if it fits.
     """
     reply = opener(entry, streets, None)
-    problem = _problem(reply, entry["text"], streets)
+    problem = _problem(reply, entry["text"], streets, entry["name"])
     if problem:
         reply = opener(entry, streets, {"opening": reply["opening"], "problem": problem})
-        problem = _problem(reply, entry["text"], streets)
+        problem = _problem(reply, entry["text"], streets, entry["name"])
     return reply, problem
 
 
@@ -230,7 +232,7 @@ def opening_hash(entry: dict, streets: list[str]) -> str:
     return hashlib.sha256(json.dumps(inputs, ensure_ascii=False).encode()).hexdigest()
 
 
-def _problem(reply: dict, text: str, streets: list[str]) -> str | None:
+def _problem(reply: dict, text: str, streets: list[str], name: str) -> str | None:
     """Why an opening can't be used, or None if it can."""
     if not text.startswith(reply["replaces"]):
         return f"the text doesn't start with {reply['replaces']!r}"
@@ -247,6 +249,15 @@ def _problem(reply: dict, text: str, streets: list[str]) -> str | None:
     repeated = not reply["replaces"] and _shared_words(reply["opening"], rest[:200])
     if repeated:
         return f"it says {repeated!r}, which the text then says again"
+    if not reply["replaces"]:
+        first = re.split(r"(?<=[.!?])\s", rest, maxsplit=1)[0]
+        named = _words(" ".join(streets)) | _words(name) | _NAMING_WORDS
+        facts = sorted((_words(reply["opening"]) - named) & _words(first))
+        if len(facts) >= 3:
+            return (
+                f"it says {', '.join(facts)}, which the first sentence then says again: "
+                "replace that sentence instead"
+            )
     if len(reply["opening"].split()) > MAX_WORDS:
         return f"it's longer than {MAX_WORDS} words: replace nothing and keep it short"
     if "—" in reply["opening"] or "·" in reply["opening"]:
@@ -265,6 +276,13 @@ _SMALL_WORDS = {
     *("a", "an", "the", "and", "or", "of", "in", "to", "for", "on", "at", "by", "with", "as"),
     *("from", "this", "that", "these", "those", "it", "its", "is", "are", "was", "were", "be"),
     *("which", "who", "whom", "whose", "his", "her", "their", "he", "she", "they"),
+}
+
+
+# Words an opening uses to say what a street is named for, which don't repeat any fact.
+_NAMING_WORDS = {
+    *("street", "street's", "named", "name", "namesake", "means", "meaning", "hebrew"),
+    *("honors", "remembers", "takes", "after"),
 }
 
 

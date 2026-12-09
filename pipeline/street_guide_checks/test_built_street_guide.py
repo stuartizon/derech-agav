@@ -1,4 +1,4 @@
-"""Checks on the real street guide, fetched from Wikisource and parsed."""
+"""Checks on the real street guide, fetched from Wikisource and the PDF and parsed."""
 
 import re
 
@@ -10,8 +10,16 @@ _LEFTOVERS = re.compile(
 
 def test_has_the_whole_guide(entries: list[dict]) -> None:
     # The Wikisource copy has about 1,900 headings across its 22 letters.
-    assert 1800 < len(entries) < 2100
-    assert len({entry["letter"] for entry in entries}) == 22
+    book = [entry for entry in entries if entry["revision"] is not None]
+    assert 1800 < len(book) < 2100
+    assert len({entry["letter"] for entry in book}) == 22
+
+
+def test_has_the_streets_named_since_2005(entries: list[dict]) -> None:
+    # The PDF has about 170 entries, after the book's, and updates a few of the book's.
+    since_2005 = [entry for entry in entries if entry["revision"] is None]
+    assert 150 < len(since_2005) < 200
+    assert entries[-150:] == since_2005[-150:]
 
 
 def test_every_entry_has_a_name(entries: list[dict]) -> None:
@@ -55,6 +63,16 @@ def test_well_known_entries(entries: list[dict]) -> None:
 
     # Yefet, a street in Jaffa named after Noah's son, with no years.
     assert by_name["יֶפֶת"]["born"] is None
+
+    # Dahlia Ravikovitch, the poet, from the PDF of the streets named since 2005.
+    ravikovitch = by_name["רביקוביץ דליה"]
+    assert (ravikovitch["born"], ravikovitch["died"]) == (1936, 2005)
+    assert ravikovitch["text"].startswith("משוררת, סופרת ומתרגמת ישראלית.")
+
+    # Lili Menachem, a one-line entry in the book, which the PDF tells in full.
+    menachem = by_name["מנחם, לילי"]
+    assert (menachem["revision"], menachem["born"]) == (None, 1918)
+    assert menachem["text"].startswith("גננת ומורה, אשת ציבור.")
 
 
 def test_text_is_tidy(entries: list[dict]) -> None:
