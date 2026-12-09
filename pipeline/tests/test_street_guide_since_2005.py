@@ -129,15 +129,16 @@ class TestFetchGuideWithTheStreetsSince2005:
         ]
         assert guide["since_2005"].endswith(".pdf")
 
-    def test_leaves_out_an_entry_the_guide_already_has(self, tmp_path: Path) -> None:
+    def test_updates_an_entry_the_guide_already_has_keeping_its_name(self, tmp_path: Path) -> None:
         out = tmp_path / "street-guide.json"
-        since_2005 = TITLE + page("שקד ( – )2003-1919עץ אחר.")
+        since_2005 = TITLE + page("שקד ( – )2003-1919עץ אחר, עם יותר.")
 
         fetch_guide(out, letters=["ש"], get_json=wikisource, get_since_2005=lambda: since_2005)
 
-        guide = json.loads(out.read_text())
-        assert [e["text"] for e in guide["entries"]] == ["עץ."]
-
+        [entry] = json.loads(out.read_text())["entries"]
+        assert (entry["name"], entry["letter"]) == ("שקד", "ש")
+        assert (entry["text"], entry["born"], entry["died"]) == ("עץ אחר, עם יותר.", 1919, 2003)
+        assert entry["revision"] is None
 
 def wikisource(url: str) -> dict:
     """Answers the MediaWiki API's query with one page, for the letter ש."""
