@@ -269,6 +269,24 @@ class TestOpenStories:
         assert "opening" not in entries(paths[1])[BIALIK["he_name"]]
 
 
+    def test_leaves_out_an_opening_that_replaces_nothing_but_repeats_the_first_sentence(
+        self, tmp_path: Path
+    ) -> None:
+        # The same facts in other words, so no run of five words gives it away.
+        balfour = english(
+            "בלפור",
+            "Lord Balfour",
+            "Prime Minister of Britain (1902–1905) and Foreign Secretary. He visited in 1925.",
+        )
+        reply = {
+            "opening": "Balfour Street is named for Lord Balfour, Prime Minister of Britain "
+            "from 1902 to 1905.",
+            "replaces": "",
+        }
+        paths = write_files(tmp_path, [balfour], [row("בלפור", "Balfour", "בלפור")])
+        assert open_stories(*paths, FakeOpener({"בלפור": reply})) == []
+
+
 class TestShapeFor:
     def test_gives_a_story_the_same_shape_every_time(self) -> None:
         assert shape_for("ביאליק, חיים נחמן") == shape_for("ביאליק, חיים נחמן")
