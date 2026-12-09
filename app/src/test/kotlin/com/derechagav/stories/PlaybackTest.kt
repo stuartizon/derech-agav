@@ -292,6 +292,30 @@ class PlaybackTest {
         assertEquals(9, nowPlaying.elapsedSeconds)
     }
 
+    /** The long story, recorded: its 419 characters take 30 seconds, about 14 a second. */
+    private val recordedStory = longStory.copy(recording = Recording("https://audio.example/bograshov.mp3", 30f))
+
+    @Test
+    fun `the times of a recorded story are its recording's`() {
+        playback.onStreet(recordedStory, "Bograshov")
+        narrator.reach(210)
+
+        val nowPlaying = playback.nowPlaying!!
+
+        assertEquals(30, nowPlaying.durationSeconds)
+        assertEquals(15, nowPlaying.elapsedSeconds)
+    }
+
+    @Test
+    fun `forward 10 seconds in a recorded story goes 10 seconds of its recording`() {
+        playback.onStreet(recordedStory, "Bograshov")
+
+        playback.skipForward()
+
+        // 10 of 30 seconds is 139.67 of the 419 characters, which is in the word that starts at 136.
+        assertEquals(recordedStory.text to 136, narrator.spoken.last())
+    }
+
     /** Records what it was asked to say, and lets a test move the speech along. */
     @Test
     fun `playing a story now cuts in on the one that's playing`() {
@@ -337,8 +361,8 @@ class PlaybackTest {
         private var onProgress: (Int) -> Unit = {}
         private var onDone: () -> Unit = {}
 
-        override fun speak(text: String, from: Int, onProgress: (Int) -> Unit, onDone: () -> Unit) {
-            spoken += text to from
+        override fun speak(story: Story, from: Int, onProgress: (Int) -> Unit, onDone: () -> Unit) {
+            spoken += story.text to from
             stopped = false
             this.onProgress = onProgress
             this.onDone = onDone

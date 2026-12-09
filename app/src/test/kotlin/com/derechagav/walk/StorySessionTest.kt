@@ -30,7 +30,7 @@ class StorySessionTest {
     private var onProgress: (Int) -> Unit = {}
 
     private val narrator = object : Narrator {
-        override fun speak(text: String, from: Int, onProgress: (Int) -> Unit, onDone: () -> Unit) {
+        override fun speak(story: Story, from: Int, onProgress: (Int) -> Unit, onDone: () -> Unit) {
             stopped = false
             this@StorySessionTest.onProgress = onProgress
         }
