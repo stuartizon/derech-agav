@@ -140,6 +140,7 @@ class TestFetchGuideWithTheStreetsSince2005:
         assert (entry["text"], entry["born"], entry["died"]) == ("עץ אחר, עם יותר.", 1919, 2003)
         assert entry["revision"] is None
 
+
 def wikisource(url: str) -> dict:
     """Answers the MediaWiki API's query with one page, for the letter ש."""
     revision = {"revid": 1067759, "slots": {"main": {"content": "== שקד ==\nעץ."}}}
