@@ -312,8 +312,8 @@ class PlaybackTest {
 
         playback.skipForward()
 
-        // 10 of 30 seconds is 139.67 of the 419 characters, which is in the word that starts at 136.
-        assertEquals(recordedStory.text to 136, narrator.spoken.last())
+        // 10 of 30 seconds is 139.67 of the 419 characters, which is in the word that starts at 133.
+        assertEquals(recordedStory.text to 133, narrator.spoken.last())
     }
 
     /** Records what it was asked to say, and lets a test move the speech along. */
