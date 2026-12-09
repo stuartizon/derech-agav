@@ -59,7 +59,8 @@ jobs:
         if: always()
         run: |
           shopt -s nullglob
-          for file in pipeline/out/recordings/*.mp3; do
+          # TEMPORARY, remove before merging: the recordings with silence added at the start.
+          for file in pipeline/out/recordings/*.mp3 pipeline/repaired-recordings/*.mp3; do
             .github/scripts/upload-to-r2 "$file" app/audio mp3 | sed -n 's/^url=//p' >> "$GITHUB_STEP_SUMMARY"
           done
 
