@@ -268,7 +268,6 @@ class TestOpenStories:
         assert made == []
         assert "opening" not in entries(paths[1])[BIALIK["he_name"]]
 
-
     def test_leaves_out_an_opening_that_replaces_nothing_but_repeats_the_first_sentence(
         self, tmp_path: Path
     ) -> None:
