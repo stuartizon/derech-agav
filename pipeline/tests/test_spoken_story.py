@@ -77,7 +77,7 @@ def test_committed_list_is_sorted_english_to_pointed_hebrew() -> None:
     assert list(pointed) == sorted(pointed, key=str.casefold)
     assert [english for english in pointed if not is_name(english)] == []
     # A name with no Hebrew is said in English, and stays on the list so it isn't drafted again.
-    unpointed = [e for e, hebrew in pointed.items() if hebrew is not None and not is_pointed(hebrew)]
+    unpointed = [e for e, he in pointed.items() if he is not None and not is_pointed(he)]
     assert unpointed == []
 
 

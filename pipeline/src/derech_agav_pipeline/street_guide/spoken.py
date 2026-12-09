@@ -9,21 +9,26 @@ in one place. The text shown in the app keeps the English names.
 
 import json
 import re
-from collections.abc import Iterable
+from collections.abc import Iterable, Mapping
 from functools import cache
 from pathlib import Path
 
 POINTED_NAMES = Path(__file__).parents[3] / "processed/pointed-names.json"
 
 
-def load_pointed_names(path: Path = POINTED_NAMES) -> dict[str, str]:
-    """The list of names, from the English form in the stories to its pointed Hebrew."""
+def load_pointed_names(path: Path = POINTED_NAMES) -> dict[str, str | None]:
+    """The list of names, from the English form in the stories to its pointed Hebrew.
+
+    A name with no Hebrew (null) is said in English. It stays on the list so it isn't drafted
+    again.
+    """
     return json.loads(path.read_text())
 
 
-def spoken_text(entry: dict, pointed: dict[str, str]) -> str:
+def spoken_text(entry: dict, pointed: Mapping[str, str | None]) -> str:
     """The story as it's said: its opening, then its text, with names in pointed Hebrew."""
-    return _pattern(tuple(pointed)).sub(lambda match: pointed[match[0]], opened_text(entry))
+    hebrew = {name: h for name, h in pointed.items() if h is not None}
+    return _pattern(tuple(hebrew)).sub(lambda match: hebrew[match[0]], opened_text(entry))
 
 
 def opened_text(entry: dict) -> str:

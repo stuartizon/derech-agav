@@ -43,7 +43,8 @@ Israeli life: Dizengoff, Lilienblum, Bialik, Feinberg, Bluwstein.
 - Not names with a usual English form, which the voice already says well: Jerusalem, Jaffa, \
 Jacob, Joseph, Moses, Galilee, Samaria, Egypt, Damascus, Sanhedrin, Talmud, Kabbalah. Not \
 people and places abroad that aren't part of Israeli life: Odessa, Kishinev, Paris, \
-Rothschild, Vespasian. Not Arabic names of Arab people, such as Yacoub George Hanania. Not \
+Rothschild, Vespasian, General Allenby, Theodor Herzl's first name, a ship called \
+Ruslan. Not Arabic names of Arab people, such as Yacoub George Hanania. Not \
 English words.
 
 How to give them:
@@ -190,7 +191,7 @@ def names_hash(hebrew: dict, spoken: str) -> str:
 
 def _problem(found: dict, spoken: str, pointed: dict[str, str]) -> str | None:
     if found["english"] in pointed:
-        return f"it's already {pointed[found['english']]}"
+        return f"it's on the list already, as {pointed[found['english']] or 'English'}"
     if not is_name(found["english"]) or not names_in(spoken, [found["english"]]):
         return "the story doesn't say it"
     if not is_pointed(found["hebrew"]):

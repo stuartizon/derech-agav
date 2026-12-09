@@ -50,7 +50,7 @@ def name(english: str, hebrew: str, sure: bool = True) -> dict:
 
 
 def files(
-    tmp_path: Path, pointed: dict[str, str], *pairs: tuple[dict, dict]
+    tmp_path: Path, pointed: dict[str, str | None], *pairs: tuple[dict, dict]
 ) -> tuple[Path, Path, Path]:
     paths = (tmp_path / "guide.json", tmp_path / "en.json", tmp_path / "pointed.json")
     paths[0].write_text(json.dumps({"entries": [he for he, _ in pairs]}, ensure_ascii=False))
