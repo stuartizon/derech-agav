@@ -285,6 +285,21 @@ class TestOpenStories:
         paths = write_files(tmp_path, [balfour], [row("בלפור", "Balfour", "בלפור")])
         assert open_stories(*paths, FakeOpener({"בלפור": reply})) == []
 
+    def test_finds_the_first_sentence_when_it_ends_in_a_quote(self, tmp_path: Path) -> None:
+        bielski = english(
+            "האחים בילסקי",
+            "Bielski Brothers",
+            'Known as the "Bielski Partisans." They were Jewish partisans from western Belarus.',
+        )
+        reply = {
+            "opening": "Bielski Brothers Street is named for Jewish partisans in western Belarus.",
+            "replaces": "",
+        }
+        paths = write_files(
+            tmp_path, [bielski], [row("האחים בילסקי", "Bielski Brothers", "האחים בילסקי")]
+        )
+        assert open_stories(*paths, FakeOpener({"האחים בילסקי": reply})) != []
+
 
 class TestShapeFor:
     def test_gives_a_story_the_same_shape_every_time(self) -> None:
