@@ -5049,12 +5049,12 @@
       "letter": "ה",
       "he_name": "הגבורה",
       "input_hash": "3354577ec50b4e78bfb2fc9eecfafcc2f5fcdc6334791c9adc740f44c0b2b64a",
-      "name": "HaGevura",
+      "name": "Heroism",
       "text": "A symbolic name, commemorating the acts of heroism in the War of Independence of 1948, in which some 6,000 soldiers and civilians fell – one for every hundred Jews then living in the Land of Israel.",
       "spellings_hash": "c2c8d9dffdbac0498082a028ae29c2adfb626859acf2b9c1e3778e53c17e1978",
       "opening": "HaGvura Street and HaGvura Path take their names from heroism, the Hebrew word they carry.",
       "replaces": "",
-      "opening_hash": "e4b05dc69353cccb34bd4edae1e39fa25cc5c9adf3fb6076f2744ec604b0fb23"
+      "opening_hash": "ff2e96b8470f4578807385cc4002a2b959940bdcffc04664fdf9009a4e6235cf"
     },
     {
       "letter": "ה",
@@ -5875,7 +5875,7 @@
       "input_hash": "5f556035820fece3f396cfd88bca14d7e9ee33bb5ad74b55d7657e1895dec94b",
       "name": "Tzadok HaCohen",
       "text": "Chief Rabbi of the Jews of France. He translated the Bible into French and came forward to stand up to the wave of antisemitism during the Dreyfus trial. He was one of the Chovevei Tzion, a strong supporter of Jewish settlement in the Land of Israel, and he urged Baron Rothschild to support it.",
-      "spellings_hash": "f47394abc12fbb0db4878c33fe77b0d809c0e68aedb584c5dfea86b0f7f8cd05",
+      "spellings_hash": "440a635ee7c523b3dd4ab0b56d61f398e8ead7d700816abb11cadd31053c56cf",
       "opening": "Tzadok HaCohen Street remembers Tzadok HaCohen, Chief Rabbi of the Jews of France.",
       "replaces": "Chief Rabbi of the Jews of France.",
       "opening_hash": "844997882efa9adcddf14cee52d924eccec81843f6f2167748ac0fab5af07924"
@@ -6254,10 +6254,10 @@
       "input_hash": "c40a4ebca4837dea0603ebd9f2a1d2df3e30adaa4ebc555a65b82a18af9b33fe",
       "name": "HaMelitz",
       "text": "A Hebrew newspaper printed in Russia. It began appearing in 1860 and championed Hibbat Zion and later Zionism. Its writers included M. L. Lilienblum, J. L. Gordon and Ahad Ha'am. Its editor was Alexander Zederbaum. Other streets in Tel Aviv are named after periodicals, such as HaMagid; in the past there were more such streets, such as HaLevanon and HaMe'assefim.",
-      "spellings_hash": "1dfccf043c5ddba357d2de2a6682ad3753e29cd2dfd8add333dac4ab4568b3b4",
-      "opening": "Hamelitz Street is named for HaMelitz, a Hebrew newspaper printed in Russia.",
+      "spellings_hash": "48b5fea2b76520098788159e7ae00097830c7becbb3d43dbc13c5f6031c31d20",
+      "opening": "HaMelitz Street is named for HaMelitz, a Hebrew newspaper printed in Russia.",
       "replaces": "A Hebrew newspaper printed in Russia.",
-      "opening_hash": "3a3221953ede3aaafb9a117793f8f8961d7d7f6c8a72e467ae9e7fcd8e9ccbd2"
+      "opening_hash": "475a62e443a293324301d1ae8e82412a4183b4b74b66e3f9e8e257782459fdfe"
     },
     {
       "letter": "ה",
@@ -7160,7 +7160,7 @@
       "input_hash": "b7009f251f0584a6abbf77655fe3b45a0bccecd4f3fe34ce17d5d59dc03344fa",
       "name": "The Rabbi of Bacharach",
       "text": "A story by Heinrich Heine about the life of the Jews in the town of Bacharach, Germany, in the Middle Ages. Heine began writing the story in 1822 and never finished it; the unfinished story has been translated into Hebrew several times since 1886 (by Ya'avetz, published in HaMelitz).",
-      "spellings_hash": "7a08a36deba3fda9966678e54097f6af818937004ebb22b3fa4cc6cb8b97ead4",
+      "spellings_hash": "3e85589094ca2692510d04239d884a2db50ad84443ff0c6be9fe1ca5e3f62da9",
       "opening": "HaRav MiBachrach means the Rabbi of Bacharach.",
       "replaces": "",
       "opening_hash": "a915da4cd8eb5f5563a29e522674f7764c91985a8d94afb29d69780990ca519f"
@@ -7192,11 +7192,11 @@
       "he_name": "הרבי מפשיסחא",
       "input_hash": "d352dcda83f48f395068e7ff3695696c924394ca6a5f8207ae70735c5e8df3bb",
       "name": "The Rebbe of Peshischa",
-      "text": "Rabbi Yaakov Yitzchak ben Asher (1766–1813), also known as the Holy Jew. He was considered an exceptional genius. He headed a yeshiva in Apta and became a follower of Hasidism. He was the son-in-law of the Rebbe of Lelov, and under his father-in-law's influence he traveled to the Seer of Lublin and became his disciple.",
+      "text": "Rabbi Yaakov Yitzhak ben Asher (1766–1813), also known as the Holy Jew. He was considered an exceptional genius. He headed a yeshiva in Apta and became a follower of Hasidism. He was the son-in-law of the Rebbe of Lelov, and under his father-in-law's influence he traveled to the Seer of Lublin and became his disciple.",
       "spellings_hash": "5e1ed96bf186b1af18d7057ae67de7f932643cc9388f647eaf5d9b11cc522cb5",
       "opening": "HaRabbi MiPeshischa Street is named for the Rebbe of Peshischa.",
       "replaces": "",
-      "opening_hash": "b6ef44b49e7e9413b728e36ca92bfd83b6969790dad4b82c735c300269c9aab9"
+      "opening_hash": "ef8a1d6942e9f8bcfb0ef8ad7713052c07e3a9a63e22762c9a249d65ec04429f"
     },
     {
       "letter": "ה",
@@ -8896,12 +8896,12 @@
       "letter": "ח",
       "he_name": "חידושי הרי\"ם",
       "input_hash": "3afcc8acd6d345047a25bda21e81cb4b13b54c1be6009e6587b23ef2f4756787",
-      "name": "Hidushei HaRim",
-      "text": "The title of the book by Rabbi Yitzchak Meir Alter (1799–1866), the greatest authority on Jewish law of his generation. He was a disciple of the Maggid of Kozienice (Rabbi Israel) and his son, and of Rabbi Simcha Bunim of Peshischa and the Rebbe of Kotzk. When the last of these teachers died in 1859, he succeeded him and founded a dynasty of Hasidic rebbes of his own, the Gur Hasidic dynasty, named after a town, Góra Kalwaria, near Warsaw.",
-      "spellings_hash": "e0ed365a064954d04353974b389ec501fd309e23618b1b56941eb61f99c81b64",
-      "opening": "Chidushei Harim Street is named for a book, the title of the work by Rabbi Yitzchak Meir Alter, who lived from 1799 to 1866, the greatest authority on Jewish law of his generation.",
-      "replaces": "The title of the book by Rabbi Yitzchak Meir Alter (1799–1866), the greatest authority on Jewish law of his generation.",
-      "opening_hash": "5e488950421bde98d60dd1859d9b049d76416a7e768ac06d44dc2e200e126852"
+      "name": "Chidushei HaRim",
+      "text": "The title of the book by Rabbi Yitzhak Meir Alter (1799–1866), the greatest authority on Jewish law of his generation. He was a disciple of the Maggid of Kozienice (Rabbi Israel) and his son, and of Rabbi Simcha Bunim of Peshischa and the Rebbe of Kotzk. When the last of these teachers died in 1859, he succeeded him and founded a dynasty of Hasidic rebbes of his own, the Gur Hasidic dynasty, named after a town, Góra Kalwaria, near Warsaw.",
+      "spellings_hash": "3cb630b9d06e7c5b324fca39ea1644e286c696a3baeb4bbefc77e7fafb65d2e4",
+      "opening": "Chidushei HaRim Street is named for a book, the title of the work by Rabbi Yitzhak Meir Alter, who lived from 1799 to 1866, the greatest authority on Jewish law of his generation.",
+      "replaces": "The title of the book by Rabbi Yitzhak Meir Alter (1799–1866), the greatest authority on Jewish law of his generation.",
+      "opening_hash": "94b3b48ae6ed81bfee75f4774ae1b44551ee58f4759f3410fc4eed063044cd2c"
     },
     {
       "letter": "ח",
@@ -9278,12 +9278,12 @@
       "letter": "ח",
       "he_name": "חרָוּץ",
       "input_hash": "d773db93b3d35d290cf609edb98b07b87f9839337b6094fb44799d58d3203874",
-      "name": "Harutz",
+      "name": "Diligent",
       "text": "Diligent: someone who does their work faithfully, or who acts energetically and thoroughly. Nearby are other streets with similar meanings.",
       "spellings_hash": "1666aceab446db876e9fa9ecf5a6ae73fd5efeab7d852b8fd4e60cc1dc209119",
       "opening": "HaCharutz Street means the diligent, someone who does their work faithfully, or who acts energetically and thoroughly.",
       "replaces": "Diligent: someone who does their work faithfully, or who acts energetically and thoroughly.",
-      "opening_hash": "27fd7ea491bd1642d22194e33c206504145e674cf78ba4ce38f284bb123af602"
+      "opening_hash": "e25dcecd941847d63f684d169806dc978ab4acd4a91971248a8d53b3f6dbe78a"
     },
     {
       "letter": "ח",
@@ -9335,7 +9335,7 @@
       "input_hash": "9ef9f2a0abc6c6a7acc8bc1c513365a2625d0e0f28618141b407beefa1fb4359",
       "name": "Rabindranath Tagore",
       "text": "Indian poet and philosopher who expressed sympathy for Zionism. He wrote in Bengali and translated some of his work into English. He also wrote novels and plays. In 1913 he was awarded the Nobel Prize in Literature. Starting in 1922, many of his books were translated into Hebrew, among them The Gardener (translated by D. Frischmann), Lover's Gift (translated by P. Shalev-Toren), and Fireflies (translated by R. Avinoam). The decision to name the street after him was made on the 100th anniversary of his birth.",
-      "spellings_hash": "9c7b32332a7a288ed6dea8d0aeab076a876288ffe4f89cba2e2b9900db129cb6",
+      "spellings_hash": "ea7ac450f1c0c7ac4fea11b63f693b0ee365706f7942bf791fa9b8c725077c71",
       "opening": "Tagore Street is named for Rabindranath Tagore, and so is Tagore Alley.",
       "replaces": "",
       "opening_hash": "5e46b474ebbf494f58b02512d285286f8a4aef094b05ebdbff221916ac97a903"
@@ -9654,12 +9654,12 @@
       "letter": "י",
       "he_name": "יב",
       "input_hash": "2386d23b59aa99752c745a5234a1871a86e3cd7f7e0e4559ff20c06a78712622",
-      "name": "Yod Bet",
+      "name": "Yud Bet",
       "text": "12, in the system of counting with the letters of the Hebrew alphabet.",
       "spellings_hash": "f3fabf3291229325bfc4640e46cfc02ff17a049d3bcf907971b9b648bd7797e6",
       "opening": "Yud Bet Street is named for the number 12, as it's written in the system of counting with the letters of the Hebrew alphabet.",
       "replaces": "12, in the system of counting with the letters of the Hebrew alphabet.",
-      "opening_hash": "5d402edcc040ba32976c71836dceb1283c6382c3f5c75a4ec0f5260bb34ed921"
+      "opening_hash": "b79d33c79a2413bed067db2f2bcbe13d7b0dd3b5a3e0e48adc0d83e680e317d5"
     },
     {
       "letter": "י",
@@ -9687,12 +9687,12 @@
       "letter": "י",
       "he_name": "יג",
       "input_hash": "dd7566f4fa688dc28a492db760562a786aa19514b83e6087f23b26f08656e4e0",
-      "name": "Yod Gimel",
+      "name": "Yud Gimel",
       "text": "In the system of counting with the letters of the Hebrew alphabet, 13.",
       "spellings_hash": "78763c17848e9b81c0b21809dc5d8f8dc42c0aefbba5cb07c7558f42cb7d001b",
       "opening": "Yud Gimel Street is named for the number 13, as written in the system of counting with the letters of the Hebrew alphabet.",
       "replaces": "In the system of counting with the letters of the Hebrew alphabet, 13.",
-      "opening_hash": "c4407fefde52342cd235fe054aa3ca36433cafbff829987605121693f40ac240"
+      "opening_hash": "1e69f3b6096c3fc3ee06173dec60ce33bf9923903a9564f27b1caabce3f6a9f5"
     },
     {
       "letter": "י",
@@ -12949,7 +12949,7 @@
       "input_hash": "54e836e0ba5b46981c7f6134d831619c9488e98265c268b52c5617f7d469acc9",
       "name": "Mikraei Kodesh",
       "text": "The title of a book by Tzvi Pesach Frank (1873-1960), rabbi of Jerusalem, who is considered one of the greatest rabbis in the Land of Israel. He was born in Lithuania, studied at the Telz and Slobodka yeshivas, immigrated to the Land of Israel in 1893 and settled in Jerusalem. In 1895 he married, and in 1902 he moved to Jaffa on his own in order to study in seclusion. He was a friend of Rabbi Kook, and in 1919 he recommended that Kook be chosen as rabbi of Jerusalem. He was considered the leader of the moderate faction of the \"Old Yishuv\" (the Haredim) and played a key role in establishing the Chief Rabbinate of the Land of Israel in 1921. In 1936, after Rabbi Kook's death, he was elected rabbi of Jerusalem.",
-      "spellings_hash": "4720391c5f29aca287665b33532a2d814ba3c7634c5c4ddb915027225123868a",
+      "spellings_hash": "c9f9f42bf2730d468aa7b1196a43d7b091c73f27ccb5d59d67a05319c8d37778",
       "opening": "Mikraei Kodesh Street is named for a book.",
       "replaces": "",
       "opening_hash": "08ef4b5e6ed748a5919e196fced4a557ad12f0657bdb6808804cb66ca8f777be"
@@ -13391,12 +13391,12 @@
       "letter": "נ",
       "he_name": "נ\"ז",
       "input_hash": "3e0efb7684b21c334802f22b060cbf35f5256c2e3fc8a1a684677ec6b1bf4e6f",
-      "name": "Nun-Zayin",
+      "name": "Nun Zain",
       "text": "57, in the Hebrew system of writing numbers with the letters of the alphabet.",
       "spellings_hash": "4d624f1e0903d791608e405f024cf5144db2a2bc4404221119e4c5903bb4dabd",
       "opening": "Nun Zain Street is named for the number 57, written in the Hebrew system of writing numbers with the letters of the alphabet.",
       "replaces": "57, in the Hebrew system of writing numbers with the letters of the alphabet.",
-      "opening_hash": "7ea96493a89b5e02a68430230bf5bf7bd387ba6ba8d92d6abbd5a33bac15f042"
+      "opening_hash": "027a12c00031fe5ce08043276d8e752b149929593e81602024d20eb70543ba63"
     },
     {
       "letter": "נ",
@@ -13951,12 +13951,12 @@
       "letter": "ס",
       "he_name": "ס\"ה",
       "input_hash": "30be4661ad708ec13be23946634373b14511942b59cc628c9f4f1a065bdf0f12",
-      "name": "Samekh-He",
+      "name": "Samech Hei",
       "text": "In the system of numbering based on the Hebrew alphabet, 65.",
       "spellings_hash": "46347a889670b438cac96728f51a336bcbc265aa548de2ce180267ad6e407eb2",
       "opening": "Samech Hei Street is named for the number 65, in the system of numbering based on the Hebrew alphabet.",
       "replaces": "In the system of numbering based on the Hebrew alphabet, 65.",
-      "opening_hash": "20a9344e96bd283ca9f7007d3bf4cf924672d683840f7314bf64f36d543ade5f"
+      "opening_hash": "a8d99b8422ed3d466f7e4826d2b229b2988af4a84199e046db39cf4b21cb7c55"
     },
     {
       "letter": "ס",
@@ -14887,7 +14887,7 @@
       "input_hash": "cf3847896d430275daecbba12eb2bcfddccf9b3d3eda771d1c30d4c534435472",
       "name": "Ayalon Valley",
       "text": "At the foot of the Judean Mountains, on the edge of the Shephelah. In ancient times, roads ran through it from the coast up to the mountains of Samaria and Judea: the Beth Horon Ascent and the Sha'ar HaGai road. On the Beth Horon Ascent, Joshua pursued the kings of the Amorites, and here he commanded, \"Sun, stand still at Gibeon, and Moon, in the Valley of Ayalon\" (Joshua 10); and Saul's army pursued the Philistines \"from Michmash to Ayalon\" (1 Samuel 14). Battles were also fought here in the times of the Hasmoneans, the Romans, the Arabs and the Crusaders, and in the War of Independence (the battles of Latrun). The Ayalon Stream crosses the valley in a northwesterly direction and reaches Tel Aviv, and the Ayalon Highway runs along it.",
-      "spellings_hash": "f4d73f183b4b1e5ddc903159e0200d4d0d3ef9305e55a0bd3167a010510910e6",
+      "spellings_hash": "2b54d1fc9fe460f3832d9a82dd94351aa30b2ed7685b2c801e1c87d5eec8682d",
       "opening": "Emek Ayalon Street is named for the Ayalon Valley, which lies at the foot of the Judean Mountains, on the edge of the Shephelah.",
       "replaces": "At the foot of the Judean Mountains, on the edge of the Shephelah.",
       "opening_hash": "ab66ed291bed3923e2474aeac56866ea69a1b6c48b9e6dddb31a4e9a956d0e46"
@@ -16856,7 +16856,7 @@
       "input_hash": "e36e0b25eef2ad5b21c3fd8ec952ca960419e0d3c709e313eb1ad9a5a6cf1874",
       "name": "Dr. Judah Leib Kantor",
       "text": "Founder of HaYom, the first Hebrew daily newspaper, in 1886. Born in Lithuania, he was drawn to Haskalah (Jewish Enlightenment) circles and studied medicine in Berlin, but never worked as a physician. He was one of the editors of the Russian Jewish weekly (published in Russian) and wrote for Hebrew and other newspapers. He wrote most of the lead editorials in the innovative HaYom, which he edited and to which Frischmann and Katzenelson (Buki ben Yogli) also contributed. Its success led HaMelitz and HaTzfira to become dailies, but the competition, along with the criticism he leveled at Hibbat Zion, led to HaYom's closure in 1888.",
-      "spellings_hash": "25b080a55679eb48cadc0f69623ad52bc851a5572cf2d6ab6091e2542364454c",
+      "spellings_hash": "8d7e7a06ef8a34cc8b337bdd4367438bc1fce75028b18a38a681b915704b08f6",
       "opening": "Dr. Judah Leib Kantor, founder of HaYom, the first Hebrew daily newspaper, in 1886, is the namesake of Kantor Street.",
       "replaces": "Founder of HaYom, the first Hebrew daily newspaper, in 1886.",
       "opening_hash": "b7342f1472c46730973109116b4da1546d96cd070a15df529c641063570200d0"
@@ -17126,12 +17126,12 @@
       "letter": "ר",
       "he_name": "ראשונים",
       "input_hash": "359029648d85df1a578fb94f04d80f9ef7a0a609af15de6acb530e69d168d2e7",
-      "name": "HaRishonim",
+      "name": "Rishonim",
       "text": "A symbolic name: a street meant to commemorate the first builders of Tel Aviv. The usual count is 66 founders, but some count 70 individuals and families who belonged to the Achuzat Bayit society and were entitled to build their homes in the new neighborhood, and are therefore counted among Tel Aviv's founders; others lower the number to 58, because not all of them built houses on their plots; some sold their holdings to others. The name was first given to a garden near the houses of Achuzat Bayit and the first six streets of Tel Aviv, and was later transferred to a street in the Neve Tzedek area.",
       "spellings_hash": "3bb7f7d82c15720c11b2461cf322a443be7d26b0089ce9460ce6aa1f22ebb627",
       "opening": "Rishonim Street is named for the first builders of Tel Aviv. It's a symbolic name, meant to commemorate them.",
       "replaces": "A symbolic name: a street meant to commemorate the first builders of Tel Aviv.",
-      "opening_hash": "0fd161a2516f108b6b49648d0f26ed8708adf8d6a096637e73b929b48504e0c4"
+      "opening_hash": "72a11ae6223c9dda6a2b5d2ab80a1502a6f554c6f3fe4423133a8b42d04c70a7"
     },
     {
       "letter": "ר",
@@ -17436,7 +17436,7 @@
       "input_hash": "eb3077eefb320b1bf3139cc0506ae2661488d9eb805ff63afec245bcb91a24a5",
       "name": "Shlomo Rubin",
       "text": "A writer of the Haskalah (Jewish Enlightenment) period who wrote books on scientific subjects as well as scientific articles. He was born in Galicia. In 1856 he became the first principal of a Jewish school in Bolechów, and from then on he moved among various cities, from Poland and Ukraine to Austria and Italy. He wrote articles for various periodicals, among them Kochvei Yitzhak, HaMagid, HaMelitz, HaNesher, HaShachar and HaMevasser. He was president of the America-Israel Fund in the United States.",
-      "spellings_hash": "90dd7a6242e0fcd6f9383aa8c10362dd4b270852c9fd1521645fa48ef0c723e5",
+      "spellings_hash": "df1016288a82a09f43a058f18c8869c59d72e739f6f409b2332fd8d49bf50c13",
       "opening": "Shlomo Rubin Street remembers a writer of the Haskalah period, the Jewish Enlightenment, who wrote books on scientific subjects as well as scientific articles.",
       "replaces": "A writer of the Haskalah (Jewish Enlightenment) period who wrote books on scientific subjects as well as scientific articles.",
       "opening_hash": "7956a4e33f359605ccbe0b439ad156b569fabbeeb3f4ce95f0bd9889963a2388"
@@ -17813,12 +17813,12 @@
       "letter": "ר",
       "he_name": "ריינס, יצחק יעקב",
       "input_hash": "2782877272732028702e098bc5fb9ec6677e3f8c5c682b4e04e40c3a9c4314e2",
-      "name": "Rabbi Yitzchak Yaakov Reines",
+      "name": "Rabbi Yitzhak Yaakov Reines",
       "text": "Rabbi, one of the leaders of Religious Zionism and the founder of Mizrachi. He was born and worked in Poland. He studied at the yeshivas of Volozhin and Eishyshok. He was appointed rabbi of Shukian in 1867 and rabbi of Sventzian two years later, and from 1884 until his death he was the rabbi of Lida in the Vilna district. He included secular studies in the curriculum of the yeshivas he founded. He was one of the founders of Mizrachi and the party's first president. He supported Herzl's Uganda plan.",
       "spellings_hash": "852e7a5db2509e439d36a40e25e0d6453f3ccbbf1c81543342f6699f1e87efdf",
-      "opening": "Rabbi Yitzchak Yaakov Reines, one of the leaders of Religious Zionism and the founder of Mizrachi, is the namesake of Reines Street.",
+      "opening": "Rabbi Yitzhak Yaakov Reines, one of the leaders of Religious Zionism and the founder of Mizrachi, is the namesake of Reines Street.",
       "replaces": "Rabbi, one of the leaders of Religious Zionism and the founder of Mizrachi.",
-      "opening_hash": "8b899f5e21596da4fbc2a813c61563e3ca71666b9fa3104044cf18c22b43f072"
+      "opening_hash": "73e525a63f182bc8d848ad8e57af8208224d9e3f4e07c52cfe836c687466767f"
     },
     {
       "letter": "ר",
@@ -19017,7 +19017,7 @@
       "input_hash": "108ab613cefaaaee3fc74d79e58220fa49243e0fe7ee911cc88dd917ae520b5b",
       "name": "Shemaiya",
       "text": "President of the Sanhedrin and partner of Avtalyon, head of the court, in the fourth of the pairs of Mishnaic sages; the two were disciples of Shimeon Ben Shetach and Judah ben Tabbai. Both were sons of converts, yet this did not prevent them from rising to their important position. Rulings on matters of Jewish law were almost always handed down in the names of both. Hillel the Elder studied Torah under them, and it seems that this was one of the reasons he became president of the Sanhedrin. Shemaiya advised preferring manual labor to a position of authority, and keeping as far away from those in power as possible: \"Love work, hate lordship, and do not make yourself known to the ruling power\" (Avot 1).",
-      "spellings_hash": "b6e5c4cfb354f56f263c3f7a36ad2031f1b4b771e5d3eb35d33c67c734f6b22b",
+      "spellings_hash": "fe302fb5f1f992def113e71c973f0892a1218d05e888a9ca02a028be97f8204e",
       "opening": "Shemaiya Street is named for the president of the Sanhedrin and partner of Avtalyon, head of the court, in the fourth of the pairs of Mishnaic sages;",
       "replaces": "President of the Sanhedrin and partner of Avtalyon, head of the court, in the fourth of the pairs of Mishnaic sages;",
       "opening_hash": "833f87a19d2b4bba0b898b21f35c91004cd5ba66f7ae982d0861249e75d49880"
@@ -19105,10 +19105,10 @@
       "input_hash": "56d06a4a4c31664d08b19db2b77b0b620d854c713122dcb8c7ee6149ef72e0d8",
       "name": "Sha'ar HaGai",
       "text": "One of the streets named after places connected with the rebirth of Israel and the War of Independence. Sha'ar HaGai is the entrance to a pass – and a valley – in the Judean Mountains, where the road from the Shephelah and the coastal plain to Jerusalem begins. Its name is a translation of the Arabic Bab al-Wad. In ancient times, too, a main road from the Shephelah to Jerusalem passed through here: remains of a Roman road have been found at the site. During the War of Independence, Arabs attacked convoys on their way to Jerusalem while the city was under siege. The Harel Brigade fought along the valley. After many battles, IDF forces managed to get around the siege by way of the \"Burma Road.\"",
-      "spellings_hash": "a5f923a9d104692083a477c910f83866775a9fc1a418654fbfcd41919acfaf7b",
-      "opening": "Sha'ar Hagai Street is named for Sha'ar HaGai, a place in the Judean Mountains on the road to Jerusalem.",
+      "spellings_hash": "1a013d03a3b66e03f0f1129d918731c092b51c61bc2a8338f3e33e5aa9c8b38b",
+      "opening": "Sha'ar HaGai Street is named for Sha'ar HaGai, a place in the Judean Mountains on the road to Jerusalem.",
       "replaces": "",
-      "opening_hash": "fd647e4fd51ccfecfc55672ce723bfcb84e152c4e533d848e1b5bf8d5fc7deba"
+      "opening_hash": "88d6ee551bb66ff1c2a9561b23ff2e18d2b4af82f5ea4897cc8f86a56d671fcb"
     },
     {
       "letter": "ש",
@@ -19567,7 +19567,7 @@
       "input_hash": "9b09b00c5d905cc98168080940c9b9c10afde24b075468dfd1c31cb9a75675a2",
       "name": "Ta'oz",
       "text": "A moshav near the Road of Valor, west of Sha'ar HaGai. It was founded in 1950, and its name comes from the Bible: \"Strong is Your hand…\" (Psalms 89).",
-      "spellings_hash": "e1761bb2c2bb879fa35f7c2650b61ae0ffd310e93a6a08129e7e5133706ce448",
+      "spellings_hash": "14b97a6b0b8c0dcb8b2bc570f69c8d9f24d3a308e938dd25d9348f45954a668d",
       "opening": "Ta'oz Alley is named for a moshav near the Road of Valor, west of Sha'ar HaGai.",
       "replaces": "A moshav near the Road of Valor, west of Sha'ar HaGai.",
       "opening_hash": "cceb728647574fce850e2228b5ae19973e96fa1a5d4e7cc102bb06b45adfe033"
