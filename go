@@ -148,7 +148,7 @@ case "$command" in
         pipeline uv run --locked fetch-street-register raw/street-register.json
         ;;
     fetch-street-guide)
-        pipeline uv run --locked fetch-street-guide raw/street-guide.json
+        pipeline uv run --locked fetch-street-guide raw/street-guide.json "$@"
         pipeline uv run --locked pytest street_guide_checks
         ;;
     translate-street-guide)

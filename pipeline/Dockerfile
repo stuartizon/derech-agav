@@ -6,6 +6,11 @@
 # This sets the Python version; pyproject.toml only says the lowest it supports.
 FROM python:3.13
 
+# Poppler's pdftotext reads the PDF of the streets named since 2005.
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends poppler-utils \
+    && rm -rf /var/lib/apt/lists/*
+
 ARG UV_VERSION=0.11.32
 RUN pip install --no-cache-dir "uv==${UV_VERSION}"
 

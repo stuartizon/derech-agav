@@ -9,7 +9,7 @@ The pipeline works from three outside sources:
 | Source | What it gives us | How it gets here | Kept in |
 | --- | --- | --- | --- |
 | [OpenStreetMap](https://www.openstreetmap.org), from the [Geofabrik extract for Israel](https://download.geofabrik.de/asia/israel-and-palestine.html) | The offline map, and the street shapes the app works out your street from | The **Refresh OpenStreetMap data** workflow, monthly or by hand | Cloudflare R2, as it's too large to commit. `raw/osm.properties` pins the extract every build uses |
-| The Tel Aviv-Yafo Municipality's [street guide](https://he.wikisource.org/wiki/מדריך_רחובות_תל_אביב_יפו), on Hebrew Wikisource | The text the stories start from, one entry per street namesake | `./go fetch-street-guide`, by hand | `raw/street-guide.json`, parsed |
+| The Tel Aviv-Yafo Municipality's [street guide](https://he.wikisource.org/wiki/מדריך_רחובות_תל_אביב_יפו), on Hebrew Wikisource, and its [PDF of the streets named since 2005](https://www.tel-aviv.gov.il/Visitors/KnowTelAviv/Pages/streets.aspx) | The text the stories start from, one entry per street namesake | `./go fetch-street-guide`, by hand on your own computer, since the municipality's site turns away cloud machines | `raw/street-guide.json`, parsed |
 | The national [street register](https://data.gov.il/he/datasets/population_authority/israel-streets-synom), on data.gov.il | Official street codes, which become the permanent street IDs | `./go fetch-street-register`, by hand on your own computer, since data.gov.il turns away some cloud machines | `raw/street-register.json` |
 
 `raw/` holds only copies of outside data, written by the fetch commands and the refresh workflow, or a pin to one. Don't edit them by hand; fetch them again.
@@ -95,7 +95,7 @@ These are fetched by hand and committed, since data.gov.il turns away some cloud
 ```mermaid
 flowchart TD
     datagov[("Street register<br>on data.gov.il")]
-    wikisource[("Street guide<br>on Wikisource")]
+    wikisource[("Street guide on Wikisource,<br>and the streets since 2005")]
 
     fetchRegister["fetch-street-register"]
     fetchGuide["fetch-street-guide"]
@@ -128,7 +128,7 @@ The app bundles the map, the street shapes and the translated guide.
 | `check` | In CI on every pull request | Lints and tests the code on a small hand-made map, so it needs nothing from outside |
 | **Refresh OpenStreetMap data** | In CI, on the first of each month, or when started by hand from the Actions tab | OpenStreetMap changes every day, so new data comes in on purpose, in a pull request you can review, rather than with whatever else merges |
 | `download-osm`, `build-map`, `build-street-shapes` | In CI's **publish-map** job, after a merge to `main` that changes their code, the pinned extract or `processed/street-index.json`, or when started by hand from the Actions tab | The extract is too large to commit, so CI builds from the pinned one and uploads the results to R2. The app only takes new ones when someone pins them in a pull request |
-| `fetch-street-guide` | By hand | The guide is a 2005 book that rarely changes, and its parsed text is reviewed in a pull request |
+| `fetch-street-guide` | By hand, on your own computer | The guide is a 2005 book that rarely changes, the streets named since then come a few a year, and the parsed text is reviewed in a pull request. The municipality's site turns away cloud machines |
 | `fetch-street-register` | By hand, on your own computer | data.gov.il turns away some cloud machines. The register changes only when streets are named |
 | `translate-street-guide` | By hand | Each run costs money, and the translation is reviewed in a pull request |
 
@@ -226,11 +226,14 @@ Each row of `processed/street-index.json` has the street's English name in `name
 
 ## The street guide
 
-`fetch-street-guide` fetches the Tel Aviv-Yafo Municipality's street guide (*מדריך הרחובות*) from its Hebrew [Wikisource copy](https://he.wikisource.org/wiki/מדריך_רחובות_תל_אביב_יפו) and parses it into `raw/street-guide.json`, the text the stories start from ([ADR 0018](../docs/adr/0018-content-sources-and-credits.md)). The guide is a 2005 book that rarely changes, so the parsed file is committed: later steps and reviews work from it, and CI doesn't need Wikisource. Run this by hand when you change the parser, or to take in Wikisource's edits, and commit the result:
+`fetch-street-guide` fetches the Tel Aviv-Yafo Municipality's street guide (*מדריך הרחובות*) from its Hebrew [Wikisource copy](https://he.wikisource.org/wiki/מדריך_רחובות_תל_אביב_יפו), and the municipality's PDF of the people streets have been named after since then, and parses them into `raw/street-guide.json`, the text the stories start from ([ADR 0018](../docs/adr/0018-content-sources-and-credits.md), [ADR 0031](../docs/adr/0031-streets-named-since-2005-from-the-municipality-s-pdf.md)). The guide is a 2005 book that rarely changes, so the parsed file is committed: later steps and reviews work from it, and CI doesn't need Wikisource or the municipality's site. Run this by hand on your own computer when you change the parser, to take in Wikisource's edits, or when the municipality adds streets to the PDF, and commit the result:
 
 ```sh
 ./go fetch-street-guide  # rewrites pipeline/raw/street-guide.json and checks it
+./go fetch-street-guide --since-2005 since-2005.pdf  # the same, with a copy of the PDF you downloaded, in pipeline/
 ```
+
+The municipality's site turns away cloud machines, and may turn away a script too. If the download fails, download "רחובות משנת 2005" from the [street guide page](https://www.tel-aviv.gov.il/Visitors/KnowTelAviv/Pages/streets.aspx) in your browser, put it in `pipeline/`, and pass it with `--since-2005`. Fetching takes the latest revision of every Wikisource page, so it also undoes any fix made by hand to the book's entries in `raw/street-guide.json`; check the diff.
 
 The guide has one Wikisource page per letter, and `src/derech_agav_pipeline/street_guide/fetch.py` asks the MediaWiki API for the latest revision of each in one request. Every entry records the `revision` it came from, so if a rebuild picks up an edit on Wikisource, the diff of `street-guide.json` shows it.
 
@@ -243,7 +246,9 @@ Each entry is one heading in the guide, with:
 - `text`: the entry as plain Hebrew paragraphs, without wiki markup. The printed guide's asterisks, which mark a word with an entry of its own, are left out.
 - `letter` and `revision`: the page and revision it came from.
 
-Letters נ to ת were pasted into Wikisource from the PDF without tidying, so the parser strips their hidden direction marks, copes with jumbled brackets and commas, and moves spaces and punctuation back to the right side of numbers, as in "ב־ ,1954לא" for "ב־1954, לא". On every page it puts ranges of years low to high, which the guide writes high to low, and drops the asides Wikisource's editors added that link to Wikipedia. Wikisource's footnotes are left out, but a few photo captions in the guide come through as entries. `./go fetch-street-guide` then runs the tests in `street_guide_checks/` on the new file: about 1,900 entries, each with a name and text, no markup left, tidy punctuation, and some well-known entries. It isn't published to the app. Matching entries to streets comes next (see [Matching it to the streets](#matching-it-to-the-streets)).
+The entries for the streets named since 2005 come after the book's, from the PDF, which the municipality links from its [street guide page](https://www.tel-aviv.gov.il/Visitors/KnowTelAviv/Pages/streets.aspx) with the same terms and credit as the book. The file's `since_2005` says where it is. They have the same fields, with `revision` `null`, `letter` the first letter of the name, and no pointers. The PDF writes names "surname first name", with a title after a comma, as in "ניסים יצחק, רב". An entry with the same name as one in the book, such as Lili Menachem, updates the book's entry where it stands, since the PDF is newer: it keeps the book's name and letter, so the streets that tell it still find it, and takes the PDF's text and years, with `revision` `null`. `src/derech_agav_pipeline/street_guide/since_2005.py` reads the PDF's text with Poppler's `pdftotext`, which is in the pipeline's Docker image, and splits it into entries: each entry is a paragraph that starts with a heading, the name, other names in brackets and years, then a dash. A paragraph that doesn't start with a heading carries on the entry before, as when an entry runs onto the next page. Like the PDF copy of the book's later letters, `pdftotext` moves numbers and the punctuation round them about, as in "( – )2003-1919" for "(1919-2003) –" and "ב .1906-" for "ב-1906.", so the parser puts them back.
+
+Letters נ to ת were pasted into Wikisource from the PDF without tidying, so the parser strips their hidden direction marks, copes with jumbled brackets and commas, and moves spaces and punctuation back to the right side of numbers, as in "ב־ ,1954לא" for "ב־1954, לא". On every page it puts ranges of years low to high, which the guide writes high to low, and drops the asides Wikisource's editors added that link to Wikipedia. Wikisource's footnotes are left out, but a few photo captions in the guide come through as entries. `./go fetch-street-guide` then runs the tests in `street_guide_checks/` on the new file: about 1,900 entries from the book and 170 from the PDF, each with a name and text, no markup left, tidy punctuation, and some well-known entries. It isn't published to the app. Matching entries to streets comes next (see [Matching it to the streets](#matching-it-to-the-streets)).
 
 ### Translating it
 
@@ -274,4 +279,4 @@ A pointer leads to the entry it points to. An entry whose name another entry sha
 
 A street with no entry says `"none"`. A new row with anything but `"same name"` is left with `"checked": false` for a person, or Claude, to check (see [Checking new streets](#checking-new-streets)). To fix one, set its `guide_entry` to the entry's Hebrew `name` exactly as `street-guide.json` has it, or `null` when the street has no entry, and set `guide_entry_matched_by` to `"by hand"`.
 
-Most streets with no entry are numbered streets, bridges, parks and squares, or were named after the guide was printed in 2005. Most entries with no street are for streets that have since been renamed or aren't walkable, and photo captions the parser took for entries.
+Most streets with no entry are numbered streets, bridges, parks and squares. Most entries with no street are for streets that have since been renamed or aren't walkable, and photo captions the parser took for entries, and about 60 from the PDF of the streets named since 2005 are for streets that OpenStreetMap doesn't have yet, or doesn't have inside the city's walkable streets; a refresh that brings them in matches them as usual.

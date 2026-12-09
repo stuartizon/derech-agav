@@ -1,6 +1,11 @@
-"""Fetch the street guide's latest revisions from Wikisource, and write it as JSON."""
+"""Fetch the street guide's latest revisions from Wikisource, and write it as JSON.
+
+The guide on Wikisource is the 2005 book, so the entries for streets named since then come
+from the municipality's PDF of them, after the book's.
+"""
 
 import json
+import tempfile
 import urllib.parse
 import urllib.request
 from collections.abc import Callable
@@ -8,6 +13,7 @@ from dataclasses import asdict
 from pathlib import Path
 
 from .parse import parse_page
+from .since_2005 import parse_since_2005, pdf_text
 
 # The guide has one Wikisource page per letter, named like "מדריך רחובות תל אביב יפו/א".
 LETTERS = list("אבגדהוזחטיכלמנסעפצקרשת")
@@ -17,22 +23,33 @@ API = "https://he.wikisource.org/w/api.php"
 SOURCE = "https://he.wikisource.org/wiki/מדריך_רחובות_תל_אביב_יפו"
 # The credit the municipality asks for: "Courtesy of the Tel Aviv-Yafo Municipality".
 CREDIT = "באדיבות עיריית תל־אביב-יפו"
+# The municipality's PDF of the people streets have been named after since 2005, linked
+# from its street guide page, https://www.tel-aviv.gov.il/Visitors/KnowTelAviv/Pages/streets.aspx,
+# which gives the same terms and credit as the book.
+SINCE_2005 = "https://www.tel-aviv.gov.il/Forms/רחובות משנת 2005.pdf"
 
 # Wikimedia asks scripts to say who they are.
 _USER_AGENT = "DerechAgavPipeline/0.1 (https://github.com/stuartizon/derech-agav)"
 
 type GetJson = Callable[[str], dict]
+# Gives the text of the PDF of the streets named since 2005.
+type GetText = Callable[[], str]
 
 
 def fetch_guide(
     out_path: Path,
     letters: list[str] = LETTERS,
     get_json: GetJson | None = None,
+    get_since_2005: GetText | None = None,
 ) -> list[dict]:
     """Fetch the latest revision of each letter's page, parse them and write the entries.
 
     Each entry records the revision it came from, so a rebuild that picks up an edit on
-    Wikisource shows up in the diff of the file.
+    Wikisource shows up in the diff of the file. Then come the entries from the PDF of the
+    streets named since 2005, if `get_since_2005` gives its text, with no revision. One with
+    the same name as an entry in the book updates that entry in place, since the PDF is newer:
+    the entry keeps its name and letter, so the streets that tell it and its translation still
+    find it, and takes the PDF's text and years, with no revision.
     """
     get_json = get_json or _get_json
     query = {
@@ -60,10 +77,36 @@ def fetch_guide(
         for revision in [pages[f"{TITLE}/{letter}"]]
         for entry in parse_page(revision["slots"]["main"]["content"], letter, revision["revid"])
     ]
+    if get_since_2005:
+        known = {_name_key(entry["name"]): entry for entry in entries}
+        for update in parse_since_2005(get_since_2005()):
+            if entry := known.get(_name_key(update.name)):
+                entry.update(text=update.text, born=update.born, died=update.died, revision=None)
+            else:
+                entries.append(asdict(update))
     out_path.parent.mkdir(parents=True, exist_ok=True)
-    guide = {"source": SOURCE, "credit": CREDIT, "entries": entries}
+    guide = {"source": SOURCE, "since_2005": SINCE_2005, "credit": CREDIT, "entries": entries}
     out_path.write_text(json.dumps(guide, ensure_ascii=False, indent=2) + "\n")
     return entries
+
+
+def download_since_2005() -> str:
+    """Download the PDF of the streets named since 2005, and give its text."""
+    request = urllib.request.Request(
+        urllib.parse.quote(SINCE_2005, safe=":/"), headers={"User-Agent": _USER_AGENT}
+    )
+    with (
+        urllib.request.urlopen(request, timeout=60) as response,
+        tempfile.TemporaryDirectory() as tmp,
+    ):
+        pdf = Path(tmp) / "since-2005.pdf"
+        pdf.write_bytes(response.read())
+        return pdf_text(pdf)
+
+
+def _name_key(name: str) -> str:
+    # The book writes "מנחם, לילי" where the PDF writes "מנחם לילי".
+    return " ".join(name.replace(",", " ").split())
 
 
 def _get_json(url: str) -> dict:
