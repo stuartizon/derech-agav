@@ -3,6 +3,7 @@
 import hashlib
 import io
 import json
+import math
 import subprocess
 import wave
 from array import array
@@ -60,7 +61,10 @@ def test_reads_bare_samples_as_they_are() -> None:
 
 
 def test_an_mp3_starts_and_ends_with_half_a_second_of_silence() -> None:
-    mp3 = to_mp3(sound(8000, 50))
+    # A 200 Hz tone, low enough for an MP3 to keep.
+    mp3 = to_mp3(
+        array("h", (round(8000 * math.sin(i * 2 * math.pi * 200 / RATE)) for i in range(RATE)))
+    )
     decoded = subprocess.run(
         ["ffmpeg", "-v", "error", "-i", "-", "-f", "s16le", "-ac", "1", "-ar", str(RATE), "-"],
         input=mp3,

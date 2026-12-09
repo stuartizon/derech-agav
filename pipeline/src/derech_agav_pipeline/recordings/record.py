@@ -29,6 +29,8 @@ STYLE = (
     "the first sentence. Words in Hebrew letters are Hebrew names: say them as a native Israeli "
     "speaker would, then carry on in English."
 )
+# Silence before the first word, so a story doesn't launch straight in.
+LEAD_SECONDS = 0.5
 # Silence after the last word, so a story doesn't stop dead.
 PAD_SECONDS = 0.5
 
@@ -70,11 +72,15 @@ def samples(audio: bytes) -> array:
 
 
 def to_mp3(samples: array) -> bytes:
-    """An MP3 of the samples, faded out over the last 30 ms and followed by a short silence."""
-    fade_from = max(0.0, len(samples) / RATE - 0.03)
+    """An MP3 of the samples, faded out over the last 30 ms, with short silences around them."""
+    fade_from = LEAD_SECONDS + max(0.0, len(samples) / RATE - 0.03)
     return subprocess.run(
         ["ffmpeg", "-v", "error", "-f", "s16le", "-ar", str(RATE), "-ac", "1", "-i", "-"]
-        + ["-af", f"afade=t=out:st={fade_from:.3f}:d=0.03,apad=pad_dur={PAD_SECONDS}"]
+        + [
+            "-af",
+            f"adelay=delays={LEAD_SECONDS * 1000:.0f}:all=1,"
+            f"afade=t=out:st={fade_from:.3f}:d=0.03,apad=pad_dur={PAD_SECONDS}",
+        ]
         + ["-b:a", "64k", "-f", "mp3", "-"],
         input=samples.tobytes(),
         capture_output=True,
@@ -123,7 +129,7 @@ def record_stories(
         recordings[entry["he_name"]] = {
             "url": f"{public_url}/app/audio/{sha256}.mp3",
             "sha256": sha256,
-            "seconds": round(len(take) / RATE + PAD_SECONDS, 2),
+            "seconds": round(LEAD_SECONDS + len(take) / RATE + PAD_SECONDS, 2),
             "recording_hash": key,
         }
         # Write after each story, so a failed run keeps what it has paid for.
