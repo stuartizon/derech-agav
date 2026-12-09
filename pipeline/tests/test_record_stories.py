@@ -1,0 +1,126 @@
+"""Tests for recording the stories with Gemini, and for cutting the noise at the end of a take."""
+
+import hashlib
+import json
+from array import array
+from pathlib import Path
+
+import pytest
+
+from derech_agav_pipeline.recordings.burst import RATE, cut_burst
+from derech_agav_pipeline.recordings.record import record_stories
+
+WINDOW = RATE // 50  # 20 ms
+
+
+def sound(level: int, windows: int) -> array:
+    """A square wave as loud as level, for so many 20 ms windows."""
+    return array("h", [level if i % 2 else -level] * (WINDOW * windows))
+
+
+def test_cuts_a_burst_straight_after_the_last_word() -> None:
+    take = sound(2000, 50) + sound(12000, 10)
+    assert cut_burst(take) == sound(2000, 49)
+
+
+def test_cuts_a_burst_after_a_pause_and_the_silence_after_it() -> None:
+    take = sound(2000, 50) + sound(0, 10) + sound(12000, 10) + sound(0, 5)
+    assert len(cut_burst(take)) <= len(sound(2000, 50) + sound(0, 10))
+    assert cut_burst(take)[: len(sound(2000, 50))] == sound(2000, 50)
+
+
+def test_keeps_a_take_with_no_burst_and_trims_its_silence() -> None:
+    take = sound(2000, 50) + sound(0, 10)
+    assert cut_burst(take) == sound(2000, 50)
+
+
+def test_keeps_a_loud_word_too_short_to_be_a_burst() -> None:
+    take = sound(2000, 50) + sound(12000, 2)
+    assert cut_burst(take) == take
+
+
+RACHEL = {
+    "he_name": "רחל",
+    "name": "Rachel",
+    "text": "Rachel settled in Rehovot.",
+    "opening": "Rachel Street is named for a poet.",
+    "replaces": "",
+}
+SHABAZI = {
+    "he_name": "שבזי, שלום",
+    "name": "Shalom Shabazi",
+    "text": "He was born in Shabaz.",
+    "opening": "Shabazi Street.",
+    "replaces": "",
+}
+POINTED = {"Rachel": "רָחֵל", "Rehovot": None}
+URL = "https://audio.example"
+
+
+class FakeVoice:
+    def __init__(self) -> None:
+        self.said: list[str] = []
+
+    def __call__(self, text: str) -> bytes:
+        self.said.append(text)
+        return (sound(2000, 50) + sound(12000, 10)).tobytes()
+
+
+def fake_mp3(samples: array) -> bytes:
+    return samples.tobytes()
+
+
+def record(tmp_path: Path, voice: FakeVoice, names: list[str], again: bool = False) -> list[str]:
+    en, pointed = tmp_path / "en.json", tmp_path / "pointed.json"
+    if not en.exists():
+        en.write_text(json.dumps({"entries": [RACHEL, SHABAZI]}, ensure_ascii=False))
+        pointed.write_text(json.dumps(POINTED, ensure_ascii=False))
+    made, out = tmp_path / "made.json", tmp_path / "out"
+    return record_stories(en, pointed, made, out, voice, names, URL, again, encode=fake_mp3)
+
+
+def test_records_the_spoken_text_and_lists_the_recording(tmp_path: Path) -> None:
+    voice = FakeVoice()
+    assert record(tmp_path, voice, ["Rachel"]) == ["רחל"]
+
+    assert voice.said == ["רָחֵל Street is named for a poet. Rachel settled in Rehovot."]
+    mp3 = sound(2000, 49).tobytes()
+    sha256 = hashlib.sha256(mp3).hexdigest()
+    assert (tmp_path / "out" / f"{sha256}.mp3").read_bytes() == mp3
+    listed = json.loads((tmp_path / "made.json").read_text())["recordings"]
+    assert list(listed) == ["רחל"]
+    assert listed["רחל"]["url"] == f"{URL}/app/audio/{sha256}.mp3"
+    assert listed["רחל"]["sha256"] == sha256
+    assert listed["רחל"]["seconds"] == pytest.approx(49 / 50 + 0.5)
+    assert listed["רחל"]["recording_hash"]
+
+
+def test_finds_stories_by_hebrew_or_english_name(tmp_path: Path) -> None:
+    assert record(tmp_path, FakeVoice(), ["שבזי, שלום", "Rachel"]) == ["שבזי, שלום", "רחל"]
+
+
+def test_fails_on_a_story_it_does_not_know(tmp_path: Path) -> None:
+    with pytest.raises(ValueError, match="Rahel"):
+        record(tmp_path, FakeVoice(), ["Rahel"])
+
+
+def test_does_not_record_an_unchanged_story_again(tmp_path: Path) -> None:
+    record(tmp_path, FakeVoice(), ["Rachel"])
+    voice = FakeVoice()
+    assert record(tmp_path, voice, ["Rachel", "Shalom Shabazi"]) == ["שבזי, שלום"]
+    assert voice.said == ["Shabazi Street. He was born in Shabaz."]
+    assert list(json.loads((tmp_path / "made.json").read_text())["recordings"]) == [
+        "רחל",
+        "שבזי, שלום",
+    ]
+
+
+def test_records_a_story_again_when_its_text_changes(tmp_path: Path) -> None:
+    record(tmp_path, FakeVoice(), ["Rachel"])
+    (tmp_path / "pointed.json").write_text(json.dumps({"Rachel": "רָחֵל", "Rehovot": "רְחוֹבוֹת"}))
+    assert record(tmp_path, FakeVoice(), ["Rachel"]) == ["רחל"]
+
+
+def test_records_a_story_again_when_asked(tmp_path: Path) -> None:
+    record(tmp_path, FakeVoice(), ["Rachel"])
+    assert record(tmp_path, FakeVoice(), ["Rachel"], again=True) == ["רחל"]
