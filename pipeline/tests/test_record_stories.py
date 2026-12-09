@@ -67,21 +67,32 @@ def test_reads_bare_samples_as_they_are() -> None:
     assert samples(take.tobytes()) == take
 
 
-def test_an_mp3_starts_and_ends_with_half_a_second_of_silence() -> None:
-    # A 200 Hz tone, low enough for an MP3 to keep.
-    mp3 = to_mp3(
-        array("h", (round(8000 * math.sin(i * 2 * math.pi * 200 / RATE)) for i in range(RATE)))
-    )
+def tone() -> array:
+    """A second of a 200 Hz tone, low enough for an MP3 to keep, loud from its first sample."""
+    return array("h", (round(8000 * math.sin(i * 2 * math.pi * 200 / RATE)) for i in range(RATE)))
+
+
+def heard(mp3: bytes) -> array:
     decoded = subprocess.run(
         ["ffmpeg", "-v", "error", "-i", "-", "-f", "s16le", "-ac", "1", "-ar", str(RATE), "-"],
         input=mp3,
         capture_output=True,
         check=True,
     ).stdout
-    heard = array("h", decoded)
-    loud = [i for i, x in enumerate(heard) if abs(x) > 1000]
+    return array("h", decoded)
+
+
+def test_an_mp3_starts_and_ends_with_half_a_second_of_silence() -> None:
+    sound = heard(to_mp3(tone()))
+    loud = [i for i, x in enumerate(sound) if abs(x) > 1000]
     assert loud[0] / RATE == pytest.approx(0.5, abs=0.07)
-    assert (len(heard) - loud[-1]) / RATE == pytest.approx(0.5, abs=0.07)
+    assert (len(sound) - loud[-1]) / RATE == pytest.approx(0.5, abs=0.07)
+
+
+def test_an_mp3_fades_in_so_a_take_that_starts_loud_does_not_burst_in() -> None:
+    sound = heard(to_mp3(tone()))
+    start = next(i for i, x in enumerate(sound) if abs(x) > 100)
+    assert max(abs(x) for x in sound[start : start + RATE // 200]) < 4000
 
 
 RACHEL = {
