@@ -8259,12 +8259,12 @@
       "letter": "ו",
       "he_name": "וַרדי אֵל",
       "input_hash": "efed853dc6122160674e440897f72ae5e3a32837d50009d3cc888a2e7a1db5cb",
-      "name": "Vardi El",
+      "name": "Vardiel",
       "text": "One of the streets in the HaTikva neighborhood whose names were given as a sort of reminder of the letter that had marked them in the past, until they could be given a meaningful name.",
       "spellings_hash": "17409b97420b69c9aadf1373e32bb94b65dd011ed03c54bd95b250dc29705c81",
-      "opening": "Vardiel Street is named for Vardi El.",
-      "replaces": "",
-      "opening_hash": "e6e9d2358ab2b1d35fbe79542549229b471a23eba73745f6fdea653bdbf68963"
+      "opening": "Vardiel Street is one of the streets in the HaTikva neighborhood",
+      "replaces": "One of the streets in the HaTikva neighborhood",
+      "opening_hash": "41e94b987b89d1fe93cad6d0d0e545a8fd47b5a58ecbd2ab69f151def06b20d1"
     },
     {
       "letter": "ו",
@@ -8885,12 +8885,12 @@
       "letter": "ח",
       "he_name": "חי בן אחיטוב",
       "input_hash": "71050841425f127090f92d3155f3df268cda8178e875390e73c9ece0ecdc3327",
-      "name": "Hai ben Achituv",
+      "name": "Chai ben Achituv",
       "text": "Leader of a Jewish tribe in the Hejaz, also known as Huyayy ibn Akhtab. He refused to accept Islam, fought against Muhammad and was killed in battle.",
       "spellings_hash": "de3fc6a1c52bf5ff55fbd07d33644315c12c42f6a4bdeb2ea9de5d981b277d92",
-      "opening": "Ben Achituv Street is named for Hai ben Achituv.",
+      "opening": "Ben Achituv Street is named for Chai ben Achituv.",
       "replaces": "",
-      "opening_hash": "9005c4a7c409f83d122985cd142067c0d992541de937716de1a5f9292c164c47"
+      "opening_hash": "c4f49bd3a1631d144644f246ed902348295620ba0de776fa375a0017ac2967e2"
     },
     {
       "letter": "ח",
@@ -9970,12 +9970,12 @@
       "letter": "י",
       "he_name": "יְוֵן מְצוּלָה",
       "input_hash": "db7a159abd44fe20022d3f98335a79e0eaec3c67242a1c8a729566cb2e72c9c9",
-      "name": "Yeven Metzulah",
+      "name": "Yeven Metzula",
       "text": "A book written by Nathan ben Moses Hannover, a 17th-century historian, preacher and kabbalist. Born in Volhynia, Russia, he was forced to leave his town because of the pogroms and emigrated to Italy in 1653. The book describes the pogroms of 5408–5409 (1648–1649) that Khmelnytsky's Cossacks carried out against the Jews of Ukraine. It is an important document for understanding Jewish life in the 16th and 17th centuries. Hannover also wrote on Kabbalah, compiled prayers for Tikkun Hatzot, the midnight lament, and called the collection Sha'arei Zion. He served as a rabbinical judge in Hungary and was himself murdered in 1683 by Turkish soldiers who conquered it.",
-      "spellings_hash": "77edb997be660892e48b4ca1b5b36a97bc49fa583322c6f47436ff03e023045b",
-      "opening": "Yavan Metzula Street is named for Yeven Metzulah, a book written by Nathan ben Moses Hannover, a 17th-century historian, preacher and kabbalist.",
+      "spellings_hash": "09e7ffbca14af2149c8041aadbb11f6843212c0c62a561cda0b72dff6d296195",
+      "opening": "Yeven Metzula Street is named for a book written by Nathan ben Moses Hannover, a 17th-century historian, preacher and kabbalist.",
       "replaces": "A book written by Nathan ben Moses Hannover, a 17th-century historian, preacher and kabbalist.",
-      "opening_hash": "4e7dcc31d61e2a9b06b9e4a005831f0d51b6a3c487f4b6c9b2540d9ab2239863"
+      "opening_hash": "56b6d2c3a33cab75afdd94989f8ed6e0a61494974ac2fd8b5566839538e0a814"
     },
     {
       "letter": "י",
@@ -11604,10 +11604,10 @@
       "input_hash": "0858aef3aaf84b796d1dce33cc63004b9416b811ac9a2f45bd83421c66562fed",
       "name": "Me'or Einayim",
       "text": "The title of a book by Rabbi Azariah min ha-Adumim (1511-1578), one of the great Jewish scholars of Renaissance Italy. He belonged to the de' Rossi family, whose name means \"of the red ones\" (in Hebrew, min ha-Adumim). He earned his living as a physician and moved from city to city in Italy. The book, printed in 1571, opens with a description of an earthquake that struck the city of Ferrara ten years earlier, while he was staying there. The earthquake lasted several days. The author then goes on to offer a detailed analysis of the scientists' views on the origin of the phenomenon.",
-      "spellings_hash": "91160c6a7d148e877d45d4cd16d6754514d2cb1785882b8319dbcd090d2067c5",
-      "opening": "Maor Einayim Street is named for Me'or Einayim, a book.",
+      "spellings_hash": "899f9403938a393e5aee6377000f74b2aec046b955408df48065b18838cde905",
+      "opening": "Me'or Einayim Street is named for a book.",
       "replaces": "",
-      "opening_hash": "fba61af1d7f32208058bafbde62793cdb58c808665ec8050949d1cffd28c015f"
+      "opening_hash": "ea47a8245729e98a2a1f53d465cdd892addefa448eb234232cc1d719485c5c27"
     },
     {
       "letter": "מ",
