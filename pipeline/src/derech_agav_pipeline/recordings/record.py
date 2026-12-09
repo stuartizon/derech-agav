@@ -12,10 +12,13 @@ import io
 import json
 import os
 import subprocess
+import time
+import urllib.error
 import urllib.request
 import wave
 from array import array
-from collections.abc import Callable
+from collections.abc import Callable, Sequence
+from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 
 from ..street_guide.spoken import load_pointed_names, spoken_text
@@ -38,6 +41,24 @@ Speak = Callable[[str], bytes]
 Encode = Callable[[array], bytes]
 
 
+class Busy(Exception):
+    """The voice is getting too many requests, and asks to be tried again later."""
+
+
+def patiently(speak: Speak, waits: Sequence[float] = (30, 60, 120, 240), sleep=time.sleep) -> Speak:
+    """The voice, trying again after each of the waits, in seconds, while it says it's busy."""
+
+    def patient(text: str) -> bytes:
+        for wait in waits:
+            try:
+                return speak(text)
+            except Busy:
+                sleep(wait)
+        return speak(text)
+
+    return patient
+
+
 class GeminiVoice:
     """Says text with Gemini, as audio of 16-bit mono samples at 24 kHz. Needs GEMINI_API_KEY."""
 
@@ -55,8 +76,13 @@ class GeminiVoice:
             json.dumps(body).encode(),
             {"Content-Type": "application/json", "x-goog-api-key": os.environ["GEMINI_API_KEY"]},
         )
-        with urllib.request.urlopen(request, timeout=600) as response:
-            reply = json.load(response)
+        try:
+            with urllib.request.urlopen(request, timeout=600) as response:
+                reply = json.load(response)
+        except urllib.error.HTTPError as error:
+            if error.code == 429:
+                raise Busy() from error
+            raise
         return base64.b64decode(reply["candidates"][0]["content"]["parts"][0]["inlineData"]["data"])
 
 
@@ -98,11 +124,13 @@ def record_stories(
     public_url: str,
     again: bool = False,
     encode: Encode = to_mp3,
+    workers: int = 1,
 ) -> list[str]:
     """Record the named stories, by English or Hebrew name, that have changed, or all of them again.
 
     Writes each MP3 into out_dir, named by its SHA-256, to be uploaded under app/audio/ at
-    public_url, and lists it in the recordings file. Returns the Hebrew names recorded.
+    public_url, and lists it in the recordings file, saying each story as it's done. It records
+    as many stories at once as there are workers. Returns the Hebrew names recorded.
     """
     entries = json.loads(en_path.read_text())["entries"]
     by_name = {e["he_name"]: e for e in entries} | {e["name"]: e for e in entries}
@@ -115,30 +143,49 @@ def record_stories(
     )
     out_dir.mkdir(parents=True, exist_ok=True)
 
-    recorded = []
+    todo = []
     for name in names:
         entry = by_name[name]
         text = spoken_text(entry, pointed)
         key = recording_hash(text)
-        if not again and recordings.get(entry["he_name"], {}).get("recording_hash") == key:
-            continue
-        take = cut_burst(samples(speak(text)))
-        mp3 = encode(take)
-        sha256 = hashlib.sha256(mp3).hexdigest()
-        (out_dir / f"{sha256}.mp3").write_bytes(mp3)
-        recordings[entry["he_name"]] = {
-            "url": f"{public_url}/app/audio/{sha256}.mp3",
-            "sha256": sha256,
-            "seconds": round(LEAD_SECONDS + len(take) / RATE + PAD_SECONDS, 2),
-            "recording_hash": key,
+        if again or recordings.get(entry["he_name"], {}).get("recording_hash") != key:
+            todo.append((entry["he_name"], text, key))
+
+    recorded = []
+    pool = ThreadPoolExecutor(max_workers=workers)
+    try:
+        said = {
+            pool.submit(_record, speak, encode, text): (he_name, key) for he_name, text, key in todo
         }
-        # Write after each story, so a failed run keeps what it has paid for.
-        recordings = dict(sorted(recordings.items()))
-        recordings_path.write_text(
-            json.dumps({"recordings": recordings}, ensure_ascii=False, indent=2) + "\n"
-        )
-        recorded.append(entry["he_name"])
-    return recorded
+        for future in as_completed(said):
+            he_name, key = said[future]
+            take, mp3 = future.result()
+            sha256 = hashlib.sha256(mp3).hexdigest()
+            (out_dir / f"{sha256}.mp3").write_bytes(mp3)
+            recordings[he_name] = {
+                "url": f"{public_url}/app/audio/{sha256}.mp3",
+                "sha256": sha256,
+                "seconds": round(LEAD_SECONDS + len(take) / RATE + PAD_SECONDS, 2),
+                "recording_hash": key,
+            }
+            # Write after each story, so a failed run keeps what it has paid for.
+            recordings = dict(sorted(recordings.items()))
+            recordings_path.write_text(
+                json.dumps({"recordings": recordings}, ensure_ascii=False, indent=2) + "\n"
+            )
+            print(f"Recorded {he_name}", flush=True)
+            recorded.append(he_name)
+    finally:
+        # On a failure or Ctrl-C, don't start the stories still waiting.
+        pool.shutdown(cancel_futures=True)
+    order = [he_name for he_name, _, _ in todo]
+    return sorted(recorded, key=order.index)
+
+
+def _record(speak: Speak, encode: Encode, text: str) -> tuple[array, bytes]:
+    """A take of the text, without the noise at its end, and its MP3."""
+    take = cut_burst(samples(speak(text)))
+    return take, encode(take)
 
 
 def recording_hash(text: str) -> str:

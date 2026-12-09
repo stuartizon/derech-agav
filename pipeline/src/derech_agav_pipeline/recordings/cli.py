@@ -4,7 +4,7 @@ import argparse
 import os
 from pathlib import Path
 
-from .record import GeminiVoice, record_stories
+from .record import GeminiVoice, patiently, record_stories
 
 
 def record_main() -> None:
@@ -18,6 +18,9 @@ def record_main() -> None:
     parser.add_argument("out", type=Path, help="folder to write the new MP3s to, for uploading")
     parser.add_argument("names", nargs="+", help="the stories, by English or Hebrew name")
     parser.add_argument("--again", action="store_true", help="record them again, for a new take")
+    parser.add_argument(
+        "--workers", type=int, default=4, help="how many stories to record at once (default 4)"
+    )
     args = parser.parse_args()
     public_url = os.environ["R2_PUBLIC_URL"]
     recorded = record_stories(
@@ -25,11 +28,10 @@ def record_main() -> None:
         args.pointed,
         args.recordings,
         args.out,
-        GeminiVoice(),
+        patiently(GeminiVoice()),
         args.names,
         public_url,
         args.again,
+        workers=args.workers,
     )
-    for he_name in recorded:
-        print(f"Recorded {he_name}")
     print(f"Recorded {len(recorded)} of {len(args.names)} stories")
