@@ -1,0 +1,76 @@
+name: Record stories
+
+# Records the named stories with Gemini's text to speech, uploads each new recording to R2 under
+# app/audio/, and commits pipeline/processed/recordings.json, which lists them, back to the branch
+# it's started on. It costs money, so it only runs by hand from the Actions tab. A story already
+# recorded from the same text, voice and style isn't recorded again, unless "again" is ticked.
+# Needs the GEMINI_API_KEY secret, and the R2 secrets and variables the Pipeline workflow uses.
+
+on:
+  workflow_dispatch:
+    inputs:
+      names:
+        description: "Stories to record, by English or Hebrew name, one per line"
+        required: true
+      again:
+        description: "Record them again, for a new take"
+        type: boolean
+        default: false
+
+jobs:
+  record:
+    name: Record stories
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    concurrency:
+      group: record-stories-${{ github.ref }}
+      cancel-in-progress: false
+    permissions:
+      contents: write
+    env:
+      AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+      AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+      AWS_DEFAULT_REGION: auto
+      # R2 rejects the checksums newer AWS CLIs send by default.
+      AWS_REQUEST_CHECKSUM_CALCULATION: when_required
+      AWS_RESPONSE_CHECKSUM_VALIDATION: when_required
+      R2_ENDPOINT: https://${{ vars.R2_ACCOUNT_ID }}.r2.cloudflarestorage.com
+      R2_PUBLIC_URL: ${{ vars.R2_PUBLIC_URL }}
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Record
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          NAMES: ${{ inputs.names }}
+          AGAIN: ${{ inputs.again }}
+        run: |
+          mapfile -t names < <(printf '%s\n' "$NAMES" | sed '/^[[:space:]]*$/d')
+          flags=()
+          if [ "$AGAIN" = true ]; then flags+=(--again); fi
+          ./go record-stories "${flags[@]}" "${names[@]}" | tee record.log
+          grep '^Recorded' record.log >> "$GITHUB_STEP_SUMMARY" || true
+
+      # Even after a failure, upload and keep what the run has paid for: it saves after every story.
+      - name: Upload the recordings to R2
+        id: upload
+        if: always()
+        run: |
+          shopt -s nullglob
+          for file in pipeline/out/recordings/*.mp3; do
+            .github/scripts/upload-to-r2 "$file" app/audio mp3 | sed -n 's/^url=//p' >> "$GITHUB_STEP_SUMMARY"
+          done
+
+      # Only once every recording it lists is on R2.
+      - name: Commit the list of recordings
+        if: always() && steps.upload.outcome == 'success'
+        run: |
+          git add pipeline/processed/recordings.json 2> /dev/null || true
+          if git diff --cached --quiet; then
+            echo "Nothing changed."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "🔊 Record stories"
+          git push origin "HEAD:$GITHUB_REF_NAME"

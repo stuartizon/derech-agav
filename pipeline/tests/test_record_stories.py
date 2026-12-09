@@ -15,7 +15,7 @@ WINDOW = RATE // 50  # 20 ms
 
 def sound(level: int, windows: int) -> array:
     """A square wave as loud as level, for so many 20 ms windows."""
-    return array("h", [level if i % 2 else -level] * (WINDOW * windows))
+    return array("h", [level, -level] * (WINDOW * windows // 2))
 
 
 def test_cuts_a_burst_straight_after_the_last_word() -> None:
@@ -83,7 +83,7 @@ def test_records_the_spoken_text_and_lists_the_recording(tmp_path: Path) -> None
     voice = FakeVoice()
     assert record(tmp_path, voice, ["Rachel"]) == ["רחל"]
 
-    assert voice.said == ["רָחֵל Street is named for a poet. Rachel settled in Rehovot."]
+    assert voice.said == ["רָחֵל Street is named for a poet. רָחֵל settled in Rehovot."]
     mp3 = sound(2000, 49).tobytes()
     sha256 = hashlib.sha256(mp3).hexdigest()
     assert (tmp_path / "out" / f"{sha256}.mp3").read_bytes() == mp3

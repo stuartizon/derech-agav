@@ -17,6 +17,8 @@ The pipeline works from three outside sources:
 `processed/` holds what our code makes from the sources, with fixes made by hand that later runs keep:
 
 - `street-guide.en.json`: the guide's English translation (see [Translating it](#translating-it)).
+- `pointed-names.json`: the Hebrew names the stories are recorded with (see [Pointed names](#pointed-names)).
+- `recordings.json`: the stories recorded so far, each with its MP3's URL on R2 (see [Recording the stories](#recording-the-stories)).
 - `street-index.json`: one row for each street, with its permanent ID (see [Street IDs](#street-ids)), the guide entry that tells its story (see [Matching it to the streets](#matching-it-to-the-streets)), each with how it was matched, and its English name (see [English names](#english-names)). The refresh workflow adds rows for new streets, for a person to check (see [Checking new streets](#checking-new-streets)).
 
 The map and the street shapes aren't committed. CI builds them from the pinned extract and uploads them to Cloudflare R2, and the app pins them (see [The map](#the-map)).
@@ -131,6 +133,7 @@ The app bundles the map, the street shapes and the translated guide.
 | `fetch-street-guide` | By hand, on your own computer | The guide is a 2005 book that rarely changes, the streets named since then come a few a year, and the parsed text is reviewed in a pull request. The municipality's site turns away cloud machines |
 | `fetch-street-register` | By hand, on your own computer | data.gov.il turns away some cloud machines. The register changes only when streets are named |
 | `translate-street-guide` | By hand | Each run costs money, and the translation is reviewed in a pull request |
+| `record-stories` | By hand, from the **Record stories** workflow in the Actions tab | Each recording costs money, and is listened to before it ships |
 
 They're all in one Python project because they share code, and the street shapes build uses the register and the guide.
 
@@ -287,6 +290,14 @@ What goes on the list:
 - Pointing follows modern Israeli speech. Where the guide points a name, as in its heading "אֲבוּקה", start from that.
 
 Claude drafts the list, as the last part of `translate-street-guide` (see [Translating it](#translating-it)). For each story told on a street, it gets the Hebrew entry, the English as it will be said, and the names in it already on the list, and answers with the other names that should be in pointed Hebrew, following the rules above, and whether it's sure of each. Each is added to the list and printed, with "(not sure)" for one to check. A name is left out, and printed, if the story doesn't say it as whole words, if its Hebrew isn't pointed on every word, or if it's on the list already: a name keeps the pointing it was first given, so fixing one by hand in the list holds. Each story has a `names_hash` of its Hebrew and its English as said, so a run only asks again about the stories that have changed. A new prompt or model doesn't ask again about every story, since that costs money: to have a run ask again about some, delete their `names_hash`. The prompt is in `src/derech_agav_pipeline/street_guide/point_names.py`.
+
+### Recording the stories
+
+The stories are recorded with Gemini's text to speech, model `gemini-3.8-flash-tts`, voice Sadaltager, with the style in `src/derech_agav_pipeline/recordings/record.py` ([ADR 0024](../docs/adr/0024-narrate-with-gemini-tts-names-in-pointed-hebrew.md)). `./go record-stories NAME...` records the named stories, by English or Hebrew name, from their spoken text (see [Pointed names](#pointed-names)). Gemini ends every take with a fifth of a second or so of loud noise, sometimes straight after the last word, so the step cuts it, by loudness, and any silence before it, then fades out over 30 ms and adds half a second of silence. It writes each recording as a 64 kbit/s mono MP3 named by its SHA-256 into `out/recordings/`, and lists it in `processed/recordings.json`, by the story's Hebrew name, with its URL on R2 (`app/audio/<sha256>.mp3`), SHA-256, length in seconds and `recording_hash`.
+
+`recording_hash` is a hash of the spoken text, the model, the voice and the style, so a story is only recorded again when one of those changes. Takes differ from run to run, so `--again` records the named stories again anyway, for a better take.
+
+It needs `GEMINI_API_KEY` and `R2_PUBLIC_URL`, and costs money, so it's usually run from the **Record stories** workflow in the Actions tab, on a branch: give it the stories, one per line, and tick "again" for a new take. The workflow uploads the new recordings to R2 and commits `processed/recordings.json` back to the branch, for the pull request to be listened to before it merges.
 
 ### Matching it to the streets
 
