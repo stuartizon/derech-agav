@@ -250,7 +250,7 @@ def _problem(reply: dict, text: str, streets: list[str], name: str) -> str | Non
     if repeated:
         return f"it says {repeated!r}, which the text then says again"
     if not reply["replaces"]:
-        first = re.split(r"(?<=[.!?])\s", rest, maxsplit=1)[0]
+        first = re.split(r"(?:(?<=[.!?])|(?<=[.!?][\"”’')]))\s", rest, maxsplit=1)[0]
         named = _words(" ".join(streets)) | _words(name) | _NAMING_WORDS
         facts = sorted((_words(reply["opening"]) - named) & _words(first))
         if len(facts) >= 3:
