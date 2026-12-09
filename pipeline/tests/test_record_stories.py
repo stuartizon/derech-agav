@@ -1,14 +1,16 @@
 """Tests for recording the stories with Gemini, and for cutting the noise at the end of a take."""
 
 import hashlib
+import io
 import json
+import wave
 from array import array
 from pathlib import Path
 
 import pytest
 
 from derech_agav_pipeline.recordings.burst import RATE, cut_burst
-from derech_agav_pipeline.recordings.record import record_stories
+from derech_agav_pipeline.recordings.record import record_stories, samples
 
 WINDOW = RATE // 50  # 20 ms
 
@@ -37,6 +39,23 @@ def test_keeps_a_take_with_no_burst_and_trims_its_silence() -> None:
 def test_keeps_a_loud_word_too_short_to_be_a_burst() -> None:
     take = sound(2000, 50) + sound(12000, 2)
     assert cut_burst(take) == take
+
+
+def test_reads_the_samples_of_a_wav_file_without_its_header() -> None:
+    # Gemini sends a WAV file: read as samples, its header would be a loud click at the start.
+    take = sound(2000, 5)
+    wav = io.BytesIO()
+    with wave.open(wav, "wb") as out:
+        out.setnchannels(1)
+        out.setsampwidth(2)
+        out.setframerate(RATE)
+        out.writeframes(take.tobytes())
+    assert samples(wav.getvalue()) == take
+
+
+def test_reads_bare_samples_as_they_are() -> None:
+    take = sound(2000, 5)
+    assert samples(take.tobytes()) == take
 
 
 RACHEL = {
