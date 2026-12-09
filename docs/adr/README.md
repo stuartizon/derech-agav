@@ -34,3 +34,4 @@ One file per decision, numbered in sequence. See [0001](0001-record-architecture
 | [0028](0028-keep-map-files-on-r2-by-content-hash.md) | Keep map files and their OpenStreetMap extract on R2, by content hash |
 | [0029](0029-build-the-map-from-a-pinned-openstreetmap-extract.md) | Build the map from a pinned OpenStreetMap extract |
 | [0030](0030-our-own-english-street-names.md) | Keep our own English name for each street |
+| [0031](0031-streets-named-since-2005-from-the-municipality-s-pdf.md) | Take the streets named since 2005 from the municipality's PDF |
