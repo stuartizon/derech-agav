@@ -96,36 +96,39 @@ abstract class DownloadPinnedFile : DefaultTask() {
 
     @TaskAction
     fun download() {
-        downloadChecked(url.get(), sha256.get(), assetsDir.file(assetPath).get().asFile, pinFile.get())
+        PinnedDownload.download(url.get(), sha256.get(), assetsDir.file(assetPath).get().asFile, pinFile.get())
     }
 }
 
 /**
  * Downloads [url] to [file], checking that it has the SHA-256 [sha256] that [pinFile] gives.
- * It downloads to a .part file first, so a failed download never leaves a file behind.
+ * It downloads to a .part file first, so a failed download never leaves a file behind. It's in
+ * an object, not a plain function, so the tasks that call it aren't tied to this script.
  */
-fun downloadChecked(url: String, sha256: String, file: File, pinFile: String) {
-    file.parentFile.mkdirs()
-    val part = File(file.path + ".part")
-    URI(url).toURL().openStream().use { input ->
-        part.outputStream().use { input.copyTo(it) }
-    }
-    val digest = MessageDigest.getInstance("SHA-256")
-    part.inputStream().use { input ->
-        val buffer = ByteArray(64 * 1024)
-        while (true) {
-            val read = input.read(buffer)
-            if (read < 0) break
-            digest.update(buffer, 0, read)
+object PinnedDownload {
+    fun download(url: String, sha256: String, file: File, pinFile: String) {
+        file.parentFile.mkdirs()
+        val part = File(file.path + ".part")
+        URI(url).toURL().openStream().use { input ->
+            part.outputStream().use { input.copyTo(it) }
         }
+        val digest = MessageDigest.getInstance("SHA-256")
+        part.inputStream().use { input ->
+            val buffer = ByteArray(64 * 1024)
+            while (true) {
+                val read = input.read(buffer)
+                if (read < 0) break
+                digest.update(buffer, 0, read)
+            }
+        }
+        val actual = digest.digest().joinToString("") { "%02x".format(it) }
+        if (actual != sha256) {
+            part.delete()
+            throw GradleException("$url has SHA-256 $actual, but $pinFile expects $sha256")
+        }
+        file.delete()
+        check(part.renameTo(file)) { "Couldn't move $part to $file" }
     }
-    val actual = digest.digest().joinToString("") { "%02x".format(it) }
-    if (actual != sha256) {
-        part.delete()
-        throw GradleException("$url has SHA-256 $actual, but $pinFile expects $sha256")
-    }
-    file.delete()
-    check(part.renameTo(file)) { "Couldn't move $part to $file" }
 }
 
 /**
@@ -149,7 +152,7 @@ abstract class DownloadRecordings : DefaultTask() {
             val sha256 = recording["sha256"] as String
             val file = assetsDir.file("recordings/$sha256.mp3").get().asFile
             if (!file.exists()) {
-                downloadChecked(recording["url"] as String, sha256, file, "pipeline/processed/recordings.json")
+                PinnedDownload.download(recording["url"] as String, sha256, file, "pipeline/processed/recordings.json")
             }
         }
     }
