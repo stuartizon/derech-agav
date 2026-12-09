@@ -5,6 +5,7 @@ from pathlib import Path
 
 from .fetch import download_since_2005, fetch_guide
 from .opening import ClaudeOpener, open_stories
+from .point_names import ClaudePointer, point_names
 from .respell import ClaudeRespeller, follow_street_titles, respell_guide
 from .since_2005 import pdf_text
 from .translate import ClaudeTranslator, translate_guide
@@ -39,7 +40,8 @@ def translate_main() -> None:
     parser = argparse.ArgumentParser(
         description="Translate the street guide's entries into English with Claude, "
         "respell their names to follow the streets' English names, and write the "
-        "sentence each story opens with."
+        "sentence each story opens with, and draft pointed Hebrew for the names the stories "
+        "will be recorded with."
     )
     parser.add_argument("guide", type=Path, help="the parsed Hebrew guide")
     parser.add_argument("index", type=Path, help="the street index, with English street names")
@@ -55,3 +57,7 @@ def translate_main() -> None:
         print(f"{he_name}: title {change['from']} → {change['to']}")
     openings = open_stories(args.index, args.out, ClaudeOpener(), names, workers=8)
     print(f"Wrote {len(openings)} openings")
+    pointed = args.out.parent / "pointed-names.json"
+    added = point_names(args.guide, args.out, pointed, ClaudePointer(), names, workers=8)
+    unsure = sum(1 for _, _, sure in added if not sure)
+    print(f"Added {len(added)} pointed names, {unsure} of them for checking")

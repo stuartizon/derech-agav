@@ -32,18 +32,18 @@ jobs:
         run: |
           mapfile -t names < <(printf '%s\n' "$NAMES" | sed '/^[[:space:]]*$/d')
           ./go translate-street-guide "${names[@]}" | tee translate.log
-          grep -E ' → |left .* out|Respelled|Wrote .* openings' translate.log >> "$GITHUB_STEP_SUMMARY" || true
+          grep -E ' → |left .* out|Respelled|Wrote .* openings|pointed names' translate.log >> "$GITHUB_STEP_SUMMARY" || true
 
       # Even after a failure, keep what the run has paid for: it saves after every entry.
       - name: Commit the translation
         if: always()
         run: |
-          if git diff --quiet -- pipeline/processed/street-guide.en.json; then
+          if git diff --quiet -- pipeline/processed/street-guide.en.json pipeline/processed/pointed-names.json; then
             echo "Nothing changed."
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add pipeline/processed/street-guide.en.json
+          git add pipeline/processed/street-guide.en.json pipeline/processed/pointed-names.json
           git commit -m "🌐 Translate and respell the street guide"
           git push origin "HEAD:$GITHUB_REF_NAME"

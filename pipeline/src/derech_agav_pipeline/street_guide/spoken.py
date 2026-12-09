@@ -9,6 +9,7 @@ in one place. The text shown in the app keeps the English names.
 
 import json
 import re
+from collections.abc import Iterable
 from functools import cache
 from pathlib import Path
 
@@ -22,17 +23,38 @@ def load_pointed_names(path: Path = POINTED_NAMES) -> dict[str, str]:
 
 def spoken_text(entry: dict, pointed: dict[str, str]) -> str:
     """The story as it's said: its opening, then its text, with names in pointed Hebrew."""
-    return _pattern(tuple(pointed)).sub(lambda match: pointed[match[0]], _opened_text(entry))
+    return _pattern(tuple(pointed)).sub(lambda match: pointed[match[0]], opened_text(entry))
 
 
-def _opened_text(entry: dict) -> str:
-    # The same as the app shows: the opening in place of the start of the text it replaces.
+def opened_text(entry: dict) -> str:
+    """The story as the app shows it: its opening in place of the start of the text it replaces."""
     text = entry["text"]
     opening = entry.get("opening")
     if not opening:
         return text
     rest = text.removeprefix(entry.get("replaces", "")).lstrip()
     return f"{opening} {rest}" if rest else opening
+
+
+def is_name(english: str) -> bool:
+    """Whether an English name can go on the list: letters, with spaces, apostrophes and hyphens."""
+    return re.fullmatch(r"[A-Za-z][A-Za-z' -]*", english) is not None
+
+
+def is_pointed(hebrew: str) -> bool:
+    """Whether every word of a name is Hebrew letters with vowel points."""
+    return all(_HEBREW_WORD.fullmatch(w) and _POINT.search(w) for w in hebrew.split(" "))
+
+
+def names_in(text: str, names: Iterable[str]) -> list[str]:
+    """The names that the text says, as whole words."""
+    return sorted(name for name in names if _pattern((name,)).search(text))
+
+
+# Hebrew letters, with their vowel points and dagesh, the geresh and gershayim of names such
+# as ג׳ and acronyms, and the maqaf that joins words.
+_HEBREW_WORD = re.compile(r"[\u05b0-\u05c7\u05d0-\u05ea\u05be\u05f3\u05f4'\"]+")
+_POINT = re.compile(r"[\u05b0-\u05bc\u05c1\u05c2\u05c7]")
 
 
 @cache

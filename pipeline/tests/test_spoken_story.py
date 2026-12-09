@@ -1,10 +1,15 @@
 """Tests for the text each story is recorded from, with Hebrew names in pointed Hebrew."""
 
 import json
-import re
 from pathlib import Path
 
-from derech_agav_pipeline.street_guide.spoken import POINTED_NAMES, load_pointed_names, spoken_text
+from derech_agav_pipeline.street_guide.spoken import (
+    POINTED_NAMES,
+    is_name,
+    is_pointed,
+    load_pointed_names,
+    spoken_text,
+)
 
 POINTED = {
     "Tel Aviv": "תֵּל אָבִיב",
@@ -62,16 +67,16 @@ def test_loads_the_list(tmp_path: Path) -> None:
     assert load_pointed_names(path) == POINTED
 
 
-# Hebrew letters, and the vowel points and dagesh that go on them.
-_HEBREW_WORD = re.compile(r"[ְ-ׇא-ת'\"״׳־]+")
-_POINT = re.compile(r"[ְ-ׇּׁׂ]")
-
-
 def test_committed_list_is_sorted_english_to_pointed_hebrew() -> None:
     pointed = load_pointed_names(POINTED_NAMES)
     assert list(pointed) == sorted(pointed, key=str.casefold)
-    for english, hebrew in pointed.items():
-        assert re.fullmatch(r"[A-Za-z][A-Za-z' -]*", english), english
-        words = hebrew.split(" ")
-        assert all(_HEBREW_WORD.fullmatch(word) for word in words), (english, hebrew)
-        assert all(_POINT.search(word) for word in words), f"{english}: {hebrew} needs points"
+    assert [english for english in pointed if not is_name(english)] == []
+    assert [english for english, hebrew in pointed.items() if not is_pointed(hebrew)] == []
+
+
+def test_a_pointed_name_has_points_on_every_word() -> None:
+    assert is_pointed("תֵּל אָבִיב")
+    assert is_pointed("סֶג׳ֶרָה")
+    assert is_pointed("נִילִ״י")
+    assert not is_pointed("תֵּל אביב")
+    assert not is_pointed("Tel Aviv")

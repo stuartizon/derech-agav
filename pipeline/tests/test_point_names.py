@@ -103,9 +103,7 @@ def test_leaves_out_names_not_in_the_story_or_without_points(tmp_path: Path) -> 
 def test_first_pointing_of_a_name_wins(tmp_path: Path) -> None:
     rachel = english("רחל", "Rachel", "Born in Shabaz too.", "Rachel Street.")
     paths = files(tmp_path, {}, (SHABAZI, SHABAZI_EN), (RACHEL, rachel))
-    pointer = FakePointer(
-        {"שבזי, שלום": [name("Shabaz", "שַׁבָּז")], "רחל": [name("Shabaz", "שַׁבַז")]}
-    )
+    pointer = FakePointer({"שבזי, שלום": [name("Shabaz", "שַׁבָּז")], "רחל": [name("Shabaz", "שַׁבַז")]})
 
     point_names(*paths, pointer)
 
