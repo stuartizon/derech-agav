@@ -39,7 +39,11 @@ jobs:
       R2_ENDPOINT: https://${{ vars.R2_ACCOUNT_ID }}.r2.cloudflarestorage.com
       R2_PUBLIC_URL: ${{ vars.R2_PUBLIC_URL }}
     steps:
+      # The branch as it is when the run starts, not when it was started, so a run queued behind
+      # another on the same branch builds on that run's commit and can push its own.
       - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.ref }}
 
       - name: Record
         env:

@@ -98,12 +98,17 @@ def samples(audio: bytes) -> array:
 
 
 def to_mp3(samples: array) -> bytes:
-    """An MP3 of the samples, faded out over the last 30 ms, with short silences around them."""
+    """An MP3 of the samples, with short silences around them.
+
+    It fades in over the first 20 ms, as a take can start mid-word, at full volume, and out over
+    the last 30 ms.
+    """
     fade_from = LEAD_SECONDS + max(0.0, len(samples) / RATE - 0.03)
     return subprocess.run(
         ["ffmpeg", "-v", "error", "-f", "s16le", "-ar", str(RATE), "-ac", "1", "-i", "-"]
         + [
             "-af",
+            "afade=t=in:d=0.02,"
             f"adelay=delays={LEAD_SECONDS * 1000:.0f}:all=1,"
             f"afade=t=out:st={fade_from:.3f}:d=0.03,apad=pad_dur={PAD_SECONDS}",
         ]
