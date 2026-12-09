@@ -57,6 +57,23 @@ def test_keeps_a_possessive() -> None:
     assert spoken_text(story, POINTED) == "דִּיזֶנְגּוֹף's house and יַעֲקֹב's."
 
 
+def test_keeps_a_longer_name_said_in_english() -> None:
+    pointed = {"Said": "סַעִיד", "Port Said": None}
+    story = entry("Rabbi Said Aziri left Port Said.")
+    assert spoken_text(story, pointed) == "Rabbi סַעִיד Aziri left Port Said."
+
+
+def test_leaves_a_name_that_is_part_of_a_hyphenated_one() -> None:
+    pointed = {"Ben": "בֶּן", "Modi": "מוֹדִי"}
+    story = entry("Ben-Gurion went to Modi'in with Ben.")
+    assert spoken_text(story, pointed) == "Ben-Gurion went to Modi'in with בֶּן."
+
+
+def test_a_name_is_not_a_possessive() -> None:
+    assert is_name("Alterman")
+    assert not is_name("Alterman's")
+
+
 def test_finds_names_with_an_apostrophe() -> None:
     assert spoken_text(entry("Her brother Ya'akov."), POINTED) == "Her brother יַעֲקֹב."
 
