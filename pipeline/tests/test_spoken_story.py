@@ -1,10 +1,15 @@
 """Tests for the text each story is recorded from, with Hebrew names in pointed Hebrew."""
 
 import json
-import re
 from pathlib import Path
 
-from derech_agav_pipeline.street_guide.spoken import POINTED_NAMES, load_pointed_names, spoken_text
+from derech_agav_pipeline.street_guide.spoken import (
+    POINTED_NAMES,
+    is_name,
+    is_pointed,
+    load_pointed_names,
+    spoken_text,
+)
 
 POINTED = {
     "Tel Aviv": "תֵּל אָבִיב",
@@ -52,8 +57,30 @@ def test_keeps_a_possessive() -> None:
     assert spoken_text(story, POINTED) == "דִּיזֶנְגּוֹף's house and יַעֲקֹב's."
 
 
+def test_keeps_a_longer_name_said_in_english() -> None:
+    pointed = {"Said": "סַעִיד", "Port Said": None}
+    story = entry("Rabbi Said Aziri left Port Said.")
+    assert spoken_text(story, pointed) == "Rabbi סַעִיד Aziri left Port Said."
+
+
+def test_leaves_a_name_that_is_part_of_a_hyphenated_one() -> None:
+    pointed = {"Ben": "בֶּן", "Modi": "מוֹדִי"}
+    story = entry("Ben-Gurion went to Modi'in with Ben.")
+    assert spoken_text(story, pointed) == "Ben-Gurion went to Modi'in with בֶּן."
+
+
+def test_a_name_is_not_a_possessive() -> None:
+    assert is_name("Alterman")
+    assert not is_name("Alterman's")
+
+
 def test_finds_names_with_an_apostrophe() -> None:
     assert spoken_text(entry("Her brother Ya'akov."), POINTED) == "Her brother יַעֲקֹב."
+
+
+def test_says_a_name_marked_english_in_english() -> None:
+    story = entry("Allenby met Abba.")
+    assert spoken_text(story, {"Allenby": None, "Abba": "אַבָּא"}) == "Allenby met אַבָּא."
 
 
 def test_loads_the_list(tmp_path: Path) -> None:
@@ -62,16 +89,18 @@ def test_loads_the_list(tmp_path: Path) -> None:
     assert load_pointed_names(path) == POINTED
 
 
-# Hebrew letters, and the vowel points and dagesh that go on them.
-_HEBREW_WORD = re.compile(r"[ְ-ׇא-ת'\"״׳־]+")
-_POINT = re.compile(r"[ְ-ׇּׁׂ]")
-
-
 def test_committed_list_is_sorted_english_to_pointed_hebrew() -> None:
     pointed = load_pointed_names(POINTED_NAMES)
     assert list(pointed) == sorted(pointed, key=str.casefold)
-    for english, hebrew in pointed.items():
-        assert re.fullmatch(r"[A-Za-z][A-Za-z' -]*", english), english
-        words = hebrew.split(" ")
-        assert all(_HEBREW_WORD.fullmatch(word) for word in words), (english, hebrew)
-        assert all(_POINT.search(word) for word in words), f"{english}: {hebrew} needs points"
+    assert [english for english in pointed if not is_name(english)] == []
+    # A name with no Hebrew is said in English, and stays on the list so it isn't drafted again.
+    unpointed = [e for e, he in pointed.items() if he is not None and not is_pointed(he)]
+    assert unpointed == []
+
+
+def test_a_pointed_name_has_points_on_every_word() -> None:
+    assert is_pointed("תֵּל אָבִיב")
+    assert is_pointed("סֶג׳ֶרָה")
+    assert is_pointed("נִילִ״י")
+    assert not is_pointed("תֵּל אביב")
+    assert not is_pointed("Tel Aviv")
