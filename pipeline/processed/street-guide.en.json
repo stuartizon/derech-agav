@@ -626,8 +626,8 @@
       "name": "Azar",
       "text": "The acronym of the name of Alexander Ziskind Rabinovitz (1854–1945), writer, teacher and librarian. Born in Belarus, he was a socialist and one of the first to join Chovevei Tzion. He immigrated to the Land of Israel in 1906, lived in Tel Aviv and worked as a librarian at the Sha'ar Tzion Library in Jaffa, and later in Safed. He held membership card No. 1 of the Histadrut labor federation. He was made an honorary citizen of Tel Aviv in 1934, on his 80th birthday. He wrote stories and translated works by the great Russian writers of the 19th century. The moshav Kfar Azar, near Kiryat Ono, is named after him.",
       "spellings_hash": "d5cfaae3f8ab78939244b916e12cedfab1fbf3c1066aea7438bb551e7ad59380",
-      "opening": "Azar Street is named for Alexander Ziskind Rabinovitz, and Azar is the acronym of his name.",
-      "replaces": "",
+      "opening": "Azar Street's name is an acronym of Alexander Ziskind Rabinovitz (1854–1945), writer, teacher and librarian.",
+      "replaces": "The acronym of the name of Alexander Ziskind Rabinovitz (1854–1945), writer, teacher and librarian.",
       "opening_hash": "95073ee526ed1f897892cd4a916784a0519b2c426185417f29818865d604a26f"
     },
     {
@@ -1508,8 +1508,8 @@
       "name": "Asirei Tzion",
       "text": "A symbolic name, commemorating the fate of Jewish prisoners who were thrown into prison for their activities on behalf of the Jewish community in the Land of Israel, mainly during the British Mandate. Later the term also came to be applied to Jews imprisoned in totalitarian countries because they sought to immigrate to Israel; many of them \"disappeared\" or were even executed. A ban on immigration, and even on studying Hebrew, in the Soviet Union began as early as Stalin's rule (1924-1953) and was tightened in the late 1970s and early 1980s; similar phenomena occurred in Iraq, Syria and elsewhere. Solidarity with the struggle of these Jews was expressed largely by keeping their plight in the public eye and by constantly demanding their release.",
       "spellings_hash": "9859eaaacecc02f654215be8f41c6a93d6302917b6767dc7338f2a5748910f08",
-      "opening": "Asirei Tzion Street, Hebrew for Prisoners of Zion, honors Jews imprisoned for their work and their hopes for the Land of Israel.",
-      "replaces": "",
+      "opening": "Asirei Tzion Street, Hebrew for Prisoners of Zion, has a symbolic name, commemorating the fate of Jewish prisoners",
+      "replaces": "A symbolic name, commemorating the fate of Jewish prisoners",
       "opening_hash": "043346487a3c95f63b8e419e006c7695ca8e570b4208a6706a6677b4b10f4bbd"
     },
     {
@@ -2552,8 +2552,8 @@
       "name": "Lord Balfour",
       "text": "Prime Minister of Britain (1902–1905) and Foreign Secretary in Lloyd George's government (1916–1919). He conducted the negotiations with the Zionist movement that led to the Balfour Declaration of November 2, 1917: Britain's promise to help establish a national home for the Jews in the Land of Israel. The moshav of Balfouria in the Jezreel Valley, founded in 1922, is named after him. In 1925 he visited the country, took part in the inauguration ceremony of the Hebrew University, and was received in Tel Aviv at a special ceremony: a great gate was erected in his honor on Allenby Street, and he was granted honorary citizenship of the city.",
       "spellings_hash": "61f4dc070c54eee5c6c977fd67c21b27b232dd8415dc6ecd4db6392ffb03a166",
-      "opening": "Balfour Street is named for Lord Balfour, Prime Minister of Britain from 1902 to 1905.",
-      "replaces": "",
+      "opening": "Balfour Street is named for Lord Balfour, Prime Minister of Britain (1902–1905) and Foreign Secretary in Lloyd George's government (1916–1919).",
+      "replaces": "Prime Minister of Britain (1902–1905) and Foreign Secretary in Lloyd George's government (1916–1919).",
       "opening_hash": "956630aa0ddfd81722412f578bb7b366f50f12f0f58736f0d21165cf4a3c5d2d"
     },
     {
@@ -2735,8 +2735,8 @@
       "name": "Ben Ami",
       "text": "The Hebrew name of the writer Mordecai Rabinovich (1854–1932), who wrote in Russian and Yiddish. He was born in Ukraine, studied at the University of Odessa, and in 1882 moved to Geneva, where he began writing his stories. He immigrated to the Land of Israel in 1923 and spent his last years in Tel Aviv. Some of his stories were translated into Hebrew by, among others, Bialik and Shlonsky. (This is also the name of a Hebrew reader compiled by S. Ben-Zion, and of a moshav in the Western Galilee near Nahariya, founded in 1949 and named after Ben Ami Pechter, who fell leading 46 fighters attempting to break through to the besieged Kibbutz Yehiam in the War of Independence.)",
       "spellings_hash": "887fca8716a92e8728ac4a5300ba474dd8d75faf75fa3677a9bf0db693b1e6d6",
-      "opening": "Ben Ami Street is named for the writer Mordecai Rabinovich.",
-      "replaces": "",
+      "opening": "Ben Ami Street takes the Hebrew name of the writer Mordecai Rabinovich (1854–1932),",
+      "replaces": "The Hebrew name of the writer Mordecai Rabinovich (1854–1932),",
       "opening_hash": "32b0e8430fcb31e5377e7be6cb8f785e3f6aa6725103f9f10a1ea0f4aedb6035"
     },
     {
@@ -2878,8 +2878,8 @@
       "name": "Ba'al HaTurim",
       "text": "Ba'al HaTurim is the epithet of Rabbi Jacob ben Asher, a 14th-century halakhic authority, and it comes from the title of his book, Arba'ah Turim (The Four Rows). He was the youngest son of Rabbi Asher ben Jehiel, known as the Rosh. His book was given its name because he divided Jewish law into four sections: Orach Chaim, Yoreh De'ah, Choshen Mishpat and Even HaEzer. The book holds a central place in halakhic rulings. Rabbi Joseph Karo cited it as one of the three foundational books he relied on.",
       "spellings_hash": "29b286a335915979147a42df75bb6e68bbfc0fd008608c00f08f664f0e71209d",
-      "opening": "Ba'al HaTurim Street is named for Rabbi Jacob ben Asher.",
-      "replaces": "",
+      "opening": "Ba'al HaTurim Street is named for the epithet of Rabbi Jacob ben Asher, a 14th-century halakhic authority,",
+      "replaces": "Ba'al HaTurim is the epithet of Rabbi Jacob ben Asher, a 14th-century halakhic authority,",
       "opening_hash": "52f8d980376c86344d6bef4a831ed03ca0180766cd5c86f8561bcab0b197562a"
     },
     {
@@ -2889,8 +2889,8 @@
       "name": "Ba'al HaAkeda",
       "text": "This is the name by which Rabbi Isaac Arama (15th century), a rabbi, preacher and philosopher, is known, after his book Akedat Yitzhak (The Binding of Isaac). He wrote other books that are an important source for research on the history of the Jews of Spain before the expulsion of 1492.",
       "spellings_hash": "db6d9178e7dbc9d8cf707a33b5409436d378fbefab3f66bb4be71da215591a8f",
-      "opening": "Ba'al HaAkeda Street is named for Rabbi Isaac Arama.",
-      "replaces": "",
+      "opening": "Ba'al HaAkeda Street takes the name by which Rabbi Isaac Arama (15th century), a rabbi, preacher and philosopher, is known,",
+      "replaces": "This is the name by which Rabbi Isaac Arama (15th century), a rabbi, preacher and philosopher, is known,",
       "opening_hash": "ba254da133ce763a764ff7d1ada29b766139c743066312c436034d32fb129113"
     },
     {
@@ -4959,8 +4959,8 @@
       "name": "The Ari",
       "text": "An acronym of HaElohi Rabbi Yitzhak, \"the Divine Rabbi Isaac\": Rabbi Isaac Luria Ashkenazi (1534–1572), a Kabbalist of enormous influence. He was born in Jerusalem, was raised in his uncle's home in Egypt, lived in seclusion on an island in the Nile, immigrated to the Land of Israel in 1569 and settled in Safed. In the last years of his life, disciples gathered around him who saw him as the \"Messiah son of Joseph\" and who heard from him his profound Kabbalistic ideas. Everything known about him and his teachings comes from his disciples, chiefly Hayyim Vital. This revolutionary and original doctrine spoke of creation as a kind of exile (\"tzimtzum,\" contraction), and taught that redemption, or the repair (tikkun) of the \"breaking,\" can be brought about through intense faith.",
       "spellings_hash": "4ad19c5787fe798f390d63d61e2cc4d98658d2ac379ef43824f200d73a610615",
-      "opening": "HaAri Street is named for Rabbi Isaac Luria Ashkenazi, known as the Ari.",
-      "replaces": "",
+      "opening": "HaAri Street's name is an acronym of HaElohi Rabbi Yitzhak, \"the Divine Rabbi Isaac\":",
+      "replaces": "An acronym of HaElohi Rabbi Yitzhak, \"the Divine Rabbi Isaac\":",
       "opening_hash": "f674440593920563b012eae49e12bfb5b1a08e2ea2ab958e76b95718e9a99df5"
     },
     {
@@ -5000,8 +5000,8 @@
       "name": "Baal Shem Tov",
       "text": "HaBesht is an acronym for the Baal Shem Tov, the name by which Rabbi Israel ben Eliezer (1700–1760), the founder of Hasidism, was known. He was born in Medzhybizh, Podolia. He became known as a baal shem, that is, someone with the power to heal illnesses of body and soul through his prayer, and therefore a tzaddik, a righteous man. People flocked to his teachings partly because of the openness he showed toward the ordinary Jew who was no scholar, who could express his faith through joy and emotion and not necessarily through study and learning. The movement he founded came to include a large part of the Jewish people, and its influence on the Haredi and religious world remains great to this day. North of the boulevard named after him are streets connected with Hasidism.",
       "spellings_hash": "79d58087ef2180dc1f6007844c9583d08a25da95da19b5616f6a5dae36ab0ccb",
-      "opening": "HaBesht Boulevard remembers the Baal Shem Tov, Rabbi Israel ben Eliezer, founder of Hasidism.",
-      "replaces": "",
+      "opening": "HaBesht Boulevard is named for the Baal Shem Tov, the name by which Rabbi Israel ben Eliezer (1700–1760), the founder of Hasidism, was known; HaBesht is its acronym.",
+      "replaces": "HaBesht is an acronym for the Baal Shem Tov, the name by which Rabbi Israel ben Eliezer (1700–1760), the founder of Hasidism, was known.",
       "opening_hash": "704ff933c21f2341bca9ab5e76aa521b6c4a951bfb7800bc19f9a1ede7c7682d"
     },
     {
@@ -7271,8 +7271,8 @@
       "name": "Herodion",
       "text": "A fortress built on the orders of King Herod atop a mountain that today bears the same name, with a settlement at its foot. Josephus records that Herod was also buried there (in 4 CE). After the fall of Jerusalem in 70 CE, the last Jewish fighters fled to three fortresses (the others being Machaerus and Masada). During the Bar Kokhba revolt, it served as the rebels' logistical headquarters.",
       "spellings_hash": "0b21586d97dd1a694ff376a58c6114eae4082f53b7046b06713b6393bef53a7b",
-      "opening": "Herodion Street is named for Herodion, the fortress of King Herod.",
-      "replaces": "",
+      "opening": "Herodion Street is named for a fortress built on the orders of King Herod",
+      "replaces": "A fortress built on the orders of King Herod",
       "opening_hash": "5bc5f91b38e5d5e56fa6f155c8844f20b0f7c2f13243339d14719db8f9895fd9"
     },
     {
@@ -7625,8 +7625,8 @@
       "name": "HaShla",
       "text": "The acronym of the title of Rabbi Isaiah HaLevi Horowitz (1565–1630), who was called “the Shnei Luchot HaBrit” and even “the holy Shla,” after his book Shnei Luchot HaBrit (The Two Tablets of the Covenant). Born in Prague, he was a rabbi and kabbalist. He immigrated to the Land of Israel in 1621 and lived in Safed, but when he died he was buried in Tiberias. In writing his book he was influenced by the Kabbalah of the Ari (Rabbi Isaac Luria) and by Rabbi Joseph Karo. His book, which advocated serving God with joy, influenced Hasidism.",
       "spellings_hash": "f4544d366c04086a4c7a5d45f038afc837e0d46c055e0d99f541a1c818de4196",
-      "opening": "HaShla Street is named for Rabbi Isaiah HaLevi Horowitz.",
-      "replaces": "",
+      "opening": "HaShla Street's name is an acronym of the title of Rabbi Isaiah HaLevi Horowitz (1565–1630),",
+      "replaces": "The acronym of the title of Rabbi Isaiah HaLevi Horowitz (1565–1630),",
       "opening_hash": "b64d85b72404e61d19715a5492542455cca2f18a66c21dff819991a51dcdce04"
     },
     {
@@ -9108,7 +9108,7 @@
       "name": "Chachmei Kiroan",
       "text": "An important Jewish center in Tunisia, Kairouan is the city where the first university founded by Muslims was established. Jews lived there from the 7th century CE onward. The city's sages included Rabbi Nissim ben Jacob and his son, Rabbi Jacob ben Nissim (11th century). Eldad HaDeni also reached the city on his travels.",
       "spellings_hash": "f63ef576633edef04b1fa672bd9e4950b52c4c5815b814112f7bf587a56b4c1d",
-      "opening": "Chachmei Kiroan Street is named for the sages of Kairouan, a city in Tunisia.",
+      "opening": "Chachmei Kiroan Street means the Sages of Kairouan.",
       "replaces": "",
       "opening_hash": "c33945a204596e31b2f1d27bb6796b51ce60d6775828743937c218a8c11f7de9"
     },
@@ -9292,8 +9292,8 @@
       "name": "Cherutenu",
       "text": "The street's name alludes to the first freedom, from slavery in Egypt, which appears in the phrase \"Zman Cherutenu\" (\"the season of our freedom\"), one of the names of Passover (the Festival of Freedom), which falls in the month of Nisan. Nearby are streets bearing the names of the Hebrew months; only Nisan is missing, because a person named Nissan Cohen has been commemorated in Tel Aviv. In place of the month's name, this allusive phrase was chosen.",
       "spellings_hash": "f0edada7433075437a2f0fc4d25d82e59474a7b3538481dd92c65a3ebcffdd9e",
-      "opening": "Cherutenu Street, meaning our freedom, takes its name from a phrase tied to Passover.",
-      "replaces": "",
+      "opening": "Cherutenu Street's name alludes to",
+      "replaces": "The street's name alludes to",
       "opening_hash": "d03b0969db92308f790a38514ede1cc8123ef70f5791d90d994b563a5d44aee1"
     },
     {
@@ -9569,8 +9569,8 @@
       "name": "Talmon",
       "text": "A family that lived in Jerusalem during the Return to Zion: \"The children of the gatekeepers: the children of Shallum, the children of Ater, the children of Talmon, the children of Akkub, the children of Hatita, the children of Shobai, in all one hundred thirty and nine\" (Ezra 2). The name was given to a street in the Hatikva neighborhood in the mid-1950s, when it was decided to introduce an interim stage between the letter that had designated the streets and a name that would be given to them later. (Today this is also the name of a community settlement in the southern Samaria region, northeast of the Beit Horon junction, founded in 1989.)",
       "spellings_hash": "456d162de28b0437fa63b420e19dccfce73a2d8e4a0a5c3672ae5b4c374422a6",
-      "opening": "Talmon Street is named for the family of Talmon, one of the families of gatekeepers.",
-      "replaces": "",
+      "opening": "Talmon Street is named for a family that lived in Jerusalem during the Return to Zion:",
+      "replaces": "A family that lived in Jerusalem during the Return to Zion:",
       "opening_hash": "2ad3a8dea8ca49b363e5ebe5b7f13a3e300e338750f0dc548a942928f06e9b57"
     },
     {
@@ -9874,8 +9874,8 @@
       "name": "Yahalal",
       "text": "An acronym of the name of Yehuda Leib Levin (1844–1925), a Hebrew poet and writer. He was born in Belarus. His first poems were published in the journal edited by P. Smolenskin. In his poems he frequently criticized Jewish life in his time. He translated Benjamin Disraeli's Tancred, a historical novel from 1833 about the Crusades that contains a vision of the Return to Zion; the translation, which was published in 1874, was titled Nes LaGoyim in Hebrew.",
       "spellings_hash": "a02348b82a38939cfefa24d39f72339aefa8a48c2b5ab31d328b03f47a7e029a",
-      "opening": "Yahalal Street is named for Yehuda Leib Levin.",
-      "replaces": "",
+      "opening": "Yahalal Street's name is an acronym of Yehuda Leib Levin (1844–1925), a Hebrew poet and writer.",
+      "replaces": "An acronym of the name of Yehuda Leib Levin (1844–1925), a Hebrew poet and writer.",
       "opening_hash": "2fd4ad234925625691c8189979d846d29611b3b4e3418f5f11e0ea6fd823c8f8"
     },
     {
@@ -10752,8 +10752,8 @@
       "name": "Kochvei Yitzhak",
       "text": "The name of a Hebrew literary anthology, published in Vienna, Austria, beginning in 1845 (at the same time as the anthology Kerem Chemed). Among other things, it printed translations of works by Heine and Herder, as well as works by Elazar ben Judah of Worms. Nearby are other streets named after periodicals and anthologies.",
       "spellings_hash": "eb8ceb72a7b1a43d04cf305ed51ab26279ddb3a1ce6502936cba0edaeb38b898",
-      "opening": "Kochvei Yitzhak Street is named for a Hebrew literary anthology, beginning with its name: here is the story of Kochvei Yitzhak.",
-      "replaces": "",
+      "opening": "Kochvei Yitzhak Street takes the name of a Hebrew literary anthology,",
+      "replaces": "The name of a Hebrew literary anthology,",
       "opening_hash": "2f6ec275c9128ea47124d6c30067f2fba45b61417cebc700cde1f35db0cc1885"
     },
     {
@@ -10796,8 +10796,8 @@
       "name": "Kol Yisrael Chaverim",
       "text": "The Hebrew name of the Alliance Israélite Universelle, a society founded in France in 1860 to fight for the rights of Jews in the Middle East, Eastern Europe and North Africa and to provide for their education. The name comes from the Jerusalem Talmud and appears in the prayer book near the end of the Shabbat morning service, after the Torah reading: \"He who performed miracles for our ancestors and redeemed them from slavery to freedom, may He redeem us soon and gather our dispersed from the four corners of the earth; all Israel are comrades, and let us say Amen.\" The idea of founding the society took root as early as the Damascus Affair of 1840, when Montefiore and Crémieux worked to foil the blood libel and save the accused.\n\nThe driving force behind Kol Yisrael Chaverim was Adolphe Crémieux, and the society is remembered mainly for the schools it established, including in Jaffa and Ramat Aviv; in most of them the language of instruction was French. In 1870 the society's representative, Karl Netter, founded the Mikve Israel agricultural school.",
       "spellings_hash": "cd9431853c868a5dadb62500f4e461c410e2a777d7f491ebde6a63fbd92ba484",
-      "opening": "Kol Yisrael Chaverim Street is named for the Alliance Israélite Universelle.",
-      "replaces": "",
+      "opening": "Kol Yisrael Chaverim Street takes the Hebrew name of the Alliance Israélite Universelle,",
+      "replaces": "The Hebrew name of the Alliance Israélite Universelle,",
       "opening_hash": "f3d8784c1764dd90673016d6ccf1b3b5dead19ca74a40db7e10dd18fab0d1762"
     },
     {
@@ -12475,8 +12475,8 @@
       "name": "Michlal Yofi",
       "text": "An epithet for Zion, describing it as a place in which all beauty is found: \"Out of Zion, the perfection of beauty\" (Psalms 50).",
       "spellings_hash": "16b5fb19298e36b320fd55cba000b0d25af85d28f445e1e761513b1deff465be",
-      "opening": "Michlal Yofi Street, Hebrew for the perfection of beauty, takes its name from a biblical phrase for Zion.",
-      "replaces": "",
+      "opening": "Michlal Yofi Street is named for an epithet for Zion,",
+      "replaces": "An epithet for Zion,",
       "opening_hash": "f78ea28955e3691606400226a4a8645c095cc35ea9819ba5aafdb959b898388b"
     },
     {
@@ -12508,8 +12508,8 @@
       "name": "Malan",
       "text": "An acronym of the name of Moshe Levi Nahum, mukhtar of Kerem HaTeimanim and owner of the Malan printing house, which operated from 1938 to 2003. He was born in Yemen and immigrated to the Land of Israel in 1905 by an arduous route described in the book Kerem Haya LeYedidi (My Beloved Had a Vineyard), which Shlomo Tivoni recorded from his telling (1978). He acquired his education beneath the windows of a yeshiva and from students to whom he sold ful (fava beans), and so earned the nickname \"Musa al-Ful.\" During World War I he was exiled along with the residents of Tel Aviv to Kinneret, Rosh Pinna and Safed; he worked as a guard in the Galilee, and there he married Esther Dukhan, a native of Neve Tzedek. In the 1920s he was elected chairman of the Yemenite Community Committee in Jaffa and Tel Aviv, as well as mukhtar of Kerem HaTeimanim. He served as the bailiff's crier for the British Mandate government, and in 1938 he founded the printing house that bore his name for many years, the Malan Press, which printed newspapers, proclamations and books. Distinguished Citizen (Yakir) of Tel Aviv-Yafo.",
       "spellings_hash": "234775ed99a118c64166dc5452f16cdcd866df07d2c4dbc4055aaec7e4249299",
-      "opening": "Malan Street is named for Moshe Levi Nahum, and its name is an acronym of his.",
-      "replaces": "",
+      "opening": "Malan Street's name is an acronym of Moshe Levi Nahum,",
+      "replaces": "An acronym of the name of Moshe Levi Nahum,",
       "opening_hash": "87d7dc91aad28e2fb3674f42bdffffd4d463c571f2d9f50ee7c99352781237b3"
     },
     {
@@ -14987,7 +14987,7 @@
       "name": "Arvei Nachal",
       "text": "One of the streets named with flowery phrases in the rabbinic style. It is also one of the names for the willow (aravah), one of the Four Species over which a blessing is recited on Sukkot: \"And you shall take for yourselves […] and willows of the brook\" (Leviticus 23). The street was the northern boundary of Nachalat Yitzhak, and it borders the Ayalon River.",
       "spellings_hash": "c58560d6a5132f7e4927847aa2eb48656b66b989e202c4ecffe7b43ed02fb7a2",
-      "opening": "Arvei Nachal Street means willows of the brook, a flowery phrase in the rabbinic style.",
+      "opening": "Arvei Nachal Street means willows of the brook.",
       "replaces": "",
       "opening_hash": "e917167ce0057b9f46ec4496fbc50c75c345c2dea47e46596446aaacd54356f8"
     },
@@ -15931,8 +15931,8 @@
       "name": "Tzihatli",
       "text": "An acronym of the opening words of Judah HaLevi's famous poem of longing, which captures the essence of the Zionist idea and the yearning for the Land of Israel: \"Zion, will you not ask (after the welfare of your captives)\".",
       "spellings_hash": "55af657481f82631771e55b2773ea18c97b82ae795def4a1dd0947b4800e9219",
-      "opening": "Tzihatli Street is named for the opening words of a poem by Judah HaLevi.",
-      "replaces": "",
+      "opening": "Tzihatli Street's name is an acronym of the opening words of Judah HaLevi's famous poem of longing,",
+      "replaces": "An acronym of the opening words of Judah HaLevi's famous poem of longing,",
       "opening_hash": "d2d83e2b4138e9a16babb4f243ca15a694a47a49efd01737237bdb2d902439b3"
     },
     {
@@ -17074,8 +17074,8 @@
       "name": "Ra'avad",
       "text": "Ra'avad is the acronym of the name of Rabbi Abraham ben David (12th century), one of the great halakhic authorities. He was born in Narbonne and lived in Provence, in southern France. He served as rabbi of Posquières and founded a yeshiva there. He became famous chiefly for his critical glosses on the Sefer ha-Halakhot of Rabbi Isaac Alfasi, on the Sefer ha-Maor of Rabbi Zerahiah ha-Levi and on Maimonides' Mishneh Torah. He was very wealthy, and to seize his money the governor of Posquières had him thrown into prison; but Roger of Carcassonne, the feudal lord, ordered his release, and the rabbi moved to Carcassonne for a time. Before him, Ra'avad had been the acronym of other sages' names, among them Rabbi Abraham ben David ha-Levi, Ibn Daud (12th century), who wrote works of history to refute the Karaites and the Christians and died a martyr in Toledo.",
       "spellings_hash": "b479b6c694fed78470d34d5704fc103ab74a66090a3de3c51098f3e6941f7d4b",
-      "opening": "Rabbi Abraham ben David is the namesake of Ra'avad Street.",
-      "replaces": "",
+      "opening": "Ra'avad Street's name is an acronym of Rabbi Abraham ben David (12th century), one of the great halakhic authorities.",
+      "replaces": "Ra'avad is the acronym of the name of Rabbi Abraham ben David (12th century), one of the great halakhic authorities.",
       "opening_hash": "90d042159e9867139eda5d0b65a9900f88311fd9e623bab1bd952b16c01f18d2"
     },
     {
@@ -17393,8 +17393,8 @@
       "name": "Rabbenu Tam",
       "text": "The byname of Rabbi Jacob ben Meir (1100–1171), a grandson of Rashi through his daughter, one of the greatest of the Tosafists and the foremost scholar of his generation. He wrote Sefer HaYashar, in which he examined different versions of the Talmud's text. He proposed a different order for the scriptural passages in tefillin. He wrote rhymed poetry.",
       "spellings_hash": "caadb25f9d7957396854d6a2ace4c9dfb2b307dca175cfd355cb81fb4c69627d",
-      "opening": "Rabbi Jacob ben Meir, known as Rabbenu Tam, is the namesake of Rabbenu Tam Street.",
-      "replaces": "",
+      "opening": "Rabbenu Tam Street is named for the byname of Rabbi Jacob ben Meir (1100–1171),",
+      "replaces": "The byname of Rabbi Jacob ben Meir (1100–1171),",
       "opening_hash": "28d02edc1717ddea417a8c27e8c74f70536435493c58c7470b41787dd089341f"
     },
     {
@@ -17783,8 +17783,8 @@
       "name": "Isaac Baer Levinsohn",
       "text": "Ribal is the acronym of the name of Rabbi Isaac Baer Levinsohn (1788–1860), a Hebrew writer. Born in Russia, he settled in Brody in 1813 and was strongly influenced by Ranak (Nachman Krochmal), Shir (Solomon Judah Rapoport) and others. He returned to his hometown of Kremenets in 1823, where he lived alone and in poor health. Even so, he was one of the most prominent figures of the Haskalah period, thanks to the views he expressed in support of its ideas. (These are also the initials of Rabbi Joshua ben Levi, one of the greatest of the Amoraim.)",
       "spellings_hash": "9d04c33f24d608c1bb252a6241027a826f716f47fdf2cc734fdf78b0a301b069",
-      "opening": "Ribal Street is named for Rabbi Isaac Baer Levinsohn, a Hebrew writer who lived from 1788 to 1860.",
-      "replaces": "",
+      "opening": "Ribal Street is named for Rabbi Isaac Baer Levinsohn (1788–1860), a Hebrew writer, and Ribal is the acronym of his name.",
+      "replaces": "Ribal is the acronym of the name of Rabbi Isaac Baer Levinsohn (1788–1860), a Hebrew writer.",
       "opening_hash": "33274f43d4cafc416bc29c51549ea6a0a0b85947cebc4c135f16724622de8809"
     },
     {
@@ -17794,8 +17794,8 @@
       "name": "Riaz",
       "text": "An acronym of the name of Rabbi Yefet Zechariah (1909–1988), the rabbi of Kfar Shalem in Tel Aviv.",
       "spellings_hash": "28748e53d4ed252a3d54ae86fd4065dd75663b9120fedba80737a8819688d4df",
-      "opening": "Riaz Street is named for Rabbi Yefet Zechariah.",
-      "replaces": "",
+      "opening": "Riaz Street's name is an acronym of Rabbi Yefet Zechariah (1909–1988), the rabbi of Kfar Shalem in Tel Aviv.",
+      "replaces": "An acronym of the name of Rabbi Yefet Zechariah (1909–1988), the rabbi of Kfar Shalem in Tel Aviv.",
       "opening_hash": "bb33f6fd5f1eb736899908ea628f6613075235fe8641635798b0efbcc8c62d99"
     },
     {
@@ -17904,8 +17904,8 @@
       "name": "Ralbag",
       "text": "The acronym of the name of Rabbi Levi ben Gershom (1288–1344), a highly esteemed philosopher, mathematician and astronomer, and one of the commentators on the Bible. He was born and worked in France and contributed a great deal to the development of trigonometry, as well as to astronomy: he invented an instrument for measuring the angles between stars, known in European languages as \"Jacob's staff,\" and a method for estimating the size of the sun and the moon. His commentaries on the Bible show an inclination to reflect on philosophical questions. His main book is The Wars of the Lord (Milhamot Hashem), a considerable part of which is devoted to his views on astronomy.",
       "spellings_hash": "65ee5b886e2ce08294e72643af5f2675af6172c7e3d0339ef633b2ebcb6fcb91",
-      "opening": "Rabbi Levi ben Gershom is the namesake of Ralbag Street.",
-      "replaces": "",
+      "opening": "Ralbag Street's name is an acronym of Rabbi Levi ben Gershom (1288–1344),",
+      "replaces": "The acronym of the name of Rabbi Levi ben Gershom (1288–1344),",
       "opening_hash": "2882f75c5d4fd636218429d0c85795941226f7b4df8fc6a750a7f19f53b9e125"
     },
     {
@@ -17915,8 +17915,8 @@
       "name": "Maimonides",
       "text": "Rambam is the Hebrew acronym of the name of Rabbi Moses ben Maimon (1135–1204), the greatest Jewish sage of the Middle Ages, a halakhic authority without equal among the decisors known as the \"Rishonim\" (the Early Authorities), and a philosopher whose influence can be felt in every generation. He was born in Córdoba, Spain, which his family was forced to leave, emigrating to Morocco. Among other places, he spent time in the Land of Israel, and in 1168 he settled in Cairo, where he worked as a physician both for the community and at the royal court of Saladin. He was regarded as the leader of the Jews of Egypt, and questions were sent to him from various communities, among them Yemen. His books include the Mishneh Torah (also called Yad HaHazakah, \"The Strong Hand\"), a systematic summary of Jewish law and of the Torah's commandments, with clear rulings on the halakhic debates in the Talmud, and The Guide for the Perplexed, which sets out to explain the way of Judaism, among others. In the period close to his own time, his views stirred bitter controversy. He formulated the 13 Principles of Jewish Faith, among them the principle worded in the prayer book as: \"I believe with perfect faith in the coming of the Messiah, and though he may tarry, he will surely come.\" This principle of faith became the anthem \"Ani Ma'amin\" (\"I Believe\"). According to tradition, he is buried in Tiberias.",
       "spellings_hash": "c8e0dec28dfc4e283a345867d1460e97f8af9159400c7229505cf75bb907a411",
-      "opening": "Rambam Street is named for Maimonides, Rabbi Moses ben Maimon.",
-      "replaces": "",
+      "opening": "Rambam Street is named for Maimonides: Rambam is the Hebrew acronym of the name of Rabbi Moses ben Maimon (1135–1204),",
+      "replaces": "Rambam is the Hebrew acronym of the name of Rabbi Moses ben Maimon (1135–1204),",
       "opening_hash": "5ac8c0cdafe5fcea307bccc2ad445d273ecf7de768dc49745b1b230fcabb0409"
     },
     {
@@ -17981,8 +17981,8 @@
       "name": "Ramchal",
       "text": "Acronym of the name of Rabbi Moshe Chaim Luzzatto (1707–1747), a kabbalist, poet, and the head of a messianic circle in Italy, which he led from the time he heard a voice that promised to reveal \"supernal secrets\" to him. Pressure from rabbis led to his kabbalistic writings being suppressed, but the persecution did not stop. He lived for a time in Amsterdam, immigrated to the Land of Israel in 1743 (apparently so that he would be permitted to engage in Kabbalah again), and settled in Acre. He died, along with his wife and son, in an epidemic. Only a few fragments of his writings have survived: the ethical treatise Mesillat Yesharim, poems, plays and more.",
       "spellings_hash": "a829297551e3be4b4bca4a06979a4c8a4934b1bc4bc44ac1e4cfa1efac9a1ddd",
-      "opening": "Ramchal Street is named for Rabbi Moshe Chaim Luzzatto.",
-      "replaces": "",
+      "opening": "Ramchal Street's name is an acronym of Rabbi Moshe Chaim Luzzatto (1707–1747),",
+      "replaces": "Acronym of the name of Rabbi Moshe Chaim Luzzatto (1707–1747),",
       "opening_hash": "25ef4653c925a5c4413823be4c8aaf7e03a55b146b6f1462433030700a1d718a"
     },
     {
@@ -18290,8 +18290,8 @@
       "name": "Shadal",
       "text": "An acronym of the name of Samuel David Luzzatto (1800–1865), a historian, literary scholar, poet and Bible commentator who served as a professor at the rabbinical seminary in Padua, Italy. Born in Trieste, Italy, he did research in many branches of Jewish studies. His books on Hebrew and Aramaic grammar are considered highly valuable to research in the field. He wrote hundreds of books and articles, including one on the Jewish composer Di Rossi.",
       "spellings_hash": "c758e267d1f79182a3401a3347cf28b13b89662437df507a22e41b5db40b4cd9",
-      "opening": "Shadal Street is named for Samuel David Luzzatto.",
-      "replaces": "",
+      "opening": "Shadal Street's name is an acronym of Samuel David Luzzatto (1800–1865),",
+      "replaces": "An acronym of the name of Samuel David Luzzatto (1800–1865),",
       "opening_hash": "e8e070e0e94c0bc48a213cf111ce041db82143bea114b08ff88ca7cfdabcdfb6"
     },
     {
@@ -18411,8 +18411,8 @@
       "name": "Shachal",
       "text": "An acronym of the name of Shmuel Haim Landau (1892–1928), one of the founders and leaders of HaPoel HaMizrachi. The street is located in the HaPoel HaMizrachi housing project. Kiryat Shmuel on Haifa Bay is named after him.",
       "spellings_hash": "ce5b2a3349f2434c9a6edaab4caf95eb61c28b220ac7d64e9ac2b24beef49221",
-      "opening": "Shachal Street is named for Shmuel Haim Landau.",
-      "replaces": "",
+      "opening": "Shachal Street's name is an acronym of Shmuel Haim Landau (1892–1928), one of the founders and leaders of HaPoel HaMizrachi.",
+      "replaces": "An acronym of the name of Shmuel Haim Landau (1892–1928), one of the founders and leaders of HaPoel HaMizrachi.",
       "opening_hash": "4e4d5694422cdeb86d193bb35a20a4c755eb49bae09659f81cb8095c751071e0"
     },
     {
@@ -18658,8 +18658,8 @@
       "name": "Shir",
       "text": "The acronym of the name of Solomon Judah Rapoport (1790–1867), a rabbi, writer and scholar of Jewish studies. Born in Lviv, he studied at a yeshiva and also studied languages. He earned his living as a clerk and was accepted as rabbi in Tarnopol, but met fierce opposition there and moved to Prague, where he served as head of the rabbinical court from 1840 and as rabbi from 1847. He wrote poems, stories and short biographies of Sa'adia Gaon, Eleazar HaKalir, Rabbenu Chananel ben Hushiel and others.",
       "spellings_hash": "deb6a35b2c1554a2112ce864b14a5f7375daed1b2dd4854c4ad3cee6974ae347",
-      "opening": "Shir Street is named for Solomon Judah Rapoport, and Shir is formed from his initials.",
-      "replaces": "",
+      "opening": "Shir Street's name is an acronym of Solomon Judah Rapoport (1790–1867), a rabbi, writer and scholar of Jewish studies.",
+      "replaces": "The acronym of the name of Solomon Judah Rapoport (1790–1867), a rabbi, writer and scholar of Jewish studies.",
       "opening_hash": "4ce7784f79e42fa2aeb8269c18e951fba02d0abff27e6d5e18a8c0801796fb95"
     },
     {
@@ -18691,8 +18691,8 @@
       "name": "Sheleg",
       "text": "The acronym of the name of Shmuel Leib Gordon (1865–1933), a Hebrew writer and author of a commentary on the Bible. He was born in Lithuania, immigrated to the Land of Israel in 1898 and taught at the boys' school in Jaffa. He returned to Europe in 1900 and founded a boys' school in Warsaw. He wrote poems and articles, wrote textbooks and translated. He was one of the managers of the Tushiya publishing house, editor of the children's magazines Olam Katan and HaNe'urim, and also editor of a journal for teachers, HaPedagog. In 1924 he returned to the Land of Israel and began writing a comprehensive commentary on the Bible.",
       "spellings_hash": "95926a692101d48d1450d7cb9f6ec3b59d08820efcbfb92f6d50fb2ba8a69e52",
-      "opening": "Sheleg Street is named for Shmuel Leib Gordon.",
-      "replaces": "",
+      "opening": "Sheleg Street's name is an acronym of Shmuel Leib Gordon (1865–1933), a Hebrew writer and author of a commentary on the Bible.",
+      "replaces": "The acronym of the name of Shmuel Leib Gordon (1865–1933), a Hebrew writer and author of a commentary on the Bible.",
       "opening_hash": "b448b212f382283c9c524ce6d0e6fe19dabeaa53a7d72012e21e31d9428e2396"
     },
     {
@@ -19117,7 +19117,7 @@
       "name": "Sha'ar Tzion",
       "text": "Sha'ar Tzion (\"Gate of Zion\"), a nickname for Jaffa, the Land of Israel's gateway to the sea for centuries, was given to the hospital that Shmerling founded in the city, and later to the first public library, which Danin helped found, and to its later incarnations. The entrance gate to the Port of Tel Aviv also bore this name when the port opened in 1936.",
       "spellings_hash": "613082b083350be702a70f4b6a1ce20af082bc059f54c9613c9e8ae9fdd6687c",
-      "opening": "Sha'ar Tzion Street means the Gate of Zion, an old nickname for Jaffa.",
+      "opening": "Here is how Sha'ar Tzion Street got its name.",
       "replaces": "",
       "opening_hash": "9f94378e62d0b9e17501a447ae2eaf674f7152031fd3a852d81c44e12bf889cf"
     },
@@ -19634,7 +19634,7 @@
       "name": "Tarpa",
       "text": "One of the streets named for events that led to the founding of the State: in the year before it, there were the bloody riots in Jerusalem, which were the Haganah's first \"baptism of fire\"; in this year (5681 by the Jewish calendar, 1921), Arabs attacked the Jews of Jaffa for the first time. It is remembered chiefly for the massacre at the Immigrants' House in Jaffa and the murder of the writers in the Yitzker house in Abu Kabir. Later that same decade, the riots of 5689 (1929) broke out, during which horrifying massacres took place in Hebron and Motza; there was once a street named for that year as well, Tarpat.",
       "spellings_hash": "fd9e7fa84e6ffe1d1ebc487f134813450c429f7e55479c9d8afbe423d0dbf8d7",
-      "opening": "Tarpa Street is named for the Hebrew year 5681, which is 1921.",
+      "opening": "Tarpa Street is named for a year.",
       "replaces": "",
       "opening_hash": "dd8751809c82fcf1295f522056c7224cf3cb3b129ba2c68ef3bc813a81045348"
     },
