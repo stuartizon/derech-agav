@@ -1,0 +1,128 @@
+"""Recording the stories with Gemini's text to speech, for the app to play.
+
+Each story is recorded from its spoken text, with its names in pointed Hebrew (see
+`street_guide/spoken.py`), in the voice and style chosen for the app. A recording is keyed by a
+hash of everything it's made from, so a story is only recorded again, which costs money, when
+its text, the voice or the style changes, or when asked to, for a better take.
+"""
+
+import base64
+import hashlib
+import json
+import os
+import subprocess
+import urllib.request
+from array import array
+from collections.abc import Callable
+from pathlib import Path
+
+from ..street_guide.spoken import load_pointed_names, spoken_text
+from .burst import RATE, cut_burst
+
+MODEL = "gemini-3.8-flash-tts"
+VOICE = "Sadaltager"
+STYLE = (
+    "Narrator of a walking-tour audio guide to Tel Aviv: clear, calm and warm, at an unhurried "
+    "pace, in a British English accent, like a thoughtful museum audio guide. A short pause after "
+    "the first sentence. Words in Hebrew letters are Hebrew names: say them as a native Israeli "
+    "speaker would, then carry on in English."
+)
+# Silence after the last word, so a story doesn't stop dead.
+PAD_SECONDS = 0.5
+
+Speak = Callable[[str], bytes]
+Encode = Callable[[array], bytes]
+
+
+class GeminiVoice:
+    """Says text with Gemini, as 16-bit mono samples at 24 kHz. Needs GEMINI_API_KEY."""
+
+    def __call__(self, text: str) -> bytes:
+        body = {
+            # The style goes in its own field: the model says everything in the text.
+            "contents": [{"parts": [{"text": text, "speechMetadata": {"style": STYLE}}]}],
+            "generationConfig": {
+                "responseModalities": ["AUDIO"],
+                "speechConfig": {"voiceConfig": {"prebuiltVoiceConfig": {"voiceName": VOICE}}},
+            },
+        }
+        request = urllib.request.Request(
+            f"https://generativelanguage.googleapis.com/v1beta/models/{MODEL}:generateContent",
+            json.dumps(body).encode(),
+            {"Content-Type": "application/json", "x-goog-api-key": os.environ["GEMINI_API_KEY"]},
+        )
+        with urllib.request.urlopen(request, timeout=600) as response:
+            reply = json.load(response)
+        return base64.b64decode(reply["candidates"][0]["content"]["parts"][0]["inlineData"]["data"])
+
+
+def to_mp3(samples: array) -> bytes:
+    """An MP3 of the samples, faded out over the last 30 ms and followed by a short silence."""
+    fade_from = max(0.0, len(samples) / RATE - 0.03)
+    return subprocess.run(
+        ["ffmpeg", "-v", "error", "-f", "s16le", "-ar", str(RATE), "-ac", "1", "-i", "-"]
+        + ["-af", f"afade=t=out:st={fade_from:.3f}:d=0.03,apad=pad_dur={PAD_SECONDS}"]
+        + ["-b:a", "64k", "-f", "mp3", "-"],
+        input=samples.tobytes(),
+        capture_output=True,
+        check=True,
+    ).stdout
+
+
+def record_stories(
+    en_path: Path,
+    pointed_path: Path,
+    recordings_path: Path,
+    out_dir: Path,
+    speak: Speak,
+    names: list[str],
+    public_url: str,
+    again: bool = False,
+    encode: Encode = to_mp3,
+) -> list[str]:
+    """Record the named stories, by English or Hebrew name, that have changed, or all of them again.
+
+    Writes each MP3 into out_dir, named by its SHA-256, to be uploaded under app/audio/ at
+    public_url, and lists it in the recordings file. Returns the Hebrew names recorded.
+    """
+    entries = json.loads(en_path.read_text())["entries"]
+    by_name = {e["he_name"]: e for e in entries} | {e["name"]: e for e in entries}
+    unknown = [name for name in names if name not in by_name]
+    if unknown:
+        raise ValueError(f"No story called {', '.join(unknown)}")
+    pointed = load_pointed_names(pointed_path)
+    recordings = (
+        json.loads(recordings_path.read_text())["recordings"] if recordings_path.exists() else {}
+    )
+    out_dir.mkdir(parents=True, exist_ok=True)
+
+    recorded = []
+    for name in names:
+        entry = by_name[name]
+        text = spoken_text(entry, pointed)
+        key = recording_hash(text)
+        if not again and recordings.get(entry["he_name"], {}).get("recording_hash") == key:
+            continue
+        samples = cut_burst(array("h", speak(text)))
+        mp3 = encode(samples)
+        sha256 = hashlib.sha256(mp3).hexdigest()
+        (out_dir / f"{sha256}.mp3").write_bytes(mp3)
+        recordings[entry["he_name"]] = {
+            "url": f"{public_url}/app/audio/{sha256}.mp3",
+            "sha256": sha256,
+            "seconds": round(len(samples) / RATE + PAD_SECONDS, 2),
+            "recording_hash": key,
+        }
+        # Write after each story, so a failed run keeps what it has paid for.
+        recordings = dict(sorted(recordings.items()))
+        recordings_path.write_text(
+            json.dumps({"recordings": recordings}, ensure_ascii=False, indent=2) + "\n"
+        )
+        recorded.append(entry["he_name"])
+    return recorded
+
+
+def recording_hash(text: str) -> str:
+    """A hash of everything a recording is made from: its text, the model, the voice and style."""
+    inputs = {"text": text, "model": MODEL, "voice": VOICE, "style": STYLE}
+    return hashlib.sha256(json.dumps(inputs, ensure_ascii=False).encode()).hexdigest()

@@ -40,6 +40,13 @@ usage() {
     echo "                       write the sentence each story opens with, then draft pointed Hebrew for its names"
     echo "                       (needs ANTHROPIC_API_KEY; costs money, and skips entries already done)"
     echo
+    echo "Recordings, in Docker:"
+    echo "  record-stories [--again] NAME..."
+    echo "                       Record the named stories, by English or Hebrew name, with Gemini into pipeline/out/recordings/,"
+    echo "                       and list them in pipeline/processed/recordings.json; with --again, record them"
+    echo "                       again for a new take (needs GEMINI_API_KEY and R2_PUBLIC_URL; costs money, and"
+    echo "                       skips stories already recorded from the same text)"
+    echo
     echo "App, with Gradle:"
     echo "  app-build            Build the debug APK"
     echo "  app-check            Build, lint and run the unit tests, checking the screenshots, as CI does"
@@ -153,6 +160,9 @@ case "$command" in
         ;;
     translate-street-guide)
         pipeline uv run --locked translate-street-guide raw/street-guide.json processed/street-index.json processed/street-guide.en.json "$@"
+        ;;
+    record-stories)
+        pipeline uv run --locked record-stories processed/street-guide.en.json processed/pointed-names.json processed/recordings.json out/recordings "$@"
         ;;
     validate-style)
         npx --yes --package @maplibre/maplibre-gl-style-spec@26.5.1 gl-style-validate map-style/style.json

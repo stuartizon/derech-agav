@@ -6,9 +6,10 @@
 # This sets the Python version; pyproject.toml only says the lowest it supports.
 FROM python:3.13
 
-# Poppler's pdftotext reads the PDF of the streets named since 2005.
+# Poppler's pdftotext reads the PDF of the streets named since 2005, and ffmpeg encodes the
+# recordings.
 RUN apt-get update \
-    && apt-get install -y --no-install-recommends poppler-utils \
+    && apt-get install -y --no-install-recommends poppler-utils ffmpeg \
     && rm -rf /var/lib/apt/lists/*
 
 ARG UV_VERSION=0.11.32
