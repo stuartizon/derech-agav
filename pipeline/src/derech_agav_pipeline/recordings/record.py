@@ -8,10 +8,12 @@ its text, the voice or the style changes, or when asked to, for a better take.
 
 import base64
 import hashlib
+import io
 import json
 import os
 import subprocess
 import urllib.request
+import wave
 from array import array
 from collections.abc import Callable
 from pathlib import Path
@@ -35,7 +37,7 @@ Encode = Callable[[array], bytes]
 
 
 class GeminiVoice:
-    """Says text with Gemini, as 16-bit mono samples at 24 kHz. Needs GEMINI_API_KEY."""
+    """Says text with Gemini, as audio of 16-bit mono samples at 24 kHz. Needs GEMINI_API_KEY."""
 
     def __call__(self, text: str) -> bytes:
         body = {
@@ -54,6 +56,17 @@ class GeminiVoice:
         with urllib.request.urlopen(request, timeout=600) as response:
             reply = json.load(response)
         return base64.b64decode(reply["candidates"][0]["content"]["parts"][0]["inlineData"]["data"])
+
+
+def samples(audio: bytes) -> array:
+    """The samples of the audio Gemini sends: a WAV file, or bare samples.
+
+    Read as samples, a WAV file's header would be a loud click at the start of the take.
+    """
+    if audio[:4] == b"RIFF":
+        with wave.open(io.BytesIO(audio)) as wav:
+            audio = wav.readframes(wav.getnframes())
+    return array("h", audio)
 
 
 def to_mp3(samples: array) -> bytes:
@@ -103,14 +116,14 @@ def record_stories(
         key = recording_hash(text)
         if not again and recordings.get(entry["he_name"], {}).get("recording_hash") == key:
             continue
-        samples = cut_burst(array("h", speak(text)))
-        mp3 = encode(samples)
+        take = cut_burst(samples(speak(text)))
+        mp3 = encode(take)
         sha256 = hashlib.sha256(mp3).hexdigest()
         (out_dir / f"{sha256}.mp3").write_bytes(mp3)
         recordings[entry["he_name"]] = {
             "url": f"{public_url}/app/audio/{sha256}.mp3",
             "sha256": sha256,
-            "seconds": round(len(samples) / RATE + PAD_SECONDS, 2),
+            "seconds": round(len(take) / RATE + PAD_SECONDS, 2),
             "recording_hash": key,
         }
         # Write after each story, so a failed run keeps what it has paid for.
