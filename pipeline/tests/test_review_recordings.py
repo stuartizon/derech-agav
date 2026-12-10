@@ -1,0 +1,96 @@
+"""Tests for the page for reviewing the recorded stories in a browser."""
+
+from html.parser import HTMLParser
+
+from derech_agav_pipeline.recordings.review import review_page
+
+RACHEL = {
+    "he_name": "רחל",
+    "name": "Rachel",
+    "text": "Rachel settled in Rehovot & wrote <poems>.",
+    "opening": "Rachel Street is named for a poet.",
+    "replaces": "",
+}
+SHABAZI = {
+    "he_name": "שבזי, שלום",
+    "name": "Shalom Shabazi",
+    "text": "He was born in Shabaz.",
+    "opening": "Shabazi Street.",
+    "replaces": "",
+}
+HERZL = {
+    "he_name": "הרצל",
+    "name": "Herzl",
+    "text": "Herzl dreamed of a state.",
+    "opening": "Herzl Street.",
+    "replaces": "",
+}
+POINTED = {"Rachel": "רָחֵל", "Rehovot": None}
+
+
+def recording(sha256: str, seconds: float = 61.5) -> dict:
+    return {
+        "url": f"https://audio.example/app/audio/{sha256}.mp3",
+        "sha256": sha256,
+        "seconds": seconds,
+    }
+
+
+class Page(HTMLParser):
+    """The stories on a page, in order: their names, audio, marks and text."""
+
+    def __init__(self, html: str) -> None:
+        super().__init__()
+        self.stories: list[dict] = []
+        self._field: str | None = None
+        self.feed(html)
+
+    def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
+        attributes = dict(attrs)
+        classes = (attributes.get("class") or "").split()
+        if tag == "article":
+            self.stories.append({"text": "", "spoken": "", "name": "", "mark": ""})
+        elif tag == "audio":
+            self.stories[-1]["audio"] = attributes["src"]
+        for field in ("name", "mark", "text", "spoken"):
+            if field in classes:
+                self._field = field
+
+    def handle_endtag(self, tag: str) -> None:
+        if tag in ("h2", "span", "p", "div"):
+            self._field = None
+
+    def handle_data(self, data: str) -> None:
+        if self._field:
+            self.stories[-1][self._field] += data
+
+
+def test_lists_every_recorded_story_with_its_audio_and_both_texts() -> None:
+    page = Page(
+        review_page(
+            [RACHEL, SHABAZI, HERZL], POINTED, {"רחל": recording("aaa")}, {"רחל": recording("aaa")}
+        )
+    )
+    [rachel] = page.stories
+    assert rachel["name"] == "Rachel"
+    assert rachel["audio"] == "https://audio.example/app/audio/aaa.mp3"
+    assert (
+        rachel["text"]
+        == "Rachel Street is named for a poet. Rachel settled in Rehovot & wrote <poems>."
+    )
+    assert (
+        rachel["spoken"]
+        == "רָחֵל Street is named for a poet. רָחֵל settled in Rehovot & wrote <poems>."
+    )
+    assert rachel["mark"] == ""
+
+
+def test_puts_new_and_re_taken_stories_first_and_marks_them() -> None:
+    recordings = {"רחל": recording("aaa"), "שבזי, שלום": recording("new"), "הרצל": recording("bbb")}
+    before = {"רחל": recording("aaa"), "שבזי, שלום": recording("old")}
+    page = Page(review_page([RACHEL, SHABAZI, HERZL], POINTED, recordings, before))
+    assert [(story["name"], story["mark"]) for story in page.stories] == [
+        ("Herzl", "New"),
+        ("Shalom Shabazi", "Re-taken"),
+        ("Rachel", ""),
+    ]

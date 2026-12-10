@@ -300,6 +300,8 @@ The stories are recorded with Gemini's text to speech, model `gemini-3.8-flash-t
 
 It needs `GEMINI_API_KEY` and `R2_PUBLIC_URL`, and costs money, so it's usually run from the **Record stories** workflow in the Actions tab, on a branch: give it the stories, one per line, and tick "again" for a new take. The workflow uploads the new recordings to R2 and commits `processed/recordings.json` back to the branch, for the pull request to be listened to before it merges.
 
+To listen to them, open the link in the run's summary: a web page on R2, `review/<branch>.html`, with every story the branch has recorded, its audio, the text the app shows and the spoken text, and the stories new or re-taken since `main` first and marked. Run the workflow with no stories to only make the page. `./go review-recordings BEFORE` builds the same page as `out/review.html`, marking the stories new or re-taken since `BEFORE`, an earlier `recordings.json`; the page plays the recordings from R2.
+
 ### Matching it to the streets
 
 When `build-street-shapes --add-new-streets` adds a row for a new street, it also links the street to its entry in the guide, by comparing their Hebrew names, in the row's `guide_entry` and `guide_entry_matched_by`. The two sources write names differently: "שדרות רוטשילד" in OpenStreetMap is "רוטשילד, בנימין אדמונד דה, הברון" in the guide. So names are compared as sets of words, without Hebrew points, punctuation, street types like "שדרות" or "סמטת", or titles like "הרב" or "ד\"ר". A street matches an entry when:
