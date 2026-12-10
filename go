@@ -46,6 +46,9 @@ usage() {
     echo "                       and list them in pipeline/processed/recordings.json; with --again, record them"
     echo "                       again for a new take (needs GEMINI_API_KEY and R2_PUBLIC_URL; costs money, and"
     echo "                       skips stories already recorded from the same text)"
+    echo "  review-recordings BEFORE"
+    echo "                       Build pipeline/out/review.html, a page for listening to the recorded stories, with those"
+    echo "                       new or re-taken since BEFORE, an earlier recordings.json relative to pipeline/, first"
     echo
     echo "App, with Gradle:"
     echo "  app-build            Build the debug APK"
@@ -163,6 +166,9 @@ case "$command" in
         ;;
     record-stories)
         pipeline uv run --locked record-stories processed/street-guide.en.json processed/pointed-names.json processed/recordings.json out/recordings "$@"
+        ;;
+    review-recordings)
+        pipeline uv run --locked review-recordings processed/street-guide.en.json processed/pointed-names.json processed/recordings.json "$1" out/review.html
         ;;
     validate-style)
         npx --yes --package @maplibre/maplibre-gl-style-spec@26.5.1 gl-style-validate map-style/style.json

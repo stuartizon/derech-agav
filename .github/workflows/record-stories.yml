@@ -4,14 +4,17 @@ name: Record stories
 # app/audio/, and commits pipeline/processed/recordings.json, which lists them, back to the branch
 # it's started on. It costs money, so it only runs by hand from the Actions tab. A story already
 # recorded from the same text, voice and style isn't recorded again, unless "again" is ticked.
+# Then it puts a page for listening to the branch's recordings on R2, at review/<branch>.html,
+# with those new or re-taken since main first, and links it in the run's summary. Run it with no
+# names to only make the page.
 # Needs the GEMINI_API_KEY secret, and the R2 secrets and variables the Pipeline workflow uses.
 
 on:
   workflow_dispatch:
     inputs:
       names:
-        description: "Stories to record, by English or Hebrew name, one per line"
-        required: true
+        description: "Stories to record, by English or Hebrew name, one per line (none to only make the review page)"
+        required: false
       again:
         description: "Record them again, for a new take"
         type: boolean
@@ -53,6 +56,10 @@ jobs:
         run: |
           set -o pipefail
           mapfile -t names < <(printf '%s\n' "$NAMES" | sed '/^[[:space:]]*$/d')
+          if [ ${#names[@]} -eq 0 ]; then
+            echo "No stories to record."
+            exit 0
+          fi
           flags=()
           if [ "$AGAIN" = true ]; then flags+=(--again); fi
           ./go record-stories "${flags[@]}" "${names[@]}" | tee record.log
@@ -94,3 +101,17 @@ jobs:
           pr=$(gh api "repos/$GITHUB_REPOSITORY/pulls?head=$GITHUB_REPOSITORY_OWNER:$GITHUB_REF_NAME&state=open" \
             --jq '.[0].number // empty')
           gh workflow run app.yml --repo "$GITHUB_REPOSITORY" --ref "$GITHUB_REF_NAME" -f pr="$pr"
+
+      # After the commit, so the page lists the recordings the branch now has.
+      - name: Put the review page on R2
+        if: always() && steps.upload.outcome == 'success'
+        run: |
+          git fetch --depth=1 origin main
+          # Not in pipeline/out/, which the pipeline's container may have made, owned by root.
+          git show FETCH_HEAD:pipeline/processed/recordings.json > pipeline/recordings-on-main.json
+          ./go review-recordings recordings-on-main.json
+          key="review/$GITHUB_REF_NAME.html"
+          aws s3 cp --endpoint-url "$R2_ENDPOINT" --no-progress \
+            --content-type "text/html; charset=utf-8" --cache-control "no-cache" \
+            pipeline/out/review.html "s3://derech-agav/$key"
+          echo "Review the recordings: $R2_PUBLIC_URL/$key" >> "$GITHUB_STEP_SUMMARY"
