@@ -283,6 +283,7 @@ What goes on the list:
 
 - Hebrew names of people and places, as Israelis say them: Ya'akov, Kinneret, Neve Tzedek, Tel Aviv, and foreign surnames Israelis say their own way, such as Dizengoff and Lilienblum.
 - Not familiar English forms of names: Jerusalem, Jaffa, Tiberias, Jacob, Joseph, Moses, Aaron, Abraham, Joshua, Judah, Gideon, Daniel, David and Zion stay English. Modern Israelis keep their Hebrew first names, so the list has full names such as David Ben-Gurion, and Hebrew phrases stay whole, such as Magen David Adom and Hovevei Zion, as the text has them. Less familiar biblical names and places are said in Hebrew, such as Nehemiah, Zebulun, Safed and Shechem, and so are places that sound much the same in both, such as Hebron.
+- Names the text puts after "the" are pointed without the Hebrew article הַ, so "the Haganah" is not said "the HaHaganah": Haganah, Histadrut, Technion, the Netziv.
 - Write ג׳, ז׳ and צ׳ with the geresh mark (׳) right after the letter, before its vowel, as in סֶג׳ֶרָה: with an apostrophe the voice said Sejera as "Segera".
 - A name set to `null`, such as Allenby or Theodor, is said in English. It stays on the list so that drafting doesn't add it again. A longer English phrase set to `null` keeps the names inside it English too, as "Port Said" does for the Hebrew name Said.
 - The name alone, not its possessive: "Alterman", not "Alterman's".
