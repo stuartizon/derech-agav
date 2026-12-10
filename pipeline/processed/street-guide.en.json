@@ -7734,12 +7734,12 @@
       "he_name": "הר ציון",
       "input_hash": "a02d7e52601d69edaabfd44f84658b82c119df0e1631e77ce28262958eb31812",
       "name": "Mount Zion",
-      "text": "One of the streets whose names are connected with Israel's rebirth and the War of Independence. One of the hills on which Jerusalem is built: the hill that gave the city its name, which is the source of the word Zionism. It lies southwest of the Old City, and the Upper City stood here in Second Temple times. According to tradition, King David is buried here. It was an important battle site in the War of Independence. Today the mountain is also home to the Chamber of the Holocaust, a memorial site for those who perished. Several churches have been built here since the Byzantine period.",
+      "text": "One of the streets whose names are connected with Israel's rebirth and the War of Independence. Mount Zion is one of the hills Jerusalem is built on: the hill that gave the city its name, and the word Zionism. It lies southwest of the Old City, and the Upper City stood here in Second Temple times. According to tradition, King David is buried here. It was an important battle site in the War of Independence. Today the mountain is also home to the Chamber of the Holocaust, a memorial site for those who perished. Several churches have been built here since the Byzantine period.",
       "spellings_hash": "fe9ffab32735eb370fb63567d38b1529c990d69de6cee7734e944db5a455fe7f",
-      "opening": "Har Tzion Boulevard, Har Tzion Street and Har Tzion Alley are named for Mount Zion.",
-      "replaces": "",
-      "opening_hash": "d7b9542041b0097ec52a0d8df70e131550948b60d2eed63dd4e12b5b04a2a087",
-      "names_hash": "b6d3123c416feceef7ac1e30d2faaa709419aca45efcd252f6aa5274c9fb7728"
+      "opening": "Har Tzion Boulevard, Har Tzion Street and Har Tzion Alley are named for Mount Zion, one of a group of streets whose names are connected with Israel's rebirth and the War of Independence.",
+      "replaces": "One of the streets whose names are connected with Israel's rebirth and the War of Independence.",
+      "opening_hash": "f966ae3fe312b601e3735a32153256b3a5a56f9b038f716a746f967ef2ef040a",
+      "names_hash": "7b89db21fe9c4e7162cc541f8474b69dceeddbcc85e52d51f4241385f3625b32"
     },
     {
       "letter": "ה",
