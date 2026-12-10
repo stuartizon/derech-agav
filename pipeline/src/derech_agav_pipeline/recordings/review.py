@@ -1,0 +1,84 @@
+"""A web page for reviewing the recorded stories, to listen to them in a browser.
+
+It lists every recorded story with its audio, the text the app shows and the text it was recorded
+from. The stories recorded since an earlier list of recordings, usually main's, come first and
+are marked, so a branch's new takes are easy to find. The page is one file, with no scripts, and
+plays the recordings from where they're stored.
+"""
+
+from collections.abc import Mapping
+from html import escape
+
+from ..street_guide.spoken import opened_text, spoken_text
+
+STYLE = """
+body { margin: 0 auto; max-width: 46rem; padding: 1rem; background: #F7EEDC; color: #1E2A3A;
+  font: 16px/1.5 system-ui, sans-serif; }
+h1 { font-size: 1.5rem; margin: 0.5rem 0; }
+article { background: white; border-radius: 12px; padding: 0.75rem 1rem; margin: 0.75rem 0; }
+h2 { font-size: 1.15rem; margin: 0; }
+.he { color: #5b6573; font-weight: normal; margin-left: 0.5rem; }
+.mark { background: #E0408A; color: white; border-radius: 999px; padding: 0 0.6rem;
+  font-size: 0.8rem; margin-left: 0.5rem; vertical-align: middle; }
+audio { width: 100%; margin: 0.5rem 0; }
+summary { cursor: pointer; color: #1D5FA8; }
+.spoken { font-size: 1.05rem; }
+"""
+
+
+def review_page(
+    entries: list[dict],
+    pointed: Mapping[str, str | None],
+    recordings: Mapping[str, dict],
+    before: Mapping[str, dict],
+) -> str:
+    """The page, for the recordings, marking those that are new or re-taken since before."""
+    by_he_name = {entry["he_name"]: entry for entry in entries}
+
+    def mark(he_name: str) -> str:
+        if he_name not in before:
+            return "New"
+        if before[he_name]["sha256"] != recordings[he_name]["sha256"]:
+            return "Re-taken"
+        return ""
+
+    order = {"New": 0, "Re-taken": 1, "": 2}
+    stories = sorted(
+        (by_he_name[he_name] for he_name in recordings if he_name in by_he_name),
+        key=lambda entry: (order[mark(entry["he_name"])], entry["name"]),
+    )
+    changed = sum(1 for entry in stories if mark(entry["he_name"]))
+    articles = "\n".join(
+        _article(entry, pointed, recordings[entry["he_name"]], mark(entry["he_name"]))
+        for entry in stories
+    )
+    return f"""<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Recorded stories</title>
+<style>{STYLE}</style>
+</head>
+<body>
+<h1>Recorded stories</h1>
+<p>{len(stories)} stories, {changed} new or re-taken.</p>
+{articles}
+</body>
+</html>
+"""
+
+
+def _article(entry: dict, pointed: Mapping[str, str | None], recording: dict, mark: str) -> str:
+    minutes, seconds = divmod(round(recording["seconds"]), 60)
+    badge = f'<span class="mark">{mark}</span>' if mark else ""
+    return f"""<article>
+<h2><span class="name">{escape(entry["name"])}</span><span class="he" lang="he" dir="rtl">\
+{escape(entry["he_name"])}</span>{badge}</h2>
+<audio controls preload="none" src="{escape(recording["url"])}"></audio>
+<details><summary>Text, {minutes}:{seconds:02d}</summary>
+<p class="text">{escape(opened_text(entry))}</p>
+<p><strong>Spoken</strong></p>
+<div class="spoken">{escape(spoken_text(entry, pointed))}</div>
+</details>
+</article>"""

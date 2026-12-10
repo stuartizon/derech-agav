@@ -1,10 +1,13 @@
 """Command-line entry point for recording the stories, which ./go runs."""
 
 import argparse
+import json
 import os
 from pathlib import Path
 
+from ..street_guide.spoken import load_pointed_names
 from .record import GeminiVoice, patiently, record_stories
+from .review import review_page
 
 
 def record_main() -> None:
@@ -35,3 +38,28 @@ def record_main() -> None:
         workers=args.workers,
     )
     print(f"Recorded {len(recorded)} of {len(args.names)} stories")
+
+
+def review_main() -> None:
+    parser = argparse.ArgumentParser(
+        description="Build a web page for listening to the recorded stories, with those recorded "
+        "since an earlier list of recordings first."
+    )
+    parser.add_argument("en", type=Path, help="the translated street guide")
+    parser.add_argument("pointed", type=Path, help="the list of pointed Hebrew names")
+    parser.add_argument("recordings", type=Path, help="the JSON file of recordings")
+    parser.add_argument(
+        "before", type=Path, help="an earlier JSON file of recordings, usually main's"
+    )
+    parser.add_argument("out", type=Path, help="the page to write")
+    args = parser.parse_args()
+    before = json.loads(args.before.read_text())["recordings"] if args.before.exists() else {}
+    page = review_page(
+        json.loads(args.en.read_text())["entries"],
+        load_pointed_names(args.pointed),
+        json.loads(args.recordings.read_text())["recordings"],
+        before,
+    )
+    args.out.parent.mkdir(parents=True, exist_ok=True)
+    args.out.write_text(page)
+    print(f"Wrote {args.out}")
