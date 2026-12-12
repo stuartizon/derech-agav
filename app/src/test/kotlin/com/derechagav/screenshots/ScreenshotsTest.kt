@@ -12,7 +12,11 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onRoot
 import androidx.test.core.app.ApplicationProvider
+import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.performScrollTo
 import com.derechagav.R
+import com.derechagav.about.AboutScreen
+import com.derechagav.mytelaviv.MyTelAvivScreen
 import com.derechagav.location.LocationPermission
 import com.derechagav.map.CentreOnMe
 import com.derechagav.map.MapScreen
@@ -295,6 +299,25 @@ class ScreenshotsTest {
     }
 
     /** Draws a drawable at 432 px, four times the launcher icon's 108 dp layer, mask and all. */
+    @Test
+    fun `my tel aviv`() {
+        composeRule.setContent { DerechAgavTheme { MyTelAvivScreen(onBack = {}, onAbout = {}) } }
+        capture("my-tel-aviv")
+    }
+
+    @Test
+    fun about() {
+        composeRule.setContent { DerechAgavTheme { AboutScreen(onBack = {}) } }
+        capture("about")
+    }
+
+    @Test
+    fun `about, scrolled to the end`() {
+        composeRule.setContent { DerechAgavTheme { AboutScreen(onBack = {}) } }
+        composeRule.onNodeWithText("Made in Tel Aviv").performScrollTo()
+        capture("about-end")
+    }
+
     private fun captureDrawable(drawable: android.graphics.drawable.Drawable, name: String) {
         val bitmap = Bitmap.createBitmap(432, 432, Bitmap.Config.ARGB_8888)
         drawable.setBounds(0, 0, 432, 432)

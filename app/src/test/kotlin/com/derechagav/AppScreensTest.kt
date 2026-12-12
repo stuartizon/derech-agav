@@ -539,6 +539,60 @@ class AppScreensTest {
     }
 
     @Test
+    fun `the map has a My Tel Aviv button, with or without location`() {
+        openMap()
+
+        composeRule.onNodeWithContentDescription("My Tel Aviv").assertIsDisplayed()
+    }
+
+    @Test
+    fun `My Tel Aviv opens its screen, and its back arrow goes back to the map`() {
+        openMap()
+        composeRule.onNodeWithContentDescription("My Tel Aviv").performClick()
+
+        composeRule.onNodeWithText("My Tel Aviv").assertIsDisplayed()
+        composeRule.onNodeWithContentDescription("Back").performClick()
+
+        composeRule.onAllNodesWithText("My Tel Aviv").assertCountEquals(0)
+        composeRule.onNodeWithContentDescription("My Tel Aviv").assertIsDisplayed()
+    }
+
+    @Test
+    fun `Back on My Tel Aviv goes back to the map`() {
+        openMap()
+        composeRule.onNodeWithContentDescription("My Tel Aviv").performClick()
+        composeRule.waitForIdle()
+
+        activity.onBackPressedDispatcher.onBackPressed()
+        composeRule.waitForIdle()
+
+        composeRule.onAllNodesWithText("My Tel Aviv").assertCountEquals(0)
+    }
+
+    @Test
+    fun `My Tel Aviv's About button opens About, and Back goes back to My Tel Aviv`() {
+        openMap()
+        composeRule.onNodeWithContentDescription("My Tel Aviv").performClick()
+
+        composeRule.onNodeWithContentDescription("About").performClick()
+        composeRule.onNodeWithText("Made by Stuart").assertIsDisplayed()
+        activity.onBackPressedDispatcher.onBackPressed()
+        composeRule.waitForIdle()
+
+        composeRule.onAllNodesWithText("Made by Stuart").assertCountEquals(0)
+        composeRule.onNodeWithText("My Tel Aviv").assertIsDisplayed()
+    }
+
+    @Test
+    fun `while My Tel Aviv is open, the map underneath can't be reached`() {
+        shadowOf(app).grantPermissions(ACCESS_FINE_LOCATION, ACCESS_COARSE_LOCATION)
+        openMap()
+        composeRule.onNodeWithContentDescription("My Tel Aviv").performClick()
+
+        composeRule.onAllNodesWithText("Start a walk").assertCountEquals(0)
+    }
+
+    @Test
     fun `Start a walk starts the walk`() {
         shadowOf(app).grantPermissions(ACCESS_FINE_LOCATION, ACCESS_COARSE_LOCATION, POST_NOTIFICATIONS)
         openMap()

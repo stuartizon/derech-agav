@@ -44,4 +44,36 @@
     <string name="walk_end_title">End this walk?</string>
     <string name="walk_end_body">Stories will stop playing as you walk.</string>
     <string name="walk_keep_walking">Keep walking</string>
+    <string name="back">Back</string>
+    <string name="my_tel_aviv">My Tel Aviv</string>
+    <string name="about">About</string>
+    <!-- The app's version and build number: "Version 0.1.0 (build 1)". -->
+    <string name="about_version">Version %1$s (build %2$d)</string>
+    <string name="about_made_by">Made by Stuart</string>
+    <string name="about_made_by_body">Living in Tel Aviv, I kept wondering who the names on the street signs belonged to. Each of these people has a story. I made Derech Agav so you can hear about them as you walk.</string>
+    <string name="about_free">Derech Agav is free, with no ads. If you enjoy it, you can help keep it going.</string>
+    <string name="about_support">Support the app</string>
+    <string name="about_feedback">Send feedback</string>
+    <string name="about_feedback_address" translatable="false">feedback@derechagav.com</string>
+    <string name="about_feedback_subject">Derech Agav feedback</string>
+    <string name="about_rate">Rate the app</string>
+    <string name="about_settings">Settings</string>
+    <string name="about_permissions">Permissions</string>
+    <string name="about_permissions_body">Location and notifications, in your phone\'s settings</string>
+    <string name="about_credits">Credits</string>
+    <string name="about_credit_map">Map data</string>
+    <string name="about_credit_map_body">© OpenStreetMap contributors, available under the Open Database License</string>
+    <string name="about_credit_stories">Street stories</string>
+    <string name="about_credit_stories_body">Translated and adapted from the street guide of the Tel Aviv-Yafo Municipality, with thanks to the municipality.</string>
+    <string name="about_credit_narration">Narration</string>
+    <string name="about_credit_narration_body">Read by an AI voice, made with Google Gemini text to speech.</string>
+    <string name="about_credit_portraits">Portraits</string>
+    <string name="about_credit_portraits_body">Illustrated with AI from photos on Wikimedia Commons. Each photo\'s credit is on the person\'s page.</string>
+    <string name="about_credit_font">Font</string>
+    <string name="about_credit_font_body">Rubik, under the SIL Open Font License.</string>
+    <string name="about_privacy">Privacy</string>
+    <string name="about_privacy_body">Your location and the streets you\'ve walked stay on your phone.</string>
+    <string name="about_open_source">Open source</string>
+    <string name="about_source_code">Source code on GitHub</string>
+    <string name="about_made_in">Made in Tel Aviv</string>
 </resources>

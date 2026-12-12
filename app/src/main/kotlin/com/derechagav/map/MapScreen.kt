@@ -1,6 +1,7 @@
 package com.derechagav.map
 
 import androidx.activity.compose.BackHandler
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -61,8 +62,10 @@ import kotlinx.coroutines.flow.first
  * OpenStreetMap's attribution guidelines allow.
  *
  * Until the user allows [location], a banner asks for it, and once it's allowed a My location
- * button in the top right corner moves the map back to where the user is. It has no way to dismiss it, since the
- * app can't do anything without location, and it stays after the user declines. While there's a
+ * button in the top right corner moves the map back to where the user is. The banner has no way
+ * to dismiss it, since the app can't do anything without location, and it stays after the user
+ * declines. A My Tel Aviv button, in the top right corner too, or under the banner, goes to
+ * [onMyTelAviv]. While there's a
  * story [nowPlaying], a mini player floats near the bottom of the map. Tapping it slides the full player up over
  * everything, and swiping that down, its arrow or Back slides it away again, following the
  * finger while it's dragged. The [visited] streets, by Hebrew name, are drawn in pink.
@@ -88,6 +91,7 @@ fun MapScreen(
     onEndWalk: () -> Unit = {},
     onChooseStreet: (StreetChoice) -> Unit = {},
     visited: Set<String> = emptySet(),
+    onMyTelAviv: () -> Unit = {},
     storyDownload: StoryDownloadStatus = StoryDownloadStatus.Done,
 ) {
     var creditShown by rememberSaveable { mutableStateOf(true) }
@@ -131,23 +135,24 @@ fun MapScreen(
             .onAnyTouch { creditShown = false },
     ) {
         map(Modifier.fillMaxSize(), location.granted, centreOnMe, visited)
-        if (location.granted) {
-            // Material's 16 dp margin for a floating action button.
-            MyLocationButton(
-                onClick = centreOnMe::centre,
-                modifier = Modifier
-                    .align(Alignment.TopEnd)
-                    .statusBarsPadding()
-                    .padding(16.dp),
-            )
-        } else {
-            LocationBanner(
-                onAllow = location.request,
-                modifier = Modifier
-                    .align(Alignment.TopCenter)
-                    .statusBarsPadding()
-                    .padding(12.dp),
-            )
+        Column(
+            horizontalAlignment = Alignment.End,
+            modifier = Modifier
+                .align(Alignment.TopCenter)
+                .fillMaxWidth()
+                .statusBarsPadding(),
+        ) {
+            if (!location.granted) {
+                LocationBanner(onAllow = location.request, modifier = Modifier.padding(12.dp))
+            }
+            // Material's 16 dp margin for floating action buttons, and 8 dp between them.
+            Row(
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                modifier = Modifier.padding(start = 16.dp, end = 16.dp, top = if (location.granted) 16.dp else 4.dp),
+            ) {
+                if (location.granted) MyLocationButton(onClick = centreOnMe::centre)
+                MyTelAvivButton(onClick = onMyTelAviv)
+            }
         }
         Column(
             horizontalAlignment = Alignment.End,
