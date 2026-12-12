@@ -230,10 +230,11 @@ def record_stories(
             with ThreadPoolExecutor(max_workers=8) as pool:
                 heard = list(
                     pool.map(
-                        lambda texts, made: (
-                            check(*texts, made[1], len(made[0]) / RATE) if made[1] else []
+                        lambda shown, text, made: (
+                            check(shown, text, made[1], len(made[0]) / RATE) if made[1] else []
                         ),
-                        [(shown, text) for _, text, _, shown in waiting],
+                        [shown for _, _, _, shown in waiting],
+                        [text for _, text, _, _ in waiting],
                         made,
                     )
                 )
