@@ -86,8 +86,9 @@ Numbered as on the design canvas.
    - A blue card with "Derech Agav" and "דרך אגב", and the version and build. No tagline.
    - **Made by Stuart:** why he made it, "free, with no ads", a pink **Support the app** button, and tonal **Send feedback** (an email to feedback@derechagav.com) and **Rate the app** buttons. Support doesn't go anywhere yet, and Rate the app stays disabled until the app is on Google Play.
    - **Settings:** a single **Permissions** row that opens the app's page in Android's settings, for location and notifications. There's no auto-play switch, since a walk is auto-play, and no voice setting, since the stories are recorded.
-   - **Credits:** map data (© OpenStreetMap contributors, Open Database License, linking to OpenStreetMap's copyright page), the street stories (translated and adapted from the municipality's street guide), the narration (an AI voice, made with Google Gemini), the portraits (made with AI from Wikimedia Commons photos) and the font (Rubik, SIL Open Font License). The map's own credit fades after a few seconds, which OpenStreetMap allows only because the full credit and licence are here. A list of the open-source libraries' licences comes later.
-   - **Privacy:** your location and walked streets stay on your phone, and a link to the source code on GitHub.
+   - **Credits:** map data (© OpenStreetMap contributors, Open Database License, linking to OpenStreetMap's copyright page), the street stories (translated and adapted from the municipality's street guide), the narration (an AI voice, made with Google Gemini), the portraits (made with AI from Wikimedia Commons photos) and the font (Rubik, SIL Open Font License). The map's own credit fades after a few seconds, which OpenStreetMap allows only because the full credit and licence are here.
+   - **Privacy:** your location and walked streets stay on your phone.
+   - **Open source:** a link to the source code on GitHub. The open-source licences list will go here too.
    - Each link leaves the app, so its row ends in an "open in new" arrow.
 
 ### Removed from the design, and why

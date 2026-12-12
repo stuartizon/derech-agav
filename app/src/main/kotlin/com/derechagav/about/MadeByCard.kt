@@ -32,16 +32,16 @@ import com.derechagav.ui.theme.InkMuted
 fun MadeByCard(onSupport: () -> Unit, onFeedback: () -> Unit, modifier: Modifier = Modifier) {
     AboutCard(title = stringResource(R.string.about_made_by), modifier = modifier) {
         Text(stringResource(R.string.about_made_by_body), style = MaterialTheme.typography.bodyMedium, color = InkMuted)
-        Spacer(Modifier.height(12.dp))
-        Text(stringResource(R.string.about_free), style = MaterialTheme.typography.bodyMedium, color = Ink)
         Spacer(Modifier.height(14.dp))
+        Text(stringResource(R.string.about_free), style = MaterialTheme.typography.bodyMedium, color = Ink)
+        Spacer(Modifier.height(20.dp))
         // Material's filled button, pink from the theme.
         Button(onClick = onSupport, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)) {
             Icon(painterResource(R.drawable.ic_favorite), contentDescription = null, modifier = Modifier.size(20.dp))
             Text(stringResource(R.string.about_support), modifier = Modifier.padding(start = 8.dp))
         }
-        Spacer(Modifier.height(8.dp))
-        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        Spacer(Modifier.height(12.dp))
+        Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
             // Material's tonal buttons, in the theme's deeper sand.
             FilledTonalButton(onClick = onFeedback, contentPadding = TwoButtonPadding, modifier = Modifier.weight(1f).heightIn(min = 48.dp)) {
                 Text(stringResource(R.string.about_feedback))
@@ -50,6 +50,7 @@ fun MadeByCard(onSupport: () -> Unit, onFeedback: () -> Unit, modifier: Modifier
                 Text(stringResource(R.string.about_rate))
             }
         }
+        Spacer(Modifier.height(4.dp))
     }
 }
 

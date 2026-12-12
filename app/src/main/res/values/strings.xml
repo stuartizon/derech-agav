@@ -70,6 +70,7 @@
     <string name="about_credit_font_body">Rubik, under the SIL Open Font License.</string>
     <string name="about_privacy">Privacy</string>
     <string name="about_privacy_body">Your location and the streets you\'ve walked stay on your phone.</string>
+    <string name="about_open_source">Open source</string>
     <string name="about_source_code">Source code on GitHub</string>
     <string name="about_made_in">Made in Tel Aviv</string>
 </resources>
