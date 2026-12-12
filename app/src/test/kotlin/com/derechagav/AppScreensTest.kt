@@ -850,12 +850,12 @@ class AppScreensTest {
     }
 
     @Test
-    fun `on mobile data, the map says the stories are waiting for Wi-Fi`() {
+    fun `on mobile data, the map says the stories download on Wi-Fi`() {
         shadowOf(app).grantPermissions(ACCESS_FINE_LOCATION, ACCESS_COARSE_LOCATION)
         downloads.status.value = StoryDownloadStatus.WaitingForWiFi
         openMap()
 
-        composeRule.onNodeWithText("Waiting for Wi-Fi").assertIsDisplayed()
+        composeRule.onNodeWithText("Stories download on Wi-Fi").assertIsDisplayed()
         composeRule.onAllNodesWithText("Start a walk").assertCountEquals(0)
     }
 
