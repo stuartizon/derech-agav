@@ -186,11 +186,17 @@
       "recorded_at": "2026-12-12T08:16:28Z"
     },
     "בן גוריון דוד": {
-      "url": "https://pub-5e092e9cf4bc41f39b4debb908ef6ee7.r2.dev/app/audio/d6b04625e15f9ffb33ef3c8209fcc2f478a10e3f4c5ec4574f2e7f525d087401.mp3",
-      "sha256": "d6b04625e15f9ffb33ef3c8209fcc2f478a10e3f4c5ec4574f2e7f525d087401",
-      "seconds": 161.2,
-      "recording_hash": "df212bd8e63916d8e4ea2abb6375e651638322cc29a3f77b5daa97300bb23825",
-      "recorded_at": "2026-12-12T17:09:41Z"
+      "url": "https://pub-5e092e9cf4bc41f39b4debb908ef6ee7.r2.dev/app/audio/49b861e55ec1f5bcbc0a7e7aa28f5819d52d114d03c908719cf26f0a214806d5.mp3",
+      "sha256": "49b861e55ec1f5bcbc0a7e7aa28f5819d52d114d03c908719cf26f0a214806d5",
+      "seconds": 162.83,
+      "recording_hash": "d973eca89289b0aadd59f82f93461ca7bfa39947d5ab995e499d79da39af34e1",
+      "recorded_at": "2026-12-12T18:09:46Z",
+      "problems": [
+        {
+          "written": "HaAhdut",
+          "heard": "Achdut"
+        }
+      ]
     },
     "בן יהודה אליעזר": {
       "url": "https://pub-5e092e9cf4bc41f39b4debb908ef6ee7.r2.dev/app/audio/38187c84a75b1a9a8d70316f02ae771bbeb6c9de2a7b6a770b5a614da263e14b.mp3",
@@ -1126,17 +1132,11 @@
       "recording_hash": "2a2ee822259582eccbe7f114cde5fa88f17b7c3e9ad951c9636b01333be1946f"
     },
     "לֶבוֹנטין, זלמן דוד": {
-      "url": "https://pub-5e092e9cf4bc41f39b4debb908ef6ee7.r2.dev/app/audio/25c8aa8218fdceb4b0fb613ef1d685741a8b7d3b6ef1b466156d968dff56c627.mp3",
-      "sha256": "25c8aa8218fdceb4b0fb613ef1d685741a8b7d3b6ef1b466156d968dff56c627",
-      "seconds": 100.25,
-      "recording_hash": "0a45b7f1423a3a8c93271d38d94c9c5fbfccc37bb0f3284dedac62699df75641",
-      "recorded_at": "2026-12-12T17:53:37Z",
-      "problems": [
-        {
-          "written": "Jewish National Fund (KKL) funds",
-          "heard": "Jewish National Fund funds"
-        }
-      ]
+      "url": "https://pub-5e092e9cf4bc41f39b4debb908ef6ee7.r2.dev/app/audio/50242f46a1cde0a054ed94022fc87643f1d22689e6ee10f13455bb0e91bacb97.mp3",
+      "sha256": "50242f46a1cde0a054ed94022fc87643f1d22689e6ee10f13455bb0e91bacb97",
+      "seconds": 105.08,
+      "recording_hash": "d43eb3edbf46b3e86780f79bfa093dc7ed0bd8d42a7900b31ea4f26c83123e7a",
+      "recorded_at": "2026-12-12T18:05:10Z"
     },
     "לאונרדו דה וינצ'י": {
       "url": "https://pub-5e092e9cf4bc41f39b4debb908ef6ee7.r2.dev/app/audio/b3beab6ce6fb95720931c95502b0882201f7b51811eb0442288887f1e756f41e.mp3",
