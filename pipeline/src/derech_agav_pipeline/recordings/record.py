@@ -74,12 +74,29 @@ class GeminiBatch:
             }
         }
         batch = _call(f"models/{MODEL}:batchGenerateContent", body)
-        for _ in range(BATCH_HOURS * 60 * 2):
+        print(f"Sent {len(texts)} stories to Gemini as {batch['name']}", flush=True)
+        for poll in range(BATCH_HOURS * 60 * 2):
             if batch.get("done"):
                 return takes(batch, len(texts))
+            if poll and poll % 10 == 0:
+                print(
+                    f"Still waiting for {batch['name']} after {poll // 2} minutes: "
+                    f"{_progress(batch)}",
+                    flush=True,
+                )
             self.sleep(30)
             batch = _call(batch["name"])
         raise BatchFailed(f"{batch['name']} took more than {BATCH_HOURS} hours")
+
+
+def _progress(batch: dict) -> str:
+    """How far a batch has got, such as "running, 12 of 25 done"."""
+    metadata = batch.get("metadata", {})
+    state = metadata.get("state", "unknown").removeprefix("BATCH_STATE_").lower()
+    stats = metadata.get("batchStats", {})
+    count = int(stats.get("requestCount", 0))
+    done = count - int(stats.get("pendingRequestCount", count))
+    return f"{state}, {done} of {count} done"
 
 
 def _speech_request(text: str) -> dict:
