@@ -220,7 +220,7 @@ def test_records_a_story_again_when_asked(tmp_path: Path) -> None:
 def test_records_the_stories_in_batches(tmp_path: Path) -> None:
     voice = FakeVoice()
     names = ["Rachel", "Shalom Shabazi"]
-    assert record(tmp_path, voice, names, batch_size=1) == ["רחל", "שבזי, שלום"]
+    assert sorted(record(tmp_path, voice, names, batch_size=1)) == ["רחל", "שבזי, שלום"]
     assert len(voice.batches) == 2
     listed = json.loads((tmp_path / "made.json").read_text())["recordings"]
     assert list(listed) == ["רחל", "שבזי, שלום"]
