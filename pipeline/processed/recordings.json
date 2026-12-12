@@ -1289,11 +1289,11 @@
       "recording_hash": "94c24fddbd798d52556dc81b80c8915c2de0d36f435e24f5875246d8604622ba"
     },
     "מנדלי מוכר ספרים": {
-      "url": "https://pub-5e092e9cf4bc41f39b4debb908ef6ee7.r2.dev/app/audio/55c166ad2d346fd4e5a6d85438e2cdfcace6971125d0bd182f26782834883e4b.mp3",
-      "sha256": "55c166ad2d346fd4e5a6d85438e2cdfcace6971125d0bd182f26782834883e4b",
-      "seconds": 50.75,
-      "recording_hash": "be1ab1d38c60b7d963ddd8cd1193f7bde4881ac92055208b3e08968e7477418a",
-      "recorded_at": "2026-12-12T14:08:19Z"
+      "url": "https://pub-5e092e9cf4bc41f39b4debb908ef6ee7.r2.dev/app/audio/5c32b7f1b4cbbbfbcaeff7eef87ad5d5a684b156474aa3f6ffac6b69ebe474a8.mp3",
+      "sha256": "5c32b7f1b4cbbbfbcaeff7eef87ad5d5a684b156474aa3f6ffac6b69ebe474a8",
+      "seconds": 49.76,
+      "recording_hash": "2ba943ba95e92a0185cc5ca23735e4ee446e78b49663b2e95fe73999777f3ffb",
+      "recorded_at": "2026-12-12T15:03:45Z"
     },
     "מנדלשטם, עמנואל, ד\"ר": {
       "url": "https://pub-5e092e9cf4bc41f39b4debb908ef6ee7.r2.dev/app/audio/2891623b4792ea43215931a144351f06d0d9f8fbf3e226fa643858a1cf0fab69.mp3",
@@ -1606,11 +1606,11 @@
       "recorded_at": "2026-12-12T08:22:23Z"
     },
     "קאפח, יחיא": {
-      "url": "https://pub-5e092e9cf4bc41f39b4debb908ef6ee7.r2.dev/app/audio/4eba20c6926383776e632b149512dca3c8395b78f60b525af02eac5db08de761.mp3",
-      "sha256": "4eba20c6926383776e632b149512dca3c8395b78f60b525af02eac5db08de761",
-      "seconds": 61.36,
-      "recording_hash": "db2cb74d3920edfc0da25d577f8c27abef55410365b6d8d5d28a0d6903f81f26",
-      "recorded_at": "2026-12-12T14:08:20Z"
+      "url": "https://pub-5e092e9cf4bc41f39b4debb908ef6ee7.r2.dev/app/audio/5a7407202dcfff5e333f386ff4ed21fc10b62ca502de40642186e51acb452b26.mp3",
+      "sha256": "5a7407202dcfff5e333f386ff4ed21fc10b62ca502de40642186e51acb452b26",
+      "seconds": 57.94,
+      "recording_hash": "b2bef447632c4a4f970bcffbd69d19f53aff4a6c1e63fa3557074b138e68d216",
+      "recorded_at": "2026-12-12T15:03:45Z"
     },
     "קבוץ גלויות": {
       "url": "https://pub-5e092e9cf4bc41f39b4debb908ef6ee7.r2.dev/app/audio/6a3a19d275d5baafd3fef1db92234b09d06853c2c79ac598ee65c789d99b770a.mp3",
