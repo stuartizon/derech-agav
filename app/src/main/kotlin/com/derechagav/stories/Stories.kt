@@ -1,11 +1,13 @@
 package com.derechagav.stories
 
 import android.content.Context
+import android.net.Uri
 import com.derechagav.map.MapAssets
 import com.derechagav.streets.Street
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import org.json.JSONObject
+import java.io.File
 
 /**
  * The story of the person a street is named after: the street guide's [entry], keyed by its
@@ -20,7 +22,10 @@ data class Story(val entry: String, val person: String, val text: String, val re
     val charactersPerSecond: Float get() = recording?.let { text.length / it.seconds } ?: CHARACTERS_PER_SECOND
 }
 
-/** A story's recording: the [uri] of its file, which comes with the app, and how long it is. */
+/**
+ * A story's recording: the [uri] of its file, downloaded to the phone, and how long it is. A
+ * recording that hasn't downloaded yet doesn't play, so the story is read with text to speech.
+ */
 data class Recording(val uri: String, val seconds: Float)
 
 /** The stories, by the Hebrew name of their street guide entry. */
@@ -33,15 +38,18 @@ class Stories(private val byEntry: Map<String, Story>) {
         /**
          * Reads the stories from the [guide]'s English translation
          * (pipeline/processed/street-guide.en.json), with their [recordings], if any
-         * (pipeline/processed/recordings.json).
+         * (pipeline/processed/recordings.json), downloaded to [recordingsDir].
          */
-        fun fromJson(guide: String, recordings: String? = null): Stories {
+        fun fromJson(guide: String, recordings: String? = null, recordingsDir: File? = null): Stories {
             val recorded = recordings?.let { JSONObject(it).getJSONObject("recordings") }
             val entries = JSONObject(guide).getJSONArray("entries")
             val byEntry = (0 until entries.length()).map(entries::getJSONObject).associate { entry ->
                 val name = entry.getString("he_name")
-                val recording = recorded?.optJSONObject(name)?.let {
-                    Recording(uri = "asset:///recordings/${it.getString("sha256")}.mp3", seconds = it.getDouble("seconds").toFloat())
+                val recording = recordingsDir?.let { dir ->
+                    recorded?.optJSONObject(name)?.let {
+                        val file = File(dir, "${it.getString("sha256")}.mp3")
+                        Recording(uri = Uri.fromFile(file).toString(), seconds = it.getDouble("seconds").toFloat())
+                    }
                 }
                 name to Story(entry = name, person = entry.getString("name"), text = openedText(entry), recording = recording)
             }
@@ -61,8 +69,8 @@ private fun openedText(entry: JSONObject): String {
     return if (rest.isEmpty()) opening else "$opening $rest"
 }
 
-/** Reads the bundled stories and the list of their recordings, in the background. */
+/** Reads the bundled stories and the list of their downloaded recordings, in the background. */
 suspend fun loadStories(context: Context): Stories = withContext(Dispatchers.Default) {
     val read = { name: String -> context.assets.open(name).bufferedReader().use { it.readText() } }
-    Stories.fromJson(read(MapAssets.STORIES), read(MapAssets.RECORDINGS))
+    Stories.fromJson(read(MapAssets.STORIES), read(MapAssets.RECORDINGS), recordingsDir(context))
 }

@@ -26,6 +26,7 @@ LISTEN = (
     "- a name said with a different consonant, an extra or missing syllable, or a word in "
     'place of part of it, such as "el" for הַ;\n'
     "- an English word said as a different word, or initials or an acronym read wrongly;\n"
+    "- a name written in English in both texts said in Hebrew instead (Jaffa as Yafo);\n"
     "- words left out, added, or said twice, or any part of the text read more than once.\n"
     "Don't list a word just because it's in different letters in the text and what you heard, "
     "and ignore accent, stress, pace, a Hebrew name said in its English form, small vowel "
@@ -81,7 +82,7 @@ class GeminiListener:
                 }
             ],
             "generationConfig": {
-                "thinkingConfig": {"thinkingLevel": "low"},
+                "thinkingConfig": {"thinkingLevel": "high"},
                 "responseMimeType": "application/json",
                 "responseSchema": {
                     "type": "OBJECT",

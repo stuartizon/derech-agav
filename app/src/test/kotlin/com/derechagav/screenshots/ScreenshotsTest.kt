@@ -25,6 +25,7 @@ import com.derechagav.stories.FullPlayer
 import com.derechagav.stories.NowPlaying
 import com.derechagav.stories.PlayerControls
 import com.derechagav.stories.Story
+import com.derechagav.stories.StoryDownloadStatus
 import com.derechagav.ui.theme.DerechAgavTheme
 import com.derechagav.ui.theme.Ink
 import com.derechagav.ui.theme.SeaMist
@@ -89,6 +90,48 @@ class ScreenshotsTest {
             DerechAgavTheme { MapScreen(map = standInMap, location = LocationPermission(granted = true) {}) }
         }
         capture("map-location-allowed")
+    }
+
+    @Test
+    fun `map downloading the stories at first open`() {
+        composeRule.setContent {
+            DerechAgavTheme {
+                MapScreen(
+                    map = standInMap,
+                    location = LocationPermission(granted = false) {},
+                    storyDownload = StoryDownloadStatus.Downloading(40),
+                )
+            }
+        }
+        capture("map-downloading-stories")
+    }
+
+    @Test
+    fun `map waiting for Wi-Fi to download the stories`() {
+        composeRule.setContent {
+            DerechAgavTheme {
+                MapScreen(
+                    map = standInMap,
+                    location = LocationPermission(granted = true) {},
+                    storyDownload = StoryDownloadStatus.WaitingForWiFi,
+                )
+            }
+        }
+        capture("map-stories-waiting-for-wifi")
+    }
+
+    @Test
+    fun `map offline before the stories download`() {
+        composeRule.setContent {
+            DerechAgavTheme {
+                MapScreen(
+                    map = standInMap,
+                    location = LocationPermission(granted = true) {},
+                    storyDownload = StoryDownloadStatus.Offline,
+                )
+            }
+        }
+        capture("map-stories-offline")
     }
 
     @Test

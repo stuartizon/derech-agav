@@ -2,6 +2,7 @@ package com.derechagav
 
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -18,6 +19,8 @@ import com.derechagav.map.TelAvivMap
 import com.derechagav.mytelaviv.MyTelAvivScreen
 import com.derechagav.onboarding.OnboardingScreen
 import com.derechagav.stories.PlayerControls
+import com.derechagav.stories.StoryDownloads
+import com.derechagav.stories.rememberStoryDownloads
 import com.derechagav.ui.theme.DerechAgavTheme
 import com.derechagav.walk.Walk
 import com.derechagav.walk.WalkService
@@ -37,6 +40,9 @@ import com.derechagav.walk.rememberWalk
  * My Tel Aviv, opened from the map, and About, opened from My Tel Aviv, each cover the screen
  * before it, and the back arrow or Android's Back uncovers it again.
  *
+ * Get started starts downloading the stories, and until they have all downloaded the map shows
+ * how it's getting on where Start a walk will be, so walks start only once every story can play.
+ *
  * Onboarding shows on every launch for now; remembering it has been seen comes later.
  */
 @Composable
@@ -46,10 +52,12 @@ fun AppScreens(
             TelAvivMap(modifier, showMyLocation, centreOnMe, visited)
         },
     walk: @Composable () -> Walk = { rememberWalk() },
+    downloads: @Composable () -> StoryDownloads = { rememberStoryDownloads() },
 ) {
     var showMap by rememberSaveable { mutableStateOf(false) }
     var showMyTelAviv by rememberSaveable { mutableStateOf(false) }
     var showAbout by rememberSaveable { mutableStateOf(false) }
+    val storyDownloads = downloads()
     DerechAgavTheme {
         if (showMap) {
             val location = rememberLocationPermission()
@@ -79,6 +87,7 @@ fun AppScreens(
                 onChooseStreet = theWalk::choose,
                 visited = theWalk.visitedStreets,
                 onMyTelAviv = { showMyTelAviv = true },
+                storyDownload = storyDownloads.status.collectAsState().value,
             )
             if (showMyTelAviv) {
                 MyTelAvivScreen(
@@ -91,7 +100,12 @@ fun AppScreens(
                 AboutScreen(onBack = { showAbout = false })
             }
         } else {
-            OnboardingScreen(onGetStarted = { showMap = true })
+            OnboardingScreen(
+                onGetStarted = {
+                    storyDownloads.start()
+                    showMap = true
+                },
+            )
         }
     }
 }

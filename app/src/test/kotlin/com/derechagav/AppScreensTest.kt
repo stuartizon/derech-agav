@@ -38,6 +38,8 @@ import com.derechagav.stories.Narrator
 import com.derechagav.stories.Story
 import com.derechagav.stories.Playback
 import com.derechagav.stories.Stories
+import com.derechagav.stories.StoryDownloadStatus
+import com.derechagav.stories.StoryDownloads
 import com.derechagav.streets.Fix
 import com.derechagav.streets.LatLon
 import com.derechagav.streets.Street
@@ -47,6 +49,7 @@ import com.derechagav.walk.WalkedStreets
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
+import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.runBlocking
 import org.junit.After
 import org.junit.Assert.assertEquals
@@ -141,6 +144,9 @@ class AppScreensTest {
         clock = { now },
     )
 
+    /** The story download, a stand-in that's already done unless a test says otherwise. */
+    private val downloads = StandInDownloads(StoryDownloadStatus.Done)
+
     private val activity get() = composeRule.activity
     private val app get() = activity.application
 
@@ -149,6 +155,7 @@ class AppScreensTest {
             AppScreens(
                 map = standInMap,
                 walk = { walk },
+                downloads = { downloads },
             )
         }
         composeRule.onNodeWithText("Get started").performClick()
@@ -194,7 +201,7 @@ class AppScreensTest {
 
     @Test
     fun `starts on onboarding`() {
-        composeRule.setContent { AppScreens(map = standInMap, walk = { walk }) }
+        composeRule.setContent { AppScreens(map = standInMap, walk = { walk }, downloads = { downloads }) }
 
         composeRule.onNodeWithText("Get started").assertIsDisplayed()
         composeRule.onAllNodesWithTag("map").assertCountEquals(0)
@@ -202,7 +209,7 @@ class AppScreensTest {
 
     @Test
     fun `get started opens the map`() {
-        composeRule.setContent { AppScreens(map = standInMap, walk = { walk }) }
+        composeRule.setContent { AppScreens(map = standInMap, walk = { walk }, downloads = { downloads }) }
 
         composeRule.onNodeWithText("Get started").performClick()
 
@@ -212,7 +219,7 @@ class AppScreensTest {
 
     @Test
     fun `the map credits OpenStreetMap when it opens, then the credit fades`() {
-        composeRule.setContent { AppScreens(map = standInMap, walk = { walk }) }
+        composeRule.setContent { AppScreens(map = standInMap, walk = { walk }, downloads = { downloads }) }
         composeRule.onNodeWithText("Get started").performClick()
 
         composeRule.onNodeWithText("© OpenStreetMap contributors").assertIsDisplayed()
@@ -225,7 +232,7 @@ class AppScreensTest {
 
     @Test
     fun `touching the map fades the OpenStreetMap credit at once`() {
-        composeRule.setContent { AppScreens(map = standInMap, walk = { walk }) }
+        composeRule.setContent { AppScreens(map = standInMap, walk = { walk }, downloads = { downloads }) }
         composeRule.onNodeWithText("Get started").performClick()
         composeRule.onNodeWithText("© OpenStreetMap contributors").assertIsDisplayed()
 
@@ -877,5 +884,74 @@ class AppScreensTest {
         assertTrue(ACCESS_FINE_LOCATION in requested)
         assertTrue(ACCESS_COARSE_LOCATION in requested)
         assertFalse(ACCESS_BACKGROUND_LOCATION in requested)
+    }
+
+    @Test
+    fun `get started starts downloading the stories`() {
+        openMap()
+
+        assertEquals(1, downloads.starts)
+    }
+
+    @Test
+    fun `while the stories download, the map shows how far it has got in place of Start a walk`() {
+        shadowOf(app).grantPermissions(ACCESS_FINE_LOCATION, ACCESS_COARSE_LOCATION)
+        downloads.status.value = StoryDownloadStatus.Downloading(40)
+        openMap()
+
+        composeRule.onNodeWithText("Downloading stories, 40%").assertIsDisplayed()
+        composeRule.onAllNodesWithText("Start a walk").assertCountEquals(0)
+    }
+
+    @Test
+    fun `on mobile data, the map says the stories download on Wi-Fi`() {
+        shadowOf(app).grantPermissions(ACCESS_FINE_LOCATION, ACCESS_COARSE_LOCATION)
+        downloads.status.value = StoryDownloadStatus.WaitingForWiFi
+        openMap()
+
+        composeRule.onNodeWithText("Stories download on Wi-Fi").assertIsDisplayed()
+        composeRule.onAllNodesWithText("Start a walk").assertCountEquals(0)
+    }
+
+    @Test
+    fun `offline, the map says the stories download later`() {
+        shadowOf(app).grantPermissions(ACCESS_FINE_LOCATION, ACCESS_COARSE_LOCATION)
+        downloads.status.value = StoryDownloadStatus.Offline
+        openMap()
+
+        composeRule.onNodeWithText("Offline, stories download later").assertIsDisplayed()
+        composeRule.onAllNodesWithText("Start a walk").assertCountEquals(0)
+    }
+
+    @Test
+    fun `at first open, the location banner and the story download show together`() {
+        downloads.status.value = StoryDownloadStatus.Downloading(0)
+        openMap()
+
+        composeRule.onNodeWithText("Allow").assertIsDisplayed()
+        composeRule.onNodeWithText("Downloading stories, 0%").assertIsDisplayed()
+    }
+
+    @Test
+    fun `once the stories have downloaded, Start a walk takes the download's place`() {
+        shadowOf(app).grantPermissions(ACCESS_FINE_LOCATION, ACCESS_COARSE_LOCATION)
+        downloads.status.value = StoryDownloadStatus.Downloading(99)
+        openMap()
+
+        downloads.status.value = StoryDownloadStatus.Done
+        composeRule.waitForIdle()
+
+        composeRule.onNodeWithText("Start a walk").assertIsDisplayed()
+        composeRule.onAllNodesWithText("Downloading stories, 99%").assertCountEquals(0)
+    }
+}
+
+/** A stand-in story download, at [status] until a test changes it, counting its [starts]. */
+private class StandInDownloads(status: StoryDownloadStatus) : StoryDownloads {
+    override val status = MutableStateFlow(status)
+    var starts = 0
+
+    override fun start() {
+        starts++
     }
 }

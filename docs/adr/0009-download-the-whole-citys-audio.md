@@ -2,6 +2,8 @@
 
 Date: 2026-11-28
 
+Superseded by [0032](0032-download-every-recording-before-the-first-walk.md).
+
 ## Context
 
 Narration is pre-generated audio ([0008](0008-narrate-with-pre-generated-cloud-tts.md)). For about 1,500 stories that's roughly 150–350 MB for Tel Aviv: too much to bundle in the app. Stories unlock on the street ([0007](0007-teaser-from-anywhere-full-story-on-the-street.md)), so fetching a story's audio at that moment would tell the server where the user is.

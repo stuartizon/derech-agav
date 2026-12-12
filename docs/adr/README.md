@@ -12,7 +12,7 @@ One file per decision, numbered in sequence. See [0001](0001-record-architecture
 | [0006](0006-unlock-a-story-when-it-starts-playing.md) | Unlock a street when its story starts playing |
 | [0007](0007-teaser-from-anywhere-full-story-on-the-street.md) | Show a teaser from anywhere and the full story only on the street |
 | [0008](0008-narrate-with-pre-generated-cloud-tts.md) | Narrate with pre-generated cloud text-to-speech |
-| [0009](0009-download-the-whole-citys-audio.md) | Download the whole city's audio, falling back to on-phone speech |
+| [0009](0009-download-the-whole-citys-audio.md) | Download the whole city's audio, falling back to on-phone speech (superseded by 0032) |
 | [0010](0010-no-accounts-progress-on-the-phone.md) | No accounts; keep progress on the phone |
 | [0011](0011-location-only-while-using-the-app.md) | Ask for location only while the app is in use (copy and banner superseded by 0025) |
 | [0012](0012-host-content-on-cloudflare-r2.md) | Host content on Cloudflare R2, and any web pages on Cloudflare Pages |
@@ -35,3 +35,4 @@ One file per decision, numbered in sequence. See [0001](0001-record-architecture
 | [0029](0029-build-the-map-from-a-pinned-openstreetmap-extract.md) | Build the map from a pinned OpenStreetMap extract |
 | [0030](0030-our-own-english-street-names.md) | Keep our own English name for each street |
 | [0031](0031-streets-named-since-2005-from-the-municipality-s-pdf.md) | Take the streets named since 2005 from the municipality's PDF |
+| [0032](0032-download-every-recording-before-the-first-walk.md) | Download every recording before the first walk |
