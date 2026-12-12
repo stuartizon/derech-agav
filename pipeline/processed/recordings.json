@@ -1126,11 +1126,17 @@
       "recording_hash": "2a2ee822259582eccbe7f114cde5fa88f17b7c3e9ad951c9636b01333be1946f"
     },
     "לֶבוֹנטין, זלמן דוד": {
-      "url": "https://pub-5e092e9cf4bc41f39b4debb908ef6ee7.r2.dev/app/audio/48b6d2306c299ce4a303cafe4ac45e246cde7f80fd1188d3769a11396043d194.mp3",
-      "sha256": "48b6d2306c299ce4a303cafe4ac45e246cde7f80fd1188d3769a11396043d194",
-      "seconds": 98.54,
+      "url": "https://pub-5e092e9cf4bc41f39b4debb908ef6ee7.r2.dev/app/audio/25c8aa8218fdceb4b0fb613ef1d685741a8b7d3b6ef1b466156d968dff56c627.mp3",
+      "sha256": "25c8aa8218fdceb4b0fb613ef1d685741a8b7d3b6ef1b466156d968dff56c627",
+      "seconds": 100.25,
       "recording_hash": "0a45b7f1423a3a8c93271d38d94c9c5fbfccc37bb0f3284dedac62699df75641",
-      "recorded_at": "2026-12-12T17:32:44Z"
+      "recorded_at": "2026-12-12T17:53:37Z",
+      "problems": [
+        {
+          "written": "Jewish National Fund (KKL) funds",
+          "heard": "Jewish National Fund funds"
+        }
+      ]
     },
     "לאונרדו דה וינצ'י": {
       "url": "https://pub-5e092e9cf4bc41f39b4debb908ef6ee7.r2.dev/app/audio/b3beab6ce6fb95720931c95502b0882201f7b51811eb0442288887f1e756f41e.mp3",
