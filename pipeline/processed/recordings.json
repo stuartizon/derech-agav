@@ -521,14 +521,8 @@
       "url": "https://pub-5e092e9cf4bc41f39b4debb908ef6ee7.r2.dev/app/audio/4b8f431453a952e733f956d0fa13b0561cef24070602bdab86e86ed2fbb06150.mp3",
       "sha256": "4b8f431453a952e733f956d0fa13b0561cef24070602bdab86e86ed2fbb06150",
       "seconds": 37.77,
-      "recording_hash": "14c76cd67119192068bf5c91dcdf41d4ad6306b739e07400a02228b76a5a6d8d",
-      "recorded_at": "2026-12-12T20:39:59Z",
-      "problems": [
-        {
-          "written": "(Late 1st century BCE and 1st century CE)",
-          "heard": ""
-        }
-      ]
+      "recording_hash": "d772c9f6985d14508cc767c404348dadfc772a6a28e89acfb33482e4a110d72b",
+      "recorded_at": "2026-12-12T20:39:59Z"
     },
     "בלאס שמחה": {
       "url": "https://pub-5e092e9cf4bc41f39b4debb908ef6ee7.r2.dev/app/audio/4af2b3f2eab0bee580af638f751f47072fb88224a15c9039f55e37bcd5e14b72.mp3",
