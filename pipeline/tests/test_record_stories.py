@@ -6,6 +6,7 @@ import io
 import json
 import math
 import subprocess
+import threading
 import wave
 from array import array
 from datetime import UTC, datetime
@@ -16,6 +17,7 @@ import pytest
 from derech_agav_pipeline.recordings.burst import RATE, cut_burst
 from derech_agav_pipeline.recordings.record import (
     BatchFailed,
+    GeminiBatch,
     record_stories,
     samples,
     takes,
@@ -218,7 +220,7 @@ def test_records_a_story_again_when_asked(tmp_path: Path) -> None:
 def test_records_the_stories_in_batches(tmp_path: Path) -> None:
     voice = FakeVoice()
     names = ["Rachel", "Shalom Shabazi"]
-    assert record(tmp_path, voice, names, batch_size=1) == ["רחל", "שבזי, שלום"]
+    assert sorted(record(tmp_path, voice, names, batch_size=1)) == ["רחל", "שבזי, שלום"]
     assert len(voice.batches) == 2
     listed = json.loads((tmp_path / "made.json").read_text())["recordings"]
     assert list(listed) == ["רחל", "שבזי, שלום"]
@@ -319,3 +321,44 @@ def test_fails_when_the_batch_does_not_succeed() -> None:
     batch = {"metadata": {"state": "BATCH_STATE_EXPIRED"}}
     with pytest.raises(BatchFailed, match="EXPIRED"):
         takes(batch, 1)
+
+
+def test_says_how_a_batch_is_getting_on_while_it_waits(
+    monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    def state(name: str, pending: int) -> dict:
+        stats = {"requestCount": "2", "pendingRequestCount": str(pending)}
+        return {"name": "batches/1", "metadata": {"state": name, "batchStats": stats}}
+
+    answers = iter(
+        [state("BATCH_STATE_PENDING", 2)]
+        + [state("BATCH_STATE_RUNNING", 1)] * 10
+        + [{**inlined(take("0", b"a"), take("1", b"b")), "name": "batches/1", "done": True}]
+    )
+    monkeypatch.setattr(
+        "derech_agav_pipeline.recordings.record._call", lambda path, body=None: next(answers)
+    )
+    assert GeminiBatch(sleep=lambda seconds: None)(["first", "second"]) == [b"a", b"b"]
+    out = capsys.readouterr().out
+    assert "Sent 2 stories to Gemini as batches/1" in out
+    assert "Still waiting for batches/1 after 5 minutes: running, 1 of 2 done" in out
+
+
+class BatchesAtOnceVoice(FakeVoice):
+    """A voice that only answers once two batches are waiting on it at the same time."""
+
+    def __init__(self) -> None:
+        super().__init__()
+        self.both_sent = threading.Barrier(2, timeout=5)
+
+    def __call__(self, texts: list[str]) -> list[bytes | None]:
+        self.both_sent.wait()
+        return super().__call__(texts)
+
+
+def test_sends_all_the_batches_before_waiting_for_any(tmp_path: Path) -> None:
+    voice = BatchesAtOnceVoice()
+    recorded = record(tmp_path, voice, ["Rachel", "Shalom Shabazi"], batch_size=1)
+    assert sorted(recorded) == sorted(["רחל", "שבזי, שלום"])
+    listed = json.loads((tmp_path / "made.json").read_text())["recordings"]
+    assert list(listed) == ["רחל", "שבזי, שלום"]

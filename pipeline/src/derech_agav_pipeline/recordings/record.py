@@ -12,6 +12,7 @@ import io
 import json
 import os
 import subprocess
+import threading
 import time
 import urllib.request
 import wave
@@ -74,12 +75,29 @@ class GeminiBatch:
             }
         }
         batch = _call(f"models/{MODEL}:batchGenerateContent", body)
-        for _ in range(BATCH_HOURS * 60 * 2):
+        print(f"Sent {len(texts)} stories to Gemini as {batch['name']}", flush=True)
+        for poll in range(BATCH_HOURS * 60 * 2):
             if batch.get("done"):
                 return takes(batch, len(texts))
+            if poll and poll % 10 == 0:
+                print(
+                    f"Still waiting for {batch['name']} after {poll // 2} minutes: "
+                    f"{_progress(batch)}",
+                    flush=True,
+                )
             self.sleep(30)
             batch = _call(batch["name"])
         raise BatchFailed(f"{batch['name']} took more than {BATCH_HOURS} hours")
+
+
+def _progress(batch: dict) -> str:
+    """How far a batch has got, such as "running, 12 of 25 done"."""
+    metadata = batch.get("metadata", {})
+    state = metadata.get("state", "unknown").removeprefix("BATCH_STATE_").lower()
+    stats = metadata.get("batchStats", {})
+    count = int(stats.get("requestCount", 0))
+    done = count - int(stats.get("pendingRequestCount", count))
+    return f"{state}, {done} of {count} done"
 
 
 def _speech_request(text: str) -> dict:
@@ -174,10 +192,10 @@ def record_stories(
 
     Writes each MP3 into out_dir, named by its SHA-256, to be uploaded under app/audio/ at
     public_url, and lists it in the recordings file, with when it was recorded, saying each story
-    as it's done. It asks for the takes in batches of batch_size stories, one batch after
-    another. Each take is checked against its text, as shown and as recorded, and a story whose
-    take has problems is taken again, up to retakes more times. Of its takes, it keeps the one
-    with the fewest problems, and lists any it still has. Returns the Hebrew names recorded.
+    as it's done. It asks for the takes in batches of batch_size stories, all at once. Each take
+    is checked against its text, as shown and as recorded, and a story whose take has problems is
+    taken again, up to retakes more times. Of its takes, it keeps the one with the fewest
+    problems, and lists any it still has. Returns the Hebrew names recorded.
     """
     entries = json.loads(en_path.read_text())["entries"]
     by_name = {e["he_name"]: e for e in entries} | {e["name"]: e for e in entries}
@@ -200,7 +218,13 @@ def record_stories(
 
     recorded = []
 
+    writing = threading.Lock()
+
     def keep(he_name: str, take: array, mp3: bytes, key: str, problems: list[Problem]) -> None:
+        with writing:
+            _keep(he_name, take, mp3, key, problems)
+
+    def _keep(he_name: str, take: array, mp3: bytes, key: str, problems: list[Problem]) -> None:
         nonlocal recordings
         sha256 = hashlib.sha256(mp3).hexdigest()
         (out_dir / f"{sha256}.mp3").write_bytes(mp3)
@@ -219,8 +243,7 @@ def record_stories(
         print(f"Recorded {he_name}" + (f": {_said(problems)}" if problems else ""), flush=True)
         recorded.append(he_name)
 
-    for start in range(0, len(todo), batch_size):
-        waiting = todo[start : start + batch_size]
+    def record_batch(waiting: list[tuple[str, str, str, str]]) -> None:
         best: dict[str, tuple[list[Problem], array, bytes, str]] = {}
         for attempt in range(retakes + 1):
             audios = speak([text for _, text, _, _ in waiting])
@@ -253,6 +276,12 @@ def record_stories(
             waiting = flagged
             if not waiting:
                 break
+
+    # Gemini can take a while to get to a batch, so send them all and wait for them together.
+    batches = [todo[start : start + batch_size] for start in range(0, len(todo), batch_size)]
+    if batches:
+        with ThreadPoolExecutor(max_workers=len(batches)) as pool:
+            list(pool.map(record_batch, batches))
     return recorded
 
 
