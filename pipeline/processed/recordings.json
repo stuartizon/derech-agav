@@ -1326,15 +1326,15 @@
       "recorded_at": "2026-12-12T20:36:40Z"
     },
     "החובבים": {
-      "url": "https://pub-5e092e9cf4bc41f39b4debb908ef6ee7.r2.dev/app/audio/e0f0129cd28a35363e5a3a9265903f98489c4ce9e95283f8ce5cfcac8cbca585.mp3",
-      "sha256": "e0f0129cd28a35363e5a3a9265903f98489c4ce9e95283f8ce5cfcac8cbca585",
-      "seconds": 18.2,
+      "url": "https://pub-5e092e9cf4bc41f39b4debb908ef6ee7.r2.dev/app/audio/2162a2f5f099819d656ecf27f96ad060fe5bb8b50c4c5f4c6937990a6b019331.mp3",
+      "sha256": "2162a2f5f099819d656ecf27f96ad060fe5bb8b50c4c5f4c6937990a6b019331",
+      "seconds": 16.97,
       "recording_hash": "8dc7dade8855c61024f17f087a43d2d9bc22daf6b43a105c6a648c2218879660",
-      "recorded_at": "2026-12-12T20:41:14Z",
+      "recorded_at": "2026-12-12T23:06:02Z",
       "problems": [
         {
           "written": "HaHovevim",
-          "heard": "The Lovers of the Hebrew Language"
+          "heard": "Hovevim"
         }
       ]
     },
@@ -1855,17 +1855,11 @@
       "recorded_at": "2026-12-12T20:40:47Z"
     },
     "השילוח": {
-      "url": "https://pub-5e092e9cf4bc41f39b4debb908ef6ee7.r2.dev/app/audio/998cacd809a4d9745b2d649e681b3f4929b6a5b79f8ad01bbe4370a051031303.mp3",
-      "sha256": "998cacd809a4d9745b2d649e681b3f4929b6a5b79f8ad01bbe4370a051031303",
-      "seconds": 31.03,
+      "url": "https://pub-5e092e9cf4bc41f39b4debb908ef6ee7.r2.dev/app/audio/abff6932b6259e42de09665090574ffa1e0a592a76489d817559320f7976c4a9.mp3",
+      "sha256": "abff6932b6259e42de09665090574ffa1e0a592a76489d817559320f7976c4a9",
+      "seconds": 32.33,
       "recording_hash": "746bbcfcb707abffe16a99a213b68cfe6ea464b25ba208e68c0688c1aac029ea",
-      "recorded_at": "2026-12-12T21:25:48Z",
-      "problems": [
-        {
-          "written": "HaShiloach",
-          "heard": "HaShiloch"
-        }
-      ]
+      "recorded_at": "2026-12-12T23:01:41Z"
     },
     "השל\"ה": {
       "url": "https://pub-5e092e9cf4bc41f39b4debb908ef6ee7.r2.dev/app/audio/dd59770a6bff69e82659932e592c371d390a1396d3e54ce0322283e88b79a51b.mp3",
@@ -1942,17 +1936,11 @@
       "recorded_at": "2026-12-12T20:40:47Z"
     },
     "התמר": {
-      "url": "https://pub-5e092e9cf4bc41f39b4debb908ef6ee7.r2.dev/app/audio/54820d19731c433dc1425bf2438e90de63269b7c41c968d1d2b5e8cff47d7a5b.mp3",
-      "sha256": "54820d19731c433dc1425bf2438e90de63269b7c41c968d1d2b5e8cff47d7a5b",
-      "seconds": 57.13,
+      "url": "https://pub-5e092e9cf4bc41f39b4debb908ef6ee7.r2.dev/app/audio/a92c7d4e79babe492bb9828238f0168361a034634dd191608df53e65af2df3e9.mp3",
+      "sha256": "a92c7d4e79babe492bb9828238f0168361a034634dd191608df53e65af2df3e9",
+      "seconds": 56.78,
       "recording_hash": "b18d4be57c899e4d54c1492f8aad2dbc978bcfc522593685ab6e6cb8aeeb3e5c",
-      "recorded_at": "2026-12-12T21:25:48Z",
-      "problems": [
-        {
-          "written": "HaTamar",
-          "heard": "The Tamar"
-        }
-      ]
+      "recorded_at": "2026-12-12T23:01:41Z"
     },
     "התנופה": {
       "url": "https://pub-5e092e9cf4bc41f39b4debb908ef6ee7.r2.dev/app/audio/8d0d41791674cb4042cc5804adee03dc98207a755648ecedfbc77a09208ce087.mp3",
