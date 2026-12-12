@@ -19,6 +19,7 @@ import wave
 from array import array
 from collections.abc import Callable, Sequence
 from concurrent.futures import ThreadPoolExecutor, as_completed
+from datetime import UTC, datetime
 from pathlib import Path
 
 from ..street_guide.spoken import load_pointed_names, spoken_text
@@ -130,12 +131,14 @@ def record_stories(
     again: bool = False,
     encode: Encode = to_mp3,
     workers: int = 1,
+    now: Callable[[], datetime] = lambda: datetime.now(UTC),
 ) -> list[str]:
     """Record the named stories, by English or Hebrew name, that have changed, or all of them again.
 
     Writes each MP3 into out_dir, named by its SHA-256, to be uploaded under app/audio/ at
-    public_url, and lists it in the recordings file, saying each story as it's done. It records
-    as many stories at once as there are workers. Returns the Hebrew names recorded.
+    public_url, and lists it in the recordings file, with when it was recorded, saying each story
+    as it's done. It records as many stories at once as there are workers. Returns the Hebrew
+    names recorded.
     """
     entries = json.loads(en_path.read_text())["entries"]
     by_name = {e["he_name"]: e for e in entries} | {e["name"]: e for e in entries}
@@ -172,6 +175,7 @@ def record_stories(
                 "sha256": sha256,
                 "seconds": round(LEAD_SECONDS + len(take) / RATE + PAD_SECONDS, 2),
                 "recording_hash": key,
+                "recorded_at": now().strftime("%Y-%m-%dT%H:%M:%SZ"),
             }
             # Write after each story, so a failed run keeps what it has paid for.
             recordings = dict(sorted(recordings.items()))

@@ -42,8 +42,8 @@ def record_main() -> None:
 
 def review_main() -> None:
     parser = argparse.ArgumentParser(
-        description="Build a web page for listening to the recorded stories, with those recorded "
-        "since an earlier list of recordings first."
+        description="Build a web page for listening to the recorded stories, newest take first, "
+        "marking those new or re-taken since an earlier list of recordings."
     )
     parser.add_argument("en", type=Path, help="the translated street guide")
     parser.add_argument("pointed", type=Path, help="the list of pointed Hebrew names")
