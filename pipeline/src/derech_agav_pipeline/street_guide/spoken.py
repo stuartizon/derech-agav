@@ -47,11 +47,13 @@ def opened_text(entry: dict) -> str:
 
 
 def is_name(english: str) -> bool:
-    """Whether an English name can go on the list: letters, with spaces, apostrophes and hyphens.
+    """Whether an English name can go on the list: letters, with spaces, apostrophes, hyphens
+    and the full stops of initials (Y.L. Peretz).
 
     Not a possessive: the name without its "'s" is on the list, and the "'s" stays English.
     """
-    return re.fullmatch(r"[A-Za-z][A-Za-z' -]*", english) is not None and not english.endswith("'s")
+    letters = re.fullmatch(r"[A-Za-z][A-Za-z.' -]*", english) is not None
+    return letters and not english.endswith("'s")
 
 
 def is_pointed(hebrew: str) -> bool:
