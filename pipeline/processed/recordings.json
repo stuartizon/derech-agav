@@ -649,10 +649,11 @@
       "recording_hash": "53e955f647e789a7c3cb984a0084a19267ab4f2033af241b9028ff19c55fccf5"
     },
     "יסוד המעלה": {
-      "url": "https://pub-5e092e9cf4bc41f39b4debb908ef6ee7.r2.dev/app/audio/17f1f6213b73bd264d3fd98f43514660df83e8db384c28821a9f546986791abe.mp3",
-      "sha256": "17f1f6213b73bd264d3fd98f43514660df83e8db384c28821a9f546986791abe",
-      "seconds": 33.58,
-      "recording_hash": "78f56c6a9240c88d418ba668c1805530114b543bed36c7766e51b6d755e8e52d"
+      "url": "https://pub-5e092e9cf4bc41f39b4debb908ef6ee7.r2.dev/app/audio/1c0a9704031cb6a9325804643da0b9c1c07f61c2c5b13e16fe2123d81b4a5eca.mp3",
+      "sha256": "1c0a9704031cb6a9325804643da0b9c1c07f61c2c5b13e16fe2123d81b4a5eca",
+      "seconds": 33.99,
+      "recording_hash": "70d7c18c99798b940ee992a6f751430a993798350b7b2482a7df6d72fdd9106a",
+      "recorded_at": "2026-12-12T08:12:46Z"
     },
     "יעל": {
       "url": "https://pub-5e092e9cf4bc41f39b4debb908ef6ee7.r2.dev/app/audio/5a5ef2cc18c0c058d1041ba94e8f9ef29a3bd530ca8c933afcd75612b78dcb52.mp3",
