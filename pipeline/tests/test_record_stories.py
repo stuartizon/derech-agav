@@ -16,6 +16,7 @@ import pytest
 from derech_agav_pipeline.recordings.burst import RATE, cut_burst
 from derech_agav_pipeline.recordings.record import (
     BatchFailed,
+    GeminiBatch,
     record_stories,
     samples,
     takes,
@@ -319,3 +320,24 @@ def test_fails_when_the_batch_does_not_succeed() -> None:
     batch = {"metadata": {"state": "BATCH_STATE_EXPIRED"}}
     with pytest.raises(BatchFailed, match="EXPIRED"):
         takes(batch, 1)
+
+
+def test_says_how_a_batch_is_getting_on_while_it_waits(
+    monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    def state(name: str, pending: int) -> dict:
+        stats = {"requestCount": "2", "pendingRequestCount": str(pending)}
+        return {"name": "batches/1", "metadata": {"state": name, "batchStats": stats}}
+
+    answers = iter(
+        [state("BATCH_STATE_PENDING", 2)]
+        + [state("BATCH_STATE_RUNNING", 1)] * 10
+        + [{**inlined(take("0", b"a"), take("1", b"b")), "name": "batches/1", "done": True}]
+    )
+    monkeypatch.setattr(
+        "derech_agav_pipeline.recordings.record._call", lambda path, body=None: next(answers)
+    )
+    assert GeminiBatch(sleep=lambda seconds: None)(["first", "second"]) == [b"a", b"b"]
+    out = capsys.readouterr().out
+    assert "Sent 2 stories to Gemini as batches/1" in out
+    assert "Still waiting for batches/1 after 5 minutes: running, 1 of 2 done" in out
