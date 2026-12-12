@@ -9,10 +9,13 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import com.derechagav.about.AboutScreen
 import com.derechagav.location.rememberLocationPermission
 import com.derechagav.map.CentreOnMe
 import com.derechagav.map.MapScreen
 import com.derechagav.map.TelAvivMap
+import com.derechagav.mytelaviv.MyTelAvivScreen
 import com.derechagav.onboarding.OnboardingScreen
 import com.derechagav.stories.PlayerControls
 import com.derechagav.ui.theme.DerechAgavTheme
@@ -31,6 +34,9 @@ import com.derechagav.walk.rememberWalk
  * a walk. A street's story starting colors it in on the map, and it stays colored in after the
  * app closes.
  *
+ * My Tel Aviv, opened from the map, and About, opened from My Tel Aviv, each cover the screen
+ * before it, and the back arrow or Android's Back uncovers it again.
+ *
  * Onboarding shows on every launch for now; remembering it has been seen comes later.
  */
 @Composable
@@ -42,6 +48,8 @@ fun AppScreens(
     walk: @Composable () -> Walk = { rememberWalk() },
 ) {
     var showMap by rememberSaveable { mutableStateOf(false) }
+    var showMyTelAviv by rememberSaveable { mutableStateOf(false) }
+    var showAbout by rememberSaveable { mutableStateOf(false) }
     DerechAgavTheme {
         if (showMap) {
             val location = rememberLocationPermission()
@@ -50,7 +58,11 @@ fun AppScreens(
             val playback = theWalk.playback
             val context = LocalContext.current
             val startWalk = rememberStartWalk()
+            val covered = showMyTelAviv || showAbout
             MapScreen(
+                // Out of reach while a screen covers it, for TalkBack too, but still there, so
+                // the map keeps its place and a walk carries on.
+                modifier = if (covered) Modifier.clearAndSetSemantics {} else Modifier,
                 map = map,
                 location = location,
                 nowPlaying = playback.nowPlaying,
@@ -66,7 +78,18 @@ fun AppScreens(
                 onEndWalk = { WalkService.end(context) },
                 onChooseStreet = theWalk::choose,
                 visited = theWalk.visitedStreets,
+                onMyTelAviv = { showMyTelAviv = true },
             )
+            if (showMyTelAviv) {
+                MyTelAvivScreen(
+                    onBack = { showMyTelAviv = false },
+                    onAbout = { showAbout = true },
+                    modifier = if (showAbout) Modifier.clearAndSetSemantics {} else Modifier,
+                )
+            }
+            if (showAbout) {
+                AboutScreen(onBack = { showAbout = false })
+            }
         } else {
             OnboardingScreen(onGetStarted = { showMap = true })
         }

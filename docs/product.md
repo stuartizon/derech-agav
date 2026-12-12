@@ -63,7 +63,7 @@ Icons are [Material Symbols](https://fonts.google.com/icons) Rounded, filled, co
 Numbered as on the design canvas.
 
 1. **Onboarding:** a welcome screen. The "Derech Agav" name, with "דרך אגב" under it, sits at the top, over the sky of a flat illustration of the Tel Aviv seafront seen from Jaffa: towers and Bauhaus blocks along the curving shore, and a busy beach. The illustration sits right above the pitch and the feature lines, with a single "Get started" button and "No account needed" underneath. Its sand fades into the screen's sand, and on taller phones its sky simply carries on upwards, so there's never a gap between picture and text. The illustration was generated with Gemini from photos of the seafront, then recoloured to the palette. There's no login ([0010](adr/0010-no-accounts-progress-on-the-phone.md)).
-2. **Map:** the home screen, with no bottom navigation bar. At the top right are a **My location** button, which moves the map back to where you are, and a **My Tel Aviv** button, both white Material floating action buttons. My location shows only once location is allowed. There's no search in v1.
+2. **Map:** the home screen, with no bottom navigation bar. At the top right are a **My location** button, which moves the map back to where you are, and a **My Tel Aviv** button, both white Material floating action buttons. My location shows only once location is allowed. My Tel Aviv shows either way, under the location banner until location is allowed. There's no search in v1.
    - Once location is allowed, a pink **Start a walk** button is always on the map, a Material extended floating action button with the Material Symbols Rounded `directions_walk` icon. Until then the banner is the only way to allow location, so there's no Start a walk button. The first walk asks for notification permission with Android's own prompt, and the walk starts whatever the answer. If refused, a later walk asks once more, then never again.
    - **2a, before permission:** a blue banner reading "Allow precise location", with the small print "Show where you are on the map" and an **Allow** button. There's no way to dismiss the banner, since the app can't do anything without location ([0025](adr/0025-say-plainly-what-location-is-for.md)).
    - **2b, declined:** the banner stays. **Allow** asks again, and once Android stops showing its prompt, after two refusals, it opens the app's settings instead.
@@ -79,9 +79,16 @@ Numbered as on the design canvas.
    - **5b, walked:** "In your collection · walked [date]", with **Listen** and **Read story** buttons.
    - For now, touching a street on the map does nothing: stories play only on a walk, so the mini player and Start a walk are never on the map together. Replaying the people you've already met may come later, from My Tel Aviv, and will be designed then.
 6. **Person screen:** only for people you've unlocked, with an "In your collection" tick. The text credits the municipal street guide, and the portrait is credited as an artist's impression ([0018](adr/0018-content-sources-and-credits.md)).
-7. **My Tel Aviv:** a back arrow, totals ("people met", "streets coloured in"), and two tabs:
-   - **Places:** a pink progress bar for each neighbourhood.
+7. **My Tel Aviv:** for now only its top bar: a back arrow, the title and an ⓘ button that opens About. A walk carries on while it's open. Its content needs a proper design first. The first sketch had totals ("people met", "streets colored in") and two tabs:
+   - **Places:** a pink progress bar for each neighborhood.
    - **People:** an album of portrait cards. People you haven't met yet show as "?" cards labelled with their street.
+8. **About:** reached only from the ⓘ on My Tel Aviv, so the map stays clear. One scrolling screen of white cards on sand:
+   - A blue card with "Derech Agav" and "דרך אגב", and the version and build. No tagline.
+   - **Made by Stuart:** why he made it, "free, with no ads", a pink **Support the app** button, and tonal **Send feedback** (an email to feedback@derechagav.com) and **Rate the app** buttons. Support doesn't go anywhere yet, and Rate the app stays disabled until the app is on Google Play.
+   - **Settings:** a single **Permissions** row that opens the app's page in Android's settings, for location and notifications. There's no auto-play switch, since a walk is auto-play, and no voice setting, since the stories are recorded.
+   - **Credits:** map data (© OpenStreetMap contributors, Open Database License, linking to OpenStreetMap's copyright page), the street stories (translated and adapted from the municipality's street guide), the narration (an AI voice, made with Google Gemini), the portraits (made with AI from Wikimedia Commons photos) and the font (Rubik, SIL Open Font License). The map's own credit fades after a few seconds, which OpenStreetMap allows only because the full credit and licence are here. A list of the open-source libraries' licences comes later.
+   - **Privacy:** your location and walked streets stay on your phone, and a link to the source code on GitHub.
+   - Each link leaves the app, so its row ends in an "open in new" arrow.
 
 ### Removed from the design, and why
 

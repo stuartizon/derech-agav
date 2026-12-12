@@ -554,6 +554,7 @@ class AppScreensTest {
     fun `Back on My Tel Aviv goes back to the map`() {
         openMap()
         composeRule.onNodeWithContentDescription("My Tel Aviv").performClick()
+        composeRule.waitForIdle()
 
         activity.onBackPressedDispatcher.onBackPressed()
         composeRule.waitForIdle()
