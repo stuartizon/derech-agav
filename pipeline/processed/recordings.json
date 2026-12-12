@@ -186,17 +186,11 @@
       "recorded_at": "2026-12-12T08:16:28Z"
     },
     "בן גוריון דוד": {
-      "url": "https://pub-5e092e9cf4bc41f39b4debb908ef6ee7.r2.dev/app/audio/49b861e55ec1f5bcbc0a7e7aa28f5819d52d114d03c908719cf26f0a214806d5.mp3",
-      "sha256": "49b861e55ec1f5bcbc0a7e7aa28f5819d52d114d03c908719cf26f0a214806d5",
-      "seconds": 162.83,
+      "url": "https://pub-5e092e9cf4bc41f39b4debb908ef6ee7.r2.dev/app/audio/d6b04625e15f9ffb33ef3c8209fcc2f478a10e3f4c5ec4574f2e7f525d087401.mp3",
+      "sha256": "d6b04625e15f9ffb33ef3c8209fcc2f478a10e3f4c5ec4574f2e7f525d087401",
+      "seconds": 161.2,
       "recording_hash": "d973eca89289b0aadd59f82f93461ca7bfa39947d5ab995e499d79da39af34e1",
-      "recorded_at": "2026-12-12T18:09:46Z",
-      "problems": [
-        {
-          "written": "HaAhdut",
-          "heard": "Achdut"
-        }
-      ]
+      "recorded_at": "2026-12-12T17:09:41Z"
     },
     "בן יהודה אליעזר": {
       "url": "https://pub-5e092e9cf4bc41f39b4debb908ef6ee7.r2.dev/app/audio/38187c84a75b1a9a8d70316f02ae771bbeb6c9de2a7b6a770b5a614da263e14b.mp3",
