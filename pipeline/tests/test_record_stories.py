@@ -6,6 +6,7 @@ import io
 import json
 import math
 import subprocess
+import threading
 import wave
 from array import array
 from datetime import UTC, datetime
@@ -341,3 +342,23 @@ def test_says_how_a_batch_is_getting_on_while_it_waits(
     out = capsys.readouterr().out
     assert "Sent 2 stories to Gemini as batches/1" in out
     assert "Still waiting for batches/1 after 5 minutes: running, 1 of 2 done" in out
+
+
+class BatchesAtOnceVoice(FakeVoice):
+    """A voice that only answers once two batches are waiting on it at the same time."""
+
+    def __init__(self) -> None:
+        super().__init__()
+        self.both_sent = threading.Barrier(2, timeout=5)
+
+    def __call__(self, texts: list[str]) -> list[bytes | None]:
+        self.both_sent.wait()
+        return super().__call__(texts)
+
+
+def test_sends_all_the_batches_before_waiting_for_any(tmp_path: Path) -> None:
+    voice = BatchesAtOnceVoice()
+    recorded = record(tmp_path, voice, ["Rachel", "Shalom Shabazi"], batch_size=1)
+    assert sorted(recorded) == sorted(["רחל", "שבזי, שלום"])
+    listed = json.loads((tmp_path / "made.json").read_text())["recordings"]
+    assert list(listed) == ["רחל", "שבזי, שלום"]
