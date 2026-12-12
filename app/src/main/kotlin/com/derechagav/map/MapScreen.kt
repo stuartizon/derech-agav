@@ -44,6 +44,7 @@ import com.derechagav.stories.FullPlayer
 import com.derechagav.stories.MiniPlayer
 import com.derechagav.stories.NowPlaying
 import com.derechagav.stories.PlayerControls
+import com.derechagav.stories.StoryDownloadStatus
 import com.derechagav.stories.rememberPlayerSheet
 import com.derechagav.ui.theme.Sea
 import com.derechagav.ui.theme.SeaMist
@@ -66,8 +67,10 @@ import kotlinx.coroutines.flow.first
  * everything, and swiping that down, its arrow or Back slides it away again, following the
  * finger while it's dragged. The [visited] streets, by Hebrew name, are drawn in pink.
  *
- * Once [location] is allowed and no walk is in progress, a Start a walk button at the bottom goes
- * to [onStartWalk]; until then the banner is the way to allow it. Once a [walk] starts, the full
+ * Until every story has downloaded, a card at the bottom says how the [storyDownload] is getting
+ * on, in place of Start a walk, whether or not location is allowed. Then, once [location] is
+ * allowed and no walk is in progress, a Start a walk button at the bottom goes to [onStartWalk];
+ * until then the banner is the way to allow it. Once a [walk] starts, the full
  * player opens, with the walk at its top and End walk, going to [onEndWalk], at its bottom. A
  * street chosen there, when the walk can't tell which you're on, goes to [onChooseStreet]. Until
  * the walk's first story there's nothing to minimize to, so the full player stays open, and Back
@@ -85,6 +88,7 @@ fun MapScreen(
     onEndWalk: () -> Unit = {},
     onChooseStreet: (StreetChoice) -> Unit = {},
     visited: Set<String> = emptySet(),
+    storyDownload: StoryDownloadStatus = StoryDownloadStatus.Done,
 ) {
     var creditShown by rememberSaveable { mutableStateOf(true) }
     val centreOnMe = remember { CentreOnMe() }
@@ -161,7 +165,13 @@ fun MapScreen(
                     .padding(start = 12.dp)
                     .floatAbove(gap = 8.dp),
             )
-            if (!walking && location.granted) {
+            if (storyDownload != StoryDownloadStatus.Done) {
+                // The same 16 dp margins as Start a walk, which takes its place once it's done.
+                StoryDownloadCard(
+                    status = storyDownload,
+                    modifier = Modifier.padding(start = 16.dp, end = 16.dp, bottom = 16.dp),
+                )
+            } else if (!walking && location.granted) {
                 // Material's 16 dp margin for a floating action button.
                 StartWalkButton(
                     onClick = onStartWalk,

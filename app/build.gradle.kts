@@ -131,38 +131,6 @@ object PinnedDownload {
     }
 }
 
-/**
- * Downloads the stories' recordings that pipeline/processed/recordings.json lists, checking each
- * one's SHA-256, into generated assets at recordings/<sha256>.mp3, where the app plays them.
- * They're in the app, rather than streamed as each story starts, so that playing a story tells no
- * server which street you're on.
- */
-abstract class DownloadRecordings : DefaultTask() {
-    @get:InputFile
-    abstract val recordings: RegularFileProperty
-
-    @get:OutputDirectory
-    abstract val assetsDir: DirectoryProperty
-
-    @TaskAction
-    fun download() {
-        val listed = groovy.json.JsonSlurper().parse(recordings.get().asFile) as Map<*, *>
-        for (recording in (listed["recordings"] as Map<*, *>).values) {
-            recording as Map<*, *>
-            val sha256 = recording["sha256"] as String
-            val file = assetsDir.file("recordings/$sha256.mp3").get().asFile
-            if (!file.exists()) {
-                PinnedDownload.download(recording["url"] as String, sha256, file, "pipeline/processed/recordings.json")
-            }
-        }
-    }
-}
-
-val downloadRecordings = tasks.register<DownloadRecordings>("downloadRecordings") {
-    recordings = file("../pipeline/processed/recordings.json")
-    assetsDir = layout.buildDirectory.dir("generated/recordings-assets")
-}
-
 fun pin(fileName: String) = Properties().apply { file(fileName).reader().use(::load) }
 
 /** The map file that app/map.properties pins, at map/tel-aviv.pmtiles. */
@@ -238,7 +206,6 @@ androidComponents {
         variant.sources.assets?.addGeneratedSourceDirectory(downloadStreetShapes, DownloadPinnedFile::assetsDir)
         variant.sources.assets?.addGeneratedSourceDirectory(copyMapFont, CopyMapFont::assetsDir)
         variant.sources.assets?.addGeneratedSourceDirectory(copyStories, CopyStories::assetsDir)
-        variant.sources.assets?.addGeneratedSourceDirectory(downloadRecordings, DownloadRecordings::assetsDir)
     }
 }
 
@@ -257,6 +224,7 @@ dependencies {
     implementation(libs.androidx.compose.ui.tooling.preview)
     implementation(libs.androidx.compose.material3)
     implementation(libs.androidx.datastore)
+    implementation(libs.androidx.work.runtime)
     implementation(libs.maplibre.android)
     implementation(libs.androidx.media3.exoplayer)
     debugImplementation(libs.androidx.compose.ui.tooling)

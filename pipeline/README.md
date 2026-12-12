@@ -18,7 +18,7 @@ The pipeline works from three outside sources:
 
 - `street-guide.en.json`: the guide's English translation (see [Translating it](#translating-it)).
 - `pointed-names.json`: the Hebrew names the stories are recorded with (see [Pointed names](#pointed-names)).
-- `recordings.json`: the stories recorded so far, each with its MP3's URL on R2 (see [Recording the stories](#recording-the-stories)).
+- `recordings.json`: the stories recorded so far, each with its MP3's URL on R2 (see [Recording the stories](#recording-the-stories)). The app comes with this list and downloads the recordings it gives after onboarding.
 - `street-index.json`: one row for each street, with its permanent ID (see [Street IDs](#street-ids)), the guide entry that tells its story (see [Matching it to the streets](#matching-it-to-the-streets)), each with how it was matched, and its English name (see [English names](#english-names)). The refresh workflow adds rows for new streets, for a person to check (see [Checking new streets](#checking-new-streets)).
 
 The map and the street shapes aren't committed. CI builds them from the pinned extract and uploads them to Cloudflare R2, and the app pins them (see [The map](#the-map)).

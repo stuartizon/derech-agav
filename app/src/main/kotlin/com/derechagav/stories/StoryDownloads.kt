@@ -1,0 +1,140 @@
+package com.derechagav.stories
+
+import android.content.Context
+import android.net.ConnectivityManager
+import android.net.Network
+import android.net.NetworkCapabilities
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.platform.LocalContext
+import androidx.work.Constraints
+import androidx.work.CoroutineWorker
+import androidx.work.ExistingWorkPolicy
+import androidx.work.NetworkType
+import androidx.work.OneTimeWorkRequestBuilder
+import androidx.work.WorkInfo
+import androidx.work.WorkManager
+import androidx.work.WorkerParameters
+import androidx.work.workDataOf
+import com.derechagav.DerechAgavApplication
+import com.derechagav.map.MapAssets
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.channels.awaitClose
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.SharingStarted
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.callbackFlow
+import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.stateIn
+import kotlinx.coroutines.withContext
+import java.io.File
+import java.io.IOException
+import java.io.InputStream
+import java.net.URL
+
+/** The story download: how it's getting on, and a way to start it. */
+interface StoryDownloads {
+    val status: StateFlow<StoryDownloadStatus>
+
+    /** Starts downloading the recordings the phone doesn't have yet, unless it already is. */
+    fun start()
+}
+
+/** The app's story download, which lasts as long as the app does. */
+@Composable
+fun rememberStoryDownloads(): StoryDownloads =
+    (LocalContext.current.applicationContext as DerechAgavApplication).storyDownloads
+
+/** Where the stories' recordings are downloaded to, in the app's own files. */
+fun recordingsDir(context: Context) = File(context.filesDir, "recordings")
+
+/** The download of the recordings into [recordingsDir], from their addresses on the internet. */
+fun storyDownload(context: Context) = StoryDownload(recordingsDir(context), ::open)
+
+private fun open(url: String): InputStream = URL(url).openConnection().apply {
+    connectTimeout = 30_000
+    readTimeout = 30_000
+}.getInputStream()
+
+/**
+ * Downloads the stories' recordings in the background with Android's WorkManager, so it carries
+ * on when the app closes and picks up after an interruption. It downloads only on Wi-Fi (or any
+ * connection that isn't metered) and waits for one otherwise.
+ */
+class WorkStoryDownloads(private val context: Context, scope: CoroutineScope) : StoryDownloads {
+
+    private val work = WorkManager.getInstance(context)
+    private val download = storyDownload(context)
+
+    // How far it got last, so the map doesn't drop back to 0% between tries.
+    private var lastPercent = 0
+
+    override fun start() {
+        val request = OneTimeWorkRequestBuilder<StoryDownloadWorker>()
+            .setConstraints(Constraints(requiredNetworkType = NetworkType.UNMETERED))
+            .build()
+        work.enqueueUniqueWork(WORK_NAME, ExistingWorkPolicy.KEEP, request)
+    }
+
+    override val status: StateFlow<StoryDownloadStatus> =
+        combine(work.getWorkInfosForUniqueWorkFlow(WORK_NAME), connection(context)) { infos, connection ->
+            val info = infos.firstOrNull()
+            val running = info?.state == WorkInfo.State.RUNNING
+            if (running) lastPercent = info.progress.getInt(PERCENT, lastPercent)
+            storyDownloadStatus(download.isComplete, running, lastPercent, connection)
+        }.stateIn(
+            scope,
+            SharingStarted.Eagerly,
+            storyDownloadStatus(download.isComplete, running = false, percent = 0, connection = currentConnection(context)),
+        )
+
+    companion object {
+        const val WORK_NAME = "story-download"
+        const val PERCENT = "percent"
+    }
+}
+
+/** Downloads the recordings the list that comes with the app gives, saying how far it has got. */
+class StoryDownloadWorker(context: Context, params: WorkerParameters) : CoroutineWorker(context, params) {
+
+    override suspend fun doWork(): Result = withContext(Dispatchers.IO) {
+        val list = applicationContext.assets.open(MapAssets.RECORDINGS).bufferedReader().use { it.readText() }
+        try {
+            storyDownload(applicationContext).download(RecordingFile.listFromJson(list)) { percent ->
+                setProgressAsync(workDataOf(WorkStoryDownloads.PERCENT to percent))
+            }
+            Result.success()
+        } catch (e: IOException) {
+            Result.retry()
+        }
+    }
+}
+
+private fun connectionOf(capabilities: NetworkCapabilities?): Connection = when {
+    capabilities == null || !capabilities.hasCapability(NetworkCapabilities.NET_CAPABILITY_INTERNET) -> Connection.None
+    capabilities.hasCapability(NetworkCapabilities.NET_CAPABILITY_NOT_METERED) -> Connection.WiFi
+    else -> Connection.MobileData
+}
+
+private fun currentConnection(context: Context): Connection {
+    val manager = context.getSystemService(ConnectivityManager::class.java)
+    return connectionOf(manager.getNetworkCapabilities(manager.activeNetwork))
+}
+
+/** The phone's connection, as it changes. */
+private fun connection(context: Context): Flow<Connection> = callbackFlow {
+    val manager = context.getSystemService(ConnectivityManager::class.java)
+    val callback = object : ConnectivityManager.NetworkCallback() {
+        override fun onCapabilitiesChanged(network: Network, capabilities: NetworkCapabilities) {
+            trySend(connectionOf(capabilities))
+        }
+
+        override fun onLost(network: Network) {
+            trySend(Connection.None)
+        }
+    }
+    trySend(currentConnection(context))
+    manager.registerDefaultNetworkCallback(callback)
+    awaitClose { manager.unregisterNetworkCallback(callback) }
+}.distinctUntilChanged()
