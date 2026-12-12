@@ -5,8 +5,8 @@ name: Record stories
 # it's started on. It costs money, so it only runs by hand from the Actions tab. A story already
 # recorded from the same text, voice and style isn't recorded again, unless "again" is ticked.
 # Then it puts a page for listening to the branch's recordings on R2, at review/<branch>.html,
-# with those new or re-taken since main first, and links it in the run's summary. Run it with no
-# names to only make the page.
+# newest take first, marking those new or re-taken since main, and links it in the run's summary.
+# Run it with no names to only make the page.
 # Needs the GEMINI_API_KEY secret, and the R2 secrets and variables the Pipeline workflow uses.
 
 on:
