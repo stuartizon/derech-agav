@@ -408,6 +408,12 @@
       "seconds": 64.8,
       "recording_hash": "8def50385ad538648dbcbde0da8f3cd1ffa980df8bbde44685027041425d33d3"
     },
+    "יסוד המעלה": {
+      "url": "https://pub-5e092e9cf4bc41f39b4debb908ef6ee7.r2.dev/app/audio/991c7ae464df31d2c4ee2a353bd32298ca8725c91356756af6601d5f56ab21d0.mp3",
+      "sha256": "991c7ae464df31d2c4ee2a353bd32298ca8725c91356756af6601d5f56ab21d0",
+      "seconds": 33.67,
+      "recording_hash": "78f56c6a9240c88d418ba668c1805530114b543bed36c7766e51b6d755e8e52d"
+    },
     "יעל": {
       "url": "https://pub-5e092e9cf4bc41f39b4debb908ef6ee7.r2.dev/app/audio/5a5ef2cc18c0c058d1041ba94e8f9ef29a3bd530ca8c933afcd75612b78dcb52.mp3",
       "sha256": "5a5ef2cc18c0c058d1041ba94e8f9ef29a3bd530ca8c933afcd75612b78dcb52",
