@@ -28,12 +28,15 @@ HERZL = {
 POINTED = {"Rachel": "רָחֵל", "Rehovot": None}
 
 
-def recording(sha256: str, seconds: float = 61.5) -> dict:
-    return {
+def recording(sha256: str, seconds: float = 61.5, recorded_at: str | None = None) -> dict:
+    made = {
         "url": f"https://audio.example/app/audio/{sha256}.mp3",
         "sha256": sha256,
         "seconds": seconds,
     }
+    if recorded_at:
+        made["recorded_at"] = recorded_at
+    return made
 
 
 class Page(HTMLParser):
@@ -49,10 +52,10 @@ class Page(HTMLParser):
         attributes = dict(attrs)
         classes = (attributes.get("class") or "").split()
         if tag == "article":
-            self.stories.append({"text": "", "spoken": "", "name": "", "mark": ""})
+            self.stories.append({"text": "", "spoken": "", "name": "", "mark": "", "when": ""})
         elif tag == "audio":
             self.stories[-1]["audio"] = attributes["src"]
-        for field in ("name", "mark", "text", "spoken"):
+        for field in ("name", "mark", "text", "spoken", "when"):
             if field in classes:
                 self._field = field
 
@@ -92,5 +95,20 @@ def test_puts_new_and_re_taken_stories_first_and_marks_them() -> None:
     assert [(story["name"], story["mark"]) for story in page.stories] == [
         ("Herzl", "New"),
         ("Shalom Shabazi", "Re-taken"),
+        ("Rachel", ""),
+    ]
+
+
+def test_puts_the_newest_takes_first_and_says_when_they_were_recorded() -> None:
+    recordings = {
+        "רחל": recording("aaa"),
+        "שבזי, שלום": recording("new", recorded_at="2026-12-12T07:41:05Z"),
+        "הרצל": recording("bbb", recorded_at="2026-12-11T21:05:00Z"),
+    }
+    before = {"רחל": recording("aaa"), "שבזי, שלום": recording("old")}
+    page = Page(review_page([RACHEL, SHABAZI, HERZL], POINTED, recordings, before))
+    assert [(story["name"], story["when"]) for story in page.stories] == [
+        ("Shalom Shabazi", "Recorded 12 Dec, 09:41"),
+        ("Herzl", "Recorded 11 Dec, 23:05"),
         ("Rachel", ""),
     ]

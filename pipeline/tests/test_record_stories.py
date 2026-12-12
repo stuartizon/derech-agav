@@ -8,6 +8,7 @@ import subprocess
 import threading
 import wave
 from array import array
+from datetime import UTC, datetime
 from pathlib import Path
 
 import pytest
@@ -111,6 +112,7 @@ SHABAZI = {
 }
 POINTED = {"Rachel": "רָחֵל", "Rehovot": None}
 URL = "https://audio.example"
+NOW = datetime(2026, 12, 12, 7, 41, 5, 123456, tzinfo=UTC)
 
 
 class FakeVoice:
@@ -135,7 +137,17 @@ def record(
         pointed.write_text(json.dumps(POINTED, ensure_ascii=False))
     made, out = tmp_path / "made.json", tmp_path / "out"
     return record_stories(
-        en, pointed, made, out, voice, names, URL, again, encode=fake_mp3, workers=workers
+        en,
+        pointed,
+        made,
+        out,
+        voice,
+        names,
+        URL,
+        again,
+        encode=fake_mp3,
+        workers=workers,
+        now=lambda: NOW,
     )
 
 
@@ -153,6 +165,7 @@ def test_records_the_spoken_text_and_lists_the_recording(tmp_path: Path) -> None
     assert listed["רחל"]["sha256"] == sha256
     assert listed["רחל"]["seconds"] == pytest.approx(0.5 + 49 / 50 + 0.5)
     assert listed["רחל"]["recording_hash"]
+    assert listed["רחל"]["recorded_at"] == "2026-12-12T07:41:05Z"
 
 
 def test_finds_stories_by_hebrew_or_english_name(tmp_path: Path) -> None:
