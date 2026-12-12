@@ -186,10 +186,11 @@
       "recorded_at": "2026-12-12T08:16:28Z"
     },
     "בן גוריון דוד": {
-      "url": "https://pub-5e092e9cf4bc41f39b4debb908ef6ee7.r2.dev/app/audio/3f478fa6ce12691cc3fcfe6b40bec3dbd5d84aa34aa52b02ceaa2ef65b0cf7f0.mp3",
-      "sha256": "3f478fa6ce12691cc3fcfe6b40bec3dbd5d84aa34aa52b02ceaa2ef65b0cf7f0",
-      "seconds": 163.99,
-      "recording_hash": "9f65286e527b73432357f29f5906073b549d486972a9b5c09260c9c7629096db"
+      "url": "https://pub-5e092e9cf4bc41f39b4debb908ef6ee7.r2.dev/app/audio/d6b04625e15f9ffb33ef3c8209fcc2f478a10e3f4c5ec4574f2e7f525d087401.mp3",
+      "sha256": "d6b04625e15f9ffb33ef3c8209fcc2f478a10e3f4c5ec4574f2e7f525d087401",
+      "seconds": 161.2,
+      "recording_hash": "d973eca89289b0aadd59f82f93461ca7bfa39947d5ab995e499d79da39af34e1",
+      "recorded_at": "2026-12-12T17:09:41Z"
     },
     "בן יהודה אליעזר": {
       "url": "https://pub-5e092e9cf4bc41f39b4debb908ef6ee7.r2.dev/app/audio/38187c84a75b1a9a8d70316f02ae771bbeb6c9de2a7b6a770b5a614da263e14b.mp3",
@@ -1125,10 +1126,11 @@
       "recording_hash": "2a2ee822259582eccbe7f114cde5fa88f17b7c3e9ad951c9636b01333be1946f"
     },
     "לֶבוֹנטין, זלמן דוד": {
-      "url": "https://pub-5e092e9cf4bc41f39b4debb908ef6ee7.r2.dev/app/audio/5f22855266a44688e59dee393b001e8f5adc7aa8506a7d8c01124521dbeffb85.mp3",
-      "sha256": "5f22855266a44688e59dee393b001e8f5adc7aa8506a7d8c01124521dbeffb85",
-      "seconds": 95.74,
-      "recording_hash": "2a6d1be855bbdcc11dc43e12fabd62a54355f8555f1092a80ad97d7355f583f1"
+      "url": "https://pub-5e092e9cf4bc41f39b4debb908ef6ee7.r2.dev/app/audio/50242f46a1cde0a054ed94022fc87643f1d22689e6ee10f13455bb0e91bacb97.mp3",
+      "sha256": "50242f46a1cde0a054ed94022fc87643f1d22689e6ee10f13455bb0e91bacb97",
+      "seconds": 105.08,
+      "recording_hash": "d43eb3edbf46b3e86780f79bfa093dc7ed0bd8d42a7900b31ea4f26c83123e7a",
+      "recorded_at": "2026-12-12T18:05:10Z"
     },
     "לאונרדו דה וינצ'י": {
       "url": "https://pub-5e092e9cf4bc41f39b4debb908ef6ee7.r2.dev/app/audio/b3beab6ce6fb95720931c95502b0882201f7b51811eb0442288887f1e756f41e.mp3",
