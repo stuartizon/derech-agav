@@ -69,6 +69,13 @@ def test_leaves_a_name_that_is_part_of_a_hyphenated_one() -> None:
     assert spoken_text(story, pointed) == "Ben-Gurion went to Modi'in with בֶּן."
 
 
+def test_keeps_initials_with_a_name_said_in_english() -> None:
+    pointed = {"Peretz": "פֶּרֶץ", "Y.L. Peretz": None}
+    story = entry("Y.L. Peretz met Peretz.")
+    assert spoken_text(story, pointed) == "Y.L. Peretz met פֶּרֶץ."
+    assert is_name("Y.L. Peretz")
+
+
 def test_a_name_is_not_a_possessive() -> None:
     assert is_name("Alterman")
     assert not is_name("Alterman's")
