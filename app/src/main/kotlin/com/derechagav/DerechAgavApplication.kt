@@ -4,6 +4,8 @@ import android.app.Application
 import com.derechagav.stories.Playback
 import com.derechagav.stories.RecordedNarrator
 import com.derechagav.stories.RecordingPlayer
+import com.derechagav.stories.StoryDownloads
+import com.derechagav.stories.WorkStoryDownloads
 import com.derechagav.stories.TextToSpeechNarrator
 import com.derechagav.stories.loadStories
 import com.derechagav.streets.loadStreetShapes
@@ -21,6 +23,9 @@ class DerechAgavApplication : Application() {
 
     /** Work that lasts as long as the app, such as saving the streets you've walked. */
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
+
+    /** The download of the stories' recordings, which carries on in the background. */
+    val storyDownloads: StoryDownloads by lazy { WorkStoryDownloads(this, scope) }
 
     /**
      * The walk, shared by the app's screens and the walk service, so stories carry on with the
