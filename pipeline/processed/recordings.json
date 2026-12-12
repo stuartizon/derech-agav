@@ -91,11 +91,11 @@
       "recording_hash": "877dd467d72a1afbce74fd19f25bcd60e342471c59aae724ce9ac518773625a3"
     },
     "אשתורי הפרחי": {
-      "url": "https://pub-5e092e9cf4bc41f39b4debb908ef6ee7.r2.dev/app/audio/c7b6c54983f25c97867cca6ccad929568571b596ec1d6adef5cdc21dc4664677.mp3",
-      "sha256": "c7b6c54983f25c97867cca6ccad929568571b596ec1d6adef5cdc21dc4664677",
-      "seconds": 32.93,
+      "url": "https://pub-5e092e9cf4bc41f39b4debb908ef6ee7.r2.dev/app/audio/5755ca8beb6e73f23c146c138ad3c1a03a8af8915ada296d4813e07e528ff33d.mp3",
+      "sha256": "5755ca8beb6e73f23c146c138ad3c1a03a8af8915ada296d4813e07e528ff33d",
+      "seconds": 35.1,
       "recording_hash": "abadbea8664081c023762bcb87abfc4e813c008161948af3560712d6fbe138a1",
-      "recorded_at": "2026-12-12T08:19:12Z"
+      "recorded_at": "2026-12-12T14:03:00Z"
     },
     "בְּאֵרִי": {
       "url": "https://pub-5e092e9cf4bc41f39b4debb908ef6ee7.r2.dev/app/audio/a110430c2bf9446c4d8cd520caadb2d22565228d09ab240454e10ce59f966866.mp3",
@@ -626,10 +626,11 @@
       "recording_hash": "3c51756ea2a8921c19eb8a42a45b684fb70cb9010b470384ddac3239059c8dc2"
     },
     "הרכבת": {
-      "url": "https://pub-5e092e9cf4bc41f39b4debb908ef6ee7.r2.dev/app/audio/661b7d5af64d32bfe6616aba86d1315f9505a0f142c913e54826962987167de6.mp3",
-      "sha256": "661b7d5af64d32bfe6616aba86d1315f9505a0f142c913e54826962987167de6",
-      "seconds": 29.27,
-      "recording_hash": "ca6050e040b9d528eab704e583ae34e9b8e6f579d83fd8097532d391358ef240"
+      "url": "https://pub-5e092e9cf4bc41f39b4debb908ef6ee7.r2.dev/app/audio/82e018eab022d5a269b412fe6619f1cd49bd8db5d0cdcb875dc39de4072384ad.mp3",
+      "sha256": "82e018eab022d5a269b412fe6619f1cd49bd8db5d0cdcb875dc39de4072384ad",
+      "seconds": 28.84,
+      "recording_hash": "ca6050e040b9d528eab704e583ae34e9b8e6f579d83fd8097532d391358ef240",
+      "recorded_at": "2026-12-12T14:02:59Z"
     },
     "הרכש": {
       "url": "https://pub-5e092e9cf4bc41f39b4debb908ef6ee7.r2.dev/app/audio/79c8702cb0d856238f3094163e961d287296d3003d997fd33e2b4b56bb20a0c9.mp3",
@@ -958,11 +959,11 @@
       "recording_hash": "8def50385ad538648dbcbde0da8f3cd1ffa980df8bbde44685027041425d33d3"
     },
     "יוחנן הורקנוס": {
-      "url": "https://pub-5e092e9cf4bc41f39b4debb908ef6ee7.r2.dev/app/audio/732d97c0885b659c015a3b680e748e97514b2bdef197f050a1aeb8d849e15a77.mp3",
-      "sha256": "732d97c0885b659c015a3b680e748e97514b2bdef197f050a1aeb8d849e15a77",
-      "seconds": 38.58,
+      "url": "https://pub-5e092e9cf4bc41f39b4debb908ef6ee7.r2.dev/app/audio/eec08a3f5989284d4e1a5c2fa70d47e9742d1b8f08bac61c582e3b7e83bcbe93.mp3",
+      "sha256": "eec08a3f5989284d4e1a5c2fa70d47e9742d1b8f08bac61c582e3b7e83bcbe93",
+      "seconds": 38.7,
       "recording_hash": "23312900db693aee00d35aa2f4b92d458b2983d2790e55ca5b3aa7f1373a03a0",
-      "recorded_at": "2026-12-12T08:17:32Z"
+      "recorded_at": "2026-12-12T14:03:01Z"
     },
     "יוחנן הסנדלר": {
       "url": "https://pub-5e092e9cf4bc41f39b4debb908ef6ee7.r2.dev/app/audio/77ed13039f2f5bd69da4f7fb5f6d51f748fcd88539a509f31c29959df4ca886b.mp3",
@@ -1038,11 +1039,11 @@
       "recording_hash": "720d83e39299cf841a96ab89524d87edc9756852c7ab4209980da98c59edc706"
     },
     "יציאת אירופה": {
-      "url": "https://pub-5e092e9cf4bc41f39b4debb908ef6ee7.r2.dev/app/audio/90144a9e5de92970ecc27142fcf50cf810f02999207265cce1a27cda88760327.mp3",
-      "sha256": "90144a9e5de92970ecc27142fcf50cf810f02999207265cce1a27cda88760327",
-      "seconds": 84.31,
+      "url": "https://pub-5e092e9cf4bc41f39b4debb908ef6ee7.r2.dev/app/audio/e4d4c6cc261379ec68fff2fbe0e94e1b02fb5b001d1cf06e51ca1575ef584973.mp3",
+      "sha256": "e4d4c6cc261379ec68fff2fbe0e94e1b02fb5b001d1cf06e51ca1575ef584973",
+      "seconds": 79.44,
       "recording_hash": "71e04688319965e64ffbcace489d89fd70553022850fa4fda225bdd6f42ebe43",
-      "recorded_at": "2026-12-12T08:21:59Z"
+      "recorded_at": "2026-12-12T14:02:59Z"
     },
     "ירמיהו הנביא": {
       "url": "https://pub-5e092e9cf4bc41f39b4debb908ef6ee7.r2.dev/app/audio/5e3e728aec8e950ce1cf5ab9b7abc7455c11c34c65f2abfa8748b441d55d43a8.mp3",
@@ -1868,11 +1869,11 @@
       "recording_hash": "3abe5aece7e9662f59ec803cf9df7966e742e479be42a3c8eda7c0cc368d183d"
     },
     "תש\"ח": {
-      "url": "https://pub-5e092e9cf4bc41f39b4debb908ef6ee7.r2.dev/app/audio/05702233a7cd46aab4b173d4901139235791ea72e752824efac4c4f86ed09c71.mp3",
-      "sha256": "05702233a7cd46aab4b173d4901139235791ea72e752824efac4c4f86ed09c71",
-      "seconds": 47.16,
+      "url": "https://pub-5e092e9cf4bc41f39b4debb908ef6ee7.r2.dev/app/audio/21c95efb19f20a7e42593a3713793501bd638741a0d97953071408b7b4cd9e1b.mp3",
+      "sha256": "21c95efb19f20a7e42593a3713793501bd638741a0d97953071408b7b4cd9e1b",
+      "seconds": 45.85,
       "recording_hash": "1b56679079b8a94fb95ca1b95532847028277638721f3d8caca9dbd82ea5e975",
-      "recorded_at": "2026-12-12T08:19:36Z"
+      "recorded_at": "2026-12-12T14:03:00Z"
     }
   }
 }
