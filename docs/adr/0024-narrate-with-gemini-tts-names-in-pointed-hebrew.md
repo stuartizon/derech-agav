@@ -21,6 +21,7 @@ The names are the hard part. An English voice reads Rachel as the English name, 
 - **No audio is generated until a story's text is final.** Every edit after generation costs another take, so the story text is reviewed and settled first.
 - The pipeline needs a paid Gemini API key. The free tier allows only 10 requests a day.
 - Stories are recorded through Gemini's Batch API, at half the price, since one request at a time on a paid key is held to about 100 takes a day.
+- Each take is checked by Gemini listening to it beside its text, and taken again if a name or word comes out wrong or the text is said twice, so a person listens first to the takes still flagged.
 
 ## Alternatives considered
 
