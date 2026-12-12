@@ -4749,14 +4749,8 @@
       "url": "https://pub-5e092e9cf4bc41f39b4debb908ef6ee7.r2.dev/app/audio/f7872e1d67957c893c5a90ad7c82ecf4342764ebf517f814e35df50e5ac93b69.mp3",
       "sha256": "f7872e1d67957c893c5a90ad7c82ecf4342764ebf517f814e35df50e5ac93b69",
       "seconds": 62.22,
-      "recording_hash": "d8623942d97911588710debe7b72d72465835da6ac9109d8656b8de18bf4920d",
-      "recorded_at": "2026-12-12T21:25:48Z",
-      "problems": [
-        {
-          "written": "Jael",
-          "heard": "Yael"
-        }
-      ]
+      "recording_hash": "62807c8022f7981039762f65258a529a718af1ceb7ef87ce638c275cfd77a5fe",
+      "recorded_at": "2026-12-12T21:25:48Z"
     },
     "רחל": {
       "url": "https://pub-5e092e9cf4bc41f39b4debb908ef6ee7.r2.dev/app/audio/93935935e9c1bc3867237f4e08db2e2fcb070b7c87994ae918bafed8528ab996.mp3",
