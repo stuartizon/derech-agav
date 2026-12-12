@@ -1,13 +1,16 @@
 """A web page for reviewing the recorded stories, to listen to them in a browser.
 
 It lists every recorded story with its audio, the text the app shows and the text it was recorded
-from. The stories recorded since an earlier list of recordings, usually main's, come first and
-are marked, so a branch's new takes are easy to find. The page is one file, with no scripts, and
-plays the recordings from where they're stored.
+from, newest take first, so a branch's latest takes are easy to find. The stories new or
+re-taken since an earlier list of recordings, usually main's, are marked. Recordings from before
+takes were timed come after, those new or re-taken first. The page is one file, with no scripts,
+and plays the recordings from where they're stored.
 """
 
 from collections.abc import Mapping
+from datetime import datetime
 from html import escape
+from zoneinfo import ZoneInfo
 
 from ..street_guide.spoken import opened_text, spoken_text
 
@@ -23,7 +26,9 @@ h2 { font-size: 1.15rem; margin: 0; }
 audio { width: 100%; margin: 0.5rem 0; }
 summary { cursor: pointer; color: #1D5FA8; }
 .spoken { font-size: 1.05rem; }
+.when { color: #5b6573; font-size: 0.9rem; margin: 0.25rem 0 0; }
 """
+ISRAEL = ZoneInfo("Asia/Jerusalem")
 
 
 def review_page(
@@ -43,9 +48,15 @@ def review_page(
         return ""
 
     order = {"New": 0, "Re-taken": 1, "": 2}
+
+    def newest_first(entry: dict) -> tuple:
+        recorded_at = recordings[entry["he_name"]].get("recorded_at")
+        ago = -datetime.fromisoformat(recorded_at).timestamp() if recorded_at else 0.0
+        return (recorded_at is None, ago, order[mark(entry["he_name"])], entry["name"])
+
     stories = sorted(
         (by_he_name[he_name] for he_name in recordings if he_name in by_he_name),
-        key=lambda entry: (order[mark(entry["he_name"])], entry["name"]),
+        key=newest_first,
     )
     changed = sum(1 for entry in stories if mark(entry["he_name"]))
     articles = "\n".join(
@@ -72,9 +83,15 @@ def review_page(
 def _article(entry: dict, pointed: Mapping[str, str | None], recording: dict, mark: str) -> str:
     minutes, seconds = divmod(round(recording["seconds"]), 60)
     badge = f'<span class="mark">{mark}</span>' if mark else ""
+    when = (
+        f'<p class="when">Recorded {_israel_time(recording["recorded_at"])}</p>'
+        if "recorded_at" in recording
+        else ""
+    )
     return f"""<article>
 <h2><span class="name">{escape(entry["name"])}</span><span class="he" lang="he" dir="rtl">\
 {escape(entry["he_name"])}</span>{badge}</h2>
+{when}
 <audio controls preload="none" src="{escape(recording["url"])}"></audio>
 <details><summary>Text, {minutes}:{seconds:02d}</summary>
 <p class="text">{escape(opened_text(entry))}</p>
@@ -82,3 +99,9 @@ def _article(entry: dict, pointed: Mapping[str, str | None], recording: dict, ma
 <div class="spoken">{escape(spoken_text(entry, pointed))}</div>
 </details>
 </article>"""
+
+
+def _israel_time(recorded_at: str) -> str:
+    """When a take was recorded, in Israel, such as 12 Dec, 09:41."""
+    when = datetime.fromisoformat(recorded_at).astimezone(ISRAEL)
+    return f"{when.day} {when:%b, %H:%M}"

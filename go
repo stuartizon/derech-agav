@@ -47,8 +47,8 @@ usage() {
     echo "                       again for a new take (needs GEMINI_API_KEY and R2_PUBLIC_URL; costs money, and"
     echo "                       skips stories already recorded from the same text)"
     echo "  review-recordings BEFORE"
-    echo "                       Build pipeline/out/review.html, a page for listening to the recorded stories, with those"
-    echo "                       new or re-taken since BEFORE, an earlier recordings.json relative to pipeline/, first"
+    echo "                       Build pipeline/out/review.html, a page for listening to the recorded stories, newest"
+    echo "                       first, marking those new or re-taken since BEFORE, an earlier recordings.json relative to pipeline/"
     echo
     echo "App, with Gradle:"
     echo "  app-build            Build the debug APK"
