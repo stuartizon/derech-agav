@@ -40,7 +40,7 @@ fun MadeByCard(onSupport: () -> Unit, onFeedback: () -> Unit, modifier: Modifier
             Icon(painterResource(R.drawable.ic_favorite), contentDescription = null, modifier = Modifier.size(20.dp))
             Text(stringResource(R.string.about_support), modifier = Modifier.padding(start = 8.dp))
         }
-        Spacer(Modifier.height(12.dp))
+        Spacer(Modifier.height(20.dp))
         Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
             // Material's tonal buttons, in the theme's deeper sand.
             FilledTonalButton(onClick = onFeedback, contentPadding = TwoButtonPadding, modifier = Modifier.weight(1f).heightIn(min = 48.dp)) {

@@ -29,8 +29,8 @@ import com.derechagav.ui.theme.InkSubtle
 import com.derechagav.ui.theme.Sand
 
 /**
- * About, opened from My Tel Aviv: the app's name and version, who made it, settings, credits,
- * privacy and the source code, in one scrolling screen. The back arrow and Android's Back go to [onBack].
+ * About, opened from My Tel Aviv: the app's name and version, who made it, settings and privacy,
+ * credits and the source code, in one scrolling screen. The back arrow and Android's Back go to [onBack].
  */
 @Composable
 fun AboutScreen(onBack: () -> Unit, modifier: Modifier = Modifier) {
@@ -58,7 +58,6 @@ fun AboutScreen(onBack: () -> Unit, modifier: Modifier = Modifier) {
                 MadeByCard(onSupport = {}, onFeedback = context::writeFeedback)
                 SettingsCard(onPermissions = context::openAppSettings)
                 CreditsCard(onMapCopyright = { context.openWebPage(AboutLinks.MAP_COPYRIGHT) })
-                PrivacyCard()
                 OpenSourceCard(onSourceCode = { context.openWebPage(AboutLinks.SOURCE_CODE) })
                 Text(
                     text = stringResource(R.string.about_made_in),
