@@ -1,11 +1,11 @@
 """Tests for recording the stories with Gemini, and for cutting the noise at the end of a take."""
 
+import base64
 import hashlib
 import io
 import json
 import math
 import subprocess
-import threading
 import wave
 from array import array
 from datetime import UTC, datetime
@@ -15,10 +15,10 @@ import pytest
 
 from derech_agav_pipeline.recordings.burst import RATE, cut_burst
 from derech_agav_pipeline.recordings.record import (
-    Busy,
-    patiently,
+    BatchFailed,
     record_stories,
     samples,
+    takes,
     to_mp3,
 )
 
@@ -116,12 +116,18 @@ NOW = datetime(2026, 12, 12, 7, 41, 5, 123456, tzinfo=UTC)
 
 
 class FakeVoice:
-    def __init__(self) -> None:
-        self.said: list[str] = []
+    """Says each batch of texts it's given, and keeps them."""
 
-    def __call__(self, text: str) -> bytes:
-        self.said.append(text)
-        return (sound(2000, 50) + sound(12000, 10)).tobytes()
+    def __init__(self) -> None:
+        self.batches: list[list[str]] = []
+
+    @property
+    def said(self) -> list[str]:
+        return [text for batch in self.batches for text in batch]
+
+    def __call__(self, texts: list[str]) -> list[bytes | None]:
+        self.batches.append(texts)
+        return [(sound(2000, 50) + sound(12000, 10)).tobytes() for _ in texts]
 
 
 def fake_mp3(samples: array) -> bytes:
@@ -129,7 +135,7 @@ def fake_mp3(samples: array) -> bytes:
 
 
 def record(
-    tmp_path: Path, voice: FakeVoice, names: list[str], again: bool = False, workers: int = 1
+    tmp_path: Path, voice: FakeVoice, names: list[str], again: bool = False, batch_size: int = 10
 ) -> list[str]:
     en, pointed = tmp_path / "en.json", tmp_path / "pointed.json"
     if not en.exists():
@@ -146,7 +152,7 @@ def record(
         URL,
         again,
         encode=fake_mp3,
-        workers=workers,
+        batch_size=batch_size,
         now=lambda: NOW,
     )
 
@@ -199,23 +205,25 @@ def test_records_a_story_again_when_asked(tmp_path: Path) -> None:
     assert record(tmp_path, FakeVoice(), ["Rachel"], again=True) == ["רחל"]
 
 
-class TogetherVoice(FakeVoice):
-    """A voice that only answers once two stories are being said at the same time."""
-
-    def __init__(self) -> None:
-        super().__init__()
-        self.both = threading.Barrier(2, timeout=5)
-
-    def __call__(self, text: str) -> bytes:
-        self.both.wait()
-        return super().__call__(text)
-
-
-def test_records_several_stories_at_once(tmp_path: Path) -> None:
+def test_records_the_stories_in_batches(tmp_path: Path) -> None:
+    voice = FakeVoice()
     names = ["Rachel", "Shalom Shabazi"]
-    assert record(tmp_path, TogetherVoice(), names, workers=2) == ["רחל", "שבזי, שלום"]
+    assert record(tmp_path, voice, names, batch_size=1) == ["רחל", "שבזי, שלום"]
+    assert len(voice.batches) == 2
     listed = json.loads((tmp_path / "made.json").read_text())["recordings"]
     assert list(listed) == ["רחל", "שבזי, שלום"]
+
+
+class OneFailsVoice(FakeVoice):
+    """A voice that gives no take for the first text of each batch."""
+
+    def __call__(self, texts: list[str]) -> list[bytes | None]:
+        return [None] + super().__call__(texts)[1:]
+
+
+def test_lists_only_the_stories_that_got_a_take(tmp_path: Path) -> None:
+    assert record(tmp_path, OneFailsVoice(), ["Rachel", "Shalom Shabazi"]) == ["שבזי, שלום"]
+    assert list(json.loads((tmp_path / "made.json").read_text())["recordings"]) == ["שבזי, שלום"]
 
 
 def test_says_each_story_as_it_is_recorded(
@@ -225,28 +233,28 @@ def test_says_each_story_as_it_is_recorded(
     assert capsys.readouterr().out.splitlines() == ["Recorded רחל", "Recorded שבזי, שלום"]
 
 
-def busy_then(answer: bytes, times: int):
-    calls = []
-
-    def speak(text: str) -> bytes:
-        calls.append(text)
-        if len(calls) <= times:
-            raise Busy()
-        return answer
-
-    return speak
+def inlined(*responses: dict) -> dict:
+    return {"response": {"inlinedResponses": {"inlinedResponses": list(responses)}}}
 
 
-def test_waits_and_tries_again_while_the_voice_is_busy() -> None:
-    waited: list[float] = []
-    speak = patiently(busy_then(b"take", 2), waits=[10, 20, 40], sleep=waited.append)
-    assert speak("Hello") == b"take"
-    assert waited == [10, 20]
+def take(key: str, audio: bytes) -> dict:
+    data = base64.b64encode(audio).decode()
+    part = {"inlineData": {"mimeType": "audio/wav", "data": data}}
+    return {"metadata": {"key": key}, "response": {"candidates": [{"content": {"parts": [part]}}]}}
 
 
-def test_gives_up_when_the_voice_stays_busy() -> None:
-    waited: list[float] = []
-    speak = patiently(busy_then(b"take", 3), waits=[10, 20], sleep=waited.append)
-    with pytest.raises(Busy):
-        speak("Hello")
-    assert waited == [10, 20]
+def test_reads_the_takes_of_a_batch_in_the_order_they_were_asked_for() -> None:
+    batch = inlined(take("1", b"second"), take("0", b"first"))
+    assert takes(batch, 2) == [b"first", b"second"]
+
+
+def test_gives_no_take_for_a_request_that_failed(capsys: pytest.CaptureFixture[str]) -> None:
+    failed = {"metadata": {"key": "0"}, "error": {"code": 500, "message": "Internal error"}}
+    assert takes(inlined(failed, take("1", b"second")), 2) == [None, b"second"]
+    assert "Internal error" in capsys.readouterr().out
+
+
+def test_fails_when_the_batch_does_not_succeed() -> None:
+    batch = {"metadata": {"state": "BATCH_STATE_EXPIRED"}}
+    with pytest.raises(BatchFailed, match="EXPIRED"):
+        takes(batch, 1)
