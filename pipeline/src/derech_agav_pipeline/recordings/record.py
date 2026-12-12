@@ -166,7 +166,7 @@ def record_stories(
     again: bool = False,
     encode: Encode = to_mp3,
     batch_size: int = 25,
-    check: Check = lambda text, mp3, seconds: [],
+    check: Check = lambda shown, spoken, mp3, seconds: [],
     retakes: int = 2,
     now: Callable[[], datetime] = lambda: datetime.now(UTC),
 ) -> list[str]:
@@ -175,9 +175,9 @@ def record_stories(
     Writes each MP3 into out_dir, named by its SHA-256, to be uploaded under app/audio/ at
     public_url, and lists it in the recordings file, with when it was recorded, saying each story
     as it's done. It asks for the takes in batches of batch_size stories, one batch after
-    another. Each take is checked against the text the app shows, and a story whose take has
-    problems is taken again, up to retakes more times. Of its takes, it keeps the one with the
-    fewest problems, and lists any it still has. Returns the Hebrew names recorded.
+    another. Each take is checked against its text, as shown and as recorded, and a story whose
+    take has problems is taken again, up to retakes more times. Of its takes, it keeps the one
+    with the fewest problems, and lists any it still has. Returns the Hebrew names recorded.
     """
     entries = json.loads(en_path.read_text())["entries"]
     by_name = {e["he_name"]: e for e in entries} | {e["name"]: e for e in entries}
@@ -230,10 +230,10 @@ def record_stories(
             with ThreadPoolExecutor(max_workers=8) as pool:
                 heard = list(
                     pool.map(
-                        lambda shown, made: (
-                            check(shown, made[1], len(made[0]) / RATE) if made[1] else []
+                        lambda texts, made: (
+                            check(*texts, made[1], len(made[0]) / RATE) if made[1] else []
                         ),
-                        [shown for *_, shown in waiting],
+                        [(shown, text) for _, text, _, shown in waiting],
                         made,
                     )
                 )

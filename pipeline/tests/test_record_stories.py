@@ -134,7 +134,7 @@ def fake_mp3(samples: array) -> bytes:
     return samples.tobytes()
 
 
-def no_problems(text: str, mp3: bytes, seconds: float) -> list[dict]:
+def no_problems(shown: str, spoken: str, mp3: bytes, seconds: float) -> list[dict]:
     return []
 
 
@@ -241,21 +241,25 @@ class FlagsRachel:
 
     def __init__(self, times: int) -> None:
         self.times = times
-        self.heard: list[tuple[str, float]] = []
+        self.heard: list[tuple[str, str, float]] = []
 
-    def __call__(self, text: str, mp3: bytes, seconds: float) -> list[dict]:
-        self.heard.append((text, seconds))
-        if text.startswith("Rachel") and self.times:
+    def __call__(self, shown: str, spoken: str, mp3: bytes, seconds: float) -> list[dict]:
+        self.heard.append((shown, spoken, seconds))
+        if shown.startswith("Rachel") and self.times:
             self.times -= 1
             return [{"written": "Rachel", "heard": "Rahel"}]
         return []
 
 
-def test_checks_each_take_against_the_text_the_app_shows(tmp_path: Path) -> None:
+def test_checks_each_take_against_the_text_shown_and_recorded(tmp_path: Path) -> None:
     check = FlagsRachel(0)
     record(tmp_path, FakeVoice(), ["Rachel"], check=check)
     assert check.heard == [
-        ("Rachel Street is named for a poet. Rachel settled in Rehovot.", pytest.approx(49 / 50))
+        (
+            "Rachel Street is named for a poet. Rachel settled in Rehovot.",
+            "רָחֵל Street is named for a poet. רָחֵל settled in Rehovot.",
+            pytest.approx(49 / 50),
+        )
     ]
 
 
