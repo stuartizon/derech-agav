@@ -1,6 +1,6 @@
 name: Record stories
 
-# Records the named stories with Gemini's text to speech, uploads each new recording to R2 under
+# Records the named stories with Gemini's text to speech, through its Batch API, uploads each new recording to R2 under
 # app/audio/, and commits pipeline/processed/recordings.json, which lists them, back to the branch
 # it's started on. It costs money, so it only runs by hand from the Actions tab. A story already
 # recorded from the same text, voice and style isn't recorded again, unless "again" is ticked.
@@ -24,7 +24,8 @@ jobs:
   record:
     name: Record stories
     runs-on: ubuntu-latest
-    timeout-minutes: 120
+    # Long enough to wait for Gemini's batches, which usually take minutes but may take hours.
+    timeout-minutes: 330
     concurrency:
       group: record-stories-${{ github.ref }}
       cancel-in-progress: false
