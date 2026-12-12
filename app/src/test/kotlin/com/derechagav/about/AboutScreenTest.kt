@@ -1,0 +1,101 @@
+package com.derechagav.about
+
+import android.content.Intent
+import android.provider.Settings
+import androidx.activity.ComponentActivity
+import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.assertIsNotEnabled
+import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
+import androidx.compose.ui.test.onNodeWithContentDescription
+import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
+import com.derechagav.ui.theme.DerechAgavTheme
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
+import org.junit.Before
+import org.junit.Rule
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.RobolectricTestRunner
+import org.robolectric.Shadows.shadowOf
+import org.robolectric.annotation.Config
+
+@RunWith(RobolectricTestRunner::class)
+@Config(sdk = [34])
+class AboutScreenTest {
+
+    @get:Rule
+    val composeRule = createAndroidComposeRule<ComponentActivity>()
+
+    private val activity get() = composeRule.activity
+
+    private var backs = 0
+
+    @Before
+    fun showAbout() {
+        composeRule.setContent { DerechAgavTheme { AboutScreen(onBack = { backs++ }) } }
+    }
+
+    private fun startedIntent(): Intent = shadowOf(activity).nextStartedActivity
+
+    @Test
+    fun `shows the app's version and build`() {
+        composeRule.onNodeWithText("Version 0.1.0 (build 1)").assertIsDisplayed()
+    }
+
+    @Test
+    fun `the back arrow goes back`() {
+        composeRule.onNodeWithContentDescription("Back").performClick()
+
+        assertEquals(1, backs)
+    }
+
+    @Test
+    fun `Send feedback writes an email to the feedback address`() {
+        composeRule.onNodeWithText("Send feedback").performScrollTo().performClick()
+
+        val intent = startedIntent()
+        assertEquals(Intent.ACTION_SENDTO, intent.action)
+        assertEquals("mailto:feedback@derechagav.com", intent.dataString)
+    }
+
+    @Test
+    fun `Rate the app is disabled until the app is on Google Play`() {
+        composeRule.onNodeWithText("Rate the app").performScrollTo().assertIsNotEnabled()
+    }
+
+    @Test
+    fun `Permissions opens the app's page in Android settings`() {
+        composeRule.onNodeWithText("Permissions").performScrollTo().performClick()
+
+        val intent = startedIntent()
+        assertEquals(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, intent.action)
+        assertEquals("package:${activity.packageName}", intent.dataString)
+    }
+
+    @Test
+    fun `credits OpenStreetMap, with a link to its copyright page`() {
+        composeRule.onNodeWithText("Map data").performScrollTo().assertIsDisplayed()
+
+        composeRule.onNodeWithText("OpenStreetMap contributors", substring = true).performScrollTo().performClick()
+
+        val intent = startedIntent()
+        assertEquals(Intent.ACTION_VIEW, intent.action)
+        assertEquals("https://www.openstreetmap.org/copyright", intent.dataString)
+    }
+
+    @Test
+    fun `credits the street guide, the narration, the portraits and the font`() {
+        listOf("Street stories", "Narration", "Portraits", "Font").forEach {
+            composeRule.onNodeWithText(it).performScrollTo().assertIsDisplayed()
+        }
+    }
+
+    @Test
+    fun `links to the source code on GitHub`() {
+        composeRule.onNodeWithText("Source code on GitHub").performScrollTo().performClick()
+
+        assertTrue(startedIntent().dataString == "https://github.com/stuartizon/derech-agav")
+    }
+}
