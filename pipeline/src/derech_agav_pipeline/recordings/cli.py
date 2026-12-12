@@ -6,6 +6,7 @@ import os
 from pathlib import Path
 
 from ..street_guide.spoken import load_pointed_names
+from .check import GeminiListener, both, pace
 from .record import GeminiBatch, record_stories
 from .review import review_page
 
@@ -27,6 +28,12 @@ def record_main() -> None:
         default=25,
         help="how many stories to ask Gemini for in each batch (default 25)",
     )
+    parser.add_argument(
+        "--retakes",
+        type=int,
+        default=2,
+        help="how many more times to take a story whose take has problems (default 2)",
+    )
     args = parser.parse_args()
     public_url = os.environ["R2_PUBLIC_URL"]
     recorded = record_stories(
@@ -39,6 +46,8 @@ def record_main() -> None:
         public_url,
         args.again,
         batch_size=args.batch_size,
+        check=both(pace, GeminiListener()),
+        retakes=args.retakes,
     )
     print(f"Recorded {len(recorded)} of {len(args.names)} stories")
 

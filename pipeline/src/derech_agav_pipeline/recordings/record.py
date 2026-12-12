@@ -17,11 +17,13 @@ import urllib.request
 import wave
 from array import array
 from collections.abc import Callable
+from concurrent.futures import ThreadPoolExecutor
 from datetime import UTC, datetime
 from pathlib import Path
 
-from ..street_guide.spoken import load_pointed_names, spoken_text
+from ..street_guide.spoken import load_pointed_names, opened_text, spoken_text
 from .burst import RATE, cut_burst
+from .check import Check, Problem
 
 MODEL = "gemini-3.8-flash-tts"
 VOICE = "Sadaltager"
@@ -164,6 +166,8 @@ def record_stories(
     again: bool = False,
     encode: Encode = to_mp3,
     batch_size: int = 25,
+    check: Check = lambda text, mp3, seconds: [],
+    retakes: int = 2,
     now: Callable[[], datetime] = lambda: datetime.now(UTC),
 ) -> list[str]:
     """Record the named stories, by English or Hebrew name, that have changed, or all of them again.
@@ -171,7 +175,9 @@ def record_stories(
     Writes each MP3 into out_dir, named by its SHA-256, to be uploaded under app/audio/ at
     public_url, and lists it in the recordings file, with when it was recorded, saying each story
     as it's done. It asks for the takes in batches of batch_size stories, one batch after
-    another. Returns the Hebrew names recorded.
+    another. Each take is checked against the text the app shows, and a story whose take has
+    problems is taken again, up to retakes more times. Of its takes, it keeps the one with the
+    fewest problems, and lists any it still has. Returns the Hebrew names recorded.
     """
     entries = json.loads(en_path.read_text())["entries"]
     by_name = {e["he_name"]: e for e in entries} | {e["name"]: e for e in entries}
@@ -190,34 +196,75 @@ def record_stories(
         text = spoken_text(entry, pointed)
         key = recording_hash(text)
         if again or recordings.get(entry["he_name"], {}).get("recording_hash") != key:
-            todo.append((entry["he_name"], text, key))
+            todo.append((entry["he_name"], text, key, opened_text(entry)))
 
     recorded = []
+
+    def keep(he_name: str, take: array, mp3: bytes, key: str, problems: list[Problem]) -> None:
+        nonlocal recordings
+        sha256 = hashlib.sha256(mp3).hexdigest()
+        (out_dir / f"{sha256}.mp3").write_bytes(mp3)
+        recordings[he_name] = {
+            "url": f"{public_url}/app/audio/{sha256}.mp3",
+            "sha256": sha256,
+            "seconds": round(LEAD_SECONDS + len(take) / RATE + PAD_SECONDS, 2),
+            "recording_hash": key,
+            "recorded_at": now().strftime("%Y-%m-%dT%H:%M:%SZ"),
+        } | ({"problems": problems} if problems else {})
+        # Write after each story, so a failed run keeps what it has paid for.
+        recordings = dict(sorted(recordings.items()))
+        recordings_path.write_text(
+            json.dumps({"recordings": recordings}, ensure_ascii=False, indent=2) + "\n"
+        )
+        print(f"Recorded {he_name}" + (f": {_said(problems)}" if problems else ""), flush=True)
+        recorded.append(he_name)
+
     for start in range(0, len(todo), batch_size):
-        batch = todo[start : start + batch_size]
-        audios = speak([text for _, text, _ in batch])
-        for (he_name, _, key), audio in zip(batch, audios, strict=True):
-            if audio is None:
-                continue
-            take = cut_burst(samples(audio))
-            mp3 = encode(take)
-            sha256 = hashlib.sha256(mp3).hexdigest()
-            (out_dir / f"{sha256}.mp3").write_bytes(mp3)
-            recordings[he_name] = {
-                "url": f"{public_url}/app/audio/{sha256}.mp3",
-                "sha256": sha256,
-                "seconds": round(LEAD_SECONDS + len(take) / RATE + PAD_SECONDS, 2),
-                "recording_hash": key,
-                "recorded_at": now().strftime("%Y-%m-%dT%H:%M:%SZ"),
-            }
-            # Write after each story, so a failed run keeps what it has paid for.
-            recordings = dict(sorted(recordings.items()))
-            recordings_path.write_text(
-                json.dumps({"recordings": recordings}, ensure_ascii=False, indent=2) + "\n"
-            )
-            print(f"Recorded {he_name}", flush=True)
-            recorded.append(he_name)
+        waiting = todo[start : start + batch_size]
+        best: dict[str, tuple[list[Problem], array, bytes, str]] = {}
+        for attempt in range(retakes + 1):
+            audios = speak([text for _, text, _, _ in waiting])
+            made = [_made(audio, encode) for audio in audios]
+
+            # Checking a take means waiting on Gemini, so check them all at once.
+            with ThreadPoolExecutor(max_workers=8) as pool:
+                heard = list(
+                    pool.map(
+                        lambda shown, made: (
+                            check(shown, made[1], len(made[0]) / RATE) if made[1] else []
+                        ),
+                        [shown for *_, shown in waiting],
+                        made,
+                    )
+                )
+            flagged = []
+            for (he_name, text, key, shown), (take, mp3), problems in zip(
+                waiting, made, heard, strict=True
+            ):
+                if mp3 and (he_name not in best or len(problems) <= len(best[he_name][0])):
+                    best[he_name] = (problems, take, mp3, key)
+                if he_name in best and best[he_name][0] and attempt < retakes:
+                    print(f"Taking {he_name} again: {_said(best[he_name][0])}", flush=True)
+                    flagged.append((he_name, text, key, shown))
+                elif he_name in best:
+                    problems, take, mp3, key = best.pop(he_name)
+                    keep(he_name, take, mp3, key, problems)
+            waiting = flagged
+            if not waiting:
+                break
     return recorded
+
+
+def _made(audio: bytes | None, encode: Encode) -> tuple[array, bytes]:
+    """A take of the audio, without the noise at its end, and its MP3, or nothing if it failed."""
+    if audio is None:
+        return array("h"), b""
+    take = cut_burst(samples(audio))
+    return take, encode(take)
+
+
+def _said(problems: list[Problem]) -> str:
+    return "; ".join(f"written {p['written']}, heard {p['heard']}" for p in problems)
 
 
 def recording_hash(text: str) -> str:
