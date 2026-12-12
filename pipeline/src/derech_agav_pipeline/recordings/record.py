@@ -13,12 +13,10 @@ import json
 import os
 import subprocess
 import time
-import urllib.error
 import urllib.request
 import wave
 from array import array
-from collections.abc import Callable, Sequence
-from concurrent.futures import ThreadPoolExecutor, as_completed
+from collections.abc import Callable
 from datetime import UTC, datetime
 from pathlib import Path
 
@@ -38,53 +36,88 @@ LEAD_SECONDS = 0.5
 # Silence after the last word, so a story doesn't stop dead.
 PAD_SECONDS = 0.5
 
-Speak = Callable[[str], bytes]
+# Says each of the texts, in order, giving a take of each, or None for one that failed.
+Speak = Callable[[list[str]], list[bytes | None]]
 Encode = Callable[[array], bytes]
 
-
-class Busy(Exception):
-    """The voice is getting too many requests, and asks to be tried again later."""
-
-
-def patiently(speak: Speak, waits: Sequence[float] = (30, 60, 120, 240), sleep=time.sleep) -> Speak:
-    """The voice, trying again after each of the waits, in seconds, while it says it's busy."""
-
-    def patient(text: str) -> bytes:
-        for wait in waits:
-            try:
-                return speak(text)
-            except Busy:
-                sleep(wait)
-        return speak(text)
-
-    return patient
+API = "https://generativelanguage.googleapis.com/v1beta"
+# How long to wait for a batch: Gemini allows a batch up to a day, though one usually takes
+# minutes, and a GitHub Actions job can only run for six hours.
+BATCH_HOURS = 5
 
 
-class GeminiVoice:
-    """Says text with Gemini, as audio of 16-bit mono samples at 24 kHz. Needs GEMINI_API_KEY."""
+class BatchFailed(Exception):
+    """A batch ended without its takes: it failed, expired, was cancelled or took too long."""
 
-    def __call__(self, text: str) -> bytes:
+
+class GeminiBatch:
+    """Says texts with Gemini's Batch API, as audio of 16-bit mono samples at 24 kHz.
+
+    A batch costs half as much as asking for each take on its own, and isn't held to the limit
+    of about 100 requests a day. Needs GEMINI_API_KEY.
+    """
+
+    def __init__(self, sleep: Callable[[float], None] = time.sleep) -> None:
+        self.sleep = sleep
+
+    def __call__(self, texts: list[str]) -> list[bytes | None]:
+        requests = [
+            {"request": _speech_request(text), "metadata": {"key": str(i)}}
+            for i, text in enumerate(texts)
+        ]
         body = {
-            # The style goes in its own field: the model says everything in the text.
-            "contents": [{"parts": [{"text": text, "speechMetadata": {"style": STYLE}}]}],
-            "generationConfig": {
-                "responseModalities": ["AUDIO"],
-                "speechConfig": {"voiceConfig": {"prebuiltVoiceConfig": {"voiceName": VOICE}}},
-            },
+            "batch": {
+                "display_name": "derech-agav-stories",
+                "input_config": {"requests": {"requests": requests}},
+            }
         }
-        request = urllib.request.Request(
-            f"https://generativelanguage.googleapis.com/v1beta/models/{MODEL}:generateContent",
-            json.dumps(body).encode(),
-            {"Content-Type": "application/json", "x-goog-api-key": os.environ["GEMINI_API_KEY"]},
-        )
-        try:
-            with urllib.request.urlopen(request, timeout=600) as response:
-                reply = json.load(response)
-        except urllib.error.HTTPError as error:
-            if error.code == 429:
-                raise Busy() from error
-            raise
-        return base64.b64decode(reply["candidates"][0]["content"]["parts"][0]["inlineData"]["data"])
+        batch = _call(f"models/{MODEL}:batchGenerateContent", body)
+        for _ in range(BATCH_HOURS * 60 * 2):
+            if batch.get("done"):
+                return takes(batch, len(texts))
+            self.sleep(30)
+            batch = _call(batch["name"])
+        raise BatchFailed(f"{batch['name']} took more than {BATCH_HOURS} hours")
+
+
+def _speech_request(text: str) -> dict:
+    return {
+        # The style goes in its own field: the model says everything in the text.
+        "contents": [{"parts": [{"text": text, "speechMetadata": {"style": STYLE}}]}],
+        "generationConfig": {
+            "responseModalities": ["AUDIO"],
+            "speechConfig": {"voiceConfig": {"prebuiltVoiceConfig": {"voiceName": VOICE}}},
+        },
+    }
+
+
+def _call(path: str, body: dict | None = None) -> dict:
+    request = urllib.request.Request(
+        f"{API}/{path}",
+        json.dumps(body).encode() if body is not None else None,
+        {"Content-Type": "application/json", "x-goog-api-key": os.environ["GEMINI_API_KEY"]},
+    )
+    with urllib.request.urlopen(request, timeout=600) as response:
+        return json.load(response)
+
+
+def takes(batch: dict, count: int) -> list[bytes | None]:
+    """The takes of a finished batch of so many texts, in the order they were asked for.
+
+    A text whose request failed has no take, and its error is printed.
+    """
+    if "response" not in batch:
+        state = batch.get("metadata", {}).get("state", "unknown")
+        raise BatchFailed(f"The batch ended as {state}: {batch.get('error')}")
+    found: list[bytes | None] = [None] * count
+    for answer in batch["response"]["inlinedResponses"]["inlinedResponses"]:
+        key = int(answer["metadata"]["key"])
+        if "error" in answer:
+            print(f"No take of text {key}: {answer['error'].get('message')}", flush=True)
+            continue
+        part = answer["response"]["candidates"][0]["content"]["parts"][0]
+        found[key] = base64.b64decode(part["inlineData"]["data"])
+    return found
 
 
 def samples(audio: bytes) -> array:
@@ -130,15 +163,15 @@ def record_stories(
     public_url: str,
     again: bool = False,
     encode: Encode = to_mp3,
-    workers: int = 1,
+    batch_size: int = 25,
     now: Callable[[], datetime] = lambda: datetime.now(UTC),
 ) -> list[str]:
     """Record the named stories, by English or Hebrew name, that have changed, or all of them again.
 
     Writes each MP3 into out_dir, named by its SHA-256, to be uploaded under app/audio/ at
     public_url, and lists it in the recordings file, with when it was recorded, saying each story
-    as it's done. It records as many stories at once as there are workers. Returns the Hebrew
-    names recorded.
+    as it's done. It asks for the takes in batches of batch_size stories, one batch after
+    another. Returns the Hebrew names recorded.
     """
     entries = json.loads(en_path.read_text())["entries"]
     by_name = {e["he_name"]: e for e in entries} | {e["name"]: e for e in entries}
@@ -160,14 +193,14 @@ def record_stories(
             todo.append((entry["he_name"], text, key))
 
     recorded = []
-    pool = ThreadPoolExecutor(max_workers=workers)
-    try:
-        said = {
-            pool.submit(_record, speak, encode, text): (he_name, key) for he_name, text, key in todo
-        }
-        for future in as_completed(said):
-            he_name, key = said[future]
-            take, mp3 = future.result()
+    for start in range(0, len(todo), batch_size):
+        batch = todo[start : start + batch_size]
+        audios = speak([text for _, text, _ in batch])
+        for (he_name, _, key), audio in zip(batch, audios, strict=True):
+            if audio is None:
+                continue
+            take = cut_burst(samples(audio))
+            mp3 = encode(take)
             sha256 = hashlib.sha256(mp3).hexdigest()
             (out_dir / f"{sha256}.mp3").write_bytes(mp3)
             recordings[he_name] = {
@@ -184,17 +217,7 @@ def record_stories(
             )
             print(f"Recorded {he_name}", flush=True)
             recorded.append(he_name)
-    finally:
-        # On a failure or Ctrl-C, don't start the stories still waiting.
-        pool.shutdown(cancel_futures=True)
-    order = [he_name for he_name, _, _ in todo]
-    return sorted(recorded, key=order.index)
-
-
-def _record(speak: Speak, encode: Encode, text: str) -> tuple[array, bytes]:
-    """A take of the text, without the noise at its end, and its MP3."""
-    take = cut_burst(samples(speak(text)))
-    return take, encode(take)
+    return recorded
 
 
 def recording_hash(text: str) -> str:

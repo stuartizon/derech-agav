@@ -20,6 +20,7 @@ The names are the hard part. An English voice reads Rachel as the English name, 
 - **The input hash** ([0019](0019-build-and-publish-content-in-ci.md)) covers the spoken text after the lexicon is applied, the model, the voice and the direction. Fixing one name's pointing only regenerates the stories that use that name.
 - **No audio is generated until a story's text is final.** Every edit after generation costs another take, so the story text is reviewed and settled first.
 - The pipeline needs a paid Gemini API key. The free tier allows only 10 requests a day.
+- Stories are recorded through Gemini's Batch API, at half the price, since one request at a time on a paid key is held to about 100 takes a day.
 
 ## Alternatives considered
 

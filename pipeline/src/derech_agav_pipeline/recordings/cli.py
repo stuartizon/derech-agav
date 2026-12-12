@@ -6,7 +6,7 @@ import os
 from pathlib import Path
 
 from ..street_guide.spoken import load_pointed_names
-from .record import GeminiVoice, patiently, record_stories
+from .record import GeminiBatch, record_stories
 from .review import review_page
 
 
@@ -22,7 +22,10 @@ def record_main() -> None:
     parser.add_argument("names", nargs="+", help="the stories, by English or Hebrew name")
     parser.add_argument("--again", action="store_true", help="record them again, for a new take")
     parser.add_argument(
-        "--workers", type=int, default=4, help="how many stories to record at once (default 4)"
+        "--batch-size",
+        type=int,
+        default=25,
+        help="how many stories to ask Gemini for in each batch (default 25)",
     )
     args = parser.parse_args()
     public_url = os.environ["R2_PUBLIC_URL"]
@@ -31,11 +34,11 @@ def record_main() -> None:
         args.pointed,
         args.recordings,
         args.out,
-        patiently(GeminiVoice()),
+        GeminiBatch(),
         args.names,
         public_url,
         args.again,
-        workers=args.workers,
+        batch_size=args.batch_size,
     )
     print(f"Recorded {len(recorded)} of {len(args.names)} stories")
 
