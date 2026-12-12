@@ -28,7 +28,12 @@ HERZL = {
 POINTED = {"Rachel": "רָחֵל", "Rehovot": None}
 
 
-def recording(sha256: str, seconds: float = 61.5, recorded_at: str | None = None) -> dict:
+def recording(
+    sha256: str,
+    seconds: float = 61.5,
+    recorded_at: str | None = None,
+    problems: list[dict] | None = None,
+) -> dict:
     made = {
         "url": f"https://audio.example/app/audio/{sha256}.mp3",
         "sha256": sha256,
@@ -36,6 +41,8 @@ def recording(sha256: str, seconds: float = 61.5, recorded_at: str | None = None
     }
     if recorded_at:
         made["recorded_at"] = recorded_at
+    if problems:
+        made["problems"] = problems
     return made
 
 
@@ -52,15 +59,17 @@ class Page(HTMLParser):
         attributes = dict(attrs)
         classes = (attributes.get("class") or "").split()
         if tag == "article":
-            self.stories.append({"text": "", "spoken": "", "name": "", "mark": "", "when": ""})
+            self.stories.append(
+                {"text": "", "spoken": "", "name": "", "mark": "", "when": "", "problems": ""}
+            )
         elif tag == "audio":
             self.stories[-1]["audio"] = attributes["src"]
-        for field in ("name", "mark", "text", "spoken", "when"):
+        for field in ("name", "mark", "text", "spoken", "when", "problems"):
             if field in classes:
                 self._field = field
 
     def handle_endtag(self, tag: str) -> None:
-        if tag in ("h2", "span", "p", "div"):
+        if tag in ("h2", "span", "p", "div", "ul"):
             self._field = None
 
     def handle_data(self, data: str) -> None:
@@ -112,3 +121,15 @@ def test_puts_the_newest_takes_first_and_says_when_they_were_recorded() -> None:
         ("Herzl", "Recorded 11 Dec, 23:05"),
         ("Rachel", ""),
     ]
+
+
+def test_puts_takes_the_check_flagged_first_with_what_was_written_and_heard() -> None:
+    problems = [{"written": "Shabazi", "heard": "Shabatzi"}]
+    recordings = {
+        "רחל": recording("aaa", recorded_at="2026-12-12T07:41:05Z"),
+        "שבזי, שלום": recording("bbb", recorded_at="2026-12-11T21:05:00Z", problems=problems),
+    }
+    page = Page(review_page([RACHEL, SHABAZI], POINTED, recordings, recordings))
+    assert [story["name"] for story in page.stories] == ["Shalom Shabazi", "Rachel"]
+    assert page.stories[0]["problems"] == "Written Shabazi, heard Shabatzi"
+    assert page.stories[1]["problems"] == ""
