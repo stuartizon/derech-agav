@@ -1,10 +1,11 @@
 """A web page for reviewing the recorded stories, to listen to them in a browser.
 
-It lists every recorded story with its audio, the text the app shows and the text it was recorded
-from, newest take first, so a branch's latest takes are easy to find. The stories new or
-re-taken since an earlier list of recordings, usually main's, are marked. Recordings from before
-takes were timed come after, those new or re-taken first. The page is one file, with no scripts,
-and plays the recordings from where they're stored.
+It lists every recorded story with its audio, the text the app shows and the text it was
+recorded from. Takes the recording step's check still found problems in come first, with what
+was written and what was heard, then the rest, newest take first, so a branch's latest takes are
+easy to find. The stories new or re-taken since an earlier list of recordings, usually main's,
+are marked. Recordings from before takes were timed come after, those new or re-taken first. The
+page is one file, with no scripts, and plays the recordings from where they're stored.
 """
 
 from collections.abc import Mapping
@@ -27,6 +28,7 @@ audio { width: 100%; margin: 0.5rem 0; }
 summary { cursor: pointer; color: #1D5FA8; }
 .spoken { font-size: 1.05rem; }
 .when { color: #5b6573; font-size: 0.9rem; margin: 0.25rem 0 0; }
+.problems { color: #B3261E; margin: 0.25rem 0; padding-left: 1.25rem; }
 """
 ISRAEL = ZoneInfo("Asia/Jerusalem")
 
@@ -52,7 +54,8 @@ def review_page(
     def newest_first(entry: dict) -> tuple:
         recorded_at = recordings[entry["he_name"]].get("recorded_at")
         ago = -datetime.fromisoformat(recorded_at).timestamp() if recorded_at else 0.0
-        return (recorded_at is None, ago, order[mark(entry["he_name"])], entry["name"])
+        flagged = bool(recordings[entry["he_name"]].get("problems"))
+        return (not flagged, recorded_at is None, ago, order[mark(entry["he_name"])], entry["name"])
 
     stories = sorted(
         (by_he_name[he_name] for he_name in recordings if he_name in by_he_name),
@@ -88,10 +91,16 @@ def _article(entry: dict, pointed: Mapping[str, str | None], recording: dict, ma
         if "recorded_at" in recording
         else ""
     )
+    problems = "".join(
+        f"<li>Written {escape(p['written'])}, heard {escape(p['heard'])}</li>"
+        for p in recording.get("problems", [])
+    )
+    listed = f'<ul class="problems">{problems}</ul>' if problems else ""
     return f"""<article>
 <h2><span class="name">{escape(entry["name"])}</span><span class="he" lang="he" dir="rtl">\
 {escape(entry["he_name"])}</span>{badge}</h2>
 {when}
+{listed}
 <audio controls preload="none" src="{escape(recording["url"])}"></audio>
 <details><summary>Text, {minutes}:{seconds:02d}</summary>
 <p class="text">{escape(opened_text(entry))}</p>

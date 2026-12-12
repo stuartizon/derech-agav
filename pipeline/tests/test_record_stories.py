@@ -134,8 +134,17 @@ def fake_mp3(samples: array) -> bytes:
     return samples.tobytes()
 
 
+def no_problems(shown: str, spoken: str, mp3: bytes, seconds: float) -> list[dict]:
+    return []
+
+
 def record(
-    tmp_path: Path, voice: FakeVoice, names: list[str], again: bool = False, batch_size: int = 10
+    tmp_path: Path,
+    voice: FakeVoice,
+    names: list[str],
+    again: bool = False,
+    batch_size: int = 10,
+    check=no_problems,
 ) -> list[str]:
     en, pointed = tmp_path / "en.json", tmp_path / "pointed.json"
     if not en.exists():
@@ -153,6 +162,7 @@ def record(
         again,
         encode=fake_mp3,
         batch_size=batch_size,
+        check=check,
         now=lambda: NOW,
     )
 
@@ -224,6 +234,57 @@ class OneFailsVoice(FakeVoice):
 def test_lists_only_the_stories_that_got_a_take(tmp_path: Path) -> None:
     assert record(tmp_path, OneFailsVoice(), ["Rachel", "Shalom Shabazi"]) == ["שבזי, שלום"]
     assert list(json.loads((tmp_path / "made.json").read_text())["recordings"]) == ["שבזי, שלום"]
+
+
+class FlagsRachel:
+    """A check that hears "Rahel" in the first so many takes of Rachel's story."""
+
+    def __init__(self, times: int) -> None:
+        self.times = times
+        self.heard: list[tuple[str, str, float]] = []
+
+    def __call__(self, shown: str, spoken: str, mp3: bytes, seconds: float) -> list[dict]:
+        self.heard.append((shown, spoken, seconds))
+        if shown.startswith("Rachel") and self.times:
+            self.times -= 1
+            return [{"written": "Rachel", "heard": "Rahel"}]
+        return []
+
+
+def test_checks_each_take_against_the_text_shown_and_recorded(tmp_path: Path) -> None:
+    check = FlagsRachel(0)
+    record(tmp_path, FakeVoice(), ["Rachel"], check=check)
+    assert check.heard == [
+        (
+            "Rachel Street is named for a poet. Rachel settled in Rehovot.",
+            "רָחֵל Street is named for a poet. רָחֵל settled in Rehovot.",
+            pytest.approx(49 / 50),
+        )
+    ]
+
+
+def test_takes_a_flagged_story_again(tmp_path: Path) -> None:
+    voice = FakeVoice()
+    assert record(tmp_path, voice, ["Rachel", "Shalom Shabazi"], check=FlagsRachel(1)) == [
+        "שבזי, שלום",
+        "רחל",
+    ]
+    assert voice.batches == [
+        [
+            "רָחֵל Street is named for a poet. רָחֵל settled in Rehovot.",
+            "Shabazi Street. He was born in Shabaz.",
+        ],
+        ["רָחֵל Street is named for a poet. רָחֵל settled in Rehovot."],
+    ]
+    assert "problems" not in json.loads((tmp_path / "made.json").read_text())["recordings"]["רחל"]
+
+
+def test_keeps_the_problems_of_a_story_still_flagged_after_two_more_takes(tmp_path: Path) -> None:
+    voice = FakeVoice()
+    assert record(tmp_path, voice, ["Rachel"], check=FlagsRachel(5)) == ["רחל"]
+    assert len(voice.said) == 3
+    listed = json.loads((tmp_path / "made.json").read_text())["recordings"]
+    assert listed["רחל"]["problems"] == [{"written": "Rachel", "heard": "Rahel"}]
 
 
 def test_says_each_story_as_it_is_recorded(
