@@ -65,7 +65,7 @@ class WalkStory(val story: Story, val street: String, val streetName: String)
  * the same person, neither adds it again nor plays it again. A story plays at once if nothing else
  * is playing. A new street mid-story waits for the story to finish, and then the story of the
  * latest street you've walked onto plays, if it hasn't yet, skipping those in between. They stay
- * in the list, and [previous], [next] and [playAt] go back and forward through it.
+ * in the list, and [previous], [next] and [skipTo] go back and forward through it.
  *
  * It has no screen of its own: the mini player and the full player both show its [nowPlaying]
  * and call it from their buttons.
@@ -127,7 +127,7 @@ class Playback(private val narrator: Narrator) {
      * Plays the story at [at] in [walkStories] from its start, however far into this one it is,
      * if the walk has one there.
      */
-    fun playAt(at: Int) {
+    fun skipTo(at: Int) {
         if (at in walkStories.indices) start(at)
     }
 

@@ -451,7 +451,7 @@ class PlaybackTest {
         playback.next()
         narrator.reach(20_000)
 
-        playback.playAt(0)
+        playback.skipTo(0)
 
         assertEquals(dizengoff.text to 0L, narrator.spoken.last())
         assertEquals(0, playback.playingAt)
@@ -461,7 +461,7 @@ class PlaybackTest {
     fun `playing a story the walk doesn't have does nothing`() {
         playback.onStreet(dizengoff, "Dizengoff")
 
-        playback.playAt(1)
+        playback.skipTo(1)
 
         assertEquals(1, narrator.spoken.size)
     }
