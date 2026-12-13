@@ -168,23 +168,14 @@ class Playback(private val narrator: Narrator) {
      * on from there; paused, or finished, it waits there.
      */
     fun seekTo(progress: Float) {
-        val length = nowPlaying?.story?.recording?.millis ?: return
-        skipTo((progress.coerceIn(0f, 1f) * length).toLong())
-    }
-
-    /**
-     * Moves to [millis] into the story's recording. Playing, it plays on from there; paused, or
-     * finished, it waits there.
-     */
-    private fun skipTo(millis: Long) {
         val current = nowPlaying ?: return
         val length = current.story.recording.millis
-        if (millis >= length) {
+        if (progress >= 1f) {
             narrator.stop()
             onDone()
             return
         }
-        position = millis.coerceAtLeast(0)
+        position = (progress.coerceAtLeast(0f) * length).toLong()
         nowPlaying = current.copy(progress = position.toFloat() / length, finished = false)
         if (current.playing) speak(current.story, fromMillis = position)
     }
