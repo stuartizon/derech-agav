@@ -111,7 +111,7 @@ class AppScreensTest {
         """{"entries": [{"he_name": "דיזנגוף, מאיר", "name": "Meir Dizengoff", "text": "The first mayor."}]}""",
     )
 
-    /** What a stand-in narrator was asked to say. */
+    /** What a fake narrator was asked to play. */
     private val spoken = mutableListOf<String>()
 
     private val standInNarrator = object : Narrator {

@@ -52,7 +52,7 @@ class WalkServiceTest {
     private val locationManager get() = app.getSystemService(Context.LOCATION_SERVICE) as LocationManager
     private lateinit var service: ServiceController<WalkService>
 
-    /** What a stand-in narrator was asked to say. */
+    /** What a fake narrator was asked to play. */
     private val spoken = mutableListOf<String>()
 
     private val narrator = object : Narrator {

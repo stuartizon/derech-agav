@@ -28,7 +28,7 @@ import java.io.File
 @Config(sdk = [34])
 class WalkTest {
 
-    /** What a stand-in narrator was asked to say, and whether it's been stopped since. */
+    /** What a fake narrator was asked to play, and whether it's been stopped since. */
     private val spoken = mutableListOf<String>()
     private var stopped = false
 
