@@ -102,7 +102,11 @@ def test_committed_list_is_sorted_english_to_pointed_hebrew() -> None:
     assert list(pointed) == sorted(pointed, key=str.casefold)
     assert [english for english in pointed if not is_name(english)] == []
     # A name with no Hebrew is said in English, and stays on the list so it isn't drafted again.
-    unpointed = [e for e, he in pointed.items() if he is not None and not is_pointed(he) and not is_respelt(he)]
+    unpointed = [
+        e
+        for e, he in pointed.items()
+        if he is not None and not is_pointed(he) and not is_respelt(he)
+    ]
     assert unpointed == []
 
 
@@ -113,7 +117,9 @@ def test_a_respelling_marks_the_stressed_vowel_with_an_accent() -> None:
 
 
 def test_says_a_respelt_name_as_respelt() -> None:
-    assert spoken_text(entry("Arlosoroff Street."), {"Arlosoroff": "Arlózorov"}) == "Arlózorov Street."
+    assert (
+        spoken_text(entry("Arlosoroff Street."), {"Arlosoroff": "Arlózorov"}) == "Arlózorov Street."
+    )
 
 
 def test_a_pointed_name_has_points_on_every_word() -> None:

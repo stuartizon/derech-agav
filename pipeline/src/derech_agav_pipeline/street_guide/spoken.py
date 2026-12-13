@@ -61,6 +61,15 @@ def is_pointed(hebrew: str) -> bool:
     return all(_HEBREW_WORD.fullmatch(w) and _POINT.search(w) for w in hebrew.split(" "))
 
 
+def is_respelt(spelling: str) -> bool:
+    """Whether a name is respelt in Latin letters with an accent on the stressed vowel, as in
+    Arlózorov, for a name the voice stresses wrongly whatever its pointing."""
+    return (
+        re.fullmatch(r"[A-Za-z\u00e1\u00e9\u00ed\u00f3\u00fa' -]+", spelling) is not None
+        and re.search(r"[\u00e1\u00e9\u00ed\u00f3\u00fa]", spelling) is not None
+    )
+
+
 def names_in(text: str, names: Iterable[str]) -> list[str]:
     """The names that the text says, as whole words."""
     return sorted(name for name in names if _pattern((name,)).search(text))
