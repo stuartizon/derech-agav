@@ -555,6 +555,18 @@ class AppScreensTest {
     }
 
     @Test
+    fun `previous in the full player starts a paused story playing again from the start`() {
+        openFullPlayer()
+        composeRule.onNodeWithText("The first mayor.").performScrollTo()
+        composeRule.onNodeWithContentDescription("Pause").performClick()
+
+        composeRule.onNodeWithContentDescription("Previous").performScrollTo().performClick()
+
+        assertEquals(0L, playedFrom.last())
+        composeRule.onNodeWithContentDescription("Pause").assertExists()
+    }
+
+    @Test
     fun `next is greyed out on the newest story, and previous isn't`() {
         openFullPlayer()
 
