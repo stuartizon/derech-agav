@@ -16,6 +16,8 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.click
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.assertIsEnabled
+import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
 import androidx.compose.ui.test.onAllNodesWithContentDescription
 import androidx.compose.ui.test.onAllNodesWithTag
@@ -480,12 +482,11 @@ class AppScreensTest {
     }
 
     @Test
-    fun `forward 10 seconds past the end of a short story finishes it`() {
+    fun `next is greyed out on the newest story, and previous isn't`() {
         openFullPlayer()
 
-        composeRule.onNodeWithContentDescription("Forward 10 seconds").performScrollTo().performClick()
-
-        composeRule.onNodeWithContentDescription("Play again").assertIsDisplayed()
+        composeRule.onNodeWithContentDescription("Next").performScrollTo().assertIsNotEnabled()
+        composeRule.onNodeWithContentDescription("Previous").assertIsEnabled()
     }
 
     @Test
