@@ -9,10 +9,11 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 
+/** Previous or Next, greyed out unless [enabled]. */
 @Composable
-fun SkipButton(icon: Int, label: Int, onClick: () -> Unit) {
+fun TrackButton(icon: Int, label: Int, onClick: () -> Unit, enabled: Boolean = true) {
     // Material's tonal icon button, sand from the theme.
-    FilledTonalIconButton(onClick = onClick, modifier = Modifier.size(52.dp)) {
+    FilledTonalIconButton(onClick = onClick, enabled = enabled, modifier = Modifier.size(52.dp)) {
         Icon(painter = painterResource(icon), contentDescription = stringResource(label), modifier = Modifier.size(28.dp))
     }
 }

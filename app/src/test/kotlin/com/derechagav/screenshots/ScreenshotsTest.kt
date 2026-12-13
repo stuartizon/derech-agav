@@ -189,6 +189,7 @@ class ScreenshotsTest {
                         street = "Dizengoff",
                         playing = true,
                         progress = 0.45f,
+                        hasNext = true,
                     ),
                     controls = PlayerControls(),
                     onMinimize = {},

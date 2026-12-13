@@ -315,13 +315,13 @@ class PlaybackTest {
     @Test
     fun `previous on a finished story starts it again`() {
         playback.onStreet(dizengoff, "Dizengoff")
-        playback.onStreet(lassalle, "Lassalle")
+        playback.onStreet(longStory, "Bograshov")
         narrator.finish()
         narrator.finish()
 
         playback.previous()
 
-        assertEquals(lassalle.text to 0L, narrator.spoken.last())
+        assertEquals(longStory.text to 0L, narrator.spoken.last())
         assertTrue(playback.nowPlaying!!.playing)
     }
 
