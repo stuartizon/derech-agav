@@ -435,8 +435,8 @@ class PlaybackTest {
         playback.onStreet(dizengoff, "Dizengoff")
         playback.onStreet(benYehuda, "Ben Yehuda")
 
-        assertEquals(listOf("Dizengoff", "Lassalle", "Ben Yehuda"), playback.walkStories.map { it.street })
-        assertEquals(0, playback.playingAt)
+        assertEquals(listOf("Dizengoff", "Lassalle", "Ben Yehuda"), playback.nowPlaying!!.walkStories.map { it.street })
+        assertEquals(0, playback.nowPlaying!!.playingAt)
     }
 
     @Test

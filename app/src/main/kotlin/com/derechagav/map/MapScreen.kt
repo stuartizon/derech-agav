@@ -46,7 +46,6 @@ import com.derechagav.stories.MiniPlayerPager
 import com.derechagav.stories.NowPlaying
 import com.derechagav.stories.PlayerControls
 import com.derechagav.stories.StoryDownloadStatus
-import com.derechagav.stories.WalkStory
 import com.derechagav.stories.rememberPlayerSheet
 import com.derechagav.ui.theme.Sea
 import com.derechagav.ui.theme.SeaMist
@@ -69,8 +68,8 @@ import kotlinx.coroutines.flow.first
  * [onMyTelAviv]. While there's a
  * story [nowPlaying], a mini player floats near the bottom of the map. Tapping it slides the full player up over
  * everything, and swiping that down, its arrow or Back slides it away again, following the
- * finger while it's dragged. Swiping the mini player moves through the walk's stories,
- * [walkStories], where the one playing is at [playingAt]. The [visited] streets, by Hebrew name, are drawn in pink.
+ * finger while it's dragged. Swiping the mini player moves through the walk's stories. The
+ * [visited] streets, by Hebrew name, are drawn in pink.
  *
  * Until every story has downloaded, a card at the bottom says how the [storyDownload] is getting
  * on, in place of Start a walk, whether or not location is allowed. Then, once [location] is
@@ -87,8 +86,6 @@ fun MapScreen(
     location: LocationPermission,
     modifier: Modifier = Modifier,
     nowPlaying: NowPlaying? = null,
-    walkStories: List<WalkStory> = emptyList(),
-    playingAt: Int = 0,
     controls: PlayerControls = PlayerControls(),
     walk: WalkProgress? = null,
     onStartWalk: () -> Unit = {},
@@ -193,8 +190,6 @@ fun MapScreen(
             if (nowPlaying != null && sheet.fraction < 1f && !openingForWalk) {
                 MiniPlayerPager(
                     nowPlaying = nowPlaying,
-                    walkStories = walkStories,
-                    playingAt = playingAt,
                     onNext = controls.onNext,
                     onPrevious = controls.onPrevious,
                     onPlayPause = controls.onPlayPause,

@@ -1,7 +1,6 @@
 package com.derechagav.stories
 
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import kotlin.math.roundToInt
@@ -23,9 +22,10 @@ interface Narrator {
 
 /**
  * The story in the player: the [story], the name of the [street] it's playing for, whether it's
- * [playing], how far through it is from 0 to 1, whether it has [finished], and whether there's
- * a story before and after it in the walk's list, [hasPrevious] and [hasNext]. [streetName] is the street's Hebrew name, which
- * tells it apart from others where its English name might not.
+ * [playing], how far through it is from 0 to 1, and whether it has [finished]. [streetName] is
+ * the street's Hebrew name, which tells it apart from others where its English name might not.
+ * It's at [playingAt] in [walkStories], the walk's stories in the order you first walked onto
+ * their streets.
  */
 data class NowPlaying(
     val story: Story,
@@ -34,9 +34,15 @@ data class NowPlaying(
     val progress: Float,
     val finished: Boolean = false,
     val streetName: String = street,
-    val hasPrevious: Boolean = false,
-    val hasNext: Boolean = false,
+    val walkStories: List<WalkStory> = emptyList(),
+    val playingAt: Int = 0,
 ) {
+    /** Whether there's a story before this one in the walk's list. */
+    val hasPrevious: Boolean get() = playingAt > 0
+
+    /** Whether there's a story after this one in the walk's list. */
+    val hasNext: Boolean get() = playingAt < walkStories.lastIndex
+
     /** How long the story's recording is, in seconds. */
     val durationSeconds: Int get() = story.recording.seconds.roundToInt()
 
@@ -94,12 +100,10 @@ class Playback(private val narrator: Narrator) {
     var onStart: (streetName: String) -> Unit = {}
 
     /** The walk's stories, in the order you first walked onto their streets. */
-    var walkStories: List<WalkStory> by mutableStateOf(emptyList())
-        private set
+    private var walkStories: List<WalkStory> = emptyList()
     private val played = mutableSetOf<String>()
     /** Where the story in the player is in [walkStories], or -1 before the first. */
-    var playingAt by mutableIntStateOf(-1)
-        private set
+    private var playingAt = -1
     /** How far into the story's recording it is, in milliseconds. */
     private var position = 0L
 
@@ -114,7 +118,7 @@ class Playback(private val narrator: Narrator) {
         if (current == null || current.finished) {
             start(walkStories.lastIndex)
         } else {
-            nowPlaying = current.copy(hasNext = true)
+            nowPlaying = current.copy(walkStories = walkStories)
         }
     }
 
@@ -205,8 +209,8 @@ class Playback(private val narrator: Narrator) {
             playing = true,
             progress = 0f,
             streetName = listed.streetName,
-            hasPrevious = at > 0,
-            hasNext = at < walkStories.lastIndex,
+            walkStories = walkStories,
+            playingAt = at,
         )
         speak(listed.story, fromMillis = 0)
     }

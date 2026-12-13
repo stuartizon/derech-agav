@@ -25,6 +25,7 @@ import com.derechagav.stories.FullPlayer
 import com.derechagav.stories.NowPlaying
 import com.derechagav.stories.PlayerControls
 import com.derechagav.stories.StoryDownloadStatus
+import com.derechagav.stories.WalkStory
 import com.derechagav.ui.theme.DerechAgavTheme
 import com.derechagav.ui.theme.Ink
 import com.derechagav.ui.theme.SeaMist
@@ -177,19 +178,21 @@ class ScreenshotsTest {
 
     @Test
     fun `full player playing a story`() {
+        val dizengoff = recordedStory(entry = "דיזנגוף, מאיר", person = "Meir Dizengoff", text = DIZENGOFF_STORY)
+        val lassalle = recordedStory(entry = "לסל, פרדיננד", person = "Ferdinand Lassalle", text = "A German socialist.")
         composeRule.setContent {
             DerechAgavTheme {
                 FullPlayer(
                     nowPlaying = NowPlaying(
-                        story = recordedStory(
-                            entry = "דיזנגוף, מאיר",
-                            person = "Meir Dizengoff",
-                            text = DIZENGOFF_STORY,
-                        ),
+                        story = dizengoff,
                         street = "Dizengoff",
                         playing = true,
                         progress = 0.45f,
-                        hasNext = true,
+                        // First of two on the walk, so Next is there to press.
+                        walkStories = listOf(
+                            WalkStory(dizengoff, "Dizengoff", "דיזנגוף"),
+                            WalkStory(lassalle, "Lassalle", "לסל"),
+                        ),
                     ),
                     controls = PlayerControls(),
                     onMinimize = {},

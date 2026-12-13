@@ -74,8 +74,6 @@ fun AppScreens(
                 map = map,
                 location = location,
                 nowPlaying = playback.nowPlaying,
-                walkStories = playback.walkStories,
-                playingAt = playback.playingAt,
                 controls = remember(playback) {
                     PlayerControls(
                         onPlayPause = playback::playPause,
