@@ -42,16 +42,20 @@ private val titles = setOf(
 /**
  * The first letters of the first and last words of [person]'s name, so Dr. Theodor Herzl is TH, not
  * DH. It leaves out titles at the start, and abbreviated ones anywhere, like Adv. after a lawyer's
- * name, since they can't be a surname. It also leaves out words in brackets and small words like
- * "of" and "ben". A word's letter is its first capital, so al-Bitar is B.
+ * name, since they can't be a surname. When that leaves one name, the title just before it stays,
+ * since a single letter looks odd, so King David is KD. It also leaves out words in brackets and
+ * small words like "of" and "ben". A word's letter is its first capital, so al-Bitar is B.
  */
 fun initials(person: String): String {
     val words = person.split(' ').filter { it.isNotEmpty() }
-    val name = words
         .filter { word -> word.any { it.isUpperCase() } && !word.startsWith('(') }
         .filterNot { it.endsWith('.') && it in titles }
-        .dropWhile { it in titles }
-        .ifEmpty { words }
-    return listOf(name.first(), name.last()).distinct()
-        .joinToString("") { word -> (word.firstOrNull { it.isUpperCase() } ?: word.first().uppercaseChar()).toString() }
+    val leadingTitles = words.takeWhile { it in titles }
+    val name = words.drop(leadingTitles.size).ifEmpty { return firstLetters(words) }
+    val firstAndLast = listOf(name.first(), name.last()).distinct()
+    return firstLetters(if (firstAndLast.size == 1) leadingTitles.takeLast(1) + firstAndLast else firstAndLast)
 }
+
+/** The first capital of each of [words], or its first letter if it has none. */
+private fun firstLetters(words: List<String>): String =
+    words.joinToString("") { word -> (word.firstOrNull { it.isUpperCase() } ?: word.first().uppercaseChar()).toString() }
