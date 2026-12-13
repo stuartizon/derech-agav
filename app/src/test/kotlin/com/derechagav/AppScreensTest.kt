@@ -513,6 +513,34 @@ class AppScreensTest {
     }
 
     @Test
+    fun `once dragging along the progress bar, moving up or down neither scrolls nor minimizes`() {
+        openFullPlayer()
+        composeRule.onNodeWithText("The first mayor.").performScrollTo()
+        val bar = composeRule.onNodeWithTag("story progress")
+        val barTop = bar.getBoundsInRoot().top
+
+        bar.performTouchInput {
+            down(centerLeft)
+            moveTo(center)
+            moveBy(Offset(0f, 400f))
+            moveBy(Offset(0f, 400f))
+        }
+        composeRule.waitForIdle()
+
+        assertEquals(barTop, bar.getBoundsInRoot().top)
+
+        bar.performTouchInput {
+            moveBy(Offset(0f, -800f))
+            moveBy(Offset(0f, -800f))
+            up()
+        }
+        composeRule.waitForIdle()
+
+        assertEquals(barTop, bar.getBoundsInRoot().top)
+        assertEquals(2, playedFrom.size)
+    }
+
+    @Test
     fun `tapping the progress bar moves the story there`() {
         openFullPlayer()
         composeRule.onNodeWithText("The first mayor.").performScrollTo()
