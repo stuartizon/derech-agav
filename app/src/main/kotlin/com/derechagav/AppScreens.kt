@@ -77,8 +77,8 @@ fun AppScreens(
                 controls = remember(playback) {
                     PlayerControls(
                         onPlayPause = playback::playPause,
-                        onSkipBack = playback::skipBack,
-                        onSkipForward = playback::skipForward,
+                        onPrevious = playback::previous,
+                        onNext = playback::next,
                         onSeek = playback::seekTo,
                     )
                 },

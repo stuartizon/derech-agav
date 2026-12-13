@@ -194,77 +194,6 @@ class PlaybackTest {
     }
 
     @Test
-    fun `forward 10 seconds plays on 10 seconds further into the recording`() {
-        playback.onStreet(longStory, "Bograshov")
-        narrator.reach(4_321)
-
-        playback.skipForward()
-
-        assertEquals(longStory.text to 14_321L, narrator.spoken.last())
-        assertEquals(14_321f / 30_000, playback.nowPlaying!!.progress)
-        assertTrue(playback.nowPlaying!!.playing)
-    }
-
-    @Test
-    fun `back 10 seconds plays again from 10 seconds earlier in the recording`() {
-        playback.onStreet(longStory, "Bograshov")
-        narrator.reach(20_500)
-
-        playback.skipBack()
-
-        assertEquals(longStory.text to 10_500L, narrator.spoken.last())
-    }
-
-    @Test
-    fun `back 10 seconds near the start goes back to the beginning`() {
-        playback.onStreet(longStory, "Bograshov")
-        narrator.reach(4_000)
-
-        playback.skipBack()
-
-        assertEquals(longStory.text to 0L, narrator.spoken.last())
-    }
-
-    @Test
-    fun `forward 10 seconds past the end finishes the story`() {
-        playback.onStreet(lassalle, "Lassalle")
-
-        playback.skipForward()
-
-        assertTrue(narrator.stopped)
-        assertTrue(playback.nowPlaying!!.finished)
-        assertEquals(1f, playback.nowPlaying!!.progress)
-    }
-
-    @Test
-    fun `forward 10 seconds past the end plays the next street's story`() {
-        playback.onStreet(lassalle, "Lassalle")
-        playback.onStreet(dizengoff, "Dizengoff")
-
-        playback.skipForward()
-
-        assertEquals(dizengoff, playback.nowPlaying!!.story)
-        assertEquals(dizengoff.text to 0L, narrator.spoken.last())
-    }
-
-    @Test
-    fun `skipping while paused moves the place without reading, and play reads on from there`() {
-        playback.onStreet(longStory, "Bograshov")
-        playback.playPause()
-        val spokenBefore = narrator.spoken.size
-
-        playback.skipForward()
-
-        assertEquals(spokenBefore, narrator.spoken.size)
-        assertFalse(playback.nowPlaying!!.playing)
-        assertEquals(10_000f / 30_000, playback.nowPlaying!!.progress)
-
-        playback.playPause()
-
-        assertEquals(longStory.text to 10_000L, narrator.spoken.last())
-    }
-
-    @Test
     fun `moving to a place in the story plays on from there`() {
         playback.onStreet(longStory, "Bograshov")
         narrator.reach(4_000)
@@ -291,16 +220,217 @@ class PlaybackTest {
     }
 
     @Test
-    fun `back 10 seconds on a finished story leaves it paused near the end`() {
-        playback.onStreet(longStory, "Bograshov")
+    fun `next plays the next street's story from the start, without waiting for this one to finish`() {
+        playback.onStreet(dizengoff, "Dizengoff")
+        playback.onStreet(lassalle, "Lassalle")
+        narrator.reach(1_000)
+
+        playback.next()
+
+        assertEquals(lassalle.text to 0L, narrator.spoken.last())
+        assertEquals(lassalle, playback.nowPlaying!!.story)
+        assertTrue(playback.nowPlaying!!.playing)
+    }
+
+    @Test
+    fun `next is there only before the newest street`() {
+        playback.onStreet(dizengoff, "Dizengoff")
+
+        assertFalse(playback.nowPlaying!!.hasNext)
+
+        playback.onStreet(lassalle, "Lassalle")
+
+        assertTrue(playback.nowPlaying!!.hasNext)
+
+        playback.next()
+
+        assertFalse(playback.nowPlaying!!.hasNext)
+    }
+
+    @Test
+    fun `next on the newest street does nothing`() {
+        playback.onStreet(dizengoff, "Dizengoff")
+        narrator.reach(1_000)
+
+        playback.next()
+
+        assertEquals(1, narrator.spoken.size)
+        assertEquals(1_000f / 2_000, playback.nowPlaying!!.progress)
+    }
+
+    @Test
+    fun `previous goes back through the streets you skipped, though their stories never played`() {
+        playback.onStreet(dizengoff, "Dizengoff")
+        playback.onStreet(lassalle, "Lassalle")
+        playback.onStreet(benYehuda, "Ben Yehuda")
         narrator.finish()
 
-        playback.skipBack()
+        playback.previous()
 
-        val nowPlaying = playback.nowPlaying!!
-        assertFalse(nowPlaying.finished)
-        assertFalse(nowPlaying.playing)
-        assertEquals(20_000f / 30_000, nowPlaying.progress)
+        assertEquals(lassalle.text to 0L, narrator.spoken.last())
+        assertEquals("Lassalle", playback.nowPlaying!!.street)
+
+        playback.previous()
+
+        assertEquals(dizengoff.text to 0L, narrator.spoken.last())
+        assertEquals("Dizengoff", playback.nowPlaying!!.street)
+    }
+
+    @Test
+    fun `previous more than 3 seconds into a story starts it again`() {
+        playback.onStreet(dizengoff, "Dizengoff")
+        playback.onStreet(longStory, "Bograshov")
+        playback.next()
+        narrator.reach(3_001)
+
+        playback.previous()
+
+        assertEquals(longStory.text to 0L, narrator.spoken.last())
+        assertEquals(0f, playback.nowPlaying!!.progress)
+    }
+
+    @Test
+    fun `previous within the first 3 seconds goes back a story`() {
+        playback.onStreet(dizengoff, "Dizengoff")
+        playback.onStreet(longStory, "Bograshov")
+        playback.next()
+        narrator.reach(3_000)
+
+        playback.previous()
+
+        assertEquals(dizengoff, playback.nowPlaying!!.story)
+    }
+
+    @Test
+    fun `previous on the walk's first story starts it again`() {
+        playback.onStreet(dizengoff, "Dizengoff")
+        narrator.reach(500)
+
+        playback.previous()
+
+        assertEquals(dizengoff.text to 0L, narrator.spoken.last())
+        assertEquals(dizengoff, playback.nowPlaying!!.story)
+    }
+
+    @Test
+    fun `previous on a finished story starts it again`() {
+        playback.onStreet(dizengoff, "Dizengoff")
+        playback.onStreet(longStory, "Bograshov")
+        narrator.finish()
+        narrator.finish()
+
+        playback.previous()
+
+        assertEquals(longStory.text to 0L, narrator.spoken.last())
+        assertTrue(playback.nowPlaying!!.playing)
+    }
+
+    @Test
+    fun `a story you go to plays even if the player was paused`() {
+        playback.onStreet(dizengoff, "Dizengoff")
+        playback.onStreet(lassalle, "Lassalle")
+        playback.playPause()
+
+        playback.next()
+
+        assertEquals(lassalle.text to 0L, narrator.spoken.last())
+        assertTrue(playback.nowPlaying!!.playing)
+    }
+
+    @Test
+    fun `a story you go back to plays again, though it has played`() {
+        playback.onStreet(dizengoff, "Dizengoff")
+        narrator.finish()
+        playback.onStreet(lassalle, "Lassalle")
+
+        playback.previous()
+
+        assertEquals(listOf(dizengoff.text, lassalle.text, dizengoff.text), narrator.spoken.map { it.first })
+    }
+
+    @Test
+    fun `walking back onto a street doesn't add it again`() {
+        playback.onStreet(dizengoff, "Dizengoff")
+        playback.onStreet(lassalle, "Lassalle")
+        playback.onStreet(dizengoff, "Dizengoff")
+        playback.next()
+
+        assertFalse(playback.nowPlaying!!.hasNext)
+
+        playback.previous()
+
+        assertEquals(dizengoff, playback.nowPlaying!!.story)
+    }
+
+    @Test
+    fun `streets that share a story are one story in the list`() {
+        playback.onStreet(dizengoff, "Dizengoff")
+        playback.onStreet(lassalle, "Lassalle")
+        playback.onStreet(lassalle, "Lassalle Alley")
+        playback.next()
+
+        assertEquals("Lassalle", playback.nowPlaying!!.street)
+        assertFalse(playback.nowPlaying!!.hasNext)
+    }
+
+    @Test
+    fun `only streets whose story has started count as started, not the ones skipped`() {
+        playback.onStreet(dizengoff, "Dizengoff")
+        playback.onStreet(lassalle, "Lassalle")
+        playback.onStreet(benYehuda, "Ben Yehuda")
+        narrator.finish()
+
+        assertEquals(listOf("Dizengoff", "Ben Yehuda"), playback.started)
+    }
+
+    @Test
+    fun `after a story you went back to, the newest street plays if it hasn't yet`() {
+        playback.onStreet(dizengoff, "Dizengoff")
+        playback.onStreet(lassalle, "Lassalle")
+        playback.onStreet(benYehuda, "Ben Yehuda")
+        playback.next()
+
+        narrator.finish()
+
+        assertEquals(benYehuda, playback.nowPlaying!!.story)
+        assertTrue(playback.nowPlaying!!.playing)
+    }
+
+    @Test
+    fun `after a story you went back to, it rests there if the newest street has played`() {
+        playback.onStreet(dizengoff, "Dizengoff")
+        playback.onStreet(lassalle, "Lassalle")
+        narrator.finish()
+        playback.previous()
+
+        narrator.finish()
+
+        assertEquals(dizengoff, playback.nowPlaying!!.story)
+        assertTrue(playback.nowPlaying!!.finished)
+    }
+
+    @Test
+    fun `stopping forgets the streets, so the next walk starts afresh`() {
+        playback.onStreet(dizengoff, "Dizengoff")
+        narrator.finish()
+
+        playback.stop()
+        playback.onStreet(dizengoff, "Dizengoff")
+
+        assertEquals(dizengoff.text to 0L, narrator.spoken.last())
+        assertEquals(2, narrator.spoken.size)
+        assertFalse(playback.nowPlaying!!.hasNext)
+    }
+
+    @Test
+    fun `a story played now joins the list`() {
+        playback.play(dizengoff, "Dizengoff")
+        playback.onStreet(lassalle, "Lassalle")
+        playback.next()
+
+        playback.previous()
+
+        assertEquals(dizengoff, playback.nowPlaying!!.story)
     }
 
     @Test

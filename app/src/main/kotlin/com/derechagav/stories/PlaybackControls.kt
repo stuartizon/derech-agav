@@ -9,7 +9,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import com.derechagav.R
 
-/** Back 10 seconds, play/pause, and forward 10 seconds. */
+/** Previous, play/pause, and Next, greyed out on the walk's newest story. */
 @Composable
 fun PlaybackControls(nowPlaying: NowPlaying, controls: PlayerControls, modifier: Modifier = Modifier) {
     Row(
@@ -17,8 +17,8 @@ fun PlaybackControls(nowPlaying: NowPlaying, controls: PlayerControls, modifier:
         horizontalArrangement = Arrangement.spacedBy(32.dp, Alignment.CenterHorizontally),
         modifier = modifier.fillMaxWidth(),
     ) {
-        SkipButton(R.drawable.ic_replay_10, R.string.player_back_10, controls.onSkipBack)
+        TrackButton(R.drawable.ic_skip_previous, R.string.player_previous, controls.onPrevious)
         BigPlayPauseButton(nowPlaying, controls.onPlayPause)
-        SkipButton(R.drawable.ic_forward_10, R.string.player_forward_10, controls.onSkipForward)
+        TrackButton(R.drawable.ic_skip_next, R.string.player_next, controls.onNext, enabled = nowPlaying.hasNext)
     }
 }
