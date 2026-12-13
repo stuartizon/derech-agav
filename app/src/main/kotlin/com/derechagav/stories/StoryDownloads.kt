@@ -101,7 +101,7 @@ class StoryDownloadWorker(context: Context, params: WorkerParameters) : Coroutin
     override suspend fun doWork(): Result = withContext(Dispatchers.IO) {
         val list = applicationContext.assets.open(MapAssets.RECORDINGS).bufferedReader().use { it.readText() }
         try {
-            storyDownload(applicationContext).download(RecordingFile.listFromJson(list)) { percent ->
+            storyDownload(applicationContext).download(RecordingFile.listFromJson(list), isStopped = { isStopped }) { percent ->
                 setProgressAsync(workDataOf(WorkStoryDownloads.PERCENT to percent))
             }
             Result.success()
