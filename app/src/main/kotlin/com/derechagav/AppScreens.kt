@@ -81,7 +81,6 @@ fun AppScreens(
                         onPlayPause = playback::playPause,
                         onPrevious = playback::previous,
                         onNext = playback::next,
-                        onSkipTo = playback::skipTo,
                         onSeek = playback::seekTo,
                     )
                 },

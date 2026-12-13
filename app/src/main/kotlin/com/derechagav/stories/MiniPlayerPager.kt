@@ -17,16 +17,18 @@ import androidx.compose.ui.unit.dp
 
 /**
  * The [MiniPlayer] for each of the walk's stories side by side, showing the one [nowPlaying], at
- * [playingAt] in [walkStories]. Swiping it left plays the next story and right the previous one,
- * through [onSkipTo], with the card following the finger and springing back if there's no story
- * that way. When the player moves to another story by itself, the card slides to it the same way.
+ * [playingAt] in [walkStories]. Swiping it left plays the next story, through [onNext], and right
+ * the previous one, through [onPrevious], with the card following the finger and springing back if
+ * there's no story that way. When the player moves to another story by itself, the card slides to
+ * it the same way.
  */
 @Composable
 fun MiniPlayerPager(
     nowPlaying: NowPlaying,
     walkStories: List<WalkStory>,
     playingAt: Int,
-    onSkipTo: (Int) -> Unit,
+    onNext: () -> Unit,
+    onPrevious: () -> Unit,
     onPlayPause: () -> Unit,
     onOpen: () -> Unit,
     modifier: Modifier = Modifier,
@@ -53,10 +55,13 @@ fun MiniPlayerPager(
 
     // Plays the story a swipe settles on.
     val playing by rememberUpdatedState(current)
-    val skipTo by rememberUpdatedState(onSkipTo)
+    val next by rememberUpdatedState(onNext)
+    val previous by rememberUpdatedState(onPrevious)
     LaunchedEffect(pager) {
         snapshotFlow { pager.settledPage }.collect { page ->
-            if (page != playing && !following) skipTo(page)
+            if (following) return@collect
+            if (page > playing) next()
+            if (page < playing) previous()
         }
     }
 

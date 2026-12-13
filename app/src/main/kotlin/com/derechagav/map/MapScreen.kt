@@ -195,7 +195,8 @@ fun MapScreen(
                     nowPlaying = nowPlaying,
                     walkStories = walkStories,
                     playingAt = playingAt,
-                    onSkipTo = controls.onSkipTo,
+                    onNext = controls.onNext,
+                    onPrevious = controls.onPrevious,
                     onPlayPause = controls.onPlayPause,
                     onOpen = sheet::open,
                 )
