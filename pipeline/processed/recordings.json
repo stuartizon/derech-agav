@@ -1986,11 +1986,11 @@
       "recorded_at": "2026-12-12T20:35:01Z"
     },
     "וָתיק": {
-      "url": "https://pub-5e092e9cf4bc41f39b4debb908ef6ee7.r2.dev/app/audio/3410a094ee467cae1e63534018dbc0ad1837605b987e3b454ff09cbd6efc48ae.mp3",
-      "sha256": "3410a094ee467cae1e63534018dbc0ad1837605b987e3b454ff09cbd6efc48ae",
-      "seconds": 25.77,
-      "recording_hash": "0937dd5aedacdcebc4af2a904cb08833b41626af5dfa6204331184a905254b11",
-      "recorded_at": "2026-12-12T23:46:01Z"
+      "url": "https://pub-5e092e9cf4bc41f39b4debb908ef6ee7.r2.dev/app/audio/eb62df5fba002b916bcf418678bc57762cbd79313f733e0651188b674e2bf9df.mp3",
+      "sha256": "eb62df5fba002b916bcf418678bc57762cbd79313f733e0651188b674e2bf9df",
+      "seconds": 25.31,
+      "recording_hash": "eb5a34c6407ecfb1055b13733d489fff3cddad1b13c002d049e40bed856e5774",
+      "recorded_at": "2026-12-13T07:36:38Z"
     },
     "ווֹלְפְסוֹן, דוד": {
       "url": "https://pub-5e092e9cf4bc41f39b4debb908ef6ee7.r2.dev/app/audio/6bf443e500fd2342e6df5c455c854e654355efa98cf232d84147885d7cfe6d75.mp3",
@@ -3543,15 +3543,15 @@
       "recorded_at": "2026-12-12T08:16:21Z"
     },
     "מקלף, מרדכי": {
-      "url": "https://pub-5e092e9cf4bc41f39b4debb908ef6ee7.r2.dev/app/audio/92049a36f9527209e745532475a7ed653a6663e85b4bc552ae5addcf351d961d.mp3",
-      "sha256": "92049a36f9527209e745532475a7ed653a6663e85b4bc552ae5addcf351d961d",
-      "seconds": 58.7,
-      "recording_hash": "0a744627f66994018e6c06067b16b26575f8be4d5e93872fd625a67da44c0c64",
-      "recorded_at": "2026-12-12T20:42:54Z",
+      "url": "https://pub-5e092e9cf4bc41f39b4debb908ef6ee7.r2.dev/app/audio/9413e03ba53683fbae39c18858915c4741ba3299adfded87f5f52f0b68cac3f8.mp3",
+      "sha256": "9413e03ba53683fbae39c18858915c4741ba3299adfded87f5f52f0b68cac3f8",
+      "seconds": 61.42,
+      "recording_hash": "1c97bbca6567dda5d4feafcb2ed6e292837d507cf8327240d460693f4f877aa0",
+      "recorded_at": "2026-12-13T07:45:57Z",
       "problems": [
         {
           "written": "(5689)",
-          "heard": ""
+          "heard": "Hey Taf Shin Yod Tet"
         }
       ]
     },
