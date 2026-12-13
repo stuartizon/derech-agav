@@ -8,9 +8,12 @@ import org.junit.Test
 
 class PlaybackTest {
 
-    private val dizengoff = Story(entry = "דיזנגוף, מאיר", person = "Meir Dizengoff", text = "The first mayor of Tel Aviv.")
-    private val lassalle = Story(entry = "לסל, פרדיננד", person = "Ferdinand Lassalle", text = "A German socialist.")
-    private val benYehuda = Story(entry = "בן יהודה אליעזר", person = "Eliezer Ben-Yehuda", text = "He revived Hebrew.")
+    private val dizengoff = recordedStory("דיזנגוף, מאיר", "Meir Dizengoff", "The first mayor of Tel Aviv.", seconds = 2f)
+    private val lassalle = recordedStory("לסל, פרדיננד", "Ferdinand Lassalle", "A German socialist.", seconds = 2f)
+    private val benYehuda = recordedStory("בן יהודה אליעזר", "Eliezer Ben-Yehuda", "He revived Hebrew.", seconds = 2f)
+
+    /** A story whose recording is 30 seconds long. */
+    private val longStory = recordedStory("בוגרשוב", "Zvi Bograshov", "Zvi Bograshov built the street.", seconds = 30f)
 
     private val narrator = FakeNarrator()
     private val playback = Playback(narrator)
@@ -27,7 +30,7 @@ class PlaybackTest {
     fun `the first street with a story plays it straight away`() {
         playback.onStreet(dizengoff, "Dizengoff")
 
-        assertEquals(listOf("The first mayor of Tel Aviv." to 0), narrator.spoken)
+        assertEquals(listOf("The first mayor of Tel Aviv." to 0L), narrator.spoken)
         val nowPlaying = playback.nowPlaying!!
         assertEquals(dizengoff, nowPlaying.story)
         assertEquals("Dizengoff", nowPlaying.street)
@@ -36,12 +39,12 @@ class PlaybackTest {
     }
 
     @Test
-    fun `progress follows the narrator through the text`() {
+    fun `progress follows the recording`() {
         playback.onStreet(lassalle, "Lassalle")
 
-        narrator.reach(10)
+        narrator.reach(500)
 
-        assertEquals(10f / lassalle.text.length, playback.nowPlaying!!.progress)
+        assertEquals(0.25f, playback.nowPlaying!!.progress)
     }
 
     @Test
@@ -60,7 +63,7 @@ class PlaybackTest {
     @Test
     fun `pause stops the narrator, and play carries on from where it got to`() {
         playback.onStreet(lassalle, "Lassalle")
-        narrator.reach(9)
+        narrator.reach(900)
 
         playback.playPause()
 
@@ -69,7 +72,7 @@ class PlaybackTest {
 
         playback.playPause()
 
-        assertEquals(lassalle.text to 9, narrator.spoken.last())
+        assertEquals(lassalle.text to 900L, narrator.spoken.last())
         assertTrue(playback.nowPlaying!!.playing)
     }
 
@@ -80,7 +83,7 @@ class PlaybackTest {
 
         playback.playPause()
 
-        assertEquals(lassalle.text to 0, narrator.spoken.last())
+        assertEquals(lassalle.text to 0L, narrator.spoken.last())
         assertTrue(playback.nowPlaying!!.playing)
         assertFalse(playback.nowPlaying!!.finished)
     }
@@ -96,7 +99,7 @@ class PlaybackTest {
 
         narrator.finish()
 
-        assertEquals(lassalle.text to 0, narrator.spoken.last())
+        assertEquals(lassalle.text to 0L, narrator.spoken.last())
         assertEquals(lassalle, playback.nowPlaying!!.story)
         assertEquals("Lassalle", playback.nowPlaying!!.street)
     }
@@ -177,7 +180,7 @@ class PlaybackTest {
 
         playback.playPause()
 
-        assertEquals(lassalle.text to 0, narrator.spoken.last())
+        assertEquals(lassalle.text to 0L, narrator.spoken.last())
     }
 
     @Test
@@ -187,46 +190,39 @@ class PlaybackTest {
 
         playback.playPause()
 
-        assertEquals(lassalle.text to 0, narrator.spoken.last())
+        assertEquals(lassalle.text to 0L, narrator.spoken.last())
     }
 
-    // Sixty six-letter words: word n starts at 7 × (n - 1), and 10 seconds is about 150 characters.
-    private val longStory = Story(
-        entry = "בוגרשוב",
-        person = "Zvi Bograshov",
-        text = (1..60).joinToString(" ") { "word%02d".format(it) },
-    )
-
     @Test
-    fun `forward 10 seconds reads on from the start of the word about 150 characters ahead`() {
+    fun `forward 10 seconds plays on 10 seconds further into the recording`() {
         playback.onStreet(longStory, "Bograshov")
-        narrator.reach(14)
+        narrator.reach(4_321)
 
         playback.skipForward()
 
-        assertEquals(longStory.text to 161, narrator.spoken.last())
-        assertEquals(161f / longStory.text.length, playback.nowPlaying!!.progress)
+        assertEquals(longStory.text to 14_321L, narrator.spoken.last())
+        assertEquals(14_321f / 30_000, playback.nowPlaying!!.progress)
         assertTrue(playback.nowPlaying!!.playing)
     }
 
     @Test
-    fun `back 10 seconds reads again from the start of the word about 150 characters back`() {
+    fun `back 10 seconds plays again from 10 seconds earlier in the recording`() {
         playback.onStreet(longStory, "Bograshov")
-        narrator.reach(203)
+        narrator.reach(20_500)
 
         playback.skipBack()
 
-        assertEquals(longStory.text to 49, narrator.spoken.last())
+        assertEquals(longStory.text to 10_500L, narrator.spoken.last())
     }
 
     @Test
     fun `back 10 seconds near the start goes back to the beginning`() {
         playback.onStreet(longStory, "Bograshov")
-        narrator.reach(70)
+        narrator.reach(4_000)
 
         playback.skipBack()
 
-        assertEquals(longStory.text to 0, narrator.spoken.last())
+        assertEquals(longStory.text to 0L, narrator.spoken.last())
     }
 
     @Test
@@ -248,7 +244,7 @@ class PlaybackTest {
         playback.skipForward()
 
         assertEquals(dizengoff, playback.nowPlaying!!.story)
-        assertEquals(dizengoff.text to 0, narrator.spoken.last())
+        assertEquals(dizengoff.text to 0L, narrator.spoken.last())
     }
 
     @Test
@@ -261,11 +257,11 @@ class PlaybackTest {
 
         assertEquals(spokenBefore, narrator.spoken.size)
         assertFalse(playback.nowPlaying!!.playing)
-        assertEquals(147f / longStory.text.length, playback.nowPlaying!!.progress)
+        assertEquals(10_000f / 30_000, playback.nowPlaying!!.progress)
 
         playback.playPause()
 
-        assertEquals(longStory.text to 147, narrator.spoken.last())
+        assertEquals(longStory.text to 10_000L, narrator.spoken.last())
     }
 
     @Test
@@ -278,27 +274,13 @@ class PlaybackTest {
         val nowPlaying = playback.nowPlaying!!
         assertFalse(nowPlaying.finished)
         assertFalse(nowPlaying.playing)
-        assertEquals(266f / longStory.text.length, nowPlaying.progress)
+        assertEquals(20_000f / 30_000, nowPlaying.progress)
     }
 
     @Test
-    fun `the times are estimated from the length of the text, at about 15 characters a second`() {
+    fun `the times are the recording's`() {
         playback.onStreet(longStory, "Bograshov")
-        narrator.reach(147)
-
-        val nowPlaying = playback.nowPlaying!!
-
-        assertEquals(28, nowPlaying.durationSeconds)
-        assertEquals(9, nowPlaying.elapsedSeconds)
-    }
-
-    /** The long story, recorded: its 419 characters take 30 seconds, about 14 a second. */
-    private val recordedStory = longStory.copy(recording = Recording("asset:///recordings/bograshov.mp3", 30f))
-
-    @Test
-    fun `the times of a recorded story are its recording's`() {
-        playback.onStreet(recordedStory, "Bograshov")
-        narrator.reach(210)
+        narrator.reach(15_900)
 
         val nowPlaying = playback.nowPlaying!!
 
@@ -307,23 +289,12 @@ class PlaybackTest {
     }
 
     @Test
-    fun `forward 10 seconds in a recorded story goes 10 seconds of its recording`() {
-        playback.onStreet(recordedStory, "Bograshov")
-
-        playback.skipForward()
-
-        // 10 of 30 seconds is 139.67 of the 419 characters, which is in the word that starts at 133.
-        assertEquals(recordedStory.text to 133, narrator.spoken.last())
-    }
-
-    /** Records what it was asked to say, and lets a test move the speech along. */
-    @Test
     fun `playing a story now cuts in on the one that's playing`() {
         playback.onStreet(dizengoff, "Dizengoff")
 
         playback.play(lassalle, "Lassalle")
 
-        assertEquals(lassalle.text to 0, narrator.spoken.last())
+        assertEquals(lassalle.text to 0L, narrator.spoken.last())
         assertEquals(lassalle, playback.nowPlaying!!.story)
         assertEquals("Lassalle", playback.nowPlaying!!.street)
         assertTrue(playback.nowPlaying!!.playing)
@@ -344,27 +315,28 @@ class PlaybackTest {
     @Test
     fun `a story played now while paused starts from the beginning`() {
         playback.onStreet(lassalle, "Lassalle")
-        narrator.reach(9)
+        narrator.reach(900)
         playback.playPause()
 
         playback.play(dizengoff, "Dizengoff")
-        narrator.reach(4)
+        narrator.reach(400)
         playback.playPause()
         playback.playPause()
 
-        assertEquals(dizengoff.text to 4, narrator.spoken.last())
+        assertEquals(dizengoff.text to 400L, narrator.spoken.last())
     }
 
+    /** Records which story it was asked to play from where, and lets a test move it along. */
     private class FakeNarrator : Narrator {
-        val spoken = mutableListOf<Pair<String, Int>>()
+        val spoken = mutableListOf<Pair<String, Long>>()
         var stopped = false
-        private var onProgress: (Int) -> Unit = {}
+        private var onPosition: (Long) -> Unit = {}
         private var onDone: () -> Unit = {}
 
-        override fun speak(story: Story, from: Int, onProgress: (Int) -> Unit, onDone: () -> Unit) {
-            spoken += story.text to from
+        override fun speak(story: Story, fromMillis: Long, onPosition: (Long) -> Unit, onDone: () -> Unit) {
+            spoken += story.text to fromMillis
             stopped = false
-            this.onProgress = onProgress
+            this.onPosition = onPosition
             this.onDone = onDone
         }
 
@@ -372,7 +344,7 @@ class PlaybackTest {
             stopped = true
         }
 
-        fun reach(offset: Int) = onProgress(offset)
+        fun reach(millis: Long) = onPosition(millis)
 
         fun finish() = onDone()
     }

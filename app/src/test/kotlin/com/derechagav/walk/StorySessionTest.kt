@@ -8,6 +8,7 @@ import android.view.KeyEvent
 import com.derechagav.stories.Narrator
 import com.derechagav.stories.Playback
 import com.derechagav.stories.Story
+import com.derechagav.stories.recordedStory
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -24,15 +25,15 @@ import org.robolectric.annotation.Config
 @Config(sdk = [34])
 class StorySessionTest {
 
-    private val dizengoff = Story(entry = "דיזנגוף, מאיר", person = "Meir Dizengoff", text = "The first mayor of Tel Aviv, ".repeat(20))
+    private val dizengoff = recordedStory(entry = "דיזנגוף, מאיר", person = "Meir Dizengoff", text = "The first mayor of Tel Aviv, ".repeat(20))
 
     private var stopped = false
-    private var onProgress: (Int) -> Unit = {}
+    private var onPosition: (Long) -> Unit = {}
 
     private val narrator = object : Narrator {
-        override fun speak(story: Story, from: Int, onProgress: (Int) -> Unit, onDone: () -> Unit) {
+        override fun speak(story: Story, fromMillis: Long, onPosition: (Long) -> Unit, onDone: () -> Unit) {
             stopped = false
-            this@StorySessionTest.onProgress = onProgress
+            this@StorySessionTest.onPosition = onPosition
         }
 
         override fun stop() {
@@ -122,7 +123,7 @@ class StorySessionTest {
     fun `the lock screen shows how far into the story it is`() {
         playDizengoff()
 
-        onProgress(150)
+        onPosition(10_000)
         idle()
 
         assertTrue(session.state.position > 0)

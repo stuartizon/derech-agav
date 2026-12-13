@@ -97,7 +97,6 @@ class StorySession(
             session.setMetadata(metadata)
         }
         val playing = nowPlaying?.playing == true
-        if (playing && !wasPlaying) playSilence()
         if (playing != wasPlaying || nowPlaying?.story?.entry != shown) onChange()
     }
 

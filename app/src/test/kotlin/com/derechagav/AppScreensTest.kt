@@ -46,6 +46,7 @@ import com.derechagav.streets.Street
 import com.derechagav.walk.Walk
 import com.derechagav.walk.WalkService
 import com.derechagav.walk.WalkedStreets
+import com.derechagav.stories.recordedStories
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -106,16 +107,16 @@ class AppScreensTest {
     )
 
     /** The stories, from a small stand-in for the guide. */
-    private val standInStories = Stories.fromJson(
+    private val standInStories = recordedStories(
         """{"entries": [{"he_name": "דיזנגוף, מאיר", "name": "Meir Dizengoff", "text": "The first mayor."}]}""",
     )
 
-    /** What a stand-in for text to speech was asked to say. */
+    /** What a fake narrator was asked to play. */
     private val spoken = mutableListOf<String>()
 
     private val standInNarrator = object : Narrator {
-        override fun speak(story: Story, from: Int, onProgress: (Int) -> Unit, onDone: () -> Unit) {
-            spoken += story.text.substring(from)
+        override fun speak(story: Story, fromMillis: Long, onPosition: (Long) -> Unit, onDone: () -> Unit) {
+            spoken += story.text
         }
 
         override fun stop() {}

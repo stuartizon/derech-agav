@@ -19,10 +19,10 @@ import com.derechagav.DerechAgavApplication
 import com.derechagav.R
 import com.derechagav.stories.Narrator
 import com.derechagav.stories.Playback
-import com.derechagav.stories.Stories
 import com.derechagav.stories.Story
 import com.derechagav.streets.Fix
 import com.derechagav.streets.TestWalks
+import com.derechagav.stories.recordedStories
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -52,18 +52,18 @@ class WalkServiceTest {
     private val locationManager get() = app.getSystemService(Context.LOCATION_SERVICE) as LocationManager
     private lateinit var service: ServiceController<WalkService>
 
-    /** What a stand-in for text to speech was asked to say. */
+    /** What a fake narrator was asked to play. */
     private val spoken = mutableListOf<String>()
 
     private val narrator = object : Narrator {
-        override fun speak(story: Story, from: Int, onProgress: (Int) -> Unit, onDone: () -> Unit) {
+        override fun speak(story: Story, fromMillis: Long, onPosition: (Long) -> Unit, onDone: () -> Unit) {
             spoken += story.text
         }
 
         override fun stop() {}
     }
 
-    private val stories = Stories.fromJson(
+    private val stories = recordedStories(
         """{"entries": [{"he_name": "נורדאו, מקס, ד\"ר", "name": "Max Nordau", "text": "A Zionist leader."}]}""",
     )
 

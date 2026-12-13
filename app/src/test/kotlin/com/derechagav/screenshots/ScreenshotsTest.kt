@@ -24,7 +24,6 @@ import com.derechagav.onboarding.OnboardingScreen
 import com.derechagav.stories.FullPlayer
 import com.derechagav.stories.NowPlaying
 import com.derechagav.stories.PlayerControls
-import com.derechagav.stories.Story
 import com.derechagav.stories.StoryDownloadStatus
 import com.derechagav.ui.theme.DerechAgavTheme
 import com.derechagav.ui.theme.Ink
@@ -32,6 +31,7 @@ import com.derechagav.ui.theme.SeaMist
 import com.derechagav.streets.Street
 import com.derechagav.walk.StreetChoice
 import com.derechagav.walk.WalkProgress
+import com.derechagav.stories.recordedStory
 import com.github.takahirom.roborazzi.RobolectricDeviceQualifiers
 import com.github.takahirom.roborazzi.captureRoboImage
 import com.github.takahirom.roborazzi.roborazziSystemPropertyOutputDirectory
@@ -142,7 +142,7 @@ class ScreenshotsTest {
                     map = standInMap,
                     location = LocationPermission(granted = true) {},
                     nowPlaying = NowPlaying(
-                        story = Story(entry = "דיזנגוף, מאיר", person = "Meir Dizengoff", text = "The first mayor."),
+                        story = recordedStory(entry = "דיזנגוף, מאיר", person = "Meir Dizengoff", text = "The first mayor."),
                         street = "Dizengoff",
                         playing = true,
                         progress = 0.45f,
@@ -162,7 +162,7 @@ class ScreenshotsTest {
                     map = standInMap,
                     location = LocationPermission(granted = true) {},
                     nowPlaying = NowPlaying(
-                        story = Story(entry = "דיזנגוף, מאיר", person = "Meir Dizengoff", text = "The first mayor."),
+                        story = recordedStory(entry = "דיזנגוף, מאיר", person = "Meir Dizengoff", text = "The first mayor."),
                         street = "Dizengoff",
                         playing = false,
                         progress = 1f,
@@ -181,7 +181,7 @@ class ScreenshotsTest {
             DerechAgavTheme {
                 FullPlayer(
                     nowPlaying = NowPlaying(
-                        story = Story(
+                        story = recordedStory(
                             entry = "דיזנגוף, מאיר",
                             person = "Meir Dizengoff",
                             text = DIZENGOFF_STORY,
@@ -204,7 +204,7 @@ class ScreenshotsTest {
             DerechAgavTheme {
                 FullPlayer(
                     nowPlaying = NowPlaying(
-                        story = Story(entry = "דיזנגוף, מאיר", person = "Meir Dizengoff", text = DIZENGOFF_STORY),
+                        story = recordedStory(entry = "דיזנגוף, מאיר", person = "Meir Dizengoff", text = DIZENGOFF_STORY),
                         street = "Dizengoff",
                         playing = true,
                         progress = 0.18f,
@@ -287,7 +287,7 @@ class ScreenshotsTest {
 
     private fun choice(name: String, nameEn: String, person: String) = StreetChoice(
         street = Street(name = name, nameEn = nameEn, lines = emptyList()),
-        story = Story(entry = name, person = person, text = ""),
+        story = recordedStory(entry = name, person = person, text = ""),
     )
 
     @Test
