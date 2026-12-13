@@ -31,8 +31,8 @@ def record_main() -> None:
     parser.add_argument(
         "--retakes",
         type=int,
-        default=2,
-        help="how many more times to take a story whose take has problems (default 2)",
+        default=4,
+        help="how many more times to take a story whose take has problems (default 4)",
     )
     args = parser.parse_args()
     public_url = os.environ["R2_PUBLIC_URL"]
