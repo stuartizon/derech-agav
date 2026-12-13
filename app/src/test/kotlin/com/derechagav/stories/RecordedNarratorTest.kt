@@ -64,14 +64,13 @@ class RecordedNarratorTest {
     }
 
     @Test
-    fun `reads on with text to speech from where the recording got to if it can't play`() {
+    fun `ends the story if its recording can't play`() {
         speak(recorded)
         player.reach(15_000L)
 
         player.fail()
-        fallback.finish()
 
-        assertEquals(listOf(recorded to 209), fallback.spoken)
+        assertTrue(fallback.spoken.isEmpty())
         assertTrue(done)
     }
 

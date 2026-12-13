@@ -1,10 +1,14 @@
 package com.derechagav.stories
 
+import android.net.Uri
+import com.derechagav.streets.Street
+import java.io.File
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertSame
-import com.derechagav.streets.Street
+import org.junit.Rule
 import org.junit.Test
+import org.junit.rules.TemporaryFolder
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
@@ -22,7 +26,20 @@ class StoriesTest {
         ]}
     """.trimIndent()
 
-    private val stories = Stories.fromJson(guide)
+    private val recordings = """
+        {"recordings": {"דיזנגוף, מאיר": {"url": "https://audio.example/app/audio/abc.mp3",
+          "sha256": "abc", "seconds": 101.5, "recording_hash": "h"}}}
+    """.trimIndent()
+
+    @get:Rule
+    val folder = TemporaryFolder()
+
+    /** Where the recordings download to, with Dizengoff's downloaded. */
+    private val recordingsDir: File by lazy { folder.newFolder("recordings").also { File(it, "abc.mp3").writeText("mp3") } }
+
+    private val stories by lazy { Stories.fromJson(guide, recordings, recordingsDir) }
+
+    private val dizengoffRecording by lazy { Recording(Uri.fromFile(File(recordingsDir, "abc.mp3")).toString(), 101.5f) }
 
     /** A street from the street shapes, told by the guide [entry] with this Hebrew name. */
     private fun street(name: String, entry: String?) = Street(name = name, nameEn = null, lines = emptyList(), story = entry)
@@ -33,7 +50,10 @@ class StoriesTest {
     fun `a street has the English story of its guide entry`() {
         val story = stories.forStreet(dizengoff)
 
-        assertEquals(Story(entry = "דיזנגוף, מאיר", person = "Meir Dizengoff", text = "The first mayor of Tel Aviv."), story)
+        assertEquals(
+            Story(entry = "דיזנגוף, מאיר", person = "Meir Dizengoff", text = "The first mayor of Tel Aviv.", recording = dizengoffRecording),
+            story,
+        )
     }
 
     @Test
@@ -47,6 +67,8 @@ class StoriesTest {
                "replaces": "Poet and translator."}
             ]}
             """.trimIndent(),
+            """{"recordings": {"ביאליק, חיים נחמן": {"sha256": "abc", "seconds": 5}}}""",
+            recordingsDir,
         )
 
         val story = opened.forStreet(street("ביאליק", "ביאליק, חיים נחמן"))
@@ -74,20 +96,27 @@ class StoriesTest {
 
     @Test
     fun `an entry with no translation has no story`() {
-        val untranslated = Stories.fromJson("""{"entries": []}""")
+        val untranslated = Stories.fromJson("""{"entries": []}""", recordings, recordingsDir)
 
         assertNull(untranslated.forStreet(dizengoff))
     }
 
     @Test
-    fun `a story has its recording, downloaded to the phone, if it has one`() {
-        val recordings = """
-            {"recordings": {"דיזנגוף, מאיר": {"url": "https://audio.example/app/audio/abc.mp3",
-              "sha256": "abc", "seconds": 101.5, "recording_hash": "h"}}}
-        """.trimIndent()
-        val recorded = Stories.fromJson(guide, recordings, recordingsDir = java.io.File("/data/recordings"))
+    fun `a story has its recording, downloaded to the phone`() {
+        assertEquals(dizengoffRecording, stories.forStreet(dizengoff)?.recording)
+    }
 
-        assertEquals(Recording("file:///data/recordings/abc.mp3", 101.5f), recorded.forStreet(dizengoff)?.recording)
-        assertNull(recorded.forStreet(street("לסל", "לסל, פרדיננד"))?.recording)
+    @Test
+    fun `a story with no recording has no story`() {
+        assertNull(stories.forStreet(street("לסל", "לסל, פרדיננד")))
+    }
+
+    @Test
+    fun `a story whose recording hasn't downloaded yet has no story`() {
+        File(recordingsDir, "abc.mp3").delete()
+
+        val recorded = Stories.fromJson(guide, recordings, recordingsDir)
+
+        assertNull(recorded.forStreet(dizengoff))
     }
 }
