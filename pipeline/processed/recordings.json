@@ -4637,11 +4637,21 @@
       "recorded_at": "2026-12-12T20:35:15Z"
     },
     "רוויגו, אברהם": {
-      "url": "https://pub-5e092e9cf4bc41f39b4debb908ef6ee7.r2.dev/app/audio/395869183bc27763abebb1321e2dbc288f1d195630c3e8836fd44b4bdf65013e.mp3",
-      "sha256": "395869183bc27763abebb1321e2dbc288f1d195630c3e8836fd44b4bdf65013e",
-      "seconds": 49.98,
-      "recording_hash": "b2841ca6df766762a56903d842a1146c4b832ad401943774a689b8ced7dc187a",
-      "recorded_at": "2026-12-12T21:17:08Z"
+      "url": "https://pub-5e092e9cf4bc41f39b4debb908ef6ee7.r2.dev/app/audio/bfee29c6f75aac8827e9dd0aff0ccc12a9a399f1c822887fe9f4c6a295d8a089.mp3",
+      "sha256": "bfee29c6f75aac8827e9dd0aff0ccc12a9a399f1c822887fe9f4c6a295d8a089",
+      "seconds": 52.06,
+      "recording_hash": "69c65be571f7646a8c34879009eba44a7233c40b459aa04143e073591dd7e884",
+      "recorded_at": "2026-12-13T00:20:56Z",
+      "problems": [
+        {
+          "written": "Rovigo",
+          "heard": "Robigo"
+        },
+        {
+          "written": "Rovigo",
+          "heard": "Robigo"
+        }
+      ]
     },
     "רוזנבוים, שמשון": {
       "url": "https://pub-5e092e9cf4bc41f39b4debb908ef6ee7.r2.dev/app/audio/493d19e3268a0ddf32b1910be779de4b54173008c975d41c6499cadacaff7085.mp3",
