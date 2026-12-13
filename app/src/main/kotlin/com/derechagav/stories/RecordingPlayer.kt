@@ -32,8 +32,8 @@ class RecordingPlayer(context: Context) : AudioPlayer {
             .setContentType(C.AUDIO_CONTENT_TYPE_SPEECH)
             .build()
         ExoPlayer.Builder(context)
-            // Like text to speech, it doesn't pause itself for other sounds: the walk's own
-            // controls and media session pause it.
+            // It doesn't pause itself for other sounds: the walk's own controls and media
+            // session pause it.
             .setAudioAttributes(speech, false)
             // Keeps the phone awake enough to play on with the screen off.
             .setWakeMode(C.WAKE_MODE_LOCAL)

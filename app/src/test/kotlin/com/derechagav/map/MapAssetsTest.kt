@@ -2,6 +2,7 @@ package com.derechagav.map
 
 import com.derechagav.stories.Stories
 import com.derechagav.streets.StreetShapes
+import com.derechagav.stories.downloadedRecordings
 import org.json.JSONObject
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
@@ -59,7 +60,8 @@ class MapAssetsTest {
     fun `the street shapes point to the bundled stories`() {
         fun read(path: String) = assets.open(path).bufferedReader().readText()
         val dizengoff = StreetShapes.fromGeoJson(read(MapAssets.STREET_SHAPES)).first { it.name == "דיזנגוף" }
-        val stories = Stories.fromJson(read(MapAssets.STORIES))
+        val recordings = read(MapAssets.RECORDINGS)
+        val stories = Stories.fromJson(read(MapAssets.STORIES), recordings, downloadedRecordings(recordings))
 
         assertEquals("Meir Dizengoff", stories.forStreet(dizengoff)?.person)
     }

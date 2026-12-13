@@ -6,6 +6,7 @@ import com.derechagav.stories.Stories
 import com.derechagav.stories.Story
 import com.derechagav.streets.Fix
 import com.derechagav.streets.TestWalks
+import com.derechagav.stories.recordedStories
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -27,7 +28,7 @@ import java.io.File
 @Config(sdk = [34])
 class WalkTest {
 
-    /** What a stand-in for text to speech was asked to say, and whether it's been stopped since. */
+    /** What a stand-in narrator was asked to say, and whether it's been stopped since. */
     private val spoken = mutableListOf<String>()
     private var stopped = false
 
@@ -43,7 +44,7 @@ class WalkTest {
     }
 
     /** Stories for the first two streets of the first walk, and the two at the corner where it waits. */
-    private val stories = Stories.fromJson(
+    private val stories = recordedStories(
         """{"entries": [
             {"he_name": "נורדאו, מקס, ד\"ר", "name": "Max Nordau", "text": "A Zionist leader."},
             {"he_name": "דיזנגוף, מאיר", "name": "Meir Dizengoff", "text": "The first mayor."},

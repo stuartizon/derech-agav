@@ -8,6 +8,7 @@ import android.view.KeyEvent
 import com.derechagav.stories.Narrator
 import com.derechagav.stories.Playback
 import com.derechagav.stories.Story
+import com.derechagav.stories.recordedStory
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -24,7 +25,7 @@ import org.robolectric.annotation.Config
 @Config(sdk = [34])
 class StorySessionTest {
 
-    private val dizengoff = Story(entry = "דיזנגוף, מאיר", person = "Meir Dizengoff", text = "The first mayor of Tel Aviv, ".repeat(20))
+    private val dizengoff = recordedStory(entry = "דיזנגוף, מאיר", person = "Meir Dizengoff", text = "The first mayor of Tel Aviv, ".repeat(20))
 
     private var stopped = false
     private var onProgress: (Int) -> Unit = {}

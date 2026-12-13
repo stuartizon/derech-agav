@@ -8,9 +8,9 @@ import org.junit.Test
 
 class PlaybackTest {
 
-    private val dizengoff = Story(entry = "דיזנגוף, מאיר", person = "Meir Dizengoff", text = "The first mayor of Tel Aviv.")
-    private val lassalle = Story(entry = "לסל, פרדיננד", person = "Ferdinand Lassalle", text = "A German socialist.")
-    private val benYehuda = Story(entry = "בן יהודה אליעזר", person = "Eliezer Ben-Yehuda", text = "He revived Hebrew.")
+    private val dizengoff = recordedStory(entry = "דיזנגוף, מאיר", person = "Meir Dizengoff", text = "The first mayor of Tel Aviv.")
+    private val lassalle = recordedStory(entry = "לסל, פרדיננד", person = "Ferdinand Lassalle", text = "A German socialist.")
+    private val benYehuda = recordedStory(entry = "בן יהודה אליעזר", person = "Eliezer Ben-Yehuda", text = "He revived Hebrew.")
 
     private val narrator = FakeNarrator()
     private val playback = Playback(narrator)
@@ -191,7 +191,7 @@ class PlaybackTest {
     }
 
     // Sixty six-letter words: word n starts at 7 × (n - 1), and 10 seconds is about 150 characters.
-    private val longStory = Story(
+    private val longStory = recordedStory(
         entry = "בוגרשוב",
         person = "Zvi Bograshov",
         text = (1..60).joinToString(" ") { "word%02d".format(it) },

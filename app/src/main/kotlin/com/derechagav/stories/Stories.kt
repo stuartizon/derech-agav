@@ -12,20 +12,14 @@ import java.io.File
 /**
  * The story of the person a street is named after: the street guide's [entry], keyed by its
  * Hebrew name, with its English translation, the [person]'s name and the [text], and its
- * [recording], once it has one.
+ * [recording].
  */
-data class Story(val entry: String, val person: String, val text: String, val recording: Recording? = null) {
-    /**
-     * About how many characters of the text are said a second: the recording's own rate, or text
-     * to speech's at normal speed, which doesn't say how long it will take.
-     */
-    val charactersPerSecond: Float get() = recording?.let { text.length / it.seconds } ?: CHARACTERS_PER_SECOND
+data class Story(val entry: String, val person: String, val text: String, val recording: Recording) {
+    /** About how many characters of the text are said a second in the recording. */
+    val charactersPerSecond: Float get() = text.length / recording.seconds
 }
 
-/**
- * A story's recording: the [uri] of its file, downloaded to the phone, and how long it is. A
- * recording that hasn't downloaded yet doesn't play, so the story is read with text to speech.
- */
+/** A story's recording: the [uri] of its file, downloaded to the phone, and how long it is. */
 data class Recording(val uri: String, val seconds: Float)
 
 /** The stories, by the Hebrew name of their street guide entry. */
@@ -37,22 +31,25 @@ class Stories(private val byEntry: Map<String, Story>) {
     companion object {
         /**
          * Reads the stories from the [guide]'s English translation
-         * (pipeline/processed/street-guide.en.json), with their [recordings], if any
-         * (pipeline/processed/recordings.json), downloaded to [recordingsDir].
+         * (pipeline/processed/street-guide.en.json) that have a recording
+         * (pipeline/processed/recordings.json) downloaded to [recordingsDir]. A story whose
+         * recording isn't on the phone yet is left out, so its street waits until it is.
          */
-        fun fromJson(guide: String, recordings: String? = null, recordingsDir: File? = null): Stories {
-            val recorded = recordings?.let { JSONObject(it).getJSONObject("recordings") }
+        fun fromJson(guide: String, recordings: String, recordingsDir: File): Stories {
+            val recorded = JSONObject(recordings).getJSONObject("recordings")
             val entries = JSONObject(guide).getJSONArray("entries")
-            val byEntry = (0 until entries.length()).map(entries::getJSONObject).associate { entry ->
+            val byEntry = (0 until entries.length()).map(entries::getJSONObject).mapNotNull { entry ->
                 val name = entry.getString("he_name")
-                val recording = recordingsDir?.let { dir ->
-                    recorded?.optJSONObject(name)?.let {
-                        val file = File(dir, "${it.getString("sha256")}.mp3")
-                        Recording(uri = Uri.fromFile(file).toString(), seconds = it.getDouble("seconds").toFloat())
-                    }
-                }
-                name to Story(entry = name, person = entry.getString("name"), text = openedText(entry), recording = recording)
-            }
+                val recording = recorded.optJSONObject(name) ?: return@mapNotNull null
+                val file = File(recordingsDir, "${recording.getString("sha256")}.mp3")
+                if (!file.exists()) return@mapNotNull null
+                name to Story(
+                    entry = name,
+                    person = entry.getString("name"),
+                    text = openedText(entry),
+                    recording = Recording(uri = Uri.fromFile(file).toString(), seconds = recording.getDouble("seconds").toFloat()),
+                )
+            }.toMap()
             return Stories(byEntry)
         }
     }

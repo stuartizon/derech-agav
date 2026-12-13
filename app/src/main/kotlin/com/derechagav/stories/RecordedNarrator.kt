@@ -17,35 +17,25 @@ interface AudioPlayer {
 }
 
 /**
- * Tells a story by playing its recording through the [player], if it has one, or else reads it
- * with the [fallback], the phone's text to speech. A recording that can't play, as with no
- * connection, is read on with text to speech from where it got to.
+ * Tells a story by playing its recording through the [player]. A recording that can't play ends
+ * the story, so the walk carries on to the next one.
  *
- * Places in a story are characters of its text, as text to speech goes by, so a place in the
- * recording is as far through it as the character is through the text.
+ * Places in a story are characters of its text, so a place in the recording is as far through it
+ * as the character is through the text.
  */
-class RecordedNarrator(private val player: AudioPlayer, private val fallback: Narrator) : Narrator {
+class RecordedNarrator(private val player: AudioPlayer) : Narrator {
 
     override fun speak(story: Story, from: Int, onProgress: (Int) -> Unit, onDone: () -> Unit) {
-        player.stop()
-        fallback.stop()
-        val recording = story.recording ?: return fallback.speak(story, from, onProgress, onDone)
+        val recording = story.recording
         val millisPerCharacter = recording.seconds * 1000 / story.text.length
-        var reached = from
         player.play(
             uri = recording.uri,
             fromMillis = (from * millisPerCharacter).roundToLong(),
-            onPosition = { millis ->
-                reached = (millis / millisPerCharacter).toInt().coerceIn(0, story.text.length)
-                onProgress(reached)
-            },
+            onPosition = { millis -> onProgress((millis / millisPerCharacter).toInt().coerceIn(0, story.text.length)) },
             onEnd = onDone,
-            onError = { fallback.speak(story, reached, onProgress, onDone) },
+            onError = onDone,
         )
     }
 
-    override fun stop() {
-        player.stop()
-        fallback.stop()
-    }
+    override fun stop() = player.stop()
 }

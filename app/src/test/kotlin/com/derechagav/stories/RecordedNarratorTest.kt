@@ -9,11 +9,9 @@ class RecordedNarratorTest {
     /** 419 characters, recorded in 30 seconds. */
     private val text = (1..60).joinToString(" ") { "word%02d".format(it) }
     private val recorded = Story("בוגרשוב", "Zvi Bograshov", text, Recording("file:///data/recordings/b.mp3", 30f))
-    private val unrecorded = recorded.copy(recording = null)
 
     private val player = FakePlayer()
-    private val fallback = FakeNarrator()
-    private val narrator = RecordedNarrator(player, fallback)
+    private val narrator = RecordedNarrator(player)
 
     private val progress = mutableListOf<Int>()
     private var done = false
@@ -26,15 +24,6 @@ class RecordedNarratorTest {
         speak(recorded)
 
         assertEquals(listOf("file:///data/recordings/b.mp3" to 0L), player.played)
-        assertTrue(fallback.spoken.isEmpty())
-    }
-
-    @Test
-    fun `reads a story with no recording with text to speech`() {
-        speak(unrecorded, from = 8)
-
-        assertEquals(listOf(unrecorded to 8), fallback.spoken)
-        assertTrue(player.played.isEmpty())
     }
 
     @Test
@@ -70,18 +59,16 @@ class RecordedNarratorTest {
 
         player.fail()
 
-        assertTrue(fallback.spoken.isEmpty())
         assertTrue(done)
     }
 
     @Test
-    fun `stopping stops the recording and the text to speech`() {
+    fun `stopping stops the recording`() {
         speak(recorded)
 
         narrator.stop()
 
         assertTrue(player.stopped)
-        assertTrue(fallback.stopped)
     }
 
     private class FakePlayer : AudioPlayer {
@@ -107,22 +94,5 @@ class RecordedNarratorTest {
         fun end() = onEnd()
 
         fun fail() = onError()
-    }
-
-    private class FakeNarrator : Narrator {
-        val spoken = mutableListOf<Pair<Story, Int>>()
-        var stopped = false
-        private var onDone: () -> Unit = {}
-
-        override fun speak(story: Story, from: Int, onProgress: (Int) -> Unit, onDone: () -> Unit) {
-            spoken += story to from
-            this.onDone = onDone
-        }
-
-        override fun stop() {
-            stopped = true
-        }
-
-        fun finish() = onDone()
     }
 }

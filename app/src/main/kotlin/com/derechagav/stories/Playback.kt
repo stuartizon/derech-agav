@@ -32,18 +32,12 @@ data class NowPlaying(
     val finished: Boolean = false,
     val streetName: String = street,
 ) {
-    /**
-     * How long the story takes: its recording's length, or, for text to speech, which doesn't say
-     * how long it will take, about how long it takes at normal speed, from the length of the text.
-     */
+    /** How long the story takes: its recording's length. */
     val durationSeconds: Int get() = (story.text.length / story.charactersPerSecond).roundToInt()
 
     /** About how far into the story it is, in seconds. */
     val elapsedSeconds: Int get() = ((progress * story.text.length).roundToInt() / story.charactersPerSecond).toInt()
 }
-
-/** About how many characters text to speech reads a second at normal speed. */
-const val CHARACTERS_PER_SECOND = 15f
 
 /** How far back and forward 10 seconds go. */
 private const val SKIP_SECONDS = 10
@@ -143,8 +137,8 @@ class Playback(private val narrator: Narrator) {
 
     /**
      * Moves to the start of the word at the offset [target] gives for where the story's got to.
-     * Text to speech can only start at a character, not a time, so skips go by about as many
-     * characters as are said in that time, and start at a word so it doesn't read half of one.
+     * Places in a story are characters of its text, so skips go by about as many characters as
+     * are said in that time, and start at a word so it doesn't say half of one.
      * Playing, it reads on from there; paused, or finished, it waits there.
      */
     private fun skipTo(target: (Int) -> Int) {
