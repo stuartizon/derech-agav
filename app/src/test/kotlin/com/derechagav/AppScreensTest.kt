@@ -115,8 +115,8 @@ class AppScreensTest {
     private val spoken = mutableListOf<String>()
 
     private val standInNarrator = object : Narrator {
-        override fun speak(story: Story, from: Int, onProgress: (Int) -> Unit, onDone: () -> Unit) {
-            spoken += story.text.substring(from)
+        override fun speak(story: Story, fromMillis: Long, onPosition: (Long) -> Unit, onDone: () -> Unit) {
+            spoken += story.text
         }
 
         override fun stop() {}

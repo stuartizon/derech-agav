@@ -5,11 +5,11 @@ import java.io.File
 import java.nio.file.Files
 
 /**
- * A story for tests, with a stand-in recording read at 15 characters a second, a normal speaking
- * pace.
+ * A story for tests, with a stand-in recording [seconds] long, by default as long as reading
+ * the text at 15 characters a second, a normal speaking pace.
  */
-fun recordedStory(entry: String, person: String, text: String) =
-    Story(entry, person, text, Recording("file:///recordings/$entry.mp3", seconds = text.length / 15f))
+fun recordedStory(entry: String, person: String, text: String, seconds: Float = text.length / 15f) =
+    Story(entry, person, text, Recording("file:///recordings/$entry.mp3", seconds))
 
 /**
  * The stories in a stand-in [guide], each with a stand-in recording, downloaded, read at 15
