@@ -8,19 +8,20 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import org.json.JSONObject
 import java.io.File
+import kotlin.math.roundToLong
 
 /**
  * The story of the person a street is named after: the street guide's [entry], keyed by its
  * Hebrew name, with its English translation, the [person]'s name and the [text], and its
  * [recording].
  */
-data class Story(val entry: String, val person: String, val text: String, val recording: Recording) {
-    /** About how many characters of the text are said a second in the recording. */
-    val charactersPerSecond: Float get() = text.length / recording.seconds
-}
+data class Story(val entry: String, val person: String, val text: String, val recording: Recording)
 
 /** A story's recording: the [uri] of its file, downloaded to the phone, and how long it is. */
-data class Recording(val uri: String, val seconds: Float)
+data class Recording(val uri: String, val seconds: Float) {
+    /** How long it is, in milliseconds. */
+    val millis: Long get() = (seconds * 1000).roundToLong()
+}
 
 /** The stories, by the Hebrew name of their street guide entry. */
 class Stories(private val byEntry: Map<String, Story>) {

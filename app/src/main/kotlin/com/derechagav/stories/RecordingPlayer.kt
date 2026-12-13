@@ -11,11 +11,12 @@ import androidx.media3.common.Player
 import androidx.media3.exoplayer.ExoPlayer
 
 /**
- * Plays the stories' recordings, which come with the app, with Media3's ExoPlayer. The app keeps
- * one for as long as its process runs, made on first use, so stories carry on during a walk with
- * the screen off.
+ * Plays the stories' recordings, downloaded to the phone, with Media3's ExoPlayer. A recording
+ * that can't play ends the story, so the walk carries on to the next one. The app keeps one for
+ * as long as its process runs, made on first use, so stories carry on during a walk with the
+ * screen off.
  */
-class RecordingPlayer(context: Context) : AudioPlayer {
+class RecordingPlayer(context: Context) : Narrator {
 
     private val context = context.applicationContext
     private val main = Handler(Looper.getMainLooper())
@@ -23,8 +24,7 @@ class RecordingPlayer(context: Context) : AudioPlayer {
     // Each play() starts a new generation, so callbacks for what played before are dropped.
     private var generation = 0
     private var onPosition: (Long) -> Unit = {}
-    private var onEnd: () -> Unit = {}
-    private var onError: () -> Unit = {}
+    private var onDone: () -> Unit = {}
 
     private val player: ExoPlayer by lazy {
         val speech = AudioAttributes.Builder()
@@ -43,10 +43,10 @@ class RecordingPlayer(context: Context) : AudioPlayer {
 
     private val listener = object : Player.Listener {
         override fun onPlaybackStateChanged(state: Int) {
-            if (state == Player.STATE_ENDED) finish(onEnd)
+            if (state == Player.STATE_ENDED) finish()
         }
 
-        override fun onPlayerError(error: PlaybackException) = finish(onError)
+        override fun onPlayerError(error: PlaybackException) = finish()
     }
 
     private val tick = object : Runnable {
@@ -56,12 +56,11 @@ class RecordingPlayer(context: Context) : AudioPlayer {
         }
     }
 
-    override fun play(uri: String, fromMillis: Long, onPosition: (Long) -> Unit, onEnd: () -> Unit, onError: () -> Unit) {
+    override fun speak(story: Story, fromMillis: Long, onPosition: (Long) -> Unit, onDone: () -> Unit) {
         generation++
         this.onPosition = onPosition
-        this.onEnd = onEnd
-        this.onError = onError
-        player.setMediaItem(MediaItem.fromUri(uri), fromMillis)
+        this.onDone = onDone
+        player.setMediaItem(MediaItem.fromUri(story.recording.uri), fromMillis)
         player.prepare()
         player.play()
         main.removeCallbacks(tick)
@@ -74,11 +73,11 @@ class RecordingPlayer(context: Context) : AudioPlayer {
         player.stop()
     }
 
-    /** Stops ticking and calls [then], once, if nothing else has played since. */
-    private fun finish(then: () -> Unit) {
+    /** Stops ticking and says it's done, once, if nothing else has played since. */
+    private fun finish() {
         val playing = generation
         main.removeCallbacks(tick)
-        main.post { if (playing == generation) then() }
+        main.post { if (playing == generation) onDone() }
     }
 
     private companion object {

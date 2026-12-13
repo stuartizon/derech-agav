@@ -5,17 +5,17 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import kotlin.math.roundToInt
 
-/** Tells stories aloud. */
+/** Tells stories aloud by playing their recordings. */
 interface Narrator {
     /**
-     * Stops anything it's saying and tells the [story] aloud from the character at [from] in its
-     * text. It calls [onProgress] with the offset in the text it has reached, as it goes, and
-     * [onDone] when it reaches the end, but neither once it's been stopped or asked to say
+     * Stops anything it's playing and plays the [story]'s recording from [fromMillis]. It calls
+     * [onPosition] with how far in it is, in milliseconds, as it goes, and [onDone] when it
+     * reaches the end or can't play, but neither once it's been stopped or asked to play
      * something else.
      */
-    fun speak(story: Story, from: Int, onProgress: (Int) -> Unit, onDone: () -> Unit)
+    fun speak(story: Story, fromMillis: Long, onPosition: (Long) -> Unit, onDone: () -> Unit)
 
-    /** Stops reading. */
+    /** Stops playing. */
     fun stop()
 }
 
@@ -32,15 +32,15 @@ data class NowPlaying(
     val finished: Boolean = false,
     val streetName: String = street,
 ) {
-    /** How long the story takes: its recording's length. */
-    val durationSeconds: Int get() = (story.text.length / story.charactersPerSecond).roundToInt()
+    /** How long the story's recording is, in seconds. */
+    val durationSeconds: Int get() = story.recording.seconds.roundToInt()
 
-    /** About how far into the story it is, in seconds. */
-    val elapsedSeconds: Int get() = ((progress * story.text.length).roundToInt() / story.charactersPerSecond).toInt()
+    /** How far into the story's recording it is, in whole seconds. */
+    val elapsedSeconds: Int get() = (progress * story.recording.seconds).toInt()
 }
 
-/** How far back and forward 10 seconds go. */
-private const val SKIP_SECONDS = 10
+/** How far back and forward 10 seconds go, in milliseconds. */
+private const val SKIP_MILLIS = 10_000L
 
 /**
  * Plays the story of each street you walk onto during a walk, through a [narrator].
@@ -73,7 +73,8 @@ class Playback(private val narrator: Narrator) {
 
     private val played = mutableSetOf<String>()
     private var next: NowPlaying? = null
-    private var position = 0
+    /** How far into the story's recording it is, in milliseconds. */
+    private var position = 0L
 
     /**
      * Tells the player you're on the street named [street], with the Hebrew name [streetName],
@@ -106,7 +107,7 @@ class Playback(private val narrator: Narrator) {
             current.finished -> start(current.story, current.street, current.streetName)
             else -> {
                 nowPlaying = current.copy(playing = true)
-                speak(current.story, from = position)
+                speak(current.story, fromMillis = position)
             }
         }
     }
@@ -127,32 +128,27 @@ class Playback(private val narrator: Narrator) {
         position = 0
     }
 
-    /** Goes back about 10 seconds, to the start of a word. */
-    fun skipBack() = skipTo { it - skipCharacters() }
+    /** Goes back 10 seconds, or to the start. */
+    fun skipBack() = skipTo(position - SKIP_MILLIS)
 
-    /** Goes forward about 10 seconds, to the start of a word, or finishes the story. */
-    fun skipForward() = skipTo { it + skipCharacters() }
-
-    private fun skipCharacters(): Int = (SKIP_SECONDS * (nowPlaying?.story?.charactersPerSecond ?: 0f)).toInt()
+    /** Goes forward 10 seconds, or finishes the story. */
+    fun skipForward() = skipTo(position + SKIP_MILLIS)
 
     /**
-     * Moves to the start of the word at the offset [target] gives for where the story's got to.
-     * Places in a story are characters of its text, so skips go by about as many characters as
-     * are said in that time, and start at a word so it doesn't say half of one.
-     * Playing, it reads on from there; paused, or finished, it waits there.
+     * Moves to [millis] into the story's recording. Playing, it plays on from there; paused, or
+     * finished, it waits there.
      */
-    private fun skipTo(target: (Int) -> Int) {
+    private fun skipTo(millis: Long) {
         val current = nowPlaying ?: return
-        val text = current.story.text
-        val offset = target(position)
-        if (offset >= text.length) {
+        val length = current.story.recording.millis
+        if (millis >= length) {
             narrator.stop()
             onDone()
             return
         }
-        position = wordStart(text, offset.coerceAtLeast(0))
-        nowPlaying = current.copy(progress = position.toFloat() / text.length, finished = false)
-        if (current.playing) speak(current.story, from = position)
+        position = millis.coerceAtLeast(0)
+        nowPlaying = current.copy(progress = position.toFloat() / length, finished = false)
+        if (current.playing) speak(current.story, fromMillis = position)
     }
 
     private fun start(story: Story, street: String, streetName: String) {
@@ -161,16 +157,16 @@ class Playback(private val narrator: Narrator) {
         onStart(streetName)
         position = 0
         nowPlaying = NowPlaying(story, street, playing = true, progress = 0f, streetName = streetName)
-        speak(story, from = 0)
+        speak(story, fromMillis = 0)
     }
 
-    private fun speak(story: Story, from: Int) {
+    private fun speak(story: Story, fromMillis: Long) {
         narrator.speak(
             story = story,
-            from = from,
-            onProgress = { offset ->
-                position = offset
-                nowPlaying = nowPlaying?.copy(progress = offset.toFloat() / story.text.length)
+            fromMillis = fromMillis,
+            onPosition = { millis ->
+                position = millis
+                nowPlaying = nowPlaying?.copy(progress = millis.toFloat() / story.recording.millis)
             },
             onDone = ::onDone,
         )
@@ -182,15 +178,8 @@ class Playback(private val narrator: Narrator) {
         if (following != null && following.story.entry !in played) {
             start(following.story, following.street, following.streetName)
         } else {
-            position = nowPlaying?.story?.text?.length ?: 0
+            position = nowPlaying?.story?.recording?.millis ?: 0
             nowPlaying = nowPlaying?.copy(playing = false, progress = 1f, finished = true)
         }
     }
-}
-
-/** The start of the word in [text] that the character at [offset] is in. */
-private fun wordStart(text: String, offset: Int): Int {
-    var start = offset
-    while (start > 0 && !text[start - 1].isWhitespace()) start--
-    return start
 }

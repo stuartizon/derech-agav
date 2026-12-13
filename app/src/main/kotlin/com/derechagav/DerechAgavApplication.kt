@@ -2,7 +2,6 @@ package com.derechagav
 
 import android.app.Application
 import com.derechagav.stories.Playback
-import com.derechagav.stories.RecordedNarrator
 import com.derechagav.stories.RecordingPlayer
 import com.derechagav.stories.StoryDownloads
 import com.derechagav.stories.WorkStoryDownloads
@@ -32,7 +31,7 @@ class DerechAgavApplication : Application() {
      */
     var walk: Walk
         get() = currentWalk ?: Walk(
-            playback = Playback(RecordedNarrator(RecordingPlayer(this))),
+            playback = Playback(RecordingPlayer(this)),
             loadStreets = { loadStreetShapes(this) },
             loadStories = { loadStories(this) },
             walked = WalkedStreets(dataStoreFile("walked-streets.json"), scope),
