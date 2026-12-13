@@ -158,6 +158,15 @@ class WalkServiceTest {
     }
 
     @Test
+    fun `the walk notification is tinted the app's pink`() {
+        startWalk()
+        assertEquals(0xFFE0408A.toInt(), shadowOf(service.get()).lastForegroundNotification.color)
+
+        walkAlong(alongNordau)
+        assertEquals(0xFFE0408A.toInt(), notification().color)
+    }
+
+    @Test
     fun `once a story plays, the notification is a media notification with the street and controls`() {
         startWalk()
 
