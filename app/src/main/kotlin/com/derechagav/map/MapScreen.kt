@@ -42,7 +42,7 @@ import androidx.compose.ui.unit.dp
 import com.derechagav.R
 import com.derechagav.location.LocationPermission
 import com.derechagav.stories.FullPlayer
-import com.derechagav.stories.MiniPlayer
+import com.derechagav.stories.MiniPlayerPager
 import com.derechagav.stories.NowPlaying
 import com.derechagav.stories.PlayerControls
 import com.derechagav.stories.StoryDownloadStatus
@@ -68,7 +68,8 @@ import kotlinx.coroutines.flow.first
  * [onMyTelAviv]. While there's a
  * story [nowPlaying], a mini player floats near the bottom of the map. Tapping it slides the full player up over
  * everything, and swiping that down, its arrow or Back slides it away again, following the
- * finger while it's dragged. The [visited] streets, by Hebrew name, are drawn in pink.
+ * finger while it's dragged. Swiping the mini player moves through the walk's stories. The
+ * [visited] streets, by Hebrew name, are drawn in pink.
  *
  * Until every story has downloaded, a card at the bottom says how the [storyDownload] is getting
  * on, in place of Start a walk, whether or not location is allowed. Then, once [location] is
@@ -187,11 +188,12 @@ fun MapScreen(
             }
             // Hidden once the full player covers it, so there's only one of each button.
             if (nowPlaying != null && sheet.fraction < 1f && !openingForWalk) {
-                MiniPlayer(
+                MiniPlayerPager(
                     nowPlaying = nowPlaying,
+                    onNext = controls.onNext,
+                    onPrevious = controls.onPrevious,
                     onPlayPause = controls.onPlayPause,
                     onOpen = sheet::open,
-                    modifier = Modifier.padding(start = 10.dp, end = 10.dp, bottom = 18.dp),
                 )
             }
         }

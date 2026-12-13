@@ -9,7 +9,10 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import com.derechagav.R
 
-/** Previous, play/pause, and Next, greyed out on the walk's newest story. */
+/**
+ * Previous, which plays the story again from its start instead more than 3 seconds in or on the
+ * walk's first story, play/pause, and Next, greyed out on the walk's newest story.
+ */
 @Composable
 fun PlaybackControls(nowPlaying: NowPlaying, controls: PlayerControls, modifier: Modifier = Modifier) {
     Row(
@@ -17,7 +20,18 @@ fun PlaybackControls(nowPlaying: NowPlaying, controls: PlayerControls, modifier:
         horizontalArrangement = Arrangement.spacedBy(32.dp, Alignment.CenterHorizontally),
         modifier = modifier.fillMaxWidth(),
     ) {
-        TrackButton(R.drawable.ic_skip_previous, R.string.player_previous, controls.onPrevious)
+        TrackButton(
+            R.drawable.ic_skip_previous,
+            R.string.player_previous,
+            onClick = {
+                if (nowPlaying.previousRestarts) {
+                    controls.onSeek(0f)
+                    if (!nowPlaying.playing) controls.onPlayPause()
+                } else {
+                    controls.onPrevious()
+                }
+            },
+        )
         BigPlayPauseButton(nowPlaying, controls.onPlayPause)
         TrackButton(R.drawable.ic_skip_next, R.string.player_next, controls.onNext, enabled = nowPlaying.hasNext)
     }
