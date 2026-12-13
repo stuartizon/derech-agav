@@ -20,6 +20,7 @@ import androidx.compose.ui.semantics.progressBarRangeInfo
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.setProgress
 import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.IntOffset
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
@@ -115,7 +116,7 @@ fun StoryProgress(nowPlaying: NowPlaying, onSeek: (progress: Float) -> Unit, mod
                 Modifier
                     // Held, the dot is bigger than the bar's height, so it spills over it rather
                     // than pushing the times down.
-                    .offset(x = (maxWidth - 14.dp) * progress + (14.dp - dot) / 2)
+                    .offset { IntOffset(((maxWidth - 14.dp) * progress + (14.dp - dot) / 2).roundToPx(), 0) }
                     .requiredSize(dot)
                     .background(Bougainvillea, CircleShape)
                     .border(2.dp, Color.White, CircleShape),
