@@ -135,6 +135,15 @@ class Playback(private val narrator: Narrator) {
     fun skipForward() = skipTo(position + SKIP_MILLIS)
 
     /**
+     * Moves to [progress], from 0 to 1, through the story, or finishes it at 1. Playing, it plays
+     * on from there; paused, or finished, it waits there.
+     */
+    fun seekTo(progress: Float) {
+        val length = nowPlaying?.story?.recording?.millis ?: return
+        skipTo((progress.coerceIn(0f, 1f) * length).toLong())
+    }
+
+    /**
      * Moves to [millis] into the story's recording. Playing, it plays on from there; paused, or
      * finished, it waits there.
      */

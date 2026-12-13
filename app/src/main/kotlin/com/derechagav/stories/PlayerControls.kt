@@ -7,4 +7,5 @@ class PlayerControls(
     val onPlayPause: () -> Unit = {},
     val onSkipBack: () -> Unit = {},
     val onSkipForward: () -> Unit = {},
+    val onSeek: (progress: Float) -> Unit = {},
 )

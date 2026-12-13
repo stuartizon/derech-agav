@@ -79,6 +79,7 @@ fun AppScreens(
                         onPlayPause = playback::playPause,
                         onSkipBack = playback::skipBack,
                         onSkipForward = playback::skipForward,
+                        onSeek = playback::seekTo,
                     )
                 },
                 walk = rememberWalkProgress(theWalk),

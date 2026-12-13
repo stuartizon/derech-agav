@@ -53,7 +53,7 @@ fun StoryDetails(nowPlaying: NowPlaying, controls: PlayerControls) {
         color = InkMuted,
         modifier = Modifier.padding(start = 28.dp, top = 3.dp, end = 28.dp),
     )
-    StoryProgress(nowPlaying, Modifier.padding(start = 28.dp, top = 14.dp, end = 28.dp))
+    StoryProgress(nowPlaying, controls.onSeek, Modifier.padding(start = 28.dp, top = 14.dp, end = 28.dp))
     PlaybackControls(nowPlaying, controls, Modifier.padding(start = 22.dp, top = 2.dp, end = 22.dp))
     StoryText(
         text = nowPlaying.story.text,
