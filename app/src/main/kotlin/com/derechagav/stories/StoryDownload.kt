@@ -42,23 +42,34 @@ class StoryDownload(private val dir: File, private val fetch: (url: String) -> I
      * Downloads the [files] it doesn't have yet, calling [onProgress] with the percentage it has
      * after each. It throws an [IOException] if one can't download, as when the connection drops,
      * or comes with the wrong hash, keeping those it has, so the next try carries on from there.
+     *
+     * It stops as soon as [isStopped] says so, without finishing, because Android stops a long
+     * background download and starts it again later, and a stopped one that carried on would run
+     * beside the new one.
      */
-    fun download(files: List<RecordingFile>, onProgress: (percent: Int) -> Unit = {}) {
+    fun download(
+        files: List<RecordingFile>,
+        isStopped: () -> Boolean = { false },
+        onProgress: (percent: Int) -> Unit = {},
+    ) {
         dir.mkdirs()
         val missing = files.filterNot { fileFor(it.sha256).exists() }
         var done = files.size - missing.size
         val percent = { if (files.isEmpty()) 100 else done * 100 / files.size }
         onProgress(percent())
         for (file in missing) {
-            downloadOne(file)
+            if (isStopped() || !downloadOne(file, isStopped)) return
             done++
             onProgress(percent())
         }
         completeMarker.createNewFile()
     }
 
-    /** Downloads to a .part file first, so a failed download never leaves a file behind. */
-    private fun downloadOne(file: RecordingFile) {
+    /**
+     * Downloads to a .part file first, so a failed or stopped download never leaves a file behind.
+     * Says whether it finished, rather than being stopped.
+     */
+    private fun downloadOne(file: RecordingFile, isStopped: () -> Boolean): Boolean {
         val part = File(dir, "${file.sha256}.part")
         val digest = MessageDigest.getInstance("SHA-256")
         try {
@@ -66,6 +77,7 @@ class StoryDownload(private val dir: File, private val fetch: (url: String) -> I
                 part.outputStream().use { output ->
                     val buffer = ByteArray(64 * 1024)
                     while (true) {
+                        if (isStopped()) return false
                         val read = input.read(buffer)
                         if (read < 0) break
                         digest.update(buffer, 0, read)
@@ -76,6 +88,7 @@ class StoryDownload(private val dir: File, private val fetch: (url: String) -> I
             val actual = digest.digest().joinToString("") { "%02x".format(it) }
             if (actual != file.sha256) throw IOException("${file.url} has SHA-256 $actual, not ${file.sha256}")
             if (!part.renameTo(fileFor(file.sha256))) throw IOException("Couldn't keep ${file.url}")
+            return true
         } finally {
             part.delete()
         }
