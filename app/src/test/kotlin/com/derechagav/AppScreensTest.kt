@@ -14,6 +14,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.test.assertCountEquals
+import androidx.compose.ui.test.click
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
 import androidx.compose.ui.test.onAllNodesWithContentDescription
@@ -111,12 +112,19 @@ class AppScreensTest {
         """{"entries": [{"he_name": "דיזנגוף, מאיר", "name": "Meir Dizengoff", "text": "The first mayor."}]}""",
     )
 
+    /** How long Dizengoff's fake recording is: its text, read at 15 characters a second. */
+    private val dizengoffRecordingMillis = "The first mayor.".length * 1000 / 15.0
+
     /** What a fake narrator was asked to play. */
     private val spoken = mutableListOf<String>()
+
+    /** Where in its recording, in milliseconds, the fake narrator was asked to play each from. */
+    private val playedFrom = mutableListOf<Long>()
 
     private val standInNarrator = object : Narrator {
         override fun speak(story: Story, fromMillis: Long, onPosition: (Long) -> Unit, onDone: () -> Unit) {
             spoken += story.text
+            playedFrom += fromMillis
         }
 
         override fun stop() {}
@@ -478,6 +486,71 @@ class AppScreensTest {
         composeRule.onNodeWithContentDescription("Forward 10 seconds").performScrollTo().performClick()
 
         composeRule.onNodeWithContentDescription("Play again").assertIsDisplayed()
+    }
+
+    @Test
+    fun `dragging along the progress bar moves the story only once you let go`() {
+        openFullPlayer()
+        // Scrolled only as far as the bar, End walk would cover it, so scroll on to the text.
+        composeRule.onNodeWithText("The first mayor.").performScrollTo()
+        val bar = composeRule.onNodeWithTag("story progress")
+
+        bar.performTouchInput {
+            down(centerLeft)
+            moveTo(center)
+            moveTo(center + Offset(width / 4f, 0f))
+        }
+        composeRule.waitForIdle()
+
+        assertEquals("still playing from where it was", listOf(0L), playedFrom)
+
+        bar.performTouchInput { up() }
+        composeRule.waitForIdle()
+
+        val length = dizengoffRecordingMillis
+        assertEquals(2, playedFrom.size)
+        assertEquals(0.75, playedFrom.last().toDouble() / length, 0.05)
+    }
+
+    @Test
+    fun `once dragging along the progress bar, moving up or down neither scrolls nor minimizes`() {
+        openFullPlayer()
+        composeRule.onNodeWithText("The first mayor.").performScrollTo()
+        val bar = composeRule.onNodeWithTag("story progress")
+        val barTop = bar.getBoundsInRoot().top
+
+        bar.performTouchInput {
+            down(centerLeft)
+            moveTo(center)
+            moveBy(Offset(0f, 400f))
+            moveBy(Offset(0f, 400f))
+        }
+        composeRule.waitForIdle()
+
+        assertEquals(barTop, bar.getBoundsInRoot().top)
+
+        bar.performTouchInput {
+            moveBy(Offset(0f, -800f))
+            moveBy(Offset(0f, -800f))
+            up()
+        }
+        composeRule.waitForIdle()
+
+        assertEquals(barTop, bar.getBoundsInRoot().top)
+        assertEquals(2, playedFrom.size)
+    }
+
+    @Test
+    fun `tapping the progress bar moves the story there`() {
+        openFullPlayer()
+        composeRule.onNodeWithText("The first mayor.").performScrollTo()
+
+        composeRule.onNodeWithTag("story progress").performTouchInput { click(center) }
+        composeRule.waitForIdle()
+
+        val length = dizengoffRecordingMillis
+        assertEquals(2, playedFrom.size)
+        assertEquals(0.5, playedFrom.last().toDouble() / length, 0.05)
     }
 
     @Test

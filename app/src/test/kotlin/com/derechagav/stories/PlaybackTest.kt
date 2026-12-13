@@ -265,6 +265,32 @@ class PlaybackTest {
     }
 
     @Test
+    fun `moving to a place in the story plays on from there`() {
+        playback.onStreet(longStory, "Bograshov")
+        narrator.reach(4_000)
+
+        playback.seekTo(0.75f)
+
+        assertEquals(longStory.text to 22_500L, narrator.spoken.last())
+        assertEquals(0.75f, playback.nowPlaying!!.progress)
+        assertTrue(playback.nowPlaying!!.playing)
+    }
+
+    @Test
+    fun `moving to a place in a finished story leaves it paused there`() {
+        playback.onStreet(longStory, "Bograshov")
+        narrator.finish()
+        val spokenBefore = narrator.spoken.size
+
+        playback.seekTo(0.5f)
+
+        assertEquals(spokenBefore, narrator.spoken.size)
+        assertFalse(playback.nowPlaying!!.finished)
+        assertFalse(playback.nowPlaying!!.playing)
+        assertEquals(0.5f, playback.nowPlaying!!.progress)
+    }
+
+    @Test
     fun `back 10 seconds on a finished story leaves it paused near the end`() {
         playback.onStreet(longStory, "Bograshov")
         narrator.finish()
