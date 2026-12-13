@@ -538,17 +538,11 @@
       "recorded_at": "2026-12-13T08:22:28Z"
     },
     "אלוני ניסים": {
-      "url": "https://pub-5e092e9cf4bc41f39b4debb908ef6ee7.r2.dev/app/audio/1728292ac93d8860b90e75bbc8cd51d667e0f4e0ecc86b638f4625bc55247f63.mp3",
-      "sha256": "1728292ac93d8860b90e75bbc8cd51d667e0f4e0ecc86b638f4625bc55247f63",
-      "seconds": 50.08,
+      "url": "https://pub-5e092e9cf4bc41f39b4debb908ef6ee7.r2.dev/app/audio/71408de8eba31a9ae055687338a5dd7c75a071e41152ca5e8b0085bc7e825305.mp3",
+      "sha256": "71408de8eba31a9ae055687338a5dd7c75a071e41152ca5e8b0085bc7e825305",
+      "seconds": 47.98,
       "recording_hash": "08a1a8153a9dcab981d4198627c225ce6d2631e84668a64608d96f41fe5bf3d7",
-      "recorded_at": "2026-12-13T09:56:44Z",
-      "problems": [
-        {
-          "written": "HaHaskala",
-          "heard": "Haskala"
-        }
-      ]
+      "recorded_at": "2026-12-13T10:23:51Z"
     },
     "אלוף": {
       "url": "https://pub-5e092e9cf4bc41f39b4debb908ef6ee7.r2.dev/app/audio/d7ddcb73241741acc5b1dd623b184b662b78155811a5a270ba7c8b91f2cd09fb.mp3",
@@ -3061,17 +3055,11 @@
       "recorded_at": "2026-12-13T08:20:24Z"
     },
     "הגימנסיה העברית הרצליה": {
-      "url": "https://pub-5e092e9cf4bc41f39b4debb908ef6ee7.r2.dev/app/audio/ae21cb54acc03b0666b8fb47fc3e2a40c4c4b36c4f201b118cce7397c758a03a.mp3",
-      "sha256": "ae21cb54acc03b0666b8fb47fc3e2a40c4c4b36c4f201b118cce7397c758a03a",
-      "seconds": 47.72,
-      "recording_hash": "09c7fcff2d241e0ba7c8489a994d64bde1d0bf2bc380cd5c8389e40c2c701c50",
-      "recorded_at": "2026-12-13T09:56:44Z",
-      "problems": [
-        {
-          "written": "HaGimnasia HaIvrit",
-          "heard": "Herzliya"
-        }
-      ]
+      "url": "https://pub-5e092e9cf4bc41f39b4debb908ef6ee7.r2.dev/app/audio/d7772b6c261948c8ef177e9bfd0933c4136170ade383b25fd2e886a375cc17b0.mp3",
+      "sha256": "d7772b6c261948c8ef177e9bfd0933c4136170ade383b25fd2e886a375cc17b0",
+      "seconds": 45.67,
+      "recording_hash": "acbb8444b9d49b2d6819a5bed13fcd9083a028eb23646fb9f4d83643dd3ed05b",
+      "recorded_at": "2026-12-13T10:26:39Z"
     },
     "הגינה": {
       "url": "https://pub-5e092e9cf4bc41f39b4debb908ef6ee7.r2.dev/app/audio/83e04beffb2e23d62fbfbdd63f982f195f3a7ce0bd25f8736053637bbbb59d45.mp3",
@@ -3198,11 +3186,11 @@
       "recorded_at": "2026-12-13T08:20:24Z"
     },
     "ההשכלה": {
-      "url": "https://pub-5e092e9cf4bc41f39b4debb908ef6ee7.r2.dev/app/audio/72234e65bd148456272ad8f567fdd81dde63cc10fac71585c6582ef55c9c79aa.mp3",
-      "sha256": "72234e65bd148456272ad8f567fdd81dde63cc10fac71585c6582ef55c9c79aa",
-      "seconds": 52.03,
+      "url": "https://pub-5e092e9cf4bc41f39b4debb908ef6ee7.r2.dev/app/audio/c551c850248aa59094ad72f013bb560c1e3994bedaeaf758bf4781575d9508d0.mp3",
+      "sha256": "c551c850248aa59094ad72f013bb560c1e3994bedaeaf758bf4781575d9508d0",
+      "seconds": 50.08,
       "recording_hash": "5f22fa87b6737c7f28fcb51509c731ae0f7f92cda16c5db394bd106440ef0e33",
-      "recorded_at": "2026-12-13T09:49:46Z"
+      "recorded_at": "2026-12-13T10:23:51Z"
     },
     "הוּגוֹ, ויקטור־מארי": {
       "url": "https://pub-5e092e9cf4bc41f39b4debb908ef6ee7.r2.dev/app/audio/2fd906ab6cb410e48a3b6638adc9b4333e438a1914cb3a828158f379111d2636.mp3",
