@@ -1083,17 +1083,11 @@
       "recording_hash": "26dfcc766ac19523fa375183a21f819f4da7c08ca367317209792c9b402c00b7"
     },
     "האגמון": {
-      "url": "https://pub-5e092e9cf4bc41f39b4debb908ef6ee7.r2.dev/app/audio/913d34c7ecd10a40f945e9388b8e45a3f77382011e356bbbc436d3e54fb16e79.mp3",
-      "sha256": "913d34c7ecd10a40f945e9388b8e45a3f77382011e356bbbc436d3e54fb16e79",
-      "seconds": 31.25,
-      "recording_hash": "21545952866b9dd1af97888ec6f77d831e63ce4bd67a198a947a0ba19e6f4839",
-      "recorded_at": "2026-12-12T23:26:13Z",
-      "problems": [
-        {
-          "written": "HaAgmon",
-          "heard": "The Agmon"
-        }
-      ]
+      "url": "https://pub-5e092e9cf4bc41f39b4debb908ef6ee7.r2.dev/app/audio/cc24967af5b794101dc6ede61bb3952bbef74a716d2229d6ed68227ca475aa8b.mp3",
+      "sha256": "cc24967af5b794101dc6ede61bb3952bbef74a716d2229d6ed68227ca475aa8b",
+      "seconds": 31.42,
+      "recording_hash": "60be09b435208e85249a5c33d5cc8d32028291b9565d4c9953d611f4b87966bc",
+      "recorded_at": "2026-12-13T00:09:32Z"
     },
     "האור": {
       "url": "https://pub-5e092e9cf4bc41f39b4debb908ef6ee7.r2.dev/app/audio/09174ef75dfa0e3149c0973ea7956cbd0f0ee3dde8ec62bba7a3e208a740d29b.mp3",
@@ -1123,17 +1117,11 @@
       ]
     },
     "האטד": {
-      "url": "https://pub-5e092e9cf4bc41f39b4debb908ef6ee7.r2.dev/app/audio/65b4abff6dd5c5ec910494779b007db24f893ecd43f180b610ccfe5a31906cc9.mp3",
-      "sha256": "65b4abff6dd5c5ec910494779b007db24f893ecd43f180b610ccfe5a31906cc9",
-      "seconds": 25.25,
-      "recording_hash": "ed2dce94e02e9bcb842d099280466ea480ab52e22b03de0ebbc78127823c74e4",
-      "recorded_at": "2026-12-12T23:26:13Z",
-      "problems": [
-        {
-          "written": "HaAtad",
-          "heard": "The Atad"
-        }
-      ]
+      "url": "https://pub-5e092e9cf4bc41f39b4debb908ef6ee7.r2.dev/app/audio/454f954f5ef5176f54445eea42daa5dc7b7bf8656cfb695f5ce5abf6907553a0.mp3",
+      "sha256": "454f954f5ef5176f54445eea42daa5dc7b7bf8656cfb695f5ce5abf6907553a0",
+      "seconds": 26.8,
+      "recording_hash": "e1bd4a3404a7f4f64d155da5c705e2eb96d007c7a8ccf2a7e69c18915f829398",
+      "recorded_at": "2026-12-13T00:01:25Z"
     },
     "האלקושי": {
       "url": "https://pub-5e092e9cf4bc41f39b4debb908ef6ee7.r2.dev/app/audio/d3dc7d3df1fdb4df3dedc85d0ff6f603e54245b7a6a09da2ecc1f5f1534febe2.mp3",
@@ -1292,17 +1280,11 @@
       "recorded_at": "2026-12-12T20:36:40Z"
     },
     "החובבים": {
-      "url": "https://pub-5e092e9cf4bc41f39b4debb908ef6ee7.r2.dev/app/audio/d200c9760447799c18326bd3a818820f2be2f4cf6084e8c69d0275a08097bb7d.mp3",
-      "sha256": "d200c9760447799c18326bd3a818820f2be2f4cf6084e8c69d0275a08097bb7d",
-      "seconds": 15.83,
-      "recording_hash": "8dc7dade8855c61024f17f087a43d2d9bc22daf6b43a105c6a648c2218879660",
-      "recorded_at": "2026-12-12T23:26:13Z",
-      "problems": [
-        {
-          "written": "HaHovevim",
-          "heard": "The Hovevim"
-        }
-      ]
+      "url": "https://pub-5e092e9cf4bc41f39b4debb908ef6ee7.r2.dev/app/audio/f29d9c1cb462b1b946155d7f3cb824fa13beec80458d168dcf5209c859071f96.mp3",
+      "sha256": "f29d9c1cb462b1b946155d7f3cb824fa13beec80458d168dcf5209c859071f96",
+      "seconds": 17.22,
+      "recording_hash": "b5ff8d03343ac0a73ab3ce7b11fd1c1d7888d1ae3a97dd05fab32a8162172e69",
+      "recorded_at": "2026-12-13T00:01:25Z"
     },
     "החותרים": {
       "url": "https://pub-5e092e9cf4bc41f39b4debb908ef6ee7.r2.dev/app/audio/dca25db6b491c51917b34f4753d636cf0289195786cf10590cde51459b07d0fa.mp3",
@@ -2101,6 +2083,13 @@
       "seconds": 45.74,
       "recording_hash": "4ccd83601b643f1b819be0c2e11fd9f224b962219446c0df9f17972c588f2544",
       "recorded_at": "2026-12-12T20:33:43Z"
+    },
+    "זכות, משה": {
+      "url": "https://pub-5e092e9cf4bc41f39b4debb908ef6ee7.r2.dev/app/audio/359653629bcf8cab13978502a489097fc0ccc7274d51293a8994fb275cc78d83.mp3",
+      "sha256": "359653629bcf8cab13978502a489097fc0ccc7274d51293a8994fb275cc78d83",
+      "seconds": 41.34,
+      "recording_hash": "09c80f9413772bdcc69cb57f3e646337757d2267221e8ea8c23fa25ffeb46f19",
+      "recorded_at": "2026-12-13T00:01:25Z"
     },
     "זכרון יעקב": {
       "url": "https://pub-5e092e9cf4bc41f39b4debb908ef6ee7.r2.dev/app/audio/feade27a6f4a68d7b6d5d602f8620abc04907e85a161bef0e6f0069732ba030e.mp3",
