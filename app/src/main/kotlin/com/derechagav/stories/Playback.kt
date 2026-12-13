@@ -1,6 +1,7 @@
 package com.derechagav.stories
 
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import kotlin.math.roundToInt
@@ -48,8 +49,11 @@ data class NowPlaying(
 /** How far into a story, in milliseconds, Previous starts it again rather than going back a story. */
 private const val RESTART_AFTER_MILLIS = 3_000L
 
-/** A street in the walk's list, with its [story]. */
-private class Listed(val story: Story, val street: String, val streetName: String)
+/**
+ * A story in the walk's list: the [story] and the name of the [street] it's for, with its Hebrew
+ * name, [streetName].
+ */
+class WalkStory(val story: Story, val street: String, val streetName: String)
 
 /**
  * Plays the story of each street you walk onto during a walk, through a [narrator].
@@ -61,7 +65,7 @@ private class Listed(val story: Story, val street: String, val streetName: Strin
  * the same person, neither adds it again nor plays it again. A story plays at once if nothing else
  * is playing. A new street mid-story waits for the story to finish, and then the story of the
  * latest street you've walked onto plays, if it hasn't yet, skipping those in between. They stay
- * in the list, and [previous] and [next] go back and forward through it.
+ * in the list, and [previous], [next] and [playAt] go back and forward through it.
  *
  * It has no screen of its own: the mini player and the full player both show its [nowPlaying]
  * and call it from their buttons.
@@ -83,10 +87,12 @@ class Playback(private val narrator: Narrator) {
     var onStart: (streetName: String) -> Unit = {}
 
     /** The walk's stories, in the order you first walked onto their streets. */
-    private val list = mutableListOf<Listed>()
+    var walkStories: List<WalkStory> by mutableStateOf(emptyList())
+        private set
     private val played = mutableSetOf<String>()
-    /** Where the story in the player is in the [list]. */
-    private var index = -1
+    /** Where the story in the player is in [walkStories], or -1 before the first. */
+    var playingAt by mutableIntStateOf(-1)
+        private set
     /** How far into the story's recording it is, in milliseconds. */
     private var position = 0L
 
@@ -95,11 +101,11 @@ class Playback(private val narrator: Narrator) {
      * whose story is [story], if any.
      */
     fun onStreet(story: Story?, street: String, streetName: String = street) {
-        if (story == null || list.any { it.story.entry == story.entry }) return
-        list += Listed(story, street, streetName)
+        if (story == null || walkStories.any { it.story.entry == story.entry }) return
+        walkStories = walkStories + WalkStory(story, street, streetName)
         val current = nowPlaying
         if (current == null || current.finished) {
-            start(list.lastIndex)
+            start(walkStories.lastIndex)
         } else {
             nowPlaying = current.copy(hasNext = true)
         }
@@ -111,13 +117,23 @@ class Playback(private val narrator: Narrator) {
      * isn't there already.
      */
     fun play(story: Story, street: String, streetName: String = street) {
-        if (list.none { it.story.entry == story.entry }) list += Listed(story, street, streetName)
-        start(list.indexOfFirst { it.story.entry == story.entry })
+        if (walkStories.none { it.story.entry == story.entry }) {
+            walkStories = walkStories + WalkStory(story, street, streetName)
+        }
+        start(walkStories.indexOfFirst { it.story.entry == story.entry })
+    }
+
+    /**
+     * Plays the story at [at] in [walkStories] from its start, however far into this one it is,
+     * if the walk has one there.
+     */
+    fun playAt(at: Int) {
+        if (at in walkStories.indices) start(at)
     }
 
     /** Plays the next story in the walk's list from its start, if there is one. */
     fun next() {
-        if (index < list.lastIndex) start(index + 1)
+        if (playingAt < walkStories.lastIndex) start(playingAt + 1)
     }
 
     /**
@@ -126,7 +142,7 @@ class Playback(private val narrator: Narrator) {
      */
     fun previous() {
         if (nowPlaying == null) return
-        start(if (position > RESTART_AFTER_MILLIS || index == 0) index else index - 1)
+        start(if (position > RESTART_AFTER_MILLIS || playingAt == 0) playingAt else playingAt - 1)
     }
 
     /** Pauses the story, plays it on from where it paused, or plays it again once finished. */
@@ -137,7 +153,7 @@ class Playback(private val narrator: Narrator) {
                 narrator.stop()
                 nowPlaying = current.copy(playing = false)
             }
-            current.finished -> start(index)
+            current.finished -> start(playingAt)
             else -> {
                 nowPlaying = current.copy(playing = true)
                 speak(current.story, fromMillis = position)
@@ -155,9 +171,9 @@ class Playback(private val narrator: Narrator) {
 
     /** Stops the story and empties the player, forgetting the walk's list. */
     fun stop() {
-        list.clear()
+        walkStories = emptyList()
         played.clear()
-        index = -1
+        playingAt = -1
         if (nowPlaying?.playing == true) narrator.stop()
         nowPlaying = null
         position = 0
@@ -182,8 +198,8 @@ class Playback(private val narrator: Narrator) {
 
     /** Plays the story at [at] in the walk's list from its start. */
     private fun start(at: Int) {
-        val listed = list[at]
-        index = at
+        val listed = walkStories[at]
+        playingAt = at
         played += listed.story.entry
         started = started + listed.streetName
         onStart(listed.streetName)
@@ -194,7 +210,7 @@ class Playback(private val narrator: Narrator) {
             playing = true,
             progress = 0f,
             streetName = listed.streetName,
-            hasNext = at < list.lastIndex,
+            hasNext = at < walkStories.lastIndex,
         )
         speak(listed.story, fromMillis = 0)
     }
@@ -212,9 +228,9 @@ class Playback(private val narrator: Narrator) {
     }
 
     private fun onDone() {
-        val newest = list.lastOrNull()
+        val newest = walkStories.lastOrNull()
         if (newest != null && newest.story.entry !in played) {
-            start(list.lastIndex)
+            start(walkStories.lastIndex)
         } else {
             position = nowPlaying?.story?.recording?.millis ?: 0
             nowPlaying = nowPlaying?.copy(playing = false, progress = 1f, finished = true)

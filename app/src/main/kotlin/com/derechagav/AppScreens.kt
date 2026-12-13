@@ -74,11 +74,14 @@ fun AppScreens(
                 map = map,
                 location = location,
                 nowPlaying = playback.nowPlaying,
+                walkStories = playback.walkStories,
+                playingAt = playback.playingAt,
                 controls = remember(playback) {
                     PlayerControls(
                         onPlayPause = playback::playPause,
                         onPrevious = playback::previous,
                         onNext = playback::next,
+                        onPlayAt = playback::playAt,
                         onSeek = playback::seekTo,
                     )
                 },

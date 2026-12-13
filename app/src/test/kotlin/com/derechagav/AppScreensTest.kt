@@ -17,6 +17,7 @@ import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.click
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsEnabled
+import androidx.compose.ui.test.assertIsNotDisplayed
 import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
 import androidx.compose.ui.test.onAllNodesWithContentDescription
@@ -463,7 +464,7 @@ class AppScreensTest {
         composeRule.waitForIdle()
 
         composeRule.onNodeWithText("Ferdinand Lassalle").assertIsDisplayed()
-        composeRule.onAllNodesWithText("Meir Dizengoff").assertCountEquals(0)
+        composeRule.onNodeWithText("Meir Dizengoff").assertIsNotDisplayed()
     }
 
     /** Hears Dizengoff's story on a walk, minimizes it, then taps the mini player. */
