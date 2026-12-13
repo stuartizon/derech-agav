@@ -7323,17 +7323,11 @@
       "recorded_at": "2026-12-13T08:18:10Z"
     },
     "ליכטר יהושע": {
-      "url": "https://pub-5e092e9cf4bc41f39b4debb908ef6ee7.r2.dev/app/audio/f35f20be02587fe18e6d5b325e1997bcc9e43ff19ff400e038ff03f5f4a57081.mp3",
-      "sha256": "f35f20be02587fe18e6d5b325e1997bcc9e43ff19ff400e038ff03f5f4a57081",
-      "seconds": 71.88,
+      "url": "https://pub-5e092e9cf4bc41f39b4debb908ef6ee7.r2.dev/app/audio/03dc77d0d1330b254296b8f4aa6637759d8d8344bdd4e76648318a7619fc980d.mp3",
+      "sha256": "03dc77d0d1330b254296b8f4aa6637759d8d8344bdd4e76648318a7619fc980d",
+      "seconds": 70.6,
       "recording_hash": "c7ce10e91922d3206819521582807ee4fb470c695ef6c0d130ab3146c0d46d04",
-      "recorded_at": "2026-12-13T15:42:33Z",
-      "problems": [
-        {
-          "written": "Y.",
-          "heard": "Yud"
-        }
-      ]
+      "recorded_at": "2026-12-13T16:06:12Z"
     },
     "לינקולן, אברהם": {
       "url": "https://pub-5e092e9cf4bc41f39b4debb908ef6ee7.r2.dev/app/audio/318def4d9048193cc1da57ea5907771b1944224ed29d72dbba597b2486d3aa20.mp3",
