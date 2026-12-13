@@ -5,7 +5,6 @@ import androidx.compose.animation.core.tween
 import androidx.compose.foundation.gestures.awaitEachGesture
 import androidx.compose.foundation.gestures.awaitFirstDown
 import androidx.compose.foundation.gestures.awaitHorizontalTouchSlopOrCancellation
-import androidx.compose.foundation.gestures.horizontalDrag
 import androidx.compose.foundation.layout.requiredHeight
 import androidx.compose.foundation.layout.requiredSize
 import androidx.compose.runtime.getValue
@@ -47,8 +46,8 @@ import com.derechagav.ui.theme.InkMuted
  * The progress bar, with how far in it is and how long the story is underneath.
  *
  * Touching it thickens the bar, and dragging moves its dot and the time under it with the
- * finger, while the story plays on from where it was. Letting go [onSeek]s to there, and the bar
- * thins again. A tap jumps straight there. A drag that turns out to be scrolling the page leaves
+ * finger, while the story plays on from where it was, and the page neither scrolls nor pulls
+ * down. Letting go [onSeek]s to there, and the bar thins again. A tap jumps straight there. A drag that turns out to be scrolling the page leaves
  * the story where it is.
  */
 @Composable
@@ -83,12 +82,18 @@ fun StoryProgress(nowPlaying: NowPlaying, onSeek: (progress: Float) -> Unit, mod
                         held = null
                         return@awaitEachGesture
                     }
+                    // From here the bar keeps the finger until it lifts, wherever it goes, so
+                    // moving up or down doesn't scroll the page or pull the player down.
                     held = along(drag.position.x)
-                    val released = horizontalDrag(drag.id) { change ->
+                    while (true) {
+                        val change = awaitPointerEvent().changes.firstOrNull { it.id == drag.id } ?: break
+                        if (!change.pressed) {
+                            held?.let(currentOnSeek)
+                            break
+                        }
                         held = along(change.position.x)
                         change.consume()
                     }
-                    if (released) held?.let(currentOnSeek)
                     held = null
                 }
             },
