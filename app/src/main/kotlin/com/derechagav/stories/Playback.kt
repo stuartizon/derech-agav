@@ -4,6 +4,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import kotlin.math.roundToInt
+import kotlin.math.roundToLong
 
 /** Tells stories aloud by playing their recordings. */
 interface Narrator {
@@ -35,8 +36,11 @@ data class NowPlaying(
     /** How long the story's recording is, in seconds. */
     val durationSeconds: Int get() = story.recording.seconds.roundToInt()
 
+    /** How far into the story's recording it is, in milliseconds. */
+    val elapsedMillis: Long get() = (progress * story.recording.millis).roundToLong()
+
     /** How far into the story's recording it is, in whole seconds. */
-    val elapsedSeconds: Int get() = (progress * story.recording.seconds).toInt()
+    val elapsedSeconds: Int get() = (elapsedMillis / 1000).toInt()
 }
 
 /** How far back and forward 10 seconds go, in milliseconds. */
