@@ -17,7 +17,6 @@
     <string name="map_my_location">My location</string>
     <string name="player_play">Play</string>
     <string name="player_pause">Pause</string>
-    <string name="player_play_again">Play again</string>
     <string name="player_open">Open the player</string>
     <string name="player_minimize">Minimize</string>
     <string name="player_on_street">On %1$s</string>
