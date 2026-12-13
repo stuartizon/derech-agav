@@ -277,52 +277,47 @@ class PlaybackTest {
     }
 
     @Test
-    fun `previous more than 3 seconds into a story starts it again`() {
+    fun `previous goes back a story, however far into this one`() {
         playback.onStreet(dizengoff, "Dizengoff")
         playback.onStreet(longStory, "Bograshov")
         playback.next()
-        narrator.reach(3_001)
+        narrator.reach(20_000)
 
         playback.previous()
 
-        assertEquals(longStory.text to 0L, narrator.spoken.last())
-        assertEquals(0f, playback.nowPlaying!!.progress)
+        assertEquals(dizengoff.text to 0L, narrator.spoken.last())
     }
 
     @Test
-    fun `previous within the first 3 seconds goes back a story`() {
-        playback.onStreet(dizengoff, "Dizengoff")
-        playback.onStreet(longStory, "Bograshov")
-        playback.next()
-        narrator.reach(3_000)
-
-        playback.previous()
-
-        assertEquals(dizengoff, playback.nowPlaying!!.story)
-    }
-
-    @Test
-    fun `previous on the walk's first story starts it again`() {
+    fun `previous on the walk's first story does nothing`() {
         playback.onStreet(dizengoff, "Dizengoff")
         narrator.reach(500)
 
         playback.previous()
 
-        assertEquals(dizengoff.text to 0L, narrator.spoken.last())
-        assertEquals(dizengoff, playback.nowPlaying!!.story)
+        assertEquals(1, narrator.spoken.size)
+        assertFalse(playback.nowPlaying!!.hasPrevious)
     }
 
     @Test
-    fun `previous on a finished story starts it again`() {
+    fun `the Previous button starts the story again more than 3 seconds in`() {
         playback.onStreet(dizengoff, "Dizengoff")
         playback.onStreet(longStory, "Bograshov")
-        narrator.finish()
-        narrator.finish()
+        playback.next()
+        narrator.reach(3_000)
 
-        playback.previous()
+        assertFalse(playback.nowPlaying!!.previousRestarts)
 
-        assertEquals(longStory.text to 0L, narrator.spoken.last())
-        assertTrue(playback.nowPlaying!!.playing)
+        narrator.reach(3_001)
+
+        assertTrue(playback.nowPlaying!!.previousRestarts)
+    }
+
+    @Test
+    fun `the Previous button starts the walk's first story again`() {
+        playback.onStreet(dizengoff, "Dizengoff")
+
+        assertTrue(playback.nowPlaying!!.previousRestarts)
     }
 
     @Test
@@ -442,28 +437,6 @@ class PlaybackTest {
 
         assertEquals(listOf("Dizengoff", "Lassalle", "Ben Yehuda"), playback.walkStories.map { it.street })
         assertEquals(0, playback.playingAt)
-    }
-
-    @Test
-    fun `playing a story from the walk's list plays it from its start, however far into this one`() {
-        playback.onStreet(dizengoff, "Dizengoff")
-        playback.onStreet(longStory, "Bograshov")
-        playback.next()
-        narrator.reach(20_000)
-
-        playback.skipTo(0)
-
-        assertEquals(dizengoff.text to 0L, narrator.spoken.last())
-        assertEquals(0, playback.playingAt)
-    }
-
-    @Test
-    fun `playing a story the walk doesn't have does nothing`() {
-        playback.onStreet(dizengoff, "Dizengoff")
-
-        playback.skipTo(1)
-
-        assertEquals(1, narrator.spoken.size)
     }
 
     @Test

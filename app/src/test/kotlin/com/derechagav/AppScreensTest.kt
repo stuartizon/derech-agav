@@ -543,6 +543,18 @@ class AppScreensTest {
     }
 
     @Test
+    fun `previous in the full player on the walk's first story starts it again`() {
+        openFullPlayer()
+        val spokenBefore = spoken.size
+
+        composeRule.onNodeWithContentDescription("Previous").performScrollTo().performClick()
+
+        assertEquals(spokenBefore + 1, spoken.size)
+        assertEquals(0L, playedFrom.last())
+        composeRule.onNodeWithText("Meir Dizengoff").assertIsDisplayed()
+    }
+
+    @Test
     fun `next is greyed out on the newest story, and previous isn't`() {
         openFullPlayer()
 
