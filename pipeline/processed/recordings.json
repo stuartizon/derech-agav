@@ -2363,7 +2363,7 @@
       "url": "https://pub-5e092e9cf4bc41f39b4debb908ef6ee7.r2.dev/app/audio/46abc98b9854a0f9308158b38e708fcce0a486f9cb68df144affbba8a5095e01.mp3",
       "sha256": "46abc98b9854a0f9308158b38e708fcce0a486f9cb68df144affbba8a5095e01",
       "seconds": 54.95,
-      "recording_hash": "7ae31772727c6c300d62b9b5955d3103aa60e525186b7133d1f6f690d6879a4c",
+      "recording_hash": "6c9b28667d827e9c2661b769e4c34a573c97d85b9e62ff3f5f6d1d00819c59b3",
       "recorded_at": "2026-12-13T08:21:01Z"
     },
     "גרונר דב": {
@@ -9338,7 +9338,7 @@
       "url": "https://pub-5e092e9cf4bc41f39b4debb908ef6ee7.r2.dev/app/audio/e6598b9e4d2ac75c34d36bf2d46abe7bcbce2c25aa92d32428547c1afb74a56d.mp3",
       "sha256": "e6598b9e4d2ac75c34d36bf2d46abe7bcbce2c25aa92d32428547c1afb74a56d",
       "seconds": 91.82,
-      "recording_hash": "911d86fec5e92ed48bcedf544a1c0229182a5785d92a1b7fb8e27d48959cf463"
+      "recording_hash": "369e936c2d1e232a9aff18ff340b092a33666452ceb6ce59b80df26ed3baa61a"
     },
     "סוקרטס": {
       "url": "https://pub-5e092e9cf4bc41f39b4debb908ef6ee7.r2.dev/app/audio/734ad195d83dc7d563ba22fc92273e34e5dfb6f8ee68bfbd32077b49f94ddff3.mp3",
@@ -10427,7 +10427,7 @@
       "url": "https://pub-5e092e9cf4bc41f39b4debb908ef6ee7.r2.dev/app/audio/72a626e0d1c8b123e2e5dd64404c40ad5c4b85e3ce526f17b8e51c28e4b824b7.mp3",
       "sha256": "72a626e0d1c8b123e2e5dd64404c40ad5c4b85e3ce526f17b8e51c28e4b824b7",
       "seconds": 19.88,
-      "recording_hash": "295435d38f960759972167346087709a2ac58b9caf39c6826c1fa7c7d5a1ec91",
+      "recording_hash": "ce75fbe56dcf901a606dcedde0b34bf2c322f8793777e11f180ea0191041caa3",
       "recorded_at": "2026-12-12T20:31:56Z"
     },
     "פרי, אליעזר": {
@@ -12405,14 +12405,8 @@
       "url": "https://pub-5e092e9cf4bc41f39b4debb908ef6ee7.r2.dev/app/audio/11ec9aa2754fee487f783416ba84291bbb77e15ec4fbe6af16fa9e20dbdadb37.mp3",
       "sha256": "11ec9aa2754fee487f783416ba84291bbb77e15ec4fbe6af16fa9e20dbdadb37",
       "seconds": 53.43,
-      "recording_hash": "b56e4ba6196bbc9a868e6e740be879ad66b6b37a8ac345c1cd2d03266e26d0ed",
-      "recorded_at": "2026-12-13T08:29:30Z",
-      "problems": [
-        {
-          "written": "Nathan",
-          "heard": "Natan"
-        }
-      ]
+      "recording_hash": "51e207688382cd69525e66876d7a03a7edda98a770caa2da55f1e8d958747703",
+      "recorded_at": "2026-12-13T08:29:30Z"
     },
     "שטינשנידר, משה": {
       "url": "https://pub-5e092e9cf4bc41f39b4debb908ef6ee7.r2.dev/app/audio/36825b0e946879e3a1f6a6e4eca32913d29228eeb458a08e2ece7e852b653a7c.mp3",
