@@ -16,13 +16,14 @@ import com.derechagav.stories.portraitArt
 import kotlinx.coroutines.MainScope
 import kotlinx.coroutines.cancel
 import kotlinx.coroutines.launch
+import kotlin.math.abs
 
 /**
  * The walk's media session, which shows the story playing on the lock screen and in Android's
  * media controls, and takes their buttons and earbud and headphone buttons. It shows what's in
  * [playback], and calls [onChange] when the story, or whether it's playing, changes. It has only
- * play and pause: ending a walk asks first, in the app, and skipping waits for recorded stories,
- * which will be scrubbed along the timeline instead.
+ * play, pause and a progress bar to drag: ending a walk asks first, in the app, and there are no
+ * skip buttons.
  */
 class StorySession(
     private val context: Context,
@@ -49,6 +50,11 @@ class StorySession(
         }
 
         override fun onPause() = playback.pause()
+
+        override fun onSeekTo(millis: Long) {
+            val length = playback.nowPlaying?.story?.recording?.millis ?: return
+            playback.seekTo(millis.toFloat() / length)
+        }
 
         // Earbuds and headphones have one button, which plays and pauses. Android's own handling
         // of it waits to see if it's pressed twice, so it's handled here.
@@ -90,14 +96,30 @@ class StorySession(
     private fun show(nowPlaying: NowPlaying?) {
         val wasPlaying = state.state == PlaybackState.STATE_PLAYING
         val shown = metadata?.getString(MediaMetadata.METADATA_KEY_MEDIA_ID)
-        state = stateOf(nowPlaying)
-        session.setPlaybackState(state)
+        val next = stateOf(nowPlaying)
+        if (differs(next)) {
+            state = next
+            session.setPlaybackState(state)
+        }
         if (nowPlaying?.story?.entry != shown) {
             metadata = nowPlaying?.let(::metadataOf)
             session.setMetadata(metadata)
         }
         val playing = nowPlaying?.playing == true
         if (playing != wasPlaying || nowPlaying?.story?.entry != shown) onChange()
+    }
+
+    /**
+     * Whether [next] shows something other than [state] does. Android moves the progress bar on by
+     * itself from the last state it was told, so telling it every time the player says how far in
+     * it is would jump the bar back each time, in jerks. It's told again only when the story
+     * starts, pauses, plays on or moves, or has drifted from where Android would have it.
+     */
+    private fun differs(next: PlaybackState): Boolean {
+        if (next.state != state.state || next.actions != state.actions) return true
+        val elapsed = next.lastPositionUpdateTime - state.lastPositionUpdateTime
+        val expected = state.position + (elapsed * state.playbackSpeed).toLong()
+        return abs(next.position - expected) > DRIFT_MILLIS
     }
 
     private fun stateOf(nowPlaying: NowPlaying?): PlaybackState {
@@ -107,10 +129,13 @@ class StorySession(
         return builder
             .setState(
                 if (playing) PlaybackState.STATE_PLAYING else PlaybackState.STATE_PAUSED,
-                nowPlaying.elapsedSeconds * 1000L,
+                nowPlaying.elapsedMillis,
                 if (playing) 1f else 0f,
             )
-            .setActions(PlaybackState.ACTION_PLAY or PlaybackState.ACTION_PAUSE or PlaybackState.ACTION_PLAY_PAUSE)
+            .setActions(
+                PlaybackState.ACTION_PLAY or PlaybackState.ACTION_PAUSE or PlaybackState.ACTION_PLAY_PAUSE or
+                    PlaybackState.ACTION_SEEK_TO,
+            )
             .build()
     }
 
@@ -128,5 +153,10 @@ class StorySession(
         writes.dispose()
         scope.cancel()
         session.release()
+    }
+
+    private companion object {
+        /** How far the story can drift from where Android has the progress bar before it's told, in milliseconds. */
+        const val DRIFT_MILLIS = 500L
     }
 }

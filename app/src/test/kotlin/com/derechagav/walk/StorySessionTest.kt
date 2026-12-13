@@ -13,6 +13,7 @@ import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotNull
+import org.junit.Assert.assertSame
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -20,6 +21,7 @@ import org.robolectric.RobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
 import org.robolectric.Shadows.shadowOf
 import org.robolectric.annotation.Config
+import java.time.Duration
 
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [34])
@@ -82,14 +84,26 @@ class StorySessionTest {
     }
 
     @Test
-    fun `the lock screen has only play and pause, with no skip buttons or End walk`() {
+    fun `the lock screen has only play, pause and its progress bar, with no skip buttons or End walk`() {
         playDizengoff()
 
         assertEquals(emptyList<PlaybackState.CustomAction>(), session.state.customActions)
         assertEquals(
-            PlaybackState.ACTION_PLAY or PlaybackState.ACTION_PAUSE or PlaybackState.ACTION_PLAY_PAUSE,
+            PlaybackState.ACTION_PLAY or PlaybackState.ACTION_PAUSE or PlaybackState.ACTION_PLAY_PAUSE or
+                PlaybackState.ACTION_SEEK_TO,
             session.state.actions,
         )
+    }
+
+    @Test
+    fun `dragging the lock screen's progress bar moves the story`() {
+        playDizengoff()
+
+        session.callback.onSeekTo(30_000)
+        idle()
+
+        assertEquals(30, playback.nowPlaying!!.elapsedSeconds)
+        assertEquals(30_000L, session.state.position)
     }
 
     @Test
@@ -120,13 +134,28 @@ class StorySessionTest {
     }
 
     @Test
-    fun `the lock screen shows how far into the story it is`() {
+    fun `the lock screen shows exactly how far into the story it is`() {
         playDizengoff()
 
-        onPosition(10_000)
+        onPosition(10_400)
         idle()
 
-        assertTrue(session.state.position > 0)
-        assertEquals(playback.nowPlaying!!.elapsedSeconds * 1000L, session.state.position)
+        assertEquals(10_400L, session.state.position)
+    }
+
+    @Test
+    fun `while the story plays on as expected, the lock screen moves its bar on by itself`() {
+        playDizengoff()
+        val started = session.state
+
+        // The player says how far in it is every quarter of a second. Telling the lock screen
+        // each time, it would jump its bar back to that and run on again, in jerks.
+        repeat(8) {
+            shadowOf(Looper.getMainLooper()).idleFor(Duration.ofMillis(250))
+            onPosition((it + 1) * 250L)
+            idle()
+        }
+
+        assertSame(started, session.state)
     }
 }
