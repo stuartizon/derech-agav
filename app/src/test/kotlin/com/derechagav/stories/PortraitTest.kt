@@ -16,10 +16,16 @@ class PortraitTest {
     fun `titles before the name are left out`() {
         assertEquals("TH", initials("Dr. Theodor Herzl"))
         assertEquals("AE", initials("Prof. Albert Einstein"))
-        assertEquals("A", initials("Rabbi Akiva"))
         assertEquals("IH", initials("Rabbi Dr. Isaac Herzog"))
-        assertEquals("B", initials("Lord Byron"))
-        assertEquals("D", initials("King David"))
+    }
+
+    @Test
+    fun `a title stays when it leaves only one name`() {
+        assertEquals("RA", initials("Rabbi Akiva"))
+        assertEquals("LB", initials("Lord Byron"))
+        assertEquals("KD", initials("King David"))
+        assertEquals("TZ", initials("The Zohar"))
+        assertEquals("RK", initials("The Rebbe of Karlin"))
     }
 
     @Test
@@ -39,14 +45,12 @@ class PortraitTest {
 
     @Test
     fun `a leading The is left out`() {
-        assertEquals("Z", initials("The Zohar"))
         assertEquals("UH", initials("The Unknown Hero"))
         assertEquals("KR", initials("The Kotzker Rebbe"))
     }
 
     @Test
     fun `small words and words in brackets are left out`() {
-        assertEquals("K", initials("The Rebbe of Karlin"))
         assertEquals("EH", initials("Rabbi Eliezer ben Horkanus"))
         assertEquals("IE", initials("Ibn Ezra (HaRa'ava)"))
     }
