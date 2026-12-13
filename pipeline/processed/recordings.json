@@ -703,17 +703,11 @@
       "recorded_at": "2026-12-12T20:31:11Z"
     },
     "ברנשטיין־כהן יעקב דר": {
-      "url": "https://pub-5e092e9cf4bc41f39b4debb908ef6ee7.r2.dev/app/audio/87320f9b2c58a7c720e2d344796c21255c1e18dabc3e58df09c14b33cec29c17.mp3",
-      "sha256": "87320f9b2c58a7c720e2d344796c21255c1e18dabc3e58df09c14b33cec29c17",
-      "seconds": 62.2,
+      "url": "https://pub-5e092e9cf4bc41f39b4debb908ef6ee7.r2.dev/app/audio/0c2e3cf062530f681bc5862d324f4c6e5df9e5c39b09c455926ac9062bb88e55.mp3",
+      "sha256": "0c2e3cf062530f681bc5862d324f4c6e5df9e5c39b09c455926ac9062bb88e55",
+      "seconds": 58.56,
       "recording_hash": "43ff119cd2bed650714b62227d8bbe8e2d5b618f0c39d88660fcf6419485d590",
-      "recorded_at": "2026-12-12T23:56:33Z",
-      "problems": [
-        {
-          "written": "Jacob",
-          "heard": "Yakov"
-        }
-      ]
+      "recorded_at": "2026-12-13T07:28:41Z"
     },
     "ברקוביץ יצחק דב": {
       "url": "https://pub-5e092e9cf4bc41f39b4debb908ef6ee7.r2.dev/app/audio/84a59e409745cd01f610ad554f1e2edf604e8baa2c6b45d3f126bba9fdbdef3d.mp3",
@@ -1104,17 +1098,11 @@
       "recorded_at": "2026-12-12T20:35:45Z"
     },
     "האחים מסְּלאויֶטה": {
-      "url": "https://pub-5e092e9cf4bc41f39b4debb908ef6ee7.r2.dev/app/audio/471d3d677bfa3e563813d219eec0660543aa541a53dcd08e9b1975c59a225ad5.mp3",
-      "sha256": "471d3d677bfa3e563813d219eec0660543aa541a53dcd08e9b1975c59a225ad5",
-      "seconds": 80.26,
-      "recording_hash": "75852b393f9cef71d45e4d5c67734f89f09d6dcc9947ecbae14018e1b9af2c0d",
-      "recorded_at": "2026-12-12T23:26:13Z",
-      "problems": [
-        {
-          "written": "HaAchim",
-          "heard": "The Achim"
-        }
-      ]
+      "url": "https://pub-5e092e9cf4bc41f39b4debb908ef6ee7.r2.dev/app/audio/8a1cb677a71cff92bc4e8e749ae8131fafab144b8532c08788d5022dc722e26b.mp3",
+      "sha256": "8a1cb677a71cff92bc4e8e749ae8131fafab144b8532c08788d5022dc722e26b",
+      "seconds": 70.78,
+      "recording_hash": "4803b40f2555bfe972219120d76c82c455dbb6d8d590f832b6d7926c6b5293e8",
+      "recorded_at": "2026-12-13T07:23:08Z"
     },
     "האטד": {
       "url": "https://pub-5e092e9cf4bc41f39b4debb908ef6ee7.r2.dev/app/audio/454f954f5ef5176f54445eea42daa5dc7b7bf8656cfb695f5ce5abf6907553a0.mp3",
@@ -4338,17 +4326,11 @@
       "recording_hash": "8b8ab0f10b5c770fa13cba617215dbcacb02fedba98ae3c76d13ceac255c18e2"
     },
     "צינה": {
-      "url": "https://pub-5e092e9cf4bc41f39b4debb908ef6ee7.r2.dev/app/audio/852b826c8e53d9486f06cd57cbd33e2b414f6c4a7eb51d1adb869e76ef92954c.mp3",
-      "sha256": "852b826c8e53d9486f06cd57cbd33e2b414f6c4a7eb51d1adb869e76ef92954c",
-      "seconds": 26.47,
-      "recording_hash": "da71369a2512244b974106186e699291c4538b39c5b511b0ff24c15416d42718",
-      "recorded_at": "2026-12-12T23:26:13Z",
-      "problems": [
-        {
-          "written": "Dizengoff",
-          "heard": "Uri Dizengoff"
-        }
-      ]
+      "url": "https://pub-5e092e9cf4bc41f39b4debb908ef6ee7.r2.dev/app/audio/f6722c398e30640c82a21ccfe35aad15bcb7256071503db055b5fd367383de0e.mp3",
+      "sha256": "f6722c398e30640c82a21ccfe35aad15bcb7256071503db055b5fd367383de0e",
+      "seconds": 24.51,
+      "recording_hash": "3bb1b7ed4ff09ba01cd89821d967d51c664b03fa6a992cd4ede7f0b6627d7719",
+      "recorded_at": "2026-12-13T07:23:08Z"
     },
     "צמח דוד": {
       "url": "https://pub-5e092e9cf4bc41f39b4debb908ef6ee7.r2.dev/app/audio/9c78e945cc13e5aff9a4e726a795148383fbb7b10d27e960fb41ebb3e9374ef6.mp3",
@@ -4637,21 +4619,11 @@
       "recorded_at": "2026-12-12T20:35:15Z"
     },
     "רוויגו, אברהם": {
-      "url": "https://pub-5e092e9cf4bc41f39b4debb908ef6ee7.r2.dev/app/audio/bfee29c6f75aac8827e9dd0aff0ccc12a9a399f1c822887fe9f4c6a295d8a089.mp3",
-      "sha256": "bfee29c6f75aac8827e9dd0aff0ccc12a9a399f1c822887fe9f4c6a295d8a089",
-      "seconds": 52.06,
-      "recording_hash": "69c65be571f7646a8c34879009eba44a7233c40b459aa04143e073591dd7e884",
-      "recorded_at": "2026-12-13T00:20:56Z",
-      "problems": [
-        {
-          "written": "Rovigo",
-          "heard": "Robigo"
-        },
-        {
-          "written": "Rovigo",
-          "heard": "Robigo"
-        }
-      ]
+      "url": "https://pub-5e092e9cf4bc41f39b4debb908ef6ee7.r2.dev/app/audio/071fc959b618a43953736fd2376bc76d90d8889e3923aba81abc1a6636e3ca94.mp3",
+      "sha256": "071fc959b618a43953736fd2376bc76d90d8889e3923aba81abc1a6636e3ca94",
+      "seconds": 53.98,
+      "recording_hash": "20821f609caa52ea8b1f7943d805ee364e422bc3827b12a5053e1ad5411cf8e5",
+      "recorded_at": "2026-12-13T07:23:08Z"
     },
     "רוזנבוים, שמשון": {
       "url": "https://pub-5e092e9cf4bc41f39b4debb908ef6ee7.r2.dev/app/audio/493d19e3268a0ddf32b1910be779de4b54173008c975d41c6499cadacaff7085.mp3",
