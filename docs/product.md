@@ -48,7 +48,7 @@ Icons are [Material Symbols](https://fonts.google.com/icons) Rounded, filled, co
 
 - The main action is a **filled** pill in pink, such as Get started. On a coloured background, like the blue banner, it's white instead.
 - Secondary actions are **tonal** pills in a deeper sand (`#EFE2C6`), such as About's Send feedback.
-- The full player's Previous and Next are bare pink icons, with no container, as in music apps, greyed out when there's nowhere to go.
+- The full player's Previous and Next are bare icons in muted ink (`#4A5568`), with no container, as in music apps, greyed out when there's nowhere to go.
 - The one action floating over the map, Start a walk, is an **extended floating action button**: a rounded square with a soft shadow, as Material draws it.
 - End walk (Cancel while a walk is starting), floating over the full player's text, is an **elevated** pill: white with ink words, no icon, and a soft shadow. A stop icon by the play controls would read as stopping the story.
 - Dialogs use **text buttons**, on the right.
