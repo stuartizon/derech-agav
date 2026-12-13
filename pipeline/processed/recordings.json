@@ -2433,11 +2433,11 @@
       "recorded_at": "2026-12-12T08:17:54Z"
     },
     "ד\"ר חיים אַרלוֹזוֹרוֹב": {
-      "url": "https://pub-5e092e9cf4bc41f39b4debb908ef6ee7.r2.dev/app/audio/9db9ede62c78b3587845e0a03dc29a902e15c3f6421533e07cc4ad0e875a66e4.mp3",
-      "sha256": "9db9ede62c78b3587845e0a03dc29a902e15c3f6421533e07cc4ad0e875a66e4",
-      "seconds": 71.94,
+      "url": "https://pub-5e092e9cf4bc41f39b4debb908ef6ee7.r2.dev/app/audio/0a4f8c4c9ee032f453b345ea9b7ce773afa797608161cbc699bca35b7b1bc5e9.mp3",
+      "sha256": "0a4f8c4c9ee032f453b345ea9b7ce773afa797608161cbc699bca35b7b1bc5e9",
+      "seconds": 69.88,
       "recording_hash": "f8f8dd640909bb8389d4b2967e6b178e52af3c97f51065ad9f1336e1de3b731f",
-      "recorded_at": "2026-12-13T14:59:20Z"
+      "recorded_at": "2026-12-13T15:30:06Z"
     },
     "ד\"ר יצחק ארטר": {
       "url": "https://pub-5e092e9cf4bc41f39b4debb908ef6ee7.r2.dev/app/audio/04e18d04005dc68a908d51869fd3a7928f368c30bb17c5ecd65db093304adda1.mp3",
@@ -7323,15 +7323,15 @@
       "recorded_at": "2026-12-13T08:18:10Z"
     },
     "ליכטר יהושע": {
-      "url": "https://pub-5e092e9cf4bc41f39b4debb908ef6ee7.r2.dev/app/audio/5b986256e7e9df685eb23b60da7723d869dd98b4b301668fcc40333209596014.mp3",
-      "sha256": "5b986256e7e9df685eb23b60da7723d869dd98b4b301668fcc40333209596014",
-      "seconds": 68.8,
+      "url": "https://pub-5e092e9cf4bc41f39b4debb908ef6ee7.r2.dev/app/audio/f35f20be02587fe18e6d5b325e1997bcc9e43ff19ff400e038ff03f5f4a57081.mp3",
+      "sha256": "f35f20be02587fe18e6d5b325e1997bcc9e43ff19ff400e038ff03f5f4a57081",
+      "seconds": 71.88,
       "recording_hash": "c7ce10e91922d3206819521582807ee4fb470c695ef6c0d130ab3146c0d46d04",
-      "recorded_at": "2026-12-13T15:17:14Z",
+      "recorded_at": "2026-12-13T15:42:33Z",
       "problems": [
         {
           "written": "Y.",
-          "heard": "Yachad"
+          "heard": "Yud"
         }
       ]
     },
