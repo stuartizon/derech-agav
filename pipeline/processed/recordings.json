@@ -5312,14 +5312,8 @@
       "url": "https://pub-5e092e9cf4bc41f39b4debb908ef6ee7.r2.dev/app/audio/67667c9564d0522e90de51d780fdb5599d671b1ab2e381eb494d1aa132ed34f9.mp3",
       "sha256": "67667c9564d0522e90de51d780fdb5599d671b1ab2e381eb494d1aa132ed34f9",
       "seconds": 75.38,
-      "recording_hash": "a2673d47290a290ec00db5bff18b76003e53fbc2dfb3ebd1aa8836a4898683c5",
-      "recorded_at": "2026-12-13T09:16:23Z",
-      "problems": [
-        {
-          "written": "atudied",
-          "heard": ""
-        }
-      ]
+      "recording_hash": "ee5aa2485655405b099a03172dcefb6d6fea7e7ffec3a43eae49380b8fceab00",
+      "recorded_at": "2026-12-13T09:16:23Z"
     },
     "זליגמן, מקס": {
       "url": "https://pub-5e092e9cf4bc41f39b4debb908ef6ee7.r2.dev/app/audio/596e422bf44dcfe5b82e161da8c8824e01c6c68b2c962d1fcca14976d83e1d77.mp3",
