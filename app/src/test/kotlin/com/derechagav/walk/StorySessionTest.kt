@@ -57,6 +57,15 @@ class StorySessionTest {
         idle()
     }
 
+    /** A long story for a street walked onto after Dizengoff. */
+    private val lassalle = recordedStory(entry = "לסל, פרדיננד", person = "Ferdinand Lassalle", text = "A German socialist, ".repeat(20))
+
+    /** Walks onto Lassalle, adding its story to the walk's. */
+    private fun walkOntoLassalle() {
+        playback.onStreet(lassalle, "Lassalle")
+        idle()
+    }
+
     private fun press(keyCode: Int) {
         val event = KeyEvent(KeyEvent.ACTION_DOWN, keyCode)
         session.callback.onMediaButtonEvent(Intent(Intent.ACTION_MEDIA_BUTTON).putExtra(Intent.EXTRA_KEY_EVENT, event))
@@ -84,15 +93,77 @@ class StorySessionTest {
     }
 
     @Test
-    fun `the lock screen has only play, pause and its progress bar, with no skip buttons or End walk`() {
+    fun `the lock screen has play, pause, Previous and its progress bar, with no End walk`() {
         playDizengoff()
 
         assertEquals(emptyList<PlaybackState.CustomAction>(), session.state.customActions)
         assertEquals(
             PlaybackState.ACTION_PLAY or PlaybackState.ACTION_PAUSE or PlaybackState.ACTION_PLAY_PAUSE or
-                PlaybackState.ACTION_SEEK_TO,
+                PlaybackState.ACTION_SEEK_TO or PlaybackState.ACTION_SKIP_TO_PREVIOUS,
             session.state.actions,
         )
+    }
+
+    @Test
+    fun `the lock screen has Next only while there's a later story on the walk`() {
+        playDizengoff()
+        assertEquals(0L, session.state.actions and PlaybackState.ACTION_SKIP_TO_NEXT)
+
+        walkOntoLassalle()
+
+        assertEquals(PlaybackState.ACTION_SKIP_TO_NEXT, session.state.actions and PlaybackState.ACTION_SKIP_TO_NEXT)
+    }
+
+    @Test
+    fun `Next on the lock screen plays the next story`() {
+        playDizengoff()
+        walkOntoLassalle()
+
+        session.callback.onSkipToNext()
+        idle()
+
+        assertEquals("Lassalle", session.metadata!!.getString(MediaMetadata.METADATA_KEY_TITLE))
+    }
+
+    @Test
+    fun `Previous on the lock screen goes back a story within the first 3 seconds`() {
+        playDizengoff()
+        walkOntoLassalle()
+        playback.next()
+        onPosition(3_000)
+
+        session.callback.onSkipToPrevious()
+        idle()
+
+        assertEquals(dizengoff, playback.nowPlaying!!.story)
+    }
+
+    @Test
+    fun `Previous on the lock screen starts the story again more than 3 seconds in, and plays it`() {
+        playDizengoff()
+        walkOntoLassalle()
+        playback.next()
+        onPosition(3_001)
+        playback.pause()
+
+        session.callback.onSkipToPrevious()
+        idle()
+
+        assertEquals(lassalle, playback.nowPlaying!!.story)
+        assertEquals(0, playback.nowPlaying!!.elapsedSeconds)
+        assertTrue(playback.nowPlaying!!.playing)
+    }
+
+    @Test
+    fun `the earbuds' next and previous move through the walk's stories`() {
+        playDizengoff()
+        walkOntoLassalle()
+
+        press(KeyEvent.KEYCODE_MEDIA_NEXT)
+        assertEquals(lassalle, playback.nowPlaying!!.story)
+
+        press(KeyEvent.KEYCODE_MEDIA_PREVIOUS)
+        assertEquals(dizengoff, playback.nowPlaying!!.story)
     }
 
     @Test
