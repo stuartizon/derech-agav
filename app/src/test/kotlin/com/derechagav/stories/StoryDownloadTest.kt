@@ -114,6 +114,22 @@ class StoryDownloadTest {
     }
 
     @Test
+    fun `stops when told to, before the next recording, so a stopped download doesn't run on beside its next try`() {
+        var stopped = false
+        val stoppingDownload = StoryDownload(dir) { url ->
+            fetched += url
+            stopped = true
+            ByteArrayInputStream(server.getValue(url))
+        }
+
+        stoppingDownload.download(files, isStopped = { stopped })
+
+        assertEquals(listOf("https://example.com/dizengoff.mp3"), fetched)
+        assertFalse(stoppingDownload.isComplete)
+        assertTrue(dir.list()!!.none { it.endsWith(".part") })
+    }
+
+    @Test
     fun `doesn't keep a recording whose hash is wrong`() {
         server["https://example.com/lassalle.mp3"] = "Something else".toByteArray()
 
