@@ -9,10 +9,12 @@ import android.content.Intent
 import android.graphics.drawable.Icon
 import android.media.session.MediaSession
 import android.os.Build
+import androidx.compose.ui.graphics.toArgb
 import com.derechagav.MainActivity
 import com.derechagav.R
 import com.derechagav.stories.NowPlaying
 import com.derechagav.stories.portraitArt
+import com.derechagav.ui.theme.Bougainvillea
 
 /**
  * The walk's notification. Until the walk's first story it says "Starting your walk", with
@@ -27,6 +29,9 @@ fun walkNotification(context: Context, started: Boolean, nowPlaying: NowPlaying?
     )
     val builder = Notification.Builder(context, CHANNEL_ID)
         .setSmallIcon(R.drawable.ic_notification)
+        // Tints the small icon and app name in the app's pink. The media player on the lock
+        // screen takes its colors from the portrait instead.
+        .setColor(Bougainvillea.toArgb())
         .setContentIntent(openAppIntent(context))
         .setOngoing(true)
     if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
