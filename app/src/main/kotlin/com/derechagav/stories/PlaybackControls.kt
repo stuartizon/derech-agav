@@ -20,18 +20,7 @@ fun PlaybackControls(nowPlaying: NowPlaying, controls: PlayerControls, modifier:
         horizontalArrangement = Arrangement.spacedBy(32.dp, Alignment.CenterHorizontally),
         modifier = modifier.fillMaxWidth(),
     ) {
-        TrackButton(
-            R.drawable.ic_skip_previous,
-            R.string.player_previous,
-            onClick = {
-                if (nowPlaying.previousRestarts) {
-                    controls.onSeek(0f)
-                    if (!nowPlaying.playing) controls.onPlayPause()
-                } else {
-                    controls.onPrevious()
-                }
-            },
-        )
+        TrackButton(R.drawable.ic_skip_previous, R.string.player_previous, { controls.pressPrevious(nowPlaying) })
         BigPlayPauseButton(nowPlaying, controls.onPlayPause)
         TrackButton(R.drawable.ic_skip_next, R.string.player_next, controls.onNext, enabled = nowPlaying.hasNext)
     }

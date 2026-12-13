@@ -12,6 +12,7 @@ import androidx.core.content.IntentCompat
 import com.derechagav.R
 import com.derechagav.stories.NowPlaying
 import com.derechagav.stories.Playback
+import com.derechagav.stories.PlayerControls
 import com.derechagav.stories.portraitArt
 import kotlinx.coroutines.MainScope
 import kotlinx.coroutines.cancel
@@ -21,9 +22,9 @@ import kotlin.math.abs
 /**
  * The walk's media session, which shows the story playing on the lock screen and in Android's
  * media controls, and takes their buttons and earbud and headphone buttons. It shows what's in
- * [playback], and calls [onChange] when the story, or whether it's playing, changes. It has only
- * play, pause and a progress bar to drag: ending a walk asks first, in the app, and there are no
- * skip buttons.
+ * [playback], and calls [onChange] when the story, or whether it's playing, changes. It has
+ * play, pause, Previous and Next, which work as in the full player, and a progress bar to drag.
+ * Ending a walk asks first, in the app, so it isn't here.
  */
 class StorySession(
     private val context: Context,
@@ -44,6 +45,14 @@ class StorySession(
     /** Ties the walk's notification to this session. */
     val token: MediaSession.Token get() = session.sessionToken
 
+    /** The same controls as the full player's, so Previous works the same way. */
+    private val controls = PlayerControls(
+        onPlayPause = playback::playPause,
+        onPrevious = playback::previous,
+        onNext = playback::next,
+        onSeek = playback::seekTo,
+    )
+
     internal val callback = object : MediaSession.Callback() {
         override fun onPlay() {
             if (playback.nowPlaying?.playing == false) playback.playPause()
@@ -51,13 +60,19 @@ class StorySession(
 
         override fun onPause() = playback.pause()
 
+        override fun onSkipToNext() = playback.next()
+
+        override fun onSkipToPrevious() {
+            controls.pressPrevious(playback.nowPlaying ?: return)
+        }
+
         override fun onSeekTo(millis: Long) {
             val length = playback.nowPlaying?.story?.recording?.millis ?: return
             playback.seekTo(millis.toFloat() / length)
         }
 
-        // Earbuds and headphones have one button, which plays and pauses. Android's own handling
-        // of it waits to see if it's pressed twice, so it's handled here.
+        // Earbuds and headphones send play and pause, next and previous. Android's own handling
+        // of a single button waits to see if it's pressed twice, so the buttons are handled here.
         override fun onMediaButtonEvent(intent: Intent): Boolean {
             val event = IntentCompat.getParcelableExtra(intent, Intent.EXTRA_KEY_EVENT, KeyEvent::class.java)
                 ?: return false
@@ -66,6 +81,8 @@ class StorySession(
                 KeyEvent.KEYCODE_MEDIA_PLAY_PAUSE, KeyEvent.KEYCODE_HEADSETHOOK -> if (press) playback.playPause()
                 KeyEvent.KEYCODE_MEDIA_PLAY -> if (press) onPlay()
                 KeyEvent.KEYCODE_MEDIA_PAUSE -> if (press) onPause()
+                KeyEvent.KEYCODE_MEDIA_NEXT -> if (press) onSkipToNext()
+                KeyEvent.KEYCODE_MEDIA_PREVIOUS -> if (press) onSkipToPrevious()
                 else -> return false
             }
             return true
@@ -134,7 +151,8 @@ class StorySession(
             )
             .setActions(
                 PlaybackState.ACTION_PLAY or PlaybackState.ACTION_PAUSE or PlaybackState.ACTION_PLAY_PAUSE or
-                    PlaybackState.ACTION_SEEK_TO,
+                    PlaybackState.ACTION_SEEK_TO or PlaybackState.ACTION_SKIP_TO_PREVIOUS or
+                    if (nowPlaying.hasNext) PlaybackState.ACTION_SKIP_TO_NEXT else 0L,
             )
             .build()
     }
