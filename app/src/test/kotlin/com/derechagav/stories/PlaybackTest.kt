@@ -434,6 +434,39 @@ class PlaybackTest {
     }
 
     @Test
+    fun `the walk's stories are listed in the order you first walked onto their streets`() {
+        playback.onStreet(dizengoff, "Dizengoff")
+        playback.onStreet(lassalle, "Lassalle")
+        playback.onStreet(dizengoff, "Dizengoff")
+        playback.onStreet(benYehuda, "Ben Yehuda")
+
+        assertEquals(listOf("Dizengoff", "Lassalle", "Ben Yehuda"), playback.walkStories.map { it.street })
+        assertEquals(0, playback.playingAt)
+    }
+
+    @Test
+    fun `playing a story from the walk's list plays it from its start, however far into this one`() {
+        playback.onStreet(dizengoff, "Dizengoff")
+        playback.onStreet(longStory, "Bograshov")
+        playback.next()
+        narrator.reach(20_000)
+
+        playback.playAt(0)
+
+        assertEquals(dizengoff.text to 0L, narrator.spoken.last())
+        assertEquals(0, playback.playingAt)
+    }
+
+    @Test
+    fun `playing a story the walk doesn't have does nothing`() {
+        playback.onStreet(dizengoff, "Dizengoff")
+
+        playback.playAt(1)
+
+        assertEquals(1, narrator.spoken.size)
+    }
+
+    @Test
     fun `the times are the recording's`() {
         playback.onStreet(longStory, "Bograshov")
         narrator.reach(15_900)

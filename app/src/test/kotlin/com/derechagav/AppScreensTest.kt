@@ -33,6 +33,8 @@ import androidx.compose.ui.test.hasAnyAncestor
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.isDialog
 import androidx.compose.ui.test.swipeDown
+import androidx.compose.ui.test.swipeLeft
+import androidx.compose.ui.test.swipeRight
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.Lifecycle
 import com.derechagav.map.CentreOnMe
@@ -50,6 +52,7 @@ import com.derechagav.walk.Walk
 import com.derechagav.walk.WalkService
 import com.derechagav.walk.WalkedStreets
 import com.derechagav.stories.recordedStories
+import com.derechagav.stories.recordedStory
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -404,6 +407,63 @@ class AppScreensTest {
         composeRule.onNodeWithContentDescription("Pause").performClick()
 
         composeRule.onNodeWithContentDescription("Play").assertIsDisplayed()
+    }
+
+    /** A second story, for a street the walk passes after Dizengoff. */
+    private val lassalle = recordedStory("לסל, פרדיננד", "Ferdinand Lassalle", "A German socialist.")
+
+    /** Hears Dizengoff's story on a walk, minimizes it, then walks onto Lassalle while it plays. */
+    private fun hearDizengoffThenWalkOntoLassalle() {
+        hearDizengoffAndMinimize()
+        composeRule.runOnIdle { walk.playback.onStreet(lassalle, "Lassalle") }
+        composeRule.waitForIdle()
+    }
+
+    @Test
+    fun `swiping the mini player left plays the next story`() {
+        hearDizengoffThenWalkOntoLassalle()
+
+        composeRule.onNodeWithTag("mini player").performTouchInput { swipeLeft() }
+        composeRule.waitForIdle()
+
+        assertEquals("A German socialist.", spoken.last())
+        composeRule.onNodeWithText("Ferdinand Lassalle").assertIsDisplayed()
+    }
+
+    @Test
+    fun `swiping the mini player right plays the previous story`() {
+        hearDizengoffThenWalkOntoLassalle()
+        composeRule.runOnIdle { walk.playback.next() }
+        composeRule.waitForIdle()
+
+        composeRule.onNodeWithTag("mini player").performTouchInput { swipeRight() }
+        composeRule.waitForIdle()
+
+        assertEquals("The first mayor.", spoken.last())
+        composeRule.onNodeWithText("Meir Dizengoff").assertIsDisplayed()
+    }
+
+    @Test
+    fun `swiping the mini player past the newest story springs back`() {
+        hearDizengoffAndMinimize()
+        val spokenBefore = spoken.size
+
+        composeRule.onNodeWithTag("mini player").performTouchInput { swipeLeft() }
+        composeRule.waitForIdle()
+
+        assertEquals(spokenBefore, spoken.size)
+        composeRule.onNodeWithText("Meir Dizengoff").assertIsDisplayed()
+    }
+
+    @Test
+    fun `the mini player moves on to the next story when it starts by itself`() {
+        hearDizengoffThenWalkOntoLassalle()
+
+        composeRule.runOnIdle { walk.playback.next() }
+        composeRule.waitForIdle()
+
+        composeRule.onNodeWithText("Ferdinand Lassalle").assertIsDisplayed()
+        composeRule.onAllNodesWithText("Meir Dizengoff").assertCountEquals(0)
     }
 
     /** Hears Dizengoff's story on a walk, minimizes it, then taps the mini player. */
