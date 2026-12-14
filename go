@@ -51,8 +51,8 @@ usage() {
     echo "                       first, marking those new or re-taken since BEFORE, an earlier recordings.json relative to pipeline/"
     echo
     echo "Stories, in Docker:"
-    echo "  build-stories        Build pipeline/processed/stories.json, the stories file the app reads, from the guide in"
-    echo "                       English, the recordings and the street index; run it after changing any of them"
+    echo "  build-stories        Build pipeline/out/stories.json, the stories file the app downloads, from the guide in"
+    echo "                       English, the recordings and the street index (CI runs it when publishing the stories)"
     echo "  build-manifest ON_R2 Write pipeline/out/manifest.json, which points the app to the stories file on R2, after"
     echo "                       checking every recording it lists is in ON_R2, a list of the recording files on R2,"
     echo "                       relative to pipeline/ (needs R2_PUBLIC_URL; CI runs it when publishing the stories)"
@@ -173,10 +173,10 @@ case "$command" in
         ;;
     build-stories)
         pipeline uv run --locked build-stories processed/street-guide.en.json processed/recordings.json \
-            processed/street-index.json processed/stories.json
+            processed/street-index.json out/stories.json
         ;;
     build-manifest)
-        pipeline uv run --locked build-manifest processed/stories.json "$R2_PUBLIC_URL" "$1" out/manifest.json
+        pipeline uv run --locked build-manifest out/stories.json "$R2_PUBLIC_URL" "$1" out/manifest.json
         ;;
     record-stories)
         pipeline uv run --locked record-stories processed/street-guide.en.json processed/pointed-names.json processed/recordings.json out/recordings "$@"

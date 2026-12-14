@@ -144,15 +144,14 @@ jobs:
         id: changed
         run: |
           if [ "$GITHUB_EVENT_NAME" = workflow_dispatch ] || ! git diff --quiet HEAD^ HEAD -- \
-              pipeline/processed/stories.json pipeline/src/derech_agav_pipeline/stories \
+              pipeline/processed/street-guide.en.json pipeline/processed/recordings.json \
+              pipeline/processed/street-index.json pipeline/src/derech_agav_pipeline/stories \
               pipeline/Dockerfile pipeline/uv.lock docker-compose.yml; then
             echo "stories=true" >> "$GITHUB_OUTPUT"
           else
             echo "The stories didn't change, so there's nothing new to publish." >> "$GITHUB_STEP_SUMMARY"
           fi
 
-      # Built again here rather than taken from the commit, so what's published always comes from
-      # the files it's built from.
       - name: Build the stories file
         if: steps.changed.outputs.stories
         run: ./go build-stories
@@ -173,11 +172,11 @@ jobs:
       - name: Publish the stories file and the manifest to R2
         if: steps.changed.outputs.stories
         run: |
-          stories_pin=$(.github/scripts/upload-to-r2 pipeline/processed/stories.json app/stories json)
+          stories_pin=$(.github/scripts/upload-to-r2 pipeline/out/stories.json app/stories json)
           aws s3 cp --endpoint-url "$R2_ENDPOINT" --no-progress --content-type application/json \
               --cache-control "public, max-age=300" pipeline/out/manifest.json s3://derech-agav/app/v1/manifest.json
           {
-            echo "Published $(jq '.stories | length' pipeline/processed/stories.json) stories:"
+            echo "Published $(jq '.stories | length' pipeline/out/stories.json) stories:"
             echo
             echo '```'
             echo "$stories_pin"

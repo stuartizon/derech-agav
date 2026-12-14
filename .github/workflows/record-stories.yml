@@ -31,8 +31,6 @@ jobs:
       cancel-in-progress: false
     permissions:
       contents: write
-      actions: write
-      pull-requests: read
     env:
       AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
       AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
@@ -78,11 +76,9 @@ jobs:
 
       # Only once every recording it lists is on R2.
       - name: Commit the list of recordings
-        id: commit
         if: always() && steps.upload.outcome == 'success'
         run: |
-          ./go build-stories
-          git add pipeline/processed/recordings.json pipeline/processed/stories.json 2> /dev/null || true
+          git add pipeline/processed/recordings.json 2> /dev/null || true
           if git diff --cached --quiet; then
             echo "Nothing changed."
             exit 0
@@ -91,18 +87,6 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git commit -m "🔊 Record stories"
           git push origin "HEAD:$GITHUB_REF_NAME"
-          echo "pushed=true" >> "$GITHUB_OUTPUT"
-
-      # A workflow's own commits don't start other workflows, so start the app build here, for
-      # the branch's pull request to get an APK with the new recordings.
-      - name: Build the app with the new recordings
-        if: always() && steps.commit.outputs.pushed == 'true'
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          pr=$(gh api "repos/$GITHUB_REPOSITORY/pulls?head=$GITHUB_REPOSITORY_OWNER:$GITHUB_REF_NAME&state=open" \
-            --jq '.[0].number // empty')
-          gh workflow run app.yml --repo "$GITHUB_REPOSITORY" --ref "$GITHUB_REF_NAME" -f pr="$pr"
 
       # After the commit, so the page lists the recordings the branch now has.
       - name: Put the review page on R2
