@@ -29,9 +29,11 @@ The map and the street shapes aren't committed. CI builds them from the pinned e
 
 Steps are grey, and each is a `./go` command, apart from uploading to R2. Arrows join steps to the files they read and write. Files are blue when they're committed to the repo, and pink when they're on Cloudflare R2. A step that writes to R2 builds the file locally first, and CI uploads it.
 
-### Building the map and the street shapes
+### On a merge to main
 
-This runs in CI when the map or street shapes code, `processed/street-index.json` or the pin change. It builds from the pinned extract, so the same commit always gives the same map and street shapes, and both come from the same OpenStreetMap data. `build-street-shapes` only reads `processed/street-index.json`, and gives each street the ID in its row. A street with no row fails the build. `build-map` reads it too, to label each street with its English name. Since the extract is pinned, new streets only come with a refresh, which adds their rows (see below), or a change to which streets the build takes.
+This runs in CI on a merge to `main`. The map and street shapes are built when the map or street shapes code, `processed/street-index.json` or the pin change. It builds from the pinned extract, so the same commit always gives the same map and street shapes, and both come from the same OpenStreetMap data. `build-street-shapes` only reads `processed/street-index.json`, and gives each street the ID in its row. A street with no row fails the build. `build-map` reads it too, to label each street with its English name. Since the extract is pinned, new streets only come with a refresh, which adds their rows (see below), or a change to which streets the build takes.
+
+The stories are published when they change: `build-stories` builds the stories file, and once `build-manifest` has checked that every recording it lists is on R2, CI uploads it and then the manifest that points to it (see [Publishing the stories](#publishing-the-stories)).
 
 ```mermaid
 ---
@@ -44,23 +46,32 @@ config:
 flowchart TD
     buildMap["build-map"]
     buildShapes["build-street-shapes"]
+    buildStories["build-stories"]
+    buildManifest["build-manifest"]
 
     r2osm("raw/osm/&lt;sha256&gt;.osm.pbf")
     streetIndex("processed/street-index.json")
+    english("processed/street-guide.en.json")
+    recordings("processed/recordings.json")
     tiles("app/map/&lt;sha256&gt;.pmtiles")
     shapes("app/street-shapes/&lt;sha256&gt;.geojson")
+    audio("app/audio/&lt;sha256&gt;.mp3")
+    stories("app/stories/&lt;sha256&gt;.json")
+    manifest("app/v1/manifest.json")
 
     r2osm --> buildMap & buildShapes
     streetIndex --> buildMap & buildShapes
     buildMap --> tiles
     buildShapes --> shapes
+    english & recordings & streetIndex --> buildStories --> stories
+    stories & audio --> buildManifest --> manifest
 
     classDef step fill:#E8E8E8,stroke:#6B6B6B,color:#1E2A3A
     classDef r2 fill:#F8BBD7,stroke:#E0408A,color:#1E2A3A
     classDef repo fill:#7FB8E6,stroke:#1D5FA8,color:#1E2A3A
-    class buildMap,buildShapes step
-    class r2osm,tiles,shapes r2
-    class streetIndex repo
+    class buildMap,buildShapes,buildStories,buildManifest step
+    class r2osm,tiles,shapes,audio,stories,manifest r2
+    class streetIndex,english,recordings repo
 ```
 
 ### Refreshing the OpenStreetMap data
@@ -337,3 +348,21 @@ Most streets with no entry are numbered streets, bridges, parks and squares. Mos
 Only stories with a recording and at least one street go in. The app finds the story for the street you're on by its ID, so the street shapes don't say which story a street has. The code is in `src/derech_agav_pipeline/stories/`.
 
 Run it after changing the translation, the recordings or the street index, and commit the file with them. The Translate street guide, Record stories and Refresh OpenStreetMap data workflows run it themselves, and the pipeline's tests fail if the committed file is out of date.
+
+### Publishing the stories
+
+On a merge to `main` that changes the stories, the Pipeline workflow's **publish-stories** job builds the stories file again and publishes it to R2, for apps to update from without a new release ([ADR 0034](../docs/adr/0034-point-the-app-to-the-current-stories-with-a-manifest.md)):
+
+1. `build-manifest` checks that every recording the stories file lists is on R2 under `app/audio/`, where Record stories uploads them, and fails if one isn't. Then it writes the manifest.
+2. CI uploads the stories file under its SHA-256, `app/stories/<sha256>.json`, which never changes, then the manifest, `app/v1/manifest.json`, last.
+
+The manifest is the only file on R2 that changes. It's small, cached for five minutes, and says which stories file is current:
+
+```json
+{
+  "format": 1,
+  "stories": {"url": ".../app/stories/<sha256>.json", "sha256": "<sha256>"}
+}
+```
+
+`format` and the `v1` in its address are the manifest's format version, not the stories' version: fixing a story keeps them at 1. They only go up for a change an installed app can't read, such as renaming a field it uses; then CI writes both `v1` and `v2` while older apps are still installed. A new field an older app can ignore doesn't count. Running the job by hand from the Actions tab, on `main`, publishes the stories whether or not they changed.

@@ -37,3 +37,4 @@ One file per decision, numbered in sequence. See [0001](0001-record-architecture
 | [0031](0031-streets-named-since-2005-from-the-municipality-s-pdf.md) | Take the streets named since 2005 from the municipality's PDF |
 | [0032](0032-download-every-recording-before-the-first-walk.md) | Download every recording before the first walk (list of recordings superseded by 0033) |
 | [0033](0033-keep-stories-in-their-own-file-found-by-street-id.md) | Keep the stories in their own file, found by street ID |
+| [0034](0034-point-the-app-to-the-current-stories-with-a-manifest.md) | Point the app to the current stories with a manifest on R2 |
