@@ -6,24 +6,14 @@ on:
       - "app/**"
       - "schema/**"
       - "map-style/**"
-      - "pipeline/processed/stories.json"
       - "go"
       - ".github/workflows/app.yml"
-  # The Record stories workflow starts this after it commits new recordings to a pull request's
-  # branch, since a workflow's own commits don't start other workflows.
-  workflow_dispatch:
-    inputs:
-      pr:
-        description: "Pull request to link the APK from"
-        required: false
-        default: ""
   push:
     branches: [main]
     paths:
       - "app/**"
       - "schema/**"
       - "map-style/**"
-      - "pipeline/processed/stories.json"
       - "go"
       - ".github/workflows/app.yml"
 
@@ -74,8 +64,7 @@ jobs:
     # request. Pull requests from forks can't write to the repo, so skip those.
     if: >-
       (github.event_name == 'push' && github.ref == 'refs/heads/main') ||
-      (github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository) ||
-      (github.event_name == 'workflow_dispatch' && inputs.pr != '')
+      (github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository)
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -83,7 +72,7 @@ jobs:
     env:
       GH_TOKEN: ${{ github.token }}
       GH_REPO: ${{ github.repository }}
-      PR: ${{ github.event.pull_request.number || inputs.pr }}
+      PR: ${{ github.event.pull_request.number }}
       HEAD_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
     steps:
       - uses: actions/download-artifact@v8

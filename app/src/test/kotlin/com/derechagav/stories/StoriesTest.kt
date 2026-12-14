@@ -70,4 +70,18 @@ class StoriesTest {
     fun `a story whose recording hasn't downloaded yet has no story`() {
         assertNull(stories.forStreet(street("לסל", 538)))
     }
+
+    @Test
+    fun `with no stories file downloaded yet there are no stories`() {
+        val none = Stories.read(File(folder.root, "stories.json"), recordingsDir)
+
+        assertNull(none.forStreet(dizengoff))
+    }
+
+    @Test
+    fun `reads the downloaded stories file`() {
+        val file = File(folder.root, "stories.json").apply { writeText(json) }
+
+        assertEquals("Meir Dizengoff", Stories.read(file, recordingsDir).forStreet(dizengoff)?.name)
+    }
 }
