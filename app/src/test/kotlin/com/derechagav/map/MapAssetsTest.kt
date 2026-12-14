@@ -1,10 +1,9 @@
 package com.derechagav.map
 
-import com.derechagav.stories.Stories
 import com.derechagav.streets.StreetShapes
-import com.derechagav.stories.downloadedRecordings
 import org.json.JSONObject
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -57,13 +56,8 @@ class MapAssetsTest {
     }
 
     @Test
-    fun `the bundled stories find the street shapes' streets by ID`() {
-        fun read(path: String) = assets.open(path).bufferedReader().readText()
-        val dizengoff = StreetShapes.fromGeoJson(read(MapAssets.STREET_SHAPES)).first { it.name == "דיזנגוף" }
-        val json = read(MapAssets.STORIES)
-        val stories = Stories.fromJson(json, downloadedRecordings(json))
-
-        assertEquals("Meir Dizengoff", stories.forStreet(dizengoff)?.name)
+    fun `the stories aren't bundled, since they download`() {
+        assertFalse(assets.list("")!!.contains("stories"))
     }
 
     @Test
