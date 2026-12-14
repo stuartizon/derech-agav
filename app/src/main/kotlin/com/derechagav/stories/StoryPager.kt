@@ -1,5 +1,8 @@
 package com.derechagav.stories
 
+import androidx.compose.animation.core.FastOutSlowInEasing
+import androidx.compose.animation.core.tween
+import androidx.compose.foundation.gestures.animateScrollBy
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.pager.HorizontalPager
 import androidx.compose.foundation.pager.rememberPagerState
@@ -37,16 +40,20 @@ fun StoryPager(
     val current = nowPlaying.playingAt.coerceIn(0, count - 1)
     val pager = rememberPagerState(initialPage = current) { count }
 
-    // Slides to the story the player has moved to, from the one beside it, so a jump over
-    // several stories is still a single slide.
+    // Slides to the story the player has moved to. Jumping ahead, as when a story ends and the
+    // newest street's starts, it slides past the last few stories skipped, in about the time of
+    // one slide, so they're seen to still be there.
     var following by remember { mutableStateOf(false) }
     LaunchedEffect(current) {
-        val from = pager.currentPage
-        if (from == current) return@LaunchedEffect
+        if (pager.currentPage == current) return@LaunchedEffect
         following = true
         try {
-            if (from < current - 1) pager.scrollToPage(current - 1)
-            if (from > current + 1) pager.scrollToPage(current + 1)
+            pager.scrollToPage(slideFrom(pager.currentPage, current))
+            val pages = current - pager.currentPage
+            if (pages > 1) {
+                val pageWidth = pager.layoutInfo.pageSize + pager.layoutInfo.pageSpacing
+                pager.animateScrollBy(pages * pageWidth.toFloat(), tween(slideMillis(pages), easing = FastOutSlowInEasing))
+            }
             pager.animateScrollToPage(current)
         } finally {
             following = false
@@ -80,3 +87,19 @@ fun StoryPager(
         content(shown)
     }
 }
+
+/** How long a slide past one story takes, in milliseconds. */
+internal const val SLIDE_MILLIS = 400
+
+/** The most skipped stories a slide passes on its way to the new one. */
+private const val MOST_SKIPPED_SHOWN = 3
+
+/**
+ * The page a slide [from] one story [to] another starts from: going ahead, from just before the
+ * last few stories it skips, and going back, from the story beside the new one.
+ */
+internal fun slideFrom(from: Int, to: Int): Int =
+    if (to > from) maxOf(from, to - MOST_SKIPPED_SHOWN - 1) else minOf(from, to + 1)
+
+/** How long a slide past [pages] stories takes: a little longer than one, however many. */
+internal fun slideMillis(pages: Int): Int = SLIDE_MILLIS + (pages - 1) * SLIDE_MILLIS / 6
