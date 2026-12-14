@@ -50,6 +50,10 @@ usage() {
     echo "                       Build pipeline/out/review.html, a page for listening to the recorded stories, newest"
     echo "                       first, marking those new or re-taken since BEFORE, an earlier recordings.json relative to pipeline/"
     echo
+    echo "Stories, in Docker:"
+    echo "  build-stories        Build pipeline/processed/stories.json, the stories file the app reads, from the guide in"
+    echo "                       English, the recordings and the street index; run it after changing any of them"
+    echo
     echo "App, with Gradle:"
     echo "  app-build            Build the debug APK"
     echo "  app-check            Build, lint and run the unit tests, checking the screenshots, as CI does"
@@ -163,6 +167,10 @@ case "$command" in
         ;;
     translate-street-guide)
         pipeline uv run --locked translate-street-guide raw/street-guide.json processed/street-index.json processed/street-guide.en.json "$@"
+        ;;
+    build-stories)
+        pipeline uv run --locked build-stories processed/street-guide.en.json processed/recordings.json \
+            processed/street-index.json processed/stories.json
         ;;
     record-stories)
         pipeline uv run --locked record-stories processed/street-guide.en.json processed/pointed-names.json processed/recordings.json out/recordings "$@"
