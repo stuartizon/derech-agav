@@ -4,6 +4,7 @@ from pathlib import Path
 import osmium
 import pytest
 from osmium.osm.mutable import Node, Way
+from shapely.geometry import box
 
 from derech_agav_pipeline.street_index import read_rows, write_rows
 from derech_agav_pipeline.street_shapes.build import Street, build_streets, read_city, read_streets
@@ -40,6 +41,28 @@ def test_ways_with_the_same_name_make_one_street(streets: dict[str, Street]) -> 
     assert dizengoff.osm_way_ids == DIZENGOFF_WAYS
     # The two ways join end to end, so they make one line.
     assert len(dizengoff.geometry.geoms) == 1
+
+
+def test_ways_whose_names_differ_only_in_hebrew_or_plain_quote_marks_make_one_street(
+    tmp_path: Path,
+) -> None:
+    # One promenade's ways are tagged with a plain quote mark on some pieces and a Hebrew
+    # gershayim on others, and a plain apostrophe or a Hebrew geresh.
+    path = tmp_path / "quote-marks.osm.pbf"
+    writer = osmium.SimpleWriter(str(path))
+    for node_id, lon in enumerate([34.770, 34.771, 34.772, 34.773], start=1):
+        writer.add_node(Node(id=node_id, location=(lon, 32.07), version=1))
+    for way_id, name in [(1, 'הטיילת ע"ש שלמה להט'), (2, "הטיילת ע״ש שלמה להט"), (3, "ז׳בוטינסקי")]:
+        tags = {"highway": "footway", "name": name}
+        writer.add_way(Way(id=way_id, nodes=[way_id, way_id + 1], tags=tags, version=1))
+    writer.close()
+
+    streets = read_streets(path, box(*CITY))
+
+    assert [(street.name, street.osm_way_ids) for street in streets] == [
+        ('הטיילת ע"ש שלמה להט', [1, 2]),
+        ("ז'בוטינסקי", [3]),
+    ]
 
 
 def test_streets_have_hebrew_and_english_names(streets: dict[str, Street]) -> None:

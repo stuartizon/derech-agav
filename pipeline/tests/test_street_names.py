@@ -3,6 +3,7 @@ from pathlib import Path
 import osmium
 import pytest
 from osmium.osm import WAY
+from osmium.osm.mutable import Node, Way
 
 from derech_agav_pipeline.map.street_names import name_streets
 from derech_agav_pipeline.street_index import write_rows
@@ -48,6 +49,23 @@ def test_a_street_we_have_no_english_name_for_has_none(named: Path) -> None:
 
 def test_a_street_not_in_the_index_keeps_openstreetmaps_name(named: Path) -> None:
     assert english_names(named)["ז'בוטינסקי"] == {"Jabotinsky Street"}
+
+
+def test_a_street_named_with_hebrew_quote_marks_gets_the_name_of_its_row(tmp_path: Path) -> None:
+    extract = tmp_path / "quote-marks.osm.pbf"
+    writer = osmium.SimpleWriter(str(extract))
+    writer.add_node(Node(id=1, location=(34.770, 32.07), version=1))
+    writer.add_node(Node(id=2, location=(34.771, 32.07), version=1))
+    tags = {"highway": "footway", "name": "הטיילת ע״ש שלמה להט"}
+    writer.add_way(Way(id=1, nodes=[1, 2], tags=tags, version=1))
+    writer.close()
+    index = tmp_path / "street-index.json"
+    write_rows(index, [{"street": 'הטיילת ע"ש שלמה להט', "name_en": "Shlomo Lahat Promenade"}])
+    out = tmp_path / "named.osm.pbf"
+
+    name_streets(extract, index, out)
+
+    assert english_names(out) == {"הטיילת ע״ש שלמה להט": {"Shlomo Lahat Promenade"}}
 
 
 def test_leaves_everything_else_as_it_was(fixture_extract: Path, named: Path) -> None:
