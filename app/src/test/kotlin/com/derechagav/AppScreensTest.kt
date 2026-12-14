@@ -33,6 +33,7 @@ import androidx.compose.ui.test.getBoundsInRoot
 import androidx.compose.ui.test.hasAnyAncestor
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.isDialog
+import androidx.compose.ui.test.hasTestTag
 import androidx.compose.ui.test.swipeDown
 import androidx.compose.ui.test.swipeLeft
 import androidx.compose.ui.test.swipeRight
@@ -514,6 +515,74 @@ class AppScreensTest {
 
         composeRule.onAllNodesWithTag("full player").assertCountEquals(0)
         composeRule.onNodeWithText("Meir Dizengoff").assertIsDisplayed()
+    }
+
+    /** Hears Dizengoff's story on a walk, walks onto Lassalle while it plays, and opens the full player. */
+    private fun openFullPlayerWithLassalleNext() {
+        hearDizengoffThenWalkOntoLassalle()
+        composeRule.onNodeWithText("Meir Dizengoff").performClick()
+        composeRule.waitForIdle()
+    }
+
+    /** The initials on the full player's portrait, while there are no portraits. */
+    private fun portraitInitials(initials: String) =
+        composeRule.onNode(hasText(initials) and hasAnyAncestor(hasTestTag("portrait")))
+
+    @Test
+    fun `swiping the portrait left plays the next story`() {
+        openFullPlayerWithLassalleNext()
+
+        composeRule.onNodeWithTag("portrait").performTouchInput { swipeLeft() }
+        composeRule.waitForIdle()
+
+        assertEquals("A German socialist.", spoken.last())
+        portraitInitials("FL").assertIsDisplayed()
+    }
+
+    @Test
+    fun `swiping the portrait right plays the previous story`() {
+        openFullPlayerWithLassalleNext()
+        composeRule.runOnIdle { walk.playback.next() }
+        composeRule.waitForIdle()
+
+        composeRule.onNodeWithTag("portrait").performTouchInput { swipeRight() }
+        composeRule.waitForIdle()
+
+        assertEquals("The first mayor.", spoken.last())
+        portraitInitials("MD").assertIsDisplayed()
+    }
+
+    @Test
+    fun `swiping the portrait past the newest story springs back`() {
+        openFullPlayer()
+        val spokenBefore = spoken.size
+
+        composeRule.onNodeWithTag("portrait").performTouchInput { swipeLeft() }
+        composeRule.waitForIdle()
+
+        assertEquals(spokenBefore, spoken.size)
+        portraitInitials("MD").assertIsDisplayed()
+    }
+
+    @Test
+    fun `the portrait slides on to the next story when it starts by itself`() {
+        openFullPlayerWithLassalleNext()
+
+        composeRule.runOnIdle { walk.playback.next() }
+        composeRule.waitForIdle()
+
+        portraitInitials("FL").assertIsDisplayed()
+        portraitInitials("MD").assertIsNotDisplayed()
+    }
+
+    @Test
+    fun `swiping down on the portrait still takes the full player back to the mini player`() {
+        openFullPlayerWithLassalleNext()
+
+        composeRule.onNodeWithTag("portrait").performTouchInput { swipeDown() }
+        composeRule.waitForIdle()
+
+        composeRule.onAllNodesWithTag("full player").assertCountEquals(0)
     }
 
     @Test
