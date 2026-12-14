@@ -1647,18 +1647,6 @@
     },
     {
       "letter": "א",
-      "he_name": "אָסָף הרופֵא",
-      "input_hash": "3c6645a7073694fc9087ef4d0dc8d87212a1760f5dddccb5bd0a3745df608940",
-      "name": "Asaf HaRofe",
-      "text": "A Jewish physician who was probably active in the 6th century CE and wrote a medical book that includes the \"Physician's Oath\" in Hebrew. He may have been Asaf ben Berechiah, who was also called Asaf the Jerahmeelite, Rabbenu Asaf, and other names. A hospital near Tzrifin, founded as a military hospital in 1949, is named after him.",
-      "spellings_hash": "b17349b224b099a637fc862283470aa3c0809855b8db37d5b228d646624e13e9",
-      "opening": "Asaf HaRofe Street is named for Asaf the Physician, a Jewish physician who was probably active in the 6th century CE and wrote a medical book that includes the \"Physician's Oath\" in Hebrew.",
-      "replaces": "A Jewish physician who was probably active in the 6th century CE and wrote a medical book that includes the \"Physician's Oath\" in Hebrew.",
-      "opening_hash": "aa8d7e81a99ced627949a220f52dcdad49a4db7cb2acb99319a1566ac86b8e91",
-      "names_hash": "ec53cc112473973fb8fda481f7884e23eff40615345a00021d72664532e8b411"
-    },
-    {
-      "letter": "א",
       "he_name": "אסתר המלכה",
       "input_hash": "4874371484d7b0f212316d5d2aa215c09893cc46c96ba87967b7ca55562934b5",
       "name": "Queen Esther",
@@ -3491,18 +3479,6 @@
     },
     {
       "letter": "ב",
-      "he_name": "ברכיה",
-      "input_hash": "1c2e86902310ea221b179c391a6706ad8749af3ad108e6fcbcfad22ee2957079",
-      "name": "Berechiah",
-      "text": "An Amora of the Land of Israel who was a master of aggadah, coining wise sayings and parables, but was also a recognized authority on halakhah. To encourage acts of loving-kindness, he said: “If you see that the merit of the fathers has faltered and the merit of the mothers has collapsed, go and cleave to loving-kindness” (Jerusalem Talmud, Tractate Sanhedrin). Berechiah was also the name of several figures in the Bible, among them the father of the prophet Zecharya; a son of Zerubavel, who led the first Return to Zion in the days of Cyrus; one of the Levites; and one of the heads of the tribe of Ephraim.",
-      "spellings_hash": "67e8a9bea41c5399e3437bab2fd0d7665534244913afde6d12efeaf0cfb307fc",
-      "opening": "Berechiah Street is named for Berechiah, an Amora of the Land of Israel who was a master of aggadah, coining wise sayings and parables, but was also a recognized authority on halakhah.",
-      "replaces": "An Amora of the Land of Israel who was a master of aggadah, coining wise sayings and parables, but was also a recognized authority on halakhah.",
-      "opening_hash": "2488d47450e3e697645e02939dbb6410d97a11dc2f4dd15ee8c44b91c18353cc",
-      "names_hash": "3d7c5ca0587d8db95f872858f970f64ff35e3b54cf33fbc1d853b7d45e252a8f"
-    },
-    {
-      "letter": "ב",
       "he_name": "ברכיהו הנקדן",
       "input_hash": "c5b12d93c237722250260de661df60da938147ed4c05db706e1de0cd2b2c1ca5",
       "name": "Brachyahu HaNakdan",
@@ -3912,18 +3888,6 @@
       "replaces": "A brigade of the IDF credited with halting the Egyptian army in the south during the War of Independence.",
       "opening_hash": "1e2768bc89a887f13db08d31236d7b898471609793f01dcad042a2750a7ce0fa",
       "names_hash": "0aff4dae2e822b6bbfde96b1d0eb4324572efe900d8956e4f875919444a3c14f"
-    },
-    {
-      "letter": "ג",
-      "he_name": "גדיש",
-      "input_hash": "8ff06db00b1958f015f2b07f9669fcd28b8fb8de2c0a77222912d918503fed3f",
-      "name": "Gadish",
-      "text": "The name is symbolic: a gadish is a heap of harvested grain before it is bound into sheaves. Nearby are Dagan, Kama and Shibolim Streets.\n\nGadish is also the name of a moshav in the Ta'anach region, southwest of Afula, founded in 1956 by immigrants from Morocco.",
-      "spellings_hash": "248a7c8da1723db6778b2b73aad3f252b3d31a2f4e7d5e50a8de0039b9cc225a",
-      "opening": "Gadish Street has a symbolic name: a gadish is a heap of harvested grain before it is bound into sheaves.",
-      "replaces": "The name is symbolic: a gadish is a heap of harvested grain before it is bound into sheaves.",
-      "opening_hash": "115187d92334c1f38df3006c06bbb86638fb6fa81c4ffbb528013db5a27285eb",
-      "names_hash": "c2dc3de51ec6b7669bd4121c13e3f2f2a15186afff7bb4654918feada247292e"
     },
     {
       "letter": "ג",
@@ -8015,18 +7979,6 @@
     },
     {
       "letter": "ה",
-      "he_name": "הרכבת",
-      "input_hash": "16b737d042ac718aa0204d12740a03710a4bbd513aaa38b937d635ecf3c51ce9",
-      "name": "Railway",
-      "text": "The railway is a means of transportation and transport that began to develop in England in the 19th century. The first railway in the Land of Israel ran on the line from Jerusalem to Jaffa, starting in 1892. In the 1930s this street was paved along the tracks, and the second station was built on it (the first was in Jaffa).",
-      "spellings_hash": "eb609f990a87178bb122a25931cde963e2e1e818bf23721f21e246e9265c91ba",
-      "opening": "HaRakevet means the railway.",
-      "replaces": "",
-      "opening_hash": "c9c1925ee82edc2855500e0bb797880180736612308fc379097612847d5a1e09",
-      "names_hash": "d5f6274c18087c7afd9b82ba1fc9a4d8b67d50d98facadc7d256a056fdf321e1"
-    },
-    {
-      "letter": "ה",
       "he_name": "הרכש",
       "input_hash": "45e31d6fc186a922c10f12bf1d333cd2c1275399d1668280249fbeedee0ffe39",
       "name": "Arms Procurement",
@@ -9244,18 +9196,6 @@
       "replaces": "",
       "opening_hash": "30c31a0d37f56a9c6f6bfc4219cb4ec741bafe95caea49cdcdfd68b25e79ec89",
       "names_hash": "d220e681ac3d384fb8c23f449108ebd47c79567b659f1c27fd172b146f3bb373"
-    },
-    {
-      "letter": "ז",
-      "he_name": "זכרון קדושים",
-      "input_hash": "1e8791c81447e6e708192365928db3decefa26b50ba67358ef492bd197951a3d",
-      "name": "Zichron Kedoshim",
-      "text": "A solemn pledge never to let go of the memory of the six million who were murdered in the Holocaust. Many streets in Tel Aviv commemorate communities that were wiped out in the Holocaust, and there are also streets named Kedoshei HaShoah (Holocaust Martyrs), HaPartizan HaYehudi (the Jewish Partisan) and others.",
-      "spellings_hash": "7329966b7122cfee13210246fc49971cb8ae1e455e8f72d52b93a1cd3516eb93",
-      "opening": "Zichron Kedoshim means the memory of the martyrs.",
-      "replaces": "",
-      "opening_hash": "8db3ab350a8c6d8c4d9399062fc554f24c89a52c59369224633c2e060cd1e2ec",
-      "names_hash": "82de2f83c2559537ebbe25c714ccf77120717288760669b22aa0cd100dc65d71"
     },
     {
       "letter": "ז",
@@ -11244,18 +11184,6 @@
       "replaces": "A large seabird that can also be seen in Israel.",
       "opening_hash": "14aa238212c1ca199e096f884cf443a22baf28d467d232f397253df2c0b006ee",
       "names_hash": "69c43768a554f5503ec54aafb12004ae0897f449c716d701d3e4dea4a082a3da"
-    },
-    {
-      "letter": "י",
-      "he_name": "יעבץ, זאב",
-      "input_hash": "1300f127206335ddc3b9d35a2d9d76e7c1ae1fe52342e5fea8860d91be0e6c22",
-      "name": "Ze'ev Jawitz",
-      "text": "Historian and writer, one of the first members of Chovevei Tzion. Born in Russian Poland, he became known for his article \"Migdal HaMe'ah\" (1887), which surveyed a century in the life of the Jewish people, 1786–1886, from the death of Moses Mendelssohn to the death of Moses Montefiore. He immigrated to the Land of Israel in 1888, settled in Yehudiya, and worked as a teacher and as a publisher of periodicals in the Land of Israel. As a teacher in Zichron Ya'akov from 1890, he was the first to establish Tu BiShvat as a tree-planting holiday, and he wrote textbooks and legends in biblical Hebrew. In 1894 he left for Lithuania, and from there moved to Germany and Britain. He wrote a large-scale history book, Toldot Yisrael (History of Israel), whose publication began in 1895.",
-      "spellings_hash": "86d8e70f0cd7329d3a836e9c39f55d41fb289ad22ab90211627de26fb7f03b56",
-      "opening": "Ya'avetz Street is named for Ze'ev Jawitz, historian and writer, one of the first members of Chovevei Tzion.",
-      "replaces": "Historian and writer, one of the first members of Chovevei Tzion.",
-      "opening_hash": "aa5dc0aec98d2ffdad867c9558ee8af01b62fc13dd713e9264f51b836fb0c993",
-      "names_hash": "2b0c6ec01ee3377f21e0ad3b394a3807d620d4f82af323615517e2dfed8c2d0e"
     },
     {
       "letter": "י",
