@@ -93,22 +93,15 @@ class StorySessionTest {
     }
 
     @Test
-    fun `the lock screen has play, pause, Previous and its progress bar, with no End walk`() {
+    fun `the lock screen has play, pause, Previous, Next and its progress bar, with no End walk`() {
         playDizengoff()
 
         assertEquals(emptyList<PlaybackState.CustomAction>(), session.state.customActions)
         assertEquals(
             PlaybackState.ACTION_PLAY or PlaybackState.ACTION_PAUSE or PlaybackState.ACTION_PLAY_PAUSE or
-                PlaybackState.ACTION_SEEK_TO or PlaybackState.ACTION_SKIP_TO_PREVIOUS,
+                PlaybackState.ACTION_SEEK_TO or PlaybackState.ACTION_SKIP_TO_PREVIOUS or PlaybackState.ACTION_SKIP_TO_NEXT,
             session.state.actions,
         )
-    }
-
-    @Test
-    fun `the lock screen always has Next, so its buttons don't move`() {
-        playDizengoff()
-
-        assertEquals(PlaybackState.ACTION_SKIP_TO_NEXT, session.state.actions and PlaybackState.ACTION_SKIP_TO_NEXT)
     }
 
     @Test

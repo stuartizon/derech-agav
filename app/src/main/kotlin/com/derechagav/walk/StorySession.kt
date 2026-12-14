@@ -152,7 +152,9 @@ class StorySession(
             .setActions(
                 PlaybackState.ACTION_PLAY or PlaybackState.ACTION_PAUSE or PlaybackState.ACTION_PLAY_PAUSE or
                     PlaybackState.ACTION_SEEK_TO or PlaybackState.ACTION_SKIP_TO_PREVIOUS or
-                    if (nowPlaying.hasNext) PlaybackState.ACTION_SKIP_TO_NEXT else 0L,
+                    // Android can't grey a button out, so Next stays, doing nothing on the newest
+                    // story, rather than vanish and move the other buttons.
+                    PlaybackState.ACTION_SKIP_TO_NEXT,
             )
             .build()
     }
