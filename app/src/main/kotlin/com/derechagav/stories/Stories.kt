@@ -23,52 +23,42 @@ data class Recording(val uri: String, val seconds: Float) {
     val millis: Long get() = (seconds * 1000).roundToLong()
 }
 
-/** The stories, by the Hebrew name of their street guide entry. */
-class Stories(private val byEntry: Map<String, Story>) {
+/** The stories, by the permanent IDs of the streets that tell them. */
+class Stories(private val byStreetId: Map<Int, Story>) {
 
-    /** The story the street shapes give for this [street], or null if it has none. */
-    fun forStreet(street: Street): Story? = street.story?.let(byEntry::get)
+    /** The story for this [street], or null if it has none. */
+    fun forStreet(street: Street): Story? = street.id?.let(byStreetId::get)
 
     companion object {
         /**
-         * Reads the stories from the [guide]'s English translation
-         * (pipeline/processed/street-guide.en.json) that have a recording
-         * (pipeline/processed/recordings.json) downloaded to [recordingsDir]. A story whose
-         * recording isn't on the phone yet is left out, so its street waits until it is.
+         * Reads the stories from the stories file (pipeline/processed/stories.json) whose
+         * recording is downloaded to [recordingsDir]. A story whose recording isn't on the phone
+         * yet is left out, so its streets wait until it is.
          */
-        fun fromJson(guide: String, recordings: String, recordingsDir: File): Stories {
-            val recorded = JSONObject(recordings).getJSONObject("recordings")
-            val entries = JSONObject(guide).getJSONArray("entries")
-            val byEntry = (0 until entries.length()).map(entries::getJSONObject).mapNotNull { entry ->
-                val name = entry.getString("he_name")
-                val recording = recorded.optJSONObject(name) ?: return@mapNotNull null
+        fun fromJson(json: String, recordingsDir: File): Stories {
+            val stories = JSONObject(json).getJSONArray("stories")
+            val byStreetId = mutableMapOf<Int, Story>()
+            for (i in 0 until stories.length()) {
+                val story = stories.getJSONObject(i)
+                val recording = story.getJSONObject("recording")
                 val file = File(recordingsDir, "${recording.getString("sha256")}.mp3")
-                if (!file.exists()) return@mapNotNull null
-                name to Story(
-                    entry = name,
-                    person = entry.getString("name"),
-                    text = openedText(entry),
+                if (!file.exists()) continue
+                val told = Story(
+                    entry = story.getString("entry"),
+                    person = story.getString("person"),
+                    text = story.getString("text"),
                     recording = Recording(uri = Uri.fromFile(file).toString(), seconds = recording.getDouble("seconds").toFloat()),
                 )
-            }.toMap()
-            return Stories(byEntry)
+                val streets = story.getJSONArray("streets")
+                for (j in 0 until streets.length()) byStreetId[streets.getInt(j)] = told
+            }
+            return Stories(byStreetId)
         }
     }
 }
 
-/**
- * An [entry]'s text, starting with its opening, which says the street and who or what it's named
- * after, in place of the start of the text it replaces.
- */
-private fun openedText(entry: JSONObject): String {
-    val text = entry.getString("text")
-    val opening = entry.optString("opening").ifEmpty { return text }
-    val rest = text.removePrefix(entry.optString("replaces")).trimStart()
-    return if (rest.isEmpty()) opening else "$opening $rest"
-}
-
-/** Reads the bundled stories and the list of their downloaded recordings, in the background. */
+/** Reads the bundled stories, those whose recording has downloaded, in the background. */
 suspend fun loadStories(context: Context): Stories = withContext(Dispatchers.Default) {
-    val read = { name: String -> context.assets.open(name).bufferedReader().use { it.readText() } }
-    Stories.fromJson(read(MapAssets.STORIES), read(MapAssets.RECORDINGS), recordingsDir(context))
+    val json = context.assets.open(MapAssets.STORIES).bufferedReader().use { it.readText() }
+    Stories.fromJson(json, recordingsDir(context))
 }

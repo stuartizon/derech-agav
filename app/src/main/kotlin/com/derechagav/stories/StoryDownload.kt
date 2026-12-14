@@ -9,13 +9,13 @@ import java.security.MessageDigest
 /** A story's recording to download: its file's SHA-256, which also names it, and where it is. */
 data class RecordingFile(val sha256: String, val url: String) {
     companion object {
-        /** The recordings in the list that comes with the app (pipeline/processed/recordings.json). */
+        /** The stories' recordings, from the stories file (pipeline/processed/stories.json). */
         fun listFromJson(json: String): List<RecordingFile> {
-            val recordings = JSONObject(json).getJSONObject("recordings")
-            return recordings.keys().asSequence().map { name ->
-                val recording = recordings.getJSONObject(name)
+            val stories = JSONObject(json).getJSONArray("stories")
+            return (0 until stories.length()).map { i ->
+                val recording = stories.getJSONObject(i).getJSONObject("recording")
                 RecordingFile(recording.getString("sha256"), recording.getString("url"))
-            }.toList()
+            }
         }
     }
 }
