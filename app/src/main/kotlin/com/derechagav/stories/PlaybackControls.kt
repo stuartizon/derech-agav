@@ -10,8 +10,9 @@ import androidx.compose.ui.unit.dp
 import com.derechagav.R
 
 /**
- * Previous, which plays the story again from its start instead more than 3 seconds in or on the
- * walk's first story, play/pause, and Next, which skips to the end of the walk's newest story.
+ * Previous, play/pause and Next. Previous goes back a story, or restarts this one when it's more
+ * than 3 seconds in or the walk's first. Next goes on a story, or skips to the end of this one
+ * when it's the walk's newest.
  */
 @Composable
 fun PlaybackControls(nowPlaying: NowPlaying, controls: PlayerControls, modifier: Modifier = Modifier) {
