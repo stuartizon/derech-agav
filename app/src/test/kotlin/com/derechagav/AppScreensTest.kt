@@ -567,11 +567,13 @@ class AppScreensTest {
     }
 
     @Test
-    fun `next is greyed out on the newest story, and previous isn't`() {
+    fun `next on the newest story skips to its end`() {
         openFullPlayer()
 
-        composeRule.onNodeWithContentDescription("Next").performScrollTo().assertIsNotEnabled()
-        composeRule.onNodeWithContentDescription("Previous").assertIsEnabled()
+        composeRule.onNodeWithContentDescription("Next").performScrollTo().performClick()
+        composeRule.waitForIdle()
+
+        composeRule.onNodeWithContentDescription("Play").assertIsDisplayed()
     }
 
     @Test

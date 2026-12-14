@@ -105,13 +105,14 @@ class StorySessionTest {
     }
 
     @Test
-    fun `Next on the lock screen does nothing on the newest story`() {
+    fun `Next on the lock screen skips to the end of the newest story`() {
         playDizengoff()
 
         session.callback.onSkipToNext()
         idle()
 
         assertEquals("Dizengoff Street", session.metadata!!.getString(MediaMetadata.METADATA_KEY_TITLE))
+        assertTrue(playback.nowPlaying!!.finished)
     }
 
     @Test
