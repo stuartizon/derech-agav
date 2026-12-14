@@ -2,6 +2,8 @@
 
 Date: 2026-12-07
 
+Superseded in part by [0033](0033-keep-stories-in-their-own-file-found-by-street-id.md), for the street shapes carrying each street's story.
+
 ## Context
 
 The app saves the streets you've walked on the phone ([0010](0010-no-accounts-progress-on-the-phone.md)), keyed by each street's permanent ID ([0016](0016-publish-content-as-versioned-json.md)). The street shapes are built from OpenStreetMap, which has no ID for a street, only for its ways, and ways are split, merged and renamed all the time. Names alone aren't stable either: OpenStreetMap's mappers fix spellings, and numbered streets get named.

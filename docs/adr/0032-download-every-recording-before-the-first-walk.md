@@ -4,6 +4,8 @@ Date: 2026-12-12
 
 Supersedes [0009](0009-download-the-whole-citys-audio.md).
 
+Superseded in part by [0033](0033-keep-stories-in-their-own-file-found-by-street-id.md), for the list of recordings to download.
+
 ## Context
 
 Every story is recorded in advance ([0024](0024-narrate-with-gemini-tts-names-in-pointed-hebrew.md)). With all 1,819 stories recorded, the recordings come to about 800 MB, far too much to bundle in the app, which is how test builds have carried them so far. Fetching each story's recording as it starts would tell a server which street the user is on, and would need signal mid-walk. A download of the stories near the user would need their location, which the app doesn't have at first open.

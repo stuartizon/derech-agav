@@ -80,7 +80,8 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git switch -c "$branch"
-          git add pipeline/raw/osm.properties pipeline/processed/street-index.json
+          ./go build-stories
+          git add pipeline/raw/osm.properties pipeline/processed/street-index.json pipeline/processed/stories.json
           git commit -m "⬆️ Refresh the OpenStreetMap data to $today"
           git push -u origin "$branch"
 

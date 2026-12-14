@@ -81,7 +81,8 @@ jobs:
         id: commit
         if: always() && steps.upload.outcome == 'success'
         run: |
-          git add pipeline/processed/recordings.json 2> /dev/null || true
+          ./go build-stories
+          git add pipeline/processed/recordings.json pipeline/processed/stories.json 2> /dev/null || true
           if git diff --cached --quiet; then
             echo "Nothing changed."
             exit 0
