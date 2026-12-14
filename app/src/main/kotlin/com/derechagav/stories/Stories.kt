@@ -11,11 +11,11 @@ import java.io.File
 import kotlin.math.roundToLong
 
 /**
- * The story of who or what a street is named after: the street guide entry with the Hebrew
- * heading [heName], which identifies the story, with the English [name] of who or what it's
- * about, its English [text] and its [recording].
+ * The story of who or what a street is named after, from the street guide: its [id], the
+ * entry's Hebrew heading, which is unique and rarely changes, the English [name] of who or what
+ * it's about, its English [text] and its [recording].
  */
-data class Story(val heName: String, val name: String, val text: String, val recording: Recording)
+data class Story(val id: String, val name: String, val text: String, val recording: Recording)
 
 /** A story's recording: the [uri] of its file, downloaded to the phone, and how long it is. */
 data class Recording(val uri: String, val seconds: Float) {
@@ -44,7 +44,7 @@ class Stories(private val byStreetId: Map<Int, Story>) {
                 val file = File(recordingsDir, "${recording.getString("sha256")}.mp3")
                 if (!file.exists()) continue
                 val told = Story(
-                    heName = story.getString("he_name"),
+                    id = story.getString("id"),
                     name = story.getString("name"),
                     text = story.getString("text"),
                     recording = Recording(uri = Uri.fromFile(file).toString(), seconds = recording.getDouble("seconds").toFloat()),

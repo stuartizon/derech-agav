@@ -120,12 +120,12 @@ class StorySession(
             state = next
             session.setPlaybackState(state)
         }
-        if (nowPlaying?.story?.heName != shown) {
+        if (nowPlaying?.story?.id != shown) {
             metadata = nowPlaying?.let(::metadataOf)
             session.setMetadata(metadata)
         }
         val playing = nowPlaying?.playing == true
-        if (playing != wasPlaying || nowPlaying?.story?.heName != shown) onChange()
+        if (playing != wasPlaying || nowPlaying?.story?.id != shown) onChange()
     }
 
     /**
@@ -159,7 +159,7 @@ class StorySession(
     }
 
     private fun metadataOf(nowPlaying: NowPlaying): MediaMetadata = MediaMetadata.Builder()
-        .putString(MediaMetadata.METADATA_KEY_MEDIA_ID, nowPlaying.story.heName)
+        .putString(MediaMetadata.METADATA_KEY_MEDIA_ID, nowPlaying.story.id)
         .putString(MediaMetadata.METADATA_KEY_TITLE, nowPlaying.street)
         // Phones fill an empty second line with "Unknown", so it names the app.
         .putString(MediaMetadata.METADATA_KEY_ARTIST, context.getString(R.string.app_name))
