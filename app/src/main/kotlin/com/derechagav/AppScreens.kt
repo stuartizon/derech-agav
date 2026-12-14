@@ -19,6 +19,7 @@ import com.derechagav.map.TelAvivMap
 import com.derechagav.mytelaviv.MyTelAvivScreen
 import com.derechagav.onboarding.OnboardingScreen
 import com.derechagav.stories.PlayerControls
+import com.derechagav.stories.StoryDownloadStatus
 import com.derechagav.stories.StoryDownloads
 import com.derechagav.stories.rememberStoryDownloads
 import com.derechagav.ui.theme.DerechAgavTheme
@@ -58,6 +59,11 @@ fun AppScreens(
     var showMyTelAviv by rememberSaveable { mutableStateOf(false) }
     var showAbout by rememberSaveable { mutableStateOf(false) }
     val storyDownloads = downloads()
+    // Once the stories have downloaded, each time the app opens it checks for newer ones, which
+    // download quietly. Before that, Get started starts the first download.
+    LaunchedEffect(storyDownloads) {
+        if (storyDownloads.status.value == StoryDownloadStatus.Done) storyDownloads.start()
+    }
     DerechAgavTheme {
         if (showMap) {
             val location = rememberLocationPermission()
