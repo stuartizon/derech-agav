@@ -36,7 +36,7 @@ fun StoryDetails(nowPlaying: NowPlaying, controls: PlayerControls) {
         StoryPager(nowPlaying, controls.onNext, controls.onPrevious, Modifier.testTag("portrait")) { shown ->
             Box(contentAlignment = Alignment.Center, modifier = Modifier.fillMaxWidth()) {
                 PortraitPlaceholder(
-                    person = shown.story.person,
+                    person = shown.story.name,
                     shape = RoundedCornerShape(24.dp),
                     fontSize = 96.sp,
                     modifier = Modifier
@@ -47,7 +47,7 @@ fun StoryDetails(nowPlaying: NowPlaying, controls: PlayerControls) {
         }
     }
     Text(
-        text = nowPlaying.story.person,
+        text = nowPlaying.story.name,
         fontFamily = BrandFontFamily,
         fontWeight = FontWeight.ExtraBold,
         fontSize = 26.sp,

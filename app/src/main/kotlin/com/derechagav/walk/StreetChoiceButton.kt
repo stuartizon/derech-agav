@@ -51,7 +51,7 @@ fun StreetChoiceButton(choice: StreetChoice, onClick: () -> Unit) {
             modifier = Modifier.padding(start = 14.dp, top = 12.dp, end = 12.dp, bottom = 12.dp),
         ) {
             PortraitPlaceholder(
-                person = choice.story.person,
+                person = choice.story.name,
                 shape = CircleShape,
                 fontSize = 15.sp,
                 modifier = Modifier.size(44.dp),

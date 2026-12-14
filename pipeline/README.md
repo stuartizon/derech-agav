@@ -328,8 +328,8 @@ Most streets with no entry are numbered streets, bridges, parks and squares. Mos
 
 `./go build-stories` writes `processed/stories.json`, everything the app needs about the stories it plays ([ADR 0033](../docs/adr/0033-keep-stories-in-their-own-file-found-by-street-id.md)). It has a `format` number, for the file's shape, and a `stories` list, sorted by guide entry, each with:
 
-- `entry`: the guide entry's Hebrew heading.
-- `person`: who or what it's about, in English, from the translation.
+- `he_name`: the guide entry's Hebrew heading, which identifies the story.
+- `name`: the English name of who or what it's about, from the translation.
 - `text`: the English text, starting with its opening in place of the words it replaces (see [Translating it](#translating-it)).
 - `recording`: the recording's `url` on R2, `sha256` and length in `seconds`, from `processed/recordings.json`.
 - `streets`: the permanent IDs of the streets whose row in the street index names this entry.

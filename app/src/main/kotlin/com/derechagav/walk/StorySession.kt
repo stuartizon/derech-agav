@@ -120,12 +120,12 @@ class StorySession(
             state = next
             session.setPlaybackState(state)
         }
-        if (nowPlaying?.story?.entry != shown) {
+        if (nowPlaying?.story?.heName != shown) {
             metadata = nowPlaying?.let(::metadataOf)
             session.setMetadata(metadata)
         }
         val playing = nowPlaying?.playing == true
-        if (playing != wasPlaying || nowPlaying?.story?.entry != shown) onChange()
+        if (playing != wasPlaying || nowPlaying?.story?.heName != shown) onChange()
     }
 
     /**
@@ -159,12 +159,12 @@ class StorySession(
     }
 
     private fun metadataOf(nowPlaying: NowPlaying): MediaMetadata = MediaMetadata.Builder()
-        .putString(MediaMetadata.METADATA_KEY_MEDIA_ID, nowPlaying.story.entry)
+        .putString(MediaMetadata.METADATA_KEY_MEDIA_ID, nowPlaying.story.heName)
         .putString(MediaMetadata.METADATA_KEY_TITLE, nowPlaying.street)
         // Phones fill an empty second line with "Unknown", so it names the app.
         .putString(MediaMetadata.METADATA_KEY_ARTIST, context.getString(R.string.app_name))
         .putLong(MediaMetadata.METADATA_KEY_DURATION, nowPlaying.durationSeconds * 1000L)
-        .putBitmap(MediaMetadata.METADATA_KEY_ART, portraitArt(context, nowPlaying.story.person))
+        .putBitmap(MediaMetadata.METADATA_KEY_ART, portraitArt(context, nowPlaying.story.name))
         .build()
 
     /** Takes the story off the lock screen, once the walk ends. */
