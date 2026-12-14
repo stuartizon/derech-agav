@@ -1,16 +1,7 @@
 package com.derechagav.stories
 
 import androidx.compose.foundation.layout.PaddingValues
-import androidx.compose.foundation.pager.HorizontalPager
-import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.rememberUpdatedState
-import androidx.compose.runtime.setValue
-import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
@@ -30,52 +21,15 @@ fun MiniPlayerPager(
     onOpen: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    val walkStories = nowPlaying.walkStories
-    val count = walkStories.size.coerceAtLeast(1)
-    val current = nowPlaying.playingAt.coerceIn(0, count - 1)
-    val pager = rememberPagerState(initialPage = current) { count }
-
-    // Slides to the story the player has moved to, from the one beside it, so a jump over
-    // several stories is still a single slide.
-    var following by remember { mutableStateOf(false) }
-    LaunchedEffect(current) {
-        val from = pager.currentPage
-        if (from == current) return@LaunchedEffect
-        following = true
-        try {
-            if (from < current - 1) pager.scrollToPage(current - 1)
-            if (from > current + 1) pager.scrollToPage(current + 1)
-            pager.animateScrollToPage(current)
-        } finally {
-            following = false
-        }
-    }
-
-    // Plays the story a swipe settles on.
-    val playing by rememberUpdatedState(current)
-    val next by rememberUpdatedState(onNext)
-    val previous by rememberUpdatedState(onPrevious)
-    LaunchedEffect(pager) {
-        snapshotFlow { pager.settledPage }.collect { page ->
-            if (following) return@collect
-            if (page > playing) next()
-            if (page < playing) previous()
-        }
-    }
-
-    HorizontalPager(
-        state = pager,
+    StoryPager(
+        nowPlaying = nowPlaying,
+        onNext = onNext,
+        onPrevious = onPrevious,
         // The map's margins, which leave room for the card's shadow, with a gap between cards.
         contentPadding = PaddingValues(start = 10.dp, end = 10.dp, bottom = 18.dp),
         pageSpacing = 20.dp,
         modifier = modifier.testTag("mini player"),
-    ) { page ->
-        val shown = if (page == current || page !in walkStories.indices) {
-            nowPlaying
-        } else {
-            val story = walkStories[page]
-            NowPlaying(story.story, story.street, playing = false, progress = 0f, streetName = story.streetName)
-        }
+    ) { shown ->
         MiniPlayer(nowPlaying = shown, onPlayPause = onPlayPause, onOpen = onOpen)
     }
 }

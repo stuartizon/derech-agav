@@ -1,0 +1,82 @@
+package com.derechagav.stories
+
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.pager.HorizontalPager
+import androidx.compose.foundation.pager.rememberPagerState
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
+import androidx.compose.runtime.setValue
+import androidx.compose.runtime.snapshotFlow
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.dp
+
+/**
+ * The walk's stories side by side, each drawn by [content], showing the one [nowPlaying], as in
+ * a music app. Swiping left plays the next story, through [onNext], and right the previous one,
+ * through [onPrevious], with the page following the finger and springing back if there's no
+ * story that way. When the player moves to another story by itself, the page slides to it the
+ * same way.
+ */
+@Composable
+fun StoryPager(
+    nowPlaying: NowPlaying,
+    onNext: () -> Unit,
+    onPrevious: () -> Unit,
+    modifier: Modifier = Modifier,
+    contentPadding: PaddingValues = PaddingValues(0.dp),
+    pageSpacing: Dp = 0.dp,
+    content: @Composable (NowPlaying) -> Unit,
+) {
+    val walkStories = nowPlaying.walkStories
+    val count = walkStories.size.coerceAtLeast(1)
+    val current = nowPlaying.playingAt.coerceIn(0, count - 1)
+    val pager = rememberPagerState(initialPage = current) { count }
+
+    // Slides to the story the player has moved to, from the one beside it, so a jump over
+    // several stories is still a single slide.
+    var following by remember { mutableStateOf(false) }
+    LaunchedEffect(current) {
+        val from = pager.currentPage
+        if (from == current) return@LaunchedEffect
+        following = true
+        try {
+            if (from < current - 1) pager.scrollToPage(current - 1)
+            if (from > current + 1) pager.scrollToPage(current + 1)
+            pager.animateScrollToPage(current)
+        } finally {
+            following = false
+        }
+    }
+
+    // Plays the story a swipe settles on.
+    val playing by rememberUpdatedState(current)
+    val next by rememberUpdatedState(onNext)
+    val previous by rememberUpdatedState(onPrevious)
+    LaunchedEffect(pager) {
+        snapshotFlow { pager.settledPage }.collect { page ->
+            if (following) return@collect
+            if (page > playing) next()
+            if (page < playing) previous()
+        }
+    }
+
+    HorizontalPager(
+        state = pager,
+        contentPadding = contentPadding,
+        pageSpacing = pageSpacing,
+        modifier = modifier,
+    ) { page ->
+        val shown = if (page == current || page !in walkStories.indices) {
+            nowPlaying
+        } else {
+            val story = walkStories[page]
+            NowPlaying(story.story, story.street, playing = false, progress = 0f, streetName = story.streetName)
+        }
+        content(shown)
+    }
+}
