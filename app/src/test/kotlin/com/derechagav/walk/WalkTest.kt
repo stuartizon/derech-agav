@@ -90,6 +90,25 @@ class WalkTest {
     private val fixes = TestWalks.firstWalk()
 
     @Test
+    fun `loads the stories afresh for each walk, so updated stories play from the next walk`() {
+        var loads = 0
+        val counting = Walk(
+            playback = Playback(narrator),
+            loadStreets = { TestWalks.streetsAroundFirstWalk() },
+            loadStories = { loads++; stories },
+            walked = WalkedStreets(walkedFile, CoroutineScope(Dispatchers.IO + storeJob)),
+            scope = CoroutineScope(Dispatchers.IO + saves),
+            clock = { now },
+        )
+
+        runBlocking { counting.start() }
+        counting.end()
+        runBlocking { counting.start() }
+
+        assertEquals(2, loads)
+    }
+
+    @Test
     fun `isn't in progress until it starts`() {
         assertFalse(walk.inProgress)
 

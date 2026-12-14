@@ -1118,9 +1118,27 @@ class AppScreensTest {
 
     @Test
     fun `get started starts downloading the stories`() {
+        downloads.status.value = StoryDownloadStatus.Offline
         openMap()
 
         assertEquals(1, downloads.starts)
+    }
+
+    @Test
+    fun `opening the app with the stories downloaded checks for newer ones`() {
+        composeRule.setContent { AppScreens(map = standInMap, walk = { walk }, downloads = { downloads }) }
+        composeRule.waitForIdle()
+
+        assertEquals(1, downloads.starts)
+    }
+
+    @Test
+    fun `opening the app before the stories have downloaded leaves starting to Get started`() {
+        downloads.status.value = StoryDownloadStatus.Offline
+        composeRule.setContent { AppScreens(map = standInMap, walk = { walk }, downloads = { downloads }) }
+        composeRule.waitForIdle()
+
+        assertEquals(0, downloads.starts)
     }
 
     @Test

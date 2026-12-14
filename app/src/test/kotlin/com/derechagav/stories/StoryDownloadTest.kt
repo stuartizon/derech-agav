@@ -211,22 +211,79 @@ class StoryDownloadTest {
         assertEquals(listOf(manifestUrl), fetched)
     }
 
+    /** Newer stories, telling Dizengoff's story with a new take, published but not yet downloaded. */
+    private val newTake = "A new take".toByteArray()
+    private val newer by lazy {
+        storiesFile(
+            linkedMapOf(
+                "https://example.com/dizengoff-again.mp3" to newTake,
+                "https://example.com/lassalle.mp3" to lassalle,
+            ),
+        )
+    }
+
     @Test
-    fun `keeps the stories it has while newer ones download, then switches to them`() {
+    fun `keeps the stories it has while newer ones download`() {
         download.download(manifestUrl)
-        val newer = storiesFile(linkedMapOf("https://example.com/dizengoff-again.mp3" to "A new take".toByteArray()))
         publish(newer)
 
         downloadExpectingFailure()
 
         assertTrue(download.isComplete)
         assertArrayEquals(stories, storiesFile.readBytes())
+    }
 
-        server["https://example.com/dizengoff-again.mp3"] = "A new take".toByteArray()
+    @Test
+    fun `once newer stories have downloaded, keeps them aside until it switches to them`() {
+        download.download(manifestUrl)
+        publish(newer)
+        server["https://example.com/dizengoff-again.mp3"] = newTake
+
         download.download(manifestUrl)
 
-        assertTrue(download.isComplete)
+        assertArrayEquals(stories, storiesFile.readBytes())
+
+        download.switchToNewer()
+
         assertArrayEquals(newer, storiesFile.readBytes())
+    }
+
+    @Test
+    fun `switching deletes the recordings the newer stories don't tell`() {
+        download.download(manifestUrl)
+        publish(newer)
+        server["https://example.com/dizengoff-again.mp3"] = newTake
+        download.download(manifestUrl)
+
+        download.switchToNewer()
+
+        assertEquals(
+            setOf("${sha256(newTake)}.mp3", "${sha256(lassalle)}.mp3"),
+            dir.list()!!.toSet(),
+        )
+    }
+
+    @Test
+    fun `switching with nothing newer changes nothing`() {
+        download.download(manifestUrl)
+
+        download.switchToNewer()
+
+        assertArrayEquals(stories, storiesFile.readBytes())
+        assertEquals(3, dir.list()!!.size)
+    }
+
+    @Test
+    fun `fetches only the manifest when the stories it points to are waiting to be switched to`() {
+        download.download(manifestUrl)
+        publish(newer)
+        server["https://example.com/dizengoff-again.mp3"] = newTake
+        download.download(manifestUrl)
+        fetched.clear()
+
+        download.download(manifestUrl)
+
+        assertEquals(listOf(manifestUrl), fetched)
     }
 
     @Test
