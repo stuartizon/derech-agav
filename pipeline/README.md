@@ -18,8 +18,10 @@ The pipeline works from three outside sources:
 
 - `street-guide.en.json`: the guide's English translation (see [Translating it](#translating-it)).
 - `pointed-names.json`: the Hebrew names the stories are recorded with (see [Pointed names](#pointed-names)).
-- `recordings.json`: the stories recorded so far, each with its MP3's URL on R2 (see [Recording the stories](#recording-the-stories)). The app comes with this list and downloads the recordings it gives after onboarding.
+- `recordings.json`: the stories recorded so far, each with its MP3's URL on R2 (see [Recording the stories](#recording-the-stories)).
 - `street-index.json`: one row for each street, with its permanent ID (see [Street IDs](#street-ids)), the guide entry that tells its story (see [Matching it to the streets](#matching-it-to-the-streets)), each with how it was matched, and its English name (see [English names](#english-names)). The refresh workflow adds rows for new streets, for a person to check (see [Checking new streets](#checking-new-streets)).
+
+- `stories.json`: the stories file the app reads, built from the three above by `./go build-stories` (see [The stories file](#the-stories-file)). Don't edit it by hand.
 
 The map and the street shapes aren't committed. CI builds them from the pinned extract and uploads them to Cloudflare R2, and the app pins them (see [The map](#the-map)).
 
@@ -107,21 +109,25 @@ flowchart TD
     guide("raw/street-guide.json")
     english("processed/street-guide.en.json")
     index("processed/street-index.json")
+    buildStories["build-stories"]
+    recordings("processed/recordings.json")
+    stories("processed/stories.json")
 
     datagov --> fetchRegister --> register
     wikisource --> fetchGuide --> guide --> translate --> english
     index --> translate
+    english & recordings & index --> buildStories --> stories
 
     classDef step fill:#E8E8E8,stroke:#6B6B6B,color:#1E2A3A
     classDef r2 fill:#F8BBD7,stroke:#E0408A,color:#1E2A3A
     classDef repo fill:#7FB8E6,stroke:#1D5FA8,color:#1E2A3A
-    class fetchRegister,fetchGuide,translate step
-    class register,guide,english,index repo
+    class fetchRegister,fetchGuide,translate,buildStories step
+    class register,guide,english,index,recordings,stories repo
 ```
 
 The translation reads the street index for its English street names, so the stories spell names the way the streets do (see [Translating it](#translating-it)). The street index never reads the translation.
 
-The app bundles the map, the street shapes and the translated guide.
+`build-stories` joins the translation, the recordings and the street index's guide entries into the stories file. The app bundles the map, the street shapes and the stories file.
 
 ## What runs in CI and what's run by hand
 
@@ -134,6 +140,7 @@ The app bundles the map, the street shapes and the translated guide.
 | `fetch-street-register` | By hand, on your own computer | data.gov.il turns away some cloud machines. The register changes only when streets are named |
 | `translate-street-guide` | By hand | Each run costs money, and the translation is reviewed in a pull request |
 | `record-stories` | By hand, from the **Record stories** workflow in the Actions tab | Each recording costs money, and is listened to before it ships |
+| `build-stories` | By hand after changing the translation, the recordings or the street index, and by the workflows that change them | The stories file is committed with the files it's built from, so the app build needs no Python. The tests fail if it's out of date |
 
 They're all in one Python project because they share code, and the street shapes build uses the register and the guide.
 
@@ -188,7 +195,7 @@ The **Refresh OpenStreetMap data** workflow brings in new data. It runs on the f
 ./go build-street-shapes --add-new-streets  # also adds rows to processed/street-index.json for new streets
 ```
 
-Each feature is one street: all the OpenStreetMap ways with the same Hebrew `name`, counting the Hebrew geresh and gershayim (׳ ״) as a plain apostrophe and quote mark, since OpenStreetMap spells some streets both ways, joined into a `MultiLineString`, with its permanent `id` (see [Street IDs](#street-ids)), `story` (the key of the street guide entry that tells its story, which the app looks up in the translated guide, or `null`), `name`, `name_en` (its English name from its row in the street index, or `null`; see [English names](#english-names)) and `osm_way_ids` properties. It has only walkable highways, so no motorways or trunk roads, and no service roads with names that describe them, like the Central Bus Station's ramps ("Floor 2") and car park entrances, and only streets inside Tel Aviv-Yafo's municipal boundary from OpenStreetMap; a way that crosses the city line is kept whole. The code is in `src/derech_agav_pipeline/street_shapes/`, and the tests in `street_shapes_checks/` check the real file: that well-known streets are there with English names, that the neighbouring towns aren't, that every street's row is checked, and that it fits a 5 MB budget.
+Each feature is one street: all the OpenStreetMap ways with the same Hebrew `name`, counting the Hebrew geresh and gershayim (׳ ״) as a plain apostrophe and quote mark, since OpenStreetMap spells some streets both ways, joined into a `MultiLineString`, with its permanent `id` (see [Street IDs](#street-ids)), `name`, `name_en` (its English name from its row in the street index, or `null`; see [English names](#english-names)) and `osm_way_ids` properties. It has only walkable highways, so no motorways or trunk roads, and no service roads with names that describe them, like the Central Bus Station's ramps ("Floor 2") and car park entrances, and only streets inside Tel Aviv-Yafo's municipal boundary from OpenStreetMap; a way that crosses the city line is kept whole. The code is in `src/derech_agav_pipeline/street_shapes/`, and the tests in `street_shapes_checks/` check the real file: that well-known streets are there with English names, that the neighbouring towns aren't, that every street's row is checked, and that it fits a 5 MB budget.
 
 The publish-map job uploads `streets.geojson` to R2 with the map. The app pins it in `app/street-shapes.properties`, the same way as the map, and bundles it.
 
@@ -300,7 +307,7 @@ The stories are recorded with Gemini's text to speech, model `gemini-3.8-flash-t
 
 `recording_hash` is a hash of the spoken text, the model, the voice and the style, so a story is only recorded again when one of those changes. Takes differ from run to run, so `--again` records the named stories again anyway, for a better take.
 
-It needs `GEMINI_API_KEY` and `R2_PUBLIC_URL`, and costs money, so it's usually run from the **Record stories** workflow in the Actions tab, on a branch: give it the stories, one per line, and tick "again" for a new take. The workflow uploads the new recordings to R2 and commits `processed/recordings.json` back to the branch, for the pull request to be listened to before it merges.
+It needs `GEMINI_API_KEY` and `R2_PUBLIC_URL`, and costs money, so it's usually run from the **Record stories** workflow in the Actions tab, on a branch: give it the stories, one per line, and tick "again" for a new take. The workflow uploads the new recordings to R2 and commits `processed/recordings.json` and the stories file back to the branch, for the pull request to be listened to before it merges.
 
 To listen to them, open the link in the run's summary: a web page on R2, `review/<branch>.html`, with every story the branch has recorded, its audio, the text the app shows and the spoken text. Stories whose take still has problems come first, with what was written and heard, then the rest, newest take first, with when each was recorded, in Israel time, and the stories new or re-taken since `main` marked. Recordings made before takes were timed come after, those new or re-taken first. Run the workflow with no stories to only make the page. `./go review-recordings BEFORE` builds the same page as `out/review.html`, marking the stories new or re-taken since `BEFORE`, an earlier `recordings.json`; the page plays the recordings from R2.
 
@@ -316,3 +323,17 @@ A pointer leads to the entry it points to. An entry whose name another entry sha
 A street with no entry says `"none"`. A new row with anything but `"same name"` is left with `"checked": false` for a person, or Claude, to check (see [Checking new streets](#checking-new-streets)). To fix one, set its `guide_entry` to the entry's Hebrew `name` exactly as `street-guide.json` has it, or `null` when the street has no entry, and set `guide_entry_matched_by` to `"by hand"`.
 
 Most streets with no entry are numbered streets, bridges, parks and squares. Most entries with no street are for streets that have since been renamed or aren't walkable, and photo captions the parser took for entries, and about 60 from the PDF of the streets named since 2005 are for streets that OpenStreetMap doesn't have yet, or doesn't have inside the city's walkable streets; a refresh that brings them in matches them as usual.
+
+## The stories file
+
+`./go build-stories` writes `processed/stories.json`, everything the app needs about the stories it plays ([ADR 0033](../docs/adr/0033-keep-stories-in-their-own-file-found-by-street-id.md)). It has a `format` number, for the file's shape, and a `stories` list, sorted by guide entry, each with:
+
+- `entry`: the guide entry's Hebrew heading.
+- `person`: who or what it's about, in English, from the translation.
+- `text`: the English text, starting with its opening in place of the words it replaces (see [Translating it](#translating-it)).
+- `recording`: the recording's `url` on R2, `sha256` and length in `seconds`, from `processed/recordings.json`.
+- `streets`: the permanent IDs of the streets whose row in the street index names this entry.
+
+Only stories with a recording and at least one street go in. The app finds the story for the street you're on by its ID, so the street shapes don't say which story a street has. The code is in `src/derech_agav_pipeline/stories/`.
+
+Run it after changing the translation, the recordings or the street index, and commit the file with them. The Translate street guide, Record stories and Refresh OpenStreetMap data workflows run it themselves, and the pipeline's tests fail if the committed file is out of date.
