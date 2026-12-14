@@ -21,9 +21,7 @@ The pipeline works from three outside sources:
 - `recordings.json`: the stories recorded so far, each with its MP3's URL on R2 (see [Recording the stories](#recording-the-stories)).
 - `street-index.json`: one row for each street, with its permanent ID (see [Street IDs](#street-ids)), the guide entry that tells its story (see [Matching it to the streets](#matching-it-to-the-streets)), each with how it was matched, and its English name (see [English names](#english-names)). The refresh workflow adds rows for new streets, for a person to check (see [Checking new streets](#checking-new-streets)).
 
-- `stories.json`: the stories file the app reads, built from the three above by `./go build-stories` (see [The stories file](#the-stories-file)). Don't edit it by hand.
-
-The map and the street shapes aren't committed. CI builds them from the pinned extract and uploads them to Cloudflare R2, and the app pins them (see [The map](#the-map)).
+The map, the street shapes and the stories file aren't committed. CI builds the map and street shapes from the pinned extract and uploads them to Cloudflare R2, and the app pins them (see [The map](#the-map)). CI builds the stories file from the translation, the recordings and the street index, and publishes it to R2, where the app downloads it (see [The stories file](#the-stories-file)).
 
 ## How the steps fit together
 
@@ -120,25 +118,21 @@ flowchart TD
     guide("raw/street-guide.json")
     english("processed/street-guide.en.json")
     index("processed/street-index.json")
-    buildStories["build-stories"]
-    recordings("processed/recordings.json")
-    stories("processed/stories.json")
 
     datagov --> fetchRegister --> register
     wikisource --> fetchGuide --> guide --> translate --> english
     index --> translate
-    english & recordings & index --> buildStories --> stories
 
     classDef step fill:#E8E8E8,stroke:#6B6B6B,color:#1E2A3A
     classDef r2 fill:#F8BBD7,stroke:#E0408A,color:#1E2A3A
     classDef repo fill:#7FB8E6,stroke:#1D5FA8,color:#1E2A3A
-    class fetchRegister,fetchGuide,translate,buildStories step
-    class register,guide,english,index,recordings,stories repo
+    class fetchRegister,fetchGuide,translate step
+    class register,guide,english,index repo
 ```
 
 The translation reads the street index for its English street names, so the stories spell names the way the streets do (see [Translating it](#translating-it)). The street index never reads the translation.
 
-`build-stories` joins the translation, the recordings and the street index's guide entries into the stories file. The app bundles the map, the street shapes and the stories file.
+The app bundles the map and the street shapes, and downloads the stories (see [On a merge to main](#on-a-merge-to-main)).
 
 ## What runs in CI and what's run by hand
 
@@ -151,7 +145,7 @@ The translation reads the street index for its English street names, so the stor
 | `fetch-street-register` | By hand, on your own computer | data.gov.il turns away some cloud machines. The register changes only when streets are named |
 | `translate-street-guide` | By hand | Each run costs money, and the translation is reviewed in a pull request |
 | `record-stories` | By hand, from the **Record stories** workflow in the Actions tab | Each recording costs money, and is listened to before it ships |
-| `build-stories` | By hand after changing the translation, the recordings or the street index, and by the workflows that change them | The stories file is committed with the files it's built from, so the app build needs no Python. The tests fail if it's out of date |
+| `build-stories`, `build-manifest` | In CI's **publish-stories** job, after a merge to `main` that changes the translation, the recordings, the street index or their code, or when started by hand from the Actions tab on `main` | The app downloads the stories, so they're published from `main` only, after review, and reach installed apps without a new release |
 
 They're all in one Python project because they share code, and the street shapes build uses the register and the guide.
 
@@ -318,7 +312,7 @@ The stories are recorded with Gemini's text to speech, model `gemini-3.8-flash-t
 
 `recording_hash` is a hash of the spoken text, the model, the voice and the style, so a story is only recorded again when one of those changes. Takes differ from run to run, so `--again` records the named stories again anyway, for a better take.
 
-It needs `GEMINI_API_KEY` and `R2_PUBLIC_URL`, and costs money, so it's usually run from the **Record stories** workflow in the Actions tab, on a branch: give it the stories, one per line, and tick "again" for a new take. The workflow uploads the new recordings to R2 and commits `processed/recordings.json` and the stories file back to the branch, for the pull request to be listened to before it merges.
+It needs `GEMINI_API_KEY` and `R2_PUBLIC_URL`, and costs money, so it's usually run from the **Record stories** workflow in the Actions tab, on a branch: give it the stories, one per line, and tick "again" for a new take. The workflow uploads the new recordings to R2 and commits `processed/recordings.json` back to the branch, for the pull request to be listened to on the review page before it merges. The app gets the new recordings once the pull request merges and the stories are published.
 
 To listen to them, open the link in the run's summary: a web page on R2, `review/<branch>.html`, with every story the branch has recorded, its audio, the text the app shows and the spoken text. Stories whose take still has problems come first, with what was written and heard, then the rest, newest take first, with when each was recorded, in Israel time, and the stories new or re-taken since `main` marked. Recordings made before takes were timed come after, those new or re-taken first. Run the workflow with no stories to only make the page. `./go review-recordings BEFORE` builds the same page as `out/review.html`, marking the stories new or re-taken since `BEFORE`, an earlier `recordings.json`; the page plays the recordings from R2.
 
@@ -337,7 +331,7 @@ Most streets with no entry are numbered streets, bridges, parks and squares. Mos
 
 ## The stories file
 
-`./go build-stories` writes `processed/stories.json`, everything the app needs about the stories it plays ([ADR 0033](../docs/adr/0033-keep-stories-in-their-own-file-found-by-street-id.md)). It has a `format` number, for the file's shape, and a `stories` list, sorted by guide entry, each with:
+`./go build-stories` writes `out/stories.json`, everything the app needs about the stories it plays ([ADR 0033](../docs/adr/0033-keep-stories-in-their-own-file-found-by-street-id.md)). It has a `format` number, for the file's shape, and a `stories` list, sorted by guide entry, each with:
 
 - `id`: the guide entry's Hebrew heading, which identifies the story. It isn't shown: the app uses it to play each story once per walk, to list the walk's stories and as the lock screen's media ID. It's the Hebrew heading rather than the English name because the English names aren't unique (two stories are both "Righteous Among the Nations") and change when names are respelled (Judah Leib became Yehuda Leib), while the headings come straight from the guide, are all different and rarely change. The street index's `guide_entry` points to it too. It isn't a street ID: one story can belong to several streets, like Nordau Boulevard and Nordau Alley.
 - `name`: the English name of who or what it's about, from the translation.
@@ -347,11 +341,11 @@ Most streets with no entry are numbered streets, bridges, parks and squares. Mos
 
 Only stories with a recording and at least one street go in. The app finds the story for the street you're on by its ID, so the street shapes don't say which story a street has. The code is in `src/derech_agav_pipeline/stories/`.
 
-Run it after changing the translation, the recordings or the street index, and commit the file with them. The Translate street guide, Record stories and Refresh OpenStreetMap data workflows run it themselves, and the pipeline's tests fail if the committed file is out of date.
+It isn't committed: CI builds it when it publishes the stories (see below), and the app downloads it ([ADR 0035](../docs/adr/0035-download-the-stories-from-the-manifest.md)). Run it yourself to look at the file.
 
 ### Publishing the stories
 
-On a merge to `main` that changes the stories, the Pipeline workflow's **publish-stories** job builds the stories file again and publishes it to R2, for apps to update from without a new release ([ADR 0034](../docs/adr/0034-point-the-app-to-the-current-stories-with-a-manifest.md)):
+On a merge to `main` that changes the stories, the Pipeline workflow's **publish-stories** job builds the stories file and publishes it to R2, for apps to download without a new release ([ADR 0034](../docs/adr/0034-point-the-app-to-the-current-stories-with-a-manifest.md)):
 
 1. `build-manifest` checks that every recording the stories file lists is on R2 under `app/audio/`, where Record stories uploads them, and fails if one isn't. Then it writes the manifest.
 2. CI uploads the stories file under its SHA-256, `app/stories/<sha256>.json`, which never changes, then the manifest, `app/v1/manifest.json`, last.

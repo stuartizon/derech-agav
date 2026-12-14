@@ -4,6 +4,8 @@ Date: 2026-12-14
 
 Supersedes in part [0027](0027-street-ids-from-the-national-street-register.md), for where the street shapes carry each street's story, and [0032](0032-download-every-recording-before-the-first-walk.md), for the list of recordings to download.
 
+Superseded in part by [0035](0035-download-the-stories-from-the-manifest.md), for committing the stories file and bundling it in the app.
+
 ## Context
 
 The street shapes carried each street's story, as the key of its guide entry, and the app bundled the translated guide and the list of recordings beside them. So linking a street to a story changed the street shapes, which are map data, built from OpenStreetMap and pinned in the app. The map and the stories change for different reasons and on different schedules, and both are to update without a new app: the map with [#154](https://github.com/stuartizon/derech-agav/issues/154) and the stories with [#229](https://github.com/stuartizon/derech-agav/issues/229). Story data has to be able to move on its own.
