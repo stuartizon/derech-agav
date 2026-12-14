@@ -4,6 +4,8 @@ name: Pipeline
 # publish-map: build the real map and street shapes from the pinned OpenStreetMap extract, check
 # them and publish them to Cloudflare R2, when either build or the pin changes on main, or when
 # run by hand from the Actions tab on any branch.
+# publish-stories: publish the stories file to R2 and point the manifest the app checks to it,
+# when the stories change on main, or when run by hand from the Actions tab on main.
 
 on:
   pull_request:
@@ -112,3 +114,74 @@ jobs:
           } | tee -a "$GITHUB_STEP_SUMMARY"
 
 
+
+  publish-stories:
+    name: Publish the stories and their manifest
+    needs: check
+    # Only from main: a branch's stories mustn't reach installed apps.
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    concurrency:
+      group: publish-stories
+      cancel-in-progress: false
+    permissions:
+      contents: read
+    env:
+      AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+      AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+      AWS_DEFAULT_REGION: auto
+      # R2 rejects the checksums newer AWS CLIs send by default.
+      AWS_REQUEST_CHECKSUM_CALCULATION: when_required
+      AWS_RESPONSE_CHECKSUM_VALIDATION: when_required
+      R2_ENDPOINT: https://${{ vars.R2_ACCOUNT_ID }}.r2.cloudflarestorage.com
+      R2_PUBLIC_URL: ${{ vars.R2_PUBLIC_URL }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 2
+
+      - name: Check whether the stories changed
+        id: changed
+        run: |
+          if [ "$GITHUB_EVENT_NAME" = workflow_dispatch ] || ! git diff --quiet HEAD^ HEAD -- \
+              pipeline/processed/stories.json pipeline/src/derech_agav_pipeline/stories \
+              pipeline/Dockerfile pipeline/uv.lock docker-compose.yml; then
+            echo "stories=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "The stories didn't change, so there's nothing new to publish." >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+      # Built again here rather than taken from the commit, so what's published always comes from
+      # the files it's built from.
+      - name: Build the stories file
+        if: steps.changed.outputs.stories
+        run: ./go build-stories
+
+      # The recordings are uploaded when they're recorded. The manifest is written only if every
+      # one the stories file lists is on R2, so the app never sees a recording it can't download.
+      - name: Write the manifest
+        if: steps.changed.outputs.stories
+        run: |
+          mkdir -p pipeline/out
+          aws s3api list-objects-v2 --endpoint-url "$R2_ENDPOINT" --bucket derech-agav --prefix app/audio/ \
+              --query 'Contents[].Key' --output text | tr '\t' '\n' | sed 's#.*/##' > pipeline/out/recordings-on-r2.txt
+          ./go build-manifest out/recordings-on-r2.txt
+
+      # The stories file first, then the manifest that points to it, so the manifest never points
+      # to a file that isn't there yet. The manifest is the only file that changes, so it's cached
+      # for five minutes only.
+      - name: Publish the stories file and the manifest to R2
+        if: steps.changed.outputs.stories
+        run: |
+          stories_pin=$(.github/scripts/upload-to-r2 pipeline/processed/stories.json app/stories json)
+          aws s3 cp --endpoint-url "$R2_ENDPOINT" --no-progress --content-type application/json \
+              --cache-control "public, max-age=300" pipeline/out/manifest.json s3://derech-agav/app/v1/manifest.json
+          {
+            echo "Published $(jq '.stories | length' pipeline/processed/stories.json) stories:"
+            echo
+            echo '```'
+            echo "$stories_pin"
+            echo '```'
+            echo
+            echo "The manifest, $R2_PUBLIC_URL/app/v1/manifest.json, now points to them."
+          } | tee -a "$GITHUB_STEP_SUMMARY"

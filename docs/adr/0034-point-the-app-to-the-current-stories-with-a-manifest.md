@@ -1,0 +1,26 @@
+# 0034. Point the app to the current stories with a manifest on R2
+
+Date: 2026-12-14
+
+## Context
+
+Story text, which streets tell each story, and the recordings change often: re-takes, respellings, newly linked streets. Today they reach people only with a new app, because the app bundles the stories file ([0033](0033-keep-stories-in-their-own-file-found-by-street-id.md)). The recordings, map files and street shapes on R2 are each stored under their own SHA-256 and never change ([0028](0028-keep-map-files-on-r2-by-content-hash.md)), so something has to say which of them is current. The map is to update without a new app too, later ([#154](https://github.com/stuartizon/derech-agav/issues/154)).
+
+## Decision
+
+- **One manifest at a fixed address**, `app/v1/manifest.json`, is the only file on R2 that changes. It points to the current stories file by its URL and SHA-256. The app will check it now and then, and download what it doesn't have.
+- **Everything else stays named by its hash.** The stories file goes to `app/stories/<sha256>.json`, next to the recordings in `app/audio/`.
+- **Merging to `main` publishes.** When the stories change, the Pipeline workflow builds the stories file again, checks that every recording it lists is already on R2, uploads it, and only then writes the manifest. So the manifest never points to a file, or a recording, that isn't there.
+- **The format version is in the address.** `v1` and the manifest's `format` are the version of its shape, not of its content: story fixes keep it at 1. It only goes up for a change an installed app can't read, and then CI writes both versions while older apps are still installed, so an app never reads a shape it doesn't understand.
+- The manifest is cached for five minutes; the files it points to forever.
+
+## Alternatives considered
+
+- **One stories file at a fixed address, changed in place.** Simpler, with one file fewer. But the map needs a pointer to its hash-named files anyway, and can join this manifest with its own entry rather than adding another. The app checks often, and the manifest is a few hundred bytes against the stories file's 2 MB, though HTTP can ask whether a file changed without downloading it. Files named by their hash can be cached forever, rolled back by pointing the manifest at the previous hash, and checked against it once downloaded; a file changed in place needs a short cache and can only be checked by reading it.
+
+## Consequences
+
+- A story fix can reach installed apps without a new release, once the app follows the manifest ([#229](https://github.com/stuartizon/derech-agav/issues/229)).
+- Only `main` publishes, so a branch's stories never reach installed apps. Story changes on a branch are checked on the review page instead, before merging.
+- Old stories files and re-taken recordings stay on R2. They cost little, and a cleanup can come later.
+- Cloudflare's `r2.dev` address is rate limited and not meant for production, so the app needs a custom domain before release; only the address changes.
