@@ -22,4 +22,9 @@ class PlayerControls(
             onPrevious()
         }
     }
+
+    /** What a Next button does: goes on a story, or on the walk's newest, skips to its end. */
+    fun pressNext(nowPlaying: NowPlaying) {
+        if (nowPlaying.hasNext) onNext() else onSeek(1f)
+    }
 }

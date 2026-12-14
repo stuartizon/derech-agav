@@ -11,7 +11,7 @@ import com.derechagav.R
 
 /**
  * Previous, which plays the story again from its start instead more than 3 seconds in or on the
- * walk's first story, play/pause, and Next, greyed out on the walk's newest story.
+ * walk's first story, play/pause, and Next, which skips to the end of the walk's newest story.
  */
 @Composable
 fun PlaybackControls(nowPlaying: NowPlaying, controls: PlayerControls, modifier: Modifier = Modifier) {
@@ -22,6 +22,6 @@ fun PlaybackControls(nowPlaying: NowPlaying, controls: PlayerControls, modifier:
     ) {
         TrackButton(R.drawable.ic_skip_previous, R.string.player_previous, { controls.pressPrevious(nowPlaying) })
         BigPlayPauseButton(nowPlaying, controls.onPlayPause)
-        TrackButton(R.drawable.ic_skip_next, R.string.player_next, controls.onNext, enabled = nowPlaying.hasNext)
+        TrackButton(R.drawable.ic_skip_next, R.string.player_next, { controls.pressNext(nowPlaying) })
     }
 }

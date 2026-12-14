@@ -60,7 +60,9 @@ class StorySession(
 
         override fun onPause() = playback.pause()
 
-        override fun onSkipToNext() = playback.next()
+        override fun onSkipToNext() {
+            controls.pressNext(playback.nowPlaying ?: return)
+        }
 
         override fun onSkipToPrevious() {
             controls.pressPrevious(playback.nowPlaying ?: return)
@@ -151,10 +153,7 @@ class StorySession(
             )
             .setActions(
                 PlaybackState.ACTION_PLAY or PlaybackState.ACTION_PAUSE or PlaybackState.ACTION_PLAY_PAUSE or
-                    PlaybackState.ACTION_SEEK_TO or PlaybackState.ACTION_SKIP_TO_PREVIOUS or
-                    // Android can't grey a button out, so Next stays, doing nothing on the newest
-                    // story, rather than vanish and move the other buttons.
-                    PlaybackState.ACTION_SKIP_TO_NEXT,
+                    PlaybackState.ACTION_SEEK_TO or PlaybackState.ACTION_SKIP_TO_PREVIOUS or PlaybackState.ACTION_SKIP_TO_NEXT,
             )
             .build()
     }
