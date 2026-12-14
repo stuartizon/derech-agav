@@ -1,9 +1,10 @@
 """Build the stories file the app reads.
 
-Each story is a street guide entry, keyed by its Hebrew heading (`entry`), with the person or
-thing it's about (`person`), its English text starting with its opening (`text`), its recording
-(`recording`: `url`, `sha256` and `seconds`), and the permanent IDs of the streets that tell it
-(`streets`). The app finds the story for the street you're on by its ID.
+Each story is a street guide entry, with its `id` (the entry's Hebrew heading, which is unique
+and rarely changes), the English name of who or what it's about (`name`), its English text
+starting with its opening (`text`), its recording (`recording`: `url`, `sha256` and
+`seconds`), and the permanent IDs of the streets that tell it (`streets`). The app finds the
+story for the street you're on by the street's ID.
 
 Only stories the app can play go in: those with a recording and at least one street. `format`
 says which shape the file has, so an app never reads a shape it doesn't understand.
@@ -24,8 +25,8 @@ def build_stories(guide: dict, recordings: dict, rows: list[dict]) -> dict:
             streets.setdefault(row["guide_entry"], set()).add(row["id"])
     stories = [
         {
-            "entry": entry["he_name"],
-            "person": entry["name"],
+            "id": entry["he_name"],
+            "name": entry["name"],
             "text": _opened_text(entry),
             "recording": {
                 key: recorded[entry["he_name"]][key] for key in ("url", "sha256", "seconds")
@@ -35,7 +36,7 @@ def build_stories(guide: dict, recordings: dict, rows: list[dict]) -> dict:
         for entry in guide["entries"]
         if entry["he_name"] in recorded and entry["he_name"] in streets
     ]
-    return {"format": FORMAT, "stories": sorted(stories, key=lambda story: story["entry"])}
+    return {"format": FORMAT, "stories": sorted(stories, key=lambda story: story["id"])}
 
 
 def write_stories(guide_path: Path, recordings_path: Path, index_path: Path, out: Path) -> dict:

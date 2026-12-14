@@ -143,7 +143,7 @@ class ScreenshotsTest {
                     map = standInMap,
                     location = LocationPermission(granted = true) {},
                     nowPlaying = NowPlaying(
-                        story = recordedStory(entry = "דיזנגוף, מאיר", person = "Meir Dizengoff", text = "The first mayor."),
+                        story = recordedStory(id = "דיזנגוף, מאיר", name = "Meir Dizengoff", text = "The first mayor."),
                         street = "Dizengoff",
                         playing = true,
                         progress = 0.45f,
@@ -163,7 +163,7 @@ class ScreenshotsTest {
                     map = standInMap,
                     location = LocationPermission(granted = true) {},
                     nowPlaying = NowPlaying(
-                        story = recordedStory(entry = "דיזנגוף, מאיר", person = "Meir Dizengoff", text = "The first mayor."),
+                        story = recordedStory(id = "דיזנגוף, מאיר", name = "Meir Dizengoff", text = "The first mayor."),
                         street = "Dizengoff",
                         playing = false,
                         progress = 1f,
@@ -178,8 +178,8 @@ class ScreenshotsTest {
 
     @Test
     fun `full player playing a story`() {
-        val dizengoff = recordedStory(entry = "דיזנגוף, מאיר", person = "Meir Dizengoff", text = DIZENGOFF_STORY)
-        val lassalle = recordedStory(entry = "לסל, פרדיננד", person = "Ferdinand Lassalle", text = "A German socialist.")
+        val dizengoff = recordedStory(id = "דיזנגוף, מאיר", name = "Meir Dizengoff", text = DIZENGOFF_STORY)
+        val lassalle = recordedStory(id = "לסל, פרדיננד", name = "Ferdinand Lassalle", text = "A German socialist.")
         composeRule.setContent {
             DerechAgavTheme {
                 FullPlayer(
@@ -208,7 +208,7 @@ class ScreenshotsTest {
             DerechAgavTheme {
                 FullPlayer(
                     nowPlaying = NowPlaying(
-                        story = recordedStory(entry = "דיזנגוף, מאיר", person = "Meir Dizengoff", text = DIZENGOFF_STORY),
+                        story = recordedStory(id = "דיזנגוף, מאיר", name = "Meir Dizengoff", text = DIZENGOFF_STORY),
                         street = "Dizengoff",
                         playing = true,
                         progress = 0.18f,
@@ -291,7 +291,7 @@ class ScreenshotsTest {
 
     private fun choice(name: String, nameEn: String, person: String) = StreetChoice(
         street = Street(name = name, nameEn = nameEn, lines = emptyList()),
-        story = recordedStory(entry = name, person = person, text = ""),
+        story = recordedStory(id = name, name = person, text = ""),
     )
 
     @Test

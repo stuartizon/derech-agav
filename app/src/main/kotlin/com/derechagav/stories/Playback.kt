@@ -112,7 +112,7 @@ class Playback(private val narrator: Narrator) {
      * whose story is [story], if any.
      */
     fun onStreet(story: Story?, street: String, streetName: String = street) {
-        if (story == null || walkStories.any { it.story.entry == story.entry }) return
+        if (story == null || walkStories.any { it.story.id == story.id }) return
         walkStories = walkStories + WalkStory(story, street, streetName)
         val current = nowPlaying
         if (current == null || current.finished) {
@@ -128,10 +128,10 @@ class Playback(private val narrator: Narrator) {
      * isn't there already.
      */
     fun play(story: Story, street: String, streetName: String = street) {
-        if (walkStories.none { it.story.entry == story.entry }) {
+        if (walkStories.none { it.story.id == story.id }) {
             walkStories = walkStories + WalkStory(story, street, streetName)
         }
-        start(walkStories.indexOfFirst { it.story.entry == story.entry })
+        start(walkStories.indexOfFirst { it.story.id == story.id })
     }
 
     /** Plays the next story in the walk's list from its start, if there is one. */
@@ -199,7 +199,7 @@ class Playback(private val narrator: Narrator) {
     private fun start(at: Int) {
         val listed = walkStories[at]
         playingAt = at
-        played += listed.story.entry
+        played += listed.story.id
         started = started + listed.streetName
         onStart(listed.streetName)
         position = 0
@@ -229,7 +229,7 @@ class Playback(private val narrator: Narrator) {
 
     private fun onDone() {
         val newest = walkStories.lastOrNull()
-        if (newest != null && newest.story.entry !in played) {
+        if (newest != null && newest.story.id !in played) {
             start(walkStories.lastIndex)
         } else {
             position = nowPlaying?.story?.recording?.millis ?: 0

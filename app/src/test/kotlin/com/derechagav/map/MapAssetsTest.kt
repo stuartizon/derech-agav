@@ -63,7 +63,7 @@ class MapAssetsTest {
         val json = read(MapAssets.STORIES)
         val stories = Stories.fromJson(json, downloadedRecordings(json))
 
-        assertEquals("Meir Dizengoff", stories.forStreet(dizengoff)?.person)
+        assertEquals("Meir Dizengoff", stories.forStreet(dizengoff)?.name)
     }
 
     @Test

@@ -45,7 +45,7 @@ fun MiniPlayer(nowPlaying: NowPlaying, onPlayPause: () -> Unit, onOpen: () -> Un
                 modifier = Modifier.padding(start = 8.dp, top = 8.dp, end = 6.dp, bottom = 8.dp),
             ) {
                 PortraitPlaceholder(
-                    person = nowPlaying.story.person,
+                    person = nowPlaying.story.name,
                     shape = RoundedCornerShape(10.dp),
                     fontSize = 18.sp,
                     modifier = Modifier.size(48.dp),
@@ -53,7 +53,7 @@ fun MiniPlayer(nowPlaying: NowPlaying, onPlayPause: () -> Unit, onOpen: () -> Un
                 Spacer(Modifier.width(12.dp))
                 Column(Modifier.weight(1f)) {
                     Text(
-                        text = nowPlaying.story.person,
+                        text = nowPlaying.story.name,
                         fontFamily = BrandFontFamily,
                         fontWeight = FontWeight.Bold,
                         fontSize = 15.sp,
