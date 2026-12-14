@@ -156,9 +156,9 @@ class StoryDownloadTest {
     fun `reads the recordings from the stories file`() {
         val json = """
             {"format": 1, "stories": [
-              {"he_name": "דיזנגוף, מאיר", "name": "Meir Dizengoff", "text": "T.", "streets": [404],
+              {"id": "דיזנגוף, מאיר", "name": "Meir Dizengoff", "text": "T.", "streets": [404],
                "recording": {"url": "https://example.com/dizengoff.mp3", "sha256": "abc", "seconds": 47.5}},
-              {"he_name": "לסל, פרדיננד", "name": "Ferdinand Lassalle", "text": "T.", "streets": [538],
+              {"id": "לסל, פרדיננד", "name": "Ferdinand Lassalle", "text": "T.", "streets": [538],
                "recording": {"url": "https://example.com/lassalle.mp3", "sha256": "def", "seconds": 30.0}}
             ]}
         """.trimIndent()

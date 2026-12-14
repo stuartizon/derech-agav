@@ -46,10 +46,10 @@ class WalkTest {
     /** Stories for the first two streets of the first walk, and the two at the corner where it waits. */
     private val stories = recordedStories(
         """{"stories": [
-            {"he_name": "נורדאו, מקס, ד\"ר", "name": "Max Nordau", "text": "A Zionist leader.", "streets": [425, 430]},
-            {"he_name": "דיזנגוף, מאיר", "name": "Meir Dizengoff", "text": "The first mayor.", "streets": [404]},
-            {"he_name": "בן גוריון דוד", "name": "David Ben-Gurion", "text": "The first prime minister.", "streets": [537]},
-            {"he_name": "בן יהודה אליעזר", "name": "Eliezer Ben-Yehuda", "text": "He revived Hebrew.", "streets": [510]}
+            {"id": "נורדאו, מקס, ד\"ר", "name": "Max Nordau", "text": "A Zionist leader.", "streets": [425, 430]},
+            {"id": "דיזנגוף, מאיר", "name": "Meir Dizengoff", "text": "The first mayor.", "streets": [404]},
+            {"id": "בן גוריון דוד", "name": "David Ben-Gurion", "text": "The first prime minister.", "streets": [537]},
+            {"id": "בן יהודה אליעזר", "name": "Eliezer Ben-Yehuda", "text": "He revived Hebrew.", "streets": [510]}
         ]}""",
     )
 
