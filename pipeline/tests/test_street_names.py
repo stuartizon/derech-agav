@@ -51,7 +51,7 @@ def test_a_street_not_in_the_index_keeps_openstreetmaps_name(named: Path) -> Non
     assert english_names(named)["ז'בוטינסקי"] == {"Jabotinsky Street"}
 
 
-def test_a_street_named_with_hebrew_quote_marks_gets_the_name_of_its_row(tmp_path: Path) -> None:
+def test_a_street_named_with_hebrew_quote_marks_takes_the_name_of_its_row(tmp_path: Path) -> None:
     extract = tmp_path / "quote-marks.osm.pbf"
     writer = osmium.SimpleWriter(str(extract))
     writer.add_node(Node(id=1, location=(34.770, 32.07), version=1))
@@ -65,7 +65,8 @@ def test_a_street_named_with_hebrew_quote_marks_gets_the_name_of_its_row(tmp_pat
 
     name_streets(extract, index, out)
 
-    assert english_names(out) == {"הטיילת ע״ש שלמה להט": {"Shlomo Lahat Promenade"}}
+    # Its Hebrew name too, so the app can color it in by the name in the street shapes.
+    assert english_names(out) == {'הטיילת ע"ש שלמה להט': {"Shlomo Lahat Promenade"}}
 
 
 def test_leaves_everything_else_as_it_was(fixture_extract: Path, named: Path) -> None:

@@ -4,9 +4,10 @@ The map labels each street with its `name:en` tag. OpenStreetMap's English names
 wrong or missing, so before the tiles are built, every street in the street index gets the
 English name from its row instead, so the label on the map is the same name the players and the
 street picker show. A street is matched by its Hebrew name, as in the street shapes, so a street
-of the same name just over the city line gets the same English name. A row with no English name,
-such as a numbered street's, takes OpenStreetMap's away. Streets with no row, such as motorways,
-keep OpenStreetMap's.
+of the same name just over the city line gets the same English name. Its Hebrew name is written
+as the street shapes spell it, with plain quote marks, so the app can color it in by that name.
+A row with no English name, such as a numbered street's, takes OpenStreetMap's away. Streets
+with no row, such as motorways, keep OpenStreetMap's.
 """
 
 from pathlib import Path
@@ -15,7 +16,7 @@ import osmium
 import osmium.filter
 from osmium.osm import WAY, Way
 
-from ..street_index import read_rows
+from ..street_index import read_rows, street_name
 
 
 def name_streets(osm_path: Path, index_path: Path, out_path: Path) -> int:
@@ -35,11 +36,13 @@ def name_streets(osm_path: Path, index_path: Path, out_path: Path) -> int:
         )
         for way in ways:
             assert isinstance(way, Way)
-            name = way.tags.get("name")
-            if name not in names:
+            osm_name = way.tags.get("name")
+            name = street_name(osm_name) if osm_name else None
+            if name is None or name not in names:
                 writer.add_way(way)
                 continue
             tags = {tag.k: tag.v for tag in way.tags if tag.k != "name:en"}
+            tags["name"] = name
             if names[name]:
                 tags["name:en"] = names[name]
                 named += 1

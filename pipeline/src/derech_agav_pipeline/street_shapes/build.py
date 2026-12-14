@@ -2,7 +2,8 @@
 
 A street, here, is every OpenStreetMap way in Tel Aviv-Yafo with the same Hebrew
 name. Long streets are split into many ways in OpenStreetMap, at junctions and
-wherever their tags change, so the ways are grouped back together by name.
+wherever their tags change, so the ways are grouped back together by name. Names that differ
+only in Hebrew or plain quote marks (ע״ש or ע"ש) are the same name.
 """
 
 import json
@@ -19,7 +20,7 @@ from shapely.geometry import LineString, MultiLineString, mapping
 from shapely.geometry.base import BaseGeometry
 from shapely.ops import linemerge, unary_union
 
-from ..street_index import add_rows, read_rows, write_rows
+from ..street_index import add_rows, read_rows, street_name, write_rows
 
 # Tel Aviv-Yafo's Wikidata ID, which picks out its municipal boundary in OpenStreetMap.
 TEL_AVIV_YAFO_WIKIDATA = "Q33935"
@@ -103,7 +104,7 @@ def read_streets(osm_path: Path, city: BaseGeometry) -> list[Street]:
             continue
         line = LineString(points)
         if city.intersects(line):
-            ways[name].append((obj.id, obj.tags.get("name:en"), line))
+            ways[street_name(name)].append((obj.id, obj.tags.get("name:en"), line))
 
     return [_street(name, ways[name]) for name in sorted(ways)]
 
