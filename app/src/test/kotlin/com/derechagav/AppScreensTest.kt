@@ -105,7 +105,6 @@ class AppScreensTest {
         name = "דיזנגוף",
         nameEn = "Dizengoff",
         lines = listOf(listOf(LatLon(32.0779, 34.7742), LatLon(32.0800, 34.7742))),
-        story = "דיזנגוף, מאיר",
         id = 404,
     )
     private val noStory = Street(
@@ -116,7 +115,7 @@ class AppScreensTest {
 
     /** The stories, from a small stand-in for the guide. */
     private val standInStories = recordedStories(
-        """{"entries": [{"he_name": "דיזנגוף, מאיר", "name": "Meir Dizengoff", "text": "The first mayor."}]}""",
+        """{"stories": [{"entry": "דיזנגוף, מאיר", "person": "Meir Dizengoff", "text": "The first mayor.", "streets": [404]}]}""",
     )
 
     /** How long Dizengoff's fake recording is: its text, read at 15 characters a second. */

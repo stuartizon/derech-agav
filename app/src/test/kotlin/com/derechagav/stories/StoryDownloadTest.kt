@@ -153,12 +153,14 @@ class StoryDownloadTest {
     }
 
     @Test
-    fun `reads the recordings list that comes with the app`() {
+    fun `reads the recordings from the stories file`() {
         val json = """
-            {"recordings": {
-              "דיזנגוף, מאיר": {"url": "https://example.com/dizengoff.mp3", "sha256": "abc", "seconds": 47.5},
-              "לסל, פרדיננד": {"url": "https://example.com/lassalle.mp3", "sha256": "def", "seconds": 30.0}
-            }}
+            {"format": 1, "stories": [
+              {"entry": "דיזנגוף, מאיר", "person": "Meir Dizengoff", "text": "T.", "streets": [404],
+               "recording": {"url": "https://example.com/dizengoff.mp3", "sha256": "abc", "seconds": 47.5}},
+              {"entry": "לסל, פרדיננד", "person": "Ferdinand Lassalle", "text": "T.", "streets": [538],
+               "recording": {"url": "https://example.com/lassalle.mp3", "sha256": "def", "seconds": 30.0}}
+            ]}
         """.trimIndent()
 
         assertEquals(

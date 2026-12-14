@@ -12,29 +12,30 @@ fun recordedStory(entry: String, person: String, text: String, seconds: Float = 
     Story(entry, person, text, Recording("file:///recordings/$entry.mp3", seconds))
 
 /**
- * The stories in a stand-in [guide], each with a stand-in recording, downloaded, read at 15
- * characters a second.
+ * The stories in a stand-in stories file, [json], each with a stand-in recording, downloaded,
+ * read at 15 characters a second.
  */
-fun recordedStories(guide: String): Stories {
-    val entries = JSONObject(guide).getJSONArray("entries")
-    val recordings = JSONObject()
-    for (i in 0 until entries.length()) {
-        val entry = entries.getJSONObject(i)
-        recordings.put(
-            entry.getString("he_name"),
-            JSONObject().put("sha256", "$i").put("seconds", entry.getString("text").length / 15.0),
+fun recordedStories(json: String): Stories {
+    val stories = JSONObject(json).getJSONArray("stories")
+    for (i in 0 until stories.length()) {
+        val story = stories.getJSONObject(i)
+        story.put(
+            "recording",
+            JSONObject().put("url", "https://example.com/$i.mp3").put("sha256", "$i")
+                .put("seconds", story.getString("text").length / 15.0),
         )
     }
-    val json = JSONObject().put("recordings", recordings).toString()
-    return Stories.fromJson(guide, json, downloadedRecordings(json))
+    val recorded = JSONObject().put("stories", stories).toString()
+    return Stories.fromJson(recorded, downloadedRecordings(recorded))
 }
 
-/** A folder with an empty stand-in file for each of the [recordings], as if downloaded. */
-fun downloadedRecordings(recordings: String): File {
+/** A folder with an empty stand-in file for each recording in a stories file, as if downloaded. */
+fun downloadedRecordings(stories: String): File {
     val dir = Files.createTempDirectory("recordings").toFile().apply { deleteOnExit() }
-    val recorded = JSONObject(recordings).getJSONObject("recordings")
-    for (name in recorded.keys()) {
-        File(dir, "${recorded.getJSONObject(name).getString("sha256")}.mp3").apply { createNewFile(); deleteOnExit() }
+    val list = JSONObject(stories).getJSONArray("stories")
+    for (i in 0 until list.length()) {
+        val sha256 = list.getJSONObject(i).getJSONObject("recording").getString("sha256")
+        File(dir, "$sha256.mp3").apply { createNewFile(); deleteOnExit() }
     }
     return dir
 }
