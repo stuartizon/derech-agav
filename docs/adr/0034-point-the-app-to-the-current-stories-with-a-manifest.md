@@ -21,6 +21,6 @@ Story text, which streets tell each story, and the recordings change often: re-t
 ## Consequences
 
 - A story fix can reach installed apps without a new release, once the app follows the manifest ([#229](https://github.com/stuartizon/derech-agav/issues/229)).
-- Only `main` publishes, so a branch's stories never reach installed apps. Pull requests whose stories differ get their own manifest later.
+- Only `main` publishes, so a branch's stories never reach installed apps. Story changes on a branch are checked on the review page instead, before merging.
 - Old stories files and re-taken recordings stay on R2. They cost little, and a cleanup can come later.
 - Cloudflare's `r2.dev` address is rate limited and not meant for production, so the app needs a custom domain before release; only the address changes.
