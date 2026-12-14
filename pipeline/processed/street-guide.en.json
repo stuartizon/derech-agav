@@ -3271,7 +3271,11 @@
       "input_hash": "e6d1a4969e5c39e9ed8986aee9eb296aa66163526564878c7bd4d2f23e8f8f7c",
       "name": "Moshe Bar-Kochva",
       "text": "Irgun fighter and IDF major general. He was born in Poland and immigrated to the Land of Israel in 1942. He joined the Irgun and fought in all of Israel's wars as an armored corps commander. In Operation Kadesh (the Sinai Campaign) he was a company commander and received the Medal of Courage. In the Six-Day War he commanded an armored brigade that fought a bloody battle in the Dothan Valley. Among the posts he held were head of Southern Command and Assistant to the Chief of Staff for Special Assignments. He is known for having done a great deal to build up the IDF's strength, to train soldiers and officers, and to prepare the army and its soldiers for their missions. He wrote professional articles; his book Chariots of Steel deals with combat doctrine and the lessons of the wars. After his discharge from the IDF in 1990, following 43 years of service, he was appointed director general of Israel Railways.",
-      "spellings_hash": "a596504dfef683bcba90b6bdcbe4067bb8cae73fe1630335982f1bc4137d19d0"
+      "spellings_hash": "e8759e3dd7a5603b0339d02422a5068f98bd60e00803044073c41273e3bec96c",
+      "opening": "Moshe Bril Street is named for Moshe Bar-Kochva, an Irgun fighter and IDF major general.",
+      "replaces": "Irgun fighter and IDF major general.",
+      "opening_hash": "d1a7dbd48e532cdc2e55e194a95355e39e005f6ec125940b9a46eb5a53b0a171",
+      "names_hash": "8d84439f46be0bb1340c5397c0106e6ca7fd77ac5edeafdedd7446b2088c3465"
     },
     {
       "letter": "ב",
@@ -4495,14 +4499,6 @@
     },
     {
       "letter": "ג",
-      "he_name": "גן מאיר",
-      "input_hash": "5f2d78e1412c9ef04726685f23ef0d754d6217385bcd6cbedad761b9278bbbd3",
-      "name": "Gan Meir",
-      "text": "Next to the park of the same name, one of the largest parks in Tel Aviv, which is named after Meir Dizengoff, the first mayor of Tel Aviv.",
-      "spellings_hash": "609df4cec50bdc4a9eaea6d7eea6dd8b0e8ea571b9ecb628f00f98fc75ebe8ef"
-    },
-    {
-      "letter": "ג",
       "he_name": "גני יהושע",
       "input_hash": "3658ec94bb5bc7e696c724420165e8bd6b1854d17e189f17681fd412de131297",
       "name": "Ganei Yehoshua",
@@ -4588,6 +4584,14 @@
       "replaces": "A person who has joined the Jewish people out of identification and deep faith",
       "opening_hash": "ddbe4e8c5b085e3c85a33af4cec0f4367b1c7d42cf93ae60afd0d618c2c1090b",
       "names_hash": "cc6a8f01e8785dcfdd06fbdd621953fcadee6c372591a009ebc5950407131e26"
+    },
+    {
+      "letter": "ג",
+      "he_name": "גן מאיר",
+      "input_hash": "5f2d78e1412c9ef04726685f23ef0d754d6217385bcd6cbedad761b9278bbbd3",
+      "name": "Gan Meir",
+      "text": "Next to the park of the same name, one of the largest parks in Tel Aviv, which is named after Meir Dizengoff, the first mayor of Tel Aviv.",
+      "spellings_hash": "609df4cec50bdc4a9eaea6d7eea6dd8b0e8ea571b9ecb628f00f98fc75ebe8ef"
     },
     {
       "letter": "ג",
@@ -5099,7 +5103,11 @@
       "input_hash": "9a0f08c468c2028b2fbaf31913920a7f48576368639e4fe5ce569c9f4ee8f23f",
       "name": "Yeshayahu Dan",
       "text": "One of the paratroopers who volunteered for the British Army in World War II, and a man who helped hundreds of thousands of Jews from Eastern Europe reach the Land of Israel. Born in Romania, he was a member of the Zionist youth movement Gordonia–Maccabi Hatzair, immigrated to the Land of Israel in 1935 and lived in Tel Aviv. He enlisted in the British Army in World War II and volunteered to parachute into Nazi-occupied Europe to help establish contact with its Jews, and he was one of the few whose missions succeeded: he parachuted into Romania and helped launch ships of clandestine immigrants that rescued hundreds of Jews from certain death. After the war ended, he was active in smuggling weapons from Eastern Europe ahead of the War of Independence and in bringing clandestine immigrants to the Land of Israel. After the founding of the state, he managed to maintain close ties with the heads of the secret services in the Communist countries – ties that continued even during the years when the Soviet Union and its satellites severed diplomatic relations with Israel. Later he founded the secret organization \"Nativ\" in the Prime Minister's Office, which maintained contact with the Jews in the Communist countries. His activity lasted nearly forty years, during which he lived in Tel Aviv and set out from it on many missions on behalf of the Government of Israel.",
-      "spellings_hash": "772a903708d614f43d0ee6b7ed171852b31a951eca835200e958a02e84447847"
+      "spellings_hash": "0681060c3e1217cc2b9def14223b00460b883d34f6c31a8dea06a4d08bdf204a",
+      "opening": "Shaike Dan Street remembers Yeshayahu Dan, one of the paratroopers who volunteered for the British Army in World War II, and a man who helped hundreds of thousands of Jews from Eastern Europe reach the Land of Israel.",
+      "replaces": "One of the paratroopers who volunteered for the British Army in World War II, and a man who helped hundreds of thousands of Jews from Eastern Europe reach the Land of Israel.",
+      "opening_hash": "699c3bc5df6df83c17d4c0271c6bd6309b8ee7bb33fcb24c997ce8bf1c8f1f90",
+      "names_hash": "290346390885e04a3f33410fed76ba09197de6781d146d43d9457620bc0a991d"
     },
     {
       "letter": "ד",
@@ -5251,7 +5259,7 @@
       "input_hash": "c88746591282d0c03e0a472fa3a54772d7d025171232d80baa096fb09ae7fbc2",
       "name": "Baruch Sapir",
       "text": "Named after Baruch Sapir (1909–1976), an architect, educator and scholar of the Land of Israel who did a great deal to deepen knowledge of the country. Born in Russia, he immigrated to the Land of Israel with his parents, a physician and a pianist, in 1922. He studied architecture at the Technion in Haifa and was one of the activists of the Wanderers' Society (Agudat HaMeshotetim). He joined the Haganah in 1929, served in Shai, its intelligence service, and in 1948 was one of the founders of the IDF Engineering Corps. When the war ended, he established the IDF's Land of Israel Studies section and initiated series of guided tours and educational programs, as well as the booklets \"From Dan to Eilat,\" on which the first generations of Land of Israel guides were trained. After his discharge from the IDF, he was one of the planners of the Mount Meron nature reserve. He later worked in his profession at the Tel Aviv-Yafo Municipality, discovered the course of the wall of Jaffa's Old City, and wrote several books and dozens of articles on his chief passion, the study of the Land of Israel.",
-      "spellings_hash": "24dbe84ca709904b089dc125e4a05cbcb75c4559f4dec5b5386e935d0c0cc2da"
+      "spellings_hash": "66ba2a6ad6a576a56e1d70d3901928acc39a0650a436f6fc26ed34904e1f0c73"
     },
     {
       "letter": "ה",
@@ -5455,14 +5463,6 @@
     },
     {
       "letter": "ה",
-      "he_name": "הבימה",
-      "input_hash": "ef6933e11deffd9fa83a4997893b60bae4650d0878929f05dd9e3405b170d0ea",
-      "name": "Habima",
-      "text": "Located in front of the national theater of that name, whose members came to Tel Aviv as early as 1928. The theater was founded in Moscow in 1918 as an actors' cooperative. In the Land of Israel it first performed at the Eretz Israel Theater building on Rothschild Boulevard; from 1937 its home has been here. It is one of the country's leading theaters, and great actors such as Rovina and Meskin have performed on its stage. Other theaters active in the city include the Tel Aviv-Yafo Municipal Theater, the Cameri and others.",
-      "spellings_hash": "c198577010f601b6c3f6cb6f2b6f01fdeb7a8355e8552a452530b9cc8de990db"
-    },
-    {
-      "letter": "ה",
       "he_name": "הבעש\"ט",
       "input_hash": "5eb4364e7bcb12f78cfdc6683f9880040be29a55d7da2a06932c5806b825f1a4",
       "name": "Baal Shem Tov",
@@ -5496,6 +5496,14 @@
       "replaces": "Iron: a hard metallic element.",
       "opening_hash": "9603d7d68fc271c91ab229737a3d73d72eca241fdebfcbefff4379f4cf384770",
       "names_hash": "c3edd8aebb709adc5aa2ee4e3b459318c2dc557a142978c89644bef1079bc80a"
+    },
+    {
+      "letter": "ה",
+      "he_name": "הבימה",
+      "input_hash": "ef6933e11deffd9fa83a4997893b60bae4650d0878929f05dd9e3405b170d0ea",
+      "name": "Habima",
+      "text": "Located in front of the national theater of that name, whose members came to Tel Aviv as early as 1928. The theater was founded in Moscow in 1918 as an actors' cooperative. In the Land of Israel it first performed at the Eretz Israel Theater building on Rothschild Boulevard; from 1937 its home has been here. It is one of the country's leading theaters, and great actors such as Rovina and Meskin have performed on its stage. Other theaters active in the city include the Tel Aviv-Yafo Municipal Theater, the Cameri and others.",
+      "spellings_hash": "c198577010f601b6c3f6cb6f2b6f01fdeb7a8355e8552a452530b9cc8de990db"
     },
     {
       "letter": "ה",
@@ -6290,8 +6298,12 @@
       "he_name": "היל, ג'ו",
       "input_hash": "0bda41cc5e4bfa824b3f56286a5f35267fa6e886461086554a6a18c2679b4513",
       "name": "Joe Hill",
-      "text": "A commander in the British Army who liberated Tel Aviv in World War I. Born in Scotland, he rose through the ranks to general and commanded the 52nd Division, whose mission was to capture Jaffa from the Turks. In the fall of 1917, the division's 156th Brigade captured the Yarkon River crossings, and the Turks retreated to the village of Sheikh Muwanis (today at the southeastern corner of Ramat Aviv). His first meeting with the Tel Aviv committee took place at the end of November 1917, and Mordechai Ben Hillel Hacohen emphasized the general's warm attitude toward the residents of Tel Aviv; Hill settled in the Levontin house and frequently visited the homes of the committee members.\n\nThree Bridges\n\nDuring World War I, General Hill's soldiers reached the Yarkon River, north of which the Turks had dug in. One night in 1917, the general ordered three temporary bridges to be put in place in secret, with blankets spread over them so that the enemy would not notice the soldiers. The soldiers crossed the river over them, captured the Turkish positions at Sheikh Muwanis (today Ramat Aviv) and along the river, and dug in there. This became the front line that separated the British and the Turks for about a year, from the sea to the Jordan, north of Jerusalem. Only in the summer of 1918 did Allenby break out from this line and conquer the north of the country. Near the three places where the bridges were built – at the mouth of the Yarkon, at the square that today bears General Hill's name, and near the Ramat Gan Stadium – ancient Roman columns brought from Ashkelon were erected, engraved with the story of the conquest and its date.",
-      "spellings_hash": "572bd139c0912a86561d1ff2a7301272439524e27f1b422a670f4c34db00391d"
+      "text": "A commander in the British Army who liberated Tel Aviv in World War I. Born in Scotland, he rose through the ranks to general and commanded the 52nd Division, whose mission was to capture Jaffa from the Turks. In the fall of 1917, the division's 156th Brigade captured the Yarkon River crossings, and the Turks retreated to the village of Sheikh Munis (today at the southeastern corner of Ramat Aviv). His first meeting with the Tel Aviv committee took place at the end of November 1917, and Mordechai Ben Hillel Hacohen emphasized the general's warm attitude toward the residents of Tel Aviv; Hill settled in the Levontin house and frequently visited the homes of the committee members.\n\nThree Bridges\n\nDuring World War I, General Hill's soldiers reached the Yarkon River, north of which the Turks had dug in. One night in 1917, the general ordered three temporary bridges to be put in place in secret, with blankets spread over them so that the enemy would not notice the soldiers. The soldiers crossed the river over them, captured the Turkish positions at Sheikh Munis (today Ramat Aviv) and along the river, and dug in there. This became the front line that separated the British and the Turks for about a year, from the sea to the Jordan, north of Jerusalem. Only in the summer of 1918 did Allenby break out from this line and conquer the north of the country. Near the three places where the bridges were built – at the mouth of the Yarkon, at the square that today bears General Hill's name, and near the Ramat Gan Stadium – ancient Roman columns brought from Ashkelon were erected, engraved with the story of the conquest and its date.",
+      "spellings_hash": "62ae18c1afdc7e952462fdcf20875765f6afd3a232e3e2a17c04f4a7df3a8427",
+      "opening": "General Joe Hill is the namesake of Hill Square. He was a commander in the British Army who liberated Tel Aviv in World War I.",
+      "replaces": "A commander in the British Army who liberated Tel Aviv in World War I.",
+      "opening_hash": "e0583b6846963bc1e286cd8f90b1b2fad35af5f59910b97bae27a0d2813f7659",
+      "names_hash": "132653b785c6b4ea7b5cbce554b0e1f4987ab54a94680aa1b8bfb45eee34e802"
     },
     {
       "letter": "ה",
@@ -7159,7 +7171,11 @@
       "input_hash": "6215552f8ef94dd94b1e3bda0eb3f839130d9bdeab9e05d6da4bd4ea48969606",
       "name": "HaNetziv",
       "text": "The acronym of the name of Rabbi Naftali Zvi Yehuda Berlin (1817–1893), a yeshiva head who joined Chovevei Tzion. Born in Belarus, he headed the Volozhin Yeshiva and adopted the Vilna Gaon's method of study. Among those who studied at this yeshiva was Hayim Nahman Bialik, who expressed his admiration for his teacher's personality in his poem \"HaMatmid\" (\"The Diligent Student\"). Kibbutz Ein HaNetziv in the Beit She'an Valley, founded in 1946, is named after him. His son was Rabbi Meir Bar Ilan.",
-      "spellings_hash": "0da6b93e6145f591272cd8aa3a6dd1fbfcc24cc59543ba3d7dc529850d518626"
+      "spellings_hash": "bc998d59d0c3f4d39fe8856304ef2791bda3ec94a468500140e6ee568293abea",
+      "opening": "HaNetziv Street is named for Rabbi Naftali Zvi Yehuda Berlin, and its name is the acronym of his name. He lived from 1817 to 1893, and was a yeshiva head who joined Chovevei Tzion.",
+      "replaces": "The acronym of the name of Rabbi Naftali Zvi Yehuda Berlin (1817–1893), a yeshiva head who joined Chovevei Tzion.",
+      "opening_hash": "6cdf9cdb6c4000a0bc440a66d831d95c6eea8c921f7ff0520cc43437c2dee902",
+      "names_hash": "1eb6777e5012d9a96d19861838887ee200c5a9f6a3487e99aa21875fd3251b68"
     },
     {
       "letter": "ה",
@@ -8053,9 +8069,13 @@
       "letter": "ה",
       "he_name": "הר\"ן",
       "input_hash": "555cb03e74a45827b5c450a3523239dabb7148cb56635f14d8a49f4b2ad69833",
-      "name": "HaRan",
+      "name": "Haran",
       "text": "The acronym of the name of HaRav Nissim (Rabbi Nissim) Gerondi (1320–1380), a physician and halakhic authority who was among the greatest sages of his generation. He wrote a commentary on the work of Isaac Alfasi and on several tractates of the Talmud.",
-      "spellings_hash": "b2ebd4f2304e11c1dc0c01f497532bf2de37a986b925e3a58c7cad6da1bce29d"
+      "spellings_hash": "53772ca57bbab64b2ec0303f1f16ac115f7383cc134bcfc389ecf01213ce36b7",
+      "opening": "Haran Street is named for Rabbi Nissim Gerondi, and Haran is the acronym of his name, HaRav Nissim. He lived from 1320 to 1380, a physician and halakhic authority who was among the greatest sages of his generation.",
+      "replaces": "The acronym of the name of HaRav Nissim (Rabbi Nissim) Gerondi (1320–1380), a physician and halakhic authority who was among the greatest sages of his generation.",
+      "opening_hash": "95615d548801701521c022fe11fe09ef929a20605189b547ac0f3f84975de411",
+      "names_hash": "eb05f7b2d25647856c14b0ad555c6408c7557b1ce789a54c000f41fc5a7bf633"
     },
     {
       "letter": "ה",
@@ -8571,7 +8591,11 @@
       "input_hash": "bf73af2a4b30b3346add993ccf2469b32f76bfb4f23016d304e90f48d1b530ad",
       "name": "HaTeuda",
       "text": "The name given to the document that an immigrant who came ashore at the nearby Jaffa port received in exchange for his passport. The passport stayed with the Ottoman immigration officials so that they could make sure its owner did not remain in the Land of Israel beyond the three-month stay he had been granted. It was also called the Red Slip. This street, not far from Jaffa port, was named to commemorate that practice of foreign rule.",
-      "spellings_hash": "2ff638bdf70302d8d5b6fb94ddcb5b597620184032319edc029dba578ae84b06"
+      "spellings_hash": "5ddf3fba9a91d6bbd3382c4943220c1c05993429fbcea7a2de56ac46d7f62f0f",
+      "opening": "HaTe'uda HaAduma Street means the red document. It's named for the name given to the document that an immigrant who came ashore at the nearby Jaffa port received in exchange for his passport.",
+      "replaces": "The name given to the document that an immigrant who came ashore at the nearby Jaffa port received in exchange for his passport.",
+      "opening_hash": "34763f143abc9ca3794d02516b99288cb19775339165219e5cf0385ba2740185",
+      "names_hash": "909c003c9a86513ece947e7ed2441fc2b38f0e9f821bca8303299452681c7d06"
     },
     {
       "letter": "ה",
@@ -8669,9 +8693,13 @@
       "letter": "ו",
       "he_name": "ווֹל מָן, יהודה לייב",
       "input_hash": "2652a227152f91f6dcf190b05855efccaaf524f3d0d816ef409ac6b4086b078f",
-      "name": "Yehuda Leib Wolman",
+      "name": "Yehuda Leib Wohlmann",
       "text": "One of the founders of the Journalists' Association. Born in Poland, he wrote plays that were staged in Warsaw and also wrote for various Hebrew and Yiddish newspapers. He immigrated to the Land of Israel in 1925 as the representative of a Warsaw newspaper, settled in Tel Aviv, and sent reports to various Jewish newspapers abroad and to the morning papers in the country. He served on the Tel Aviv City Council from 1926 to 1928 for the Association of Immigrants from Poland. He was a magistrate in Tel Aviv. He helped establish the Bitzaron neighborhood in the east of the city.",
-      "spellings_hash": "530a322dbecb689fc24870b744cbecc0a75ec5cc515f3698e258410b22fe8128"
+      "spellings_hash": "8e956e5be4279e128cfbf7fbc247db5229e1d91976f7722922e9e29ab8571417",
+      "opening": "Yehuda Leib Wohlmann is the namesake of Wohlmann Street. He was one of the founders of the Journalists' Association.",
+      "replaces": "One of the founders of the Journalists' Association.",
+      "opening_hash": "d9374fd938b43c678250f03b4dd3a219b5ab548dace56a6ad1cd735075d21828",
+      "names_hash": "8d47adad023866ae5d59a406a1f37424a9d3a4cf01101f7e5cf034775275494d"
     },
     {
       "letter": "ו",
@@ -9275,7 +9303,11 @@
       "input_hash": "15254772df9db8e08cef8b38efc8b455d3c52ee00839d00f5fdc7b8e5f7e2c68",
       "name": "Forget-Me-Not",
       "text": "One of the flower names chosen for the neighborhood of refugees from the border areas, to commemorate those who fell in the War of Independence. It is a small, hairy plant that grows in woodland, with blue or white petals.",
-      "spellings_hash": "b6ee87ce2d8bb4ac329125714301e05be21b8b19ee3786335a76f7526b5f3f8f"
+      "spellings_hash": "f0b64a7b208b3eaf2acb86ccdc8b3ce292d0fc1ab009589a5254044deb91abe7",
+      "opening": "Zachrini Street is named for a flower, the forget-me-not, and Zachrini is Hebrew for forget-me-not.",
+      "replaces": "",
+      "opening_hash": "954f5ad28b788f985835cea11d4aad98ae9f9123961f88bb6a753186d5de1db2",
+      "names_hash": "ae36ffc71bb77f10208059cd135911b5c7473e6cd2116602f3d615f87ef50e99"
     },
     {
       "letter": "ז",
@@ -10434,8 +10466,12 @@
       "he_name": "טיילת להט",
       "input_hash": "d51aa41988c73b7448e333efdd11c697afd7664dba2bd1e37b006485645ec6b2",
       "name": "Lahat Promenade",
-      "text": "A promenade is a paved plaza or walkway for pedestrians along the shore. Tel Aviv's promenade, which runs west of Herbert Samuel Esplanade, was named in honor of the man who did a great deal to give it its present appearance: Shlomo (\"Chich\") Lahat (born 1927), a major general in the IDF and mayor of Tel Aviv-Yafo from 1974 to 1993. Lahat was born in Germany, immigrated to the Land of Israel in 1933 and joined the Haganah. In the War of Independence he was a company commander in the Givati Brigade. During his military service he studied law at the Hebrew University. He was commander of an armored brigade, governor of East Jerusalem after the Six-Day War, commander of the armored forces in Sinai during the War of Attrition and head of the Manpower Directorate of the General Staff. After retiring from the IDF he became Tel Aviv's eighth mayor, served in the post for 20 years and left his mark on the city in almost every area, placing the good of the city above every other consideration. During his term the promenade was paved and then repaved to a detailed plan that turned it into one of the city's main attractions. In 1997 he was made an honorary citizen of the city he had led for twenty years.",
-      "spellings_hash": "ed176de5e71bbab6a9ac1b54a807dde7e635db6b8b7da598790bbde36152f01b"
+      "text": "A promenade is a paved plaza or walkway for pedestrians along the shore. Tel Aviv's promenade, which runs west of Herbert Samuel Esplanade, was named in honor of the man who did a great deal to give it its present appearance: Shlomo (\"Cheech\") Lahat (born 1927), a major general in the IDF and mayor of Tel Aviv-Yafo from 1974 to 1993. Lahat was born in Germany, immigrated to the Land of Israel in 1933 and joined the Haganah. In the War of Independence he was a company commander in the Givati Brigade. During his military service he studied law at the Hebrew University. He was commander of an armored brigade, governor of East Jerusalem after the Six-Day War, commander of the armored forces in Sinai during the War of Attrition and head of the Manpower Directorate of the General Staff. After retiring from the IDF he became Tel Aviv's eighth mayor, served in the post for 20 years and left his mark on the city in almost every area, placing the good of the city above every other consideration. During his term the promenade was paved and then repaved to a detailed plan that turned it into one of the city's main attractions. In 1997 he was made an honorary citizen of the city he had led for twenty years.",
+      "spellings_hash": "5d389d0be905cfde48e0bf8b8b5be90c44810f4aea936a4c26e71a4f419f749a",
+      "opening": "Shlomo (Cheech) Lahat Promenade is named for Shlomo Lahat, a major general in the IDF and mayor of Tel Aviv-Yafo.",
+      "replaces": "",
+      "opening_hash": "1083a17716669d298a73992543206d1026431668bc0a6f62c361c9b143d7cd63",
+      "names_hash": "c6d8ede8b02fe2715933f5d4a94f48ee438c0a95340d498458ddb557a479e992"
     },
     {
       "letter": "ט",
@@ -12411,7 +12447,11 @@
       "input_hash": "b554138d7b03dc663ceadbd2d7bc0db2d25713403ed32d5eeeb4f5181e50ab2b",
       "name": "Ephraim Moses Lilien",
       "text": "Jewish painter and graphic artist. He was born in Drohobych, Galicia, and studied in Kraków and Munich. He immigrated to the Land of Israel in 1906 together with Boris Schatz, the founder of Bezalel, was among those active in establishing the institution, and taught there for about a year. He left the country in 1914. He became famous for his illustrations and drawings, in which he romantically depicted the landscapes of the Land of Israel, the leaders of Zionism and other well-known figures, and he is considered one of the fathers of Hebrew graphic art.",
-      "spellings_hash": "20891c282214aa7e92150aff0af200e3596784b2851226686957b6e33428ec0e"
+      "spellings_hash": "781428a3518ead1d211c2697a39ee3ae7ee08ae41a6ded9227022a8c383f172b",
+      "opening": "Lilien Street is named for Ephraim Moses Lilien, Jewish painter and graphic artist.",
+      "replaces": "Jewish painter and graphic artist.",
+      "opening_hash": "d59a42e5b3cd61ecf461caf47c897723affa69242869b70ad55d9a753a538974",
+      "names_hash": "5a9f2a69f6fa825f6bf9a467754a43cbbf434398b06a6a86175e38b6a848127e"
     },
     {
       "letter": "ל",
@@ -13357,9 +13397,13 @@
       "letter": "מ",
       "he_name": "מזרחי, שמעון משה",
       "input_hash": "ef59c3b016b166f5a05b01a2d13400c0919459da646157716e40a357cf55c67f",
-      "name": "Shimon Mizrahi",
-      "text": "Manager of Barclays Bank and a member of the Tel Aviv city council. He did a great deal to help build the Commercial Center neighborhood in Tel Aviv (today Matalon Street), and to help the residents of the Florentin neighborhood, where he himself bought land. He was a member of the first and second city councils (1922–1926), and the first street coming from the direction of Jaffa was named after him. It later became Mizrahi A and Mizrahi B, because Wolffsohn Street was built across it. On the street once called Mizrahi B, at No. 8, was the hiding place of Avraham \"Yair\" Stern, commander of Lehi, where he was caught and murdered. Today the street is called Stern Street.",
-      "spellings_hash": "ddabbf8f43e36f969453a656b266ed63a8f23e782191fb39bd5bfed55bfeb3ed"
+      "name": "Shimon Mizrachi",
+      "text": "Manager of Barclays Bank and a member of the Tel Aviv city council. He did a great deal to help build the Commercial Center neighborhood in Tel Aviv (today Matalon Street), and to help the residents of the Florentin neighborhood, where he himself bought land. He was a member of the first and second city councils (1922–1926), and the first street coming from the direction of Jaffa was named after him. It later became Mizrachi A and Mizrachi B, because Wolffsohn Street was built across it. On the street once called Mizrachi B, at No. 8, was the hiding place of Avraham \"Yair\" Stern, commander of Lehi, where he was caught and murdered. Today the street is called Stern Street.",
+      "spellings_hash": "c147d98e80f43e2e3dd23045a8aceefd26a756fdd0b64116f7610689a7a2ba72",
+      "opening": "Mizrachi Street is named for Shimon Mizrachi, manager of Barclays Bank and a member of the Tel Aviv city council.",
+      "replaces": "Manager of Barclays Bank and a member of the Tel Aviv city council.",
+      "opening_hash": "5e04570b5237a78298ad2f52020930f5d0e0915c8f7f74c61a5f3248c3486620",
+      "names_hash": "2d1ae3bd3dc7d3b60a71f4809e8ba21dd25aa523afff6411cb71f765882221c5"
     },
     {
       "letter": "מ",
@@ -13475,7 +13519,11 @@
       "input_hash": "be4f6ae4a3d3b405ae25dac1de649a266fc48d93772661b328ac5e8a1bb3f769",
       "name": "Michael Meir",
       "text": "One of the founders of the Maccabi HaHadasha neighborhood. He was born in Jerusalem; his parents were among the first settlers of Kfar Saba and later moved to Petah Tikva, where he studied at a yeshiva. He was admitted to the Herzliya Hebrew Gymnasium, and from then on he lived in Tel Aviv. He was active in the \"Legion of the Defenders of the Language\" (Gdud Meginei HaSafa), which campaigned against the use of Yiddish and other languages in the Jewish community, and he was one of the founders of the organization for locally made products, of youth associations for the Jewish National Fund, and of \"HaEzrah HaTzair\" (The Young Citizen). He was among the first members of the Hatzohar movement founded by Ze'ev Jabotinsky and of the Betar movement, and he served as Jabotinsky's secretary when Jabotinsky was in the Land of Israel. After his marriage to Hanna Yaffe in 1932, his home and his office (for real-estate business and land registration at the Tabu) were at 2 Rothschild Boulevard. In 1936 he was among the founders of the Maccabi HaHadasha neighborhood, which stretched from the Ayalon stream to the HaTikva neighborhood, as well as among its defenders against Arab rioters and among the rescuers who rushed to help its residents in rainy years. He was named an Honorary Citizen (Yakir) of Tel Aviv-Yafo in 1982.",
-      "spellings_hash": "73ea03150ee8b1a3afbf8bc30fe7d31f352c8393944b3c7b4df9a9b72af19419"
+      "spellings_hash": "fcb076600e2c96f42bbf5f94db8a9450da19431077a3377adf41a96bc32db1d5",
+      "opening": "Michael Ne'eman Street is named for Michael Meir, one of the founders of the Maccabi HaHadasha neighborhood.",
+      "replaces": "One of the founders of the Maccabi HaHadasha neighborhood.",
+      "opening_hash": "422086f37ee50321e446b148f70126c7fbfd14dfc798806c113705a055c194fd",
+      "names_hash": "d436a677e2024eb8c87c22875bda21fd13a2a5ed67a5ad737a4daa5beb301621"
     },
     {
       "letter": "מ",
@@ -14237,9 +14285,13 @@
       "letter": "מ",
       "he_name": "מרטון, ארנו יחזקאל",
       "input_hash": "fa28e02afb680d8c571b8e8b81b0df95d9c94089c6b5d2a5380584d91da56fb6",
-      "name": "Ernő Marton",
+      "name": "Ernst Marton",
       "text": "Newspaper editor and one of the leaders of the Jews of Hungary and Transylvania. He was one of the founders of the Hungarian-language newspaper Új Kelet (The New East) and its editor from 1919 until his death, first in Cluj, Transylvania, and later in Tel Aviv. Cluj changed hands, and while it was part of Romania he was one of the founders of a Jewish party in that country, served as deputy mayor, and was even a member of the Romanian parliament. During World War II, Cluj was annexed to Hungary and the newspaper ceased publication. He then moved to Budapest, and with the Nazi occupation he moved to Bucharest, from where he organized rescue operations. At the end of the war he resumed publication of Új Kelet, in Tel Aviv. He founded the World Federation of Hungarian Jews and headed it, was a member of the presidium of the Zionist Executive Committee, and was one of the founders of the Progressive Party, later the Independent Liberals. His book on the Jews of Hungary was written in Hungarian and translated into English.",
-      "spellings_hash": "2e1429d9ca23177cfc28bfe6d1b0e425dd68490e1131ec1036791bda800ff3ac"
+      "spellings_hash": "d845ff2f9f874e53d8c5ee63ce6ede3ace3cb9ff8dd5a4dce5cf0de0211aaec0",
+      "opening": "Ernst Marton Plaza remembers Ernst Marton, newspaper editor and one of the leaders of the Jews of Hungary and Transylvania.",
+      "replaces": "Newspaper editor and one of the leaders of the Jews of Hungary and Transylvania.",
+      "opening_hash": "0799192d1f53b187414a39de14aaa4554f2787aa9be5bb7a10927d3119dd6c41",
+      "names_hash": "debc868419fa4130cc3e7c38c65b0d05481f007bd3fa1e7468b6680d62185281"
     },
     {
       "letter": "מ",
@@ -14327,7 +14379,11 @@
       "input_hash": "917264b3ad7272098750223de63e9f3f945b2d10389fad1a70fafc1b510937ec",
       "name": "Dr. Abraham Jacob Mark",
       "text": "Chief rabbi of the Jewish community of Czernowitz; murdered in the Holocaust. He was one of the great rabbis, a leader of Bukovina's Jews and one of the leaders of the Zionist movement. On the day the Nazis entered Czernowitz, they arrested him and burned the city's Great Synagogue. Later they killed him.",
-      "spellings_hash": "a967c2f2f81d8f001938f3f74e59efde878b0ccddfbd014325c391dc1d348558"
+      "spellings_hash": "ab68b482cfe90086ec7ae973bab84ecbea90fad2291bd48f9df1f7d8006a1d77",
+      "opening": "Dr. Abraham Jacob Mark is the namesake of Rabbi Mark Street. He was chief rabbi of the Jewish community of Czernowitz, and was murdered in the Holocaust.",
+      "replaces": "Chief rabbi of the Jewish community of Czernowitz; murdered in the Holocaust.",
+      "opening_hash": "93f115d875db84d1abee11d58d206de5e7b587953b64240146d3f7f76258cea3",
+      "names_hash": "1624745b0a067843d6565fb0402bead8a1e6463fde8f6dfc3693d729822e0879"
     },
     {
       "letter": "מ",
@@ -16659,7 +16715,11 @@
       "input_hash": "1cd1baddb563aede8f1569765d30ae04ad183f1ba6dfcc31379e627bfcbaca40",
       "name": "Samuel Joseph Fuenn",
       "text": "Hebrew writer and linguist, one of the pioneers of the Haskalah (Jewish Enlightenment) and of the Chovevei Tzion movement. He was born in Lithuania and taught at the Jewish school in Vilna from 1841 and at the rabbinical seminary there from 1847. He wrote about Hebrew literature in Russia and compiled a lexicon of biblical and Mishnaic Hebrew, among other works. In the 1840s he published a literary supplement called Pirhei Tzafon, and from 1860 to 1880 a Hebrew periodical called HaCarmel.",
-      "spellings_hash": "c7cec6729af184518b0f18862d1fc13fd19aca3dd6850c00cba4011e75b71660"
+      "spellings_hash": "ee4bfa960868bc6b0ead9cb639a7557e4f95d380d4ba59e29afb74556e4d23c1",
+      "opening": "Fuenn Street remembers Samuel Joseph Fuenn, Hebrew writer and linguist, one of the pioneers of the Haskalah (Jewish Enlightenment) and of the Chovevei Tzion movement.",
+      "replaces": "Hebrew writer and linguist, one of the pioneers of the Haskalah (Jewish Enlightenment) and of the Chovevei Tzion movement.",
+      "opening_hash": "c87b69abd0c67ce9c450c4b3037de373f2f9eb0629973a1136b21de7549b2941",
+      "names_hash": "081259d17fc944438bf164ad871edf8101400c89161b37ea8c645d7c3c320b6a"
     },
     {
       "letter": "פ",
@@ -16751,7 +16811,11 @@
       "input_hash": "42a97f3f4012feb404c878b9990a078034c5977c00f47acdc19b367027f5c717",
       "name": "Dr. Ruth Peled",
       "text": "A pediatrician in the HaTikva neighborhood. She was born in Berlin to Shulamit and Arthur Ruppin, and returned to the Land of Israel in 1910. When her mother died in 1912, she was taken to Berlin and raised there by her grandmother and aunt. She studied on and off in Jerusalem and Berlin, in high school and at university, and when the Nazis came to power she moved to Basel, where she completed her medical studies. She worked as a pediatrician in hospitals in Jerusalem, Tel Aviv and Petah Tikva, and in 1938 she married Dr. Dov Peled, a physician and one of the first settlers of Beit Alpha. She worked as a doctor in Neve Sha'anan in Tel Aviv, and in the 1940s she opened a private clinic in the HaTikva neighborhood, which became her main occupation. By day she treated sick children who were brought to the clinic, in the evenings she went out on house calls, and at night she would visit children at home to ask after them and see how they were doing. She cared for sick children with boundless devotion, with complete responsibility, love, concern and professionalism, and was regarded as someone who succeeded in forming warm bonds with immigrants from Persia and Yemen, Iraq and Morocco. Even at the age of seventy she continued to treat the neighborhood's children, but she no longer went out on house calls… In 1984 she was awarded the title Yakir Tel Aviv (Distinguished Citizen of Tel Aviv).",
-      "spellings_hash": "6cbea9150a0d3ad27854179904f2d061e998c344057a79bf07259d126fabb3e0"
+      "spellings_hash": "ccf48e0a25f73ec9ffe4c7b439ba8d93a7c8c2bc743ea69b3762b74c5ebc6eae",
+      "opening": "Ruth Rubin-Peled Street remembers Dr. Ruth Peled, a pediatrician in the HaTikva neighborhood.",
+      "replaces": "A pediatrician in the HaTikva neighborhood.",
+      "opening_hash": "c663280b218d29daaddf433ac37d1e407f7f8a65f16842e4df3a9edc11762bfb",
+      "names_hash": "da951e9ce329a487eec4d64c4b34ad50ec1f2c5b82a17a2c6b39a958b80c5ad9"
     },
     {
       "letter": "פ",
@@ -17111,7 +17175,11 @@
       "input_hash": "2ad7978f8ee8c4b0330f8ed62c00eb037482fdb569f4ac372c5af4f1d6790d32",
       "name": "David Friedman",
       "text": "One of the earliest members of Hibbat Zion. He was a rabbi in Lithuania and was known as Dovidl Karliner, because he served for decades as the rabbi of Karlin. He was president of the Chovevei Tzion conference in Katowice and influenced many religious and Haredi Jews to join the Zionist movement. Ve'idat Katowitz Street, named for the Katowice Conference, is nearby. His grandson was Shmuel (Friedman) Elyashiv (1899–1959), one of the leaders of the Histadrut and later Israel's envoy in Moscow.",
-      "spellings_hash": "d9c19e6c94c557dc444812fff32a8cd5c385b9e4846add0ffac044159a8cb16c"
+      "spellings_hash": "e3d355fab53e36b3acf66de1b185bb5db49ef06a84476cfed0a7ce48a6c7c969",
+      "opening": "Rabbi Friedman Street remembers David Friedman, one of the earliest members of Hibbat Zion.",
+      "replaces": "One of the earliest members of Hibbat Zion.",
+      "opening_hash": "43d268275e0c514c73b9969b05ebeeb1c93a17207c8a1e91010633d9e426198f",
+      "names_hash": "aea8c71e3ee0d7a7e19cc7d9818a6ac93abd93dad7d9d1ffd4d8cb7a8e3d724a"
     },
     {
       "letter": "פ",
@@ -18867,11 +18935,11 @@
       "input_hash": "1524fe96d38294d65b7c216fdd058c2fded57e755a131d4dca3d0097f9aa8b08",
       "name": "Rabbi Pinchas",
       "text": "One of the fifth generation of Tannaim. He lived in Lod and was the son-in-law of Rabbi Shimon bar Yochai. Many legends are attached to his name: for example, how he once set out to fulfill the commandment of ransoming captives, and the waters of a river split before him (Tractate Chullin 7). He is reported to have said: \"Torah leads to watchfulness, watchfulness leads to zeal […] purity leads to holiness, holiness leads to humility […] piety leads to the holy spirit, and the holy spirit leads to the resurrection of the dead\" (Avodah Zarah 20). This saying is the basis of Mesilat Yesharim, the book by the Ramchal.",
-      "spellings_hash": "18845829380490bb4c6c6ecbf9d3ec867bca1a61fb32c3d62394b6b5bc8605bc",
-      "opening": "Rabbi Pinchas Street is named for one of the fifth generation of Tannaim.",
+      "spellings_hash": "6ffd20dc09b2a2ffba4e0ed152f281c88d848ca35ceabea4f31a2917fead3e5c",
+      "opening": "Pinchas Ben Yair Street and Rabbi Pinchas Street are named for Rabbi Pinchas ben Yair, one of the fifth generation of Tannaim.",
       "replaces": "One of the fifth generation of Tannaim.",
-      "opening_hash": "b2073d79b844773feed22fd364164023dcd5cb13079d3d831ad5872229ef7554",
-      "names_hash": "6ac6df87f9b76fce6685b7764eb8b6039e2e082a43a7bf149a5f9fb5985e377e"
+      "opening_hash": "65dd6078118dbb9eacc9cda947b39c27528d60e73d2afd88bacc9ca8a8eed14e",
+      "names_hash": "6a32b70ad69576dcd6d94615ed264449ea775a5120c954f6ccdf0f25588bbc5c"
     },
     {
       "letter": "ר",
@@ -20199,7 +20267,11 @@
       "input_hash": "a4e2318c2050fa87efe8b0d4c43dd994da733b67b883e01321067837e8e46a0e",
       "name": "Avraham Stern",
       "text": "Poet and founder of Lehi. He was born in Poland and immigrated to the Land of Israel in 1925. He studied for a year at the Hebrew Gymnasium in Jerusalem and then at the Hebrew University. He joined the Haganah and took part in the defense of Jerusalem during the 1929 riots. He went abroad for advanced studies at the University of Florence, but in 1933 he broke off his studies and devoted his energy to the Irgun, of which he had been a member since its founding in 1931 as \"Haganah B.\" His underground code name was Yair. He wrote the Irgun anthem, \"Unknown Soldiers.\" In August 1939 he was arrested along with most of the Irgun command. After his release, he and many of the Irgun's commanders broke away when David Raziel declared a ceasefire in the struggle against the British. The anthem \"Unknown Soldiers\" was also adopted by the new organization, which later came to be called Lehi. The underground led by \"Yair\" managed to carry out only a few operations, mainly for lack of resources, before a manhunt began for him and his men. On this street in the Florentin neighborhood, then called Mizrahi B, he was captured in a hideout apartment and murdered by the British CID officer Morton.",
-      "spellings_hash": "09011170926ba4aa31f9b77017f8701cd4f37d8be4c00a56ac4990beb3f30dad"
+      "spellings_hash": "c512edfca897f71ece98507573bbed75c4beeabd7ac67bf43b886cf3d83581b3",
+      "opening": "Stern Street remembers Avraham Stern, poet and founder of Lehi.",
+      "replaces": "Poet and founder of Lehi.",
+      "opening_hash": "666d25627918c8b04e353d3728a84be4e6fbaa07410959699442d102cae6ffc5",
+      "names_hash": "7ddd0e2a43dfc513d1309ce62ef16dc115c5033009cd5dbffdb1cbbf9d7ad602"
     },
     {
       "letter": "ש",
@@ -20467,7 +20539,11 @@
       "input_hash": "30223a72e54ac5ca9fdda750384edcf43d65150ba50388d7ecea30f92c626783",
       "name": "Shalma",
       "text": "The name appears in the Second Book of Maccabees, and historians identify it with a village near Jaffa. The street's name replaced its earlier, similar-sounding name, Salameh.",
-      "spellings_hash": "530a322dbecb689fc24870b744cbecc0a75ec5cc515f3698e258410b22fe8128"
+      "spellings_hash": "cdbc93fbb19cb7d2aae4f33f57f862823a4e2d6e9967bd78e0b33484ab240609",
+      "opening": "Shalma Street and Shalma Road are named for Shalma, a name from long ago.",
+      "replaces": "",
+      "opening_hash": "07f99ded0dddf7f3c5cd43f61b39b117f4fca976bb4fbdab290327edcc3acb03",
+      "names_hash": "e5e9e1508c0c91c57488b173dac25fbbf2694a4a03ba9cfc8e7fd09e81051dbb"
     },
     {
       "letter": "ש",
@@ -21801,9 +21877,13 @@
       "letter": "ב",
       "he_name": "בן אברהם נחמיה",
       "input_hash": "ebf7c596a86245bbac0023052100b788392272068acc152af8dadb92851a4886",
-      "name": "Nehemia Ben-Avraham",
+      "name": "Nechemya Ben Avraham",
       "text": "One of the most senior sports journalists and broadcasters to have worked in the country. He was born in Brest-Litovsk, Poland, and immigrated to the Land of Israel at the age of one. Already as a teenager he began writing for the newspapers of the day. He was a broadcaster as far back as the days of the Mandate-era \"Kol Yerushalayim\" (Voice of Jerusalem). He was one of the founders of the daily \"Hadashot HaSport\". He wrote the book (album) \"Israeli Sport\", which surveyed the development of sport in the country. He served as an editor of and adviser to the encyclopedia \"Britannica for Youth\".",
-      "spellings_hash": "1f079304eb65bea80edc62098cf3d6b4e38c42a4846ac6fbd9d1d64c2260be6e"
+      "spellings_hash": "50e4913ae884d5be3ba9f914448575f46908764c9ea65601577c6e2f173e8dfb",
+      "opening": "Nechemya Ben Avraham Street is named for one of the most senior sports journalists and broadcasters to have worked in the country.",
+      "replaces": "One of the most senior sports journalists and broadcasters to have worked in the country.",
+      "opening_hash": "3053247a7ff7aade1af879d8b10947503916d647ea70bd4e40bc306c70b05af4",
+      "names_hash": "9ef3797ac14ebbb048b953d3c48c6b641048a1f0684066a8562cddc4182596de"
     },
     {
       "letter": "ב",
@@ -21905,9 +21985,13 @@
       "letter": "ג",
       "he_name": "ג'ובראן חליל ג'ובראן",
       "input_hash": "1d064e9cee97197a9bf4d55d362f0e115ba6a265f372521392484420c67dc689",
-      "name": "Kahlil Gibran",
+      "name": "Khalil Gibran",
       "text": "Writer and poet. He was born in Lebanon to a Maronite Christian family. When he was 15, his family emigrated to the United States and settled in Boston. In that city he received a formal education for the first time and was exposed to a rich Western culture of opera, theater, art galleries and the like. At school his artistic talent was discovered, and his teachers made sure to develop it. From 1908 to 1910 Gibran studied in Paris. In 1912 he settled in New York and devoted most of his time to painting and to writing in Arabic, French and English. Among his best-known works is \"The Prophet\", a book of twenty-six poetic essays that has been translated into more than 20 languages. His poetry is considered exceptional for its use of elevated language and for the richness of its insights.",
-      "spellings_hash": "9328e92c9788791a7d719d02310a27bc1e62e87fc737868819b62cbf1170aba0"
+      "spellings_hash": "3171e41b2cd2712d02c960e5e33e7f1362f762c9ea236093b25e0cf9d7661a66",
+      "opening": "Gibran Khalil Gibran Street remembers Khalil Gibran, writer and poet.",
+      "replaces": "Writer and poet.",
+      "opening_hash": "271255be3ed2e1ee95663ec36c81b89d786a9d04c56eac96ffb09ad794f47044",
+      "names_hash": "0a926d17d64ee593520ce27c69c857a244190be38a3686e6e4175a762d5e9702"
     },
     {
       "letter": "ג",
@@ -21931,7 +22015,11 @@
       "input_hash": "bdc0730d351accf6fe9fae4ed17454c2493dc69c9841dade1cf933dec2a2ec3e",
       "name": "Dvora and Menachem Gilutz",
       "text": "Among the founders of the city of Tel Aviv. Menachem Gilutz was born near Kovno (then in the Russian Empire). He studied at a yeshiva, and alongside his Torah studies he acquired a formal secular education. He joined the Poale Zion party and became its agent in Poland. He founded the \"Committee of Pioneers\" in Warsaw. He immigrated to the Land of Israel in 1904 as the head of a group of workers and settled in Jaffa. In 1910 he was elected to Tel Aviv's audit committee. He combined Zionist activity at the national level with his concern for the economic and social development of Tel Aviv. He published articles and responses in newspapers on political, economic and social matters, among them a report on behalf of the Zionist Organization to the Peel Commission.",
-      "spellings_hash": "2e47748915924f231b017cff1feb7d9dee737e35062483c0f58a847a547a841d"
+      "spellings_hash": "91753f7e1671aeed93b73a74607458c15559ebb252ac139cfc7237da53afd0ac",
+      "opening": "Dvora and Menachem Gilutz are remembered by Dvora and Menachem Gilutz Street. They were among the founders of the city of Tel Aviv.",
+      "replaces": "Among the founders of the city of Tel Aviv.",
+      "opening_hash": "b7f219f743fcb4d7de113bbb563fd59a6ad70e73127a8fd2a6583f37c47003f3",
+      "names_hash": "0061fea2350de5fb1e465f8d6ae823b340f6dd58bebf8667f3a7bcf7d2cede67"
     },
     {
       "letter": "ג",
@@ -22247,7 +22335,11 @@
       "input_hash": "03ea17b77760952a27e3bfb83aec16a150279bf0c53147c4fd4da1b1ece859e2",
       "name": "Moshe Zak",
       "text": "Journalist and author. He was born and raised in Poland, where he attended a gymnasium of the Tarbut Hebrew education network. He immigrated to the Land of Israel in 1936 and studied at the Hebrew University. He wrote for HaMashkif. He was among the first writers for the newspaper Maariv and wrote for it all his life. He served as a political, diplomatic and parliamentary commentator. In the 1980s he served as the newspaper's editor, as managing editor of Maariv and as editor of Maariv's weekend edition. He later served as deputy chairman of the Israel Press Council. He published several books on diplomacy and peace agreements. He received the 1998 Sokolov Prize for Journalism for lifetime achievement.",
-      "spellings_hash": "9217105926d74c3ae758d3a4bdbb64d5fad34923fd09c8e7f9f9e1cfbf69b4ff"
+      "spellings_hash": "0cb25269bee2d12536c4ac255cfbf0cac540bcb030ec356e55dcfc2572a149d6",
+      "opening": "Moshe Zak, journalist and author, is the namesake of Moshe Zak Street.",
+      "replaces": "Journalist and author.",
+      "opening_hash": "e555177758bd82f69b75ba9ab1e177e2fb42f865cde7e192fae85f48fd5d6367",
+      "names_hash": "881d8d10d172fa40250bcd0c0ef7985244cfe5c4ef64eb8a2acb9bb7eae4a87d"
     },
     {
       "letter": "ח",
@@ -22989,9 +23081,13 @@
       "letter": "פ",
       "he_name": "פרלשטיין פסיה ויעקב",
       "input_hash": "fc3d413b481145d2938327e83557f2aee4a66db29459432837b132b4178f9cb1",
-      "name": "Pesia and Yaakov Perlstein",
-      "text": "Born in Jerusalem. One of the founders of the city of Tel Aviv. In 1898 they moved to Jaffa and lived in Neve Tzedek. Yaakov worked at a timber and flour trading house and eventually became its owner. He was one of the wealthiest figures in Jaffa and joined the Achuzat Bayit society. From 1922 to 1925 he was a member of the city council. When his term ended, he began buying land with the intention of establishing a new Jewish settlement south of Jaffa that would serve as an international resort center. In 1934 he settled in Bayit VeGan (later Bat Yam) and was elected to its first council. During the War of Independence, the Haganah's main headquarters was located in his home.",
-      "spellings_hash": "35787f3a873800d392e2d88d6e6c816054dd71ba7eacc7d98031774e271ce625"
+      "name": "Pesia and Ya'akov Perlstein",
+      "text": "Born in Jerusalem. One of the founders of the city of Tel Aviv. In 1898 they moved to Jaffa and lived in Neve Tzedek. Ya'akov worked at a timber and flour trading house and eventually became its owner. He was one of the wealthiest figures in Jaffa and joined the Achuzat Bayit society. From 1922 to 1925 he was a member of the city council. When his term ended, he began buying land with the intention of establishing a new Jewish settlement south of Jaffa that would serve as an international resort center. In 1934 he settled in Bayit VeGan (later Bat Yam) and was elected to its first council. During the War of Independence, the Haganah's main headquarters was located in his home.",
+      "spellings_hash": "4a96061ebed2c7b4cc86f033d72a2af805adba716eb696690d3252e39a0595c0",
+      "opening": "Pesia and Ya'akov Perlstein Street remembers a couple born in Jerusalem. Ya'akov was one of the founders of the city of Tel Aviv.",
+      "replaces": "Born in Jerusalem. One of the founders of the city of Tel Aviv.",
+      "opening_hash": "3de279097aca8e8e5b6508e5494b79147daf5eb4c75dad32858cbed9a5e6dc4d",
+      "names_hash": "799eb06762d09ca989327a647cc3d7b908fe16ffb84c09f74feb6d7891d4d703"
     },
     {
       "letter": "פ",
@@ -23037,9 +23133,13 @@
       "letter": "צ",
       "he_name": "צור צבי",
       "input_hash": "1a1fa523be1f5ea727f80a3381ee9dc96dd5217aea40450e0ffd541f796e7d8f",
-      "name": "Zvi Tzur",
+      "name": "Zvi Zur",
       "text": "IDF Chief of Staff. He attended the Geula Gymnasium in Tel Aviv and joined the Haganah at 16. During the War of Independence, he commanded the 54th Battalion of the Givati Brigade and founded the \"Samson's Foxes\" jeep company. In 1961, he was appointed the IDF's sixth Chief of Staff. During his tenure, he worked to prepare the IDF to face the Arab armies, in terms of both doctrine and equipping the IDF's Air Force, Armored Corps and Navy. After retiring from the army, he was elected to the Knesset for Rafi and served as an assistant to the Minister of Defense. He held senior management positions in the Israeli economy: he was director general of Mekorot and of Clal Industries, chairman of Bezeq and of Israel Aircraft Industries, and a member of the Atomic Energy Commission. In 1984, he was awarded the Industry Prize for his work.",
-      "spellings_hash": "72c03a4e3d007379f7b56d90ddaab0a62f4d491ca48e8baf7a127dfb5b614813"
+      "spellings_hash": "a7668996d6f2152bb07e59c1e56b4c98ab058bf9e6cc31adcf0bebf721498a9d",
+      "opening": "Zvi Zur Street remembers Zvi Zur, who served as IDF Chief of Staff.",
+      "replaces": "IDF Chief of Staff.",
+      "opening_hash": "84f909056612e5463a1e63299c7d64e19fa4d445d56f223fecc42aabbbc55c9a",
+      "names_hash": "40f21c18ed914c45cc6eeeeef88ccec5dccc8debcca4657642e0df01c10c56a1"
     },
     {
       "letter": "ק",
@@ -23079,7 +23179,11 @@
       "input_hash": "f08d944ddb6316c440015a269e666f156fd5133b2d1ed3f27338c1a3e81085b0",
       "name": "Ralph Klein",
       "text": "Basketball player and coach. Born in Berlin. After the Nazis rose to power, his family moved to Hungary. He took up sports at 16 and played for a basketball team in Hungary's national league. He immigrated to Israel in 1951 and played for Maccabi Tel Aviv and the Israeli national team. From 1964 he was a basketball coach. He coached Hapoel Gan Shmuel, Hapoel Haifa, Hapoel Jerusalem, Hapoel Holon, Hapoel Tel Aviv and the Israeli national basketball team. From 1970 he coached Maccabi Tel Aviv, winning the European Champions Cup in basketball with the team in 1979. From the 1980s he coached the German team Saturn Köln and the West German national team. Winner of the 2006 Israel Prize for Sport and Physical Culture.",
-      "spellings_hash": "8800439cda79931d70097b3229adc47ed9bed201ff4df0dfb49e2af8d242e3c3"
+      "spellings_hash": "510eeea9c846fb90d16e6701f862fd09e911d217dd20c3ecd2ce7d457d0a8f12",
+      "opening": "Ralph Klein Street remembers Ralph Klein, basketball player and coach.",
+      "replaces": "Basketball player and coach.",
+      "opening_hash": "bf639640f8d7535207d005610b1b255677997a6f68c8b84dc2501c995e7a06f7",
+      "names_hash": "e23e83abbee664e81b00b7ed8996b9b59142a815d50a05973f919976e9cad1e4"
     },
     {
       "letter": "ק",
@@ -23105,9 +23209,13 @@
       "letter": "ק",
       "he_name": "קפלן יעקב",
       "input_hash": "2e338b92926ed200ff4f1d7d80c39438f9492676b9ac70f452a5b2b3eeefd4d8",
-      "name": "Jacob Kaplan",
+      "name": "Ya'akov Kaplan",
       "text": "Engineer and archaeologist. Born in Białystok, Poland. His family immigrated to the Land of Israel when he was three and settled in Jaffa. He graduated from the commercial high school and later earned an engineering degree from the Technion. He worked as an engineer in surveying, construction and other fields. He became interested in archaeology in 1936, although he only began working in the field in 1948. He excavated many sites within Tel Aviv. In 1950 he was appointed municipal archaeologist. In 1954 he received a doctorate from the Hebrew University for his comprehensive work in archaeology. He founded the Jaffa Museum of Antiquities. He continued excavating until the 1980s, also outside the city limits – along the entire coastal plain, in the Jezreel Valley and elsewhere. His work contributed greatly to the historical geography of the Land of Israel and to the study of Jewish and Samaritan settlement there.",
-      "spellings_hash": "46165cafc6dc1b678ae513544f3490757b2204b87fab33c349cd2ab1c662a62f"
+      "spellings_hash": "aba6b0730e2bcee415e85846212f2c2b73dba6fa19013b6c52ffc609f89ba0bc",
+      "opening": "Ya'akov Kaplan, engineer and archaeologist, is the namesake of Dr. Ya'akov Kaplan Street.",
+      "replaces": "Engineer and archaeologist.",
+      "opening_hash": "ac4d53f3eec08780e8ab2bcd60060d60afe40e8e521c43f609d69af8751082fd",
+      "names_hash": "51f298d529ee7cc25a272487268f6b6016be32748bccddfc7a67692f17c6a8e8"
     },
     {
       "letter": "ק",
@@ -23187,7 +23295,11 @@
       "input_hash": "22eb4056324a3055479e14704fe49db750d40453822daf19216e97e23aedbc48",
       "name": "Rachel David Sharabi",
       "text": "Born in Yemen, she immigrated to the Land of Israel in 1949. A healer and midwife in Kfar Shalem, she became known throughout the country for her healing powers.",
-      "spellings_hash": "530a322dbecb689fc24870b744cbecc0a75ec5cc515f3698e258410b22fe8128"
+      "spellings_hash": "bcf04d4ab189fb6aeb5ec921a19d7c65c7521270c2f25c44f203853977e55ad1",
+      "opening": "Rachel David Sharabi, the namesake of Rachel David Sharabi Street, was born in Yemen and immigrated to the Land of Israel in 1949.",
+      "replaces": "Born in Yemen, she immigrated to the Land of Israel in 1949.",
+      "opening_hash": "491a983ee188b7fdbe9456626852e47b39648c77334f7d1f071fae4af1da89a9",
+      "names_hash": "31e6d5ab010c8ee046d1827d800109cfdae597e64a7452089ddd667c5699abd3"
     },
     {
       "letter": "ר",

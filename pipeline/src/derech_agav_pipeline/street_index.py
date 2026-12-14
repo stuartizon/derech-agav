@@ -24,6 +24,15 @@ from shapely.geometry.base import BaseGeometry
 from .street_ids.assign import assign_ids
 from .street_matches.match import match_streets
 
+# OpenStreetMap spells some names with the Hebrew geresh and gershayim (׳ ״) on some ways and
+# a plain apostrophe and quote mark on others, and they're the same street.
+_PLAIN_QUOTE_MARKS = str.maketrans({"׳": "'", "״": '"'})
+
+
+def street_name(osm_name: str) -> str:
+    """The Hebrew name a street is known by here, for a way's name in OpenStreetMap."""
+    return osm_name.translate(_PLAIN_QUOTE_MARKS)
+
 
 def read_rows(path: Path) -> list[dict]:
     """The rows of a street index, or none if there isn't one yet."""
