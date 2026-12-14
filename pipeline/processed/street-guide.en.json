@@ -1647,18 +1647,6 @@
     },
     {
       "letter": "א",
-      "he_name": "אָסָף הרופֵא",
-      "input_hash": "3c6645a7073694fc9087ef4d0dc8d87212a1760f5dddccb5bd0a3745df608940",
-      "name": "Asaf HaRofe",
-      "text": "A Jewish physician who was probably active in the 6th century CE and wrote a medical book that includes the \"Physician's Oath\" in Hebrew. He may have been Asaf ben Berechiah, who was also called Asaf the Jerahmeelite, Rabbenu Asaf, and other names. A hospital near Tzrifin, founded as a military hospital in 1949, is named after him.",
-      "spellings_hash": "b17349b224b099a637fc862283470aa3c0809855b8db37d5b228d646624e13e9",
-      "opening": "Asaf HaRofe Street is named for Asaf the Physician, a Jewish physician who was probably active in the 6th century CE and wrote a medical book that includes the \"Physician's Oath\" in Hebrew.",
-      "replaces": "A Jewish physician who was probably active in the 6th century CE and wrote a medical book that includes the \"Physician's Oath\" in Hebrew.",
-      "opening_hash": "aa8d7e81a99ced627949a220f52dcdad49a4db7cb2acb99319a1566ac86b8e91",
-      "names_hash": "ec53cc112473973fb8fda481f7884e23eff40615345a00021d72664532e8b411"
-    },
-    {
-      "letter": "א",
       "he_name": "אסתר המלכה",
       "input_hash": "4874371484d7b0f212316d5d2aa215c09893cc46c96ba87967b7ca55562934b5",
       "name": "Queen Esther",
@@ -3495,18 +3483,6 @@
     },
     {
       "letter": "ב",
-      "he_name": "ברכיה",
-      "input_hash": "1c2e86902310ea221b179c391a6706ad8749af3ad108e6fcbcfad22ee2957079",
-      "name": "Berechiah",
-      "text": "An Amora of the Land of Israel who was a master of aggadah, coining wise sayings and parables, but was also a recognized authority on halakhah. To encourage acts of loving-kindness, he said: “If you see that the merit of the fathers has faltered and the merit of the mothers has collapsed, go and cleave to loving-kindness” (Jerusalem Talmud, Tractate Sanhedrin). Berechiah was also the name of several figures in the Bible, among them the father of the prophet Zecharya; a son of Zerubavel, who led the first Return to Zion in the days of Cyrus; one of the Levites; and one of the heads of the tribe of Ephraim.",
-      "spellings_hash": "67e8a9bea41c5399e3437bab2fd0d7665534244913afde6d12efeaf0cfb307fc",
-      "opening": "Berechiah Street is named for Berechiah, an Amora of the Land of Israel who was a master of aggadah, coining wise sayings and parables, but was also a recognized authority on halakhah.",
-      "replaces": "An Amora of the Land of Israel who was a master of aggadah, coining wise sayings and parables, but was also a recognized authority on halakhah.",
-      "opening_hash": "2488d47450e3e697645e02939dbb6410d97a11dc2f4dd15ee8c44b91c18353cc",
-      "names_hash": "3d7c5ca0587d8db95f872858f970f64ff35e3b54cf33fbc1d853b7d45e252a8f"
-    },
-    {
-      "letter": "ב",
       "he_name": "ברכיהו הנקדן",
       "input_hash": "c5b12d93c237722250260de661df60da938147ed4c05db706e1de0cd2b2c1ca5",
       "name": "Brachyahu HaNakdan",
@@ -3916,18 +3892,6 @@
       "replaces": "A brigade of the IDF credited with halting the Egyptian army in the south during the War of Independence.",
       "opening_hash": "1e2768bc89a887f13db08d31236d7b898471609793f01dcad042a2750a7ce0fa",
       "names_hash": "0aff4dae2e822b6bbfde96b1d0eb4324572efe900d8956e4f875919444a3c14f"
-    },
-    {
-      "letter": "ג",
-      "he_name": "גדיש",
-      "input_hash": "8ff06db00b1958f015f2b07f9669fcd28b8fb8de2c0a77222912d918503fed3f",
-      "name": "Gadish",
-      "text": "The name is symbolic: a gadish is a heap of harvested grain before it is bound into sheaves. Nearby are Dagan, Kama and Shibolim Streets.\n\nGadish is also the name of a moshav in the Ta'anach region, southwest of Afula, founded in 1956 by immigrants from Morocco.",
-      "spellings_hash": "248a7c8da1723db6778b2b73aad3f252b3d31a2f4e7d5e50a8de0039b9cc225a",
-      "opening": "Gadish Street has a symbolic name: a gadish is a heap of harvested grain before it is bound into sheaves.",
-      "replaces": "The name is symbolic: a gadish is a heap of harvested grain before it is bound into sheaves.",
-      "opening_hash": "115187d92334c1f38df3006c06bbb86638fb6fa81c4ffbb528013db5a27285eb",
-      "names_hash": "c2dc3de51ec6b7669bd4121c13e3f2f2a15186afff7bb4654918feada247292e"
     },
     {
       "letter": "ג",
@@ -8031,18 +7995,6 @@
     },
     {
       "letter": "ה",
-      "he_name": "הרכבת",
-      "input_hash": "16b737d042ac718aa0204d12740a03710a4bbd513aaa38b937d635ecf3c51ce9",
-      "name": "Railway",
-      "text": "The railway is a means of transportation and transport that began to develop in England in the 19th century. The first railway in the Land of Israel ran on the line from Jerusalem to Jaffa, starting in 1892. In the 1930s this street was paved along the tracks, and the second station was built on it (the first was in Jaffa).",
-      "spellings_hash": "eb609f990a87178bb122a25931cde963e2e1e818bf23721f21e246e9265c91ba",
-      "opening": "HaRakevet means the railway.",
-      "replaces": "",
-      "opening_hash": "c9c1925ee82edc2855500e0bb797880180736612308fc379097612847d5a1e09",
-      "names_hash": "d5f6274c18087c7afd9b82ba1fc9a4d8b67d50d98facadc7d256a056fdf321e1"
-    },
-    {
-      "letter": "ה",
       "he_name": "הרכש",
       "input_hash": "45e31d6fc186a922c10f12bf1d333cd2c1275399d1668280249fbeedee0ffe39",
       "name": "Arms Procurement",
@@ -9272,18 +9224,6 @@
       "replaces": "",
       "opening_hash": "30c31a0d37f56a9c6f6bfc4219cb4ec741bafe95caea49cdcdfd68b25e79ec89",
       "names_hash": "d220e681ac3d384fb8c23f449108ebd47c79567b659f1c27fd172b146f3bb373"
-    },
-    {
-      "letter": "ז",
-      "he_name": "זכרון קדושים",
-      "input_hash": "1e8791c81447e6e708192365928db3decefa26b50ba67358ef492bd197951a3d",
-      "name": "Zichron Kedoshim",
-      "text": "A solemn pledge never to let go of the memory of the six million who were murdered in the Holocaust. Many streets in Tel Aviv commemorate communities that were wiped out in the Holocaust, and there are also streets named Kedoshei HaShoah (Holocaust Martyrs), HaPartizan HaYehudi (the Jewish Partisan) and others.",
-      "spellings_hash": "7329966b7122cfee13210246fc49971cb8ae1e455e8f72d52b93a1cd3516eb93",
-      "opening": "Zichron Kedoshim means the memory of the martyrs.",
-      "replaces": "",
-      "opening_hash": "8db3ab350a8c6d8c4d9399062fc554f24c89a52c59369224633c2e060cd1e2ec",
-      "names_hash": "82de2f83c2559537ebbe25c714ccf77120717288760669b22aa0cd100dc65d71"
     },
     {
       "letter": "ז",
@@ -11280,18 +11220,6 @@
       "replaces": "A large seabird that can also be seen in Israel.",
       "opening_hash": "14aa238212c1ca199e096f884cf443a22baf28d467d232f397253df2c0b006ee",
       "names_hash": "69c43768a554f5503ec54aafb12004ae0897f449c716d701d3e4dea4a082a3da"
-    },
-    {
-      "letter": "י",
-      "he_name": "יעבץ, זאב",
-      "input_hash": "1300f127206335ddc3b9d35a2d9d76e7c1ae1fe52342e5fea8860d91be0e6c22",
-      "name": "Ze'ev Jawitz",
-      "text": "Historian and writer, one of the first members of Chovevei Tzion. Born in Russian Poland, he became known for his article \"Migdal HaMe'ah\" (1887), which surveyed a century in the life of the Jewish people, 1786–1886, from the death of Moses Mendelssohn to the death of Moses Montefiore. He immigrated to the Land of Israel in 1888, settled in Yehudiya, and worked as a teacher and as a publisher of periodicals in the Land of Israel. As a teacher in Zichron Ya'akov from 1890, he was the first to establish Tu BiShvat as a tree-planting holiday, and he wrote textbooks and legends in biblical Hebrew. In 1894 he left for Lithuania, and from there moved to Germany and Britain. He wrote a large-scale history book, Toldot Yisrael (History of Israel), whose publication began in 1895.",
-      "spellings_hash": "86d8e70f0cd7329d3a836e9c39f55d41fb289ad22ab90211627de26fb7f03b56",
-      "opening": "Ya'avetz Street is named for Ze'ev Jawitz, historian and writer, one of the first members of Chovevei Tzion.",
-      "replaces": "Historian and writer, one of the first members of Chovevei Tzion.",
-      "opening_hash": "aa5dc0aec98d2ffdad867c9558ee8af01b62fc13dd713e9264f51b836fb0c993",
-      "names_hash": "2b0c6ec01ee3377f21e0ad3b394a3807d620d4f82af323615517e2dfed8c2d0e"
     },
     {
       "letter": "י",
@@ -16713,13 +16641,13 @@
       "letter": "פ",
       "he_name": "ִפין, שמואל יוסף",
       "input_hash": "1cd1baddb563aede8f1569765d30ae04ad183f1ba6dfcc31379e627bfcbaca40",
-      "name": "Samuel Joseph Fein",
+      "name": "Samuel Joseph Fuenn",
       "text": "Hebrew writer and linguist, one of the pioneers of the Haskalah (Jewish Enlightenment) and of the Chovevei Tzion movement. He was born in Lithuania and taught at the Jewish school in Vilna from 1841 and at the rabbinical seminary there from 1847. He wrote about Hebrew literature in Russia and compiled a lexicon of biblical and Mishnaic Hebrew, among other works. In the 1840s he published a literary supplement called Pirhei Tzafon, and from 1860 to 1880 a Hebrew periodical called HaCarmel.",
-      "spellings_hash": "d05838bee405f490c61a948b2181907fef8b909998a2e81eae45943817e839f3",
-      "opening": "Fein Street remembers Samuel Joseph Fein, Hebrew writer and linguist, one of the pioneers of the Haskalah (Jewish Enlightenment) and of the Chovevei Tzion movement.",
+      "spellings_hash": "ee4bfa960868bc6b0ead9cb639a7557e4f95d380d4ba59e29afb74556e4d23c1",
+      "opening": "Fuenn Street remembers Samuel Joseph Fuenn, Hebrew writer and linguist, one of the pioneers of the Haskalah (Jewish Enlightenment) and of the Chovevei Tzion movement.",
       "replaces": "Hebrew writer and linguist, one of the pioneers of the Haskalah (Jewish Enlightenment) and of the Chovevei Tzion movement.",
-      "opening_hash": "c023088125ba1143a71d53caff69230ba32e6422fb9999d5aedfabc68ce549f9",
-      "names_hash": "0a0d9a851af70e2acbc09c5a939426af6417630601f2f44b61bdc86ba5e0c682"
+      "opening_hash": "c87b69abd0c67ce9c450c4b3037de373f2f9eb0629973a1136b21de7549b2941",
+      "names_hash": "081259d17fc944438bf164ad871edf8101400c89161b37ea8c645d7c3c320b6a"
     },
     {
       "letter": "פ",
@@ -21877,9 +21805,13 @@
       "letter": "ב",
       "he_name": "בן אברהם נחמיה",
       "input_hash": "ebf7c596a86245bbac0023052100b788392272068acc152af8dadb92851a4886",
-      "name": "Nehemia Ben-Avraham",
+      "name": "Nechemya Ben Avraham",
       "text": "One of the most senior sports journalists and broadcasters to have worked in the country. He was born in Brest-Litovsk, Poland, and immigrated to the Land of Israel at the age of one. Already as a teenager he began writing for the newspapers of the day. He was a broadcaster as far back as the days of the Mandate-era \"Kol Yerushalayim\" (Voice of Jerusalem). He was one of the founders of the daily \"Hadashot HaSport\". He wrote the book (album) \"Israeli Sport\", which surveyed the development of sport in the country. He served as an editor of and adviser to the encyclopedia \"Britannica for Youth\".",
-      "spellings_hash": "1f079304eb65bea80edc62098cf3d6b4e38c42a4846ac6fbd9d1d64c2260be6e"
+      "spellings_hash": "50e4913ae884d5be3ba9f914448575f46908764c9ea65601577c6e2f173e8dfb",
+      "opening": "Nechemya Ben Avraham is the namesake of this street, Nechemya Ben Avraham Street. He was one of the most senior sports journalists and broadcasters to have worked in the country.",
+      "replaces": "One of the most senior sports journalists and broadcasters to have worked in the country.",
+      "opening_hash": "3053247a7ff7aade1af879d8b10947503916d647ea70bd4e40bc306c70b05af4",
+      "names_hash": "9ef3797ac14ebbb048b953d3c48c6b641048a1f0684066a8562cddc4182596de"
     },
     {
       "letter": "ב",
@@ -22011,7 +21943,11 @@
       "input_hash": "bdc0730d351accf6fe9fae4ed17454c2493dc69c9841dade1cf933dec2a2ec3e",
       "name": "Dvora and Menachem Gilutz",
       "text": "Among the founders of the city of Tel Aviv. Menachem Gilutz was born near Kovno (then in the Russian Empire). He studied at a yeshiva, and alongside his Torah studies he acquired a formal secular education. He joined the Poale Zion party and became its agent in Poland. He founded the \"Committee of Pioneers\" in Warsaw. He immigrated to the Land of Israel in 1904 as the head of a group of workers and settled in Jaffa. In 1910 he was elected to Tel Aviv's audit committee. He combined Zionist activity at the national level with his concern for the economic and social development of Tel Aviv. He published articles and responses in newspapers on political, economic and social matters, among them a report on behalf of the Zionist Organization to the Peel Commission.",
-      "spellings_hash": "2e47748915924f231b017cff1feb7d9dee737e35062483c0f58a847a547a841d"
+      "spellings_hash": "91753f7e1671aeed93b73a74607458c15559ebb252ac139cfc7237da53afd0ac",
+      "opening": "Dvora and Menachem Gilutz are remembered by Dvora and Menachem Gilutz Street. They were among the founders of the city of Tel Aviv.",
+      "replaces": "Among the founders of the city of Tel Aviv.",
+      "opening_hash": "b7f219f743fcb4d7de113bbb563fd59a6ad70e73127a8fd2a6583f37c47003f3",
+      "names_hash": "0061fea2350de5fb1e465f8d6ae823b340f6dd58bebf8667f3a7bcf7d2cede67"
     },
     {
       "letter": "ג",
@@ -22327,7 +22263,11 @@
       "input_hash": "03ea17b77760952a27e3bfb83aec16a150279bf0c53147c4fd4da1b1ece859e2",
       "name": "Moshe Zak",
       "text": "Journalist and author. He was born and raised in Poland, where he attended a gymnasium of the Tarbut Hebrew education network. He immigrated to the Land of Israel in 1936 and studied at the Hebrew University. He wrote for HaMashkif. He was among the first writers for the newspaper Maariv and wrote for it all his life. He served as a political, diplomatic and parliamentary commentator. In the 1980s he served as the newspaper's editor, as managing editor of Maariv and as editor of Maariv's weekend edition. He later served as deputy chairman of the Israel Press Council. He published several books on diplomacy and peace agreements. He received the 1998 Sokolov Prize for Journalism for lifetime achievement.",
-      "spellings_hash": "9217105926d74c3ae758d3a4bdbb64d5fad34923fd09c8e7f9f9e1cfbf69b4ff"
+      "spellings_hash": "0cb25269bee2d12536c4ac255cfbf0cac540bcb030ec356e55dcfc2572a149d6",
+      "opening": "Moshe Zak, journalist and author, is the namesake of Moshe Zak Street.",
+      "replaces": "Journalist and author.",
+      "opening_hash": "e555177758bd82f69b75ba9ab1e177e2fb42f865cde7e192fae85f48fd5d6367",
+      "names_hash": "881d8d10d172fa40250bcd0c0ef7985244cfe5c4ef64eb8a2acb9bb7eae4a87d"
     },
     {
       "letter": "ח",
@@ -23069,9 +23009,13 @@
       "letter": "פ",
       "he_name": "פרלשטיין פסיה ויעקב",
       "input_hash": "fc3d413b481145d2938327e83557f2aee4a66db29459432837b132b4178f9cb1",
-      "name": "Pesia and Yaakov Perlstein",
-      "text": "Born in Jerusalem. One of the founders of the city of Tel Aviv. In 1898 they moved to Jaffa and lived in Neve Tzedek. Yaakov worked at a timber and flour trading house and eventually became its owner. He was one of the wealthiest figures in Jaffa and joined the Achuzat Bayit society. From 1922 to 1925 he was a member of the city council. When his term ended, he began buying land with the intention of establishing a new Jewish settlement south of Jaffa that would serve as an international resort center. In 1934 he settled in Bayit VeGan (later Bat Yam) and was elected to its first council. During the War of Independence, the Haganah's main headquarters was located in his home.",
-      "spellings_hash": "35787f3a873800d392e2d88d6e6c816054dd71ba7eacc7d98031774e271ce625"
+      "name": "Pesia and Ya'akov Perlstein",
+      "text": "Born in Jerusalem. One of the founders of the city of Tel Aviv. In 1898 they moved to Jaffa and lived in Neve Tzedek. Ya'akov worked at a timber and flour trading house and eventually became its owner. He was one of the wealthiest figures in Jaffa and joined the Achuzat Bayit society. From 1922 to 1925 he was a member of the city council. When his term ended, he began buying land with the intention of establishing a new Jewish settlement south of Jaffa that would serve as an international resort center. In 1934 he settled in Bayit VeGan (later Bat Yam) and was elected to its first council. During the War of Independence, the Haganah's main headquarters was located in his home.",
+      "spellings_hash": "4a96061ebed2c7b4cc86f033d72a2af805adba716eb696690d3252e39a0595c0",
+      "opening": "Pesia and Ya'akov Perlstein Street remembers a couple born in Jerusalem. Ya'akov was one of the founders of the city of Tel Aviv.",
+      "replaces": "Born in Jerusalem. One of the founders of the city of Tel Aviv.",
+      "opening_hash": "3de279097aca8e8e5b6508e5494b79147daf5eb4c75dad32858cbed9a5e6dc4d",
+      "names_hash": "799eb06762d09ca989327a647cc3d7b908fe16ffb84c09f74feb6d7891d4d703"
     },
     {
       "letter": "פ",
@@ -23163,7 +23107,11 @@
       "input_hash": "f08d944ddb6316c440015a269e666f156fd5133b2d1ed3f27338c1a3e81085b0",
       "name": "Ralph Klein",
       "text": "Basketball player and coach. Born in Berlin. After the Nazis rose to power, his family moved to Hungary. He took up sports at 16 and played for a basketball team in Hungary's national league. He immigrated to Israel in 1951 and played for Maccabi Tel Aviv and the Israeli national team. From 1964 he was a basketball coach. He coached Hapoel Gan Shmuel, Hapoel Haifa, Hapoel Jerusalem, Hapoel Holon, Hapoel Tel Aviv and the Israeli national basketball team. From 1970 he coached Maccabi Tel Aviv, winning the European Champions Cup in basketball with the team in 1979. From the 1980s he coached the German team Saturn Köln and the West German national team. Winner of the 2006 Israel Prize for Sport and Physical Culture.",
-      "spellings_hash": "8800439cda79931d70097b3229adc47ed9bed201ff4df0dfb49e2af8d242e3c3"
+      "spellings_hash": "510eeea9c846fb90d16e6701f862fd09e911d217dd20c3ecd2ce7d457d0a8f12",
+      "opening": "Ralph Klein Street remembers Ralph Klein, basketball player and coach.",
+      "replaces": "Basketball player and coach.",
+      "opening_hash": "bf639640f8d7535207d005610b1b255677997a6f68c8b84dc2501c995e7a06f7",
+      "names_hash": "e23e83abbee664e81b00b7ed8996b9b59142a815d50a05973f919976e9cad1e4"
     },
     {
       "letter": "ק",
@@ -23191,7 +23139,11 @@
       "input_hash": "2e338b92926ed200ff4f1d7d80c39438f9492676b9ac70f452a5b2b3eeefd4d8",
       "name": "Jacob Kaplan",
       "text": "Engineer and archaeologist. Born in Białystok, Poland. His family immigrated to the Land of Israel when he was three and settled in Jaffa. He graduated from the commercial high school and later earned an engineering degree from the Technion. He worked as an engineer in surveying, construction and other fields. He became interested in archaeology in 1936, although he only began working in the field in 1948. He excavated many sites within Tel Aviv. In 1950 he was appointed municipal archaeologist. In 1954 he received a doctorate from the Hebrew University for his comprehensive work in archaeology. He founded the Jaffa Museum of Antiquities. He continued excavating until the 1980s, also outside the city limits – along the entire coastal plain, in the Jezreel Valley and elsewhere. His work contributed greatly to the historical geography of the Land of Israel and to the study of Jewish and Samaritan settlement there.",
-      "spellings_hash": "46165cafc6dc1b678ae513544f3490757b2204b87fab33c349cd2ab1c662a62f"
+      "spellings_hash": "aba6b0730e2bcee415e85846212f2c2b73dba6fa19013b6c52ffc609f89ba0bc",
+      "opening": "Engineer and archaeologist Jacob Kaplan is the namesake of Dr. Ya'akov Kaplan Street.",
+      "replaces": "Engineer and archaeologist.",
+      "opening_hash": "ac4d53f3eec08780e8ab2bcd60060d60afe40e8e521c43f609d69af8751082fd",
+      "names_hash": "51f298d529ee7cc25a272487268f6b6016be32748bccddfc7a67692f17c6a8e8"
     },
     {
       "letter": "ק",
@@ -23271,7 +23223,11 @@
       "input_hash": "22eb4056324a3055479e14704fe49db750d40453822daf19216e97e23aedbc48",
       "name": "Rachel David Sharabi",
       "text": "Born in Yemen, she immigrated to the Land of Israel in 1949. A healer and midwife in Kfar Shalem, she became known throughout the country for her healing powers.",
-      "spellings_hash": "530a322dbecb689fc24870b744cbecc0a75ec5cc515f3698e258410b22fe8128"
+      "spellings_hash": "bcf04d4ab189fb6aeb5ec921a19d7c65c7521270c2f25c44f203853977e55ad1",
+      "opening": "Rachel David Sharabi is the namesake of this street, Rachel David Sharabi Street.",
+      "replaces": "",
+      "opening_hash": "491a983ee188b7fdbe9456626852e47b39648c77334f7d1f071fae4af1da89a9",
+      "names_hash": "31e6d5ab010c8ee046d1827d800109cfdae597e64a7452089ddd667c5699abd3"
     },
     {
       "letter": "ר",
