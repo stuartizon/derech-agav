@@ -119,7 +119,7 @@ def build_streets(
 ) -> tuple[list[Street], list[dict]]:
     """Build the city's streets from an extract and write them as GeoJSON.
 
-    Each street gets its permanent ID, its story's guide entry and its English name from its row
+    Each street gets its permanent ID and its English name from its row
     in the street index. A street with no row
     fails the build, unless `add_new_streets` is set: then it gets a new row there, from the
     street register and the street guide, to check by hand. Returns the streets and the new
@@ -173,9 +173,6 @@ def _feature(street: Street, row: dict) -> dict[str, object]:
         "type": "Feature",
         "properties": {
             "id": row["id"],
-            # The key of the street guide entry that tells the street's story, if it has one.
-            # The app looks the story up in the translated guide by this key.
-            "story": row["guide_entry"],
             "name": street.name,
             # Our own English name for the street, not OpenStreetMap's, which is only where a new
             # row's name starts from.
