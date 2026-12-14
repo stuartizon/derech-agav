@@ -2,7 +2,6 @@ package com.derechagav.stories
 
 import android.content.Context
 import android.net.Uri
-import com.derechagav.map.MapAssets
 import com.derechagav.streets.Street
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
@@ -31,9 +30,16 @@ class Stories(private val byStreetId: Map<Int, Story>) {
 
     companion object {
         /**
-         * Reads the stories from the stories file (pipeline/processed/stories.json) whose
-         * recording is downloaded to [recordingsDir]. A story whose recording isn't on the phone
-         * yet is left out, so its streets wait until it is.
+         * Reads the stories from the downloaded [storiesFile] whose recording is downloaded to
+         * [recordingsDir], or none until it has downloaded.
+         */
+        fun read(storiesFile: File, recordingsDir: File): Stories =
+            if (storiesFile.exists()) fromJson(storiesFile.readText(), recordingsDir) else Stories(emptyMap())
+
+        /**
+         * Reads the stories from the stories file, [json], whose recording is downloaded to
+         * [recordingsDir]. A story whose recording isn't on the phone yet is left out, so its
+         * streets wait until it is.
          */
         fun fromJson(json: String, recordingsDir: File): Stories {
             val stories = JSONObject(json).getJSONArray("stories")
@@ -57,8 +63,7 @@ class Stories(private val byStreetId: Map<Int, Story>) {
     }
 }
 
-/** Reads the bundled stories, those whose recording has downloaded, in the background. */
-suspend fun loadStories(context: Context): Stories = withContext(Dispatchers.Default) {
-    val json = context.assets.open(MapAssets.STORIES).bufferedReader().use { it.readText() }
-    Stories.fromJson(json, recordingsDir(context))
+/** Reads the downloaded stories, those whose recording has downloaded, in the background. */
+suspend fun loadStories(context: Context): Stories = withContext(Dispatchers.IO) {
+    Stories.read(storiesFile(context), recordingsDir(context))
 }

@@ -16,7 +16,6 @@ import androidx.work.WorkManager
 import androidx.work.WorkerParameters
 import androidx.work.workDataOf
 import com.derechagav.DerechAgavApplication
-import com.derechagav.map.MapAssets
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.channels.awaitClose
@@ -46,11 +45,20 @@ interface StoryDownloads {
 fun rememberStoryDownloads(): StoryDownloads =
     (LocalContext.current.applicationContext as DerechAgavApplication).storyDownloads
 
+/**
+ * The manifest that points to the current stories, on Cloudflare R2. Its v1 is the manifest's
+ * format version, which changes only when a change would break apps that already read it.
+ */
+const val STORIES_MANIFEST = "https://pub-5e092e9cf4bc41f39b4debb908ef6ee7.r2.dev/app/v1/manifest.json"
+
 /** Where the stories' recordings are downloaded to, in the app's own files. */
 fun recordingsDir(context: Context) = File(context.filesDir, "recordings")
 
-/** The download of the recordings into [recordingsDir], from their addresses on the internet. */
-fun storyDownload(context: Context) = StoryDownload(recordingsDir(context), ::open)
+/** Where the stories file is, once every story's recording has downloaded. */
+fun storiesFile(context: Context) = File(context.filesDir, "stories.json")
+
+/** The download of the stories into the app's own files, from their addresses on the internet. */
+fun storyDownload(context: Context) = StoryDownload(recordingsDir(context), storiesFile(context), ::open)
 
 private fun open(url: String): InputStream = URL(url).openConnection().apply {
     connectTimeout = 30_000
@@ -95,13 +103,12 @@ class WorkStoryDownloads(private val context: Context, scope: CoroutineScope) : 
     }
 }
 
-/** Downloads the recordings the list that comes with the app gives, saying how far it has got. */
+/** Downloads the stories the manifest points to, saying how far it has got. */
 class StoryDownloadWorker(context: Context, params: WorkerParameters) : CoroutineWorker(context, params) {
 
     override suspend fun doWork(): Result = withContext(Dispatchers.IO) {
-        val list = applicationContext.assets.open(MapAssets.STORIES).bufferedReader().use { it.readText() }
         try {
-            storyDownload(applicationContext).download(RecordingFile.listFromJson(list), isStopped = { isStopped }) { percent ->
+            storyDownload(applicationContext).download(STORIES_MANIFEST, isStopped = { isStopped }) { percent ->
                 setProgressAsync(workDataOf(WorkStoryDownloads.PERCENT to percent))
             }
             Result.success()
