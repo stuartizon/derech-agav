@@ -19,10 +19,10 @@ class StoriesTest {
 
     private val json = """
         {"format": 1, "stories": [
-          {"entry": "דיזנגוף, מאיר", "person": "Meir Dizengoff", "text": "The first mayor of Tel Aviv.",
+          {"he_name": "דיזנגוף, מאיר", "name": "Meir Dizengoff", "text": "The first mayor of Tel Aviv.",
            "recording": {"url": "https://audio.example/app/audio/abc.mp3", "sha256": "abc", "seconds": 101.5},
            "streets": [404, 405]},
-          {"entry": "לסל, פרדיננד", "person": "Ferdinand Lassalle", "text": "A German socialist.",
+          {"he_name": "לסל, פרדיננד", "name": "Ferdinand Lassalle", "text": "A German socialist.",
            "recording": {"url": "https://audio.example/app/audio/def.mp3", "sha256": "def", "seconds": 30},
            "streets": [538]}
         ]}
@@ -46,7 +46,7 @@ class StoriesTest {
     @Test
     fun `a street has the story that lists its ID`() {
         assertEquals(
-            Story(entry = "דיזנגוף, מאיר", person = "Meir Dizengoff", text = "The first mayor of Tel Aviv.", recording = dizengoffRecording),
+            Story(heName = "דיזנגוף, מאיר", name = "Meir Dizengoff", text = "The first mayor of Tel Aviv.", recording = dizengoffRecording),
             stories.forStreet(dizengoff),
         )
     }

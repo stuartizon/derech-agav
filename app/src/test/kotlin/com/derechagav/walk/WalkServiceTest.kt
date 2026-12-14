@@ -64,7 +64,7 @@ class WalkServiceTest {
     }
 
     private val stories = recordedStories(
-        """{"stories": [{"entry": "נורדאו, מקס, ד\"ר", "person": "Max Nordau", "text": "A Zionist leader.", "streets": [425, 430]}]}""",
+        """{"stories": [{"he_name": "נורדאו, מקס, ד\"ר", "name": "Max Nordau", "text": "A Zionist leader.", "streets": [425, 430]}]}""",
     )
 
     /** Where the walk keeps its walked streets, in a file of the test's own. */

@@ -58,10 +58,10 @@ def test_gives_each_story_its_text_recording_and_street_ids() -> None:
     stories = build_stories(GUIDE, RECORDINGS, ROWS)
 
     assert stories["format"] == 1
-    bialik = next(s for s in stories["stories"] if s["entry"] == "ביאליק, חיים נחמן")
+    bialik = next(s for s in stories["stories"] if s["he_name"] == "ביאליק, חיים נחמן")
     assert bialik == {
-        "entry": "ביאליק, חיים נחמן",
-        "person": "Hayim Nahman Bialik",
+        "he_name": "ביאליק, חיים נחמן",
+        "name": "Hayim Nahman Bialik",
         "text": "Bialik Street is named for Hayim Nahman Bialik, poet and translator. "
         "Born in Ukraine.",
         "recording": {
@@ -76,7 +76,7 @@ def test_gives_each_story_its_text_recording_and_street_ids() -> None:
 def test_lists_each_street_id_once_in_order() -> None:
     stories = build_stories(GUIDE, RECORDINGS, ROWS)
 
-    shabazi = next(s for s in stories["stories"] if s["entry"] == "שבזי, שלום")
+    shabazi = next(s for s in stories["stories"] if s["he_name"] == "שבזי, שלום")
     assert shabazi["streets"] == [900, 901]
     assert shabazi["text"] == "Poet of Yemenite Jewry."
 
@@ -85,7 +85,7 @@ def test_leaves_out_stories_with_no_recording_or_no_street() -> None:
     stories = build_stories(GUIDE, RECORDINGS, ROWS)
 
     # Sorted by entry, so the file only changes when the stories do.
-    assert [s["entry"] for s in stories["stories"]] == ["ביאליק, חיים נחמן", "שבזי, שלום"]
+    assert [s["he_name"] for s in stories["stories"]] == ["ביאליק, חיים נחמן", "שבזי, שלום"]
 
 
 def test_writes_the_same_bytes_for_the_same_stories(tmp_path: Path) -> None:

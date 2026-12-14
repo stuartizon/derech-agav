@@ -8,8 +8,8 @@ import java.nio.file.Files
  * A story for tests, with a stand-in recording [seconds] long, by default as long as reading
  * the text at 15 characters a second, a normal speaking pace.
  */
-fun recordedStory(entry: String, person: String, text: String, seconds: Float = text.length / 15f) =
-    Story(entry, person, text, Recording("file:///recordings/$entry.mp3", seconds))
+fun recordedStory(heName: String, name: String, text: String, seconds: Float = text.length / 15f) =
+    Story(heName, name, text, Recording("file:///recordings/$heName.mp3", seconds))
 
 /**
  * The stories in a stand-in stories file, [json], each with a stand-in recording, downloaded,
