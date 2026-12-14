@@ -105,13 +105,20 @@ class StorySessionTest {
     }
 
     @Test
-    fun `the lock screen has Next only while there's a later story on the walk`() {
+    fun `the lock screen always has Next, so its buttons don't move`() {
         playDizengoff()
-        assertEquals(0L, session.state.actions and PlaybackState.ACTION_SKIP_TO_NEXT)
-
-        walkOntoLassalle()
 
         assertEquals(PlaybackState.ACTION_SKIP_TO_NEXT, session.state.actions and PlaybackState.ACTION_SKIP_TO_NEXT)
+    }
+
+    @Test
+    fun `Next on the lock screen does nothing on the newest story`() {
+        playDizengoff()
+
+        session.callback.onSkipToNext()
+        idle()
+
+        assertEquals("Dizengoff Street", session.metadata!!.getString(MediaMetadata.METADATA_KEY_TITLE))
     }
 
     @Test
