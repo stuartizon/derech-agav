@@ -5677,14 +5677,15 @@
     "הושע": {
       "input_hash": "27d21d30b71a441e38971021a5e3977cf8522f060953f47148dfaeaa52b02e68",
       "wikidata": "Q665541",
+      "chosen": "Hosea_by_James_Tissot_(cropped).jpg",
       "picture": {
-        "url": "https://pub-5e092e9cf4bc41f39b4debb908ef6ee7.r2.dev/app/pictures/3a61296e0d104557fad5dcbc79e805d50bc580690e900fb04f82b9e7f6e75038.webp",
-        "sha256": "3a61296e0d104557fad5dcbc79e805d50bc580690e900fb04f82b9e7f6e75038",
+        "url": "https://pub-5e092e9cf4bc41f39b4debb908ef6ee7.r2.dev/app/pictures/9ee2e433ff7554eabd26b066155b2faf7149c878fb659005d1967b1f620f00b7.webp",
+        "sha256": "9ee2e433ff7554eabd26b066155b2faf7149c878fb659005d1967b1f620f00b7",
         "credit": {
-          "author": "18 century icon painter",
+          "author": "James Tissot",
           "licence": "Public domain",
           "licence_url": null,
-          "source": "https://commons.wikimedia.org/wiki/File:Hosea.jpg"
+          "source": "https://commons.wikimedia.org/wiki/File:Hosea_by_James_Tissot_(cropped).jpg"
         }
       },
       "picture_size": 768
