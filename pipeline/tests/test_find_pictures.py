@@ -396,3 +396,11 @@ def test_keeps_a_storys_picture_when_its_chosen_file_is_not_on_commons(tmp_path:
     chosen = run(tmp_path, [BIALIK], {}, choices={"ביאליק, חיים נחמן": {"file": "Elsewhere.jpg"}})
 
     assert chosen["pictures"] == first
+
+
+def test_keeps_a_storys_picture_when_its_chosen_files_licence_cannot_be_met(tmp_path: Path) -> None:
+    first = run(tmp_path, [BIALIK], {"Hayim Nahman Bialik": "Q359705"})["pictures"]
+
+    chosen = run(tmp_path, [BIALIK], {}, choices={"ביאליק, חיים נחמן": {"file": "Alfasi.jpg"}})
+
+    assert chosen["pictures"] == first
