@@ -1978,14 +1978,15 @@
     "אשדוד": {
       "input_hash": "f9aeeb662a9e135d66154f82ec23a336d5f181e2fe1bd58829f6194107045c33",
       "wikidata": "Q171639",
+      "chosen": "כיכר_המפרשים_באשדוד,_דצמבר_2023_03.jpg",
       "picture": {
-        "url": "https://pub-5e092e9cf4bc41f39b4debb908ef6ee7.r2.dev/app/pictures/6d12e38876397d1c472a9773609f90e329a8ba5cb35df74a2ea40b5b44e54c0d.webp",
-        "sha256": "6d12e38876397d1c472a9773609f90e329a8ba5cb35df74a2ea40b5b44e54c0d",
+        "url": "https://pub-5e092e9cf4bc41f39b4debb908ef6ee7.r2.dev/app/pictures/da90df17fb2ae9204c6d03c18c05eb6ba4b747f73e91a11dc32a3d9c1b52de8a.webp",
+        "sha256": "da90df17fb2ae9204c6d03c18c05eb6ba4b747f73e91a11dc32a3d9c1b52de8a",
         "credit": {
-          "author": "Amos Meron",
-          "licence": "CC BY-SA 3.0",
-          "licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
-          "source": "https://commons.wikimedia.org/wiki/File:Ashdod_Marina_Aerial_View.jpg"
+          "author": "מקף־עברי",
+          "licence": "CC0",
+          "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+          "source": "https://commons.wikimedia.org/wiki/File:%D7%9B%D7%99%D7%9B%D7%A8_%D7%94%D7%9E%D7%A4%D7%A8%D7%A9%D7%99%D7%9D_%D7%91%D7%90%D7%A9%D7%93%D7%95%D7%93,_%D7%93%D7%A6%D7%9E%D7%91%D7%A8_2023_03.jpg"
         }
       },
       "picture_size": 768
