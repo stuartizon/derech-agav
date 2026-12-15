@@ -9465,14 +9465,21 @@
     "חָפֵץ חַיִּים": {
       "input_hash": "509775449e9f7b590d3d6515378fbae970fbac9d97cce4babe584ab17ef67b3b",
       "wikidata": "Q5103831",
+      "chosen": "raw/pictures/chafetz-chaim.png",
+      "part": [
+        0.0,
+        0.03,
+        1.0,
+        0.756
+      ],
       "picture": {
-        "url": "https://pub-5e092e9cf4bc41f39b4debb908ef6ee7.r2.dev/app/pictures/c4acfc46198d62d3c9bfe8958c3c0ff086590448741879910db4e1ad7a9dd607.webp",
-        "sha256": "c4acfc46198d62d3c9bfe8958c3c0ff086590448741879910db4e1ad7a9dd607",
+        "url": "https://pub-5e092e9cf4bc41f39b4debb908ef6ee7.r2.dev/app/pictures/9b3128015d5c0e312b31fc952cf132d16e91698141f5335adfaaa38bd232488b.webp",
+        "sha256": "9b3128015d5c0e312b31fc952cf132d16e91698141f5335adfaaa38bd232488b",
         "credit": {
-          "author": "Yisrael Meir Kagan",
-          "licence": "Public domain",
+          "author": "Unknown artist",
+          "licence": "Unknown",
           "licence_url": null,
-          "source": "https://commons.wikimedia.org/wiki/File:Chofetz_Chaim_(cover_page_1873_ed.).JPG"
+          "source": null
         }
       },
       "picture_size": 768
