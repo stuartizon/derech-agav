@@ -21,7 +21,8 @@ import com.derechagav.ui.theme.Ink
 import com.derechagav.ui.theme.InkMuted
 
 /**
- * The portrait, name, street, progress, controls and text of the story [nowPlaying]. The portrait
+ * The portrait, name, street, progress, controls and text of the story [nowPlaying], and its
+ * picture's credit. The portrait
  * slides between the walk's stories, and swipes to them.
  */
 @Composable
@@ -35,8 +36,8 @@ fun StoryDetails(nowPlaying: NowPlaying, controls: PlayerControls) {
         // Only the portrait swipes between the walk's stories; the rest changes with it.
         StoryPager(nowPlaying, controls.onNext, controls.onPrevious, Modifier.testTag("portrait")) { shown ->
             Box(contentAlignment = Alignment.Center, modifier = Modifier.fillMaxWidth()) {
-                PortraitPlaceholder(
-                    person = shown.story.name,
+                Portrait(
+                    story = shown.story,
                     shape = RoundedCornerShape(24.dp),
                     fontSize = 96.sp,
                     modifier = Modifier
@@ -64,8 +65,12 @@ fun StoryDetails(nowPlaying: NowPlaying, controls: PlayerControls) {
     )
     StoryProgress(nowPlaying, controls.onSeek, Modifier.padding(start = 28.dp, top = 14.dp, end = 28.dp))
     PlaybackControls(nowPlaying, controls, Modifier.padding(start = 22.dp, top = 2.dp, end = 22.dp))
+    val credit = nowPlaying.story.picture?.credit
     StoryText(
         text = nowPlaying.story.text,
-        modifier = Modifier.padding(start = 12.dp, top = 18.dp, end = 12.dp, bottom = 16.dp),
+        modifier = Modifier.padding(start = 12.dp, top = 18.dp, end = 12.dp, bottom = if (credit == null) 16.dp else 0.dp),
     )
+    if (credit != null) {
+        PictureCredit(credit, Modifier.padding(start = 30.dp, top = 10.dp, end = 30.dp, bottom = 16.dp))
+    }
 }

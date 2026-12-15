@@ -46,7 +46,7 @@ import java.util.concurrent.TimeUnit
 interface StoryDownloads {
     val status: StateFlow<StoryDownloadStatus>
 
-    /** Starts downloading the recordings the phone doesn't have yet, unless it already is. */
+    /** Starts downloading the recordings and pictures the phone doesn't have yet, unless it already is. */
     fun start()
 
     /** Downloads now on any connection, mobile data too, and later downloads too from now on. */
@@ -76,10 +76,10 @@ fun rememberStoryDownloads(): StoryDownloads =
  */
 const val STORIES_MANIFEST = "https://pub-5e092e9cf4bc41f39b4debb908ef6ee7.r2.dev/app/v1/manifest.json"
 
-/** Where the stories' recordings are downloaded to, in the app's own files. */
+/** Where the stories' recordings and pictures are downloaded to, in the app's own files. */
 fun recordingsDir(context: Context) = File(context.filesDir, "recordings")
 
-/** Where the stories file is, once every story's recording has downloaded. */
+/** Where the stories file is, once every story's recording and picture has downloaded. */
 fun storiesFile(context: Context) = File(context.filesDir, "stories.json")
 
 /** The download of the stories into the app's own files, from their addresses on the internet. */
@@ -91,7 +91,7 @@ private fun open(url: String): InputStream = URL(url).openConnection().apply {
 }.getInputStream()
 
 /**
- * Downloads the stories' recordings in the background with Android's WorkManager, so it carries
+ * Downloads the stories' recordings and pictures in the background with Android's WorkManager, so it carries
  * on when the app closes and picks up after an interruption. Unless the [settings] say to use
  * mobile data, it downloads only on Wi-Fi (or any connection that isn't metered) and waits for
  * one otherwise. Once started, it also checks for newer stories once a day, so they arrive even
@@ -166,7 +166,7 @@ class WorkStoryDownloads(
         const val CHECK_NAME = "story-check"
         const val PERCENT = "percent"
 
-        /** How many of the recordings this download didn't start with it has, of how many. */
+        /** How many of the files this download didn't start with it has, of how many. */
         const val NEW_DONE = "new_done"
         const val NEW_TOTAL = "new_total"
     }

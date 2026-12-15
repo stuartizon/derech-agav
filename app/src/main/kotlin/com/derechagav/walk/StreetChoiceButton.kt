@@ -23,7 +23,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.derechagav.R
-import com.derechagav.stories.PortraitPlaceholder
+import com.derechagav.stories.Portrait
 import com.derechagav.ui.theme.Bougainvillea
 import com.derechagav.ui.theme.BrandFontFamily
 import com.derechagav.ui.theme.Ink
@@ -50,8 +50,8 @@ fun StreetChoiceButton(choice: StreetChoice, onClick: () -> Unit) {
             horizontalArrangement = Arrangement.spacedBy(12.dp),
             modifier = Modifier.padding(start = 14.dp, top = 12.dp, end = 12.dp, bottom = 12.dp),
         ) {
-            PortraitPlaceholder(
-                person = choice.story.name,
+            Portrait(
+                story = choice.story,
                 shape = CircleShape,
                 fontSize = 15.sp,
                 modifier = Modifier.size(44.dp),
