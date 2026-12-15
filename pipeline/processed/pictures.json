@@ -2939,14 +2939,15 @@
     "בנימין מטוּדֶלָה": {
       "input_hash": "615d97bb093bc6785596f835f19fe17ca1e7a5eb07e6480afdd7d5891e539811",
       "wikidata": "Q318820",
+      "chosen": "Benjamín_de_Tudela_(cropped).jpg",
       "picture": {
-        "url": "https://pub-5e092e9cf4bc41f39b4debb908ef6ee7.r2.dev/app/pictures/807fc76a49c13dbb3a0d475ad6a5c019b9b53e679fb16444062e4dd38b94355f.webp",
-        "sha256": "807fc76a49c13dbb3a0d475ad6a5c019b9b53e679fb16444062e4dd38b94355f",
+        "url": "https://pub-5e092e9cf4bc41f39b4debb908ef6ee7.r2.dev/app/pictures/e7adb8618409cf7586ac9cccd52eee7a6d1e209931de11154c941a7d91376c68.webp",
+        "sha256": "e7adb8618409cf7586ac9cccd52eee7a6d1e209931de11154c941a7d91376c68",
         "credit": {
-          "author": "Paul Dumouza",
-          "licence": "Public domain",
-          "licence_url": null,
-          "source": "https://commons.wikimedia.org/wiki/File:Benjamin_of_Tudela.jpg"
+          "author": "Jialxv",
+          "licence": "CC BY-SA 4.0",
+          "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+          "source": "https://commons.wikimedia.org/wiki/File:Benjam%C3%ADn_de_Tudela_(cropped).jpg"
         }
       },
       "picture_size": 768
