@@ -1,9 +1,12 @@
 package com.derechagav.stories
 
+import android.app.Notification
 import android.content.Context
+import android.content.pm.ServiceInfo
 import android.net.ConnectivityManager
 import android.net.Network
 import android.net.NetworkCapabilities
+import android.os.SystemClock
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.platform.LocalContext
 import androidx.work.BackoffPolicy
@@ -11,6 +14,7 @@ import androidx.work.Constraints
 import androidx.work.CoroutineWorker
 import androidx.work.ExistingPeriodicWorkPolicy
 import androidx.work.ExistingWorkPolicy
+import androidx.work.ForegroundInfo
 import androidx.work.NetworkType
 import androidx.work.OneTimeWorkRequestBuilder
 import androidx.work.PeriodicWorkRequestBuilder
@@ -158,18 +162,49 @@ class StoryCheckWorker(context: Context, params: WorkerParameters) : CoroutineWo
     }
 }
 
-/** Downloads the stories the manifest points to, saying how far it has got. */
+/**
+ * Downloads the stories the manifest points to, saying how far it has got. The first download
+ * runs in the foreground with a notification of its progress, so Android lets it run to the end
+ * rather than stopping it every few minutes. Updates download quietly, with no notification.
+ */
 class StoryDownloadWorker(context: Context, params: WorkerParameters) : CoroutineWorker(context, params) {
 
     override suspend fun doWork(): Result = withContext(Dispatchers.IO) {
+        val download = storyDownload(applicationContext)
+        val first = !download.isComplete
+        val started = SystemClock.elapsedRealtime()
+        var doneAtStart: Int? = null
+        var shownAt = 0L
         try {
-            storyDownload(applicationContext).download(STORIES_MANIFEST, isStopped = { isStopped }) { percent ->
-                setProgressAsync(workDataOf(WorkStoryDownloads.PERCENT to percent))
+            download.download(STORIES_MANIFEST, isStopped = { isStopped }) { done, total ->
+                setProgressAsync(workDataOf(WorkStoryDownloads.PERCENT to percentOf(done, total)))
+                if (first) {
+                    val before = doneAtStart ?: done.also { doneAtStart = it }
+                    val now = SystemClock.elapsedRealtime()
+                    // Once a second is plenty for a notification.
+                    if (now - shownAt >= 1_000) {
+                        shownAt = now
+                        val minutes = minutesLeft(done - before, now - started, total - done)
+                        showProgress(storyDownloadNotification(applicationContext, done, total, minutes))
+                    }
+                }
             }
             Result.success()
         } catch (e: IOException) {
             Result.retry()
         }
+    }
+}
+
+/**
+ * Shows the download's progress, running it in the foreground. If Android won't allow that, such
+ * as when the download starts with the app in the background, it carries on without.
+ */
+private fun CoroutineWorker.showProgress(notification: Notification) {
+    try {
+        setForegroundAsync(ForegroundInfo(STORY_DOWNLOAD_NOTIFICATION_ID, notification, ServiceInfo.FOREGROUND_SERVICE_TYPE_DATA_SYNC))
+    } catch (e: IllegalStateException) {
+        // The download doesn't need the notification to work.
     }
 }
 

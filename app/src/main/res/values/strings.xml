@@ -26,6 +26,14 @@
     <string name="story_download_downloading">Downloading stories, %1$d%%</string>
     <string name="story_download_waiting_for_wifi">Waiting for Wi-Fi</string>
     <string name="story_download_offline">Offline, stories download later</string>
+    <string name="story_download_channel">Downloading stories</string>
+    <string name="story_download_notification_title">Downloading stories</string>
+    <string name="story_download_progress">%1$s of %2$s</string>
+    <string name="story_download_under_a_minute_left">%1$s, less than a minute left</string>
+    <plurals name="story_download_minutes_left">
+        <item quantity="one">%1$s, about %2$d minute left</item>
+        <item quantity="other">%1$s, about %2$d minutes left</item>
+    </plurals>
     <string name="story_download_use_mobile_data">Use mobile data</string>
     <string name="story_download_mobile_data_title">Use mobile data?</string>
     <string name="story_download_mobile_data_body">The stories are a one-time download of about 800 MB. Or wait, and they download by themselves on Wi-Fi.</string>

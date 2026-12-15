@@ -6,6 +6,9 @@ import java.io.IOException
 import java.io.InputStream
 import java.security.MessageDigest
 
+/** [done] of [total] as a percentage: 100 when there's nothing to download. */
+fun percentOf(done: Int, total: Int) = if (total == 0) 100 else done * 100 / total
+
 /** A story's recording to download: its file's SHA-256, which also names it, and where it is. */
 data class RecordingFile(val sha256: String, val url: String) {
     companion object {
@@ -52,8 +55,6 @@ class StoryDownload(
         return percentOf(files.count { fileFor(it.sha256).exists() }, files.size)
     }
 
-    private fun percentOf(done: Int, total: Int) = if (total == 0) 100 else done * 100 / total
-
     /** Newer stories whose recordings have all downloaded, until the app switches to them. */
     private val newerFile = File(storiesFile.parentFile, "${storiesFile.nameWithoutExtension}.newer.json")
 
@@ -76,7 +77,7 @@ class StoryDownload(
     /**
      * Fetches the manifest at [manifestUrl] and, unless it points to stories the phone has,
      * downloads the stories file and the recordings it doesn't have yet, calling [onProgress] with
-     * the percentage of recordings it has after each. It throws an [IOException] if a file can't
+     * how many recordings it has, of how many, after each. It throws an [IOException] if a file can't
      * download, as when the connection drops, or comes with the wrong hash, keeping those it has,
      * so the next try carries on from there.
      *
@@ -87,7 +88,7 @@ class StoryDownload(
     fun download(
         manifestUrl: String,
         isStopped: () -> Boolean = { false },
-        onProgress: (percent: Int) -> Unit = {},
+        onProgress: (done: Int, total: Int) -> Unit = { _, _ -> },
     ) {
         dir.mkdirs()
         val manifest = fetch(manifestUrl).use { JSONObject(it.reader().readText()) }.getJSONObject("stories")
@@ -102,12 +103,11 @@ class StoryDownload(
 
         val missing = files.filterNot { fileFor(it.sha256).exists() }
         var done = files.size - missing.size
-        val percent = { percentOf(done, files.size) }
-        onProgress(percent())
+        onProgress(done, files.size)
         for (file in missing) {
             if (isStopped() || !downloadOne(file.url, file.sha256, fileFor(file.sha256), isStopped)) return
             done++
-            onProgress(percent())
+            onProgress(done, files.size)
         }
         if (storiesFile.exists()) {
             if (!next.renameTo(newerFile)) throw IOException("Couldn't keep the newer stories")

@@ -1,0 +1,67 @@
+package com.derechagav.stories
+
+import android.app.Notification
+import android.app.NotificationChannel
+import android.app.NotificationManager
+import android.content.Context
+import android.os.Build
+import com.derechagav.R
+import com.derechagav.walk.openAppIntent
+import java.text.NumberFormat
+import java.util.Locale
+import kotlin.math.ceil
+
+/**
+ * The first story download's notification: "Downloading stories", how many recordings it has
+ * of how many and about how long is left, with a progress bar. It can't be swiped away while the
+ * download runs, and goes when it ends. Tapping it opens the app.
+ */
+fun storyDownloadNotification(context: Context, done: Int, total: Int, minutesLeft: Int?): Notification {
+    context.getSystemService(NotificationManager::class.java).createNotificationChannel(
+        NotificationChannel(CHANNEL_ID, context.getString(R.string.story_download_channel), NotificationManager.IMPORTANCE_LOW),
+    )
+    val builder = Notification.Builder(context, CHANNEL_ID)
+        .setSmallIcon(R.drawable.ic_notification)
+        .setContentTitle(context.getString(R.string.story_download_notification_title))
+        .setContentText(downloadProgressText(context, done, total, minutesLeft))
+        .setProgress(total, done, false)
+        .setContentIntent(openAppIntent(context))
+        .setOngoing(true)
+        .setOnlyAlertOnce(true)
+    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+        builder.setForegroundServiceBehavior(Notification.FOREGROUND_SERVICE_IMMEDIATE)
+    }
+    return builder.build()
+}
+
+/**
+ * Such as "312 of 1,819, about 4 minutes left", or only "312 of 1,819" while [minutesLeft] isn't
+ * known yet.
+ */
+fun downloadProgressText(context: Context, done: Int, total: Int, minutesLeft: Int?): String {
+    val numbers = NumberFormat.getIntegerInstance(Locale.US)
+    val progress = context.getString(R.string.story_download_progress, numbers.format(done), numbers.format(total))
+    return when {
+        minutesLeft == null -> progress
+        minutesLeft < 1 -> context.getString(R.string.story_download_under_a_minute_left, progress)
+        else -> context.resources.getQuantityString(R.plurals.story_download_minutes_left, minutesLeft, progress, minutesLeft)
+    }
+}
+
+/**
+ * About how many minutes the [left] recordings take, rounded up, at the pace of the [doneSoFar]
+ * recordings this try downloaded in [millisSoFar]. Not known until there's enough to go on.
+ */
+fun minutesLeft(doneSoFar: Int, millisSoFar: Long, left: Int): Int? {
+    if (doneSoFar < ENOUGH_TO_GO_ON) return null
+    val millisLeft = millisSoFar.toDouble() / doneSoFar * left
+    return ceil(millisLeft / 60_000).toInt()
+}
+
+/** How many recordings to download before guessing how long the rest take. */
+private const val ENOUGH_TO_GO_ON = 10
+
+private const val CHANNEL_ID = "story-download"
+
+/** The notification's ID, unique among the app's notifications. */
+const val STORY_DOWNLOAD_NOTIFICATION_ID = 3
