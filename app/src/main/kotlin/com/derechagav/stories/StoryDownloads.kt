@@ -56,6 +56,12 @@ interface StoryDownloads {
 
     /** Lets the stories download on mobile data from now on, or has them wait for Wi-Fi. */
     fun setUseMobileData(use: Boolean)
+
+    /** The update downloading now, if there is one. */
+    val update: StateFlow<StoryUpdate?>
+
+    /** How many stories are on the phone. */
+    suspend fun storyCount(): Int
 }
 
 /** The app's story download, which lasts as long as the app does. */
@@ -140,6 +146,10 @@ class WorkStoryDownloads(
             SharingStarted.Eagerly,
             storyDownloadStatus(download.isComplete, running = false, percent = 0, connection = currentConnection(context)),
         )
+
+    override val update: StateFlow<StoryUpdate?> = kotlinx.coroutines.flow.MutableStateFlow(null)
+
+    override suspend fun storyCount(): Int = 0
 
     companion object {
         const val WORK_NAME = "story-download"

@@ -49,6 +49,7 @@ import com.derechagav.stories.Story
 import com.derechagav.stories.Playback
 import com.derechagav.stories.Stories
 import com.derechagav.stories.StoryDownloadStatus
+import com.derechagav.stories.StoryUpdate
 import com.derechagav.stories.StoryDownloads
 import com.derechagav.streets.Fix
 import com.derechagav.streets.LatLon
@@ -854,6 +855,39 @@ class AppScreensTest {
     }
 
     @Test
+    fun `About says how many stories are on the phone`() {
+        downloads.storyCount = 1819
+        openAbout()
+
+        composeRule.onNodeWithText("1,819 stories on your phone").assertIsDisplayed()
+        composeRule.onNodeWithText("Walks don't use mobile data. New recordings download by themselves on Wi-Fi.").assertIsDisplayed()
+    }
+
+    @Test
+    fun `with mobile data on, About doesn't say updates wait for Wi-Fi`() {
+        downloads.usesMobileData.value = true
+        openAbout()
+
+        composeRule.onNodeWithText("Walks don't use mobile data. New recordings download by themselves.").assertIsDisplayed()
+    }
+
+    @Test
+    fun `About shows an update's new recordings as they download`() {
+        downloads.update.value = StoryUpdate(done = 3, total = 4)
+        openAbout()
+
+        composeRule.onNodeWithText("Updating, 3 of 4 new recordings").assertIsDisplayed()
+    }
+
+    @Test
+    fun `About shows how the first download is getting on`() {
+        downloads.status.value = StoryDownloadStatus.WaitingForWiFi
+        openAbout()
+
+        composeRule.onNode(hasText("Waiting for Wi-Fi") and hasAnyAncestor(hasText("Stories"))).assertIsDisplayed()
+    }
+
+    @Test
     fun `while My Tel Aviv is open, the map underneath can't be reached`() {
         shadowOf(app).grantPermissions(ACCESS_FINE_LOCATION, ACCESS_COARSE_LOCATION)
         openMap()
@@ -1322,6 +1356,12 @@ private class StandInDownloads(status: StoryDownloadStatus) : StoryDownloads {
     }
 
     override val usesMobileData = MutableStateFlow(false)
+
+    override val update = MutableStateFlow<StoryUpdate?>(null)
+
+    var storyCount = 1
+
+    override suspend fun storyCount() = storyCount
 
     override fun setUseMobileData(use: Boolean) {
         usesMobileData.value = use

@@ -46,4 +46,20 @@ class StoryDownloadStatusTest {
     fun `with no connection it's offline`() {
         assertEquals(Offline, storyDownloadStatus(complete = false, running = false, percent = 40, connection = None))
     }
+
+    @Test
+    fun `once the stories are on the phone, a download with new recordings is an update`() {
+        assertEquals(StoryUpdate(done = 1, total = 4), storyUpdate(complete = true, running = true, done = 1, total = 4))
+    }
+
+    @Test
+    fun `checking the manifest, with nothing new to download, isn't an update`() {
+        assertEquals(null, storyUpdate(complete = true, running = true, done = 0, total = 0))
+    }
+
+    @Test
+    fun `the first download isn't an update, nor is one that isn't running`() {
+        assertEquals(null, storyUpdate(complete = false, running = true, done = 1, total = 4))
+        assertEquals(null, storyUpdate(complete = true, running = false, done = 1, total = 4))
+    }
 }
