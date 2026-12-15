@@ -9,9 +9,11 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.work.BackoffPolicy
 import androidx.work.Constraints
 import androidx.work.CoroutineWorker
+import androidx.work.ExistingPeriodicWorkPolicy
 import androidx.work.ExistingWorkPolicy
 import androidx.work.NetworkType
 import androidx.work.OneTimeWorkRequestBuilder
+import androidx.work.PeriodicWorkRequestBuilder
 import androidx.work.WorkInfo
 import androidx.work.WorkManager
 import androidx.work.WorkerParameters
@@ -82,7 +84,8 @@ private fun open(url: String): InputStream = URL(url).openConnection().apply {
  * Downloads the stories' recordings in the background with Android's WorkManager, so it carries
  * on when the app closes and picks up after an interruption. Unless the [settings] say to use
  * mobile data, it downloads only on Wi-Fi (or any connection that isn't metered) and waits for
- * one otherwise.
+ * one otherwise. Once started, it also checks for newer stories once a day, so they arrive even
+ * if the app isn't opened.
  */
 class WorkStoryDownloads(
     private val context: Context,
@@ -94,6 +97,8 @@ class WorkStoryDownloads(
     private val download = storyDownload(context)
 
     override fun start() {
+        val daily = PeriodicWorkRequestBuilder<StoryCheckWorker>(1, TimeUnit.DAYS).build()
+        work.enqueueUniquePeriodicWork(CHECK_NAME, ExistingPeriodicWorkPolicy.KEEP, daily)
         scope.launch {
             val network = if (settings.useMobileData()) NetworkType.CONNECTED else NetworkType.UNMETERED
             enqueue(network, ExistingWorkPolicy.KEEP)
@@ -135,7 +140,21 @@ class WorkStoryDownloads(
 
     companion object {
         const val WORK_NAME = "story-download"
+        const val CHECK_NAME = "story-check"
         const val PERCENT = "percent"
+    }
+}
+
+/**
+ * Once a day, starts a download of the stories, as opening the app does, which fetches only the
+ * small manifest unless there are newer stories. The download waits for Wi-Fi, unless the
+ * settings say to use mobile data.
+ */
+class StoryCheckWorker(context: Context, params: WorkerParameters) : CoroutineWorker(context, params) {
+
+    override suspend fun doWork(): Result {
+        (applicationContext as DerechAgavApplication).storyDownloads.start()
+        return Result.success()
     }
 }
 
