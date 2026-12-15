@@ -404,3 +404,38 @@ def test_keeps_a_storys_picture_when_its_chosen_files_licence_cannot_be_met(tmp_
     chosen = run(tmp_path, [BIALIK], {}, choices={"ביאליק, חיים נחמן": {"file": "Alfasi.jpg"}})
 
     assert chosen["pictures"] == first
+
+
+def test_uses_a_picture_saved_in_the_repo_with_the_credit_written_for_it(tmp_path: Path) -> None:
+    saved = tmp_path / "rylands-haggadah-66.jpg"
+    saved.write_bytes(jpeg(400, 500))
+    credit = {
+        "author": "Rylands Haggadah",
+        "licence": "Public domain",
+        "licence_url": None,
+        "source": "https://www.digitalcollections.manchester.ac.uk/view/MS-HEBREW-00006/66",
+    }
+
+    chosen = run(
+        tmp_path,
+        [BIALIK],
+        {},
+        choices={
+            "ביאליק, חיים נחמן": {"image": str(saved), "part": [0.5, 0, 0.5, 0.4], "credit": credit}
+        },
+    )
+    again = run(
+        tmp_path,
+        [BIALIK],
+        {},
+        choices={
+            "ביאליק, חיים נחמן": {"image": str(saved), "part": [0.5, 0, 0.5, 0.4], "credit": credit}
+        },
+    )
+
+    bialik = chosen["pictures"]["ביאליק, חיים נחמן"]
+    assert chosen["asked"] == []
+    assert bialik["chosen"] == str(saved)
+    assert bialik["picture"]["credit"] == credit
+    assert (tmp_path / "out" / f"{bialik['picture']['sha256']}.webp").exists()
+    assert again["pictures"] == chosen["pictures"]
