@@ -11,9 +11,10 @@ from PIL import Image, ImageOps
 SIZE = 768
 
 # How big the square is next to the face, and how much of the room above the face it puts above
-# it: enough for the whole head and the top of the shoulders, as in a passport photo.
-_ROOM = 2.4
-_ABOVE = 0.25
+# it: enough for the whole head and the top of the shoulders, as in a passport photo. The face
+# OpenCV finds runs from the eyebrows to the chin, so the forehead and hair need room above it.
+_ROOM = 2.8
+_ABOVE = 0.4
 
 # Of a tall picture with no face, a portrait or a standing figure, the top: the head is there.
 _TOP = 0.15
