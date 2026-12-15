@@ -93,6 +93,7 @@ WIKIMEDIA = FakeWikimedia(
     files={
         "Bialik.jpg": commons_file("Bialik.jpg", "Public domain"),
         "Alfasi.jpg": commons_file("Alfasi.jpg", "GFDL"),
+        "Bialik_1920.jpg": commons_file("Bialik_1920.jpg", "CC BY-SA 3.0", "Ze'ev Aleksandrowicz"),
     },
 )
 
@@ -283,3 +284,35 @@ def test_review_page_shows_each_picture_with_its_credit(tmp_path: Path) -> None:
     assert "Avraham Soskin" in page
     assert "https://www.wikidata.org/wiki/Q359705" in page
     assert "Av" in page and "No picture" in page
+
+
+def test_uses_the_commons_file_chosen_for_a_story_without_asking_claude(tmp_path: Path) -> None:
+    run(tmp_path, [BIALIK], {"Hayim Nahman Bialik": "Q359705"})
+
+    chosen = run(tmp_path, [BIALIK], {}, choices={"ביאליק, חיים נחמן": "Bialik_1920.jpg"})
+
+    bialik = chosen["pictures"]["ביאליק, חיים נחמן"]
+    assert chosen["asked"] == []
+    assert bialik["chosen"] == "Bialik_1920.jpg"
+    assert bialik["picture"]["credit"]["source"].endswith("File:Bialik_1920.jpg")
+    assert (tmp_path / "out" / f"{bialik['picture']['sha256']}.webp").exists()
+
+
+def test_a_story_chosen_to_have_no_picture_gets_none(tmp_path: Path) -> None:
+    run(tmp_path, [BIALIK], {"Hayim Nahman Bialik": "Q359705"})
+
+    chosen = run(tmp_path, [BIALIK], {}, choices={"ביאליק, חיים נחמן": None})
+
+    assert chosen["pictures"]["ביאליק, חיים נחמן"]["picture"] is None
+
+
+def test_never_asks_claude_about_a_story_with_a_chosen_picture(tmp_path: Path) -> None:
+    chosen = run(tmp_path, [BIALIK, AV], {"Av": None}, choices={"ביאליק, חיים נחמן": "Bialik.jpg"})
+    again = run(tmp_path, [BIALIK, AV], {}, choices={"ביאליק, חיים נחמן": "Bialik.jpg"})
+
+    assert chosen["asked"] == ["אב"]
+    assert chosen["pictures"]["ביאליק, חיים נחמן"]["picture"]["credit"]["licence"] == (
+        "Public domain"
+    )
+    assert again["asked"] == []
+    assert again["pictures"] == chosen["pictures"]
