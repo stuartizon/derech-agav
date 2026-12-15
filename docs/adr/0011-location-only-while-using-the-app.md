@@ -2,7 +2,7 @@
 
 Date: 2026-11-28
 
-Superseded in part by [0025](0025-say-plainly-what-location-is-for.md), for the user-facing copy and the dismissable banner.
+Superseded in part by [0025](0025-say-plainly-what-location-is-for.md), for the user-facing copy and the dismissable banner, and by [0036](0036-ask-for-notifications-with-a-banner-on-the-map.md), for when notification permission is asked for.
 
 ## Context
 
