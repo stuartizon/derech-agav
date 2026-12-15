@@ -9948,10 +9948,11 @@
       "recorded_at": "2026-12-12T20:31:56Z"
     },
     "עקיבא אריה": {
-      "url": "https://pub-5e092e9cf4bc41f39b4debb908ef6ee7.r2.dev/app/audio/9a5ed08f8ee6b4b3c551f404b733f6599f3f2f7e67f77b374dc9be2cacf2ba27.mp3",
-      "sha256": "9a5ed08f8ee6b4b3c551f404b733f6599f3f2f7e67f77b374dc9be2cacf2ba27",
-      "seconds": 121.81,
-      "recording_hash": "79bdaf95402da9e45d0a912a593a2dff33754c3ac2615f6ef75cede0b2a0bde0"
+      "url": "https://pub-5e092e9cf4bc41f39b4debb908ef6ee7.r2.dev/app/audio/e51a12d1dc5cd2b49e2a13753887f6c7c6c6a3edb3a14d106cf679fc31626f3c.mp3",
+      "sha256": "e51a12d1dc5cd2b49e2a13753887f6c7c6c6a3edb3a14d106cf679fc31626f3c",
+      "seconds": 119.44,
+      "recording_hash": "c816f1b9fdd7b294c67313939d91791161c1cc0f741cf808e3d1273471e02f69",
+      "recorded_at": "2026-12-15T12:20:49Z"
     },
     "ערבי נחל": {
       "url": "https://pub-5e092e9cf4bc41f39b4debb908ef6ee7.r2.dev/app/audio/ef117df179e69a45a19adf8e6af7fca3bbe8a9d3aa1dd1aa9caa3a4288749ee4.mp3",
