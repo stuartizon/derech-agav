@@ -7093,14 +7093,15 @@
     "הצבר": {
       "input_hash": "5f5d4b63e9e0f4aa290ff0527ef4c83a1ed27dd53e30bf673a2af453123794cb",
       "wikidata": "Q144412",
+      "chosen": "Prickly_Pear_Closeup.jpg",
       "picture": {
-        "url": "https://pub-5e092e9cf4bc41f39b4debb908ef6ee7.r2.dev/app/pictures/d23a034d57e057873d79cc89f4299ccd6209e6c1252b3e261b030f5421f8bfdf.webp",
-        "sha256": "d23a034d57e057873d79cc89f4299ccd6209e6c1252b3e261b030f5421f8bfdf",
+        "url": "https://pub-5e092e9cf4bc41f39b4debb908ef6ee7.r2.dev/app/pictures/f03c5fc169d8b1664abb9b97ce04225774211d9504f82be1e7c36f0dc1659598.webp",
+        "sha256": "f03c5fc169d8b1664abb9b97ce04225774211d9504f82be1e7c36f0dc1659598",
         "credit": {
-          "author": "JMK",
-          "licence": "CC BY-SA 3.0",
-          "licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
-          "source": "https://commons.wikimedia.org/wiki/File:Opuntia_ficus-indica,_Springbokvlakte.jpg"
+          "author": "The original uploader was Cactus.man at English Wikipedia .",
+          "licence": "Public domain",
+          "licence_url": null,
+          "source": "https://commons.wikimedia.org/wiki/File:Prickly_Pear_Closeup.jpg"
         }
       },
       "picture_size": 768
@@ -7120,6 +7121,7 @@
     "הציונות": {
       "input_hash": "f16f669f08efefc0c8c6d9b2c49bc286ed42223cdc7e96bb01aff6d73904c298",
       "wikidata": "Q42388",
+      "chosen": "Star_of_David.svg",
       "picture": {
         "url": "https://pub-5e092e9cf4bc41f39b4debb908ef6ee7.r2.dev/app/pictures/5f5ef6c32b0f7913c820c9af9dede50c98b5c81dea073e8ab23d00bb0934292f.webp",
         "sha256": "5f5ef6c32b0f7913c820c9af9dede50c98b5c81dea073e8ab23d00bb0934292f",
