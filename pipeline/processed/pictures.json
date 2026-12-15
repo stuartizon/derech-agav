@@ -885,7 +885,18 @@
     "אלטנוילנד – תל־אביב": {
       "input_hash": "67833140e0967f07284d04140b00fdb69b2c813e792e43305bbcec3b58b38d7a",
       "wikidata": null,
-      "picture": null
+      "chosen": "Altneuland.png",
+      "picture": {
+        "url": "https://pub-5e092e9cf4bc41f39b4debb908ef6ee7.r2.dev/app/pictures/951de34e704a60a0c4d671c70efdec8820ae4daa12b51d2c2f8a1f9f5475698a.webp",
+        "sha256": "951de34e704a60a0c4d671c70efdec8820ae4daa12b51d2c2f8a1f9f5475698a",
+        "credit": {
+          "author": "Theodor Herzl",
+          "licence": "Public domain",
+          "licence_url": null,
+          "source": "https://commons.wikimedia.org/wiki/File:Altneuland.png"
+        }
+      },
+      "picture_size": 768
     },
     "אייר": {
       "input_hash": "77653f6f09ae882aed5c8320c92f4fe4309ca06a8cdf0edb676a40a30367c60c",
