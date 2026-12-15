@@ -432,14 +432,15 @@
     "אוּגָרית": {
       "input_hash": "ddedf00f4ef0719982f7475225d3100f55d6393f1acc3da4b72d2626c2dbefd7",
       "wikidata": "Q191369",
+      "chosen": "RasSchamraUgarit2.jpg",
       "picture": {
-        "url": "https://pub-5e092e9cf4bc41f39b4debb908ef6ee7.r2.dev/app/pictures/de33c30d01c36e750466ecc91cc64bc3ec9a4027de6ea6cddae8a72ee3285cb6.webp",
-        "sha256": "de33c30d01c36e750466ecc91cc64bc3ec9a4027de6ea6cddae8a72ee3285cb6",
+        "url": "https://pub-5e092e9cf4bc41f39b4debb908ef6ee7.r2.dev/app/pictures/cfd4ea864e8aee113846f2d6c5aee09a124b961a92c133dd8c2ff54d643979d3.webp",
+        "sha256": "cfd4ea864e8aee113846f2d6c5aee09a124b961a92c133dd8c2ff54d643979d3",
         "credit": {
-          "author": "Disdero ( talk · contribs )",
-          "licence": "CC BY 3.0",
-          "licence_url": "https://creativecommons.org/licenses/by/3.0",
-          "source": "https://commons.wikimedia.org/wiki/File:Ugarit_Corbel.jpg"
+          "author": "Ziegler175",
+          "licence": "CC BY-SA 3.0",
+          "licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
+          "source": "https://commons.wikimedia.org/wiki/File:RasSchamraUgarit2.jpg"
         }
       },
       "picture_size": 768
@@ -549,14 +550,15 @@
     "פרנץ אוֹפֶּנהַיימֶר": {
       "input_hash": "026751f216001d589a99613d4ba05d889d2464d965bb69225c7dd1199b810b88",
       "wikidata": "Q57940",
+      "chosen": "Franz_oppenheimer_1_(cropped).jpg",
       "picture": {
-        "url": "https://pub-5e092e9cf4bc41f39b4debb908ef6ee7.r2.dev/app/pictures/b6f7cb4f032fc8a5e0680ffd4f89946ae2d38ca5d62df139a6f9432ce228b880.webp",
-        "sha256": "b6f7cb4f032fc8a5e0680ffd4f89946ae2d38ca5d62df139a6f9432ce228b880",
+        "url": "https://pub-5e092e9cf4bc41f39b4debb908ef6ee7.r2.dev/app/pictures/26fb87a5ac1c3ed4c6632eb7c2d65183b7b7316f0c489f2ce6e39c46050d8a47.webp",
+        "sha256": "26fb87a5ac1c3ed4c6632eb7c2d65183b7b7316f0c489f2ce6e39c46050d8a47",
         "credit": {
-          "author": "scanned by NobbiP",
-          "licence": "Public domain",
+          "author": "Ori~",
+          "licence": "Attribution",
           "licence_url": null,
-          "source": "https://commons.wikimedia.org/wiki/File:DBP_1961_360_Franz_Oppenheimer.jpg"
+          "source": "https://commons.wikimedia.org/wiki/File:Franz_oppenheimer_1_(cropped).jpg"
         }
       },
       "picture_size": 768
@@ -600,14 +602,15 @@
     "אוריאל אקוסטה": {
       "input_hash": "e8ec83f2223b85f74f112a035452976a96092e9ad56e2caa1063e80f7a6a991d",
       "wikidata": "Q347893",
+      "chosen": "Uriel_da_Costa.jpg",
       "picture": {
-        "url": "https://pub-5e092e9cf4bc41f39b4debb908ef6ee7.r2.dev/app/pictures/cb7cd7f9d1b0e016fb27b73d8d35419b048f4062e502415bcb5f21fa0ca7370d.webp",
-        "sha256": "cb7cd7f9d1b0e016fb27b73d8d35419b048f4062e502415bcb5f21fa0ca7370d",
+        "url": "https://pub-5e092e9cf4bc41f39b4debb908ef6ee7.r2.dev/app/pictures/a35c498c897fa5fbb09c778ef534b4756c16450e8f5af342424babb2bfdd6e45.webp",
+        "sha256": "a35c498c897fa5fbb09c778ef534b4756c16450e8f5af342424babb2bfdd6e45",
         "credit": {
-          "author": "Samuel Hirszenberg (1865-1908)",
+          "author": "Léon Bakst",
           "licence": "Public domain",
           "licence_url": null,
-          "source": "https://commons.wikimedia.org/wiki/File:Dacosta_und_Spinoza.jpg"
+          "source": "https://commons.wikimedia.org/wiki/File:Uriel_da_Costa.jpg"
         }
       },
       "picture_size": 768
