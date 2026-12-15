@@ -8948,14 +8948,15 @@
     "חבר הלאומים": {
       "input_hash": "2c43d2e2083b57f520a02960d844901f4c13e0bcc4f59d44a1fa543e723f3db0",
       "wikidata": "Q38130",
+      "chosen": "No-nb_bldsa_5c013.jpg",
       "picture": {
-        "url": "https://pub-5e092e9cf4bc41f39b4debb908ef6ee7.r2.dev/app/pictures/6ba0fc2170add19f9bea46b8c19d053362043fdcdec298af0808e59d0dd4e2aa.webp",
-        "sha256": "6ba0fc2170add19f9bea46b8c19d053362043fdcdec298af0808e59d0dd4e2aa",
+        "url": "https://pub-5e092e9cf4bc41f39b4debb908ef6ee7.r2.dev/app/pictures/a6f61b09cd2fc6b92648fde2c6de6129c5c8b670f6bebb5dc92ebe856c07822a.webp",
+        "sha256": "a6f61b09cd2fc6b92648fde2c6de6129c5c8b670f6bebb5dc92ebe856c07822a",
         "credit": {
-          "author": "Maps & Lucy",
-          "licence": "CC BY-SA 3.0",
-          "licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
-          "source": "https://commons.wikimedia.org/wiki/File:LN_member_states_animation.gif"
+          "author": "Frédéric Boissonnas",
+          "licence": "Public domain",
+          "licence_url": null,
+          "source": "https://commons.wikimedia.org/wiki/File:No-nb_bldsa_5c013.jpg"
         }
       },
       "picture_size": 768
