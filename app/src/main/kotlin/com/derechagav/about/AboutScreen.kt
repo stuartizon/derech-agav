@@ -33,7 +33,12 @@ import com.derechagav.ui.theme.Sand
  * credits and the source code, in one scrolling screen. The back arrow and Android's Back go to [onBack].
  */
 @Composable
-fun AboutScreen(onBack: () -> Unit, modifier: Modifier = Modifier) {
+fun AboutScreen(
+    onBack: () -> Unit,
+    useMobileData: Boolean,
+    onUseMobileDataChange: (Boolean) -> Unit,
+    modifier: Modifier = Modifier,
+) {
     BackHandler(onBack = onBack)
     val context = LocalContext.current
     val version = remember(context) { context.versionText() }
@@ -56,7 +61,11 @@ fun AboutScreen(onBack: () -> Unit, modifier: Modifier = Modifier) {
             ) {
                 AboutHeader(version = version)
                 MadeByCard(onSupport = {}, onFeedback = context::writeFeedback)
-                SettingsCard(onPermissions = context::openAppSettings)
+                SettingsCard(
+                    useMobileData = useMobileData,
+                    onUseMobileDataChange = onUseMobileDataChange,
+                    onPermissions = context::openAppSettings,
+                )
                 CreditsCard(onMapCopyright = { context.openWebPage(AboutLinks.MAP_COPYRIGHT) })
                 OpenSourceCard(onSourceCode = { context.openWebPage(AboutLinks.SOURCE_CODE) })
                 Text(

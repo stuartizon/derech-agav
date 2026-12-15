@@ -105,7 +105,11 @@ fun AppScreens(
                 )
             }
             if (showAbout) {
-                AboutScreen(onBack = { showAbout = false })
+                AboutScreen(
+                    onBack = { showAbout = false },
+                    useMobileData = storyDownloads.usesMobileData.collectAsState().value,
+                    onUseMobileDataChange = storyDownloads::setUseMobileData,
+                )
             }
         } else {
             OnboardingScreen(

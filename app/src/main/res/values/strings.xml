@@ -62,6 +62,8 @@
     <string name="about_feedback_subject">Derech Agav feedback</string>
     <string name="about_rate">Rate the app</string>
     <string name="about_settings">Settings</string>
+    <string name="about_mobile_data">Use mobile data</string>
+    <string name="about_mobile_data_body">Download the stories and their updates on mobile data too, not only on Wi-Fi</string>
     <string name="about_permissions">Permissions</string>
     <string name="about_permissions_body">Location and notifications, in your phone\'s settings</string>
     <string name="about_credits">Credits</string>
