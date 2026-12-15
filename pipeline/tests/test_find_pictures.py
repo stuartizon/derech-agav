@@ -255,7 +255,8 @@ def test_frames_a_face_with_room_around_it() -> None:
 
     assert box.width == box.height
     assert box.left <= 200 - 100 and box.left + box.width >= 400 + 100
-    assert box.top <= 150 - 60 and box.top + box.height >= 350 + 150
+    # The face found runs from the eyebrows to the chin, so the forehead and hair need room too.
+    assert box.top <= 150 - 140 and box.top + box.height >= 350 + 150
     assert box.left >= 0 and box.top >= 0
     assert box.left + box.width <= 600 and box.top + box.height <= 800
 
