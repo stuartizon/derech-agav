@@ -1,5 +1,6 @@
 package com.derechagav.stories
 
+import android.net.Uri
 import org.json.JSONObject
 import java.io.File
 import java.nio.file.Files
@@ -38,4 +39,24 @@ fun downloadedRecordings(stories: String): File {
         File(dir, "$sha256.mp3").apply { createNewFile(); deleteOnExit() }
     }
     return dir
+}
+
+/**
+ * Meir Dizengoff's picture, from Wikimedia Commons, cropped as the pipeline crops pictures, as if
+ * downloaded.
+ */
+fun dizengoffPicture(): Picture {
+    val file = Files.createTempFile("dizengoff", ".webp").toFile().apply { deleteOnExit() }
+    Picture::class.java.getResourceAsStream("/pictures/dizengoff.webp")!!.use { input ->
+        file.outputStream().use { input.copyTo(it) }
+    }
+    return Picture(
+        uri = Uri.fromFile(file).toString(),
+        credit = Credit(
+            author = "Unknown author",
+            licence = "Public domain",
+            licenceUrl = null,
+            source = "https://commons.wikimedia.org/wiki/File:Meir_Dizengoff.jpg",
+        ),
+    )
 }
