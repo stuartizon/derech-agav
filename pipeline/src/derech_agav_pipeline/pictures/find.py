@@ -192,19 +192,35 @@ def _choose(
     public_url: str,
 ) -> None:
     """Gives each story with a chosen picture that picture, unless it already has it."""
-    for story in stories:
+    changed = [
+        s
+        for s in stories
+        if s["he_name"] in choices
+        and not (
+            done.get(s["he_name"], {}).get("chosen", "") == choices[s["he_name"]]
+            and done[s["he_name"]].get("picture_size") == SIZE
+        )
+    ]
+    ids = sorted(
+        {
+            done[s["he_name"]]["wikidata"]
+            for s in changed
+            if done.get(s["he_name"], {}).get("wikidata")
+        }
+    )
+    entities = wikimedia.entities(ids) if ids else {}
+    for story in changed:
         key = story["he_name"]
-        if key not in choices:
-            continue
         file = choices[key]
         previous = done.get(key, {})
-        if previous.get("chosen", "") == file and previous.get("picture_size") == SIZE:
-            continue
+        entity = entities.get(previous.get("wikidata") or "")
+        # A face is looked for only in a person's picture, or when who it's about isn't known.
+        person = entity is None or _PERSON in _values(entity, "P31")
         done[key] = {
             "input_hash": input_hash(story),
             "wikidata": previous.get("wikidata"),
             "chosen": file,
-            "picture": _picture({"image": file, "person": True}, wikimedia, out, public_url)
+            "picture": _picture({"image": file, "person": person}, wikimedia, out, public_url)
             if file
             else None,
             "picture_size": SIZE,
