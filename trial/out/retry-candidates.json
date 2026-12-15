@@ -1,0 +1,8960 @@
+[
+{
+"he_name": "אבא ושרה",
+"name": "Abba and Sarah Ne'eman",
+"candidates": []
+},
+{
+"he_name": "יעקב אַבּוּטבול",
+"name": "Ya'akov Abutbul",
+"candidates": []
+},
+{
+"he_name": "שמואל אביצור",
+"name": "Shmuel Avitzur",
+"candidates": [
+{
+"id": "Q7058607",
+"label": "Shmuel Avitsur",
+"desc": "Israeli geographer",
+"human": true,
+"born": "+1908-01-21T00:00:00Z",
+"image": null
+}
+]
+},
+{
+"he_name": "יונה אבן ג'נאח",
+"name": "Jonah ibn Janah",
+"candidates": [
+{
+"id": "Q335966",
+"label": "Jonah ibn Janah",
+"desc": "Spanish rabbi and lexicographer",
+"human": true,
+"born": "+0990-01-01T00:00:00Z",
+"image": null
+}
+]
+},
+{
+"he_name": "אברהם אבן שושן",
+"name": "Avraham Even Shoshan",
+"candidates": [
+{
+"id": "Q2687402",
+"label": "Avraham Even-Shoshan",
+"desc": "Israeli linguist (1906-1984)",
+"human": true,
+"born": "+1906-12-25T00:00:00Z",
+"image": null
+}
+]
+},
+{
+"he_name": "אבני זכרון",
+"name": "Avnei Zikaron",
+"candidates": [
+{
+"id": "Q141747216",
+"label": "Ets Haim Library. Amsterdam, Netherlands. 47 E 1",
+"desc": "Hebrew manuscript, 1685, Sephardi script, Ets Haim Library, Amsterdam, 47 E 1",
+"human": false,
+"born": null,
+"image": null
+},
+{
+"id": "Q141747217",
+"label": "Ets Haim Library. Amsterdam, Netherlands. 47 E 20",
+"desc": "Hebrew manuscript, 1685, Sephardi script, Ets Haim Library, Amsterdam, 47 E 20",
+"human": false,
+"born": null,
+"image": null
+}
+]
+},
+{
+"he_name": "ישעיהו אברך",
+"name": "Yeshayahu Avrech",
+"candidates": [
+{
+"id": "Q12408369",
+"label": "Isaiah Avrech",
+"desc": "Israeli essayist (1912-1988)",
+"human": true,
+"born": "+1912-06-15T00:00:00Z",
+"image": null
+}
+]
+},
+{
+"he_name": "רב שלמה אהרונסון",
+"name": "Rabbi Shlomo Aronson",
+"candidates": [
+{
+"id": "Q7499567",
+"label": "Shlomo Aronson",
+"desc": "Israeli architect",
+"human": true,
+"born": "+1936-11-27T00:00:00Z",
+"image": "Aharonson.jpg",
+"licence": "CC BY-SA 3.0"
+},
+{
+"id": "Q1665898",
+"label": "Shlomo Aronson",
+"desc": "Israeli historian",
+"human": true,
+"born": "+1936-10-13T00:00:00Z",
+"image": "Shlomo Aronson.png"
+}
+]
+},
+{
+"he_name": "אוהב ישראל",
+"name": "Ohev Yisrael",
+"candidates": [
+{
+"id": "Q330132",
+"label": "Avraham Yehoshua Heshel",
+"desc": "Hasidic rabbi (1748–1825)",
+"human": true,
+"born": "+1748-01-01T00:00:00Z",
+"image": null
+},
+{
+"id": "Q97262949",
+"label": null,
+"desc": null,
+"human": false,
+"born": null,
+"image": null
+}
+]
+},
+{
+"he_name": "הרב איסר יהודה אונטרמן",
+"name": "Rabbi Isser Yehuda Unterman",
+"candidates": [
+{
+"id": "Q500484",
+"label": "Isser Yehuda Unterman",
+"desc": "Ashkenazi Chief Rabbi of Israel (1886–1976)",
+"human": true,
+"born": "+1886-04-19T00:00:00Z",
+"image": "Isser Yehuda Unterman portrait 1964.jpg",
+"licence": "Public domain"
+}
+]
+},
+{
+"he_name": "הרב עקיבא אֵיגֶר",
+"name": "Rabbi Akiva Eger",
+"candidates": [
+{
+"id": "Q175402",
+"label": "Akiva Eger Jr.",
+"desc": "German rabbi (1761–1837)",
+"human": true,
+"born": "+1761-11-08T00:00:00Z",
+"image": "Akiva ben Eger (cropped).jpg",
+"licence": "Public domain"
+},
+{
+"id": "Q134177027",
+"label": "Akiva Eger",
+"desc": "Israeli economist (1913–2001)",
+"human": true,
+"born": "+1913-04-15T00:00:00Z",
+"image": null
+},
+{
+"id": "Q1095866",
+"label": "Akiba Eger Sr.",
+"desc": "rabbi (1720/21–1758)",
+"human": true,
+"born": "+1721-01-01T00:00:00Z",
+"image": null
+},
+{
+"id": "Q131771213",
+"label": "Akiba Eger",
+"desc": "rabbi (?–1823)",
+"human": true,
+"born": null,
+"image": null
+}
+]
+},
+{
+"he_name": "הרב יהונתן אייבשיץ",
+"name": "Rabbi Jonathan Eybeschutz",
+"candidates": [
+{
+"id": "Q573882",
+"label": "Jonathan Eybeschutz",
+"desc": "European Rabbi and author (1690-1764)",
+"human": true,
+"born": "+1690-01-01T00:00:00Z",
+"image": "Johann Kleinhard and Johann Balzer. Jonathan Eybeschütz.png",
+"licence": "Public domain"
+}
+]
+},
+{
+"he_name": "אלטנוילנד – תל־אביב",
+"name": "Altneuland – Tel Aviv",
+"candidates": []
+},
+{
+"he_name": "פרופ' אלברט אַינשטַיין",
+"name": "Prof. Albert Einstein",
+"candidates": [
+{
+"id": "Q937",
+"label": "Albert Einstein",
+"desc": "German-born theoretical physicist (1879–1955)",
+"human": true,
+"born": "+1879-03-14T00:00:00Z",
+"image": "Einstein 1921 by F Schmutzer - restoration.jpg",
+"licence": "Public domain"
+},
+{
+"id": "Q2030894",
+"label": "Albert Einstein College of Medicine",
+"desc": "private medical school in New York City, NY",
+"human": false,
+"born": null,
+"image": "AECOM Buildings.JPG"
+},
+{
+"id": "Q2253683",
+"label": "Albert Einstein",
+"desc": "train service",
+"human": false,
+"born": null,
+"image": null
+},
+{
+"id": "Q23787482",
+"label": "Albert-Einstein-Gymnasium Ravensburg",
+"desc": "grammar school in Ravensburg, Germany",
+"human": false,
+"born": null,
+"image": "Ravensburg Spohngebäude Westfassade.jpg"
+},
+{
+"id": "Q21200226",
+"label": "Albert Einstein",
+"desc": "Wikimedia permanent duplicate item",
+"human": false,
+"born": null,
+"image": null
+}
+]
+},
+{
+"he_name": "ניסים איסַקוב",
+"name": "Nissim Isakov",
+"candidates": []
+},
+{
+"he_name": "עבד אל ראוף אלביטאר",
+"name": "Abd al-Raouf al-Bitar",
+"candidates": []
+},
+{
+"he_name": "אלדד הדני",
+"name": "Eldad HaDeni",
+"candidates": [
+{
+"id": "Q926709",
+"label": "Eldad ha-Dani",
+"desc": "ninth-century Jewish merchant and traveller",
+"human": true,
+"born": "+0900-01-01T00:00:00Z",
+"image": null
+},
+{
+"id": "Q42195413",
+"label": "Sefer Eldad",
+"desc": null,
+"human": false,
+"born": null,
+"image": null
+}
+]
+},
+{
+"he_name": "אֵלו מציאות",
+"name": "Elu Metziot",
+"candidates": []
+},
+{
+"he_name": "אלוף בצלות",
+"name": "Aluf Batzlut",
+"candidates": []
+},
+{
+"he_name": "אליהו בחור",
+"name": "Elijah Levita",
+"candidates": [
+{
+"id": "Q66031",
+"label": "Elia Levita",
+"desc": "Renaissance Hebrew grammarian, scholar and poet (1469–1549)",
+"human": true,
+"born": "+1469-02-13T00:00:00Z",
+"image": null
+}
+]
+},
+{
+"he_name": "אליהו מפֵרֶרָה",
+"name": "Elijah of Ferrara",
+"candidates": [
+{
+"id": "Q5361011",
+"label": "Elijah of Ferrara",
+"desc": "15th-century Talmudist and traveller",
+"human": true,
+"born": "+1400-00-00T00:00:00Z",
+"image": null
+}
+]
+},
+{
+"he_name": "רבי אליעזר בן הורקנוס",
+"name": "Rabbi Eliezer ben Horkanus",
+"candidates": [
+{
+"id": "Q1329310",
+"label": "Eliezer ben Hurcanus",
+"desc": "late 1st/early 2nd century Judean rabbi and tannaim (sage)",
+"human": true,
+"born": "+0100-01-01T00:00:00Z",
+"image": null
+}
+]
+},
+{
+"he_name": "הרב מרדכי אלישברג",
+"name": "Rabbi Mordechai Eliashberg",
+"candidates": []
+},
+{
+"he_name": "אלמונית",
+"name": "Almonit",
+"candidates": []
+},
+{
+"he_name": "הרב רפאל אלנקווה",
+"name": "Rabbi Raphael Alnekave",
+"candidates": []
+},
+{
+"he_name": "אלעזר בן יוסֵי",
+"name": "Elazar Ben Yossi",
+"candidates": []
+},
+{
+"he_name": "רבי אלעזר בן צדוק",
+"name": "Rabbi Elazar ben Tzadok",
+"candidates": [
+{
+"id": "Q6893258",
+"label": "Eleazar Bar Zadok",
+"desc": "rabbi",
+"human": true,
+"born": null,
+"image": null
+}
+]
+},
+{
+"he_name": "הרב יצחק אלפסי",
+"name": "Rabbi Isaac Alfasi",
+"candidates": [
+{
+"id": "Q523491",
+"label": "Isaac Alfasi",
+"desc": "Maghrebi Talmudist and posek (1013–1103)",
+"human": true,
+"born": "+1013-01-01T00:00:00Z",
+"image": "Yitshak ben Yaakov Alfasi (cropped).jpg",
+"licence": "Public domain"
+},
+{
+"id": "Q6262009",
+"label": "Yitsḥaḳ Alfasi",
+"desc": "Israeli historian",
+"human": true,
+"born": "+1929-09-13T00:00:00Z",
+"image": "Yzchakelfasi.JPG"
+},
+{
+"id": "Q113453241",
+"label": "Itzhak Alfasi",
+"desc": "Israeli IDF officer, currently Aluf mishne (Colonel)",
+"human": true,
+"born": null,
+"image": "Colonel Yitzhak Alfasi.jpg"
+}
+]
+},
+{
+"he_name": "דוד אלרואי",
+"name": "David Alroy",
+"candidates": [
+{
+"id": "Q1173561",
+"label": "David Alroy",
+"desc": "Jewish pseudo-Messiah",
+"human": true,
+"born": "+1200-01-01T00:00:00Z",
+"image": null
+}
+]
+},
+{
+"he_name": "מדרונות אנדרומדה",
+"name": "Midronot Andromeda",
+"candidates": []
+},
+{
+"he_name": "אסירי ציון",
+"name": "Asirei Tzion",
+"candidates": []
+},
+{
+"he_name": "יעקב אפטר",
+"name": "Yaakov Efter",
+"candidates": [
+{
+"id": "Q18120740",
+"label": "Jacob Efter",
+"desc": null,
+"human": true,
+"born": "+1894-00-00T00:00:00Z",
+"image": null
+}
+]
+},
+{
+"he_name": "אצ\"ל",
+"name": "Irgun",
+"candidates": [
+{
+"id": "Q207913",
+"label": "Irgun",
+"desc": "Zionist paramilitary organization (1931–48)",
+"human": false,
+"born": null,
+"image": null
+},
+{
+"id": "Q4652653",
+"label": "AMIT",
+"desc": "organization",
+"human": false,
+"born": null,
+"image": null
+},
+{
+"id": "Q7861984",
+"label": "Tzohar (NGO)",
+"desc": "Israeli Jewish religious organization",
+"human": false,
+"born": null,
+"image": null
+},
+{
+"id": "Q12404204",
+"label": "IDF disabled veterans organization",
+"desc": null,
+"human": false,
+"born": null,
+"image": null
+},
+{
+"id": "Q6495792",
+"label": "Latet",
+"desc": "nonprofit aid organization",
+"human": false,
+"born": null,
+"image": null
+}
+]
+},
+{
+"he_name": "אַרבַּע אֲרָצות",
+"name": "Arba Aratzot",
+"candidates": []
+},
+{
+"he_name": "ד\"ר יצחק ארטר",
+"name": "Dr. Isaac Erter",
+"candidates": [
+{
+"id": "Q2903903",
+"label": "Isaac Erter",
+"desc": "Jewish Polish writer (1791-1851)",
+"human": true,
+"born": "+1791-01-01T00:00:00Z",
+"image": "Isaac Erter.jpg",
+"licence": "Public domain"
+}
+]
+},
+{
+"he_name": "ד\"ר חיים אַרלוֹזוֹרוֹב",
+"name": "Dr. Haim Arlosoroff",
+"candidates": [
+{
+"id": "Q726510",
+"label": "Haim Arlosoroff",
+"desc": "Zionist leader (1899–1933)",
+"human": true,
+"born": "+1899-02-23T00:00:00Z",
+"image": "Haim Arlozorov enface.jpg",
+"licence": "Public domain"
+},
+{
+"id": "Q12407445",
+"label": "Haim Arlosoroff",
+"desc": "ship",
+"human": false,
+"born": null,
+"image": "Ulua Marsseille 1946.jpg"
+},
+{
+"id": "Q4808510",
+"label": "assassination of Haim Arlosoroff",
+"desc": "1933 murder in Tel Aviv",
+"human": false,
+"born": null,
+"image": null
+}
+]
+},
+{
+"he_name": "דר פָּאוּל אֶרליך",
+"name": "Dr. Paul Ehrlich",
+"candidates": [
+{
+"id": "Q57089",
+"label": "Paul Ehrlich",
+"desc": "Jewish-German physician and scientist (1854–1915)",
+"human": true,
+"born": "+1854-03-14T00:00:00Z",
+"image": "Paul Ehrlich 3.jpg",
+"licence": "CC BY 4.0"
+},
+{
+"id": "Q377983",
+"label": "Paul R. Ehrlich",
+"desc": "American biologist and environmentalist (1932–2026)",
+"human": true,
+"born": "+1932-05-29T00:00:00Z",
+"image": "Paul Ehrlich - 1974.jpg"
+},
+{
+"id": "Q140677039",
+"label": "Paul Ehrlich",
+"desc": "1926 book chapter",
+"human": false,
+"born": null,
+"image": null
+},
+{
+"id": "Q112397247",
+"label": "Paul Ehrlich",
+"desc": null,
+"human": true,
+"born": "+1951-00-00T00:00:00Z",
+"image": null
+},
+{
+"id": "Q107163902",
+"label": "Paul Ehrlich",
+"desc": null,
+"human": true,
+"born": "+1912-06-25T00:00:00Z",
+"image": null
+},
+{
+"id": "Q7150473",
+"label": "Paul Ehrlich",
+"desc": "Wikimedia disambiguation page",
+"human": false,
+"born": null,
+"image": null
+}
+]
+},
+{
+"he_name": "ד\"ר אוסוולדו ארניה",
+"name": "Dr. Osvaldo Aranha",
+"candidates": [
+{
+"id": "Q566312",
+"label": "Osvaldo Aranha",
+"desc": "Brazilian politician (1894-1960) – Brazilian lawyer, diplomat and politician, 16th Governor of Rio Grande do Sul (1930) and President of the United Nations General Assembly (1948)",
+"human": true,
+"born": "+1894-02-15T00:00:00Z",
+"image": "Oswaldo Aranha.jpg",
+"licence": "Public domain"
+},
+{
+"id": "Q10342333",
+"label": "Osvaldo Aranha Bandeira de Melo",
+"desc": "Brazilian magistrate and lawyer",
+"human": true,
+"born": "+1908-04-10T00:00:00Z",
+"image": null
+},
+{
+"id": "Q137949142",
+"label": "Osvaldo Aranha e E Ef",
+"desc": "school in Lobato, Paraná, Brazil",
+"human": false,
+"born": null,
+"image": null
+}
+]
+},
+{
+"he_name": "הרב ישראל אשכנזי",
+"name": "Rabbi Israel Ashkenazi",
+"candidates": [
+{
+"id": "Q106080437",
+"label": "Israel Ashkenazi",
+"desc": null,
+"human": true,
+"born": "+1941-11-26T00:00:00Z",
+"image": "Israel Eshkenavi Srolcho.jpg",
+"licence": "CC BY-SA 4.0"
+}
+]
+},
+{
+"he_name": "יוסף אשרמן",
+"name": "Joseph Ascherman",
+"candidates": []
+},
+{
+"he_name": "אשתורי הפרחי",
+"name": "Eshtori HaParchi",
+"candidates": [
+{
+"id": "Q958986",
+"label": "Ishtori Haparchi",
+"desc": "14th century Jewish physician, topographer, and traveler",
+"human": true,
+"born": "+1280-00-00T00:00:00Z",
+"image": null
+}
+]
+},
+{
+"he_name": "באכר בנימין זאב דר",
+"name": "Dr. Wilhelm Bacher",
+"candidates": [
+{
+"id": "Q609273",
+"label": "Wilhelm Bacher",
+"desc": "Hungarian scholar, rabbi and linguist (1850–1913)",
+"human": true,
+"born": "+1850-01-12T00:00:00Z",
+"image": "BACHER, WILHELM -Jewish Encyclopedia.jpg",
+"licence": "Public domain"
+},
+{
+"id": "Q107172808",
+"label": "Wilhelm Bacher",
+"desc": null,
+"human": true,
+"born": "+1913-04-09T00:00:00Z",
+"image": null
+},
+{
+"id": "Q111569089",
+"label": "Wilhelm Bächer",
+"desc": null,
+"human": true,
+"born": "+1843-07-01T00:00:00Z",
+"image": null
+}
+]
+},
+{
+"he_name": "באסולה משה הרב",
+"name": "Rabbi Moses Bassola",
+"candidates": []
+},
+{
+"he_name": "בניין מוגרבי וכיכר ב' בנובמבר 54",
+"name": "Mograbi Building and 2 November Square",
+"candidates": []
+},
+{
+"he_name": "בארט אהרון דר",
+"name": "Dr. Aaron Barth",
+"candidates": [
+{
+"id": "Q53996351",
+"label": "Aaron J. Barth",
+"desc": "astronomer",
+"human": true,
+"born": null,
+"image": null
+},
+{
+"id": "Q59831750",
+"label": "Aaron Barth",
+"desc": "researcher ORCID ID = 0000-0003-2042-6095",
+"human": true,
+"born": null,
+"image": null
+},
+{
+"id": "Q62578267",
+"label": "Aaron Bartholomew",
+"desc": "researcher",
+"human": true,
+"born": null,
+"image": null
+}
+]
+},
+{
+"he_name": "בובליק גדליה",
+"name": "Gedaliah Bublick",
+"candidates": [
+{
+"id": "Q4306197",
+"label": "Gedaliah Bublick",
+"desc": "Yiddish writer (1875–1948)",
+"human": true,
+"born": "+1875-10-10T00:00:00Z",
+"image": null
+}
+]
+},
+{
+"he_name": "בובר שלמה",
+"name": "Shlomo Buber",
+"candidates": []
+},
+{
+"he_name": "בוגרשוב חיים דר",
+"name": "Dr. Chaim Bograshov",
+"candidates": []
+},
+{
+"he_name": "בויאר אברהם",
+"name": "Avraham Boyer",
+"candidates": [
+{
+"id": "Q6783959",
+"label": "Avraham Boyer",
+"desc": null,
+"human": true,
+"born": null,
+"image": null
+}
+]
+},
+{
+"he_name": "בוני העיר",
+"name": "Bonei HaIr",
+"candidates": []
+},
+{
+"he_name": "בוסל יוסף",
+"name": "Joseph Bussel",
+"candidates": []
+},
+{
+"he_name": "בּוֹס תָנאי",
+"name": "Bostanai",
+"candidates": [
+{
+"id": "Q741501",
+"label": "Bostanai",
+"desc": "Jewish leader in Mesopotamia (c.599–670)",
+"human": true,
+"born": "+0618-00-00T00:00:00Z",
+"image": null
+}
+]
+},
+{
+"he_name": "בוקסנבאום יוסף",
+"name": "Yosef Buksbaum",
+"candidates": []
+},
+{
+"he_name": "בוקשפן דוד יצחק דר",
+"name": "Dr. David Bukshpan",
+"candidates": []
+},
+{
+"he_name": "בילינסון משה דר",
+"name": "Dr. Moshe Beilinson",
+"candidates": [
+{
+"id": "Q6967447",
+"label": "Moshe Beilinson",
+"desc": "writer and publicist",
+"human": true,
+"born": "+1889-10-05T00:00:00Z",
+"image": "Moshe Beilinson.jpg",
+"licence": "Public domain"
+}
+]
+},
+{
+"he_name": "בינט מאיר",
+"name": "Meir Binet",
+"candidates": []
+},
+{
+"he_name": "בירנית",
+"name": "Biranit",
+"candidates": [
+{
+"id": "Q2906722",
+"label": "Biranit",
+"desc": "Israeli military camp",
+"human": false,
+"born": null,
+"image": null
+}
+]
+},
+{
+"he_name": "בית הבד",
+"name": "Beit HaBad",
+"candidates": [
+{
+"id": "Q76626811",
+"label": "Ein Hod Olive Press",
+"desc": "painting by Marcel Janco",
+"human": false,
+"born": null,
+"image": null
+}
+]
+},
+{
+"he_name": "בית השואבה",
+"name": "Beit HaShoeva",
+"candidates": []
+},
+{
+"he_name": "בית יוסף",
+"name": "Beit Yosef",
+"candidates": [
+{
+"id": "Q4518078",
+"label": "Beit Yosef",
+"desc": "Commentary on Arba'ah Turim",
+"human": false,
+"born": null,
+"image": null
+},
+{
+"id": "Q2888667",
+"label": "Beit Yosef",
+"desc": "human settlement in Israel",
+"human": false,
+"born": null,
+"image": null
+},
+{
+"id": "Q19595523",
+"label": "Badatz Beit Yosef",
+"desc": "sephardic kosher certification",
+"human": false,
+"born": null,
+"image": null
+},
+{
+"id": "Q102270268",
+"label": null,
+"desc": null,
+"human": false,
+"born": null,
+"image": null
+},
+{
+"id": "Q6925985",
+"label": null,
+"desc": null,
+"human": false,
+"born": null,
+"image": null
+}
+]
+},
+{
+"he_name": "בית יצקר",
+"name": "Yatzker House",
+"candidates": []
+},
+{
+"he_name": "בית קציר",
+"name": "Beit Katzir",
+"candidates": []
+},
+{
+"he_name": "בית רֵעים",
+"name": "Beit Reim",
+"candidates": []
+},
+{
+"he_name": "ביתוס",
+"name": "Boethos",
+"candidates": [
+{
+"id": "Q19993990",
+"label": "Boëthos 12 (Pauly-Wissowa)",
+"desc": "encyclopedic article in Paulys Realencyclopädie der classischen Altertumswissenschaft (RE)",
+"human": false,
+"born": null,
+"image": null
+},
+{
+"id": "Q19993985",
+"label": "Boëthos 7 (Pauly-Wissowa)",
+"desc": "encyclopedic article in Paulys Realencyclopädie der classischen Altertumswissenschaft (RE)",
+"human": false,
+"born": null,
+"image": null
+},
+{
+"id": "Q19993978",
+"label": "Boëthos 1 (Pauly-Wissowa)",
+"desc": "encyclopedic article in Paulys Realencyclopädie der classischen Altertumswissenschaft (RE)",
+"human": false,
+"born": null,
+"image": null
+},
+{
+"id": "Q19993991",
+"label": "Boëthos 13 (Pauly-Wissowa)",
+"desc": "encyclopedic article in Paulys Realencyclopädie der classischen Altertumswissenschaft (RE)",
+"human": false,
+"born": null,
+"image": null
+},
+{
+"id": "Q19993992",
+"label": "Boëthos 14 (Pauly-Wissowa)",
+"desc": "encyclopedic article in Paulys Realencyclopädie der classischen Altertumswissenschaft (RE)",
+"human": false,
+"born": null,
+"image": null
+},
+{
+"id": "Q112607047",
+"label": "Boethus",
+"desc": "Jewish priest",
+"human": true,
+"born": null,
+"image": null
+},
+{
+"id": "Q1964015",
+"label": "Boethusians",
+"desc": "Jewish sect related to the Sadducees",
+"human": false,
+"born": null,
+"image": null
+},
+{
+"id": "Q115470384",
+"label": null,
+"desc": null,
+"human": true,
+"born": null,
+"image": null
+}
+]
+},
+{
+"he_name": "בִּכּורי ציון",
+"name": "Bikurei Tzion",
+"candidates": []
+},
+{
+"he_name": "בן אשר אהרן -1",
+"name": "Aaron Ben Asher",
+"candidates": [
+{
+"id": "Q302952",
+"label": "Aaron ben Moses ben Asher",
+"desc": "Jewish Scribe who perfected the written language",
+"human": true,
+"born": "+1000-01-01T00:00:00Z",
+"image": null
+},
+{
+"id": "Q2857938",
+"label": "Aharon of Karlin",
+"desc": "rabbi (June 6, 1802 – June 23, 1872)",
+"human": true,
+"born": "+1802-06-06T00:00:00Z",
+"image": null
+}
+]
+},
+{
+"he_name": "בן הלל מרדכי",
+"name": "Mordechai Ben Hillel",
+"candidates": [
+{
+"id": "Q460673",
+"label": "Mordechai ben Hillel",
+"desc": "German-Jewish Scholar",
+"human": true,
+"born": "+1250-00-00T00:00:00Z",
+"image": null
+},
+{
+"id": "Q21205856",
+"label": "Mordechai ben Hillel (ADB)",
+"desc": "encyclopedic article",
+"human": false,
+"born": null,
+"image": null
+}
+]
+},
+{
+"he_name": "בן זאב יהודה ליב",
+"name": "Yehuda Leib Ben-Ze'ev",
+"candidates": []
+},
+{
+"he_name": "בן־חֶסֶד",
+"name": "Ben Chesed",
+"candidates": []
+},
+{
+"he_name": "בן יעקב יצחק איזיק",
+"name": "Isaac Ben Ya'akov",
+"candidates": []
+},
+{
+"he_name": "בן עטר חיים",
+"name": "Chaim Ben Atar",
+"candidates": []
+},
+{
+"he_name": "בנבנישתי חיים בן ישראל",
+"name": "Hayyim Benveniste",
+"candidates": []
+},
+{
+"he_name": "בני אפרים",
+"name": "Bnei Ephraim",
+"candidates": [
+{
+"id": "Q3273120",
+"label": "Bene Ephraim",
+"desc": "Small Telugu Jewish community of Andhra Pradesh, India",
+"human": false,
+"born": null,
+"image": null
+}
+]
+},
+{
+"he_name": "בני בתירא",
+"name": "Bnei Batira",
+"candidates": [
+{
+"id": "Q2904631",
+"label": "Bnei Bathyra",
+"desc": "family of Jewish sages",
+"human": false,
+"born": null,
+"image": null
+}
+]
+},
+{
+"he_name": "בני דן",
+"name": "Bnei Dan",
+"candidates": []
+},
+{
+"he_name": "בני משה",
+"name": "Bnei Moshe",
+"candidates": [
+{
+"id": "Q2907464",
+"label": "Bnei Moshe",
+"desc": "Masonic-type order founded by Hovevei Zion",
+"human": false,
+"born": null,
+"image": null
+},
+{
+"id": "Q3394152",
+"label": "B'nai Moshe",
+"desc": "Small group of several hundred converts to Judaism",
+"human": false,
+"born": null,
+"image": null
+},
+{
+"id": "Q112247700",
+"label": null,
+"desc": null,
+"human": false,
+"born": null,
+"image": null
+}
+]
+},
+{
+"he_name": "בנימיני אהרון",
+"name": "Dr. Aharon Binyamini",
+"candidates": []
+},
+{
+"he_name": "בעל העקידה",
+"name": "Ba'al HaAkeda",
+"candidates": [
+{
+"id": "Q1689684",
+"label": "Isaac ben Moses Arama",
+"desc": "rabbi, philosopher and preacher",
+"human": true,
+"born": "+1420-01-01T00:00:00Z",
+"image": null
+}
+]
+},
+{
+"he_name": "בעלי התוספות",
+"name": "Ba'alei HaTosafot",
+"candidates": [
+{
+"id": "Q1788294",
+"label": "Tosafot",
+"desc": "medieval commentaries on the Talmud",
+"human": false,
+"born": null,
+"image": null
+},
+{
+"id": "Q2066514",
+"label": "list of Tosafists",
+"desc": "Wikimedia list article",
+"human": false,
+"born": null,
+"image": null
+}
+]
+},
+{
+"he_name": "בק ישראל",
+"name": "Israel Bak",
+"candidates": [
+{
+"id": "Q16018977",
+"label": "Israel Baker",
+"desc": "American jazz musician and violinist",
+"human": true,
+"born": "+1919-02-11T00:00:00Z",
+"image": null
+},
+{
+"id": "Q104218693",
+"label": "Israel Bakon",
+"desc": "Holocaust victim (born 1892)",
+"human": true,
+"born": "+1892-01-09T00:00:00Z",
+"image": null
+},
+{
+"id": "Q104218685",
+"label": "Israel Bakel",
+"desc": "Holocaust victim (born 1876)",
+"human": true,
+"born": "+1876-06-13T00:00:00Z",
+"image": null
+},
+{
+"id": "Q20608664",
+"label": "Israel Bakon",
+"desc": "Cantor and singer (1910-1943)",
+"human": true,
+"born": "+1910-01-01T00:00:00Z",
+"image": null
+},
+{
+"id": "Q140468363",
+"label": "Israel Bakari",
+"desc": "Equatoguinean basketball player (born 2009)",
+"human": true,
+"born": "+2009-04-16T00:00:00Z",
+"image": null
+}
+]
+},
+{
+"he_name": "בר אילן מאיר הרב",
+"name": "Rabbi Meir Bar Ilan",
+"candidates": [
+{
+"id": "Q592433",
+"label": "Meir Bar-Ilan",
+"desc": "Israeli rabbi (1880-1949)",
+"human": true,
+"born": "+1880-04-10T00:00:00Z",
+"image": "Meir Bar-Ilan (16230829288).jpg",
+"licence": "CC BY-SA 2.0"
+},
+{
+"id": "Q22010363",
+"label": "Meir Bar-Ilan",
+"desc": "Israeli researcher, professor and lecturer",
+"human": true,
+"born": "+1951-11-05T00:00:00Z",
+"image": "מאיר בר אילן (חוקר).png"
+},
+{
+"id": "Q111079682",
+"label": "Meir Bar Bar-Ilan's funeral",
+"desc": "Funeral of the rabbi Meir Bar Ilan",
+"human": false,
+"born": null,
+"image": "Jerusalem (997008136993605171.jpg"
+}
+]
+},
+{
+"he_name": "בר־הופמן ריכרד דר",
+"name": "Dr. Richard Beer-Hofmann",
+"candidates": [
+{
+"id": "Q213750",
+"label": "Richard Beer-Hofmann",
+"desc": "Austrian Jewish writer persecuted by Nazis (1866-1945)",
+"human": true,
+"born": "+1866-07-11T00:00:00Z",
+"image": "Anton Josef Trčka Richard Beer-Hoffmann 1925.jpg",
+"licence": "Public domain"
+}
+]
+},
+{
+"he_name": "בראלי יצחק",
+"name": "Yitzhak Bareli",
+"candidates": []
+},
+{
+"he_name": "בֶּרֶגי אַרמין בנימין",
+"name": "Armin Bergi",
+"candidates": []
+},
+{
+"he_name": "ברדיצ'בסקי מיכה יוסף דר",
+"name": "Dr. Micha Josef Berdyczewski",
+"candidates": [
+{
+"id": "Q1926717",
+"label": "Micha Josef Berdyczewski",
+"desc": "Ukrainian Jewish writer (1865–1921)",
+"human": true,
+"born": "+1865-08-07T00:00:00Z",
+"image": "Berdichevski. old.jpg",
+"licence": "Public domain"
+}
+]
+},
+{
+"he_name": "ברודי חיים דר",
+"name": "Dr. Heinrich Brody",
+"candidates": [
+{
+"id": "Q1563818",
+"label": "Henrik Bródy",
+"desc": "Hungarian rabbi (1868–1942)",
+"human": true,
+"born": "+1868-05-21T00:00:00Z",
+"image": "Henrik Bródy. Prague 1913 (FL12169331).jpg",
+"licence": "Public domain"
+}
+]
+},
+{
+"he_name": "ברודצקי זליג דר",
+"name": "Dr. Selig Brodetsky",
+"candidates": [
+{
+"id": "Q1541237",
+"label": "Selig Brodetsky",
+"desc": "Russian-born English mathematician",
+"human": true,
+"born": "+1888-02-10T00:00:00Z",
+"image": "Portrait of Selig Brodetsky (1888-1954), Mathematician (2551561542).jpg",
+"licence": "No restrictions"
+}
+]
+},
+{
+"he_name": "ברון עקיבא",
+"name": "Akiva Baron",
+"candidates": []
+},
+{
+"he_name": "ברוק צבי דר",
+"name": "Dr. Zvi Brock",
+"candidates": []
+},
+{
+"he_name": "ברוריה",
+"name": "Bruriya",
+"candidates": [
+{
+"id": "Q469428",
+"label": "Bruriah",
+"desc": "daughter of Rabbi Haninah Ben Teradion",
+"human": true,
+"born": "+0101-00-00T00:00:00Z",
+"image": null
+},
+{
+"id": "Q94257956",
+"label": "Bruria",
+"desc": "American sculptor (born 1932)",
+"human": true,
+"born": "+1932-00-00T00:00:00Z",
+"image": null
+},
+{
+"id": "Q12404709",
+"label": "Bruriah",
+"desc": "2008 film by Avraham Kushnir",
+"human": false,
+"born": null,
+"image": null
+},
+{
+"id": "Q116460458",
+"label": null,
+"desc": null,
+"human": false,
+"born": null,
+"image": null
+}
+]
+},
+{
+"he_name": "ברכיהו הנקדן",
+"name": "Brachyahu HaNakdan",
+"candidates": []
+},
+{
+"he_name": "בַּרנֶטזֶרח",
+"name": "Zerach Barnett",
+"candidates": []
+},
+{
+"he_name": "ברנפלד שמעון דר",
+"name": "Dr. Simon Bernfeld",
+"candidates": [
+{
+"id": "Q5573938",
+"label": "Simon Bernfeld",
+"desc": "Austrian rabbi, scientist and writer (1860–1940)",
+"human": true,
+"born": "+1860-01-06T00:00:00Z",
+"image": null
+}
+]
+},
+{
+"he_name": "ברנשטיין־כהן יעקב דר",
+"name": "Dr. Jacob Bernstein-Cohen",
+"candidates": [
+{
+"id": "Q441997",
+"label": "Jacob Bernstein-Kogan",
+"desc": "Russian, Romanian, and Bessarabian physician and Zionist (1859-1929)",
+"human": true,
+"born": "+1859-10-01T00:00:00Z",
+"image": "Portrait of Bernshtein-Kogan.jpg",
+"licence": "Public domain"
+}
+]
+},
+{
+"he_name": "בָּרְסְקי יהודה לייב הלוי",
+"name": "Yehuda Leib Barsky",
+"candidates": []
+},
+{
+"he_name": "ברקוביץ יצחק דב",
+"name": "Yitzhak Dov Berkovich",
+"candidates": []
+},
+{
+"he_name": "ברתנא מרדכי",
+"name": "Mordechai Bartana",
+"candidates": []
+},
+{
+"he_name": "בת עמי",
+"name": "Bat Ami",
+"candidates": [
+{
+"id": "Q89273919",
+"label": "Bat-Ami Bar On",
+"desc": "philosophy scholar",
+"human": true,
+"born": null,
+"image": null
+},
+{
+"id": "Q55949844",
+"label": "Bat-Ami Bar On",
+"desc": "-1948",
+"human": true,
+"born": null,
+"image": null
+},
+{
+"id": "Q141509529",
+"label": "Bat Ami Hellerman",
+"desc": null,
+"human": true,
+"born": "+1936-00-00T00:00:00Z",
+"image": null
+},
+{
+"id": "Q118926747",
+"label": "Bat-Ami Melnik",
+"desc": null,
+"human": true,
+"born": "+1955-00-00T00:00:00Z",
+"image": null
+},
+{
+"id": "Q52622568",
+"label": "Bat Ami Osipov",
+"desc": null,
+"human": true,
+"born": null,
+"image": null
+},
+{
+"id": "Q6973692",
+"label": null,
+"desc": null,
+"human": false,
+"born": null,
+"image": null
+},
+{
+"id": "Q102240528",
+"label": null,
+"desc": null,
+"human": true,
+"born": null,
+"image": null
+},
+{
+"id": "Q65250037",
+"label": null,
+"desc": null,
+"human": false,
+"born": null,
+"image": null
+}
+]
+},
+{
+"he_name": "גביזון חי הרב",
+"name": "Rabbi Hai Gabizon",
+"candidates": []
+},
+{
+"he_name": "גבעת בן יהודה",
+"name": "Givat Ben Yehuda",
+"candidates": []
+},
+{
+"he_name": "גדעון לפנהס",
+"name": "Gideon",
+"candidates": [
+{
+"id": "Q18151607",
+"label": "Gideon",
+"desc": "American hardcore band",
+"human": false,
+"born": null,
+"image": null
+},
+{
+"id": "Q96379473",
+"label": "Gideon",
+"desc": "name: given name and family name",
+"human": false,
+"born": null,
+"image": null
+},
+{
+"id": "Q2064308",
+"label": "Gideon",
+"desc": "fictional character from Charmed",
+"human": false,
+"born": null,
+"image": null
+}
+]
+},
+{
+"he_name": "גוז'יקוב מיכאל יוסף",
+"name": "Michael Gozikov",
+"candidates": []
+},
+{
+"he_name": "גוטלובֶּר אברהם דב בר",
+"name": "Abraham Baer Gotlober",
+"candidates": []
+},
+{
+"he_name": "גולדברג יצחק לייב",
+"name": "Yitzhak Leib Goldberg",
+"candidates": []
+},
+{
+"he_name": "גולדמן נחום דר",
+"name": "Dr. Nahum Goldmann",
+"candidates": [
+{
+"id": "Q216016",
+"label": "Nahum Goldmann",
+"desc": "Founder and long-standing President of the World Jewish Congress",
+"human": true,
+"born": "+1895-07-10T00:00:00Z",
+"image": "Nachum Goldman.jpg",
+"licence": "Public domain"
+},
+{
+"id": "Q796764",
+"label": "Museum of the Jewish People at Beit Hatfutsot",
+"desc": "museum in Israel",
+"human": false,
+"born": null,
+"image": "ANU - Museum of the Jewish People, February 15, 2026.jpg"
+}
+]
+},
+{
+"he_name": "גולי אריתריא",
+"name": "Golei Eritrea",
+"candidates": [
+{
+"id": "Q2910059",
+"label": "Irgun and Lehi internment in Africa",
+"desc": "British deportation of Zionist militias",
+"human": false,
+"born": null,
+"image": null
+}
+]
+},
+{
+"he_name": "גולי קניה",
+"name": "Golei Kenya",
+"candidates": [
+{
+"id": "Q2910059",
+"label": "Irgun and Lehi internment in Africa",
+"desc": "British deportation of Zionist militias",
+"human": false,
+"born": null,
+"image": null
+}
+]
+},
+{
+"he_name": "גופר ברוך",
+"name": "Baruch Gofer",
+"candidates": []
+},
+{
+"he_name": "גורן שלמה הרב",
+"name": "Rabbi Shlomo Goren",
+"candidates": [
+{
+"id": "Q682957",
+"label": "Shlomo Goren",
+"desc": "Israeli military officer and rabbi (1917–1994)",
+"human": true,
+"born": "+1917-02-03T00:00:00Z",
+"image": "Shlomo Goren.jpg",
+"licence": "Public domain"
+},
+{
+"id": "Q113667109",
+"label": "Shlomo Goren Appointed as Chief Rabbi of Tel Aviv",
+"desc": "newsreel",
+"human": false,
+"born": null,
+"image": null
+}
+]
+},
+{
+"he_name": "גינצבורג מרדכי אהרן",
+"name": "Mordechai Aaron Ginzburg",
+"candidates": []
+},
+{
+"he_name": "גלבלום אריה",
+"name": "Arieh Gelblum",
+"candidates": []
+},
+{
+"he_name": "גלוסקא זכריה",
+"name": "Zecharia Gluska",
+"candidates": []
+},
+{
+"he_name": "גלוסקין זאב",
+"name": "Ze'ev Gluskin",
+"candidates": []
+},
+{
+"he_name": "גליקסברג",
+"name": "Gliksberg",
+"candidates": [
+{
+"id": "Q118912781",
+"label": "Shemuel Yaakov Kopil ha-Kohen",
+"desc": null,
+"human": true,
+"born": null,
+"image": null
+}
+]
+},
+{
+"he_name": "גליקסון משה יוסף דר",
+"name": "Dr. Moshe Glikson",
+"candidates": [
+{
+"id": "Q1919503",
+"label": "Moshe Glickson",
+"desc": "writer (1878–1939)",
+"human": true,
+"born": "+1878-01-01T00:00:00Z",
+"image": "Moshe Gluckson.jpg",
+"licence": "Public domain"
+}
+]
+},
+{
+"he_name": "גלעזר אליהו",
+"name": "Eliyahu Galezer",
+"candidates": []
+},
+{
+"he_name": "גנני שמואל",
+"name": "Shmuel Ganani",
+"candidates": []
+},
+{
+"he_name": "גר צדק",
+"name": "Ger Tzedek",
+"candidates": [
+{
+"id": "Q2086136",
+"label": "conversion to Judaism",
+"desc": "religious conversion of non-Jews to become members of the Jewish religion and Jewish ethnoreligious community",
+"human": false,
+"born": null,
+"image": null
+}
+]
+},
+{
+"he_name": "גרוסמן חייקה",
+"name": "Chayke Grossman",
+"candidates": []
+},
+{
+"he_name": "דב בר המגיד ממזריץ'",
+"name": "Dov Ber of Mezeritch",
+"candidates": [
+{
+"id": "Q1253011",
+"label": "Dov Ber of Mezeritch",
+"desc": "Volhynian Hasidic leader",
+"human": true,
+"born": "+1704-01-01T00:00:00Z",
+"image": null
+}
+]
+},
+{
+"he_name": "דה פיג'וטו, משה",
+"name": "Moshe de Picciotto",
+"candidates": [
+{
+"id": "Q25493237",
+"label": null,
+"desc": null,
+"human": true,
+"born": null,
+"image": null
+}
+]
+},
+{
+"he_name": "דוד הראובני",
+"name": "David HaReuveni",
+"candidates": [
+{
+"id": "Q722259",
+"label": "David Reubeni",
+"desc": "Jewish mystic-adventurer",
+"human": true,
+"born": "+1485-01-01T00:00:00Z",
+"image": null
+}
+]
+},
+{
+"he_name": "דונולו הרופא",
+"name": "Donnolo HaRofe",
+"candidates": []
+},
+{
+"he_name": "דונש בן לברט",
+"name": "Dunash ben Labrat",
+"candidates": [
+{
+"id": "Q720129",
+"label": "Dunash ben Labrat",
+"desc": "10th-century Moroccan Jewish poet and grammarian",
+"human": true,
+"born": "+0920-00-00T00:00:00Z",
+"image": null
+}
+]
+},
+{
+"he_name": "דֵּי רוֹסי, שלמה",
+"name": "Salamone Di Rossi",
+"candidates": []
+},
+{
+"he_name": "די לה רֵיינה, יוסף",
+"name": "Joseph de La Reina",
+"candidates": [
+{
+"id": "Q7212953",
+"label": "Josef della Reina",
+"desc": "Jewish mystical figure",
+"human": true,
+"born": "+1418-01-01T00:00:00Z",
+"image": null
+}
+]
+},
+{
+"he_name": "דיצה",
+"name": "Ditza",
+"candidates": [
+{
+"id": "Q95824938",
+"label": "Ditza A Zachor",
+"desc": "researcher",
+"human": true,
+"born": null,
+"image": null
+}
+]
+},
+{
+"he_name": "דנין, יחזקאל",
+"name": "Yehezkel Danin",
+"candidates": [
+{
+"id": "Q94662640",
+"label": "Yeḥezḳel Danin",
+"desc": null,
+"human": true,
+"born": "+1867-00-00T00:00:00Z",
+"image": null
+},
+{
+"id": "Q12408071",
+"label": null,
+"desc": null,
+"human": true,
+"born": "+1868-01-00T00:00:00Z",
+"image": null
+}
+]
+},
+{
+"he_name": "דשבסקי, פנחס",
+"name": "Pinhas Dashevsky",
+"candidates": [
+{
+"id": "Q6900894",
+"label": null,
+"desc": null,
+"human": true,
+"born": "+1879-00-00T00:00:00Z",
+"image": null
+}
+]
+},
+{
+"he_name": "הא באייר",
+"name": "Hei BeIyar",
+"candidates": []
+},
+{
+"he_name": "האדריכל ברוך",
+"name": "Baruch Sapir",
+"candidates": []
+},
+{
+"he_name": "האוזנר, דב, הרב ד\"ר",
+"name": "Rabbi Dr. Dov Hausner",
+"candidates": []
+},
+{
+"he_name": "האחים מסְּלאויֶטה",
+"name": "The Slavuta Brothers",
+"candidates": []
+},
+{
+"he_name": "האטד",
+"name": "HaAtad",
+"candidates": []
+},
+{
+"he_name": "האלומה",
+"name": "HaAluma",
+"candidates": []
+},
+{
+"he_name": "האלקושי",
+"name": "HaElkoshi",
+"candidates": []
+},
+{
+"he_name": "האמוראים",
+"name": "Amoraim",
+"candidates": [
+{
+"id": "Q474035",
+"label": "Amoraim",
+"desc": "Jewish scholars of the period from about 200 to 500 CE",
+"human": false,
+"born": null,
+"image": null
+},
+{
+"id": "Q55649849",
+"label": "Amoraim of Babylon",
+"desc": "Amoraim school of Babylon",
+"human": false,
+"born": null,
+"image": null
+},
+{
+"id": "Q55649848",
+"label": "Jerusalemite Amora",
+"desc": "Amoraim school of Jerusalem",
+"human": false,
+"born": null,
+"image": null
+}
+]
+},
+{
+"he_name": "הגבורה",
+"name": "Heroism",
+"candidates": [
+{
+"id": "Q11709673",
+"label": "heroism",
+"desc": "personality trait",
+"human": false,
+"born": null,
+"image": null
+},
+{
+"id": "Q11330345",
+"label": "her0ism",
+"desc": "Japanese songwriter and record producer",
+"human": true,
+"born": "+1982-01-02T00:00:00Z",
+"image": null
+},
+{
+"id": "Q4532597",
+"label": "Eroica",
+"desc": "1958 film by Andrzej Munk",
+"human": false,
+"born": null,
+"image": null
+},
+{
+"id": "Q51155120",
+"label": "Heroism",
+"desc": "episode of Wilfred (S3 E12)",
+"human": false,
+"born": null,
+"image": null
+},
+{
+"id": "Q141728692",
+"label": "Heroism",
+"desc": "disambiguation page",
+"human": false,
+"born": null,
+"image": null
+}
+]
+},
+{
+"he_name": "הגיחון",
+"name": "Gihon",
+"candidates": [
+{
+"id": "Q1247896",
+"label": "Gihon",
+"desc": "river said to be in Garden of Eden",
+"human": false,
+"born": null,
+"image": null
+},
+{
+"id": "Q911109",
+"label": "Gihon",
+"desc": "13th-century Ryukyuan monarch",
+"human": true,
+"born": "+1206-01-01T00:00:00Z",
+"image": null
+},
+{
+"id": "Q110583601",
+"label": "Gihong Park",
+"desc": "researcher 0000-0002-7775-6063",
+"human": true,
+"born": null,
+"image": null
+},
+{
+"id": "Q104131614",
+"label": "Gihong Park",
+"desc": "researcher 0000-0001-8423-0142",
+"human": true,
+"born": null,
+"image": null
+},
+{
+"id": "Q7048890",
+"label": "Hagihon Company",
+"desc": "Municipal water provider for Jerusalem",
+"human": false,
+"born": null,
+"image": null
+}
+]
+},
+{
+"he_name": "הגיבור האלמוני",
+"name": "The Unknown Hero",
+"candidates": []
+},
+{
+"he_name": "הגייסות",
+"name": "HaGeisot",
+"candidates": [
+{
+"id": "Q655472",
+"label": "Free Corps Denmark",
+"desc": "volunteer military units of the Danish Nazi Party",
+"human": false,
+"born": null,
+"image": null
+}
+]
+},
+{
+"he_name": "הדמומית",
+"name": "Pheasant's Eye",
+"candidates": []
+},
+{
+"he_name": "הדף היומי",
+"name": "Daf Yomi",
+"candidates": [
+{
+"id": "Q2917939",
+"label": "Daf Yomi",
+"desc": "Jewish learning regimen",
+"human": false,
+"born": null,
+"image": null
+},
+{
+"id": "Q110397735",
+"label": "Hadran (organization)",
+"desc": "Women's Talmud study organization",
+"human": false,
+"born": null,
+"image": null
+},
+{
+"id": "Q105076868",
+"label": null,
+"desc": null,
+"human": false,
+"born": null,
+"image": null
+}
+]
+},
+{
+"he_name": "ההגה",
+"name": "HaHege",
+"candidates": []
+},
+{
+"he_name": "ההשכלה",
+"name": "HaHaskala",
+"candidates": [
+{
+"id": "Q1063038",
+"label": "Scottish Enlightenment",
+"desc": "intellectual movement in 18th–19th century Scotland",
+"human": false,
+"born": null,
+"image": null
+}
+]
+},
+{
+"he_name": "הולצברג, שמחה",
+"name": "Simcha Holtzberg",
+"candidates": [
+{
+"id": "Q7517474",
+"label": "Simcha Holtzberg",
+"desc": "Israeli activist",
+"human": true,
+"born": "+1924-04-18T00:00:00Z",
+"image": null
+}
+]
+},
+{
+"he_name": "הונא, רב",
+"name": "Rav Huna",
+"candidates": [
+{
+"id": "Q45761",
+"label": "Hunan",
+"desc": "landlocked province in China",
+"human": false,
+"born": null,
+"image": "1 zhangjiajie huangshizhai wulingyuan panorama 2012.jpg",
+"licence": "CC BY-SA 4.0"
+},
+{
+"id": "Q83766",
+"label": "Hunawihr",
+"desc": "commune in Haut-Rhin, France",
+"human": false,
+"born": null,
+"image": "Village (Hunawihr) (4).jpg"
+},
+{
+"id": "Q16845552",
+"label": "Huna of Thorney",
+"desc": "English saint",
+"human": true,
+"born": "+0601-01-01T00:00:00Z",
+"image": null
+},
+{
+"id": "Q27714389",
+"label": "Hunan yi ke da xue xue bao = Hunan yike daxue xuebao = Bulletin of Hunan Medical University",
+"desc": "journal",
+"human": false,
+"born": null,
+"image": null
+},
+{
+"id": "Q503130",
+"label": "Hunayn ibn Ishaq",
+"desc": "Arab physician, translator, and scholar of the Abbasid era.",
+"human": true,
+"born": "+0808-00-00T00:00:00Z",
+"image": "Hunayn ibn-Ishaq al-'Ibadi Isagoge.jpg"
+},
+{
+"id": "Q28813",
+"label": "fraud",
+"desc": "intentional deception made for unfair or unlawful gain or damaging or depriving a victim",
+"human": false,
+"born": null,
+"image": "NS skimapparaat.jpg"
+},
+{
+"id": "Q214242",
+"label": "pyramid scheme",
+"desc": "type of unsustainable business model",
+"human": false,
+"born": null,
+"image": "SistemaGDI.jpg"
+},
+{
+"id": "Q428632",
+"label": "scientific misconduct",
+"desc": "violation of the standard codes of scholarly conduct and ethical behavior in professional scientific research",
+"human": false,
+"born": null,
+"image": null
+},
+{
+"id": "Q219407",
+"label": "Ponzi scheme",
+"desc": "fraudulent investment scheme that pays earlier investors with proceeds from later investors",
+"human": false,
+"born": null,
+"image": null
+}
+]
+},
+{
+"he_name": "הורודצקי, שמואל אבא, ד\"ר",
+"name": "Dr. Shmuel Horodezky",
+"candidates": []
+},
+{
+"he_name": "הותיקים",
+"name": "HaVatikim",
+"candidates": []
+},
+{
+"he_name": "החובבים",
+"name": "HaHovevim",
+"candidates": []
+},
+{
+"he_name": "החלוצים",
+"name": "Pioneers",
+"candidates": [
+{
+"id": "Q62860298",
+"label": "Pioneers",
+"desc": "computer board game",
+"human": false,
+"born": null,
+"image": null
+},
+{
+"id": "Q56404507",
+"label": "Pioneers",
+"desc": "Norwegian musical group",
+"human": false,
+"born": null,
+"image": null
+},
+{
+"id": "Q20493093",
+"label": "Pioneers",
+"desc": "painting by F. Luis Mora",
+"human": false,
+"born": null,
+"image": null
+},
+{
+"id": "Q33093746",
+"label": "Pioneers and Leaders in Library Services to Youth",
+"desc": "Biographical encyclopedia of children's librarianship",
+"human": false,
+"born": null,
+"image": null
+},
+{
+"id": "Q25247943",
+"label": "Mooresville High School",
+"desc": "in Mooresville, Indiana",
+"human": false,
+"born": null,
+"image": null
+},
+{
+"id": "Q12407523",
+"label": "pioneership",
+"desc": "the act of being a pioneer",
+"human": false,
+"born": null,
+"image": null
+},
+{
+"id": "Q28667312",
+"label": "Pervye",
+"desc": "2016 film",
+"human": false,
+"born": null,
+"image": null
+},
+{
+"id": "Q97216432",
+"label": null,
+"desc": null,
+"human": false,
+"born": null,
+"image": null
+}
+]
+},
+{
+"he_name": "החלפנים",
+"name": "Moneychangers",
+"candidates": [
+{
+"id": "Q66010805",
+"label": "Moneychangers",
+"desc": "painting by Unknown artist of the Netherlandish School",
+"human": false,
+"born": null,
+"image": null
+},
+{
+"id": "Q27039203",
+"label": "The Moneychangers",
+"desc": "2016 film by Chris Mortensen",
+"human": false,
+"born": null,
+"image": null
+},
+{
+"id": "Q85873970",
+"label": "The Moneychangers",
+"desc": "1976 TV series",
+"human": false,
+"born": null,
+"image": null
+}
+]
+},
+{
+"he_name": "הט\"ז",
+"name": "HaTet Zayin",
+"candidates": []
+},
+{
+"he_name": "הייקל, יוסף, ד\"ר",
+"name": "Dr. Yosef Heikel",
+"candidates": []
+},
+{
+"he_name": "היכל התלמוד ע\"ש מיכאל פולק",
+"name": "Heichal HaTalmud",
+"candidates": []
+},
+{
+"he_name": "הילדסהיימר, עזריאל, הרב ד\"ר",
+"name": "Rabbi Dr. Azriel Hildesheimer",
+"candidates": []
+},
+{
+"he_name": "הכובשים",
+"name": "Conquerors",
+"candidates": [
+{
+"id": "Q615499",
+"label": "Age of Empires II: The Conquerors",
+"desc": "2000 video game expansion pack",
+"human": false,
+"born": null,
+"image": null
+},
+{
+"id": "Q142204284",
+"label": "Conquerors: The Epic Migration",
+"desc": "2003 painting by István Gödi Vass",
+"human": false,
+"born": null,
+"image": null
+},
+{
+"id": "Q15207721",
+"label": "The Conquerors",
+"desc": "2013 film by Xabi Molia",
+"human": false,
+"born": null,
+"image": null
+},
+{
+"id": "Q3790641",
+"label": "The Conquerors",
+"desc": "1932 film by William A. Wellman",
+"human": false,
+"born": null,
+"image": null
+},
+{
+"id": "Q50293099",
+"label": "Conquerors' Trilogy",
+"desc": "novel trilogy by Timothy Zahn",
+"human": false,
+"born": null,
+"image": null
+}
+]
+},
+{
+"he_name": "הל\"ה",
+"name": "The Thirty-Five",
+"candidates": [
+{
+"id": "Q2890916",
+"label": "Convoy of 35",
+"desc": "group of Haganah fighters killed in the 1947–1948 civil war in Mandatory Palestine",
+"human": false,
+"born": null,
+"image": null
+},
+{
+"id": "Q16128560",
+"label": "HALA",
+"desc": "Israeli Association, Parents For Education",
+"human": false,
+"born": null,
+"image": null
+}
+]
+},
+{
+"he_name": "הלר, חיים",
+"name": "Chaim Heller",
+"candidates": [
+{
+"id": "Q12407455",
+"label": "Chaim Heller",
+"desc": "rabbi, Bible & Talmud scholar",
+"human": true,
+"born": "+1879-07-11T00:00:00Z",
+"image": null
+}
+]
+},
+{
+"he_name": "המגיד מדובנא",
+"name": "Maggid of Dubno",
+"candidates": [
+{
+"id": "Q975883",
+"label": "Jacob ben Wolf Kranz",
+"desc": "Jewish preacher",
+"human": true,
+"born": "+1741-00-00T00:00:00Z",
+"image": null
+}
+]
+},
+{
+"he_name": "המושבות",
+"name": "HaMoshavot",
+"candidates": [
+{
+"id": "Q7887623",
+"label": "United Colonies",
+"desc": "18th century political, military, and economic union of 13 crown colonies in British America, predecessor to the United States of America",
+"human": false,
+"born": null,
+"image": null
+},
+{
+"id": "Q107185791",
+"label": "German Templer colonies in Palestine",
+"desc": "historic Templers community",
+"human": false,
+"born": null,
+"image": null
+}
+]
+},
+{
+"he_name": "המזלות",
+"name": "HaMazalot",
+"candidates": [
+{
+"id": "Q2556309",
+"label": "Cardinal sign",
+"desc": null,
+"human": false,
+"born": null,
+"image": null
+}
+]
+},
+{
+"he_name": "המחוגה",
+"name": "Drawing Compass",
+"candidates": []
+},
+{
+"he_name": "המשוט",
+"name": "HaMashot",
+"candidates": [
+{
+"id": "Q1317575",
+"label": "Marauders",
+"desc": "group of Harry Potter characters",
+"human": false,
+"born": null,
+"image": null
+},
+{
+"id": "Q1075698",
+"label": "Marauders",
+"desc": "fictional organization in Marvel Comics",
+"human": false,
+"born": null,
+"image": null
+},
+{
+"id": "Q112599",
+"label": "Road Rovers",
+"desc": "American animated television series",
+"human": false,
+"born": null,
+"image": null
+},
+{
+"id": "Q3523279",
+"label": "The Wanderer",
+"desc": "novel by Frances Burney",
+"human": false,
+"born": null,
+"image": null
+},
+{
+"id": "Q52950698",
+"label": "The Wanderer",
+"desc": "2010 Israeli film",
+"human": false,
+"born": null,
+"image": null
+}
+]
+},
+{
+"he_name": "הנוטר",
+"name": "HaNoter",
+"candidates": [
+{
+"id": "Q3793576",
+"label": "The Conservationist",
+"desc": "novel by Nadine Gordimer",
+"human": false,
+"born": null,
+"image": null
+}
+]
+},
+{
+"he_name": "הנופש",
+"name": "HaNofesh",
+"candidates": []
+},
+{
+"he_name": "הנשיאים",
+"name": "HaNesi'im",
+"candidates": []
+},
+{
+"he_name": "הסבוראים",
+"name": "Savoraim",
+"candidates": [
+{
+"id": "Q1818518",
+"label": "Savoraim",
+"desc": "leading Babylonian rabbis living from the end of period of the Amoraim (around 500 CE) to the beginning of the Geonim (around 600 CE)",
+"human": false,
+"born": null,
+"image": null
+}
+]
+},
+{
+"he_name": "הסיירים",
+"name": "HaSayarim",
+"candidates": []
+},
+{
+"he_name": "הָ עַדַני, מהלל",
+"name": "Mahalal HaAdani",
+"candidates": []
+},
+{
+"he_name": "העליה השנייה",
+"name": "Second Aliyah",
+"candidates": [
+{
+"id": "Q970112",
+"label": "Second Aliyah",
+"desc": "Period of Jewish immigration to Palestine between 1903 and 1914",
+"human": false,
+"born": null,
+"image": null
+}
+]
+},
+{
+"he_name": "הפטמן, יוסף חיים",
+"name": "Joseph Haftman",
+"candidates": []
+},
+{
+"he_name": "הפרדס",
+"name": "Citrus Grove",
+"candidates": [
+{
+"id": "Q107293007",
+"label": "citrus orchard",
+"desc": "field cultivated with citrus fruits",
+"human": false,
+"born": null,
+"image": null
+},
+{
+"id": "Q122539307",
+"label": "Citrus Grove",
+"desc": "hamlet in Matagorda County, Texas, United States",
+"human": false,
+"born": null,
+"image": null
+},
+{
+"id": "Q140707594",
+"label": null,
+"desc": "fruit beer brewed by Tampa Bay Brewing Company",
+"human": false,
+"born": null,
+"image": null
+},
+{
+"id": "Q49478234",
+"label": "Citrus Grove Park",
+"desc": "park in Ventura County, California, United States of America",
+"human": false,
+"born": null,
+"image": null
+},
+{
+"id": "Q6541214",
+"label": "HAPARDES",
+"desc": "Rabbinical monthly journal",
+"human": false,
+"born": null,
+"image": null
+},
+{
+"id": "Q18191716",
+"label": null,
+"desc": null,
+"human": false,
+"born": null,
+"image": null
+}
+]
+},
+{
+"he_name": "הפרטיזן היהודי",
+"name": "The Jewish Partisan",
+"candidates": []
+},
+{
+"he_name": "הראב\"ע",
+"name": "Ibn Ezra (HaRa'ava)",
+"candidates": []
+},
+{
+"he_name": "הרבי מבכרך",
+"name": "The Rabbi of Bacharach",
+"candidates": [
+{
+"id": "Q20723652",
+"label": "The rabbi of Bacherach",
+"desc": "novel by Heinrich Heine",
+"human": false,
+"born": null,
+"image": null
+}
+]
+},
+{
+"he_name": "הרבי מויטבסק",
+"name": "Menachem Mendel of Vitebsk",
+"candidates": [
+{
+"id": "Q2066799",
+"label": "Menachem Mendel of Vitebsk",
+"desc": "early leader of Hasidic Judaism",
+"human": true,
+"born": "+1730-01-01T00:00:00Z",
+"image": null
+}
+]
+},
+{
+"he_name": "הרבי מ לֵילוב",
+"name": "The Rebbe of Lelov",
+"candidates": []
+},
+{
+"he_name": "הרבי מקיטוב",
+"name": "The Rebbe of Kotov",
+"candidates": []
+},
+{
+"he_name": "הרבי מקוצק",
+"name": "The Kotzker Rebbe",
+"candidates": [
+{
+"id": "Q1920228",
+"label": "Menachem Mendel of Kotzk",
+"desc": "Polish rabbi",
+"human": true,
+"born": "+1787-01-01T00:00:00Z",
+"image": null
+}
+]
+},
+{
+"he_name": "הרבי מקרלין",
+"name": "The Rebbe of Karlin",
+"candidates": []
+},
+{
+"he_name": "הרוגי מלכות",
+"name": "Ten Martyrs",
+"candidates": [
+{
+"id": "Q2916186",
+"label": "Ten Martyrs",
+"desc": "Ten rabbis killed after the Bar Kokba revolt",
+"human": false,
+"born": null,
+"image": null
+},
+{
+"id": "Q138656107",
+"label": null,
+"desc": null,
+"human": false,
+"born": null,
+"image": null
+},
+{
+"id": "Q137162949",
+"label": null,
+"desc": null,
+"human": false,
+"born": null,
+"image": null
+}
+]
+},
+{
+"he_name": "הרטגלס, מקסימיליאן אפולינארי",
+"name": "Maximilian Apolinary Hartglas",
+"candidates": []
+},
+{
+"he_name": "הרכבי, אברהם אליהו, ד\"ר",
+"name": "Dr. Abraham Harkavy",
+"candidates": [
+{
+"id": "Q330063",
+"label": "Abraham Harkavy",
+"desc": "Russian historian (1835–1919)",
+"human": true,
+"born": "+1835-10-17T00:00:00Z",
+"image": "Albert Harkavy.jpg",
+"licence": "Public domain"
+}
+]
+},
+{
+"he_name": "הרמלין, יוסף",
+"name": "Yosef Harmelin",
+"candidates": [
+{
+"id": "Q554617",
+"label": "Joseph Harmelin",
+"desc": "Israeli diplomat",
+"human": true,
+"born": "+1922-04-19T00:00:00Z",
+"image": null
+}
+]
+},
+{
+"he_name": "הרצוג, יצחק אייזיק הלוי, הרב ד\"ר",
+"name": "Rabbi Dr. Isaac Herzog",
+"candidates": []
+},
+{
+"he_name": "הרצל, בנימין זאב, ד\"ר",
+"name": "Dr. Theodor Herzl",
+"candidates": [
+{
+"id": "Q44003",
+"label": "Theodor Herzl",
+"desc": "Austro-Hungarian journalist, writer, and father of modern political Zionism (1860–1904)",
+"human": true,
+"born": "+1860-05-02T00:00:00Z",
+"image": "Theodor Herzl.jpg",
+"licence": "Public domain"
+},
+{
+"id": "Q2417692",
+"label": "Theodor Hartwig",
+"desc": "Austrian author (1872–1958)",
+"human": true,
+"born": "+1872-11-22T00:00:00Z",
+"image": "Theodor Hartwig (1872-1958).jpg"
+},
+{
+"id": "Q15254432",
+"label": "Theodor Herzl",
+"desc": "1921 film by Otto Kreisler",
+"human": false,
+"born": null,
+"image": null
+},
+{
+"id": "Q7781585",
+"label": "Theodor Gaster",
+"desc": "American biblical scholar (1906–1992)",
+"human": true,
+"born": "+1906-07-21T00:00:00Z",
+"image": null
+},
+{
+"id": "Q56696312",
+"label": "Theodor Herzl Meeting with the German Emperor",
+"desc": "sculpture by Motti Mizrachi",
+"human": false,
+"born": null,
+"image": "Motti Mizrachi Herzel 012.JPG"
+}
+]
+},
+{
+"he_name": "השופט נופך",
+"name": "Judge Nofech",
+"candidates": [
+{
+"id": "Q2613046",
+"label": "Nofekh",
+"desc": "human settlement in Israel",
+"human": false,
+"born": null,
+"image": null
+},
+{
+"id": "Q6891227",
+"label": null,
+"desc": null,
+"human": false,
+"born": null,
+"image": null
+}
+]
+},
+{
+"he_name": "השופטים",
+"name": "The Judges",
+"candidates": [
+{
+"id": "Q20491182",
+"label": "The Judges",
+"desc": "painting by Georges Rouault",
+"human": false,
+"born": null,
+"image": null
+},
+{
+"id": "Q64581382",
+"label": "The Judges",
+"desc": "drawing in the National Gallery of Art (NGA 7124)",
+"human": false,
+"born": null,
+"image": null
+},
+{
+"id": "Q139799353",
+"label": "The Judges",
+"desc": "documentary series",
+"human": false,
+"born": null,
+"image": null
+},
+{
+"id": "Q7743773",
+"label": "The Judges",
+"desc": null,
+"human": false,
+"born": null,
+"image": null
+},
+{
+"id": "Q27716959",
+"label": "The Judges' journal",
+"desc": "journal",
+"human": false,
+"born": null,
+"image": null
+}
+]
+},
+{
+"he_name": "השושנים",
+"name": "HaShoshanim",
+"candidates": []
+},
+{
+"he_name": "השיבולת",
+"name": "Ear of Grain",
+"candidates": []
+},
+{
+"he_name": "השילוח",
+"name": "HaShiloach",
+"candidates": [
+{
+"id": "Q50578287",
+"label": "Hashiloach",
+"desc": "Israeli journal for thought and policy",
+"human": false,
+"born": null,
+"image": null
+},
+{
+"id": "Q6989952",
+"label": "Ha-Shiloaḥ",
+"desc": "literary, scientific and socio-political monthly in Hebrew (1896-1926)",
+"human": false,
+"born": null,
+"image": null
+}
+]
+},
+{
+"he_name": "השיפון",
+"name": "HaShifon",
+"candidates": []
+},
+{
+"he_name": "השל\"ה",
+"name": "HaShla",
+"candidates": [
+{
+"id": "Q95522492",
+"label": "Hashland",
+"desc": "American rapper, disc jockey, songwriter, producer and entrepreneur",
+"human": true,
+"born": "+1993-03-17T00:00:00Z",
+"image": null
+},
+{
+"id": "Q473318",
+"label": "Isaiah Horowitz",
+"desc": "Czech rabbi",
+"human": true,
+"born": "+1565-01-01T00:00:00Z",
+"image": null
+}
+]
+},
+{
+"he_name": "התיבונים",
+"name": "The Tibonids",
+"candidates": []
+},
+{
+"he_name": "התעודה",
+"name": "HaTeuda",
+"candidates": []
+},
+{
+"he_name": "התשעים ושלוש",
+"name": "The Ninety-Three",
+"candidates": [
+{
+"id": "Q12407087",
+"label": null,
+"desc": null,
+"human": false,
+"born": null,
+"image": null
+}
+]
+},
+{
+"he_name": "וַויז, ג'ורג', ד\"ר",
+"name": "Dr. George Wise",
+"candidates": [
+{
+"id": "Q112528704",
+"label": "George Wise",
+"desc": null,
+"human": true,
+"born": "+1944-00-00T00:00:00Z",
+"image": null
+},
+{
+"id": "Q18922293",
+"label": "George Wise",
+"desc": "Wise, George (1855–1917), religious controversialist",
+"human": true,
+"born": "+1855-01-17T00:00:00Z",
+"image": null
+},
+{
+"id": "Q5546457",
+"label": "George Wise",
+"desc": "Australian politician and solicitor",
+"human": true,
+"born": "+1853-07-01T00:00:00Z",
+"image": "George Wise.jpg",
+"licence": "Public domain"
+},
+{
+"id": "Q75722917",
+"label": "George John Wise",
+"desc": "(born 1988)",
+"human": true,
+"born": "+1988-01-01T00:00:00Z",
+"image": null
+},
+{
+"id": "Q21069971",
+"label": "George Wise",
+"desc": "New Zealand rugby union player (1904-1971)",
+"human": true,
+"born": "+1904-05-12T00:00:00Z",
+"image": null
+}
+]
+},
+{
+"he_name": "ווֹל מָן, יהודה לייב",
+"name": "Yehuda Leib Wohlmann",
+"candidates": []
+},
+{
+"he_name": "וולקר, יוסף",
+"name": "Joseph Walker",
+"candidates": [
+{
+"id": "Q115027715",
+"label": "Joseph Walker",
+"desc": "American journalist (WSJ)",
+"human": true,
+"born": null,
+"image": null
+},
+{
+"id": "Q110622693",
+"label": "Joseph Walker",
+"desc": null,
+"human": true,
+"born": null,
+"image": null
+},
+{
+"id": "Q18910532",
+"label": "Joseph Walker McSpadden",
+"desc": "American editor, translator",
+"human": true,
+"born": "+1874-01-01T00:00:00Z",
+"image": null
+},
+{
+"id": "Q960230",
+"label": "Joseph Walker",
+"desc": "American cinematographer (1892-1985)",
+"human": true,
+"born": "+1892-08-22T00:00:00Z",
+"image": null
+},
+{
+"id": "Q123643621",
+"label": "Joseph Walker",
+"desc": "13 Feb 1730 - 28 Nov 1819",
+"human": true,
+"born": null,
+"image": null
+}
+]
+},
+{
+"he_name": "ויטל, חיים",
+"name": "Chaim Vital",
+"candidates": [
+{
+"id": "Q2302424",
+"label": "Hayyim ben Joseph Vital",
+"desc": "Rabbi and kabbalist (1542-1620)",
+"human": true,
+"born": "+1542-00-00T00:00:00Z",
+"image": null
+}
+]
+},
+{
+"he_name": "ויטלה, מאוריציו",
+"name": "Maurizio Vitale",
+"candidates": [
+{
+"id": "Q16577265",
+"label": "Maurizio Vitale",
+"desc": "Italian philologist",
+"human": true,
+"born": "+1922-08-07T00:00:00Z",
+"image": null
+},
+{
+"id": "Q141241221",
+"label": null,
+"desc": "Italian architect",
+"human": true,
+"born": "+1927-01-01T00:00:00Z",
+"image": null
+},
+{
+"id": "Q21055290",
+"label": "Maurizio Vitale Cesa",
+"desc": "Italian sportswear entrepreneur (1945–1987)",
+"human": true,
+"born": "+1945-09-17T00:00:00Z",
+"image": null
+},
+{
+"id": "Q6599759",
+"label": null,
+"desc": "Israeli businessperson",
+"human": true,
+"born": null,
+"image": null
+}
+]
+},
+{
+"he_name": "ויטנברג, יצחק",
+"name": "Yitzhak Wittenberg",
+"candidates": [
+{
+"id": "Q481335",
+"label": "Yitzhak Wittenberg",
+"desc": "Jewish resistance fighter (1907–1943)",
+"human": true,
+"born": "+1907-01-01T00:00:00Z",
+"image": null
+}
+]
+},
+{
+"he_name": "ויינר, זאב",
+"name": "Ze'ev Weiner",
+"candidates": [
+{
+"id": "Q12407186",
+"label": null,
+"desc": "Israeli activist",
+"human": true,
+"born": "+1910-00-00T00:00:00Z",
+"image": null
+}
+]
+},
+{
+"he_name": "ויינשל, יעקב, ד\"ר",
+"name": "Dr. Jacob Weinshall",
+"candidates": [
+{
+"id": "Q12408172",
+"label": "Ya'akov Winschel",
+"desc": "Israeli doctor, Zionist activist, and writer",
+"human": true,
+"born": "+1891-00-00T00:00:00Z",
+"image": "Weinschel 1.TIF",
+"licence": "Public domain"
+}
+]
+},
+{
+"he_name": "וינשטיין, ר' נחום",
+"name": "Rabbi Nachum Weinstein",
+"candidates": []
+},
+{
+"he_name": "וַיְסְבּוּרג, חיים, ד\"ר",
+"name": "Dr. Chaim Weissburg",
+"candidates": []
+},
+{
+"he_name": "וָסֶר מַן, יעקב",
+"name": "Ya'akov Wasserman",
+"candidates": []
+},
+{
+"he_name": "וקנין, רפי",
+"name": "Rafi Vaknin",
+"candidates": [
+{
+"id": "Q18191235",
+"label": "Rafi Vaknin",
+"desc": null,
+"human": true,
+"born": "+1927-08-30T00:00:00Z",
+"image": null
+}
+]
+},
+{
+"he_name": "וַרבּוּרג, אוטו, פרופ'",
+"name": "Prof. Otto Warburg",
+"candidates": [
+{
+"id": "Q62822",
+"label": "Otto Warburg",
+"desc": "German botanist (1859-1938)",
+"human": true,
+"born": "+1859-07-20T00:00:00Z",
+"image": "Otto Warburg 1911.jpg",
+"licence": "Public domain"
+},
+{
+"id": "Q76464",
+"label": "Otto Heinrich Warburg",
+"desc": "German physiologist, medical doctor and Nobel laureate (1883–1970)",
+"human": true,
+"born": "+1883-10-08T00:00:00Z",
+"image": "Otto Warburg.jpg"
+},
+{
+"id": "Q395415",
+"label": "Otto Warburg",
+"desc": "Wikimedia disambiguation page",
+"human": false,
+"born": null,
+"image": null
+},
+{
+"id": "Q1557678",
+"label": "Otto Warburg Medal",
+"desc": "German biochemistry award",
+"human": false,
+"born": null,
+"image": null
+},
+{
+"id": "Q22343595",
+"label": "Otto-Warburg-Haus",
+"desc": "building in Berlin-Dahlem",
+"human": false,
+"born": null,
+"image": "Dahlem Boltzmannstraße Archiv der Max-Planck-Gesellschaft.JPG"
+}
+]
+},
+{
+"he_name": "זבארה, יוסף",
+"name": "Joseph Zabara",
+"candidates": [
+{
+"id": "Q1168219",
+"label": "Josef ben Meir ibn Zabara",
+"desc": "Catalan physician and moralist",
+"human": true,
+"born": "+1140-00-00T00:00:00Z",
+"image": null
+}
+]
+},
+{
+"he_name": "זטורי, משה",
+"name": "Moshe Zeturi",
+"candidates": []
+},
+{
+"he_name": "זימן, יוסף",
+"name": "Yosef Ziman",
+"candidates": [
+{
+"id": "Q6993505",
+"label": null,
+"desc": null,
+"human": true,
+"born": null,
+"image": null
+}
+]
+},
+{
+"he_name": "זכות, משה",
+"name": "Moshe Zacuto",
+"candidates": [
+{
+"id": "Q1148266",
+"label": "Moses ben Mordecai Zacuto",
+"desc": "Kabalistic writer and poet",
+"human": true,
+"born": "+1625-01-01T00:00:00Z",
+"image": null
+}
+]
+},
+{
+"he_name": "זכרון קדושים",
+"name": "Zichron Kedoshim",
+"candidates": []
+},
+{
+"he_name": "זלוציסטי, תיאודור, ד\"ר",
+"name": "Dr. Theodor Zlocisti",
+"candidates": [
+{
+"id": "Q586368",
+"label": "Theodor Zlocisti",
+"desc": "Polish author (1874–1943)",
+"human": true,
+"born": "+1874-02-17T00:00:00Z",
+"image": "Theodor Zlocisti.jpg",
+"licence": "Public domain"
+}
+]
+},
+{
+"he_name": "זלטופולסקי, הלל",
+"name": "Hillel Zlatopolski",
+"candidates": [
+{
+"id": "Q6742524",
+"label": "Hillel Zlatopolsky",
+"desc": null,
+"human": true,
+"born": "+1868-00-00T00:00:00Z",
+"image": null
+}
+]
+},
+{
+"he_name": "זליבנסקי, דוד הלוי",
+"name": "David Zelivanski",
+"candidates": []
+},
+{
+"he_name": "זמיר, עמנואל",
+"name": "Emanuel Zamir",
+"candidates": [
+{
+"id": "Q6985298",
+"label": "Emanuel Zamir",
+"desc": "central figure in the field of Hebrew song in the 1950s; life dates: (1925–1962)",
+"human": true,
+"born": "+1925-08-19T00:00:00Z",
+"image": null
+}
+]
+},
+{
+"he_name": "זמנהוף, אלעזר, ד\"ר",
+"name": "Dr. Ludwik Zamenhof",
+"candidates": [
+{
+"id": "Q11758",
+"label": "L. L. Zamenhof",
+"desc": "Polish-Jewish physician and inventor of Esperanto (1859-1917)",
+"human": true,
+"born": "+1859-12-15T00:00:00Z",
+"image": "Zamenhof portreto.jpg",
+"licence": "Public domain"
+},
+{
+"id": "Q1113525",
+"label": "Louis-Christophe Zaleski-Zamenhof",
+"desc": "Polish-French engineer and Esperantist",
+"human": true,
+"born": "+1925-01-23T00:00:00Z",
+"image": "Zaleski-Zamenhof2.PNG"
+},
+{
+"id": "Q135440217",
+"label": "Ludwik Zamenhof bust, Curitiba",
+"desc": "Brazilian monument to inventor of Esperanto",
+"human": false,
+"born": null,
+"image": "LudwikLejzerZamenhof.Esperanto.Curitiba.JPG"
+}
+]
+},
+{
+"he_name": "זעירא, מרדכי",
+"name": "Mordechai Zeira",
+"candidates": [
+{
+"id": "Q2911798",
+"label": "Mordechai Zeira",
+"desc": "composer",
+"human": true,
+"born": "+1905-07-06T00:00:00Z",
+"image": null
+}
+]
+},
+{
+"he_name": "חברה חדשה",
+"name": "Chevra Chadasha",
+"candidates": [
+{
+"id": "Q25494947",
+"label": null,
+"desc": null,
+"human": false,
+"born": null,
+"image": null
+}
+]
+},
+{
+"he_name": "חוֹבוֹת הַלְּ בָבוֹת",
+"name": "Duties of the Heart",
+"candidates": [
+{
+"id": "Q42189176",
+"label": "Duties of the Heart",
+"desc": null,
+"human": false,
+"born": null,
+"image": null
+}
+]
+},
+{
+"he_name": "חומה ומגדל",
+"name": "Choma UMigdal",
+"candidates": [
+{
+"id": "Q1399734",
+"label": "Tower and stockade",
+"desc": "Settlement method used by Zionist settlers in Mandatory Palestine",
+"human": false,
+"born": null,
+"image": null
+}
+]
+},
+{
+"he_name": "חוֹני הַמְּ עַ גֵל",
+"name": "Choni HaMeagel",
+"candidates": []
+},
+{
+"he_name": "חופשי, דוד",
+"name": "David Chofshi",
+"candidates": []
+},
+{
+"he_name": "חזנוביץ, יוסף, ד\"ר",
+"name": "Dr. Joseph Chazanovich",
+"candidates": []
+},
+{
+"he_name": "חי בן אחיטוב",
+"name": "Chai ben Achituv",
+"candidates": [
+{
+"id": "Q623001",
+"label": "Huyayy ibn Akhtab",
+"desc": "7th-century Chief of Arabian Jewish tribe",
+"human": true,
+"born": "+0600-00-00T00:00:00Z",
+"image": null
+}
+]
+},
+{
+"he_name": "חידושי הרי\"ם",
+"name": "Chidushei HaRim",
+"candidates": [
+{
+"id": "Q1810688",
+"label": "Yitzchak Meir Alter",
+"desc": "Rebbe of the Ger Hasidic dynasty",
+"human": true,
+"born": "+1799-01-01T00:00:00Z",
+"image": null
+}
+]
+},
+{
+"he_name": "חיוג', יהודה בן דוד",
+"name": "Judah Chiyug",
+"candidates": []
+},
+{
+"he_name": "חייבי משה",
+"name": "Moshe Chaivi",
+"candidates": []
+},
+{
+"he_name": "חיים ואלישע",
+"name": "Chaim and Elisha",
+"candidates": []
+},
+{
+"he_name": "חילו, יצחק",
+"name": "Yitzhak Chelo",
+"candidates": [
+{
+"id": "Q6076498",
+"label": "Isaac Hilo",
+"desc": "rabbi in the 14th century",
+"human": true,
+"born": null,
+"image": null
+}
+]
+},
+{
+"he_name": "חיסין, חיים איסר, ד\"ר",
+"name": "Dr. Haim Hissin",
+"candidates": []
+},
+{
+"he_name": "חכמי אתונה",
+"name": "Chachmei Atuna",
+"candidates": []
+},
+{
+"he_name": "חכמי, דוד",
+"name": "David Chachami",
+"candidates": [
+{
+"id": "Q55973458",
+"label": null,
+"desc": null,
+"human": true,
+"born": "+1919-09-00T00:00:00Z",
+"image": null
+}
+]
+},
+{
+"he_name": "חכמי קַיְרוּ אַן",
+"name": "Chachmei Kiroan",
+"candidates": []
+},
+{
+"he_name": "חנינא בן דוסא",
+"name": "Hanina ben Dossa",
+"candidates": [
+{
+"id": "Q568935",
+"label": "Hanina ben Dosa",
+"desc": "Mishnah Rabbi",
+"human": true,
+"born": "+0040-00-00T00:00:00Z",
+"image": null
+}
+]
+},
+{
+"he_name": "חנינא בן תרדיון",
+"name": "Chanina Ben Teradion",
+"candidates": [
+{
+"id": "Q982179",
+"label": "Haninah ben Teradion",
+"desc": "2nd century Jewish rabbi and teacher",
+"human": true,
+"born": "+0100-01-01T00:00:00Z",
+"image": null
+}
+]
+},
+{
+"he_name": "חסדאי אבן שפרוט",
+"name": "Hasdai ibn Shaprut",
+"candidates": [
+{
+"id": "Q182498",
+"label": "Hasdai ibn Shaprut",
+"desc": "9th century Andalusian Jewish scholar, physician and official",
+"human": true,
+"born": "+0915-00-00T00:00:00Z",
+"image": null
+}
+]
+},
+{
+"he_name": "חרָוּץ",
+"name": "Diligent",
+"candidates": [
+{
+"id": "Q16224206",
+"label": "HMS Diligent",
+"desc": "1800 gun-brig",
+"human": false,
+"born": null,
+"image": null
+},
+{
+"id": "Q16973763",
+"label": "Diligent",
+"desc": "cutter hired by the Royal Navy",
+"human": false,
+"born": null,
+"image": null
+},
+{
+"id": "Q135066088",
+"label": "Diligent",
+"desc": "2024 video game developed by Huang Pinghui",
+"human": false,
+"born": null,
+"image": null
+},
+{
+"id": "Q115711478",
+"label": "Diligent",
+"desc": "shipwreck, 7.04 km from Uwchmynydd",
+"human": false,
+"born": null,
+"image": null
+}
+]
+},
+{
+"he_name": "חֵרוּ תֵנוּ",
+"name": "Cherutenu",
+"candidates": []
+},
+{
+"he_name": "חריף, אייזיק",
+"name": "Eizik Charif",
+"candidates": []
+},
+{
+"he_name": "חשון",
+"name": "Cheshvan",
+"candidates": [
+{
+"id": "Q643051",
+"label": "Cheshvan",
+"desc": "8th month of the Hebrew calendar",
+"human": false,
+"born": null,
+"image": null
+},
+{
+"id": "Q11030458",
+"label": "29 Cheshvan",
+"desc": "29th day of Cheshvan in the Hebrew calendar",
+"human": false,
+"born": null,
+"image": null
+},
+{
+"id": "Q10954501",
+"label": "18 Cheshvan",
+"desc": "18th day of Cheshvan in the Hebrew calendar",
+"human": false,
+"born": null,
+"image": null
+},
+{
+"id": "Q6262571",
+"label": "20 Cheshvan",
+"desc": "20th day of Cheshvan in the Hebrew calendar",
+"human": false,
+"born": null,
+"image": null
+},
+{
+"id": "Q12407171",
+"label": "7 Cheshvan",
+"desc": "7th day of Cheshvan in the Hebrew calendar",
+"human": false,
+"born": null,
+"image": null
+}
+]
+},
+{
+"he_name": "טולידאנו, יעקב משה, הרב",
+"name": "Rabbi Yaakov Moshe Toledano",
+"candidates": []
+},
+{
+"he_name": "טורטשינר, נחום",
+"name": "Nachum Torczyner",
+"candidates": []
+},
+{
+"he_name": "טייב יצחק, הרב",
+"name": "Rabbi Yitzhak Taieb",
+"candidates": []
+},
+{
+"he_name": "טשרנא, שלום יונה, ד\"ר",
+"name": "Dr. Shalom Tscherna",
+"candidates": []
+},
+{
+"he_name": "טשרניחובסקי, שאול, ד\"ר",
+"name": "Dr. Saul Tchernichovsky",
+"candidates": []
+},
+{
+"he_name": "יגיע כפיים",
+"name": "Yegia Kapayim",
+"candidates": [
+{
+"id": "Q12411697",
+"label": null,
+"desc": null,
+"human": false,
+"born": null,
+"image": null
+}
+]
+},
+{
+"he_name": "יד המעביר",
+"name": "Yad HaMa'avir",
+"candidates": []
+},
+{
+"he_name": "יד חרוצים",
+"name": "Yad Charutzim",
+"candidates": []
+},
+{
+"he_name": "ידין, יגאל, ד\"ר",
+"name": "Dr. Yigael Yadin",
+"candidates": [
+{
+"id": "Q359699",
+"label": "Yigael Yadin",
+"desc": "Israeli archeologist, military officer and politician (1917–1984)",
+"human": true,
+"born": "+1917-03-20T00:00:00Z",
+"image": "Yigael Yadin, Chief of General Staff.jpg",
+"licence": "CC BY-SA 3.0"
+},
+{
+"id": "Q113670693",
+"label": "Yigael Yadin leads a tour of the Archeological Digs at Tel-Hazor",
+"desc": "newsreel",
+"human": false,
+"born": null,
+"image": null
+},
+{
+"id": "Q58904651",
+"label": "Yigael Yadin: Bar-Kokhba: The rediscovery of the legendary hero of the last Jewish revolt against Imperial Rome. London: Weidenfeld and Nicolson, 1971. 166 pp., 229 pls. (83 in colour), 8 maps. £3.70",
+"desc": null,
+"human": false,
+"born": null,
+"image": null
+},
+{
+"id": "Q58893598",
+"label": "Yigael Yadin (ed.): Jerusalem revealed. Archaeology in the Holy City 1968–1974. London & New Haven: Yale University Press and Israel Exploration Society, 1976. 148 pp., 4 colour pls., 130 figs., II maps. £9.30",
+"desc": "scholarly article by Kay Prag published in November 1982",
+"human": false,
+"born": null,
+"image": null
+},
+{
+"id": "Q113670953",
+"label": "Yigael Yadin Gives a Speech at Chaim Weizmanns Commemoration",
+"desc": "newsreel",
+"human": false,
+"born": null,
+"image": null
+}
+]
+},
+{
+"he_name": "ידעיה הפניני",
+"name": "Yedaya HaPenini",
+"candidates": [
+{
+"id": "Q959910",
+"label": "Jedaiah ben Abraham Bedersi",
+"desc": "philosopher",
+"human": true,
+"born": "+1270-01-01T00:00:00Z",
+"image": null
+}
+]
+},
+{
+"he_name": "יהושע בן פרחיה",
+"name": "Joshua ben Perachiah",
+"candidates": [
+{
+"id": "Q2778130",
+"label": "Joshua ben Perachiah",
+"desc": "Rabbi and Nasi of the Sanhedrin.",
+"human": true,
+"born": "-0150-00-00T00:00:00Z",
+"image": null
+}
+]
+},
+{
+"he_name": "יוחנן הגדי",
+"name": "John HaGadi",
+"candidates": [
+{
+"id": "Q2917245",
+"label": "John Gaddi",
+"desc": "the oldest of the sons of Mattathias, and brother of Judas Maccabeus",
+"human": true,
+"born": null,
+"image": null
+}
+]
+},
+{
+"he_name": "יוחנן הסנדלר",
+"name": "Yochanan HaSandlar",
+"candidates": [
+{
+"id": "Q449248",
+"label": "Johanan HaSandlar",
+"desc": "fourth generation tanna",
+"human": true,
+"born": "+0100-00-00T00:00:00Z",
+"image": null
+}
+]
+},
+{
+"he_name": "יונדב בן רכב",
+"name": "Yonadav son of Rechab",
+"candidates": []
+},
+{
+"he_name": "יוסי בן יוסי או ה־5 לספירה",
+"name": "Yossi Ben Yossi",
+"candidates": []
+},
+{
+"he_name": "יוסף נשיא, דון",
+"name": "Don Yosef Nassi",
+"candidates": [
+{
+"id": "Q472202",
+"label": "Joseph Nasi",
+"desc": "Ottoman Jewish statesman and financier",
+"human": true,
+"born": "+1524-01-01T00:00:00Z",
+"image": null
+}
+]
+},
+{
+"he_name": "יועזר איש הבירה",
+"name": "Yoezer Ish HaBira",
+"candidates": [
+{
+"id": "Q28969653",
+"label": null,
+"desc": null,
+"human": true,
+"born": null,
+"image": null
+}
+]
+},
+{
+"he_name": "יוצ\"ר",
+"name": "Yotzer",
+"candidates": [
+{
+"id": "Q117474355",
+"label": "Yotzrot",
+"desc": null,
+"human": false,
+"born": null,
+"image": null
+},
+{
+"id": "Q8056432",
+"label": "Yotzer ohr",
+"desc": "Jewish morning prayer",
+"human": false,
+"born": null,
+"image": null
+}
+]
+},
+{
+"he_name": "יורק־שטיינר, היינריך אלחנן",
+"name": "Heinrich York Steiner",
+"candidates": []
+},
+{
+"he_name": "כיכר הסוכנות היהודית – מגדל השעון",
+"name": "Jewish Agency Square – Clock Tower",
+"candidates": []
+},
+{
+"he_name": "יצחק נפחא",
+"name": "Yitzhak Nafcha",
+"candidates": [
+{
+"id": "Q7278542",
+"label": "Rabbi Isaac the smith",
+"desc": "Member of the second generation of Amoraim",
+"human": true,
+"born": null,
+"image": null
+}
+]
+},
+{
+"he_name": "יִ הָשׁכֹּ\"ן",
+"name": "Yishkon",
+"candidates": []
+},
+{
+"he_name": "ישראל מרוּז'ין",
+"name": "Israel of Ruzhin",
+"candidates": [
+{
+"id": "Q1674604",
+"label": "Israel Friedman of Ruzhyn",
+"desc": "hasidic rabbi and rebe founder of the Ruzhyn dynasty (1796–1850)",
+"human": true,
+"born": "+1796-10-05T00:00:00Z",
+"image": null
+}
+]
+},
+{
+"he_name": "כ\"א",
+"name": "Kaf Alef",
+"candidates": [
+{
+"id": "Q12408426",
+"label": "21 Nisan",
+"desc": "21st day of Nisan in the Hebrew calendar",
+"human": false,
+"born": null,
+"image": null
+},
+{
+"id": "Q2912454",
+"label": "21 Tishrei",
+"desc": "21st day of Tishrei in the Hebrew calendar",
+"human": false,
+"born": null,
+"image": null
+},
+{
+"id": "Q28056666",
+"label": "21 Adar I",
+"desc": "21st day of Adar I in the Hebrew calendar",
+"human": false,
+"born": null,
+"image": null
+},
+{
+"id": "Q11198032",
+"label": "21 Tevet",
+"desc": "21st day of Tevet in the Hebrew calendar",
+"human": false,
+"born": null,
+"image": null
+},
+{
+"id": "Q10978084",
+"label": "21 Adar",
+"desc": "21st day of Adar in the Hebrew calendar",
+"human": false,
+"born": null,
+"image": null
+}
+]
+},
+{
+"he_name": "כַּהן, יעקב, ד\"ר",
+"name": "Dr. Yaakov Cahan",
+"candidates": [
+{
+"id": "Q2407312",
+"label": "Ya'akov Cahan",
+"desc": "Israeli writer (1881-1960)",
+"human": true,
+"born": "+1881-06-26T00:00:00Z",
+"image": "יעקב כהן (משורר).jpg",
+"licence": "Public domain"
+}
+]
+},
+{
+"he_name": "כהן, עופר, פקד",
+"name": "Chief Inspector Ofer Cohen",
+"candidates": []
+},
+{
+"he_name": "כֹּ הֵנְ הָשׁ טַם, אהרן",
+"name": "Aharon Kohnstamm",
+"candidates": []
+},
+{
+"he_name": "כּוֹכְ בֵי יְִצֶחק",
+"name": "Kochvei Yitzhak",
+"candidates": []
+},
+{
+"he_name": "כל ישראל חברים",
+"name": "Kol Yisrael Chaverim",
+"candidates": [
+{
+"id": "Q1316546",
+"label": "Alliance Israélite Universelle",
+"desc": "Paris-based international Jewish organization",
+"human": false,
+"born": null,
+"image": null
+},
+{
+"id": "Q2838185",
+"label": "Alliance israélite universelle de Beyrouth",
+"desc": "school in Beirut, Lebanon",
+"human": false,
+"born": null,
+"image": null
+}
+]
+},
+{
+"he_name": "כ\"ץ, יעקב יוסף",
+"name": "Rabbi Jacob Joseph of Polonne",
+"candidates": [
+{
+"id": "Q1391447",
+"label": "Jacob Joseph of Polonne",
+"desc": "rabbi",
+"human": true,
+"born": "+1710-01-01T00:00:00Z",
+"image": null
+}
+]
+},
+{
+"he_name": "כצנלסון, בת שבע",
+"name": "Bat Sheva Katznelson",
+"candidates": [
+{
+"id": "Q2907965",
+"label": "Batsheva Katznelson",
+"desc": "Israeli politician",
+"human": true,
+"born": "+1897-01-01T00:00:00Z",
+"image": null
+}
+]
+},
+{
+"he_name": "כרם חמד",
+"name": "Kerem Chemed",
+"candidates": [
+{
+"id": "Q6829055",
+"label": "Kerem Ḥemed",
+"desc": null,
+"human": false,
+"born": null,
+"image": null
+}
+]
+},
+{
+"he_name": "לאה ודוד",
+"name": "Lea and David Izmorzyk",
+"candidates": []
+},
+{
+"he_name": "לאן א'",
+"name": "Le'an A",
+"candidates": []
+},
+{
+"he_name": "לבלוב",
+"name": "Livluv",
+"candidates": [
+{
+"id": "Q16128704",
+"label": null,
+"desc": null,
+"human": false,
+"born": null,
+"image": null
+},
+{
+"id": "Q125521541",
+"label": "Bernát Löblovits",
+"desc": null,
+"human": true,
+"born": null,
+"image": null
+}
+]
+},
+{
+"he_name": "ל\"ו",
+"name": "Lamed Vav",
+"candidates": [
+{
+"id": "Q227530",
+"label": "Lamed Vav Tsadikim",
+"desc": "36 righteous jew people",
+"human": false,
+"born": null,
+"image": null
+}
+]
+},
+{
+"he_name": "לוּדויפּוֹל, אברהם לייב",
+"name": "Avraham Ludwipoll",
+"candidates": []
+},
+{
+"he_name": "לוזים",
+"name": "Luzim",
+"candidates": [
+{
+"id": "Q1016630",
+"label": "Luzim",
+"desc": "former civil parish in the municipality of Penafiel, Portugal",
+"human": false,
+"born": null,
+"image": null
+},
+{
+"id": "Q25438745",
+"label": "Luzim e Vila Cova",
+"desc": "civil parish in Penafiel",
+"human": false,
+"born": null,
+"image": null
+},
+{
+"id": "Q104790373",
+"label": "Luzimar Campos da Silva",
+"desc": "researcher",
+"human": true,
+"born": null,
+"image": null
+},
+{
+"id": "Q109780298",
+"label": "Luzimeire Damasceno Cavalcante",
+"desc": "person identified in the Museu da Pessoa collection",
+"human": true,
+"born": "+1974-08-26T00:00:00Z",
+"image": null
+},
+{
+"id": "Q109774978",
+"label": "Luzimar Dantas Barbosa",
+"desc": "person identified in the Museu da Pessoa collection",
+"human": true,
+"born": "+1956-04-04T00:00:00Z",
+"image": null
+}
+]
+},
+{
+"he_name": "לוחמי גליפולי",
+"name": "Gallipoli Fighters",
+"candidates": []
+},
+{
+"he_name": "לויטה, ליאון",
+"name": "Leon Levita",
+"candidates": [
+{
+"id": "Q20726304",
+"label": "Leon Lewite",
+"desc": "Polish Zionist leader (1878–1944)",
+"human": true,
+"born": "+1878-01-01T00:00:00Z",
+"image": null
+}
+]
+},
+{
+"he_name": "לוין, שמריהו, ד\"ר",
+"name": "Dr. Shmaryahu Levin",
+"candidates": [
+{
+"id": "Q119618",
+"label": "Shmaryahu Levin",
+"desc": "Russian politician (1867-1935)",
+"human": true,
+"born": "+1867-01-01T00:00:00Z",
+"image": "Shmar Levin.jpg",
+"licence": "Public domain"
+},
+{
+"id": "Q109079335",
+"label": "Portrait of Shmaryahu Levin",
+"desc": "sculpture by Zeev Ben-Zvi",
+"human": false,
+"born": null,
+"image": null
+},
+{
+"id": "Q132892680",
+"label": "Shmaryahu Levin",
+"desc": "Jerusalem Light Rail station",
+"human": false,
+"born": null,
+"image": null
+},
+{
+"id": "Q113640970",
+"label": "Shmaryahu Levins Funeral - June 1935",
+"desc": "newsreel",
+"human": false,
+"born": null,
+"image": null
+}
+]
+},
+{
+"he_name": "לוינסקי, אלחנן לייב",
+"name": "Elhanan Leib Levinsky",
+"candidates": []
+},
+{
+"he_name": "לוריא, יוסף, ד\"ר",
+"name": "Dr. Joseph Luria",
+"candidates": []
+},
+{
+"he_name": "ל\"ח",
+"name": "Lamed Het",
+"candidates": [
+{
+"id": "Q97206749",
+"label": null,
+"desc": null,
+"human": false,
+"born": null,
+"image": null
+}
+]
+},
+{
+"he_name": "לחובר, ירוחם פישל",
+"name": "Fishel Lachower",
+"candidates": [
+{
+"id": "Q12410594",
+"label": "Fischel Lachover",
+"desc": "Hebrew literary scholar (1883–1947)",
+"human": true,
+"born": "+1883-11-18T00:00:00Z",
+"image": null
+}
+]
+},
+{
+"he_name": "לטריס, מאיר הלוי, ד\"ר",
+"name": "Dr. Meir Latris",
+"candidates": []
+},
+{
+"he_name": "ליב שרה'ס",
+"name": "Leib Sarah's",
+"candidates": [
+{
+"id": "Q12404253",
+"label": "Leib Sarah's",
+"desc": "rabbi",
+"human": true,
+"born": "+1730-00-00T00:00:00Z",
+"image": null
+}
+]
+},
+{
+"he_name": "ליפסקי, לואי אריה ליב",
+"name": "Louis Lipsky",
+"candidates": [
+{
+"id": "Q7020964",
+"label": "Louis Lipsky",
+"desc": "American Zionist leader",
+"human": true,
+"born": "+1876-11-30T00:00:00Z",
+"image": null
+}
+]
+},
+{
+"he_name": "לסקר, עמנואל, ד\"ר",
+"name": "Dr. Emanuel Lasker",
+"candidates": [
+{
+"id": "Q57095",
+"label": "Emanuel Lasker",
+"desc": "Greman chess player, World Chess champion (1868–1941)",
+"human": true,
+"born": "+1868-12-24T00:00:00Z",
+"image": "Bundesarchiv Bild 102-00457, Emanuel Lasker.jpg",
+"licence": "CC BY-SA 3.0 de"
+},
+{
+"id": "Q122024423",
+"label": null,
+"desc": "book edition published in 2018",
+"human": false,
+"born": null,
+"image": null
+},
+{
+"id": "Q101560510",
+"label": "Emanuel-Lasker-Straße",
+"desc": "street in Trebbin, Brandenburg, Germany",
+"human": false,
+"born": null,
+"image": null
+}
+]
+},
+{
+"he_name": "לַפִּין, בצלאל",
+"name": "Bezalel Lefin",
+"candidates": []
+},
+{
+"he_name": "לֶָצרוּס, משה מוריץ, ד\"ר",
+"name": "Dr. Moritz Lazarus",
+"candidates": [
+{
+"id": "Q544428",
+"label": "Moritz Lazarus",
+"desc": "German psychologist and philosopher (1824–1903)",
+"human": true,
+"born": "+1824-09-15T00:00:00Z",
+"image": "MoritzLazarusFotoGebrSiebeLeipzigUm1870.jpg",
+"licence": "Public domain"
+},
+{
+"id": "Q137340639",
+"label": null,
+"desc": null,
+"human": true,
+"born": "+1808-12-24T00:00:00Z",
+"image": null
+}
+]
+},
+{
+"he_name": "מְאוֹר הגולה",
+"name": "Maor HaGolah",
+"candidates": []
+},
+{
+"he_name": "מאור, יעקב שב\"י, ד\"ר",
+"name": "Dr. Yaakov Maor",
+"candidates": [
+{
+"id": "Q102444869",
+"label": "Yaakov Maor",
+"desc": null,
+"human": true,
+"born": null,
+"image": null
+},
+{
+"id": "Q118913527",
+"label": "Yaakov Maor",
+"desc": null,
+"human": true,
+"born": null,
+"image": null
+}
+]
+},
+{
+"he_name": "מאיר בעל הנס, רבי או ה־13 לספירה",
+"name": "Rabbi Meir Ba'al HaNes",
+"candidates": [
+{
+"id": "Q91932446",
+"label": "Tomb of Rabbi Meir Ba'al Hanes",
+"desc": "visual artwork by Yehezkel Streichman",
+"human": false,
+"born": null,
+"image": null
+}
+]
+},
+{
+"he_name": "מאיר, מרדכי",
+"name": "Mordechai Meir",
+"candidates": [
+{
+"id": "Q16340871",
+"label": "Mordechai Meir",
+"desc": "Israeli business man and football player",
+"human": true,
+"born": "+1911-07-21T00:00:00Z",
+"image": null
+},
+{
+"id": "Q3323843",
+"label": "Mordecai Meirowitz",
+"desc": "Israeli board game designer",
+"human": true,
+"born": "+1930-00-00T00:00:00Z",
+"image": null
+}
+]
+},
+{
+"he_name": "מגדל שָׁרשן",
+"name": "Migdal Shorshan",
+"candidates": [
+{
+"id": "Q85994156",
+"label": "Straton's Tower",
+"desc": null,
+"human": false,
+"born": null,
+"image": null
+}
+]
+},
+{
+"he_name": "מדמון, מנחם",
+"name": "Menachem Madmon",
+"candidates": []
+},
+{
+"he_name": "מדרש פנחס",
+"name": "Midrash Pinchas",
+"candidates": []
+},
+{
+"he_name": "מוזס, יהודה ונח",
+"name": "Yehuda and Noah Mozes",
+"candidates": []
+},
+{
+"he_name": "מוזר, יעקב",
+"name": "Jacob Moser",
+"candidates": [
+{
+"id": "Q1677589",
+"label": "Jacob Moser",
+"desc": "British politician (1839–1922)",
+"human": true,
+"born": "+1839-11-28T00:00:00Z",
+"image": null
+}
+]
+},
+{
+"he_name": "מולכו, שלמה",
+"name": "Solomon Molcho",
+"candidates": [
+{
+"id": "Q723526",
+"label": "Solomon Molcho",
+"desc": "16th century Jewish Portuguese mystic",
+"human": true,
+"born": "+1500-00-00T00:00:00Z",
+"image": null
+},
+{
+"id": "Q140277277",
+"label": null,
+"desc": null,
+"human": true,
+"born": null,
+"image": null
+}
+]
+},
+{
+"he_name": "מוסנזון, בן־ציון, ד\"ר",
+"name": "Dr. Ben-Zion Mossinsohn",
+"candidates": [
+{
+"id": "Q12404610",
+"label": "Ben-Zion Mossinsohn",
+"desc": "Educator and Zionist activist (1878-1942)",
+"human": true,
+"born": "+1878-04-26T00:00:00Z",
+"image": "DR. BEN ZION MOSSINSOHN, ONE OF THE FOUNDERS OF TEL AVIV. ד\"ר בן ציון מוזינסון, ממייסדי העיר תל אביב.D22-107.jpg",
+"licence": "Public domain"
+}
+]
+},
+{
+"he_name": "מוקדי, משה",
+"name": "Moshe Mokady",
+"candidates": [
+{
+"id": "Q7027787",
+"label": "Moshe Mokady",
+"desc": "Israeli artist (1902-1975)",
+"human": true,
+"born": "+1902-06-05T00:00:00Z",
+"image": null
+}
+]
+},
+{
+"he_name": "מזא\"ה, יעקב, הרב",
+"name": "Rabbi Jacob Mazeh",
+"candidates": [
+{
+"id": "Q4274489",
+"label": "Jacob Mazeh",
+"desc": "Russian rabbi (1859–1924)",
+"human": true,
+"born": "+1859-08-20T00:00:00Z",
+"image": "Mazeh.jpg",
+"licence": "Public domain"
+}
+]
+},
+{
+"he_name": "מחנה יוסף",
+"name": "Mahane Yosef",
+"candidates": [
+{
+"id": "Q6636599",
+"label": null,
+"desc": null,
+"human": false,
+"born": null,
+"image": null
+}
+]
+},
+{
+"he_name": "מַטמֶן־כהן, יהודה ליב, ד\"ר",
+"name": "Dr. Yehuda Leib Matmon-Cohen",
+"candidates": [
+{
+"id": "Q12407833",
+"label": "Yehuda Leib Matmon-Cohen",
+"desc": null,
+"human": true,
+"born": "+1869-05-24T00:00:00Z",
+"image": "Yehuda Leib Matmon Cohen.jpg",
+"licence": "Public domain"
+}
+]
+},
+{
+"he_name": "מיזאן, שאול, ד\"ר",
+"name": "Dr. Shaul Mizan",
+"candidates": []
+},
+{
+"he_name": "מייזל, זלמן",
+"name": "Zalman Maisel",
+"candidates": [
+{
+"id": "Q55650739",
+"label": null,
+"desc": null,
+"human": true,
+"born": "+1873-01-01T00:00:00Z",
+"image": null
+}
+]
+},
+{
+"he_name": "מִכְלַל יופי",
+"name": "Michlal Yofi",
+"candidates": [
+{
+"id": "Q141754891",
+"label": null,
+"desc": "Literary work in manuscript 990000829710205171",
+"human": false,
+"born": null,
+"image": null
+},
+{
+"id": "Q141747152",
+"label": "The National Library of Russia. St. Petersburg, Russia. Ms. EVR I 442",
+"desc": "Hebrew manuscript, 1632, The National Library of Russia, St. Petersburg, Ms. EVR I 442",
+"human": false,
+"born": null,
+"image": null
+}
+]
+},
+{
+"he_name": "מלאכי הנביא",
+"name": "Malachi the Prophet",
+"candidates": []
+},
+{
+"he_name": "מלקוש",
+"name": "Malkosh",
+"candidates": [
+{
+"id": "Q4278026",
+"label": "Malkosh",
+"desc": null,
+"human": false,
+"born": null,
+"image": null
+},
+{
+"id": "Q72953224",
+"label": "Malkosh Branch Post Office",
+"desc": null,
+"human": false,
+"born": null,
+"image": null
+}
+]
+},
+{
+"he_name": "מנדלקרן, שלמה, ד\"ר",
+"name": "Dr. Solomon Mandelkern",
+"candidates": [
+{
+"id": "Q2903095",
+"label": "Salomon Mandelkern",
+"desc": "rabbi and writer (1846-1902)",
+"human": true,
+"born": "+1846-01-01T00:00:00Z",
+"image": "שלמה מנדלקרן (retouched).jpg",
+"licence": "Public domain"
+}
+]
+},
+{
+"he_name": "מנדלשטם, עמנואל, ד\"ר",
+"name": "Dr. Max Mandelstam",
+"candidates": [
+{
+"id": "Q1912439",
+"label": "Max E. Mandelstamm",
+"desc": "Russian ophthalmologist (1839–1912)",
+"human": true,
+"born": "+1839-05-16T00:00:00Z",
+"image": "Max Mandelstamm.jpg",
+"licence": "Public domain"
+}
+]
+},
+{
+"he_name": "מנחם בן סרוק",
+"name": "Menahem ben Saruk",
+"candidates": [
+{
+"id": "Q1370661",
+"label": "Menahem ben Saruq",
+"desc": "Spanish-Jewish philologist",
+"human": true,
+"born": "+0920-01-01T00:00:00Z",
+"image": null
+}
+]
+},
+{
+"he_name": "מניה וישראל",
+"name": "Manya and Israel Shochat",
+"candidates": []
+},
+{
+"he_name": "מסילה א'",
+"name": "HaMesila Alef",
+"candidates": []
+},
+{
+"he_name": "מסילת העולים",
+"name": "Mesilat HaOlim",
+"candidates": []
+},
+{
+"he_name": "מסילת וולפסון",
+"name": "Mesilat Wolffsohn",
+"candidates": []
+},
+{
+"he_name": "מעבר יבוק",
+"name": "Ma'avar Yabok",
+"candidates": [
+{
+"id": "Q7064982",
+"label": null,
+"desc": null,
+"human": false,
+"born": null,
+"image": null
+}
+]
+},
+{
+"he_name": "מעפילי אגוז",
+"name": "Ma'apilei Egoz",
+"candidates": []
+},
+{
+"he_name": "מעפילי סלואדור",
+"name": "Ma'apilei Salvador",
+"candidates": []
+},
+{
+"he_name": "מפרץ שלמה",
+"name": "Mifratz Shlomo",
+"candidates": [
+{
+"id": "Q6578162",
+"label": null,
+"desc": null,
+"human": false,
+"born": null,
+"image": null
+}
+]
+},
+{
+"he_name": "מצודת בֵּיתָר",
+"name": "Betar Fortress",
+"candidates": []
+},
+{
+"he_name": "מקור חיים",
+"name": "Makor Chaim",
+"candidates": [
+{
+"id": "Q115759214",
+"label": "Fons Vitae",
+"desc": "Neo-Platonic philosophical dialogue between master and disciple on the nature of Creation",
+"human": false,
+"born": null,
+"image": null
+},
+{
+"id": "Q2904338",
+"label": "Mekor Chaim",
+"desc": "neighborhood in southwest Jerusalem",
+"human": false,
+"born": null,
+"image": null
+},
+{
+"id": "Q136679715",
+"label": null,
+"desc": "nonprofit from Israel",
+"human": false,
+"born": null,
+"image": null
+}
+]
+},
+{
+"he_name": "מקראי קֹדש",
+"name": "Mikraei Kodesh",
+"candidates": []
+},
+{
+"he_name": "מרגוע",
+"name": "Margoa",
+"candidates": [
+{
+"id": "Q13094944",
+"label": "Margoanyar",
+"desc": "village in Lamongan Regency, East Java, Indonesia",
+"human": false,
+"born": null,
+"image": null
+},
+{
+"id": "Q12497005",
+"label": "Margoagung",
+"desc": "village in Sleman Regency, Yogyakarta, Indonesia",
+"human": false,
+"born": null,
+"image": null
+},
+{
+"id": "Q13542195",
+"label": "Margoagung",
+"desc": "village in Bojonegoro Regency, East Java, Indonesia",
+"human": false,
+"born": null,
+"image": null
+},
+{
+"id": "Q111856154",
+"label": "Margoa Hotel Netanya",
+"desc": "hotel in Netanya, Israel",
+"human": false,
+"born": null,
+"image": null
+},
+{
+"id": "Q122788469",
+"label": "Margoal",
+"desc": "ship built in 1978",
+"human": false,
+"born": null,
+"image": null
+}
+]
+},
+{
+"he_name": "מרדור, מוניה־מאיר",
+"name": "Munya Mardor",
+"candidates": []
+},
+{
+"he_name": "מרזוק ועזר",
+"name": "Marzuk and Azar",
+"candidates": []
+},
+{
+"he_name": "מרטון, ארנו יחזקאל",
+"name": "Ernst Marton",
+"candidates": [
+{
+"id": "Q1166103",
+"label": "Ernő Marton",
+"desc": "Hungarian-Israeli journalist (1896–1960)",
+"human": true,
+"born": "+1896-05-17T00:00:00Z",
+"image": null
+}
+]
+},
+{
+"he_name": "מרים – כן, הורדוס – לא",
+"name": "Mariamne – Yes, Herod – No",
+"candidates": []
+},
+{
+"he_name": "מרכולת",
+"name": "Markolet",
+"candidates": [
+{
+"id": "Q95622569",
+"label": "Markoleta",
+"desc": "river in the Basque Country",
+"human": false,
+"born": null,
+"image": null
+}
+]
+},
+{
+"he_name": "מרמורק, אלכסנדר, ד\"ר",
+"name": "Dr. Alexander Marmorek",
+"candidates": [
+{
+"id": "Q1761225",
+"label": "Alexander Marmorek",
+"desc": "Jewish bacteriologist and Zionist leader (1865–1923)",
+"human": true,
+"born": "+1865-02-19T00:00:00Z",
+"image": "Alexander Marmorek.jpg",
+"licence": "CC BY 3.0"
+}
+]
+},
+{
+"he_name": "מרק, אברהם יעקב, ד\"ר",
+"name": "Dr. Abraham Jacob Mark",
+"candidates": []
+},
+{
+"he_name": "משעול סלע",
+"name": "Efraim and Leah Sela",
+"candidates": []
+},
+{
+"he_name": "נ\"א",
+"name": "Nun Alef",
+"candidates": []
+},
+{
+"he_name": "נאסר, ג'ורג'",
+"name": "George Nassar",
+"candidates": [
+{
+"id": "Q92303447",
+"label": "George Nassar",
+"desc": "researcher (ORCID 0000-0002-6582-5519)",
+"human": true,
+"born": null,
+"image": null
+},
+{
+"id": "Q5542797",
+"label": "George Nassar",
+"desc": "American murderer",
+"human": true,
+"born": "+1932-01-01T00:00:00Z",
+"image": null
+},
+{
+"id": "Q123756747",
+"label": "George Nassar, 86, Killer Who Heard Confession in Strangler Case, Is Dead",
+"desc": "The New York Times article (March 28, 2023)",
+"human": false,
+"born": null,
+"image": null
+}
+]
+},
+{
+"he_name": "נג'ארה, ישראל",
+"name": "Israel Najara",
+"candidates": [
+{
+"id": "Q465942",
+"label": "Israel ben Moses Najara",
+"desc": "Ottoman rabbi",
+"human": true,
+"born": "+1555-01-01T00:00:00Z",
+"image": null
+}
+]
+},
+{
+"he_name": "נ\"ז",
+"name": "Nun Zayin",
+"candidates": []
+},
+{
+"he_name": "נ\"ח",
+"name": "Nun Chet",
+"candidates": []
+},
+{
+"he_name": "ניסן, ד\"ר",
+"name": "Dr. Nissan Cohen",
+"candidates": [
+{
+"id": "Q6744720",
+"label": null,
+"desc": "Israeli lawyer (1883–1949)",
+"human": true,
+"born": "+1883-00-00T00:00:00Z",
+"image": null
+},
+{
+"id": "Q23772379",
+"label": "Nissan Cohen",
+"desc": "association football player",
+"human": true,
+"born": "+1963-05-08T00:00:00Z",
+"image": null
+},
+{
+"id": "Q16130983",
+"label": "Nissan Cohen-Melamed",
+"desc": "Israeli cantor and ethnomusicologist (1906-1983)",
+"human": true,
+"born": "+1906-03-23T00:00:00Z",
+"image": null
+},
+{
+"id": "Q77976161",
+"label": "Nisan Kohen Havron",
+"desc": "Israeli composer, music arranger, songwriter, music teacher and singing facilitator (1937-2019)",
+"human": true,
+"born": "+1937-06-15T00:00:00Z",
+"image": "Dan Hadani collection (990044415130205171).jpg",
+"licence": "CC BY 4.0"
+},
+{
+"id": "Q208192",
+"label": "Nisan",
+"desc": "1st month of the Hebrew calendar",
+"human": false,
+"born": null,
+"image": null
+},
+{
+"id": "Q115310275",
+"label": null,
+"desc": null,
+"human": false,
+"born": null,
+"image": null
+},
+{
+"id": "Q911323",
+"label": "Nissan Leaf",
+"desc": "compact electric car manufactured by Nissan",
+"human": false,
+"born": null,
+"image": "Nissan Leaf (ZE2) Auto Zuerich 2026 IMG 8724.jpg"
+}
+]
+},
+{
+"he_name": "ניסֶנבּוֹים, יצחק",
+"name": "Yitzhak Nissenboym",
+"candidates": [
+{
+"id": "Q12408268",
+"label": "Yitshak Nisenboim",
+"desc": "maggid (Jewish preacher)",
+"human": true,
+"born": "+1868-01-01T00:00:00Z",
+"image": null
+}
+]
+},
+{
+"he_name": "נמירובר, יעקב יצחק, ד\"ר",
+"name": "Dr. Jacob Isaac Nemirover",
+"candidates": []
+},
+{
+"he_name": "נ\"ס",
+"name": "Nun Samech",
+"candidates": []
+},
+{
+"he_name": "נס לגויים",
+"name": "Nes LaGoyim",
+"candidates": []
+},
+{
+"he_name": "נתיבי אילון דרום",
+"name": "Ayalon Highway South",
+"candidates": []
+},
+{
+"he_name": "נתיבי אילון צפון",
+"name": "Ayalon Highway North",
+"candidates": []
+},
+{
+"he_name": "סאמט, שמעון",
+"name": "Shimon Samat",
+"candidates": [
+{
+"id": "Q7045637",
+"label": "Shimʻon Sameṭ",
+"desc": "journalist and writer",
+"human": true,
+"born": "+1904-03-13T00:00:00Z",
+"image": null
+}
+]
+},
+{
+"he_name": "ס\"ב",
+"name": "Samekh Bet",
+"candidates": []
+},
+{
+"he_name": "ס\"ה",
+"name": "Samech Hei",
+"candidates": []
+},
+{
+"he_name": "סומו, יהודה",
+"name": "Yehuda Somo",
+"candidates": [
+{
+"id": "Q1090954",
+"label": "Leone de' Sommi",
+"desc": "Italian writer",
+"human": true,
+"born": "+1525-01-01T00:00:00Z",
+"image": null
+}
+]
+},
+{
+"he_name": "סוסליק, אריה",
+"name": "Arieh Suslik",
+"candidates": []
+},
+{
+"he_name": "סטארה, אלברט",
+"name": "Albert Stara",
+"candidates": [
+{
+"id": "Q94934290",
+"label": "Hugo Stára",
+"desc": null,
+"human": true,
+"born": "+1891-12-28T00:00:00Z",
+"image": null
+}
+]
+},
+{
+"he_name": "סלואדור, יוסף, ד\"ר",
+"name": "Dr. Joseph Salvador",
+"candidates": [
+{
+"id": "Q1707946",
+"label": "Joseph Salvador",
+"desc": "French scholar (1796–1873)",
+"human": true,
+"born": "+1796-01-05T00:00:00Z",
+"image": null
+},
+{
+"id": "Q110849142",
+"label": "Joseph Salvador",
+"desc": null,
+"human": true,
+"born": null,
+"image": null
+},
+{
+"id": "Q6286804",
+"label": "Joseph Salvador",
+"desc": "British businessman",
+"human": true,
+"born": "+1716-01-21T00:00:00Z",
+"image": null
+},
+{
+"id": "Q108104155",
+"label": "Joseph Salvador Moriencourt",
+"desc": "British Royal Navy officer, commander in 1827",
+"human": true,
+"born": null,
+"image": null
+},
+{
+"id": "Q5807442",
+"label": "Joseph Francisco",
+"desc": "American chemist",
+"human": true,
+"born": "+1955-03-26T00:00:00Z",
+"image": "Joseph Francisco at AAAS 2025.jpg",
+"licence": "CC BY-SA 4.0"
+}
+]
+},
+{
+"he_name": "סלע, יעקב, ד\"ר",
+"name": "Dr. Ya'akov Sela",
+"candidates": []
+},
+{
+"he_name": "סמבורסקי, דניאל",
+"name": "Daniel Sambursky",
+"candidates": [
+{
+"id": "Q12405863",
+"label": "Daniel Samburski",
+"desc": "Israeli composer",
+"human": true,
+"born": "+1909-06-04T00:00:00Z",
+"image": null
+}
+]
+},
+{
+"he_name": "סנה, משה, ד\"ר",
+"name": "Dr. Moshe Sneh",
+"candidates": [
+{
+"id": "Q1338975",
+"label": "Moshe Sneh",
+"desc": "Israeli politician (1909-1972)",
+"human": true,
+"born": "+1909-01-06T00:00:00Z",
+"image": "Moshe Sneh 1970.jpg",
+"licence": "Public domain"
+},
+{
+"id": "Q131758879",
+"label": "Moshe Sneh Boulevard",
+"desc": "boulevard in Ashdod",
+"human": false,
+"born": null,
+"image": null
+},
+{
+"id": "Q131758887",
+"label": "Moshe Sneh Station",
+"desc": "Ashdod Metro Bus station",
+"human": false,
+"born": null,
+"image": "שלט תחנת משה סנה – Ashdod Metro Bus.svg"
+}
+]
+},
+{
+"he_name": "סנהדראי-גולדרייך, טובה",
+"name": "Tova Sanhedrai",
+"candidates": []
+},
+{
+"he_name": "סעדיה גאון, רבי",
+"name": "Rabbi Sa'adia Gaon",
+"candidates": [
+{
+"id": "Q328748",
+"label": "Saadia Gaon",
+"desc": "rabbi, translator, Jewish philosopher and theologian (0882-0942) active during the Abbasid Caliphate in Egypt and Irak",
+"human": true,
+"born": "+0882-07-00T00:00:00Z",
+"image": null
+}
+]
+},
+{
+"he_name": "עבד אל–ג'אני",
+"name": "Abed El Ghani",
+"candidates": []
+},
+{
+"he_name": "עובדיה מברטנורה ותחילת ה–16",
+"name": "Ovadia MeBertanura",
+"candidates": []
+},
+{
+"he_name": "עולי הגרדום",
+"name": "Olei HaGardom",
+"candidates": [
+{
+"id": "Q2890904",
+"label": "Olei Hagardom",
+"desc": "Twelve members of Zionist paramilitary organizations executed by the British",
+"human": false,
+"born": null,
+"image": null
+}
+]
+},
+{
+"he_name": "עולי ציון",
+"name": "Olei Tzion",
+"candidates": []
+},
+{
+"he_name": "עזאי",
+"name": "Azai",
+"candidates": [
+{
+"id": "Q4832118",
+"label": "Azai district",
+"desc": "former district in Ōmi Province/Shiga Prefecture, Japan",
+"human": false,
+"born": null,
+"image": null
+},
+{
+"id": "Q11556972",
+"label": "Azai",
+"desc": "dissolved municipality in Higashiazai district, Shiga prefecture, Japan",
+"human": false,
+"born": null,
+"image": null
+},
+{
+"id": "Q30100362",
+"label": "Azai  Appelbaum",
+"desc": "Israeli cardiothoracic surgeon",
+"human": true,
+"born": "+1940-00-00T00:00:00Z",
+"image": null
+},
+{
+"id": "Q118926875",
+"label": "Pinḥas Elʻad-Lander",
+"desc": null,
+"human": true,
+"born": "+1905-10-09T00:00:00Z",
+"image": null
+}
+]
+},
+{
+"he_name": "עין זיתים",
+"name": "Ein Zeitim",
+"candidates": [
+{
+"id": "Q5349598",
+"label": "Ein Zeitim",
+"desc": "village near Safed established in 1891",
+"human": false,
+"born": null,
+"image": null
+},
+{
+"id": "Q26764295",
+"label": null,
+"desc": "spring in Israel",
+"human": false,
+"born": null,
+"image": null
+}
+]
+},
+{
+"he_name": "עיר שמש",
+"name": "Ir Shemesh",
+"candidates": [
+{
+"id": "Q128782028",
+"label": "Ir-shemesh",
+"desc": "city of the tribe of Dan",
+"human": false,
+"born": null,
+"image": null
+}
+]
+},
+{
+"he_name": "על פרשת דרכים",
+"name": "Al Parashat Drachim",
+"candidates": []
+},
+{
+"he_name": "עם ישראל חי",
+"name": "Am Yisrael Chai",
+"candidates": [
+{
+"id": "Q52837028",
+"label": "Am Yisrael Hai",
+"desc": "1981 Israeli film directed by Assi Dayan",
+"human": false,
+"born": null,
+"image": null
+},
+{
+"id": "Q25636295",
+"label": "Am Yisrael Chai",
+"desc": "1990 album",
+"human": false,
+"born": null,
+"image": null
+},
+{
+"id": "Q123171046",
+"label": "Am Yisrael Chai",
+"desc": "Jewish solidarity anthem",
+"human": false,
+"born": null,
+"image": null
+},
+{
+"id": "Q123859500",
+"label": "Am Yisrael Chai",
+"desc": "2023 Hebrew song performed by Eyal Golan",
+"human": false,
+"born": null,
+"image": null
+},
+{
+"id": "Q126810657",
+"label": "Am Yisrael Chai",
+"desc": "Eyal Golan's album",
+"human": false,
+"born": null,
+"image": null
+},
+{
+"id": "Q76629696",
+"label": "The Eternal People or Israe Lives On or The Flight (Aries)",
+"desc": "painting by Mane-Katz",
+"human": false,
+"born": null,
+"image": null
+}
+]
+},
+{
+"he_name": "ֶעמדן, יעקב",
+"name": "Jacob Emden",
+"candidates": [
+{
+"id": "Q473756",
+"label": "Jacob Emden",
+"desc": "German rabbi and talmudist (1697–1776)",
+"human": true,
+"born": "+1697-06-04T00:00:00Z",
+"image": null
+}
+]
+},
+{
+"he_name": "עמיאל, משה אביגדור, רב",
+"name": "Rabbi Moshe Avigdor Amiel",
+"candidates": [
+{
+"id": "Q7310117",
+"label": "Moshe Avigdor Amiel",
+"desc": "Russian rabbi (1882–1945)",
+"human": true,
+"born": "+1882-04-01T00:00:00Z",
+"image": "PikiWiki Israel 27892 The Religious Kibbutz Movement.jpg",
+"licence": "Public domain"
+}
+]
+},
+{
+"he_name": "עמירן–פוגצ'וב, עמנואל",
+"name": "Immanuel Ammiran Pugatchov",
+"candidates": []
+},
+{
+"he_name": "עמישב",
+"name": "Amishav",
+"candidates": [
+{
+"id": "Q90303849",
+"label": "Amishav Y Bresler",
+"desc": "researcher",
+"human": true,
+"born": null,
+"image": null
+},
+{
+"id": "Q141462226",
+"label": "Amishav Melet",
+"desc": "Israeli settler",
+"human": true,
+"born": null,
+"image": null
+}
+]
+},
+{
+"he_name": "עמנואל הרומי",
+"name": "Immanuel of Rome",
+"candidates": [
+{
+"id": "Q953988",
+"label": "Immanuel the Roman",
+"desc": "Jewish scholar and poet",
+"human": true,
+"born": "+1260-00-00T00:00:00Z",
+"image": null
+}
+]
+},
+{
+"he_name": "עמק ברכה",
+"name": "Valley of Beracah",
+"candidates": [
+{
+"id": "Q4890964",
+"label": "Beracah",
+"desc": "Valley in Gush Etzion",
+"human": false,
+"born": null,
+"image": null
+}
+]
+},
+{
+"he_name": "עמרם גאון",
+"name": "Amram Gaon",
+"candidates": [
+{
+"id": "Q477541",
+"label": "Amram Gaon",
+"desc": "rabbi",
+"human": true,
+"born": "+0810-00-00T00:00:00Z",
+"image": null
+}
+]
+},
+{
+"he_name": "עקיבא אריה",
+"name": "Akiva Arieh Weiss",
+"candidates": [
+{
+"id": "Q12410432",
+"label": "Akiva Aryeh Weiss",
+"desc": "אתי הקונפטי (1868–1947)",
+"human": true,
+"born": "+1868-12-11T00:00:00Z",
+"image": null
+}
+]
+},
+{
+"he_name": "ערבי נחל",
+"name": "Arvei Nachal",
+"candidates": [
+{
+"id": "Q65249737",
+"label": null,
+"desc": null,
+"human": false,
+"born": null,
+"image": null
+}
+]
+},
+{
+"he_name": "פאת השולחן",
+"name": "Peat HaShulchan",
+"candidates": [
+{
+"id": "Q6674548",
+"label": null,
+"desc": null,
+"human": false,
+"born": null,
+"image": null
+}
+]
+},
+{
+"he_name": "פ\"ד",
+"name": "Pe Dalet",
+"candidates": [
+{
+"id": "Q96573486",
+"label": "PADI",
+"desc": null,
+"human": false,
+"born": null,
+"image": null
+}
+]
+},
+{
+"he_name": "פוזננסקי, שמואל אברהם, ד\"ר",
+"name": "Dr. Samuel Poznanski",
+"candidates": [
+{
+"id": "Q2355571",
+"label": "Samuel Abraham Poznański",
+"desc": "Polish rabbi (1864-1921)",
+"human": true,
+"born": "+1864-10-06T00:00:00Z",
+"image": "Samuel Abraham Poznański or Shemuel Avraham Poznanski.png",
+"licence": "Public domain"
+}
+]
+},
+{
+"he_name": "פוחובסקי, יהודה לייב, ד\"ר",
+"name": "Dr. Yehuda Leib Pouchovsky",
+"candidates": []
+},
+{
+"he_name": "פומבדיתא",
+"name": "Pumbedita",
+"candidates": [
+{
+"id": "Q2067193",
+"label": "Pumbedita",
+"desc": "ancient city in modern-day Iraq",
+"human": false,
+"born": null,
+"image": null
+},
+{
+"id": "Q14326107",
+"label": "Pumbedita Academy",
+"desc": "1st-millenium CE yeshiva in Iraq",
+"human": false,
+"born": null,
+"image": null
+}
+]
+},
+{
+"he_name": "פומרוק, יוסף, ד\"ר",
+"name": "Dr. Yosef Pomrock",
+"candidates": []
+},
+{
+"he_name": "פחד יצחק",
+"name": "Pachad Yitzhak",
+"candidates": [
+{
+"id": "Q12410542",
+"label": "Isaac's Fear",
+"desc": null,
+"human": false,
+"born": null,
+"image": null
+},
+{
+"id": "Q93289989",
+"label": null,
+"desc": null,
+"human": false,
+"born": null,
+"image": null
+}
+]
+},
+{
+"he_name": "פטאי, יוסף",
+"name": "Yosef Patai",
+"candidates": [
+{
+"id": "Q20435826",
+"label": "József Patai",
+"desc": "Israeli poet",
+"human": true,
+"born": "+1882-01-05T00:00:00Z",
+"image": null
+}
+]
+},
+{
+"he_name": "פילדרמן, וילהלם, ד\"ר",
+"name": "Dr. Wilhelm Filderman",
+"candidates": [
+{
+"id": "Q404358",
+"label": "Wilhelm Filderman",
+"desc": "Romanian politician (1882-1963)",
+"human": true,
+"born": "+1882-11-14T00:00:00Z",
+"image": null
+}
+]
+},
+{
+"he_name": "פ ֶינס, יחיאל מיכל",
+"name": "Yehiel Michel Pines",
+"candidates": []
+},
+{
+"he_name": "פינסקר, יהודה לייב, ד\"ר",
+"name": "Dr. Leon Pinsker",
+"candidates": [
+{
+"id": "Q962710",
+"label": "Leon Pinsker",
+"desc": "physician, Zionist pioneer and activist (1821-1891)",
+"human": true,
+"born": "+1821-12-13T00:00:00Z",
+"image": "Pinsker.jpg",
+"licence": "Public domain"
+}
+]
+},
+{
+"he_name": "פישמן־מימון, יהודה לייב הכהן",
+"name": "Yehuda Leib Fishman-Maimon",
+"candidates": []
+},
+{
+"he_name": "פלד, רות, ד\"ר",
+"name": "Dr. Ruth Peled",
+"candidates": [
+{
+"id": "Q112375951",
+"label": "Ruth Peled",
+"desc": null,
+"human": true,
+"born": "+1945-00-00T00:00:00Z",
+"image": null
+}
+]
+},
+{
+"he_name": "ְּפלּו ֶמר, הרברט צ'רלס",
+"name": "Lord Plumer",
+"candidates": [
+{
+"id": "Q218123",
+"label": "Plumeria",
+"desc": "genus of plant in the family Apocynaceae",
+"human": false,
+"born": null,
+"image": "Frangipani flowers.jpg",
+"licence": "CC BY-SA 3.0"
+},
+{
+"id": "Q1097328",
+"label": "Plumeria rubra",
+"desc": "species of plant",
+"human": false,
+"born": null,
+"image": "Plumeria-wiki-Zachi-Evenor-001a.jpg"
+},
+{
+"id": "Q956237",
+"label": "Plumeria obtusa",
+"desc": "species of plant",
+"human": false,
+"born": null,
+"image": "Leaves I IMG 8331.jpg"
+}
+]
+},
+{
+"he_name": "פלטיאל הנגיד",
+"name": "Paltiel HaNagid",
+"candidates": [
+{
+"id": "Q6626519",
+"label": "Paltiel",
+"desc": "Vizier of Al-Mu'izz li-Din Allah",
+"human": true,
+"born": null,
+"image": null
+}
+]
+},
+{
+"he_name": "פליטי הַ ְּסָפר",
+"name": "Pleitei HaSfar",
+"candidates": []
+},
+{
+"he_name": "ַפַלLיTה, שם טוב",
+"name": "Shem Tov Falaquera",
+"candidates": [
+{
+"id": "Q1383938",
+"label": "Shem-Tov ibn Falaquera",
+"desc": "Spanish philosopher",
+"human": true,
+"born": "+1225-01-01T00:00:00Z",
+"image": null
+}
+]
+},
+{
+"he_name": "פסטר, לואי, ד\"ר",
+"name": "Dr. Louis Pasteur",
+"candidates": [
+{
+"id": "Q529",
+"label": "Louis Pasteur",
+"desc": "French chemist and microbiologist (1822–1895)",
+"human": true,
+"born": "+1822-12-27T00:00:00Z",
+"image": "Louis Pasteur (1822 - 1895), microbiologist and chemist Wellcome V0026980.jpg",
+"licence": "Public domain"
+},
+{
+"id": "Q130486558",
+"label": "Louis Pasteur",
+"desc": null,
+"human": true,
+"born": "+1904-12-26T00:00:00Z",
+"image": null
+},
+{
+"id": "Q104975662",
+"label": "Louis Pasteur",
+"desc": "object from Hunterian Art Gallery, Glasgow",
+"human": false,
+"born": null,
+"image": null
+},
+{
+"id": "Q3551497",
+"label": "Louis Pasteur University",
+"desc": "university in France",
+"human": false,
+"born": null,
+"image": null
+},
+{
+"id": "Q87346750",
+"label": "Louis Pasteur",
+"desc": "episode of In Our Time",
+"human": false,
+"born": null,
+"image": null
+}
+]
+},
+{
+"he_name": "פעמוני, יוסף, ד\"ר",
+"name": "Dr. Yosef Pa'amoni",
+"candidates": [
+{
+"id": "Q6970919",
+"label": "Yosef Pa'amoni",
+"desc": null,
+"human": true,
+"born": "+1902-07-20T00:00:00Z",
+"image": "יוסף פעמוני.jpg",
+"licence": "Public domain"
+}
+]
+},
+{
+"he_name": "פרויד, זיגמונד, ד\"ר",
+"name": "Dr. Sigmund Freud",
+"candidates": [
+{
+"id": "Q9215",
+"label": "Sigmund Freud",
+"desc": "Austrian psychiatrist and founder of psychoanalysis (1856–1939)",
+"human": true,
+"born": "+1856-05-06T00:00:00Z",
+"image": "Sigmund Freud, by Max Halberstadt (cropped).jpg",
+"licence": "Public domain"
+},
+{
+"id": "Q65511378",
+"label": "Sigmund Freud",
+"desc": "print in the National Gallery of Art (NGA 48306)",
+"human": false,
+"born": null,
+"image": null
+},
+{
+"id": "Q694810",
+"label": "Sigmund Freud Museum",
+"desc": "museum in Vienna",
+"human": false,
+"born": null,
+"image": "Wien - Sigmund Freud Museum (d).JPG"
+},
+{
+"id": "Q467143",
+"label": "Sigmund Freud Prize",
+"desc": "German literary award",
+"human": false,
+"born": null,
+"image": null
+},
+{
+"id": "Q2284963",
+"label": "Sigmund Freudenberger",
+"desc": "Swiss artist (1745-1801)",
+"human": true,
+"born": "+1745-06-16T00:00:00Z",
+"image": "Dinkel, Freudenberger.jpg"
+}
+]
+},
+{
+"he_name": "פרחי אביב",
+"name": "Pirchei Aviv",
+"candidates": []
+},
+{
+"he_name": "פרי עץ חיים",
+"name": "Pri Etz Chaim",
+"candidates": [
+{
+"id": "Q97212753",
+"label": null,
+"desc": null,
+"human": false,
+"born": null,
+"image": null
+},
+{
+"id": "Q141992069",
+"label": null,
+"desc": "Work preserved in a Hebrew manuscript with author recorded in the source catalogue, attested in NLI record 990000464110205171",
+"human": false,
+"born": null,
+"image": null
+},
+{
+"id": "Q141175738",
+"label": "The National Library of Israel. Jerusalem, Israel. Ms. Heb. 6720=4",
+"desc": "Hebrew manuscript, 1651, Ashkenazi script, The National Library of Israel, Jerusalem, Ms. Heb. 6720=4",
+"human": false,
+"born": null,
+"image": null
+},
+{
+"id": "Q141175501",
+"label": null,
+"desc": "Work preserved in a Hebrew manuscript, attested in NLI record 990000464110205171",
+"human": false,
+"born": null,
+"image": null
+}
+]
+},
+{
+"he_name": "פרלוק, משה",
+"name": "Moshe Perluk",
+"candidates": []
+},
+{
+"he_name": "פתחיה מרגנשבורג",
+"name": "Petachiah of Regensburg",
+"candidates": [
+{
+"id": "Q679640",
+"label": "Petachiah of Ratisbon",
+"desc": "Czech rabbi",
+"human": true,
+"born": "+1200-01-01T00:00:00Z",
+"image": null
+}
+]
+},
+{
+"he_name": "צהלון הרופא",
+"name": "Tzahalon the Physician",
+"candidates": []
+},
+{
+"he_name": "צובירי, יוסף, הרב",
+"name": "Rabbi Yosef Tzuberi",
+"candidates": []
+},
+{
+"he_name": "צונץ, ליפמן יום טוב, ד\"ר",
+"name": "Dr. Leopold Zunz",
+"candidates": [
+{
+"id": "Q76998",
+"label": "Leopold Zunz",
+"desc": "German Reform Rabbi (1794-1886)",
+"human": true,
+"born": "+1794-08-10T00:00:00Z",
+"image": "Moritz Daniel Oppenheim Portrait Leopold Zunz.jpeg",
+"licence": "Public domain"
+}
+]
+},
+{
+"he_name": "צוקרמן, \"אנטק\" יצחק",
+"name": "Yitzhak \"Antek\" Zuckerman",
+"candidates": []
+},
+{
+"he_name": "צורישדי",
+"name": "Tzurishaddai",
+"candidates": [
+{
+"id": "Q123121015",
+"label": "Zurishaddai",
+"desc": "male human biblical figure in Numbers 1:6 & 2:12, father of Shelumiel",
+"human": false,
+"born": null,
+"image": null
+}
+]
+},
+{
+"he_name": "ציהתל\"י",
+"name": "Tzihatli",
+"candidates": []
+},
+{
+"he_name": "צירלסון, יהודה לייב, הרב",
+"name": "Rabbi Yehuda Leib Tzirelson",
+"candidates": []
+},
+{
+"he_name": "צלילי חנינא",
+"name": "Tzlilei Chanina",
+"candidates": []
+},
+{
+"he_name": "צ'לנוב, יחיאל, ד\"ר",
+"name": "Dr. Yehiel Tschlenow",
+"candidates": [
+{
+"id": "Q1280330",
+"label": "Yechiel Tschlenow",
+"desc": "Russian physician and Zionist leader",
+"human": true,
+"born": "+1864-01-01T00:00:00Z",
+"image": "Yehiel Chlenov.jpg",
+"licence": "Public domain"
+}
+]
+},
+{
+"he_name": "קדושי השואה",
+"name": "Kedoshei HaShoah",
+"candidates": []
+},
+{
+"he_name": "קדמוני, אסא",
+"name": "Asa Kadmoni",
+"candidates": [
+{
+"id": "Q12404122",
+"label": "Asa Ḳadmoni",
+"desc": "Israeli military personnel (1942-1999)",
+"human": true,
+"born": "+1942-03-28T00:00:00Z",
+"image": null
+}
+]
+},
+{
+"he_name": "קדמיאל",
+"name": "Kadmiel",
+"candidates": [
+{
+"id": "Q131763833",
+"label": "Kadmiël",
+"desc": null,
+"human": true,
+"born": null,
+"image": null
+},
+{
+"id": "Q6345611",
+"label": "Kadmiel",
+"desc": "Character from Nehemiah",
+"human": true,
+"born": null,
+"image": null
+},
+{
+"id": "Q57303369",
+"label": "Kadmiel Maseyk",
+"desc": "researcher",
+"human": true,
+"born": null,
+"image": null
+},
+{
+"id": "Q64832421",
+"label": "Kadmiel Pacifico da Costa",
+"desc": "politician from Brazil",
+"human": true,
+"born": "+1967-10-29T00:00:00Z",
+"image": null
+},
+{
+"id": "Q136617475",
+"label": "Kadmiel Springer",
+"desc": "Israeli basketball player (born 1973)",
+"human": true,
+"born": "+1973-01-16T00:00:00Z",
+"image": null
+}
+]
+},
+{
+"he_name": "קהילות זגלמביה",
+"name": "Kehilat Zaglembie",
+"candidates": []
+},
+{
+"he_name": "קהילת אודסה",
+"name": "Kehilat Odessa",
+"candidates": []
+},
+{
+"he_name": "קהילת אוסטרליה",
+"name": "Kehilat Australia",
+"candidates": [
+{
+"id": "Q28931907",
+"label": "parish of Australia",
+"desc": "lands administrative division existing in some Australian states",
+"human": false,
+"born": null,
+"image": null
+}
+]
+},
+{
+"he_name": "קהילת בודפסט",
+"name": "Kehilat Budapest",
+"candidates": []
+},
+{
+"he_name": "קהילת ביאליסטוק",
+"name": "Kehilat Bialystok",
+"candidates": []
+},
+{
+"he_name": "קהילת ברזיל",
+"name": "Kehilat Brazil",
+"candidates": []
+},
+{
+"he_name": "קהילת בריסק",
+"name": "Kehilat Brisk",
+"candidates": []
+},
+{
+"he_name": "קהילת ונציה",
+"name": "Kehilat Venezia",
+"candidates": [
+{
+"id": "Q9132030",
+"label": null,
+"desc": null,
+"human": false,
+"born": null,
+"image": null
+}
+]
+},
+{
+"he_name": "קהילת וארשה",
+"name": "Kehilat Warsaw",
+"candidates": []
+},
+{
+"he_name": "קהילת ז'יטומיר",
+"name": "Kehilat Zhitomir",
+"candidates": []
+},
+{
+"he_name": "קהילת טשרנוביץ",
+"name": "Kehilat Czernowitz",
+"candidates": []
+},
+{
+"he_name": "קהילת יאסי",
+"name": "Kehilat Iasi",
+"candidates": []
+},
+{
+"he_name": "קהילת לבוב",
+"name": "Kehilat Lvov",
+"candidates": []
+},
+{
+"he_name": "קהילת לודז'",
+"name": "Kehilat Lodz",
+"candidates": []
+},
+{
+"he_name": "קהילת מקסיקו",
+"name": "Kehilat Mexico",
+"candidates": []
+},
+{
+"he_name": "קהילת ניו יורק",
+"name": "Kehilat New York",
+"candidates": []
+},
+{
+"he_name": "קהילת סופיה",
+"name": "Kehilat Sofia",
+"candidates": []
+},
+{
+"he_name": "קהילת סלוניקי",
+"name": "Kehilat Saloniki",
+"candidates": []
+},
+{
+"he_name": "קהילת עדן",
+"name": "Kehilat Aden",
+"candidates": []
+},
+{
+"he_name": "קהילת פדובה",
+"name": "Kehilat Padova",
+"candidates": []
+},
+{
+"he_name": "קהילת פוזנא",
+"name": "Kehilat Poznan",
+"candidates": []
+},
+{
+"he_name": "קהילת קובנה",
+"name": "Kehilat Kovno",
+"candidates": []
+},
+{
+"he_name": "קהילת קייב",
+"name": "Kehilat Kiev",
+"candidates": []
+},
+{
+"he_name": "קהילת קישינוב",
+"name": "Kehilat Kishinev",
+"candidates": []
+},
+{
+"he_name": "קהילת קליבלנד",
+"name": "Kehilat Cleveland",
+"candidates": []
+},
+{
+"he_name": "קהילת קנדה",
+"name": "Kehilat Canada",
+"candidates": []
+},
+{
+"he_name": "קהילת קראקוב",
+"name": "Kehilat Krakow",
+"candidates": []
+},
+{
+"he_name": "קהילת ריגא",
+"name": "Kehilat Riga",
+"candidates": []
+},
+{
+"he_name": "קויפמן, יחזקאל, פרופסור",
+"name": "Prof. Yehezkel Kaufmann",
+"candidates": [
+{
+"id": "Q8051240",
+"label": "Yehezkel Kaufmann",
+"desc": "Israeli academic (1889-1963)",
+"human": true,
+"born": "+1889-12-17T00:00:00Z",
+"image": "יחזקאל קויפמן.jpg",
+"licence": "Public domain"
+}
+]
+},
+{
+"he_name": "קוסובסקי, חיים יהושע",
+"name": "Chaim Yehoshua Kosowski",
+"candidates": []
+},
+{
+"he_name": "קורדובירו, משה",
+"name": "Moses Cordovero",
+"candidates": [
+{
+"id": "Q6915747",
+"label": "Moses Cordovero",
+"desc": "Italian physician",
+"human": true,
+"born": null,
+"image": null
+},
+{
+"id": "Q733598",
+"label": "Moses ben Jacob Cordovero",
+"desc": "Rabbi and Kabbalist figure in Ottoman Syria",
+"human": true,
+"born": "+1522-01-01T00:00:00Z",
+"image": null
+}
+]
+},
+{
+"he_name": "קורין, עזרא, ד\"ר",
+"name": "Dr. Ezra Korin",
+"candidates": [
+{
+"id": "Q6821002",
+"label": null,
+"desc": "Israeli activist",
+"human": true,
+"born": "+1908-01-01T00:00:00Z",
+"image": null
+}
+]
+},
+{
+"he_name": "קורקידי, נסים, הרב",
+"name": "Rabbi Nissim Korkidi",
+"candidates": []
+},
+{
+"he_name": "קיסרי, אורי",
+"name": "Ouri Kessary",
+"candidates": [
+{
+"id": "Q7037042",
+"label": "Ouri Kessary",
+"desc": "(1901-1979)",
+"human": true,
+"born": "+1901-01-19T00:00:00Z",
+"image": null
+}
+]
+},
+{
+"he_name": "קיציס, יוסף",
+"name": "Yosef Kitzis",
+"candidates": []
+},
+{
+"he_name": "קלוזנר, יוסף גדליה, ד\"ר",
+"name": "Dr. Joseph Klausner",
+"candidates": [
+{
+"id": "Q964668",
+"label": "Joseph Klausner",
+"desc": "Jewish historian (1874–1958)",
+"human": true,
+"born": "+1874-08-14T00:00:00Z",
+"image": "Joseph Klausner.jpg",
+"licence": "Public domain"
+}
+]
+},
+{
+"he_name": "קלונימוס בן קלונימוס הנשיא",
+"name": "Klonimus ben Klonimus",
+"candidates": []
+},
+{
+"he_name": "קליי, אברהם",
+"name": "Alfred Klee",
+"candidates": [
+{
+"id": "Q1772951",
+"label": "Alfred Klee",
+"desc": "German lawyer (1875–1943)",
+"human": true,
+"born": "+1875-01-25T00:00:00Z",
+"image": null
+},
+{
+"id": "Q110556276",
+"label": "Alfred Kleefeldt",
+"desc": "German long-distance runner",
+"human": true,
+"born": "+1933-01-30T00:00:00Z",
+"image": null
+},
+{
+"id": "Q20979922",
+"label": "Alfred Kleeberg",
+"desc": null,
+"human": true,
+"born": "+1887-07-26T00:00:00Z",
+"image": null
+},
+{
+"id": "Q136219000",
+"label": null,
+"desc": null,
+"human": true,
+"born": "+1837-05-14T00:00:00Z",
+"image": null
+},
+{
+"id": "Q137020247",
+"label": null,
+"desc": null,
+"human": true,
+"born": null,
+"image": null
+},
+{
+"id": "Q62421",
+"label": "Abraham Klein",
+"desc": "Romanian-born Israeli international football referee",
+"human": true,
+"born": "+1934-03-29T00:00:00Z",
+"image": null
+},
+{
+"id": "Q102199645",
+"label": "Avraham Klein",
+"desc": "Ph.D. Hebrew University 1966",
+"human": true,
+"born": null,
+"image": null
+}
+]
+},
+{
+"he_name": "קלישר, צבי",
+"name": "Zvi Kalischer",
+"candidates": []
+},
+{
+"he_name": "קמואל",
+"name": "Kmuel",
+"candidates": [
+{
+"id": "Q11944206",
+"label": "Kemuel",
+"desc": "human biblical figure (Genesis 22)",
+"human": false,
+"born": null,
+"image": null
+},
+{
+"id": "Q6569773",
+"label": null,
+"desc": null,
+"human": true,
+"born": "+1884-00-00T00:00:00Z",
+"image": null
+},
+{
+"id": "Q124763187",
+"label": "Kemuel",
+"desc": "ruler of the tribe of Ephraim",
+"human": false,
+"born": null,
+"image": null
+}
+]
+},
+{
+"he_name": "קנטור, יהודה ליב, ד\"ר",
+"name": "Dr. Yehuda Leib Kantor",
+"candidates": []
+},
+{
+"he_name": "קרוא, ברוך",
+"name": "Baruch Karo",
+"candidates": [
+{
+"id": "Q12404704",
+"label": "Baruch Karu",
+"desc": "Hebrew author and translator (1889–1972)",
+"human": true,
+"born": "+1889-03-29T00:00:00Z",
+"image": null
+}
+]
+},
+{
+"he_name": "קרויס, שמואל, ד\"ר",
+"name": "Dr. Samuel Krauss",
+"candidates": [
+{
+"id": "Q749349",
+"label": "Samuel Krauss",
+"desc": "Judaic scholar (1866–1948)",
+"human": true,
+"born": "+1866-02-18T00:00:00Z",
+"image": "Samuel Krauss (1912).jpg",
+"licence": "Public domain"
+}
+]
+},
+{
+"he_name": "קריגר, משה, ד\"ר",
+"name": "Dr. Moshe Krieger",
+"candidates": []
+},
+{
+"he_name": "קרליבך, עזריאל, ד\"ר",
+"name": "Dr. Azriel Carlebach",
+"candidates": [
+{
+"id": "Q25023",
+"label": "Ezriel Carlebach",
+"desc": "journalist and editorial writer (1908–1956)",
+"human": true,
+"born": "+1908-01-01T00:00:00Z",
+"image": "Azriel Carlebach 1942.JPG",
+"licence": "Public domain"
+}
+]
+},
+{
+"he_name": "קרן היסוד",
+"name": "Keren Hayesod",
+"candidates": [
+{
+"id": "Q1626788",
+"label": "Keren Hayesod",
+"desc": "official fundraising organization for Israel",
+"human": false,
+"born": null,
+"image": null
+},
+{
+"id": "Q134709231",
+"label": "Keren Hayesod",
+"desc": null,
+"human": true,
+"born": "+1920-00-00T00:00:00Z",
+"image": null
+},
+{
+"id": "Q113655994",
+"label": "Keren Hayesod Press Tour",
+"desc": "newsreel",
+"human": false,
+"born": null,
+"image": null
+},
+{
+"id": "Q135820534",
+"label": "Keren Hayesod, 60th Anniversary [Num353420]",
+"desc": "Commemorative medals › Company, institution and association medals - Milled - Israel",
+"human": false,
+"born": null,
+"image": null
+},
+{
+"id": "Q113642021",
+"label": "Keren Hayesods National Tax Monthly Gathering",
+"desc": "newsreel",
+"human": false,
+"born": null,
+"image": null
+},
+{
+"id": "Q113655357",
+"label": "Keren Hayesod Celebrates Its 30th Anniversary",
+"desc": "newsreel",
+"human": false,
+"born": null,
+"image": null
+},
+{
+"id": "Q113655726",
+"label": "Keren Hayesod Leads Journalists on Galilee Tour",
+"desc": "newsreel",
+"human": false,
+"born": null,
+"image": null
+}
+]
+},
+{
+"he_name": "קרפל, פתחיה ליפא, ד\"ר",
+"name": "Dr. Lipa Karpel",
+"candidates": []
+},
+{
+"he_name": "קרׂשקׂש, חסדאי",
+"name": "Hasdai Crescas",
+"candidates": [
+{
+"id": "Q528415",
+"label": "Hasdai Crescas",
+"desc": "Spanish Jewish philosopher and teacher (c.1340–1410/11)",
+"human": true,
+"born": "+1340-01-01T00:00:00Z",
+"image": null
+}
+]
+},
+{
+"he_name": "ראב\"ד",
+"name": "Ra'avad",
+"candidates": [
+{
+"id": "Q118916390",
+"label": "Noga Raved",
+"desc": null,
+"human": true,
+"born": "+1972-07-24T00:00:00Z",
+"image": null
+},
+{
+"id": "Q330821",
+"label": "Abraham ibn Daud",
+"desc": "12th century Spanish astronomer, historian and philosopher",
+"human": true,
+"born": "+1110-00-00T00:00:00Z",
+"image": null
+},
+{
+"id": "Q330769",
+"label": "Abraham ben David of Posquières",
+"desc": "Provençal rabbi and Talmud commentator (c.1125–1198)",
+"human": true,
+"born": "+1120-00-00T00:00:00Z",
+"image": null
+},
+{
+"id": "Q133892156",
+"label": "Rosh Beth Din",
+"desc": null,
+"human": false,
+"born": null,
+"image": null
+},
+{
+"id": "Q2821862",
+"label": "Abraham ben Isaac of Narbonne",
+"desc": "12th-century Provençal rabbi",
+"human": true,
+"born": "+1110-00-00T00:00:00Z",
+"image": null
+}
+]
+},
+{
+"he_name": "רב אׁשֵי",
+"name": "Rav Ashi",
+"candidates": [
+{
+"id": "Q7097633",
+"label": "ashik",
+"desc": "folk poet, singer and saz player in the South Caucasus and Anatolia",
+"human": false,
+"born": null,
+"image": null
+},
+{
+"id": "Q135451620",
+"label": "Ashi",
+"desc": "2021 video game developed by BnD(DotBox)",
+"human": false,
+"born": null,
+"image": null
+},
+{
+"id": "Q647940",
+"label": "Ashington",
+"desc": "village and civil parish in West Sussex, United Kingdom",
+"human": false,
+"born": null,
+"image": "St Peter and St Paul's Church, Ashington - geograph.org.uk - 46919.jpg",
+"licence": "CC BY-SA 2.0"
+},
+{
+"id": "Q2788329",
+"label": "Ashill",
+"desc": "village and civil parish in Somerset, England, UK",
+"human": false,
+"born": null,
+"image": "Ashill church.jpg"
+},
+{
+"id": "Q383063",
+"label": "Ősi",
+"desc": "village in Hungary",
+"human": false,
+"born": null,
+"image": "190811 72108 Ősi buszmegálló.jpg"
+},
+{
+"id": "Q340257",
+"label": "Achille Valenciennes",
+"desc": "French zoologist, ichthyologist, and malacologist (1794–1865)",
+"human": true,
+"born": "+1794-08-09T00:00:00Z",
+"image": "Achille Valenciennes01.jpg"
+},
+{
+"id": "Q340247",
+"label": "Achille Richard",
+"desc": "French botanist (1794-1852)",
+"human": true,
+"born": "+1794-04-27T00:00:00Z",
+"image": "Achille Richard. Lithograph by N.-E. Maurin. Wellcome L0025132.jpg"
+},
+{
+"id": "Q374477",
+"label": "Ashikaga",
+"desc": "city in Tochigi Prefecture, Japan",
+"human": false,
+"born": null,
+"image": "Ashikaga montage.JPG"
+},
+{
+"id": "Q725514",
+"label": "Ashiya",
+"desc": "city in Hyōgo Prefecture, Japan",
+"human": false,
+"born": null,
+"image": "Ashiya montage.JPG"
+}
+]
+},
+{
+"he_name": "רב האי גאון",
+"name": "Rav Hai Gaon",
+"candidates": [
+{
+"id": "Q982194",
+"label": "Hai Gaon",
+"desc": "Rabbi of Academy of Pumbedita",
+"human": true,
+"born": "+0939-01-01T00:00:00Z",
+"image": null
+}
+]
+},
+{
+"he_name": "רב החובל",
+"name": "Rav HaChovel",
+"candidates": []
+},
+{
+"he_name": "רבי אדא",
+"name": "Rabbi Ada",
+"candidates": [
+{
+"id": "Q154755",
+"label": "Ada",
+"desc": "programming language",
+"human": false,
+"born": null,
+"image": null
+},
+{
+"id": "Q20811",
+"label": "Ada",
+"desc": "genus of plants",
+"human": false,
+"born": null,
+"image": "Ada aurantiaca.jpg",
+"licence": "Public domain"
+},
+{
+"id": "Q1934356",
+"label": "Ada",
+"desc": "village in Hardin County, Ohio, United States",
+"human": false,
+"born": null,
+"image": "Buckeye and Main in Ada.jpg"
+},
+{
+"id": "Q213464",
+"label": "Adachi",
+"desc": "special ward in the Tokyo Metropolis in Japan",
+"human": false,
+"born": null,
+"image": "Kitasenju station west side scene.jpg"
+},
+{
+"id": "Q175323",
+"label": "Adapazarı",
+"desc": "district in Sakarya Province, Turkey",
+"human": false,
+"born": null,
+"image": "Sakarya Müzesi1.jpg"
+},
+{
+"id": "Q270482",
+"label": "Alassio",
+"desc": "Italian comune",
+"human": false,
+"born": null,
+"image": "Alassio-P1010722.JPG"
+},
+{
+"id": "Q706013",
+"label": "Odeon",
+"desc": "German multinational record label",
+"human": false,
+"born": null,
+"image": null
+},
+{
+"id": "Q165494",
+"label": "adhan",
+"desc": "call to prayer for Muslims",
+"human": false,
+"born": null,
+"image": "Call to prayer (close up Gazi Husrev-beg Mosque).JPG"
+}
+]
+},
+{
+"he_name": "רבי אחא",
+"name": "Rabbi Acha",
+"candidates": [
+{
+"id": "Q26908",
+"label": "Achatina fulica",
+"desc": "species of land snail",
+"human": false,
+"born": null,
+"image": "Snail in Ubud, Bali, 2010 (1).jpg",
+"licence": "CC BY-SA 3.0"
+},
+{
+"id": "Q577",
+"label": "year",
+"desc": "orbital period of the Earth: the estimated period of time for the Earth's orbit around the Sun and observed at a fixed geographic point (averaging 365.24 days); base later modified to define or adjust various calendars",
+"human": false,
+"born": null,
+"image": "Analemma fishburn.tif"
+},
+{
+"id": "Q661015",
+"label": "achalasia",
+"desc": "esophageal disease characterized by an inability of the esophagus to move food toward the stomach resulting from the lower esophogeal sphincter not fully relaxing during swallowing",
+"human": false,
+"born": null,
+"image": null
+},
+{
+"id": "Q31184",
+"label": "sibling",
+"desc": "one of two or more individuals having at least one parent in common",
+"human": false,
+"born": null,
+"image": "Los hijos de Iván Frankó.jpg"
+},
+{
+"id": "Q417628",
+"label": "Akha",
+"desc": "ethnic group in Southeast Asia",
+"human": false,
+"born": null,
+"image": "Akha tribe depiction, 1900s.jpg"
+},
+{
+"id": "Q7000128",
+"label": "The Association of the Deaf in Israel",
+"desc": null,
+"human": false,
+"born": null,
+"image": null
+},
+{
+"id": "Q212546",
+"label": "Akhaltsikhe",
+"desc": "town in Georgia",
+"human": false,
+"born": null,
+"image": "Rabati, Akhaltsikhe Fortress Museum 13.JPG"
+}
+]
+},
+{
+"he_name": "רבי חנינא",
+"name": "Rabbi Chanina",
+"candidates": [
+{
+"id": "Q104655962",
+"label": "Chanina Friedländer",
+"desc": "Holocaust victim (born 1905)",
+"human": true,
+"born": "+1905-12-18T00:00:00Z",
+"image": null
+},
+{
+"id": "Q106469489",
+"label": "Chanina Finkelstein",
+"desc": "Holocaust victim (born 1869)",
+"human": true,
+"born": "+1869-09-11T00:00:00Z",
+"image": null
+},
+{
+"id": "Q135978337",
+"label": "Chaninae",
+"desc": "subfamily of fishes",
+"human": false,
+"born": null,
+"image": null
+},
+{
+"id": "Q55284568",
+"label": "Hanina Neufeld",
+"desc": "Israeli painter",
+"human": true,
+"born": "+1940-01-01T00:00:00Z",
+"image": null
+},
+{
+"id": "Q95288635",
+"label": "Chanina Malachi",
+"desc": null,
+"human": true,
+"born": "+1918-00-00T00:00:00Z",
+"image": null
+},
+{
+"id": "Q982179",
+"label": "Haninah ben Teradion",
+"desc": "2nd century Jewish rabbi and teacher",
+"human": true,
+"born": "+0100-01-01T00:00:00Z",
+"image": null
+},
+{
+"id": "Q2070205",
+"label": "Hanina ben Hakinai",
+"desc": "2nd century rabbi and tanna",
+"human": true,
+"born": "+0101-00-00T00:00:00Z",
+"image": null
+},
+{
+"id": "Q4216374",
+"label": "Hanina Karchevski",
+"desc": "Israeli composer (1877–1925)",
+"human": true,
+"born": "+1877-01-01T00:00:00Z",
+"image": "Karchevski Hanina.jpg",
+"licence": "Public domain"
+},
+{
+"id": "Q1062209",
+"label": "Hanina bar Hama",
+"desc": "Babylonian Jewish Talmudist (died c.250)",
+"human": true,
+"born": "+0145-00-00T00:00:00Z",
+"image": null
+}
+]
+},
+{
+"he_name": "רבי יהודה חסיד",
+"name": "Rabbi Judah HeChasid",
+"candidates": [
+{
+"id": "Q2908900",
+"label": "Judah HeHasid",
+"desc": "Polish rabbi",
+"human": true,
+"born": "+1660-00-00T00:00:00Z",
+"image": null
+}
+]
+},
+{
+"he_name": "רבי יהודה נשיא ותחילת ה־3",
+"name": "Rabbi Judah HaNasi",
+"candidates": [
+{
+"id": "Q380427",
+"label": "Judah ha-Nasi",
+"desc": "2nd century rabbi and editor of the Mishnah",
+"human": true,
+"born": "+0135-00-00T00:00:00Z",
+"image": "Catacomb no. 14, The Cave of Rabbi Yehuda HaNasi.jpg",
+"licence": "CC BY-SA 4.0"
+}
+]
+},
+{
+"he_name": "רבי פנחס",
+"name": "Rabbi Pinchas",
+"candidates": [
+{
+"id": "Q128063",
+"label": "Phinehas",
+"desc": "Third high priest of Israel",
+"human": false,
+"born": null,
+"image": "Jeremias van Winghe - Phinehas slaying Zimri and Kozbi the Midianite.jpg",
+"licence": "Public domain"
+},
+{
+"id": "Q346204",
+"label": "Pinchas Zukerman",
+"desc": "Israeli-American violinist, violist and conductor (born 1948)",
+"human": true,
+"born": "+1948-07-16T00:00:00Z",
+"image": "Pinchas Zukerman (cropped).jpg"
+},
+{
+"id": "Q974917",
+"label": "Pinchas",
+"desc": "the 41st weekly Torah portion",
+"human": false,
+"born": null,
+"image": null
+},
+{
+"id": "Q6076128",
+"label": "Pinchas",
+"desc": "human settlement in Argentina",
+"human": false,
+"born": null,
+"image": null
+},
+{
+"id": "Q20723908",
+"label": "Phinehas",
+"desc": "son of Eli (First Book of Samuel)",
+"human": false,
+"born": null,
+"image": null
+},
+{
+"id": "Q430922",
+"label": "Paul Reiser",
+"desc": "American actor",
+"human": true,
+"born": "+1956-03-30T00:00:00Z",
+"image": "Paul Reiser by Gage Skidmore.jpg"
+},
+{
+"id": "Q578459",
+"label": "Pinchas Sapir",
+"desc": "Israeli politician (1906-1975)",
+"human": true,
+"born": "+1906-10-15T00:00:00Z",
+"image": "Pinhas Sapir 1970.jpg"
+}
+]
+},
+{
+"he_name": "רבי תנחום בר חייא",
+"name": "Rabbi Tanchum bar Hiyya",
+"candidates": [
+{
+"id": "Q2392161",
+"label": "Tanchum bar Chijja",
+"desc": null,
+"human": true,
+"born": "+0300-01-01T00:00:00Z",
+"image": null
+}
+]
+},
+{
+"he_name": "רבנו חננאל",
+"name": "Rabbenu Chananel",
+"candidates": [
+{
+"id": "Q1061624",
+"label": "Chananel ben Chushiel",
+"desc": "rabbi from Ifriqiya",
+"human": true,
+"born": "+0990-01-01T00:00:00Z",
+"image": null
+}
+]
+},
+{
+"he_name": "רבנו ירוחם בר' משולם",
+"name": "Rabbenu Yerucham",
+"candidates": [
+{
+"id": "Q2907087",
+"label": "Rabbenu Yerucham",
+"desc": "French Orthodox Rabbi",
+"human": true,
+"born": "+1290-01-01T00:00:00Z",
+"image": null
+}
+]
+},
+{
+"he_name": "רדינג, רופוס דניאל אייזיקס, מרקיז",
+"name": "Lord Reading",
+"candidates": [
+{
+"id": "Q161491",
+"label": "Reading",
+"desc": "historic market town in the English county of Berkshire",
+"human": false,
+"born": null,
+"image": "Broad Street, Reading - geograph.org.uk - 2864164.jpg",
+"licence": "CC BY-SA 2.0"
+},
+{
+"id": "Q237896",
+"label": "Reading",
+"desc": "city in and county seat of Berks County, Pennsylvania, United States",
+"human": false,
+"born": null,
+"image": "Reading Pennsylvania.jpg"
+},
+{
+"id": "Q801355",
+"label": "Reading railway station",
+"desc": "principal railway station in the English town of Reading",
+"human": false,
+"born": null,
+"image": "Reading Station drone view.jpg"
+},
+{
+"id": "Q199657",
+"label": "reading",
+"desc": "cognitive process of decoding symbols to derive meaning; a form of language processing",
+"human": false,
+"born": null,
+"image": "03282012Casa hogar niñas tlahuac30.JPG"
+},
+{
+"id": "Q18729",
+"label": "Reading F.C.",
+"desc": "association football club in Reading, England",
+"human": false,
+"born": null,
+"image": "Reading win the Championship.jpg"
+}
+]
+},
+{
+"he_name": "רוויגו, אברהם",
+"name": "Abraham Rovigo",
+"candidates": [
+{
+"id": "Q4669158",
+"label": "Abraham Rovigo",
+"desc": "Italian rabbi",
+"human": true,
+"born": "+1650-01-01T00:00:00Z",
+"image": null
+}
+]
+},
+{
+"he_name": "רוזוב, ישראל בנימין",
+"name": "Israel Rozov",
+"candidates": [
+{
+"id": "Q12408387",
+"label": "Israel Rozov",
+"desc": null,
+"human": true,
+"born": "+1869-00-00T00:00:00Z",
+"image": null
+}
+]
+},
+{
+"he_name": "רוזנבלום, הרצל נפתלי, ד\"ר",
+"name": "Dr. Herzl Rosenblum",
+"candidates": [
+{
+"id": "Q1615196",
+"label": "Herzl Rosenblum",
+"desc": "Israeli politician and journalist (1903-1991)",
+"human": true,
+"born": "+1903-08-14T00:00:00Z",
+"image": "Herzel Rosenblum.jpg",
+"licence": "CC BY 4.0"
+}
+]
+},
+{
+"he_name": "רוזנס, שלמה",
+"name": "Solomon Rosanes",
+"candidates": []
+},
+{
+"he_name": "רוזנשטיין־ברוך, אברהם, ד\"ר",
+"name": "Dr. Avraham Rosenstein-Baruch",
+"candidates": []
+},
+{
+"he_name": "רולן, רומן, ד\"ר",
+"name": "Dr. Romain Rolland",
+"candidates": [
+{
+"id": "Q47162",
+"label": "Romain Rolland",
+"desc": "French author (1866-1944)",
+"human": true,
+"born": "+1866-01-29T00:00:00Z",
+"image": "Romain Rolland 1915.jpg",
+"licence": "Public domain"
+},
+{
+"id": "Q65225713",
+"label": "Romain Rolland",
+"desc": "tram stop",
+"human": false,
+"born": null,
+"image": "Station Romain Rolland Tramway IdF Ligne 4 - Clichy-sous-Bois (FR93) - 2024-06-15 - 10.jpg"
+},
+{
+"id": "Q110598946",
+"label": "Romain Rolland",
+"desc": null,
+"human": false,
+"born": null,
+"image": null
+},
+{
+"id": "Q64146072",
+"label": "Romain Rolland",
+"desc": "photograph in the National Gallery of Art (NGA 142128)",
+"human": false,
+"born": null,
+"image": null
+},
+{
+"id": "Q86252549",
+"label": "Romain Rolland",
+"desc": "bicycle-sharing station of Vélib’ Métropole network",
+"human": false,
+"born": null,
+"image": null
+}
+]
+},
+{
+"he_name": "רומנו, מרדכי מרקו, ד\"ר",
+"name": "Dr. Marco Romano",
+"candidates": [
+{
+"id": "Q15833802",
+"label": "Marco Romano",
+"desc": "Swiss politician",
+"human": true,
+"born": "+1982-11-06T00:00:00Z",
+"image": "Marco Romano 2019.jpg",
+"licence": "Attribution"
+},
+{
+"id": "Q124854623",
+"label": "Marco Romano",
+"desc": "Italian architect and author",
+"human": true,
+"born": "+1934-00-00T00:00:00Z",
+"image": null
+},
+{
+"id": "Q141697863",
+"label": "Marco Romano",
+"desc": "Italian publisher and bookseller (fl. 1541)",
+"human": true,
+"born": null,
+"image": null
+},
+{
+"id": "Q57005236",
+"label": "Marco Romano",
+"desc": "researcher (ORCID 0000-0002-3271-349X)",
+"human": true,
+"born": null,
+"image": null
+},
+{
+"id": "Q57320672",
+"label": "Marco Romano",
+"desc": "researcher ORCID: 0000-0001-7629-3872",
+"human": true,
+"born": null,
+"image": null
+}
+]
+},
+{
+"he_name": "רומֶנלי, שמואל",
+"name": "Shmuel Romanelli",
+"candidates": []
+},
+{
+"he_name": "רופא המחתרות",
+"name": "Rofe HaMachtarot",
+"candidates": []
+},
+{
+"he_name": "רופין, ארתור שמעון, ד\"ר",
+"name": "Dr. Arthur Ruppin",
+"candidates": [
+{
+"id": "Q215779",
+"label": "Arthur Ruppin",
+"desc": "Zionist activist (1876-1943)",
+"human": true,
+"born": "+1876-03-01T00:00:00Z",
+"image": "PikiWiki Israel 7352 Artur Ruppin.jpg",
+"licence": "Public domain"
+},
+{
+"id": "Q6690108",
+"label": "Arthur Ruppin House",
+"desc": "house in Jerusalem, Israel",
+"human": false,
+"born": null,
+"image": "בית ארתור רופין.jpg"
+},
+{
+"id": "Q100479217",
+"label": "Arthur-Ruppin-Straße",
+"desc": "street in Magdeburg, Saxony-Anhalt, Germany",
+"human": false,
+"born": null,
+"image": null
+}
+]
+},
+{
+"he_name": "רחל ושמואל",
+"name": "Rachel and Shmuel Eidelsohn",
+"candidates": []
+},
+{
+"he_name": "רייך, לאון, ד\"ר",
+"name": "Dr. Leon Reich",
+"candidates": [
+{
+"id": "Q139736018",
+"label": "Léon Reich",
+"desc": null,
+"human": true,
+"born": "+1925-12-13T00:00:00Z",
+"image": null
+},
+{
+"id": "Q1818906",
+"label": "Leon Reich",
+"desc": "Polish jurist (1879–1929)",
+"human": true,
+"born": "+1879-06-11T00:00:00Z",
+"image": "Leon Reich (01).jpg",
+"licence": "Public domain"
+},
+{
+"id": "Q94820763",
+"label": "Leon Reich",
+"desc": null,
+"human": true,
+"born": null,
+"image": null
+},
+{
+"id": "Q128407945",
+"label": "Leon Reichardt",
+"desc": null,
+"human": true,
+"born": "+2004-06-28T00:00:00Z",
+"image": null
+},
+{
+"id": "Q130939395",
+"label": "Leon Reicherts",
+"desc": "researcher",
+"human": true,
+"born": null,
+"image": null
+}
+]
+},
+{
+"he_name": "רילף, יצחק, ד\"ר",
+"name": "Dr. Isaac Rilf",
+"candidates": []
+},
+{
+"he_name": "ריש גלותא",
+"name": "Exilarch",
+"candidates": [
+{
+"id": "Q1265579",
+"label": "Exilarch",
+"desc": "leader of the Jewish community in Babylon during the era of the Parthians, Sassanids and Abbasids up until the Mongol invasion of Baghdad in 1258, with intermittent gaps",
+"human": false,
+"born": null,
+"image": null
+},
+{
+"id": "Q5420258",
+"label": "Exilarch",
+"desc": "album by Conjure One",
+"human": false,
+"born": null,
+"image": null
+},
+{
+"id": "Q28657247",
+"label": "German Exile Archive 1933–1945",
+"desc": "Collection at the German National Library",
+"human": false,
+"born": null,
+"image": null
+}
+]
+},
+{
+"he_name": "רנ\"ק",
+"name": "Ranak",
+"candidates": [
+{
+"id": "Q85942",
+"label": "Nachman Krochmal",
+"desc": "Austrian-Jewish scholar (1785-1840)",
+"human": true,
+"born": "+1785-02-17T00:00:00Z",
+"image": null
+},
+{
+"id": "Q12507874",
+"label": "Ranakolo",
+"desc": "village in Ende Regency, East Nusa Tenggara, Indonesia",
+"human": false,
+"born": null,
+"image": null
+},
+{
+"id": "Q24638769",
+"label": "Ranaka",
+"desc": "village in Manggarai Regency, East Nusa Tenggara, Indonesia",
+"human": false,
+"born": null,
+"image": null
+},
+{
+"id": "Q50751447",
+"label": "Ranakimia",
+"desc": null,
+"human": false,
+"born": null,
+"image": null
+},
+{
+"id": "Q138349694",
+"label": "Ranako",
+"desc": "Taiwanese pornographic actress",
+"human": true,
+"born": null,
+"image": null
+}
+]
+},
+{
+"he_name": "שארית ישראל",
+"name": "She'erit Yisrael",
+"candidates": [
+{
+"id": "Q5160673",
+"label": "Congregation Shearith Israel",
+"desc": "defunct synagogue",
+"human": false,
+"born": null,
+"image": null
+}
+]
+},
+{
+"he_name": "שבט אשר",
+"name": "Tribe of Asher",
+"candidates": [
+{
+"id": "Q163106",
+"label": "Tribe of Asher",
+"desc": "one of the tribes of Israel",
+"human": false,
+"born": null,
+"image": null
+}
+]
+},
+{
+"he_name": "שבט בנימין",
+"name": "Tribe of Benjamin",
+"candidates": [
+{
+"id": "Q1812965",
+"label": "Tribe of Benjamin",
+"desc": "one of the twelve Tribes of Israel",
+"human": false,
+"born": null,
+"image": null
+}
+]
+},
+{
+"he_name": "שבט יהודה",
+"name": "Tribe of Judah",
+"candidates": [
+{
+"id": "Q913564",
+"label": "Tribe of Judah",
+"desc": "one of the twelve Tribes of Israel",
+"human": false,
+"born": null,
+"image": null
+},
+{
+"id": "Q15053657",
+"label": "Tribe of Judah",
+"desc": "American hard rock band",
+"human": false,
+"born": null,
+"image": null
+},
+{
+"id": "Q7840372",
+"label": "Tribe of Judah Motorcycle Ministries",
+"desc": "organization",
+"human": false,
+"born": null,
+"image": null
+},
+{
+"id": "Q54813738",
+"label": "Tribe of Judah Motorcycle Ministries International",
+"desc": "American nonprofit organization",
+"human": false,
+"born": null,
+"image": null
+},
+{
+"id": "Q7430845",
+"label": "Scepter of Judah",
+"desc": "Stories of Jewish persecution by Solomon Ibn Verga",
+"human": false,
+"born": null,
+"image": null
+},
+{
+"id": "Q141748087",
+"label": "Library of the Santa Maria de Montserrat Abbey. Montserrat, Spain. Ms. Or. 62",
+"desc": "Hebrew manuscript, 1688, Italian script, Library of the Santa Maria de Montserrat Abbey, Ms. Or. 62",
+"human": false,
+"born": null,
+"image": null
+},
+{
+"id": "Q141747813",
+"label": "Library Passerini-Landi. Piacenza, Italy. Ms. Landi 72",
+"desc": "Hebrew manuscript, 1692, Italian script, Library Passerini-Landi, Piacenza, Ms. Landi 72",
+"human": false,
+"born": null,
+"image": null
+},
+{
+"id": "Q137179214",
+"label": null,
+"desc": null,
+"human": false,
+"born": null,
+"image": null
+}
+]
+},
+{
+"he_name": "שבט יוסף",
+"name": "Tribe of Joseph",
+"candidates": [
+{
+"id": "Q198747",
+"label": "Tribe of Joseph",
+"desc": "one of the twelve tribes of Israel",
+"human": false,
+"born": null,
+"image": null
+}
+]
+},
+{
+"he_name": "שבט לוי",
+"name": "Tribe of Levi",
+"candidates": [
+{
+"id": "Q16707860",
+"label": "Tribe of Levi",
+"desc": "group of people described in the Bible",
+"human": false,
+"born": null,
+"image": null
+}
+]
+},
+{
+"he_name": "שבט ראובן",
+"name": "Tribe of Reuben",
+"candidates": [
+{
+"id": "Q783246",
+"label": "Tribe of Reuben",
+"desc": "one of the tribes of Israel",
+"human": false,
+"born": null,
+"image": null
+}
+]
+},
+{
+"he_name": "שבט שמעון",
+"name": "Tribe of Simeon",
+"candidates": [
+{
+"id": "Q1370197",
+"label": "Tribe of Simeon",
+"desc": "one of the tribes of Israel",
+"human": false,
+"born": null,
+"image": null
+}
+]
+},
+{
+"he_name": "שבע השקמים",
+"name": "Shivat HaShikmim",
+"candidates": []
+},
+{
+"he_name": "שוהם, מתתיהו משה",
+"name": "Matityahu Shoham",
+"candidates": [
+{
+"id": "Q1908866",
+"label": "Matityahu Shoham",
+"desc": "Hebrew Polish author (1893–1937)",
+"human": true,
+"born": "+1893-01-01T00:00:00Z",
+"image": null
+}
+]
+},
+{
+"he_name": "שח\"ל",
+"name": "Shachal",
+"candidates": [
+{
+"id": "Q31213772",
+"label": "Shachāli",
+"desc": "hill in Iraq",
+"human": false,
+"born": null,
+"image": null
+}
+]
+},
+{
+"he_name": "שטיּבל, אברהם",
+"name": "Abraham Stybel",
+"candidates": []
+},
+{
+"he_name": "שטיּין, מנחם, ד\"ר",
+"name": "Dr. Menachem Stein",
+"candidates": [
+{
+"id": "Q19187951",
+"label": "Menahem Stein",
+"desc": "Polish-Jewish historian",
+"human": true,
+"born": "+1893-00-00T00:00:00Z",
+"image": "Edmund Stein.jpg",
+"licence": "Public domain"
+},
+{
+"id": "Q83139942",
+"label": "Menachem Ben Arie Stein",
+"desc": null,
+"human": true,
+"born": null,
+"image": null
+},
+{
+"id": "Q41228492",
+"label": "Menachem Stein",
+"desc": null,
+"human": true,
+"born": "+1954-00-00T00:00:00Z",
+"image": "מנחם שטיין.jpg"
+}
+]
+},
+{
+"he_name": "שטינמן, אליעזר",
+"name": "Eliezer Steinmann",
+"candidates": [
+{
+"id": "Q2899767",
+"label": "Eliezer Steinman",
+"desc": "Israeli writer (1892–1970)",
+"human": true,
+"born": "+1891-12-00T00:00:00Z",
+"image": null
+}
+]
+},
+{
+"he_name": "שטרנהרץ, נתן",
+"name": "Nathan Sternhartz",
+"candidates": [
+{
+"id": "Q2777592",
+"label": "Nathan of Breslov",
+"desc": "Ukrainian rabbi (1780-1844)",
+"human": true,
+"born": "+1780-01-22T00:00:00Z",
+"image": null
+}
+]
+},
+{
+"he_name": "שיפר, יצחק, ד\"ר",
+"name": "Dr. Ignacy Schiper",
+"candidates": [
+{
+"id": "Q445101",
+"label": "Ignacy Schiper",
+"desc": "Polish historian (1884-1943)",
+"human": true,
+"born": "+1884-01-01T00:00:00Z",
+"image": "Ignacy Schiper.jpg",
+"licence": "Public domain"
+}
+]
+},
+{
+"he_name": "שלבים",
+"name": "Shlabim",
+"candidates": [
+{
+"id": "Q104029420",
+"label": null,
+"desc": null,
+"human": false,
+"born": null,
+"image": null
+}
+]
+},
+{
+"he_name": "שלושת החיצים",
+"name": "Shloshet HaChitzim",
+"candidates": []
+},
+{
+"he_name": "שלזינגר, עקיבא יוסף",
+"name": "Akiva Yosef Schlesinger",
+"candidates": [
+{
+"id": "Q12410434",
+"label": "Akiva Yosef Schlesinger",
+"desc": "Hungarian rabbi (1837–1922)",
+"human": true,
+"born": "+1837-05-10T00:00:00Z",
+"image": null
+}
+]
+},
+{
+"he_name": "שֵׁם הגדולים",
+"name": "Shem HaGedolim",
+"candidates": [
+{
+"id": "Q7222774",
+"label": "Shem HaGedolim",
+"desc": "bibliopgraphical and biographical book",
+"human": false,
+"born": null,
+"image": null
+},
+{
+"id": "Q104029557",
+"label": null,
+"desc": null,
+"human": false,
+"born": null,
+"image": null
+},
+{
+"id": "Q108194729",
+"label": null,
+"desc": null,
+"human": false,
+"born": null,
+"image": null
+},
+{
+"id": "Q63391764",
+"label": null,
+"desc": null,
+"human": false,
+"born": null,
+"image": null
+}
+]
+},
+{
+"he_name": "שמואל בן עדיה",
+"name": "Samuel ibn Adiah",
+"candidates": [
+{
+"id": "Q2920519",
+"label": "Samaw'al ibn 'Adiya",
+"desc": "Arabian poet and warrior",
+"human": true,
+"born": "+0500-00-00T00:00:00Z",
+"image": null
+}
+]
+},
+{
+"he_name": "שמואל הנגיד",
+"name": "Shmuel HaNagid",
+"candidates": [
+{
+"id": "Q467161",
+"label": "Samuel ibn Naghrillah",
+"desc": "Spanish poet, vizier, and general",
+"human": true,
+"born": "+0993-01-01T00:00:00Z",
+"image": null
+}
+]
+},
+{
+"he_name": "שמואל ירחינאי",
+"name": "Shmuel Yarchinai",
+"candidates": [
+{
+"id": "Q723557",
+"label": "Samuel of Nehardea",
+"desc": "Babylonian rabbi (c.165-c.254)",
+"human": true,
+"born": "+0160-00-00T00:00:00Z",
+"image": null
+}
+]
+},
+{
+"he_name": "שמעון בן גמליאל",
+"name": "Shimon ben Gamliel",
+"candidates": [
+{
+"id": "Q2037623",
+"label": "Simeon ben Gamliel",
+"desc": "1st century CE rabbi and nasi",
+"human": true,
+"born": "-0010-00-00T00:00:00Z",
+"image": null
+},
+{
+"id": "Q1400135",
+"label": "Simeon ben Gamliel II",
+"desc": "2nd century CE Judean rabbi and nasi and Great Sanhedrin president",
+"human": true,
+"born": "+0100-01-01T00:00:00Z",
+"image": null
+}
+]
+},
+{
+"he_name": "שמעון בן זומא",
+"name": "Shimon ben Zoma",
+"candidates": [
+{
+"id": "Q816598",
+"label": "Simeon ben Zoma",
+"desc": "Late 1st / early 2nd century tanna",
+"human": true,
+"born": null,
+"image": null
+}
+]
+},
+{
+"he_name": "שמעון בן עזאי",
+"name": "Shimon ben Azzai",
+"candidates": [
+{
+"id": "Q601081",
+"label": "Simeon ben Azzai",
+"desc": "2nd century tanna",
+"human": true,
+"born": "+0101-00-00T00:00:00Z",
+"image": null
+}
+]
+},
+{
+"he_name": "שמעון בן שטח",
+"name": "Shimeon Ben Shetach",
+"candidates": [
+{
+"id": "Q338378",
+"label": "Simeon ben Shetach",
+"desc": "Jewish Pharisee scholar (c. 140–60 BCE)",
+"human": true,
+"born": "-0140-00-00T00:00:00Z",
+"image": null
+}
+]
+},
+{
+"he_name": "שמעון בר גיורא",
+"name": "Simon bar Giyora",
+"candidates": [
+{
+"id": "Q459257",
+"label": "Simon bar Giora",
+"desc": "leader of one of the major Judean rebel factions during the First Jewish–Roman War",
+"human": true,
+"born": "+0100-01-01T00:00:00Z",
+"image": null
+}
+]
+},
+{
+"he_name": "שערי ניקנור",
+"name": "Nicanor Gates",
+"candidates": []
+},
+{
+"he_name": "שפירא, ישראל",
+"name": "Israel Shapira",
+"candidates": [
+{
+"id": "Q136709053",
+"label": "Israel Shapira",
+"desc": "Israeli investigative journalist, historian and tour guide (born 1989)",
+"human": true,
+"born": "+1989-10-31T00:00:00Z",
+"image": null
+},
+{
+"id": "Q28058186",
+"label": "Israel Schapiro",
+"desc": "librarian and bibliographer (1882–1957)",
+"human": true,
+"born": "+1882-12-05T00:00:00Z",
+"image": null
+},
+{
+"id": "Q61126070",
+"label": null,
+"desc": "Israeli politician",
+"human": true,
+"born": "+1892-00-00T00:00:00Z",
+"image": null
+},
+{
+"id": "Q12238422",
+"label": "Yisroel Spira",
+"desc": "Polish rabbi (1889–1989)",
+"human": true,
+"born": "+1889-11-12T00:00:00Z",
+"image": null
+}
+]
+},
+{
+"he_name": "שפע טל",
+"name": "Shefa Tal",
+"candidates": []
+},
+{
+"he_name": "שפתי ישנים",
+"name": "Siftei Yeshenim",
+"candidates": []
+},
+{
+"he_name": "שרירא גאון",
+"name": "Sherira Gaon",
+"candidates": [
+{
+"id": "Q356149",
+"label": "Sherira Gaon",
+"desc": "10th century Gaon of the Academy of Pumbeditha",
+"human": true,
+"born": "+0906-00-00T00:00:00Z",
+"image": null
+}
+]
+},
+{
+"he_name": "שתי האחיות",
+"name": "Shtei HaAchayot",
+"candidates": []
+},
+{
+"he_name": "תבין, אלי",
+"name": "Elie Tavin",
+"candidates": [
+{
+"id": "Q12403925",
+"label": "Jakob Farshtej",
+"desc": null,
+"human": true,
+"born": "+1919-05-10T00:00:00Z",
+"image": null
+}
+]
+},
+{
+"he_name": "תוספתא",
+"name": "Tosefta",
+"candidates": [
+{
+"id": "Q1341410",
+"label": "Tosefta",
+"desc": "Jewish holy book, a compilation of the Jewish law from the late 2nd century",
+"human": false,
+"born": null,
+"image": null
+},
+{
+"id": "Q42804091",
+"label": "Die Tosefta nach den Erfurter und Wiener Handschriften",
+"desc": "The Zuckermandel edition of theTosefta",
+"human": false,
+"born": null,
+"image": null
+},
+{
+"id": "Q12408558",
+"label": "Tosefta (Codex Erfurt)",
+"desc": null,
+"human": false,
+"born": null,
+"image": null
+},
+{
+"id": "Q62665569",
+"label": "Tosephta. Moʻed",
+"desc": null,
+"human": false,
+"born": null,
+"image": null
+},
+{
+"id": "Q62659863",
+"label": "Tosefta Pesachim",
+"desc": "tractate of the Tosefta",
+"human": false,
+"born": null,
+"image": null
+},
+{
+"id": "Q106303569",
+"label": "tractate of the Tosefta",
+"desc": null,
+"human": false,
+"born": null,
+"image": null
+}
+]
+},
+{
+"he_name": "תחכמוני",
+"name": "Tachkemoni",
+"candidates": [
+{
+"id": "Q2903701",
+"label": "Jashobeam",
+"desc": "Hebrew man of the 9th century BCE",
+"human": true,
+"born": null,
+"image": null
+},
+{
+"id": "Q6630615",
+"label": null,
+"desc": "school in Jerusalem, Israel",
+"human": false,
+"born": null,
+"image": null
+},
+{
+"id": "Q7022836",
+"label": null,
+"desc": null,
+"human": false,
+"born": null,
+"image": null
+},
+{
+"id": "Q12412035",
+"label": null,
+"desc": null,
+"human": false,
+"born": null,
+"image": null
+},
+{
+"id": "Q7002035",
+"label": null,
+"desc": null,
+"human": false,
+"born": null,
+"image": null
+}
+]
+},
+{
+"he_name": "תרמ\"ב",
+"name": "Tarmav",
+"candidates": [
+{
+"id": "Q2817552",
+"label": "5642 AM",
+"desc": "Hebrew calendar year",
+"human": false,
+"born": null,
+"image": null
+}
+]
+},
+{
+"he_name": "תש\"ח",
+"name": "Tashach",
+"candidates": [
+{
+"id": "Q12412208",
+"label": "1948",
+"desc": "book by Yoram Kaniuk",
+"human": false,
+"born": null,
+"image": null
+}
+]
+},
+{
+"he_name": "תשבי",
+"name": "Tishbi",
+"candidates": [
+{
+"id": "Q42196542",
+"label": "Tishbi",
+"desc": "lexicon of Mishnaic Hebrew",
+"human": false,
+"born": null,
+"image": null
+},
+{
+"id": "Q7809575",
+"label": "Tishbite",
+"desc": "epithet of Elijah",
+"human": false,
+"born": null,
+"image": null
+},
+{
+"id": "Q7809577",
+"label": "Tishbite",
+"desc": "single by Cocteau Twins",
+"human": false,
+"born": null,
+"image": null
+},
+{
+"id": "Q7809576",
+"label": "Tishbi Winery",
+"desc": "Israeli winery",
+"human": false,
+"born": null,
+"image": null
+},
+{
+"id": "Q131927209",
+"label": "Tishbites",
+"desc": "inhabitants of Tishbe in Judea",
+"human": false,
+"born": null,
+"image": null
+},
+{
+"id": "Q10382716",
+"label": "Tishbe",
+"desc": "place in Hebrew Bible, birthplace of Elijah",
+"human": false,
+"born": null,
+"image": null
+}
+]
+},
+{
+"he_name": "אדלר יש\"י וברכה",
+"name": "Yeshi and Bracha Adler",
+"candidates": []
+},
+{
+"he_name": "אבנור חנה",
+"name": "Hanna Evenor",
+"candidates": []
+},
+{
+"he_name": "אברמוביץ יהודה מאיר, רב",
+"name": "Rabbi Yehuda Meir Abramowicz",
+"candidates": [
+{
+"id": "Q2778213",
+"label": "Yehuda Meir Abramowicz",
+"desc": "Israeli politician",
+"human": true,
+"born": "+1915-00-00T00:00:00Z",
+"image": "Yehuda Avramovitz.jpeg",
+"licence": "Public domain"
+}
+]
+},
+{
+"he_name": "אג'ימן ישעיהו",
+"name": "Yeshayahu Ajiman",
+"candidates": []
+},
+{
+"he_name": "אדמון ידידיה",
+"name": "Yedidya Admon",
+"candidates": [
+{
+"id": "Q6967721",
+"label": "Yedidiah Admon",
+"desc": "Israeli composer (1894-1982)",
+"human": true,
+"born": "+1894-12-05T00:00:00Z",
+"image": null
+}
+]
+},
+{
+"he_name": "אהרון שלום לוי",
+"name": "Aharon Shalom Levy",
+"candidates": []
+},
+{
+"he_name": "אוורבוך ג'ניה",
+"name": "Genia Averbuch",
+"candidates": [
+{
+"id": "Q528902",
+"label": "Genia Averbuch",
+"desc": "Israeli architect (1909–1977)",
+"human": true,
+"born": "+1909-05-19T00:00:00Z",
+"image": null
+}
+]
+},
+{
+"he_name": "אוניקובסקי פרץ",
+"name": "Peretz Onikovsky",
+"candidates": []
+},
+{
+"he_name": "אלמוג דוד",
+"name": "David Almog",
+"candidates": [
+{
+"id": "Q6765238",
+"label": "David Almog",
+"desc": "Israeli writer",
+"human": true,
+"born": "+1914-01-01T00:00:00Z",
+"image": null
+}
+]
+},
+{
+"he_name": "אלפרין חיים",
+"name": "Chaim Elperin",
+"candidates": []
+},
+{
+"he_name": "בוקעי יעקב",
+"name": "Ya'akov Bukai",
+"candidates": []
+},
+{
+"he_name": "בידאני עובדיה",
+"name": "Ovadia Beidany",
+"candidates": []
+},
+{
+"he_name": "בלאס שמחה",
+"name": "Simcha Blass",
+"candidates": [
+{
+"id": "Q2911493",
+"label": "Simcha Blass",
+"desc": "Israeli civil engineer (1897–1982)",
+"human": true,
+"born": "+1897-11-27T00:00:00Z",
+"image": null
+}
+]
+},
+{
+"he_name": "בן אברהם נחמיה",
+"name": "Nechemya Ben Avraham",
+"candidates": []
+},
+{
+"he_name": "בן-סירה יעקב",
+"name": "Ya'akov Ben Sira",
+"candidates": []
+},
+{
+"he_name": "בסוק חיים מנחם, ד\"ר",
+"name": "Dr. Chaim Basok",
+"candidates": []
+},
+{
+"he_name": "גורלסקי ברוך",
+"name": "Baruch Gorelsky",
+"candidates": []
+},
+{
+"he_name": "גילוץ דבורה ומנחם",
+"name": "Dvora and Menachem Gilutz",
+"candidates": []
+},
+{
+"he_name": "גמזו חיים",
+"name": "Dr. Haim Gamzu",
+"candidates": [
+{
+"id": "Q1444357",
+"label": "Haim Gamzu",
+"desc": "Israeli theatre critic (1910–1982)",
+"human": true,
+"born": "+1910-05-18T00:00:00Z",
+"image": null
+}
+]
+},
+{
+"he_name": "גרדוש קריאל",
+"name": "Kariel Gardosh",
+"candidates": [
+{
+"id": "Q324637",
+"label": "Kariel Gardosh",
+"desc": "Hungarian born Israeli cartoonist and illustrator (1921-2000)",
+"human": true,
+"born": "+1921-04-15T00:00:00Z",
+"image": null
+}
+]
+},
+{
+"he_name": "גרונדמן יעקב",
+"name": "Ya'akov Grundman",
+"candidates": [
+{
+"id": "Q8046209",
+"label": "Ya'akov Grundman",
+"desc": "Israeli footballer (1939-2004)",
+"human": true,
+"born": "+1939-07-20T00:00:00Z",
+"image": null
+}
+]
+},
+{
+"he_name": "גריפל יגאל",
+"name": "Yigal Griffel",
+"candidates": []
+},
+{
+"he_name": "גרציאני יצחק",
+"name": "Yitzhak Graziani",
+"candidates": []
+},
+{
+"he_name": "דואר שושנה",
+"name": "Shoshana Douer",
+"candidates": []
+},
+{
+"he_name": "האחים \"ביילסקי",
+"name": "Bielski Brothers",
+"candidates": []
+},
+{
+"he_name": "האחים אל-כוויתי",
+"name": "Al-Kuwaiti Brothers",
+"candidates": []
+},
+{
+"he_name": "הופמן יעקב, ד\"ר",
+"name": "Dr. Jacob Hoffman",
+"candidates": [
+{
+"id": "Q112388106",
+"label": "Jacob Hoffman",
+"desc": null,
+"human": true,
+"born": "+1900-00-00T00:00:00Z",
+"image": null
+},
+{
+"id": "Q6118755",
+"label": "Jacob Hoffman",
+"desc": "rabbi",
+"human": true,
+"born": "+1881-01-01T00:00:00Z",
+"image": null
+},
+{
+"id": "Q114685046",
+"label": "Jacob Hoffman",
+"desc": "Russian-born American klezmer musician and recording artist",
+"human": true,
+"born": "+1897-00-00T00:00:00Z",
+"image": null
+},
+{
+"id": "Q130828793",
+"label": "Jacob Hoffmann",
+"desc": "researcher (ORCID 0009-0007-6801-0298)",
+"human": true,
+"born": null,
+"image": null
+},
+{
+"id": "Q52155460",
+"label": "Jacob Hoffmann",
+"desc": "German landscape painter and art collector (1851-1903)",
+"human": true,
+"born": "+1852-06-04T00:00:00Z",
+"image": null
+}
+]
+},
+{
+"he_name": "הלוי משה",
+"name": "Moshe HaLevi",
+"candidates": [
+{
+"id": "Q6857353",
+"label": "Moshe Halevi",
+"desc": "Israeli blogger",
+"human": true,
+"born": "+1970-11-20T00:00:00Z",
+"image": null
+},
+{
+"id": "Q20609248",
+"label": "Moshe Halevi",
+"desc": null,
+"human": true,
+"born": null,
+"image": null
+},
+{
+"id": "Q141632076",
+"label": "Moshe Halevi Ashkenazi",
+"desc": "Bef 1488 Mainz, Rheinland-Pfalz, Germany - circa 1506",
+"human": true,
+"born": "+1488-00-00T00:00:00Z",
+"image": null
+},
+{
+"id": "Q141632221",
+"label": "Moshe Weill",
+"desc": "circa 1480 - 1572",
+"human": true,
+"born": "+1480-00-00T00:00:00Z",
+"image": null
+},
+{
+"id": "Q141654713",
+"label": "Moshe Horovich",
+"desc": "Geni 6000000006709474368",
+"human": true,
+"born": null,
+"image": null
+}
+]
+},
+{
+"he_name": "הרץ יוסף צבי, רב",
+"name": "Rabbi Joseph Hertz",
+"candidates": [
+{
+"id": "Q549535",
+"label": "Joseph Hertz",
+"desc": "British rabbi and biblical scholar, Chief Rabbi of the United Kingdom (1872-1946)",
+"human": true,
+"born": "+1872-09-25T00:00:00Z",
+"image": "Joseph Hertz (FL12337872).jpg",
+"licence": "Public domain"
+},
+{
+"id": "Q64141175",
+"label": "Joseph Hertzberg",
+"desc": "Russian writer and translator",
+"human": true,
+"born": "+1802-00-00T00:00:00Z",
+"image": null
+}
+]
+},
+{
+"he_name": "יעקובוב אוריאל",
+"name": "Uriel Yakobov",
+"candidates": []
+},
+{
+"he_name": "וייסר חנה ומרדכי",
+"name": "Chana and Mordechai Veisser",
+"candidates": []
+},
+{
+"he_name": "ולבה יואל, ד\"ר",
+"name": "Dr. Yoel Valbe",
+"candidates": []
+},
+{
+"he_name": "ונטורה משה",
+"name": "Moshe Ventura",
+"candidates": []
+},
+{
+"he_name": "זלצמן פנינה, פרופ'",
+"name": "Prof. Pnina Salzman",
+"candidates": [
+{
+"id": "Q1972935",
+"label": "Pnina Salzman",
+"desc": "Israeli pianist (1922–2006)",
+"human": true,
+"born": "+1922-02-24T00:00:00Z",
+"image": "Zalzman.jpg",
+"licence": "Public domain"
+}
+]
+},
+{
+"he_name": "זעפראני שלמה, רב",
+"name": "Rabbi Shlomo Zafrani",
+"candidates": []
+},
+{
+"he_name": "זמר חנה",
+"name": "Hana Zemer",
+"candidates": []
+},
+{
+"he_name": "חנאניא יעקוב ג'ורג'",
+"name": "Yacoub George Hanania",
+"candidates": []
+},
+{
+"he_name": "חריפאי זהרירה",
+"name": "Zaharira Charifai",
+"candidates": []
+},
+{
+"he_name": "טאג'יר שמואל וסולטנה",
+"name": "Shmuel and Sultana Tagger",
+"candidates": []
+},
+{
+"he_name": "טראב יעקב, רב",
+"name": "Rabbi Ya'akov Trab",
+"candidates": []
+},
+{
+"he_name": "יהודה הצעיר",
+"name": "Young Judaea",
+"candidates": [
+{
+"id": "Q8058203",
+"label": "Young Judaea",
+"desc": "organization",
+"human": false,
+"born": null,
+"image": null
+},
+{
+"id": "Q60754518",
+"label": "Canadian Young Judaea",
+"desc": "Canadian Zionist youth movement",
+"human": false,
+"born": null,
+"image": null
+}
+]
+},
+{
+"he_name": "יוגב כרמי, ד\"ר",
+"name": "Dr. Carmi Yogev",
+"candidates": []
+},
+{
+"he_name": "ילדי טהרן",
+"name": "Tehran Children",
+"candidates": [
+{
+"id": "Q20898448",
+"label": "Tehran children",
+"desc": "Europe refugees",
+"human": false,
+"born": null,
+"image": null
+},
+{
+"id": "Q96407906",
+"label": "Tehran Children: A Holocaust Refugee Odyssey",
+"desc": "Book about Jewish children who fled to Iran during the Holocaust",
+"human": false,
+"born": null,
+"image": null
+},
+{
+"id": "Q142100934",
+"label": "Tehran Children: A Holocaust Refugee Odyssey",
+"desc": "2021 television film by Maziar Bahari",
+"human": false,
+"born": null,
+"image": null
+}
+]
+},
+{
+"he_name": "יקותיאלי יוסף",
+"name": "Yosef Yekuteli",
+"candidates": []
+},
+{
+"he_name": "כהן חיים, שופט",
+"name": "Justice Haim Cohn",
+"candidates": []
+},
+{
+"he_name": "לוין אריה, רב",
+"name": "Rabbi Aryeh Levin",
+"candidates": [
+{
+"id": "Q4802688",
+"label": "Aryeh Levin",
+"desc": "Israeli rabbi",
+"human": true,
+"born": "+1885-03-22T00:00:00Z",
+"image": "עם ר אריה לוין.jpg",
+"licence": "Public domain"
+},
+{
+"id": "Q19842351",
+"label": "Aryeh Levin",
+"desc": "Israeli diplomat",
+"human": true,
+"born": "+1930-00-00T00:00:00Z",
+"image": null
+},
+{
+"id": "Q12404249",
+"label": "Aryeh Levin",
+"desc": "Israeli Linguist",
+"human": true,
+"born": "+1937-12-29T00:00:00Z",
+"image": null
+}
+]
+},
+{
+"he_name": "לוין דב, שופט",
+"name": "Judge Dov Levin",
+"candidates": [
+{
+"id": "Q1252826",
+"label": "Dov Levine",
+"desc": "American physicist",
+"human": true,
+"born": "+1958-00-00T00:00:00Z",
+"image": null
+},
+{
+"id": "Q5302357",
+"label": "Dov Levin",
+"desc": "Israeli Supreme Court justice (1925–2001)",
+"human": true,
+"born": "+1925-12-01T00:00:00Z",
+"image": "Dov Levin1988.jpg",
+"licence": "CC BY-SA 3.0"
+},
+{
+"id": "Q2902507",
+"label": "Dov Levin",
+"desc": "Israeli historian (1925–2016)",
+"human": true,
+"born": "+1925-01-27T00:00:00Z",
+"image": "Dlevin.JPG"
+},
+{
+"id": "Q91865111",
+"label": "Dov Levine",
+"desc": "researcher (ORCID 0000-0003-1675-0116)",
+"human": true,
+"born": null,
+"image": null
+}
+]
+},
+{
+"he_name": "לוין שלום, ד\"ר",
+"name": "Dr. Shalom Levin",
+"candidates": [
+{
+"id": "Q2910381",
+"label": "Shalom Levin",
+"desc": "Israeli politician (1916-1995)",
+"human": true,
+"born": "+1916-03-27T00:00:00Z",
+"image": "Shalom Levin, 1969. D711-014.jpg",
+"licence": "Public domain"
+}
+]
+},
+{
+"he_name": "ליבוביץ ישעיהו, פרופ'",
+"name": "Prof. Yeshayahu Leibowitz",
+"candidates": [
+{
+"id": "Q215927",
+"label": "Yeshayahu Leibowitz",
+"desc": "Israeli intellectual (1903-1994)",
+"human": true,
+"born": "+1903-01-29T00:00:00Z",
+"image": "Yeshaia Leibowitz. Photograph by Grubner. Wellcome V0026693.jpg",
+"licence": "CC BY 4.0"
+}
+]
+},
+{
+"he_name": "לייענר שלמה, רב",
+"name": "Rabbi Shlomo Leiner",
+"candidates": []
+},
+{
+"he_name": "ליכטר יהושע",
+"name": "Yehoshua Lichter",
+"candidates": []
+},
+{
+"he_name": "לישנסקי יוסף",
+"name": "Yosef Lishanski",
+"candidates": []
+},
+{
+"he_name": "מוהר יחיאל",
+"name": "Yechiel Mohar",
+"candidates": [
+{
+"id": "Q6870007",
+"label": "Yechiel Mar",
+"desc": "Israeli poet (1921–1969)",
+"human": true,
+"born": "+1921-01-01T00:00:00Z",
+"image": null
+}
+]
+},
+{
+"he_name": "מוזס ולטר, ד\"ר",
+"name": "Dr. Walter Moses",
+"candidates": [
+{
+"id": "Q19974448",
+"label": "Walter Moses Burton",
+"desc": "American politician",
+"human": true,
+"born": "+1840-08-09T00:00:00Z",
+"image": null
+}
+]
+},
+{
+"he_name": "מיכאלי יצחק, ד\"ר",
+"name": "Dr. Yitzhak Michaeli",
+"candidates": []
+},
+{
+"he_name": "מנדלסון היינריך, פרופ'",
+"name": "Prof. Heinrich Mendelssohn",
+"candidates": [
+{
+"id": "Q90723",
+"label": "Heinrich Mendelssohn",
+"desc": "German contractor (1881-1959)",
+"human": true,
+"born": "+1881-02-21T00:00:00Z",
+"image": null
+},
+{
+"id": "Q6804571",
+"label": "Heinrich Mendelssohn",
+"desc": "German-born zoologist, active in Israel (1910-2002)",
+"human": true,
+"born": "+1910-10-31T00:00:00Z",
+"image": null
+}
+]
+},
+{
+"he_name": "מעוז בילויה",
+"name": "Bilviah Maoz",
+"candidates": []
+},
+{
+"he_name": "מרון חנה",
+"name": "Hana Maron",
+"candidates": []
+},
+{
+"he_name": "מרזוק מוחמד",
+"name": "Muhammad Marzuk",
+"candidates": [
+{
+"id": "Q125134628",
+"label": "Muhammad Marzuki",
+"desc": "researcher",
+"human": true,
+"born": null,
+"image": null
+}
+]
+},
+{
+"he_name": "משפחת חלפי",
+"name": "Chalfi Family",
+"candidates": []
+},
+{
+"he_name": "נאמן יובל, פרופ'",
+"name": "Prof. Yuval Ne'eman",
+"candidates": [
+{
+"id": "Q471965",
+"label": "Yuval Ne'eman",
+"desc": "Israeli theoretical physicist, military scientist, and politician (1925-2006)",
+"human": true,
+"born": "+1925-05-14T00:00:00Z",
+"image": "Yuval Ne'eman (00340472).jpg",
+"licence": "CC BY-SA 3.0"
+}
+]
+},
+{
+"he_name": "ניסים יצחק, רב",
+"name": "Rabbi Yitzhak Nissim",
+"candidates": [
+{
+"id": "Q8053925",
+"label": "Isaac Nissim",
+"desc": "Israeli rabbi",
+"human": true,
+"born": "+1896-01-01T00:00:00Z",
+"image": "Yitzhak Nissim1958.jpg",
+"licence": "Public domain"
+}
+]
+},
+{
+"he_name": "נמרי דוידקה",
+"name": "Davidka Nimri",
+"candidates": []
+},
+{
+"he_name": "נרדי נחום",
+"name": "Nahum Nardi",
+"candidates": [
+{
+"id": "Q6995111",
+"label": "Nahum Nardi",
+"desc": "Israeli composer (1901–1977)",
+"human": true,
+"born": "+1901-00-00T00:00:00Z",
+"image": null
+}
+]
+},
+{
+"he_name": "סגל צבי הרמן",
+"name": "Zvi Segal",
+"candidates": [
+{
+"id": "Q2908321",
+"label": "Zvi Segal",
+"desc": "Israeli activist",
+"human": true,
+"born": "+1901-01-01T00:00:00Z",
+"image": null
+}
+]
+},
+{
+"he_name": "סילמן יהודה",
+"name": "Yehuda Silman",
+"candidates": [
+{
+"id": "Q20992649",
+"label": "Yehuda Silman",
+"desc": null,
+"human": true,
+"born": "+1944-10-20T00:00:00Z",
+"image": null
+}
+]
+},
+{
+"he_name": "עאזר אדיל",
+"name": "Adel Azar",
+"candidates": [
+{
+"id": "Q16050480",
+"label": "Adel Azar",
+"desc": "Iranian politician",
+"human": true,
+"born": "+1966-01-01T00:00:00Z",
+"image": null
+}
+]
+},
+{
+"he_name": "עוזרי אהובה",
+"name": "Ahuva Ozeri",
+"candidates": [
+{
+"id": "Q12403471",
+"label": "Ahuva Ozeri",
+"desc": "Israeli singer-songwriter (1948-2016)",
+"human": true,
+"born": "+1948-03-03T00:00:00Z",
+"image": null
+}
+]
+},
+{
+"he_name": "עמיקם אליהו",
+"name": "Eliyahu Amikam",
+"candidates": []
+},
+{
+"he_name": "עמר ג'ו",
+"name": "Jo Amar",
+"candidates": [
+{
+"id": "Q2515370",
+"label": "Jo Amar",
+"desc": "singer and hazzan (1930-2009)",
+"human": true,
+"born": "+1930-06-01T00:00:00Z",
+"image": null
+},
+{
+"id": "Q123708541",
+"label": "Jo Amar, Genre-Blending Jewish Singer, Dies at 79",
+"desc": "The New York Times article (July 9, 2009)",
+"human": false,
+"born": null,
+"image": null
+}
+]
+},
+{
+"he_name": "פברגט אנריקו",
+"name": "Enrique Fabregat",
+"candidates": [
+{
+"id": "Q56574252",
+"label": "Enrique Fabregat Jodar",
+"desc": "Mexican composer",
+"human": true,
+"born": null,
+"image": null
+}
+]
+},
+{
+"he_name": "פילץ אריה",
+"name": "Arie Piltz",
+"candidates": []
+},
+{
+"he_name": "פיינברג יוסף",
+"name": "Yosef Feinberg",
+"candidates": []
+},
+{
+"he_name": "פרלשטיין פסיה ויעקב",
+"name": "Pesia and Ya'akov Perlstein",
+"candidates": []
+},
+{
+"he_name": "פרת עמנואל",
+"name": "Emanuel Prat",
+"candidates": []
+},
+{
+"he_name": "צדוק חיים יוסף",
+"name": "Haim Zadok",
+"candidates": [
+{
+"id": "Q5639318",
+"label": "Haim Zadok & Co.",
+"desc": "Israeli law firm",
+"human": false,
+"born": null,
+"image": null
+}
+]
+},
+{
+"he_name": "צור צבי",
+"name": "Zvi Zur",
+"candidates": []
+},
+{
+"he_name": "קפלן יעקב",
+"name": "Ya'akov Kaplan",
+"candidates": []
+},
+{
+"he_name": "רוטלוי דוד, עו\"ד",
+"name": "David Rotlevy, Adv.",
+"candidates": []
+},
+{
+"he_name": "רחל דוד שרעבי",
+"name": "Rachel David Sharabi",
+"candidates": []
+},
+{
+"he_name": "רצאבי זכריה",
+"name": "Zeharya Ratzabi",
+"candidates": []
+},
+{
+"he_name": "שאקי אבנר, פרופ'",
+"name": "Prof. Avner Shaki",
+"candidates": [
+{
+"id": "Q2909821",
+"label": "Avner Shaki",
+"desc": "Israeli politician",
+"human": true,
+"born": "+1926-02-05T00:00:00Z",
+"image": "Avner Shaki (00320389).jpg",
+"licence": "CC BY-SA 4.0"
+},
+{
+"id": "Q135479304",
+"label": "Avner Shaki",
+"desc": null,
+"human": true,
+"born": "+1986-01-18T00:00:00Z",
+"image": "AvnerShaki.jpg"
+}
+]
+},
+{
+"he_name": "שוהם צילה",
+"name": "Tsila Shoham",
+"candidates": []
+},
+{
+"he_name": "שרים אליהו",
+"name": "Eliyahu Shrem",
+"candidates": []
+},
+{
+"he_name": "שרמן משה, ד\"ר",
+"name": "Dr. Moshe Sherman",
+"candidates": []
+}
+]
