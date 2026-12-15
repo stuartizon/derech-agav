@@ -12952,14 +12952,15 @@
     "מלכי ישראל": {
       "input_hash": "5abb981d32d2f923106a1714a8715832950c774f722499374d5d883d791f7d35",
       "wikidata": "Q882685",
+      "chosen": "Sir_Edward_John_Poynter_-_The_visit_of_the_Queen_of_Sheba_to_King_Solomon_-_Google_Art_ProjectFXD.jpg",
       "picture": {
-        "url": "https://pub-5e092e9cf4bc41f39b4debb908ef6ee7.r2.dev/app/pictures/f44405e3ad95e8e116e7223789392523c9d952f5eacd0c0fdfc95b72e73b2c1c.webp",
-        "sha256": "f44405e3ad95e8e116e7223789392523c9d952f5eacd0c0fdfc95b72e73b2c1c",
+        "url": "https://pub-5e092e9cf4bc41f39b4debb908ef6ee7.r2.dev/app/pictures/e9b89619e67ae13ecf26f84d0c23aae48665f8f237ed166a8b98c3bed0f0d7a9.webp",
+        "sha256": "e9b89619e67ae13ecf26f84d0c23aae48665f8f237ed166a8b98c3bed0f0d7a9",
         "credit": {
-          "author": "MathweIsaiah",
-          "licence": "CC BY-SA 4.0",
-          "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
-          "source": "https://commons.wikimedia.org/wiki/File:Kings_of_Judah_and_Israel.jpg"
+          "author": "Sir Edward John Poynter (1836 - 1919) – creator Details on Google Art Project",
+          "licence": "Public domain",
+          "licence_url": null,
+          "source": "https://commons.wikimedia.org/wiki/File:Sir_Edward_John_Poynter_-_The_visit_of_the_Queen_of_Sheba_to_King_Solomon_-_Google_Art_ProjectFXD.jpg"
         }
       },
       "picture_size": 768
