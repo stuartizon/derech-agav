@@ -4936,14 +4936,15 @@
     "דניאל": {
       "input_hash": "2f95bc76def6f03fb720cb4c6e0065438dd07a0dd8e3de22127742903dc182ca",
       "wikidata": "Q171724",
+      "chosen": "Sir_Peter_Paul_Rubens_-_Daniel_in_the_Lions'_Den_-_Google_Art_Project.jpg",
       "picture": {
-        "url": "https://pub-5e092e9cf4bc41f39b4debb908ef6ee7.r2.dev/app/pictures/2e6e810865035b5a20110b9d70ce2ee1005e980622c5554d57552df5f2b9ba01.webp",
-        "sha256": "2e6e810865035b5a20110b9d70ce2ee1005e980622c5554d57552df5f2b9ba01",
+        "url": "https://pub-5e092e9cf4bc41f39b4debb908ef6ee7.r2.dev/app/pictures/87e6d2870b973a20e20676668f159c943c48921c44fa97b7320d86e7be55d4a6.webp",
+        "sha256": "87e6d2870b973a20e20676668f159c943c48921c44fa97b7320d86e7be55d4a6",
         "credit": {
-          "author": "18 century icon painter",
+          "author": "Peter Paul Rubens",
           "licence": "Public domain",
           "licence_url": null,
-          "source": "https://commons.wikimedia.org/wiki/File:Daniel-prophet.jpg"
+          "source": "https://commons.wikimedia.org/wiki/File:Sir_Peter_Paul_Rubens_-_Daniel_in_the_Lions%27_Den_-_Google_Art_Project.jpg"
         }
       },
       "picture_size": 768
@@ -5048,14 +5049,15 @@
     "האגוז": {
       "input_hash": "525967731c50983fb8cba92d933833335bfbf8dec9df4c727262bd5c4e92da8a",
       "wikidata": "Q46871",
+      "chosen": "Walnuts_-_whole_and_open_with_halved_kernel.jpg",
       "picture": {
-        "url": "https://pub-5e092e9cf4bc41f39b4debb908ef6ee7.r2.dev/app/pictures/393d8e8ce735311dd2a83b32a09e1b81afd1e157b05296db538b7820c7de96d3.webp",
-        "sha256": "393d8e8ce735311dd2a83b32a09e1b81afd1e157b05296db538b7820c7de96d3",
+        "url": "https://pub-5e092e9cf4bc41f39b4debb908ef6ee7.r2.dev/app/pictures/aeadb67771bed1736ce307a9f3a274844c6d8872cdff123453cf77dbf8e3a2c3.webp",
+        "sha256": "aeadb67771bed1736ce307a9f3a274844c6d8872cdff123453cf77dbf8e3a2c3",
         "credit": {
-          "author": "surrealpenguin",
-          "licence": "CC BY-SA 2.0",
-          "licence_url": "https://creativecommons.org/licenses/by-sa/2.0",
-          "source": "https://commons.wikimedia.org/wiki/File:Walnut_forest_in_Arslanbab.jpg"
+          "author": "Ivar Leidus",
+          "licence": "CC BY-SA 4.0",
+          "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+          "source": "https://commons.wikimedia.org/wiki/File:Walnuts_-_whole_and_open_with_halved_kernel.jpg"
         }
       },
       "picture_size": 768
@@ -5202,14 +5204,15 @@
     "האשכולית": {
       "input_hash": "1a00135d28a284f98bb843e06aebe2e392079ea46e5b5176e197cb2d580afd91",
       "wikidata": "Q41350",
+      "chosen": "Grapefruits_-_whole-halved-segments.jpg",
       "picture": {
-        "url": "https://pub-5e092e9cf4bc41f39b4debb908ef6ee7.r2.dev/app/pictures/62ddf3700044b8fad59b65cd261f9e7f0f301d88ca21fb22b7bcc0c407bd4a2b.webp",
-        "sha256": "62ddf3700044b8fad59b65cd261f9e7f0f301d88ca21fb22b7bcc0c407bd4a2b",
+        "url": "https://pub-5e092e9cf4bc41f39b4debb908ef6ee7.r2.dev/app/pictures/7d8fd81d013f6a58333289042935b848fda05b7a323e32c59525029f3f011b91.webp",
+        "sha256": "7d8fd81d013f6a58333289042935b848fda05b7a323e32c59525029f3f011b91",
         "credit": {
-          "author": "Amada44",
-          "licence": "CC BY 3.0",
-          "licence_url": "https://creativecommons.org/licenses/by/3.0",
-          "source": "https://commons.wikimedia.org/wiki/File:Citrus_x_paradisi_(Macfad.)_Pompelino_Grapefruit_002.jpg"
+          "author": "Ivar Leidus",
+          "licence": "CC BY-SA 4.0",
+          "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+          "source": "https://commons.wikimedia.org/wiki/File:Grapefruits_-_whole-halved-segments.jpg"
         }
       },
       "picture_size": 768
