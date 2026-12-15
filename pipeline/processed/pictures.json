@@ -318,14 +318,15 @@
     "אגריפס": {
       "input_hash": "2a9db194424903d97ae1348e51689348394d1c9ca6629e059904fd29c4875952",
       "wikidata": "Q298636",
+      "chosen": "Piece_Agrippa_I.jpg",
       "picture": {
-        "url": "https://pub-5e092e9cf4bc41f39b4debb908ef6ee7.r2.dev/app/pictures/5e8e540948cdaa3b87dd7c3d0b48e87f5b169a369b6c3275d615408a1feaf387.webp",
-        "sha256": "5e8e540948cdaa3b87dd7c3d0b48e87f5b169a369b6c3275d615408a1feaf387",
+        "url": "https://pub-5e092e9cf4bc41f39b4debb908ef6ee7.r2.dev/app/pictures/787f55ab6de32a730df35fa7208c7631997e210f860c0fa4a9ea150a6d0f1781.webp",
+        "sha256": "787f55ab6de32a730df35fa7208c7631997e210f860c0fa4a9ea150a6d0f1781",
         "credit": {
-          "author": "Georges Reverdy",
-          "licence": "Public domain",
-          "licence_url": null,
-          "source": "https://commons.wikimedia.org/wiki/File:Herod_Agrippa_medal.svg"
+          "author": "Adaptation of CNG by Mogador",
+          "licence": "CC BY-SA 3.0",
+          "licence_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+          "source": "https://commons.wikimedia.org/wiki/File:Piece_Agrippa_I.jpg"
         }
       },
       "picture_size": 768
