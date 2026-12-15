@@ -5250,14 +5250,15 @@
     "הברוש": {
       "input_hash": "d61c8b9b1d4cd2a62033af04fc1865d61d6bf414b3361e2e980447cb5742b934",
       "wikidata": "Q146911",
+      "chosen": "Εθνικός_Δρυμός_Σαμαριάς.jpg",
       "picture": {
-        "url": "https://pub-5e092e9cf4bc41f39b4debb908ef6ee7.r2.dev/app/pictures/1840db2852ae1db7bc5154bf86629ccdab6de41df79ae8f0ee20fa7171e0dea5.webp",
-        "sha256": "1840db2852ae1db7bc5154bf86629ccdab6de41df79ae8f0ee20fa7171e0dea5",
+        "url": "https://pub-5e092e9cf4bc41f39b4debb908ef6ee7.r2.dev/app/pictures/42578f74f67507beb910831ab10997549b5caeaf843f82979c1c33a771009b52.webp",
+        "sha256": "42578f74f67507beb910831ab10997549b5caeaf843f82979c1c33a771009b52",
         "credit": {
-          "author": "Chneophytou",
-          "licence": "CC BY-SA 3.0",
-          "licence_url": "http://creativecommons.org/licenses/by-sa/3.0/",
-          "source": "https://commons.wikimedia.org/wiki/File:Cypress_Halefka.JPG"
+          "author": "Andloukakis",
+          "licence": "CC BY-SA 4.0",
+          "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+          "source": "https://commons.wikimedia.org/wiki/File:%CE%95%CE%B8%CE%BD%CE%B9%CE%BA%CF%8C%CF%82_%CE%94%CF%81%CF%85%CE%BC%CF%8C%CF%82_%CE%A3%CE%B1%CE%BC%CE%B1%CF%81%CE%B9%CE%AC%CF%82.jpg"
         }
       },
       "picture_size": 768
@@ -5426,14 +5427,15 @@
     "הגפן": {
       "input_hash": "45891324bb1cf4729d432845c42de49f76fc0d2037d93525c50d827d8cbff2ba",
       "wikidata": "Q191019",
+      "chosen": "Grapes,_Rostov-on-Don,_Russia.jpg",
       "picture": {
-        "url": "https://pub-5e092e9cf4bc41f39b4debb908ef6ee7.r2.dev/app/pictures/fc689af2a006f09d2b50c927c902f710ffb4268349dddfc5dc130050fff74158.webp",
-        "sha256": "fc689af2a006f09d2b50c927c902f710ffb4268349dddfc5dc130050fff74158",
+        "url": "https://pub-5e092e9cf4bc41f39b4debb908ef6ee7.r2.dev/app/pictures/cb65b311b2f55e04239374f8b7de42abc4394d0d328306602fe99300f82a9182.webp",
+        "sha256": "cb65b311b2f55e04239374f8b7de42abc4394d0d328306602fe99300f82a9182",
         "credit": {
-          "author": "Unknown",
-          "licence": "Public domain",
-          "licence_url": null,
-          "source": "https://commons.wikimedia.org/wiki/File:Vitis_californica_with_grapes.jpg"
+          "author": "Vyacheslav Argenberg",
+          "licence": "CC BY 4.0",
+          "licence_url": "https://creativecommons.org/licenses/by/4.0",
+          "source": "https://commons.wikimedia.org/wiki/File:Grapes,_Rostov-on-Don,_Russia.jpg"
         }
       },
       "picture_size": 768
