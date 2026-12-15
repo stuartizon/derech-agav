@@ -231,6 +231,9 @@ def _choose(
             # The story keeps the picture it had, and the next run tries again.
             print(f"Couldn't use the picture chosen for {key}: {error}", file=sys.stderr)
             continue
+        if file and picture is None:
+            print(f"The licence of the picture chosen for {key} can't be met", file=sys.stderr)
+            continue
         done[key] = {
             "input_hash": input_hash(story),
             "wikidata": previous.get("wikidata"),
