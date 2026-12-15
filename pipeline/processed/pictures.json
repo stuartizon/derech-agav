@@ -5819,14 +5819,15 @@
     "החצוצרה": {
       "input_hash": "887ecfe306f4e876bb128ea1330a515897a4ec25870221d79094452303687dd4",
       "wikidata": "Q8338",
+      "chosen": "Holman_Blowing_the_Trumpet_at_the_Feast_of_the_New_Moon_(crop).jpg",
       "picture": {
-        "url": "https://pub-5e092e9cf4bc41f39b4debb908ef6ee7.r2.dev/app/pictures/fcc0f9bf08e85982f2392fc0218abe12ee986e5aec2b0762ef9459d6e1f85438.webp",
-        "sha256": "fcc0f9bf08e85982f2392fc0218abe12ee986e5aec2b0762ef9459d6e1f85438",
+        "url": "https://pub-5e092e9cf4bc41f39b4debb908ef6ee7.r2.dev/app/pictures/3e6782a83934f2f8d039a3aabb1e492cd25e16bf64a4791d9924fa4f2ea5ed39.webp",
+        "sha256": "3e6782a83934f2f8d039a3aabb1e492cd25e16bf64a4791d9924fa4f2ea5ed39",
         "credit": {
-          "author": "User:PJ, background removed by User:EWikist",
-          "licence": "CC BY 3.0",
-          "licence_url": "https://creativecommons.org/licenses/by/3.0",
-          "source": "https://commons.wikimedia.org/wiki/File:Trumpet_1_(4%C3%973).png"
+          "author": "illustrators of the 1890 Holman Bible",
+          "licence": "Public domain",
+          "licence_url": null,
+          "source": "https://commons.wikimedia.org/wiki/File:Holman_Blowing_the_Trumpet_at_the_Feast_of_the_New_Moon_(crop).jpg"
         }
       },
       "picture_size": 768
@@ -5834,14 +5835,15 @@
     "החרוב": {
       "input_hash": "c02a137c1121aead0da34d274a3a4f3028dd1a39f75d6e41925f17caafc06b6d",
       "wikidata": "Q68763",
+      "chosen": "Garroves.JPG",
       "picture": {
-        "url": "https://pub-5e092e9cf4bc41f39b4debb908ef6ee7.r2.dev/app/pictures/0cf60debb71bb3d855e193dff77deff336c6fed635bc9bec0cffc6f054d778b3.webp",
-        "sha256": "0cf60debb71bb3d855e193dff77deff336c6fed635bc9bec0cffc6f054d778b3",
+        "url": "https://pub-5e092e9cf4bc41f39b4debb908ef6ee7.r2.dev/app/pictures/c42fb1d0ba0e2a9d6f9ffa4351d86381815231e7b7bcbf4f583a100e2c3325a5.webp",
+        "sha256": "c42fb1d0ba0e2a9d6f9ffa4351d86381815231e7b7bcbf4f583a100e2c3325a5",
         "credit": {
           "author": "Unknown",
           "licence": "CC BY-SA 3.0",
           "licence_url": "http://creativecommons.org/licenses/by-sa/3.0/",
-          "source": "https://commons.wikimedia.org/wiki/File:Arcosu07.jpg"
+          "source": "https://commons.wikimedia.org/wiki/File:Garroves.JPG"
         }
       },
       "picture_size": 768
@@ -5849,14 +5851,15 @@
     "החרמון": {
       "input_hash": "cc967de18f753934827f4e06a01bb96be3cfcea2fa2f3a5c3f0c66b90f384e0d",
       "wikidata": "Q215471",
+      "chosen": "Mount_Hermon_View.jpg",
       "picture": {
-        "url": "https://pub-5e092e9cf4bc41f39b4debb908ef6ee7.r2.dev/app/pictures/2080538f2b42303dfe99df74dcac14ad7d0d90be535e69bfff7ae072c6e14e7c.webp",
-        "sha256": "2080538f2b42303dfe99df74dcac14ad7d0d90be535e69bfff7ae072c6e14e7c",
+        "url": "https://pub-5e092e9cf4bc41f39b4debb908ef6ee7.r2.dev/app/pictures/f91584b98c2c1288e60c2b03ed94d74436f0bc1ee6825086062741a07ef6d5fe.webp",
+        "sha256": "f91584b98c2c1288e60c2b03ed94d74436f0bc1ee6825086062741a07ef6d5fe",
         "credit": {
-          "author": "Almog",
-          "licence": "Public domain",
-          "licence_url": null,
-          "source": "https://commons.wikimedia.org/wiki/File:Hermonsnow.jpg"
+          "author": "בר",
+          "licence": "CC BY-SA 3.0",
+          "licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
+          "source": "https://commons.wikimedia.org/wiki/File:Mount_Hermon_View.jpg"
         }
       },
       "picture_size": 768
