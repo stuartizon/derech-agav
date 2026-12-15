@@ -1,0 +1,206 @@
+"""Find a real picture for each story: its Wikidata entry's picture on Wikimedia Commons.
+
+For each story, Wikidata is searched by its English and Hebrew names, Claude picks the entry the
+story is about from what's found, or none, and that entry's picture is cropped square and
+credited, if its licence lets the app show it with a credit.
+
+Each story's result records a hash of what it was found from: the story, Claude's prompt and
+model. A run only looks up stories whose hash isn't in the file yet, so after the first run it's
+cheap to re-run when a few stories change.
+"""
+
+import hashlib
+import json
+import re
+from collections.abc import Callable
+from pathlib import Path
+from typing import Any, Protocol
+
+from .crop import square_picture
+from .pick import MODELS, PROMPT
+
+type PickAll = Callable[[dict[str, dict]], dict[str, str | None]]
+
+# Wikidata entries that are only names or lists of things with a name, never what a story is about.
+_NAMES = {
+    "Q202444",  # given name
+    "Q12308941",  # male given name
+    "Q11879590",  # female given name
+    "Q3409032",  # unisex given name
+    "Q101352",  # family name
+    "Q4167410",  # Wikimedia disambiguation page
+    "Q4167836",  # Wikimedia category
+    "Q13442814",  # scholarly article
+}
+_PERSON = "Q5"
+
+_TITLES = re.compile(
+    r"^(Rabbi|Rav|Rabban|Rebbe|Dr\.|Prof\.|General|Lord|Sir|Judge|Captain|Colonel)\s+"
+)
+_HE_TITLES = {"הרב", "רבי", "רב", "רבן", 'ד"ר', "דר", "דר'", "פרופ'", "פרופסור", "האלוף", "השופט"}
+_POINTS = re.compile(r"[֑-ׇ]")
+
+
+class Wikimedia(Protocol):
+    def search(self, text: str, language: str) -> list[str]: ...
+    def entities(self, ids: list[str]) -> dict[str, dict]: ...
+    def picture(self, file: str) -> dict: ...
+    def download(self, url: str) -> bytes: ...
+
+
+def candidates(story: dict, wikimedia: Wikimedia) -> list[dict]:
+    """The Wikidata entries found by the story's English and Hebrew names, best first."""
+    english = _TITLES.sub("", story["name"])
+    ids = list(
+        dict.fromkeys(
+            wikimedia.search(english, "en") + wikimedia.search(hebrew(story["he_name"]), "he")
+        )
+    )
+    entities = wikimedia.entities(ids) if ids else {}
+    found = []
+    for id in ids:
+        entity = entities.get(id, {})
+        kinds = set(_values(entity, "P31"))
+        if kinds & _NAMES or not entity:
+            continue
+        found.append(
+            {
+                "id": id,
+                "label": entity.get("labels", {}).get("en", {}).get("value"),
+                "description": entity.get("descriptions", {}).get("en", {}).get("value"),
+                "person": _PERSON in kinds,
+                "born": next(iter(_values(entity, "P569")), None),
+                "died": next(iter(_values(entity, "P570")), None),
+                "image": next(iter(_values(entity, "P18")), None),
+            }
+        )
+    return found
+
+
+def hebrew(heading: str) -> str:
+    """A street guide heading, "surname, given name, title", as a name in the usual order."""
+    parts = [p.strip() for p in _POINTS.sub("", heading).split(",")]
+    parts = [p for p in parts if p and p not in _HE_TITLES]
+    words = (parts[1:] + parts[:1]) if len(parts) > 1 else parts
+    return " ".join(w for w in " ".join(words).split() if w not in _HE_TITLES)
+
+
+def _values(entity: dict, property: str) -> list:
+    values = []
+    for claim in entity.get("claims", {}).get(property, []):
+        value = claim["mainsnak"].get("datavalue", {}).get("value")
+        if isinstance(value, dict):
+            value = value.get("id") or value.get("time")
+        if value is not None:
+            values.append(value)
+    return values
+
+
+def usable(licence: str | None) -> bool:
+    """Whether a Commons licence lets the app show a picture, cropped, with a credit."""
+    name = (licence or "").lower().replace("-", " ")
+    if re.search(r"\b(nc|nd)\b", name):
+        return False
+    return name.startswith(("public domain", "pd", "cc0", "no restrictions", "attribution")) or (
+        name.startswith("cc by")
+    )
+
+
+def find_pictures(
+    guide_path: Path,
+    pictures_path: Path,
+    out: Path,
+    wikimedia: Wikimedia,
+    pick_all: PickAll,
+    public_url: str,
+    names: list[str] | None = None,
+    again: bool = False,
+) -> dict:
+    """Find the stories' pictures, or only the named ones', and write them to `pictures_path`.
+
+    Writes each new picture to `out` as <sha256>.webp, for uploading to R2 under app/pictures/.
+    Stories already looked up are kept as they are, unless they've changed, or they're named and
+    `again` is set.
+    """
+    stories = [e for e in json.loads(guide_path.read_text())["entries"]]
+    if names is not None:
+        known = {e["name"] for e in stories} | {e["he_name"] for e in stories}
+        unknown = sorted(set(names) - known)
+        if unknown:
+            raise ValueError(f"No story is named {', '.join(unknown)}")
+    done: dict[str, dict] = {}
+    if pictures_path.exists():
+        done = json.loads(pictures_path.read_text())["pictures"]
+
+    def wanted(story: dict) -> bool:
+        named = names is None or story["name"] in names or story["he_name"] in names
+        if not named:
+            return False
+        previous = done.get(story["he_name"])
+        return previous is None or previous["input_hash"] != input_hash(story) or again
+
+    todo = [s for s in stories if wanted(s)]
+    found = {s["he_name"]: candidates(s, wikimedia) for s in todo}
+    requests = {
+        s["he_name"]: {"story": s, "candidates": found[s["he_name"]]}
+        for s in todo
+        if found[s["he_name"]]
+    }
+    picks = pick_all(requests)
+
+    out.mkdir(parents=True, exist_ok=True)
+    for n, story in enumerate(todo):
+        key = story["he_name"]
+        if key in requests and key not in picks:
+            continue  # Claude couldn't answer, so the next run asks again.
+        wikidata = picks.get(key)
+        entry = next((c for c in found[key] if c["id"] == wikidata), None)
+        done[key] = {
+            "input_hash": input_hash(story),
+            "wikidata": wikidata,
+            "picture": _picture(entry, wikimedia, out, public_url) if entry else None,
+        }
+        if n % 50 == 0:
+            _write(pictures_path, done, stories)
+    _write(pictures_path, done, stories)
+    return done
+
+
+def _picture(entry: dict, wikimedia: Wikimedia, out: Path, public_url: str) -> dict | None:
+    if not entry["image"]:
+        return None
+    file = wikimedia.picture(entry["image"])
+    if not usable(file["licence"]):
+        return None
+    webp = square_picture(wikimedia.download(file["url"]), faces=entry["person"])
+    sha256 = hashlib.sha256(webp).hexdigest()
+    (out / f"{sha256}.webp").write_bytes(webp)
+    return {
+        "url": f"{public_url}/app/pictures/{sha256}.webp",
+        "sha256": sha256,
+        "credit": {
+            "author": file["author"],
+            "licence": file["licence"],
+            "licence_url": file["licence_url"],
+            "source": file["page"],
+        },
+    }
+
+
+def input_hash(story: dict) -> str:
+    """A hash of everything a story's picture depends on: the story, the prompt and the model."""
+    inputs: dict[str, Any] = {
+        "he_name": story["he_name"],
+        "name": story["name"],
+        "text": story["text"],
+        "prompt": PROMPT,
+        "models": MODELS,
+    }
+    return hashlib.sha256(json.dumps(inputs, ensure_ascii=False).encode()).hexdigest()
+
+
+def _write(path: Path, done: dict[str, dict], stories: list[dict]) -> None:
+    """Write the pictures of the stories still in the guide, in the guide's order."""
+    pictures = {s["he_name"]: done[s["he_name"]] for s in stories if s["he_name"] in done}
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps({"pictures": pictures}, ensure_ascii=False, indent=2) + "\n")

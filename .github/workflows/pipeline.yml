@@ -144,7 +144,7 @@ jobs:
         id: changed
         run: |
           if [ "$GITHUB_EVENT_NAME" = workflow_dispatch ] || ! git diff --quiet HEAD^ HEAD -- \
-              pipeline/processed/street-guide.en.json pipeline/processed/recordings.json \
+              pipeline/processed/street-guide.en.json pipeline/processed/recordings.json pipeline/processed/pictures.json \
               pipeline/processed/street-index.json pipeline/src/derech_agav_pipeline/stories \
               pipeline/Dockerfile pipeline/uv.lock docker-compose.yml; then
             echo "stories=true" >> "$GITHUB_OUTPUT"

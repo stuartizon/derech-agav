@@ -20,8 +20,8 @@ One file per decision, numbered in sequence. See [0001](0001-record-architecture
 | [0014](0014-english-only-in-v1-built-for-hebrew.md) | English only in v1, built so Hebrew can be added later |
 | [0015](0015-no-analytics-crash-data-from-android-vitals.md) | No analytics; crash data from Android vitals only |
 | [0016](0016-publish-content-as-versioned-json.md) | Publish content as versioned JSON files with permanent IDs |
-| [0017](0017-ai-portraits-from-photos-where-possible.md) | Generate portraits with AI, from photos where possible |
-| [0018](0018-content-sources-and-credits.md) | Source content from the municipal street guide and OpenStreetMap |
+| [0017](0017-ai-portraits-from-photos-where-possible.md) | Generate portraits with AI, from photos where possible (superseded by 0037) |
+| [0018](0018-content-sources-and-credits.md) | Source content from the municipal street guide and OpenStreetMap (portraits superseded by 0037) |
 | [0019](0019-build-and-publish-content-in-ci.md) | Build and publish content in CI |
 | [0020](0020-app-id-and-minimum-android-version.md) | App ID `com.derechagav`, minimum Android 10 |
 | [0021](0021-record-test-walks-as-gpx-in-debug-builds.md) | Record test walks as GPX tracks, in debug builds only |
@@ -40,3 +40,4 @@ One file per decision, numbered in sequence. See [0001](0001-record-architecture
 | [0034](0034-point-the-app-to-the-current-stories-with-a-manifest.md) | Point the app to the current stories with a manifest on R2 |
 | [0035](0035-download-the-stories-from-the-manifest.md) | Download the stories from the manifest, not the app |
 | [0036](0036-ask-for-notifications-with-a-banner-on-the-map.md) | Ask for notifications with a banner on the map |
+| [0037](0037-real-pictures-from-wikidata-and-commons.md) | Show real pictures from Wikidata and Wikimedia Commons |

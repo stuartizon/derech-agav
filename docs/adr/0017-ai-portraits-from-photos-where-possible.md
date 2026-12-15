@@ -2,6 +2,8 @@
 
 Date: 2026-11-28
 
+Superseded by [0037](0037-real-pictures-from-wikidata-and-commons.md).
+
 ## Context
 
 Each person needs a portrait for the person screen, the street teaser and the collection. There are around 1,500 people in Tel Aviv, too many to illustrate by hand. Some, such as rabbis from centuries ago, have no photos at all. The visual style is bright and playful, but some streets honour Holocaust victims, fallen soldiers or victims of terror.
