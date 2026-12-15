@@ -9,6 +9,7 @@ from PIL import Image
 from derech_agav_pipeline.pictures.crop import Box, square_around, square_picture
 from derech_agav_pipeline.pictures.find import candidates, find_pictures, usable
 from derech_agav_pipeline.pictures.review import review_page
+from derech_agav_pipeline.pictures.wikimedia import WikimediaError
 
 
 def entity(
@@ -45,6 +46,8 @@ class FakeWikimedia:
 
     def search(self, text: str, language: str) -> list[str]:
         self.searched.append((text, language))
+        if text == "Broken":
+            raise WikimediaError("Wikidata said: internal_api_error")
         return self.found.get(text, [])
 
     def entities(self, ids: list[str]) -> dict[str, dict]:
@@ -118,6 +121,22 @@ def test_searches_without_titles() -> None:
     assert ("יצחק אלפסי", "he") in WIKIMEDIA.searched
 
 
+def test_searches_only_names_left_after_taking_out_titles() -> None:
+    WIKIMEDIA.searched.clear()
+
+    candidates({"he_name": "הרב", "name": "The Rabbi", "text": "A rabbi."}, WIKIMEDIA)
+
+    assert ("", "he") not in WIKIMEDIA.searched
+
+
+def test_leaves_a_story_wikidata_fails_on_for_the_next_run(tmp_path: Path) -> None:
+    broken = {"he_name": "שבור", "name": "Broken", "text": "A story."}
+
+    pictures = run(tmp_path, [broken, BIALIK], {"Hayim Nahman Bialik": "Q359705"})["pictures"]
+
+    assert set(pictures) == {"ביאליק, חיים נחמן"}
+
+
 def test_uses_only_licences_whose_terms_a_credit_meets() -> None:
     for licence in ("Public domain", "CC0", "CC BY 4.0", "CC BY-SA 3.0", "No restrictions"):
         assert usable(licence)
@@ -163,7 +182,28 @@ def test_crops_the_picked_entrys_picture_and_credits_it(tmp_path: Path) -> None:
         },
     }
     with Image.open(tmp_path / "out" / f"{sha256}.webp") as picture:
-        assert (picture.format, picture.size) == ("WEBP", (512, 512))
+        assert (picture.format, picture.size) == ("WEBP", (768, 768))
+    assert bialik["picture_size"] == 768
+
+
+def test_crops_older_pictures_again_at_the_current_size_without_asking_claude(
+    tmp_path: Path,
+) -> None:
+    first = run(tmp_path, [BIALIK, AV], {"Hayim Nahman Bialik": "Q359705", "Av": None})["pictures"]
+    pictures_path = tmp_path / "pictures.json"
+    older = json.loads(pictures_path.read_text())
+    # As a run before pictures were 768 pixels left it.
+    del older["pictures"]["ביאליק, חיים נחמן"]["picture_size"]
+    older["pictures"]["ביאליק, חיים נחמן"]["picture"]["sha256"] = "old"
+    pictures_path.write_text(json.dumps(older))
+
+    again = run(tmp_path, [BIALIK, AV], {})
+
+    assert again["asked"] == []
+    bialik = again["pictures"]["ביאליק, חיים נחמן"]
+    assert bialik["picture_size"] == 768
+    assert bialik["picture"] == first["ביאליק, חיים נחמן"]["picture"]
+    assert again["pictures"]["אב"] == first["אב"]
 
 
 def test_records_stories_with_no_entry_or_no_usable_picture(tmp_path: Path) -> None:
@@ -230,7 +270,7 @@ def test_without_a_face_takes_the_top_of_a_tall_picture_and_the_middle_of_a_wide
 
 def test_makes_a_square_webp() -> None:
     with Image.open(io.BytesIO(square_picture(jpeg(300, 400)))) as picture:
-        assert (picture.format, picture.size) == ("WEBP", (512, 512))
+        assert (picture.format, picture.size) == ("WEBP", (768, 768))
 
 
 def test_review_page_shows_each_picture_with_its_credit(tmp_path: Path) -> None:
