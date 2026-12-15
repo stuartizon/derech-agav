@@ -5,7 +5,9 @@ import androidx.datastore.core.DataStore
 import androidx.datastore.core.DataStoreFactory
 import androidx.datastore.core.Serializer
 import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.map
 import org.json.JSONException
 import org.json.JSONObject
 import java.io.File
@@ -21,8 +23,11 @@ class Settings(file: File, scope: CoroutineScope) {
         produceFile = { file },
     )
 
+    /** Whether the stories may download on mobile data, not only on Wi-Fi, as it changes. */
+    val mobileData: Flow<Boolean> = store.data.map { it.optBoolean(USE_MOBILE_DATA, false) }
+
     /** Whether the stories may download on mobile data, not only on Wi-Fi. */
-    suspend fun useMobileData(): Boolean = store.data.first().optBoolean(USE_MOBILE_DATA, false)
+    suspend fun useMobileData(): Boolean = mobileData.first()
 
     suspend fun setUseMobileData(use: Boolean) {
         store.updateData { JSONObject(it.toString()).put(USE_MOBILE_DATA, use) }

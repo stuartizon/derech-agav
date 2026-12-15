@@ -44,7 +44,13 @@ interface StoryDownloads {
     fun start()
 
     /** Downloads now on any connection, mobile data too, and later downloads too from now on. */
-    fun useMobileData()
+    fun useMobileData() = setUseMobileData(true)
+
+    /** Whether the stories may download on mobile data, not only on Wi-Fi. */
+    val usesMobileData: StateFlow<Boolean>
+
+    /** Lets the stories download on mobile data from now on, or has them wait for Wi-Fi. */
+    fun setUseMobileData(use: Boolean)
 }
 
 /** The app's story download, which lasts as long as the app does. */
@@ -94,10 +100,12 @@ class WorkStoryDownloads(
         }
     }
 
-    // Takes the place of the download waiting for Wi-Fi.
-    override fun useMobileData() {
-        enqueue(NetworkType.CONNECTED, ExistingWorkPolicy.REPLACE)
-        scope.launch { settings.setUseMobileData(true) }
+    override val usesMobileData: StateFlow<Boolean> = settings.mobileData.stateIn(scope, SharingStarted.Eagerly, false)
+
+    // Takes the place of any download already waiting or running, under the new rule.
+    override fun setUseMobileData(use: Boolean) {
+        enqueue(if (use) NetworkType.CONNECTED else NetworkType.UNMETERED, ExistingWorkPolicy.REPLACE)
+        scope.launch { settings.setUseMobileData(use) }
     }
 
     private fun enqueue(network: NetworkType, policy: ExistingWorkPolicy) {

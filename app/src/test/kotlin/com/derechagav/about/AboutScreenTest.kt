@@ -34,7 +34,7 @@ class AboutScreenTest {
 
     @Before
     fun showAbout() {
-        composeRule.setContent { DerechAgavTheme { AboutScreen(onBack = { backs++ }) } }
+        composeRule.setContent { DerechAgavTheme { AboutScreen(onBack = { backs++ }, useMobileData = false, onUseMobileDataChange = {}) } }
     }
 
     private fun startedIntent(): Intent = shadowOf(activity).nextStartedActivity

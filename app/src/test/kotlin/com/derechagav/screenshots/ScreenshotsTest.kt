@@ -329,13 +329,13 @@ class ScreenshotsTest {
 
     @Test
     fun about() {
-        composeRule.setContent { DerechAgavTheme { AboutScreen(onBack = {}) } }
+        composeRule.setContent { DerechAgavTheme { AboutScreen(onBack = {}, useMobileData = false, onUseMobileDataChange = {}) } }
         capture("about")
     }
 
     @Test
     fun `about, scrolled to the end`() {
-        composeRule.setContent { DerechAgavTheme { AboutScreen(onBack = {}) } }
+        composeRule.setContent { DerechAgavTheme { AboutScreen(onBack = {}, useMobileData = false, onUseMobileDataChange = {}) } }
         composeRule.onNodeWithText("Made in Tel Aviv").performScrollTo()
         capture("about-end")
     }

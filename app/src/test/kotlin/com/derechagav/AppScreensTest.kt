@@ -19,6 +19,8 @@ import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsEnabled
 import androidx.compose.ui.test.assertIsNotDisplayed
 import androidx.compose.ui.test.assertIsNotEnabled
+import androidx.compose.ui.test.assertIsOff
+import androidx.compose.ui.test.assertIsOn
 import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
 import androidx.compose.ui.test.onAllNodesWithContentDescription
 import androidx.compose.ui.test.onAllNodesWithTag
@@ -34,6 +36,7 @@ import androidx.compose.ui.test.hasAnyAncestor
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.isDialog
 import androidx.compose.ui.test.hasTestTag
+import androidx.compose.ui.test.isToggleable
 import androidx.compose.ui.test.swipeDown
 import androidx.compose.ui.test.swipeLeft
 import androidx.compose.ui.test.swipeRight
@@ -813,6 +816,43 @@ class AppScreensTest {
         composeRule.onNodeWithText("My Tel Aviv").assertIsDisplayed()
     }
 
+    private fun openAbout() {
+        openMap()
+        composeRule.onNodeWithContentDescription("My Tel Aviv").performClick()
+        composeRule.onNodeWithContentDescription("About").performClick()
+    }
+
+    private fun mobileDataSwitch() = composeRule.onNode(hasText("Use mobile data") and isToggleable())
+
+    @Test
+    fun `About's mobile data switch is off until the stories may use mobile data`() {
+        openAbout()
+
+        mobileDataSwitch().performScrollTo().assertIsOff()
+    }
+
+    @Test
+    fun `turning on About's mobile data switch lets the stories download on mobile data`() {
+        openAbout()
+
+        mobileDataSwitch().performScrollTo().performClick()
+
+        assertTrue(downloads.usesMobileData.value)
+        mobileDataSwitch().assertIsOn()
+    }
+
+    @Test
+    fun `turning off About's mobile data switch has the stories wait for Wi-Fi again`() {
+        downloads.usesMobileData.value = true
+        openAbout()
+        mobileDataSwitch().performScrollTo().assertIsOn()
+
+        mobileDataSwitch().performClick()
+
+        assertFalse(downloads.usesMobileData.value)
+        mobileDataSwitch().assertIsOff()
+    }
+
     @Test
     fun `while My Tel Aviv is open, the map underneath can't be reached`() {
         shadowOf(app).grantPermissions(ACCESS_FINE_LOCATION, ACCESS_COARSE_LOCATION)
@@ -1258,5 +1298,11 @@ private class StandInDownloads(status: StoryDownloadStatus) : StoryDownloads {
 
     override fun useMobileData() {
         mobileDataUses++
+    }
+
+    override val usesMobileData = MutableStateFlow(false)
+
+    override fun setUseMobileData(use: Boolean) {
+        usesMobileData.value = use
     }
 }
