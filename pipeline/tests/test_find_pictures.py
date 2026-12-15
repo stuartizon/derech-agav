@@ -62,7 +62,9 @@ def commons_file(name: str, licence: str, author: str = "Avraham Soskin") -> dic
         "url": f"https://upload.wikimedia.org/{name}",
         "page": f"https://commons.wikimedia.org/wiki/File:{name}",
         "licence": licence,
-        "licence_url": "https://creativecommons.org/licenses/by-sa/3.0" if "CC" in licence else None,
+        "licence_url": "https://creativecommons.org/licenses/by-sa/3.0"
+        if "CC" in licence
+        else None,
         "author": author,
     }
 
@@ -78,7 +80,9 @@ WIKIMEDIA = FakeWikimedia(
         "Isaac Alfasi": ["Q3"],
     },
     entities={
-        "Q359705": entity("Hayim Nahman Bialik", "Hebrew poet", ("Q5",), "+1873-01-09", "Bialik.jpg"),
+        "Q359705": entity(
+            "Hayim Nahman Bialik", "Hebrew poet", ("Q5",), "+1873-01-09", "Bialik.jpg"
+        ),
         "Q1": entity("Bialik", "family name", ("Q101352",)),
         "Q2": entity("Av", "Hebrew month", ("Q6",)),
         "Q3": entity("Isaac Alfasi", "rabbi", ("Q5",), image="Alfasi.jpg"),
@@ -163,9 +167,7 @@ def test_crops_the_picked_entrys_picture_and_credits_it(tmp_path: Path) -> None:
 
 
 def test_records_stories_with_no_entry_or_no_usable_picture(tmp_path: Path) -> None:
-    pictures = run(
-        tmp_path, [AV, ALFASI], {"Av": None, "Rabbi Isaac Alfasi": "Q3"}
-    )["pictures"]
+    pictures = run(tmp_path, [AV, ALFASI], {"Av": None, "Rabbi Isaac Alfasi": "Q3"})["pictures"]
 
     assert pictures["אב"]["wikidata"] is None
     assert pictures["אב"]["picture"] is None
@@ -179,7 +181,12 @@ def test_asks_only_about_stories_that_changed_or_are_named(tmp_path: Path) -> No
     again = run(tmp_path, [BIALIK, AV], {"Hayim Nahman Bialik": "Q359705", "Av": None})
     changed = {**AV, "text": "The fifth month, and the eleventh."}
     later = run(tmp_path, [BIALIK, changed], {"Hayim Nahman Bialik": "Q359705", "Av": None})
-    named = run(tmp_path, [BIALIK, changed], {"Hayim Nahman Bialik": "Q359705"}, names=["Bialik"])
+    named = run(
+        tmp_path,
+        [BIALIK, changed],
+        {"Hayim Nahman Bialik": "Q359705"},
+        names=["Hayim Nahman Bialik"],
+    )
 
     assert len(first["asked"]) == 2
     assert again["asked"] == []

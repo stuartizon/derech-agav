@@ -1,0 +1,94 @@
+name: Find pictures
+
+# Finds a picture of who or what each story is about, or each named story, on Wikidata and
+# Wikimedia Commons: Claude picks the story's Wikidata entry, and its picture is cropped square.
+# Uploads each new picture to R2 under app/pictures/, and commits
+# pipeline/processed/pictures.json, which lists them with their credits, back to the branch it's
+# started on. Claude's answers cost money, so it only runs by hand from the Actions tab. A story
+# already looked up isn't looked up again unless it has changed, or it's named and "again" is
+# ticked. Then it puts a page for checking the pictures on R2, at review/pictures-<branch>.html,
+# and links it in the run's summary.
+# It runs here, not on a laptop or in the cloud, because Wikimedia limits shared addresses.
+# Needs the ANTHROPIC_API_KEY secret, and the R2 secrets and variables the Pipeline workflow uses.
+
+on:
+  workflow_dispatch:
+    inputs:
+      names:
+        description: "Stories to look up, by English or Hebrew name, one per line (none for every story not yet looked up)"
+        required: false
+      again:
+        description: "Look the named stories up again"
+        type: boolean
+        default: false
+
+jobs:
+  find:
+    name: Find pictures
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    concurrency:
+      group: find-pictures-${{ github.ref }}
+      cancel-in-progress: false
+    permissions:
+      contents: write
+    env:
+      AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+      AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+      AWS_DEFAULT_REGION: auto
+      # R2 rejects the checksums newer AWS CLIs send by default.
+      AWS_REQUEST_CHECKSUM_CALCULATION: when_required
+      AWS_RESPONSE_CHECKSUM_VALIDATION: when_required
+      R2_ENDPOINT: https://${{ vars.R2_ACCOUNT_ID }}.r2.cloudflarestorage.com
+      R2_PUBLIC_URL: ${{ vars.R2_PUBLIC_URL }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.ref }}
+
+      - name: Find
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          NAMES: ${{ inputs.names }}
+          AGAIN: ${{ inputs.again }}
+        run: |
+          set -o pipefail
+          mapfile -t names < <(printf '%s\n' "$NAMES" | sed '/^[[:space:]]*$/d')
+          flags=()
+          if [ "$AGAIN" = true ]; then flags+=(--again); fi
+          ./go find-pictures "${flags[@]}" "${names[@]}" | tee find.log
+          grep '^Found' find.log >> "$GITHUB_STEP_SUMMARY" || true
+
+      # Even after a failure, upload what the run found: it saves as it goes.
+      - name: Upload the pictures to R2
+        id: upload
+        if: always()
+        run: |
+          shopt -s nullglob
+          for file in pipeline/out/pictures/*.webp; do
+            .github/scripts/upload-to-r2 "$file" app/pictures webp > /dev/null
+          done
+
+      # Only once every picture it lists is on R2.
+      - name: Commit the list of pictures
+        if: always() && steps.upload.outcome == 'success'
+        run: |
+          git add pipeline/processed/pictures.json
+          if git diff --cached --quiet; then
+            echo "Nothing changed."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "🖼️ Find pictures for the stories"
+          git push origin "HEAD:$GITHUB_REF_NAME"
+
+      - name: Put the review page on R2
+        if: always() && steps.upload.outcome == 'success'
+        run: |
+          ./go review-pictures
+          key="review/pictures-${GITHUB_REF_NAME//\//-}.html"
+          aws s3 cp --endpoint-url "$R2_ENDPOINT" --no-progress \
+            --content-type "text/html; charset=utf-8" --cache-control "no-cache" \
+            pipeline/out/pictures.html "s3://derech-agav/$key"
+          echo "Check the pictures: $R2_PUBLIC_URL/$key" >> "$GITHUB_STEP_SUMMARY"

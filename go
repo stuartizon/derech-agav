@@ -50,9 +50,17 @@ usage() {
     echo "                       Build pipeline/out/review.html, a page for listening to the recorded stories, newest"
     echo "                       first, marking those new or re-taken since BEFORE, an earlier recordings.json relative to pipeline/"
     echo
+    echo "Pictures, from Wikidata and Wikimedia Commons, in Docker:"
+    echo "  find-pictures [--again] [NAME...]"
+    echo "                       Find a picture for every story, or the named ones, into pipeline/out/pictures/, and list"
+    echo "                       them with their credits in pipeline/processed/pictures.json; Claude picks each story's"
+    echo "                       Wikidata entry; with --again, look the named stories up again (needs ANTHROPIC_API_KEY"
+    echo "                       and R2_PUBLIC_URL; costs money, and skips stories already looked up)"
+    echo "  review-pictures      Build pipeline/out/pictures.html, a page for checking the pictures and their credits"
+    echo
     echo "Stories, in Docker:"
     echo "  build-stories        Build pipeline/out/stories.json, the stories file the app downloads, from the guide in"
-    echo "                       English, the recordings and the street index (CI runs it when publishing the stories)"
+    echo "                       English, the recordings, the pictures and the street index (CI runs it when publishing the stories)"
     echo "  build-manifest ON_R2 Write pipeline/out/manifest.json, which points the app to the stories file on R2, after"
     echo "                       checking every recording it lists is in ON_R2, a list of the recording files on R2,"
     echo "                       relative to pipeline/ (needs R2_PUBLIC_URL; CI runs it when publishing the stories)"
@@ -173,7 +181,7 @@ case "$command" in
         ;;
     build-stories)
         pipeline uv run --locked build-stories processed/street-guide.en.json processed/recordings.json \
-            processed/street-index.json out/stories.json
+            processed/pictures.json processed/street-index.json out/stories.json
         ;;
     build-manifest)
         pipeline uv run --locked build-manifest out/stories.json "$R2_PUBLIC_URL" "$1" out/manifest.json
@@ -183,6 +191,12 @@ case "$command" in
         ;;
     review-recordings)
         pipeline uv run --locked review-recordings processed/street-guide.en.json processed/pointed-names.json processed/recordings.json "$1" out/review.html
+        ;;
+    find-pictures)
+        pipeline uv run --locked find-pictures processed/street-guide.en.json processed/pictures.json out/pictures "$@"
+        ;;
+    review-pictures)
+        pipeline uv run --locked review-pictures processed/street-guide.en.json processed/pictures.json out/pictures.html
         ;;
     validate-style)
         npx --yes --package @maplibre/maplibre-gl-style-spec@26.5.1 gl-style-validate map-style/style.json

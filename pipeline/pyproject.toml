@@ -7,7 +7,7 @@ requires-python = ">=3.13"
 dependencies = [
     "anthropic>=2.14.0",
     "mapbox-vector-tile>=2.2.0",
-    "opencv-python-headless>=5.1.0.95",
+    "opencv-python-headless>=4.12.0.88,<5",
     "osmium>=4.3.2",
     "pillow>=13.0.0",
     "pmtiles>=3.8.1",
@@ -26,6 +26,8 @@ translate-street-guide = "derech_agav_pipeline.street_guide.cli:translate_main"
 fetch-street-register = "derech_agav_pipeline.street_ids.cli:fetch_register_main"
 record-stories = "derech_agav_pipeline.recordings.cli:record_main"
 review-recordings = "derech_agav_pipeline.recordings.cli:review_main"
+find-pictures = "derech_agav_pipeline.pictures.cli:find_main"
+review-pictures = "derech_agav_pipeline.pictures.cli:review_main"
 build-stories = "derech_agav_pipeline.stories.cli:stories_main"
 build-manifest = "derech_agav_pipeline.stories.cli:manifest_main"
 
