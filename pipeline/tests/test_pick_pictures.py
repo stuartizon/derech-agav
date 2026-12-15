@@ -12,11 +12,13 @@ class FakeBatches:
     def __init__(self, answers: dict[str, dict[str, dict | None]]) -> None:
         self._answers = answers
         self.models: list[list[str]] = []
+        self.requests: list[dict] = []
         self._batches: dict[str, list[dict]] = {}
 
     def create(self, requests: list[dict]) -> SimpleNamespace:
         batch_id = f"batch-{len(self._batches)}"
         self._batches[batch_id] = requests
+        self.requests += requests
         self.models.append([request["params"]["model"] for request in requests])
         return SimpleNamespace(id=batch_id, processing_status="ended")
 
@@ -103,3 +105,38 @@ def test_asks_nothing_when_there_is_nothing_to_ask() -> None:
 
     assert pick({}) == {}
     assert batches.models == []
+
+
+def test_asks_every_story_with_the_same_answer_shape_so_it_is_compiled_once() -> None:
+    pick, batches = picker(
+        {
+            "claude-haiku-5-5": {
+                "Bialik": {"wikidata": "Q1", "sure": True},
+                "Herzl": {"wikidata": "Q2", "sure": True},
+            }
+        }
+    )
+    pick(
+        {
+            "bialik": ask("Bialik"),
+            "herzl": {**ask("Herzl"), "candidates": [{"id": "Q2", "label": "Herzl"}]},
+        }
+    )
+
+    formats = [
+        json.dumps(request["params"]["output_config"]["format"], sort_keys=True)
+        for request in batches.requests
+    ]
+    assert len(set(formats)) == 1
+
+
+def test_treats_an_entry_that_was_not_a_candidate_as_unsure_and_never_picks_it() -> None:
+    pick, batches = picker(
+        {
+            "claude-haiku-5-5": {"Bialik": {"wikidata": "Q9", "sure": True}},
+            "claude-opus-5-5": {"Bialik": {"wikidata": "Q9", "sure": True}},
+        }
+    )
+
+    assert pick({"bialik": ask("Bialik")}) == {"bialik": None}
+    assert batches.models == [["claude-haiku-5-5"], ["claude-opus-5-5"]]

@@ -35,17 +35,18 @@ more before deciding."""
 type Request = dict[str, Any]
 
 
-def schema(ids: list[str]) -> dict:
-    """An answer that can only be one of these IDs, or null."""
-    return {
-        "type": "object",
-        "properties": {
-            "wikidata": {"anyOf": [{"type": "string", "enum": ids}, {"type": "null"}]},
-            "sure": {"type": "boolean"},
-        },
-        "required": ["wikidata", "sure"],
-        "additionalProperties": False,
-    }
+# The same answer shape for every story: the API compiles each new shape before using it, and
+# only so many a minute, so a shape per story makes most of a batch fail. Whether the ID is one
+# of the story's candidates is checked once the answer is back.
+SCHEMA = {
+    "type": "object",
+    "properties": {
+        "wikidata": {"anyOf": [{"type": "string"}, {"type": "null"}]},
+        "sure": {"type": "boolean"},
+    },
+    "required": ["wikidata", "sure"],
+    "additionalProperties": False,
+}
 
 
 def params(request: Request, model: str) -> dict:
@@ -62,7 +63,7 @@ def params(request: Request, model: str) -> dict:
         "messages": [{"role": "user", "content": json.dumps(content, ensure_ascii=False)}],
         "output_config": {
             "effort": "low",
-            "format": {"type": "json_schema", "schema": schema([c["id"] for c in candidates])},
+            "format": {"type": "json_schema", "schema": SCHEMA},
         },
     }
 
@@ -116,10 +117,19 @@ class ClaudePicker:
             key = keys[int(result.custom_id.removeprefix("story-"))]
             message = result.result.message if result.result.type == "succeeded" else None
             if message is None or message.stop_reason != "end_turn":
-                print(f"{model} couldn't answer about {key}: {result.result.type}", file=sys.stderr)
+                why = (
+                    getattr(getattr(result.result, "error", None), "error", None)
+                    or result.result.type
+                )
+                print(f"{model} couldn't answer about {key}: {why}", file=sys.stderr)
                 continue
             text = next(block.text for block in message.content if block.type == "text")
-            answers[key] = json.loads(text)
+            answer = json.loads(text)
+            ids = {candidate["id"] for candidate in requests[key]["candidates"]}
+            if answer["wikidata"] is not None and answer["wikidata"] not in ids:
+                # Not one of the entries it was given, so never picked.
+                answer = {"wikidata": None, "sure": False}
+            answers[key] = answer
         unsure = sum(not answer["sure"] for answer in answers.values())
         print(f"{model} answered about {len(answers)}, unsure of {unsure}", flush=True)
         return answers

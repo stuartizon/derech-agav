@@ -12,12 +12,14 @@ cheap to re-run when a few stories change.
 import hashlib
 import json
 import re
+import sys
 from collections.abc import Callable
 from pathlib import Path
 from typing import Any, Protocol
 
-from .crop import square_picture
+from .crop import SIZE, square_picture
 from .pick import MODELS, PROMPT
+from .wikimedia import WikimediaError
 
 type PickAll = Callable[[dict[str, dict]], dict[str, str | None]]
 
@@ -50,31 +52,34 @@ class Wikimedia(Protocol):
 
 def candidates(story: dict, wikimedia: Wikimedia) -> list[dict]:
     """The Wikidata entries found by the story's English and Hebrew names, best first."""
-    english = _TITLES.sub("", story["name"])
+    names = [(_TITLES.sub("", story["name"]).strip(), "en"), (hebrew(story["he_name"]), "he")]
+    # A name that was only a title leaves nothing to search for.
     ids = list(
         dict.fromkeys(
-            wikimedia.search(english, "en") + wikimedia.search(hebrew(story["he_name"]), "he")
+            id for name, language in names if name for id in wikimedia.search(name, language)
         )
     )
     entities = wikimedia.entities(ids) if ids else {}
     found = []
     for id in ids:
         entity = entities.get(id, {})
-        kinds = set(_values(entity, "P31"))
-        if kinds & _NAMES or not entity:
+        if set(_values(entity, "P31")) & _NAMES or not entity:
             continue
-        found.append(
-            {
-                "id": id,
-                "label": entity.get("labels", {}).get("en", {}).get("value"),
-                "description": entity.get("descriptions", {}).get("en", {}).get("value"),
-                "person": _PERSON in kinds,
-                "born": next(iter(_values(entity, "P569")), None),
-                "died": next(iter(_values(entity, "P570")), None),
-                "image": next(iter(_values(entity, "P18")), None),
-            }
-        )
+        found.append(_candidate(id, entity))
     return found
+
+
+def _candidate(id: str, entity: dict) -> dict:
+    """What Claude is told about a Wikidata entry, and where its picture is."""
+    return {
+        "id": id,
+        "label": entity.get("labels", {}).get("en", {}).get("value"),
+        "description": entity.get("descriptions", {}).get("en", {}).get("value"),
+        "person": _PERSON in _values(entity, "P31"),
+        "born": next(iter(_values(entity, "P569")), None),
+        "died": next(iter(_values(entity, "P570")), None),
+        "image": next(iter(_values(entity, "P18")), None),
+    }
 
 
 def hebrew(heading: str) -> str:
@@ -139,8 +144,14 @@ def find_pictures(
         previous = done.get(story["he_name"])
         return previous is None or previous["input_hash"] != input_hash(story) or again
 
-    todo = [s for s in stories if wanted(s)]
-    found = {s["he_name"]: candidates(s, wikimedia) for s in todo}
+    found: dict[str, list[dict]] = {}
+    for story in (s for s in stories if wanted(s)):
+        try:
+            found[story["he_name"]] = candidates(story, wikimedia)
+        except WikimediaError as error:
+            # Left out, so the next run looks it up again.
+            print(f"Couldn't look up {story['he_name']}: {error}", file=sys.stderr)
+    todo = [s for s in stories if s["he_name"] in found]
     requests = {
         s["he_name"]: {"story": s, "candidates": found[s["he_name"]]}
         for s in todo
@@ -159,11 +170,33 @@ def find_pictures(
             "input_hash": input_hash(story),
             "wikidata": wikidata,
             "picture": _picture(entry, wikimedia, out, public_url) if entry else None,
+            "picture_size": SIZE,
         }
         if n % 50 == 0:
             _write(pictures_path, done, stories)
+    _crop_again(done, wikimedia, out, public_url)
     _write(pictures_path, done, stories)
     return done
+
+
+def _crop_again(done: dict[str, dict], wikimedia: Wikimedia, out: Path, public_url: str) -> None:
+    """Crops the pictures cropped at another size again, from the entries Claude picked."""
+    older = {
+        key: found
+        for key, found in done.items()
+        if found["picture"] and found.get("picture_size") != SIZE
+    }
+    if not older:
+        return
+    print(f"Cropping {len(older)} pictures again at {SIZE} pixels", flush=True)
+    entities = wikimedia.entities(sorted({found["wikidata"] for found in older.values()}))
+    for found in older.values():
+        entity = entities.get(found["wikidata"])
+        if entity:
+            found["picture"] = _picture(
+                _candidate(found["wikidata"], entity), wikimedia, out, public_url
+            )
+            found["picture_size"] = SIZE
 
 
 def _picture(entry: dict, wikimedia: Wikimedia, out: Path, public_url: str) -> dict | None:

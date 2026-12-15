@@ -16,6 +16,10 @@ USER_AGENT = "DerechAgavPipeline/1.0 (https://github.com/stuartizon/derech-agav)
 _WIDTH = 1280
 
 
+class WikimediaError(Exception):
+    """Wikidata or Commons answered with an error, not what was asked for."""
+
+
 class Wikimedia:
     """Searches Wikidata, reads its entries, and reads and downloads pictures from Commons."""
 
@@ -71,7 +75,11 @@ class Wikimedia:
 
     def _api(self, host: str, **params: object) -> dict:
         query = urllib.parse.urlencode({**params, "format": "json"})
-        return json.loads(self._get(f"https://{host}/w/api.php?{query}"))
+        found = json.loads(self._get(f"https://{host}/w/api.php?{query}"))
+        if "error" in found:
+            error = found["error"]
+            raise WikimediaError(f"{host} said: {error.get('code')}: {error.get('info')}")
+        return found
 
     def _get(self, url: str) -> bytes:
         request = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
