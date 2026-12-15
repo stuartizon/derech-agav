@@ -975,14 +975,15 @@
     "אירוּס": {
       "input_hash": "646607efecf32324737015d78a67567481f63799467f422d3ca4c7ee766c8c26",
       "wikidata": "Q156901",
+      "chosen": "Iris_sanguinea_cultivar,_Wakehurst_Place,_UK_-_Diliff.jpg",
       "picture": {
-        "url": "https://pub-5e092e9cf4bc41f39b4debb908ef6ee7.r2.dev/app/pictures/31760edba68a10b6237056f8e44e1cb195f8d82eb67b13772cafb52859c10951.webp",
-        "sha256": "31760edba68a10b6237056f8e44e1cb195f8d82eb67b13772cafb52859c10951",
+        "url": "https://pub-5e092e9cf4bc41f39b4debb908ef6ee7.r2.dev/app/pictures/8bc7dae8ec6a030569a2223802e20e63c70aa086e21b0f53bbca5d561636cbe2.webp",
+        "sha256": "8bc7dae8ec6a030569a2223802e20e63c70aa086e21b0f53bbca5d561636cbe2",
         "credit": {
-          "author": "Za",
+          "author": "Diliff",
           "licence": "CC BY-SA 3.0",
-          "licence_url": "http://creativecommons.org/licenses/by-sa/3.0/",
-          "source": "https://commons.wikimedia.org/wiki/File:Iris_germanica_001.jpg"
+          "licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
+          "source": "https://commons.wikimedia.org/wiki/File:Iris_sanguinea_cultivar,_Wakehurst_Place,_UK_-_Diliff.jpg"
         }
       },
       "picture_size": 768
@@ -1227,14 +1228,15 @@
     "בית הכנסת הגדול": {
       "input_hash": "5c83429af87e14ce5df6184f3b1ecca9f9f9146e03a791bc1ca3a268ca7b6682",
       "wikidata": "Q2916686",
+      "chosen": "108013_tel_aviv_-_the_great_synagogue_PikiWiki_Israel.jpg",
       "picture": {
-        "url": "https://pub-5e092e9cf4bc41f39b4debb908ef6ee7.r2.dev/app/pictures/957925eefcf6fa1a9eed4cf00368ed4130fed37ffd8fcae271e7fca828764ee3.webp",
-        "sha256": "957925eefcf6fa1a9eed4cf00368ed4130fed37ffd8fcae271e7fca828764ee3",
+        "url": "https://pub-5e092e9cf4bc41f39b4debb908ef6ee7.r2.dev/app/pictures/6977ca053b59837b0548e5cd332ff1d15905364c3860ddaaf60fe714ba38b9d2.webp",
+        "sha256": "6977ca053b59837b0548e5cd332ff1d15905364c3860ddaaf60fe714ba38b9d2",
         "credit": {
-          "author": "Yair Haklai",
-          "licence": "CC BY-SA 3.0",
-          "licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
-          "source": "https://commons.wikimedia.org/wiki/File:Tel_Aviv%27s_Great_Synagogue.jpg"
+          "author": "Unknown author",
+          "licence": "Public domain",
+          "licence_url": null,
+          "source": "https://commons.wikimedia.org/wiki/File:108013_tel_aviv_-_the_great_synagogue_PikiWiki_Israel.jpg"
         }
       },
       "picture_size": 768
@@ -1284,14 +1286,15 @@
     "אדמונד היינמן הנרי אלנבי": {
       "input_hash": "1d798a8ef69f9a79b43e8680e9de8ec2cb474d896cd8eb1ef0d48a4b7f4263a3",
       "wikidata": "Q334846",
+      "chosen": "Edmund_Allenby.jpg",
       "picture": {
-        "url": "https://pub-5e092e9cf4bc41f39b4debb908ef6ee7.r2.dev/app/pictures/b0abfe530daa1ac7c0f4b05110697e392ad6a66d63078e88001865c1a724a213.webp",
-        "sha256": "b0abfe530daa1ac7c0f4b05110697e392ad6a66d63078e88001865c1a724a213",
+        "url": "https://pub-5e092e9cf4bc41f39b4debb908ef6ee7.r2.dev/app/pictures/b838e8e56a80fd1d861d8cac765fadc4870f8f6f699ae1ff85a08dbaf75b7897.webp",
+        "sha256": "b838e8e56a80fd1d861d8cac765fadc4870f8f6f699ae1ff85a08dbaf75b7897",
         "credit": {
-          "author": "Henry Walter Barnett",
+          "author": "Unknown author",
           "licence": "Public domain",
           "licence_url": null,
-          "source": "https://commons.wikimedia.org/wiki/File:Ed-Allenby.jpg"
+          "source": "https://commons.wikimedia.org/wiki/File:Edmund_Allenby.jpg"
         }
       },
       "picture_size": 768
