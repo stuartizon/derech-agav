@@ -947,11 +947,11 @@ class AppScreensTest {
     }
 
     @Test
-    fun `Not now hides the notifications banner without asking`() {
+    fun `the notifications banner's close button hides it without asking`() {
         shadowOf(app).grantPermissions(ACCESS_FINE_LOCATION, ACCESS_COARSE_LOCATION)
         openMap()
 
-        composeRule.onNodeWithText("Not now").performClick()
+        composeRule.onNodeWithContentDescription("Not now").performClick()
 
         composeRule.onAllNodesWithText("Turn on notifications").assertCountEquals(0)
         assertNull(shadowOf(activity).lastRequestedPermission)
