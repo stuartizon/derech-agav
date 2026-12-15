@@ -2182,14 +2182,15 @@
     "בועז לפנהס": {
       "input_hash": "adf90564a44493338c47234ffe1d9b12315ef893ad00a7931ff2f5a717fbe5ac",
       "wikidata": "Q212253",
+      "chosen": "RUTH_AND_BOAZ.PNG",
       "picture": {
-        "url": "https://pub-5e092e9cf4bc41f39b4debb908ef6ee7.r2.dev/app/pictures/f33d5dd770e29c46888ad5f0de4c6022f0ea94829b996a672a4ba29da9b81cc6.webp",
-        "sha256": "f33d5dd770e29c46888ad5f0de4c6022f0ea94829b996a672a4ba29da9b81cc6",
+        "url": "https://pub-5e092e9cf4bc41f39b4debb908ef6ee7.r2.dev/app/pictures/ab5e81322d802c199296e5c896c4cefa20ce065a311790032b8c1cbefd04f15c.webp",
+        "sha256": "ab5e81322d802c199296e5c896c4cefa20ce065a311790032b8c1cbefd04f15c",
         "credit": {
-          "author": "The original uploader was Paenultima at German Wikipedia .",
+          "author": "Eduard Holbein",
           "licence": "Public domain",
           "licence_url": null,
-          "source": "https://commons.wikimedia.org/wiki/File:RembrandtBoasRuth.jpg"
+          "source": "https://commons.wikimedia.org/wiki/File:RUTH_AND_BOAZ.PNG"
         }
       },
       "picture_size": 768
