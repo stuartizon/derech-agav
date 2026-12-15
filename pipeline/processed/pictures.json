@@ -2015,14 +2015,15 @@
     "אַָשׁקְלוֹן": {
       "input_hash": "ac2fb1e93ea0070542e41cbad08e5956e1a744435131df946e433609f269a828",
       "wikidata": "Q60956",
+      "chosen": "המכללה_האקדמית_אשקלון.jpg",
       "picture": {
-        "url": "https://pub-5e092e9cf4bc41f39b4debb908ef6ee7.r2.dev/app/pictures/f656876ce4f12f0c1692febc09bb51ca79cb3729f04086f9a3ec8a453f9754cf.webp",
-        "sha256": "f656876ce4f12f0c1692febc09bb51ca79cb3729f04086f9a3ec8a453f9754cf",
+        "url": "https://pub-5e092e9cf4bc41f39b4debb908ef6ee7.r2.dev/app/pictures/a5ba9441561ba966fdd82621e01f514c2374d39ce2b35b0f3cf217f905f5428a.webp",
+        "sha256": "a5ba9441561ba966fdd82621e01f514c2374d39ce2b35b0f3cf217f905f5428a",
         "credit": {
-          "author": "Wikipod",
-          "licence": "Public domain",
-          "licence_url": null,
-          "source": "https://commons.wikimedia.org/wiki/File:Ashkelonskyline.jpg"
+          "author": "שלמהמ21",
+          "licence": "CC BY-SA 4.0",
+          "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+          "source": "https://commons.wikimedia.org/wiki/File:%D7%94%D7%9E%D7%9B%D7%9C%D7%9C%D7%94_%D7%94%D7%90%D7%A7%D7%93%D7%9E%D7%99%D7%AA_%D7%90%D7%A9%D7%A7%D7%9C%D7%95%D7%9F.jpg"
         }
       },
       "picture_size": 768
