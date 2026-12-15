@@ -1190,13 +1190,13 @@ class AppScreensTest {
     }
 
     @Test
-    fun `wait for Wi-Fi closes the question and keeps waiting`() {
+    fun `wait closes the question and keeps waiting for Wi-Fi`() {
         shadowOf(app).grantPermissions(ACCESS_FINE_LOCATION, ACCESS_COARSE_LOCATION)
         downloads.status.value = StoryDownloadStatus.WaitingForWiFi
         openMap()
 
         composeRule.onNodeWithText("Use mobile data").performClick()
-        composeRule.onNodeWithText("Wait for Wi-Fi").performClick()
+        composeRule.onNodeWithText("Wait").performClick()
 
         assertEquals(0, downloads.mobileDataUses)
         composeRule.onAllNodesWithText("Use mobile data?").assertCountEquals(0)

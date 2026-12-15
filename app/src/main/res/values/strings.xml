@@ -29,7 +29,7 @@
     <string name="story_download_use_mobile_data">Use mobile data</string>
     <string name="story_download_mobile_data_title">Use mobile data?</string>
     <string name="story_download_mobile_data_body">The stories are a one-time download of about 800 MB. Or wait, and they download by themselves on Wi-Fi.</string>
-    <string name="story_download_wait_for_wifi">Wait for Wi-Fi</string>
+    <string name="story_download_wait">Wait</string>
     <string name="story_download_now">Download now</string>
     <string name="walk_end">End walk</string>
     <string name="walk_channel">Walks</string>
