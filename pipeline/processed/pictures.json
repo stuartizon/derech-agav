@@ -8918,14 +8918,15 @@
     "חבקוק": {
       "input_hash": "6066f1628f4147c8cad1ba6bc93283fdaf4ececfce6e09b436704b10f4dc298e",
       "wikidata": "Q135106",
+      "chosen": "Habakkuk_Hajdudorog.JPG",
       "picture": {
-        "url": "https://pub-5e092e9cf4bc41f39b4debb908ef6ee7.r2.dev/app/pictures/6bd1e7fb6c5c50655c0c050dcf8266a96d266c3f208dffd6bc5bde7ad33f01a1.webp",
-        "sha256": "6bd1e7fb6c5c50655c0c050dcf8266a96d266c3f208dffd6bc5bde7ad33f01a1",
+        "url": "https://pub-5e092e9cf4bc41f39b4debb908ef6ee7.r2.dev/app/pictures/89ccef011f0ddc42397bdff0b26fb9dc2f214309a4e9697055e24d68c690277a.webp",
+        "sha256": "89ccef011f0ddc42397bdff0b26fb9dc2f214309a4e9697055e24d68c690277a",
         "credit": {
-          "author": "18 century icon painter",
-          "licence": "Public domain",
-          "licence_url": null,
-          "source": "https://commons.wikimedia.org/wiki/File:Habakkuk.jpg"
+          "author": "Jojojoe",
+          "licence": "CC BY-SA 3.0",
+          "licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
+          "source": "https://commons.wikimedia.org/wiki/File:Habakkuk_Hajdudorog.JPG"
         }
       },
       "picture_size": 768
