@@ -42,7 +42,8 @@ fun PictureCredit(credit: Credit, modifier: Modifier = Modifier) {
 fun creditText(credit: Credit): String? {
     val licence = credit.licence.lowercase()
     if (FREE.any { licence.startsWith(it) }) return null
-    val author = credit.author?.takeUnless { it.equals("Unknown author", ignoreCase = true) }
+    // Commons says "Unknown author", or the pipeline "Unknown" when Commons says nothing.
+    val author = credit.author?.takeUnless { it.startsWith("Unknown", ignoreCase = true) }
     return listOfNotNull(author, credit.licence).joinToString(", ")
 }
 

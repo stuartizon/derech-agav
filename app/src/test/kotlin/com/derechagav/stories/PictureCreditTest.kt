@@ -22,6 +22,7 @@ class PictureCreditTest {
     fun `credits only the licence when the author isn't known`() {
         assertEquals("CC BY 4.0", creditText(herzl.copy(author = null, licence = "CC BY 4.0")))
         assertEquals("CC BY 4.0", creditText(herzl.copy(author = "Unknown author", licence = "CC BY 4.0")))
+        assertEquals("CC BY 4.0", creditText(herzl.copy(author = "Unknown", licence = "CC BY 4.0")))
     }
 
     @Test
