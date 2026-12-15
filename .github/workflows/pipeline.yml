@@ -152,16 +152,19 @@ jobs:
             echo "The stories didn't change, so there's nothing new to publish." >> "$GITHUB_STEP_SUMMARY"
           fi
 
+      # The folder is made here, by the runner, before Docker writes into it as root, so the next
+      # step can write there too.
       - name: Build the stories file
         if: steps.changed.outputs.stories
-        run: ./go build-stories
+        run: |
+          mkdir -p pipeline/out
+          ./go build-stories
 
       # The recordings are uploaded when they're recorded. The manifest is written only if every
       # one the stories file lists is on R2, so the app never sees a recording it can't download.
       - name: Write the manifest
         if: steps.changed.outputs.stories
         run: |
-          mkdir -p pipeline/out
           aws s3api list-objects-v2 --endpoint-url "$R2_ENDPOINT" --bucket derech-agav --prefix app/audio/ \
               --query 'Contents[].Key' --output text | tr '\t' '\n' | sed 's#.*/##' > pipeline/out/recordings-on-r2.txt
           ./go build-manifest out/recordings-on-r2.txt
