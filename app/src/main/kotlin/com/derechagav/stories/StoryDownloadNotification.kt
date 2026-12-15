@@ -16,13 +16,23 @@ import kotlin.math.ceil
  * of how many and about how long is left, with a progress bar. It can't be swiped away while the
  * download runs, and goes when it ends. Tapping it opens the app.
  */
-fun storyDownloadNotification(context: Context, done: Int, total: Int, minutesLeft: Int?): Notification {
+fun storyDownloadNotification(context: Context, done: Int, total: Int, minutesLeft: Int?): Notification =
+    progressNotification(context, R.string.story_download_notification_title, done, total, minutesLeft)
+
+/**
+ * An update's notification, like the first download's but "Updating stories", counting only the
+ * update's [total] new recordings, without a guess at how long is left, since updates are short.
+ */
+fun storyUpdateNotification(context: Context, done: Int, total: Int): Notification =
+    progressNotification(context, R.string.story_update_notification_title, done, total, minutesLeft = null)
+
+private fun progressNotification(context: Context, title: Int, done: Int, total: Int, minutesLeft: Int?): Notification {
     context.getSystemService(NotificationManager::class.java).createNotificationChannel(
         NotificationChannel(CHANNEL_ID, context.getString(R.string.story_download_channel), NotificationManager.IMPORTANCE_LOW),
     )
     val builder = Notification.Builder(context, CHANNEL_ID)
         .setSmallIcon(R.drawable.ic_notification)
-        .setContentTitle(context.getString(R.string.story_download_notification_title))
+        .setContentTitle(context.getString(title))
         .setContentText(downloadProgressText(context, done, total, minutesLeft))
         .setProgress(total, done, false)
         .setContentIntent(openAppIntent(context))

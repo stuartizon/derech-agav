@@ -32,6 +32,7 @@
     <string name="story_download_offline">Offline, stories download later</string>
     <string name="story_download_channel">Downloading stories</string>
     <string name="story_download_notification_title">Downloading stories</string>
+    <string name="story_update_notification_title">Updating stories</string>
     <string name="story_download_progress">%1$s of %2$s</string>
     <string name="story_download_under_a_minute_left">%1$s, less than a minute left</string>
     <plurals name="story_download_minutes_left">
