@@ -55,7 +55,8 @@ usage() {
     echo "                       Find a picture for every story, or the named ones, into pipeline/out/pictures/, and list"
     echo "                       them with their credits in pipeline/processed/pictures.json; Claude picks each story's"
     echo "                       Wikidata entry; with --again, look the named stories up again (needs ANTHROPIC_API_KEY"
-    echo "                       and R2_PUBLIC_URL; costs money, and skips stories already looked up)"
+    echo "                       and R2_PUBLIC_URL; costs money, and skips stories already looked up); a story in"
+    echo "                       pipeline/processed/picture-choices.json gets the Commons file chosen there instead"
     echo "  review-pictures      Build pipeline/out/pictures.html, a page for checking the pictures and their credits"
     echo
     echo "Stories, in Docker:"
@@ -193,7 +194,8 @@ case "$command" in
         pipeline uv run --locked review-recordings processed/street-guide.en.json processed/pointed-names.json processed/recordings.json "$1" out/review.html
         ;;
     find-pictures)
-        pipeline uv run --locked find-pictures processed/street-guide.en.json processed/pictures.json out/pictures "$@"
+        pipeline uv run --locked find-pictures processed/street-guide.en.json processed/pictures.json out/pictures \
+            --choices processed/picture-choices.json "$@"
         ;;
     review-pictures)
         pipeline uv run --locked review-pictures processed/street-guide.en.json processed/pictures.json out/pictures.html

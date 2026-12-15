@@ -54,10 +54,15 @@ class FakeWikimedia:
         return {i: self.entities_by_id[i] for i in ids}
 
     def picture(self, file: str) -> dict:
+        if file not in self.files:
+            raise WikimediaError(f"No file {file} on Commons")
         return self.files[file]
 
     def download(self, url: str) -> bytes:
-        return jpeg(300, 400)
+        # Darker to the right, so each part of it looks different.
+        out = io.BytesIO()
+        Image.linear_gradient("L").rotate(90).resize((300, 400)).save(out, "JPEG")
+        return out.getvalue()
 
 
 def commons_file(name: str, licence: str, author: str = "Avraham Soskin") -> dict:
@@ -93,6 +98,7 @@ WIKIMEDIA = FakeWikimedia(
     files={
         "Bialik.jpg": commons_file("Bialik.jpg", "Public domain"),
         "Alfasi.jpg": commons_file("Alfasi.jpg", "GFDL"),
+        "Bialik_1920.jpg": commons_file("Bialik_1920.jpg", "CC BY-SA 3.0", "Ze'ev Aleksandrowicz"),
     },
 )
 
@@ -251,7 +257,8 @@ def test_frames_a_face_with_room_around_it() -> None:
 
     assert box.width == box.height
     assert box.left <= 200 - 100 and box.left + box.width >= 400 + 100
-    assert box.top <= 150 - 60 and box.top + box.height >= 350 + 150
+    # The face found runs from the eyebrows to the chin, so the forehead and hair need room too.
+    assert box.top <= 150 - 140 and box.top + box.height >= 350 + 150
     assert box.left >= 0 and box.top >= 0
     assert box.left + box.width <= 600 and box.top + box.height <= 800
 
@@ -283,3 +290,152 @@ def test_review_page_shows_each_picture_with_its_credit(tmp_path: Path) -> None:
     assert "Avraham Soskin" in page
     assert "https://www.wikidata.org/wiki/Q359705" in page
     assert "Av" in page and "No picture" in page
+
+
+def test_uses_the_commons_file_chosen_for_a_story_without_asking_claude(tmp_path: Path) -> None:
+    run(tmp_path, [BIALIK], {"Hayim Nahman Bialik": "Q359705"})
+
+    chosen = run(tmp_path, [BIALIK], {}, choices={"ביאליק, חיים נחמן": {"file": "Bialik_1920.jpg"}})
+
+    bialik = chosen["pictures"]["ביאליק, חיים נחמן"]
+    assert chosen["asked"] == []
+    assert bialik["chosen"] == "Bialik_1920.jpg"
+    assert bialik["picture"]["credit"]["source"].endswith("File:Bialik_1920.jpg")
+    assert (tmp_path / "out" / f"{bialik['picture']['sha256']}.webp").exists()
+
+
+def test_a_story_chosen_to_have_no_picture_gets_none(tmp_path: Path) -> None:
+    run(tmp_path, [BIALIK], {"Hayim Nahman Bialik": "Q359705"})
+
+    chosen = run(tmp_path, [BIALIK], {}, choices={"ביאליק, חיים נחמן": {"file": None}})
+
+    assert chosen["pictures"]["ביאליק, חיים נחמן"]["picture"] is None
+
+
+def test_never_asks_claude_about_a_story_with_a_chosen_picture(tmp_path: Path) -> None:
+    chosen = run(
+        tmp_path, [BIALIK, AV], {"Av": None}, choices={"ביאליק, חיים נחמן": {"file": "Bialik.jpg"}}
+    )
+    again = run(tmp_path, [BIALIK, AV], {}, choices={"ביאליק, חיים נחמן": {"file": "Bialik.jpg"}})
+
+    assert chosen["asked"] == ["אב"]
+    assert chosen["pictures"]["ביאליק, חיים נחמן"]["picture"]["credit"]["licence"] == (
+        "Public domain"
+    )
+    assert again["asked"] == []
+    assert again["pictures"] == chosen["pictures"]
+
+
+def test_looks_for_a_face_in_a_chosen_picture_only_when_the_story_is_about_a_person(
+    tmp_path: Path, monkeypatch
+) -> None:
+    from derech_agav_pipeline.pictures import find
+
+    run(tmp_path, [BIALIK, AV], {"Hayim Nahman Bialik": "Q359705", "Av": "Q2"})
+    looked: list[bool] = []
+    monkeypatch.setattr(
+        find,
+        "square_picture",
+        lambda p, faces, **kwargs: looked.append(faces) or square_picture(p, faces),
+    )
+
+    run(
+        tmp_path,
+        [BIALIK, AV],
+        {},
+        choices={"ביאליק, חיים נחמן": {"file": "Bialik_1920.jpg"}, "אב": {"file": "Bialik.jpg"}},
+    )
+
+    assert sorted(looked) == [False, True]
+
+
+def test_crops_only_the_part_of_a_picture_chosen() -> None:
+    halves = Image.new("RGB", (800, 400), "red")
+    halves.paste("blue", (400, 0, 800, 400))
+    out = io.BytesIO()
+    halves.save(out, "PNG")
+
+    right = square_picture(out.getvalue(), faces=False, part=(0.5, 0, 0.5, 1))
+
+    with Image.open(io.BytesIO(right)) as picture:
+        pixel = picture.convert("RGB").getpixel((10, 10))
+    assert isinstance(pixel, tuple)
+    red, _, blue = pixel
+    assert blue > 200 and red < 50
+
+
+def test_records_the_part_of_a_chosen_picture_and_crops_again_when_it_changes(
+    tmp_path: Path,
+) -> None:
+    whole = run(tmp_path, [BIALIK], {}, choices={"ביאליק, חיים נחמן": {"file": "Bialik.jpg"}})
+    part = {"file": "Bialik.jpg", "part": [0, 0, 0.5, 1]}
+    half = run(tmp_path, [BIALIK], {}, choices={"ביאליק, חיים נחמן": part})
+
+    bialik = half["pictures"]["ביאליק, חיים נחמן"]
+    assert bialik["part"] == [0, 0, 0.5, 1]
+    assert (
+        bialik["picture"]["sha256"] != whole["pictures"]["ביאליק, חיים נחמן"]["picture"]["sha256"]
+    )
+
+
+def test_puts_a_see_through_picture_on_white_not_black() -> None:
+    drawing = Image.new("RGBA", (400, 400), (0, 0, 0, 0))
+    out = io.BytesIO()
+    drawing.save(out, "PNG")
+
+    square = square_picture(out.getvalue(), faces=False)
+
+    with Image.open(io.BytesIO(square)) as picture:
+        pixel = picture.convert("RGB").getpixel((10, 10))
+    assert pixel == (255, 255, 255)
+
+
+def test_keeps_a_storys_picture_when_its_chosen_file_is_not_on_commons(tmp_path: Path) -> None:
+    first = run(tmp_path, [BIALIK], {"Hayim Nahman Bialik": "Q359705"})["pictures"]
+
+    chosen = run(tmp_path, [BIALIK], {}, choices={"ביאליק, חיים נחמן": {"file": "Elsewhere.jpg"}})
+
+    assert chosen["pictures"] == first
+
+
+def test_keeps_a_storys_picture_when_its_chosen_files_licence_cannot_be_met(tmp_path: Path) -> None:
+    first = run(tmp_path, [BIALIK], {"Hayim Nahman Bialik": "Q359705"})["pictures"]
+
+    chosen = run(tmp_path, [BIALIK], {}, choices={"ביאליק, חיים נחמן": {"file": "Alfasi.jpg"}})
+
+    assert chosen["pictures"] == first
+
+
+def test_uses_a_picture_saved_in_the_repo_with_the_credit_written_for_it(tmp_path: Path) -> None:
+    saved = tmp_path / "rylands-haggadah-66.jpg"
+    saved.write_bytes(jpeg(400, 500))
+    credit = {
+        "author": "Rylands Haggadah",
+        "licence": "Public domain",
+        "licence_url": None,
+        "source": "https://www.digitalcollections.manchester.ac.uk/view/MS-HEBREW-00006/66",
+    }
+
+    chosen = run(
+        tmp_path,
+        [BIALIK],
+        {},
+        choices={
+            "ביאליק, חיים נחמן": {"image": str(saved), "part": [0.5, 0, 0.5, 0.4], "credit": credit}
+        },
+    )
+    again = run(
+        tmp_path,
+        [BIALIK],
+        {},
+        choices={
+            "ביאליק, חיים נחמן": {"image": str(saved), "part": [0.5, 0, 0.5, 0.4], "credit": credit}
+        },
+    )
+
+    bialik = chosen["pictures"]["ביאליק, חיים נחמן"]
+    assert chosen["asked"] == []
+    assert bialik["chosen"] == str(saved)
+    assert bialik["picture"]["credit"] == credit
+    assert (tmp_path / "out" / f"{bialik['picture']['sha256']}.webp").exists()
+    assert again["pictures"] == chosen["pictures"]

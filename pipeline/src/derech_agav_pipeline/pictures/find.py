@@ -120,13 +120,16 @@ def find_pictures(
     public_url: str,
     names: list[str] | None = None,
     again: bool = False,
+    choices: dict[str, dict] | None = None,
 ) -> dict:
     """Find the stories' pictures, or only the named ones', and write them to `pictures_path`.
 
     Writes each new picture to `out` as <sha256>.webp, for uploading to R2 under app/pictures/.
     Stories already looked up are kept as they are, unless they've changed, or they're named and
-    `again` is set.
+    `again` is set. A story in `choices`, by its Hebrew name, gets the Commons `file` chosen for
+    it, or no picture for None, only its `part` if given, and Claude is never asked about it.
     """
+    choices = choices or {}
     stories = [e for e in json.loads(guide_path.read_text())["entries"]]
     if names is not None:
         known = {e["name"] for e in stories} | {e["he_name"] for e in stories}
@@ -139,7 +142,7 @@ def find_pictures(
 
     def wanted(story: dict) -> bool:
         named = names is None or story["name"] in names or story["he_name"] in names
-        if not named:
+        if not named or story["he_name"] in choices:
             return False
         previous = done.get(story["he_name"])
         return previous is None or previous["input_hash"] != input_hash(story) or again
@@ -175,8 +178,98 @@ def find_pictures(
         if n % 50 == 0:
             _write(pictures_path, done, stories)
     _crop_again(done, wikimedia, out, public_url)
+    _choose(done, choices, stories, wikimedia, out, public_url)
     _write(pictures_path, done, stories)
     return done
+
+
+def _choose(
+    done: dict[str, dict],
+    choices: dict[str, dict],
+    stories: list[dict],
+    wikimedia: Wikimedia,
+    out: Path,
+    public_url: str,
+) -> None:
+    """Gives each story with a chosen picture that picture, unless it already has it."""
+
+    def applied(found: dict, choice: dict) -> bool:
+        return (
+            found.get("chosen", "") == _chosen(choice)
+            and found.get("part") == choice.get("part")
+            and found.get("picture_size") == SIZE
+        )
+
+    changed = [
+        s
+        for s in stories
+        if s["he_name"] in choices
+        and not applied(done.get(s["he_name"], {}), choices[s["he_name"]])
+    ]
+    ids = sorted(
+        {
+            done[s["he_name"]]["wikidata"]
+            for s in changed
+            if done.get(s["he_name"], {}).get("wikidata")
+        }
+    )
+    entities = wikimedia.entities(ids) if ids else {}
+    for story in changed:
+        key = story["he_name"]
+        choice = choices[key]
+        file, part = _chosen(choice), choice.get("part")
+        previous = done.get(key, {})
+        entity = entities.get(previous.get("wikidata") or "")
+        # A face is looked for only in a person's picture, or when who it's about isn't known.
+        person = entity is None or _PERSON in _values(entity, "P31")
+        try:
+            if "image" in choice:
+                picture = _saved_picture(choice, out, public_url)
+            elif file:
+                picture = _picture(
+                    {"image": file, "person": person}, wikimedia, out, public_url, part
+                )
+            else:
+                picture = None
+        except WikimediaError as error:
+            # The story keeps the picture it had, and the next run tries again.
+            print(f"Couldn't use the picture chosen for {key}: {error}", file=sys.stderr)
+            continue
+        if file and picture is None:
+            print(f"The licence of the picture chosen for {key} can't be met", file=sys.stderr)
+            continue
+        done[key] = {
+            "input_hash": input_hash(story),
+            "wikidata": previous.get("wikidata"),
+            "chosen": file,
+            **({"part": part} if part else {}),
+            "picture": picture,
+            "picture_size": SIZE,
+        }
+
+
+def _chosen(choice: dict) -> str | None:
+    """What was chosen: a Commons file's name, or the path of a picture saved in the repo."""
+    return choice["image"] if "image" in choice else choice["file"]
+
+
+def _saved_picture(choice: dict, out: Path, public_url: str) -> dict:
+    """A picture saved in the repo, cropped to the part chosen, with the credit written for it.
+
+    For pictures that aren't on Commons, such as a public domain manuscript a library shares
+    itself, so the part chosen is all that's kept and no face is looked for.
+    """
+    part = choice.get("part")
+    webp = square_picture(
+        Path(choice["image"]).read_bytes(), faces=False, part=tuple(part) if part else None
+    )
+    sha256 = hashlib.sha256(webp).hexdigest()
+    (out / f"{sha256}.webp").write_bytes(webp)
+    return {
+        "url": f"{public_url}/app/pictures/{sha256}.webp",
+        "sha256": sha256,
+        "credit": choice["credit"],
+    }
 
 
 def _crop_again(done: dict[str, dict], wikimedia: Wikimedia, out: Path, public_url: str) -> None:
@@ -184,7 +277,7 @@ def _crop_again(done: dict[str, dict], wikimedia: Wikimedia, out: Path, public_u
     older = {
         key: found
         for key, found in done.items()
-        if found["picture"] and found.get("picture_size") != SIZE
+        if found["picture"] and found.get("picture_size") != SIZE and "chosen" not in found
     }
     if not older:
         return
@@ -199,13 +292,17 @@ def _crop_again(done: dict[str, dict], wikimedia: Wikimedia, out: Path, public_u
             found["picture_size"] = SIZE
 
 
-def _picture(entry: dict, wikimedia: Wikimedia, out: Path, public_url: str) -> dict | None:
+def _picture(
+    entry: dict, wikimedia: Wikimedia, out: Path, public_url: str, part: list | None = None
+) -> dict | None:
     if not entry["image"]:
         return None
     file = wikimedia.picture(entry["image"])
     if not usable(file["licence"]):
         return None
-    webp = square_picture(wikimedia.download(file["url"]), faces=entry["person"])
+    webp = square_picture(
+        wikimedia.download(file["url"]), faces=entry["person"], part=tuple(part) if part else None
+    )
     sha256 = hashlib.sha256(webp).hexdigest()
     (out / f"{sha256}.webp").write_bytes(webp)
     return {

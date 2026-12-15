@@ -11,9 +11,10 @@ from PIL import Image, ImageOps
 SIZE = 768
 
 # How big the square is next to the face, and how much of the room above the face it puts above
-# it: enough for the whole head and the top of the shoulders, as in a passport photo.
-_ROOM = 2.4
-_ABOVE = 0.25
+# it: enough for the whole head and the top of the shoulders, as in a passport photo. The face
+# OpenCV finds runs from the eyebrows to the chin, so the forehead and hair need room above it.
+_ROOM = 2.8
+_ABOVE = 0.4
 
 # Of a tall picture with no face, a portrait or a standing figure, the top: the head is there.
 _TOP = 0.15
@@ -56,10 +57,33 @@ def find_face(picture: Image.Image) -> Box | None:
     return Box(int(left), int(top), int(width), int(height))
 
 
-def square_picture(data: bytes, faces: bool = True) -> bytes:
-    """The picture cropped square, around its face if `faces` and it has one, as a WebP."""
+def _on_white(picture: Image.Image) -> Image.Image:
+    """The picture in RGB, with any see-through part white, as on its Commons page, not black."""
+    rgba = picture.convert("RGBA")
+    white = Image.new("RGBA", rgba.size, "white")
+    return Image.alpha_composite(white, rgba).convert("RGB")
+
+
+def square_picture(
+    data: bytes, faces: bool = True, part: tuple[float, float, float, float] | None = None
+) -> bytes:
+    """The picture cropped square, around its face if `faces` and it has one, as a WebP.
+
+    With `part`, only that part of the picture is used: its left, top, width and height, each as
+    a fraction of the picture's, such as (0, 0, 0.5, 1) for its left half.
+    """
     with Image.open(io.BytesIO(data)) as opened:
-        picture = ImageOps.exif_transpose(opened).convert("RGB")
+        picture = _on_white(ImageOps.exif_transpose(opened))
+    if part:
+        left, top, width, height = part
+        picture = picture.crop(
+            (
+                round(left * picture.width),
+                round(top * picture.height),
+                round((left + width) * picture.width),
+                round((top + height) * picture.height),
+            )
+        )
     face = find_face(picture) if faces else None
     box = square_around(picture.width, picture.height, face)
     square = picture.crop((box.left, box.top, box.left + box.width, box.top + box.height))

@@ -23,7 +23,15 @@ def find_main() -> None:
         "names", nargs="*", help="the stories, by English or Hebrew name (all if none)"
     )
     parser.add_argument("--again", action="store_true", help="look the named stories up again")
+    parser.add_argument(
+        "--choices",
+        type=Path,
+        help="JSON file of Commons files chosen by hand for stories, by Hebrew name",
+    )
     args = parser.parse_args()
+    choices = {}
+    if args.choices and args.choices.exists():
+        choices = json.loads(args.choices.read_text())["choices"]
     pictures = find_pictures(
         args.en,
         args.pictures,
@@ -33,6 +41,7 @@ def find_main() -> None:
         os.environ["R2_PUBLIC_URL"],
         args.names or None,
         args.again,
+        choices,
     )
     with_picture = sum(1 for found in pictures.values() if found["picture"])
     print(f"Found pictures for {with_picture} of {len(pictures)} stories")
