@@ -41,6 +41,7 @@ import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
 import com.derechagav.R
 import com.derechagav.location.LocationPermission
+import com.derechagav.notifications.NotificationsPermission
 import com.derechagav.stories.FullPlayer
 import com.derechagav.stories.MiniPlayerPager
 import com.derechagav.stories.NowPlaying
@@ -64,7 +65,8 @@ import kotlinx.coroutines.flow.first
  * Until the user allows [location], a banner asks for it, and once it's allowed a My location
  * button in the top right corner moves the map back to where the user is. The banner has no way
  * to dismiss it, since the app can't do anything without location, and it stays after the user
- * declines. A My Tel Aviv button, in the top right corner too, or under the banner, goes to
+ * declines. Once location is allowed, a banner in the same place asks for [notifications], until
+ * they're allowed or it's answered, so there's only ever one banner. A My Tel Aviv button, in the top right corner too, or under the banner, goes to
  * [onMyTelAviv]. While there's a
  * story [nowPlaying], a mini player floats near the bottom of the map. Tapping it slides the full player up over
  * everything, and swiping that down, its arrow or Back slides it away again, following the
@@ -96,7 +98,9 @@ fun MapScreen(
     onMyTelAviv: () -> Unit = {},
     storyDownload: StoryDownloadStatus = StoryDownloadStatus.Done,
     onUseMobileData: () -> Unit = {},
+    notifications: NotificationsPermission = NotificationsPermission(ask = false, allow = {}, notNow = {}),
 ) {
+    val askForNotifications = location.granted && notifications.ask
     var creditShown by rememberSaveable { mutableStateOf(true) }
     val centreOnMe = remember { CentreOnMe() }
     val sheet = rememberPlayerSheet()
@@ -147,11 +151,17 @@ fun MapScreen(
         ) {
             if (!location.granted) {
                 LocationBanner(onAllow = location.request, modifier = Modifier.padding(12.dp))
+            } else if (askForNotifications) {
+                NotificationsBanner(
+                    onAllow = notifications.allow,
+                    onNotNow = notifications.notNow,
+                    modifier = Modifier.padding(12.dp),
+                )
             }
             // Material's 16 dp margin for floating action buttons, and 8 dp between them.
             Row(
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
-                modifier = Modifier.padding(start = 16.dp, end = 16.dp, top = if (location.granted) 16.dp else 4.dp),
+                modifier = Modifier.padding(start = 16.dp, end = 16.dp, top = if (location.granted && !askForNotifications) 16.dp else 4.dp),
             ) {
                 if (location.granted) MyLocationButton(onClick = centreOnMe::centre)
                 MyTelAvivButton(onClick = onMyTelAviv)
