@@ -49,6 +49,16 @@
     "בושם": {
       "name": "Bosem",
       "file": "Glass_perfume_bottle_MET_DP108896.jpg"
+    },
+    "לואיס אַנדרוּס": {
+      "name": "Lewis Andrews",
+      "file": "Lewis_Yelland_Andrews.jpg",
+      "part": [
+        0.12,
+        0,
+        0.7,
+        0.46
+      ]
     }
   }
 }
