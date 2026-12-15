@@ -17654,21 +17654,21 @@
     "רבי עקיבא": {
       "input_hash": "a9a5b21b972f162beeb53877b7b6693d57b1298c904bcf66a90f596f2044e6b5",
       "wikidata": "Q310821",
-      "chosen": "raw/pictures/rylands-haggadah-62.jpg",
+      "chosen": "raw/pictures/rylands-haggadah-61.jpg",
       "part": [
-        0.7007,
-        0.62,
-        0.1905,
-        0.155
+        0.1242,
+        0.37,
+        0.1817,
+        0.15
       ],
       "picture": {
-        "url": "https://pub-5e092e9cf4bc41f39b4debb908ef6ee7.r2.dev/app/pictures/370e78b2d428a6a1e781112c0d2c998daa163a9ea1b118d37371d2cc1d8e03b7.webp",
-        "sha256": "370e78b2d428a6a1e781112c0d2c998daa163a9ea1b118d37371d2cc1d8e03b7",
+        "url": "https://pub-5e092e9cf4bc41f39b4debb908ef6ee7.r2.dev/app/pictures/dc9b774ba6550be729bb35172c18c7092ff4bbb64ca50134843b113bd87ee192.webp",
+        "sha256": "dc9b774ba6550be729bb35172c18c7092ff4bbb64ca50134843b113bd87ee192",
         "credit": {
           "author": "Rylands Haggadah",
           "licence": "Public domain",
           "licence_url": null,
-          "source": "https://www.digitalcollections.manchester.ac.uk/view/MS-HEBREW-00006/62"
+          "source": "https://www.digitalcollections.manchester.ac.uk/view/MS-HEBREW-00006/61"
         }
       },
       "picture_size": 768
