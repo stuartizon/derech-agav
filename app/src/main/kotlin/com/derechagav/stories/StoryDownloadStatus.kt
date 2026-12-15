@@ -20,12 +20,19 @@ enum class Connection { None, MobileData, WiFi }
 
 /**
  * The story download's status: done once every story is [complete], else downloading while it's
- * [running] [percent] of the way, or on Wi-Fi, where it's about to, else waiting for Wi-Fi on
- * mobile data, or offline with no [connection].
+ * [running] [percent] of the way, or on Wi-Fi, where it's about to, or on mobile data once it's
+ * [mobileDataAllowed], else waiting for Wi-Fi on mobile data, or offline with no [connection].
  */
-fun storyDownloadStatus(complete: Boolean, running: Boolean, percent: Int, connection: Connection): StoryDownloadStatus = when {
+fun storyDownloadStatus(
+    complete: Boolean,
+    running: Boolean,
+    percent: Int,
+    connection: Connection,
+    mobileDataAllowed: Boolean = false,
+): StoryDownloadStatus = when {
     complete -> StoryDownloadStatus.Done
     running || connection == Connection.WiFi -> StoryDownloadStatus.Downloading(percent)
+    connection == Connection.MobileData && mobileDataAllowed -> StoryDownloadStatus.Downloading(percent)
     connection == Connection.MobileData -> StoryDownloadStatus.WaitingForWiFi
     else -> StoryDownloadStatus.Offline
 }

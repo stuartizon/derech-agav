@@ -98,7 +98,9 @@ class WorkStoryDownloads(private val context: Context, scope: CoroutineScope) : 
             val info = infos.firstOrNull()
             val running = info?.state == WorkInfo.State.RUNNING
             if (running) lastPercent = info.progress.getInt(PERCENT, lastPercent)
-            storyDownloadStatus(download.isComplete, running, lastPercent, connection)
+            // Between tries, a download allowed on mobile data isn't waiting for Wi-Fi.
+            val mobileDataAllowed = info?.constraints?.requiredNetworkType == NetworkType.CONNECTED
+            storyDownloadStatus(download.isComplete, running, lastPercent, connection, mobileDataAllowed)
         }.stateIn(
             scope,
             SharingStarted.Eagerly,
