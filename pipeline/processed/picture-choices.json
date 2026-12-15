@@ -175,6 +175,10 @@
         "licence_url": null,
         "source": "https://www.digitalcollections.manchester.ac.uk/view/MS-HEBREW-00006/62"
       }
+    },
+    "צה\"ל": {
+      "name": "Israel Defense Forces",
+      "file": "Badge_of_the_Israeli_Defense_Forces_2022_version.svg"
     }
   }
 }
