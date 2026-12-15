@@ -15,6 +15,14 @@
     "אגריפס": {
       "name": "Agripas",
       "file": "Piece_Agrippa_I.jpg"
+    },
+    "אוּגָרית": {
+      "name": "Ugarit",
+      "file": "RasSchamraUgarit2.jpg"
+    },
+    "פרנץ אוֹפֶּנהַיימֶר": {
+      "name": "Franz Oppenheimer",
+      "file": "Franz_oppenheimer_1_(cropped).jpg"
     }
   }
 }
