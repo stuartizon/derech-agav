@@ -3,18 +3,20 @@ name: Picture trial
 on:
   push:
     branches: [claude/project-thread-o46su6]
-    paths: [trial/names.json, trial/fetch.py, .github/workflows/picture-trial.yml]
+    paths: [trial/count.py, .github/workflows/picture-trial.yml]
 jobs:
   fetch:
     runs-on: ubuntu-latest
+    timeout-minutes: 320
     permissions:
       contents: write
     steps:
       - uses: actions/checkout@v7
-      - run: python3 trial/fetch.py
+      - run: python3 trial/count.py
+        timeout-minutes: 300
       - run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
           git add trial/out
-          git commit -m "🧪 Fetch picture trial candidates"
+          git commit -m "🧪 Count story pictures"
           git push origin "HEAD:$GITHUB_REF_NAME"
