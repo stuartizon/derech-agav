@@ -4577,14 +4577,15 @@
     "דבורה הנביאה": {
       "input_hash": "06c1639f1351442b001860198a0eacc823da225bd1c00e1fe374a00818869280",
       "wikidata": "Q213633",
+      "chosen": "Johanna_Unger_–_Debora.jpg",
       "picture": {
-        "url": "https://pub-5e092e9cf4bc41f39b4debb908ef6ee7.r2.dev/app/pictures/ade91ed08e37e2c03fe525b84de2d8504cf09c92b02a59590c0a215bb3a49a50.webp",
-        "sha256": "ade91ed08e37e2c03fe525b84de2d8504cf09c92b02a59590c0a215bb3a49a50",
+        "url": "https://pub-5e092e9cf4bc41f39b4debb908ef6ee7.r2.dev/app/pictures/2b4199e339c2d61680b7c1f66bd1857ec67936a29d8a2f806321df7530d58f02.webp",
+        "sha256": "2b4199e339c2d61680b7c1f66bd1857ec67936a29d8a2f806321df7530d58f02",
         "credit": {
-          "author": "Guillaume Rouille",
+          "author": "Johanna Unger",
           "licence": "Public domain",
           "licence_url": null,
-          "source": "https://commons.wikimedia.org/wiki/File:Deborah-judge.png"
+          "source": "https://commons.wikimedia.org/wiki/File:Johanna_Unger_%E2%80%93_Debora.jpg"
         }
       },
       "picture_size": 768
@@ -4598,14 +4599,15 @@
     "דגניה": {
       "input_hash": "701740fb45fb061a5b120a6924d344c01a5dc27cf64a3261f96bcb6efe8706cc",
       "wikidata": "Q2371396",
+      "chosen": "PikiWiki_Israel_4368_delonix_regia.jpg",
       "picture": {
-        "url": "https://pub-5e092e9cf4bc41f39b4debb908ef6ee7.r2.dev/app/pictures/cced3525e98730f9877d6c96e0af3361759dfe7d2f51c48ad3696f64e8005927.webp",
-        "sha256": "cced3525e98730f9877d6c96e0af3361759dfe7d2f51c48ad3696f64e8005927",
+        "url": "https://pub-5e092e9cf4bc41f39b4debb908ef6ee7.r2.dev/app/pictures/2e2f9daa834476195ccc641cb340af296de58a6814254e457c30b1f48a52dc8a.webp",
+        "sha256": "2e2f9daa834476195ccc641cb340af296de58a6814254e457c30b1f48a52dc8a",
         "credit": {
-          "author": "Ben Herzberg",
-          "licence": "CC BY-SA 3.0",
-          "licence_url": "http://creativecommons.org/licenses/by-sa/3.0/",
-          "source": "https://commons.wikimedia.org/wiki/File:Deganya_Israel.jpg"
+          "author": "אבישי טייכר",
+          "licence": "CC BY 2.5",
+          "licence_url": "https://creativecommons.org/licenses/by/2.5",
+          "source": "https://commons.wikimedia.org/wiki/File:PikiWiki_Israel_4368_delonix_regia.jpg"
         }
       },
       "picture_size": 768
@@ -4684,14 +4686,15 @@
     "דודאים": {
       "input_hash": "638d22624fe13f0cd9ac22bdefe444f67adf538f4bbba45e33e61e0623da25ba",
       "wikidata": "Q2651366",
+      "chosen": "Tacuinum_Sanitatis_Mandrake_Dog.jpg",
       "picture": {
-        "url": "https://pub-5e092e9cf4bc41f39b4debb908ef6ee7.r2.dev/app/pictures/7af735773141d35289a4f1f786f7fe02273e86a103d742487bf616f9b4afd7cc.webp",
-        "sha256": "7af735773141d35289a4f1f786f7fe02273e86a103d742487bf616f9b4afd7cc",
+        "url": "https://pub-5e092e9cf4bc41f39b4debb908ef6ee7.r2.dev/app/pictures/ad8c9693a71fcf3a0ae98c00f30a4d2a2a3294685b6ea95caaad6a4b2e9d6a0e.webp",
+        "sha256": "ad8c9693a71fcf3a0ae98c00f30a4d2a2a3294685b6ea95caaad6a4b2e9d6a0e",
         "credit": {
           "author": "Unknown author",
           "licence": "Public domain",
           "licence_url": null,
-          "source": "https://commons.wikimedia.org/wiki/File:Mandragora_Hortus_1491a.jpg"
+          "source": "https://commons.wikimedia.org/wiki/File:Tacuinum_Sanitatis_Mandrake_Dog.jpg"
         }
       },
       "picture_size": 768
