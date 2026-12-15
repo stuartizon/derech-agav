@@ -17,7 +17,7 @@ from pathlib import Path
 from typing import Any, Protocol
 
 from .crop import square_picture
-from .pick import MODEL, PROMPT
+from .pick import MODELS, PROMPT
 
 type PickAll = Callable[[dict[str, dict]], dict[str, str | None]]
 
@@ -194,7 +194,7 @@ def input_hash(story: dict) -> str:
         "name": story["name"],
         "text": story["text"],
         "prompt": PROMPT,
-        "model": MODEL,
+        "models": MODELS,
     }
     return hashlib.sha256(json.dumps(inputs, ensure_ascii=False).encode()).hexdigest()
 
