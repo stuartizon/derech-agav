@@ -8,7 +8,7 @@ import cv2.data
 import numpy as np
 from PIL import Image, ImageOps
 
-SIZE = 512
+SIZE = 768
 
 # How big the square is next to the face, and how much of the room above the face it puts above
 # it: enough for the whole head and the top of the shoulders, as in a passport photo.
