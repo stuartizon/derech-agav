@@ -6,6 +6,7 @@ import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -39,7 +40,7 @@ import com.derechagav.ui.theme.SunshineDark
 /**
  * How the story download is getting on: a card where Start a walk will be, full width with a
  * card's light shadow, so it reads as news rather than a button. Only waiting for Wi-Fi has
- * something to tap: Use mobile data, which asks first, then [onUseMobileData]s.
+ * something to tap: Use mobile data, under the status, which asks first, then [onUseMobileData]s.
  */
 @Composable
 fun StoryDownloadCard(status: StoryDownloadStatus, modifier: Modifier = Modifier, onUseMobileData: () -> Unit = {}) {
@@ -78,13 +79,18 @@ fun StoryDownloadCard(status: StoryDownloadStatus, modifier: Modifier = Modifier
                     text = text,
                     style = MaterialTheme.typography.titleSmall,
                     fontWeight = FontWeight.Bold,
-                    maxLines = 1,
-                    modifier = Modifier.padding(start = 10.dp).weight(1f),
+                    modifier = Modifier.padding(start = 10.dp),
                 )
-                if (status == StoryDownloadStatus.WaitingForWiFi) {
-                    TextButton(onClick = { asking = true }, modifier = Modifier.height(32.dp), contentPadding = PaddingValues(horizontal = 8.dp)) {
-                        Text(stringResource(R.string.story_download_use_mobile_data))
-                    }
+            }
+            // On a row of its own, at the end like a card's actions, so the status always has
+            // the width it needs, on narrow phones and with large text too.
+            if (status == StoryDownloadStatus.WaitingForWiFi) {
+                TextButton(
+                    onClick = { asking = true },
+                    contentPadding = PaddingValues(horizontal = 12.dp),
+                    modifier = Modifier.align(Alignment.End).offset(x = 12.dp).height(32.dp),
+                ) {
+                    Text(stringResource(R.string.story_download_use_mobile_data))
                 }
             }
             if (status is StoryDownloadStatus.Downloading) {
