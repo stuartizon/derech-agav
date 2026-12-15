@@ -1521,9 +1521,16 @@
     "לואיס אַנדרוּס": {
       "input_hash": "2c52fef8abd4d50fe18b85c945364817b06cd3da3c1e1daee1212295bce01a19",
       "wikidata": "Q6537193",
+      "chosen": "Lewis_Yelland_Andrews.jpg",
+      "part": [
+        0.12,
+        0,
+        0.7,
+        0.46
+      ],
       "picture": {
-        "url": "https://pub-5e092e9cf4bc41f39b4debb908ef6ee7.r2.dev/app/pictures/24bb91fe12aaa03931e3f697ba6e2632b19b7a4e813f9606011746ea20b76372.webp",
-        "sha256": "24bb91fe12aaa03931e3f697ba6e2632b19b7a4e813f9606011746ea20b76372",
+        "url": "https://pub-5e092e9cf4bc41f39b4debb908ef6ee7.r2.dev/app/pictures/c25fb002f66bd020a36802f488e7cd7c65d14cc68829f903596622a958d8cd3f.webp",
+        "sha256": "c25fb002f66bd020a36802f488e7cd7c65d14cc68829f903596622a958d8cd3f",
         "credit": {
           "author": "Unknown author",
           "licence": "Public domain",
