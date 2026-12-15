@@ -5458,14 +5458,21 @@
     "הדגה": {
       "input_hash": "56640bf0f0bb92fb496bfa447c146dc14b084fe7e171fe87089058492eaff665",
       "wikidata": "Q152",
+      "chosen": "raw/pictures/colorful-tropical-fish.jpg",
+      "part": [
+        0.0573,
+        0.2342,
+        0.5104,
+        0.765
+      ],
       "picture": {
-        "url": "https://pub-5e092e9cf4bc41f39b4debb908ef6ee7.r2.dev/app/pictures/f949e9e524e440106022267ede02e386e2bd9d9eaf3bb4f0d1430639f96470e0.webp",
-        "sha256": "f949e9e524e440106022267ede02e386e2bd9d9eaf3bb4f0d1430639f96470e0",
+        "url": "https://pub-5e092e9cf4bc41f39b4debb908ef6ee7.r2.dev/app/pictures/bca262fee143f8323f33a4334067a11243dd0ddb46e9751b646e930102841ade.webp",
+        "sha256": "bca262fee143f8323f33a4334067a11243dd0ddb46e9751b646e930102841ade",
         "credit": {
-          "author": "MathKnight",
-          "licence": "CC BY-SA 4.0",
-          "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
-          "source": "https://commons.wikimedia.org/wiki/File:Fish-coll002.jpg"
+          "author": "Public Domain Pictures",
+          "licence": "CC0",
+          "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "source": "https://www.publicdomainpictures.net/en/view-image.php?image=767698&picture=colorful-tropical-fish"
         }
       },
       "picture_size": 768
@@ -5559,7 +5566,18 @@
     "ההדס": {
       "input_hash": "e24d2796fe496318d07f5d7bf7359a581ab887b95fc2ae984802405b2b44a3d8",
       "wikidata": null,
-      "picture": null
+      "chosen": "Starr_080304-3229_Myrtus_communis.jpg",
+      "picture": {
+        "url": "https://pub-5e092e9cf4bc41f39b4debb908ef6ee7.r2.dev/app/pictures/bb07ca033e6f1d244b0c09268d6c8aaacce0e59a99c2dc02492abc1afee3c08e.webp",
+        "sha256": "bb07ca033e6f1d244b0c09268d6c8aaacce0e59a99c2dc02492abc1afee3c08e",
+        "credit": {
+          "author": "Forest & Kim Starr",
+          "licence": "CC BY 3.0",
+          "licence_url": "https://creativecommons.org/licenses/by/3.0",
+          "source": "https://commons.wikimedia.org/wiki/File:Starr_080304-3229_Myrtus_communis.jpg"
+        }
+      },
+      "picture_size": 768
     },
     "ההשכלה": {
       "input_hash": "cb30562a80047cc70e1b6f54229cbbd41636c9a5d4643ff218e9faead9e60436",
