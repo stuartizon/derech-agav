@@ -12,11 +12,11 @@ Notifications are optional: a walk's media notification and lock screen controls
 
 ## Decision
 
-- Ask for notifications in context, with a banner on the map like the location banner, rather than as a walk starts. Starting a walk no longer asks.
+- Ask for notifications in context, with a banner on the map laid out like the location banner, the same size, rather than as a walk starts. Starting a walk no longer asks.
 - Show it only once location is allowed, in the location banner's place, so there's only ever one banner.
 - Its words cover everything notifications are for: a walk in progress, and the stories downloading or updating. They don't promise lock screen controls, which work without the permission.
-- **Allow** opens Android's prompt. **Not now** dismisses it, unlike the location banner, since notifications are optional.
-- It stops showing once notifications are allowed, or once it's been answered, by Not now or Android's prompt, whatever the answer. After that, notifications can be turned on from the Permissions row in About. The answer is kept in the app's preferences, on the phone.
+- **Allow** opens Android's prompt. An **×** after it, read out as "Not now", dismisses it, unlike the location banner, since notifications are optional.
+- It stops showing once notifications are allowed, or once it's been answered, by the × or Android's prompt, whatever the answer. After that, notifications can be turned on from the Permissions row in About. The answer is kept in the app's preferences, on the phone.
 - Android 12 and earlier allow notifications without asking, so there's no banner.
 
 ## Alternatives considered
@@ -28,4 +28,4 @@ Notifications are optional: a walk's media notification and lock screen controls
 ## Consequences
 
 - A fresh install sees the first download's progress notification if they allow it straight after location.
-- Someone who taps Not now isn't asked again, so they won't see story update notifications unless they turn notifications on in the phone's settings.
+- Someone who taps the × isn't asked again, so they won't see story update notifications unless they turn notifications on in the phone's settings.

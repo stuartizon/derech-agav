@@ -1,6 +1,5 @@
 package com.derechagav.map
 
-import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -8,14 +7,16 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -25,8 +26,8 @@ import com.derechagav.ui.theme.SeaMist
 
 /**
  * Asks for notifications in context, explaining what they're for, before Android's question.
- * Looks like the location banner, but notifications are optional, so it has Not now too, and
- * its two buttons sit under the words.
+ * Laid out like the location banner, the same height, but notifications are optional, so it
+ * has an × too, which answers Not now.
  */
 @Composable
 fun NotificationsBanner(onAllow: () -> Unit, onNotNow: () -> Unit, modifier: Modifier = Modifier) {
@@ -37,34 +38,37 @@ fun NotificationsBanner(onAllow: () -> Unit, onNotNow: () -> Unit, modifier: Mod
         shadowElevation = 3.dp,
         modifier = modifier.fillMaxWidth(),
     ) {
-        Column(Modifier.padding(start = 16.dp, end = 8.dp, top = 12.dp, bottom = 4.dp)) {
-            Text(
-                text = stringResource(R.string.notifications_banner_title),
-                style = MaterialTheme.typography.titleSmall,
-                fontWeight = FontWeight.Bold,
-            )
-            Text(
-                text = stringResource(R.string.notifications_banner_body),
-                style = MaterialTheme.typography.bodySmall,
-                color = SeaMist,
-                modifier = Modifier.padding(end = 8.dp),
-            )
-            Row(
-                horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.End),
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(top = 4.dp),
+        // Less padding than the location banner on the right, since the × has room around it
+        // in its 48 dp touch target.
+        Row(
+            verticalAlignment = Alignment.CenterVertically,
+            modifier = Modifier.padding(start = 16.dp, end = 4.dp, top = 12.dp, bottom = 12.dp),
+        ) {
+            Column(Modifier.weight(1f)) {
+                Text(
+                    text = stringResource(R.string.notifications_banner_title),
+                    style = MaterialTheme.typography.titleSmall,
+                    fontWeight = FontWeight.Bold,
+                )
+                Text(
+                    text = stringResource(R.string.notifications_banner_body),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = SeaMist,
+                )
+            }
+            // Material's filled button, in white so it shows on the blue, as on the location banner.
+            Button(
+                onClick = onAllow,
+                colors = ButtonDefaults.buttonColors(containerColor = Color.White, contentColor = Sea),
+                modifier = Modifier.padding(start = 8.dp),
             ) {
-                TextButton(onClick = onNotNow, colors = ButtonDefaults.textButtonColors(contentColor = Color.White)) {
-                    Text(stringResource(R.string.notifications_banner_not_now))
-                }
-                // Material's filled button, in white so it shows on the blue, as on the location banner.
-                Button(
-                    onClick = onAllow,
-                    colors = ButtonDefaults.buttonColors(containerColor = Color.White, contentColor = Sea),
-                ) {
-                    Text(stringResource(R.string.notifications_banner_allow))
-                }
+                Text(stringResource(R.string.notifications_banner_allow))
+            }
+            IconButton(onClick = onNotNow) {
+                Icon(
+                    painter = painterResource(R.drawable.ic_close),
+                    contentDescription = stringResource(R.string.notifications_banner_not_now),
+                )
             }
         }
     }
