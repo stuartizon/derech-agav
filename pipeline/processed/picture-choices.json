@@ -162,18 +162,18 @@
     },
     "רבי עקיבא": {
       "name": "Rabbi Akiva",
-      "image": "raw/pictures/rylands-haggadah-62.jpg",
+      "image": "raw/pictures/rylands-haggadah-61.jpg",
       "part": [
-        0.7007,
-        0.62,
-        0.1905,
-        0.155
+        0.1242,
+        0.37,
+        0.1817,
+        0.15
       ],
       "credit": {
         "author": "Rylands Haggadah",
         "licence": "Public domain",
         "licence_url": null,
-        "source": "https://www.digitalcollections.manchester.ac.uk/view/MS-HEBREW-00006/62"
+        "source": "https://www.digitalcollections.manchester.ac.uk/view/MS-HEBREW-00006/61"
       }
     },
     "צה\"ל": {
