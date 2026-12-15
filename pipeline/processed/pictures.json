@@ -7997,14 +7997,15 @@
     "התנופה": {
       "input_hash": "b4e2eff03f4372163287595201905965ff1301a264eddcdad3b899b5f7dbb4b0",
       "wikidata": "Q41273",
+      "chosen": "Newtons_Cradle.jpg",
       "picture": {
-        "url": "https://pub-5e092e9cf4bc41f39b4debb908ef6ee7.r2.dev/app/pictures/57781c2e6ddfc2c788798b4b671f560c1cbc249924d09e19f756fb40ccddbf90.webp",
-        "sha256": "57781c2e6ddfc2c788798b4b671f560c1cbc249924d09e19f756fb40ccddbf90",
+        "url": "https://pub-5e092e9cf4bc41f39b4debb908ef6ee7.r2.dev/app/pictures/3842d86c574347d38c5e74ee5c843ffc70ea0b59c1f20d4ee21db2aa25ad32d6.webp",
+        "sha256": "3842d86c574347d38c5e74ee5c843ffc70ea0b59c1f20d4ee21db2aa25ad32d6",
         "credit": {
-          "author": "No-w-ay in collaboration with H. Caps",
+          "author": "The Dean of Physics",
           "licence": "CC BY-SA 4.0",
           "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
-          "source": "https://commons.wikimedia.org/wiki/File:Billard.JPG"
+          "source": "https://commons.wikimedia.org/wiki/File:Newtons_Cradle.jpg"
         }
       },
       "picture_size": 768
