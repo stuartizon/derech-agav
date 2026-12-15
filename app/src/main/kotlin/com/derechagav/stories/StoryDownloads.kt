@@ -6,7 +6,6 @@ import android.content.pm.ServiceInfo
 import android.net.ConnectivityManager
 import android.net.Network
 import android.net.NetworkCapabilities
-import android.os.SystemClock
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.platform.LocalContext
 import androidx.work.BackoffPolicy
@@ -171,27 +170,17 @@ class StoryDownloadWorker(context: Context, params: WorkerParameters) : Coroutin
 
     override suspend fun doWork(): Result = withContext(Dispatchers.IO) {
         val download = storyDownload(applicationContext)
-        val first = !download.isComplete
-        val started = SystemClock.elapsedRealtime()
-        var doneAtStart: Int? = null
-        var shownAt = 0L
+        val progress = DownloadProgress(applicationContext, first = !download.isComplete, inForeground = ::showProgress)
         try {
             download.download(STORIES_MANIFEST, isStopped = { isStopped }) { done, total ->
                 setProgressAsync(workDataOf(WorkStoryDownloads.PERCENT to percentOf(done, total)))
-                if (first) {
-                    val before = doneAtStart ?: done.also { doneAtStart = it }
-                    val now = SystemClock.elapsedRealtime()
-                    // Once a second is plenty for a notification.
-                    if (now - shownAt >= 1_000) {
-                        shownAt = now
-                        val minutes = minutesLeft(done - before, now - started, total - done)
-                        showProgress(storyDownloadNotification(applicationContext, done, total, minutes))
-                    }
-                }
+                progress.onProgress(done, total)
             }
             Result.success()
         } catch (e: IOException) {
             Result.retry()
+        } finally {
+            progress.ended()
         }
     }
 }
