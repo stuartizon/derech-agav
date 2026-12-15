@@ -28,8 +28,9 @@ import java.time.ZoneId
  *
  * The [WalkService] runs it, feeding it the phone's GPS, so it carries on with the screen off.
  * The app's screens share the same one, to show what's playing and to start and end walks. It
- * loads the street shapes and the stories with [loadStreets] and [loadStories] the first time a
- * walk needs them, and tells the time with [clock], in milliseconds.
+ * loads the street shapes with [loadStreets] the first time a walk needs them, and the stories
+ * with [loadStories] as each walk starts, so stories updated since the last walk play on this
+ * one. It tells the time with [clock], in milliseconds.
  *
  * Each street whose story starts is saved in [walked], in [scope], so it stays colored in once
  * the app closes.
@@ -128,7 +129,7 @@ class Walk(
         inProgress = true
         finding = true
         val streets = streets()
-        if (stories == null) stories = loadStories()
+        stories = loadStories()
         if (inProgress && detector == null) detector = StreetDetector(streets)
     }
 

@@ -26,9 +26,9 @@ data class RecordingFile(val sha256: String, val url: String) {
  * recording downloads, not only those near the user, and nothing is sent but the files' addresses,
  * so downloading says nothing about where anyone is or what they've heard.
  *
- * The stories file goes to [storiesFile] only once every recording it lists is there, so the
- * download [isComplete] from then on. When the manifest points to a newer stories file, the
- * stories the phone has stay until the newer ones' recordings have all downloaded.
+ * The first stories file goes to [storiesFile] once every recording it lists is there, so the
+ * download [isComplete] from then on. Newer stories, once all their recordings are there too, wait
+ * beside it until the app [switchToNewer]s, between walks, so the stories never change mid-walk.
  */
 class StoryDownload(
     private val dir: File,
@@ -42,8 +42,27 @@ class StoryDownload(
     /** Whether every story, with its recording, has downloaded once. */
     val isComplete: Boolean get() = storiesFile.exists()
 
+    /** Newer stories whose recordings have all downloaded, until the app switches to them. */
+    private val newerFile = File(storiesFile.parentFile, "${storiesFile.nameWithoutExtension}.newer.json")
+
     /**
-     * Fetches the manifest at [manifestUrl] and, unless it points to the stories the phone has,
+     * Switches to the newer stories, if they've downloaded, and deletes the recordings they don't
+     * tell. Call it only between walks, so a walk's stories keep playing.
+     */
+    fun switchToNewer() {
+        // If it can't, it keeps the stories it has, rather than stop a walk starting.
+        if (newerFile.exists() && newerFile.renameTo(storiesFile)) deleteUnused()
+    }
+
+    /** Deletes the recordings the stories don't tell, such as old takes. */
+    private fun deleteUnused() {
+        val told = RecordingFile.listFromJson(storiesFile.readText()).map { "${it.sha256}.mp3" }.toSet()
+        dir.listFiles { file -> file.name.endsWith(".mp3") && file.name !in told }?.forEach { it.delete() }
+        File(dir, ".complete").delete() // Left by an earlier version of the app.
+    }
+
+    /**
+     * Fetches the manifest at [manifestUrl] and, unless it points to stories the phone has,
      * downloads the stories file and the recordings it doesn't have yet, calling [onProgress] with
      * the percentage of recordings it has after each. It throws an [IOException] if a file can't
      * download, as when the connection drops, or comes with the wrong hash, keeping those it has,
@@ -61,7 +80,7 @@ class StoryDownload(
         dir.mkdirs()
         val manifest = fetch(manifestUrl).use { JSONObject(it.reader().readText()) }.getJSONObject("stories")
         val sha256 = manifest.getString("sha256")
-        if (storiesFile.exists() && sha256Of(storiesFile) == sha256) return
+        if (listOf(storiesFile, newerFile).any { it.exists() && sha256Of(it) == sha256 }) return
 
         // Hash-named beside the recordings until they've all downloaded, so a stopped download
         // doesn't fetch it again.
@@ -78,7 +97,12 @@ class StoryDownload(
             done++
             onProgress(percent())
         }
-        if (!next.renameTo(storiesFile)) throw IOException("Couldn't keep the stories")
+        if (storiesFile.exists()) {
+            if (!next.renameTo(newerFile)) throw IOException("Couldn't keep the newer stories")
+        } else {
+            if (!next.renameTo(storiesFile)) throw IOException("Couldn't keep the stories")
+            deleteUnused()
+        }
     }
 
     /**

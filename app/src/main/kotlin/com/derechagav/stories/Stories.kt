@@ -63,7 +63,11 @@ class Stories(private val byStreetId: Map<Int, Story>) {
     }
 }
 
-/** Reads the downloaded stories, those whose recording has downloaded, in the background. */
+/**
+ * Reads the downloaded stories, those whose recording has downloaded, in the background, first
+ * switching to newer ones if they've downloaded. Call it only between walks.
+ */
 suspend fun loadStories(context: Context): Stories = withContext(Dispatchers.IO) {
+    storyDownload(context).switchToNewer()
     Stories.read(storiesFile(context), recordingsDir(context))
 }
