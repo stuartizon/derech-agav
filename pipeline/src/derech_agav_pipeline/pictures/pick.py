@@ -116,7 +116,11 @@ class ClaudePicker:
             key = keys[int(result.custom_id.removeprefix("story-"))]
             message = result.result.message if result.result.type == "succeeded" else None
             if message is None or message.stop_reason != "end_turn":
-                print(f"{model} couldn't answer about {key}: {result.result.type}", file=sys.stderr)
+                why = (
+                    getattr(getattr(result.result, "error", None), "error", None)
+                    or result.result.type
+                )
+                print(f"{model} couldn't answer about {key}: {why}", file=sys.stderr)
                 continue
             text = next(block.text for block in message.content if block.type == "text")
             answers[key] = json.loads(text)
