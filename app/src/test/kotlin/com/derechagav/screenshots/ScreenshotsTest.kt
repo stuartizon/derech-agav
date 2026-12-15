@@ -21,6 +21,7 @@ import com.derechagav.mytelaviv.MyTelAvivScreen
 import com.derechagav.location.LocationPermission
 import com.derechagav.map.CentreOnMe
 import com.derechagav.map.MapScreen
+import com.derechagav.notifications.NotificationsPermission
 import com.derechagav.onboarding.OnboardingScreen
 import com.derechagav.stories.FullPlayer
 import com.derechagav.stories.NowPlaying
@@ -94,6 +95,21 @@ class ScreenshotsTest {
             DerechAgavTheme { MapScreen(map = standInMap, location = LocationPermission(granted = true) {}) }
         }
         capture("map-location-allowed")
+    }
+
+    @Test
+    fun `map asking for notifications once location is allowed`() {
+        composeRule.setContent {
+            DerechAgavTheme {
+                MapScreen(
+                    map = standInMap,
+                    location = LocationPermission(granted = true) {},
+                    storyDownload = StoryDownloadStatus.Downloading(40),
+                    notifications = NotificationsPermission(ask = true, allow = {}, notNow = {}),
+                )
+            }
+        }
+        capture("map-asking-for-notifications")
     }
 
     @Test
