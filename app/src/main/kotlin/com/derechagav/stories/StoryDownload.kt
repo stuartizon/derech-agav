@@ -45,8 +45,15 @@ class StoryDownload(
     /** Whether every story, with its recording, has downloaded once. */
     val isComplete: Boolean get() = storiesFile.exists()
 
-    /** Stand-in, so the tests compile and fail for the right reason. */
-    fun waitingRecordings(): Int = -1
+    /**
+     * How many recordings newer stories, found but not yet downloaded, are waiting for, such as on
+     * mobile data. 0 when there are none, and before the first download is complete.
+     */
+    fun waitingRecordings(): Int {
+        if (!isComplete) return 0
+        val next = dir.listFiles { file -> file.name.endsWith(".json") }?.maxByOrNull { it.lastModified() } ?: return 0
+        return RecordingFile.listFromJson(next.readText()).count { !fileFor(it.sha256).exists() }
+    }
 
     /** How many stories the phone has, 0 before the first download is complete. */
     fun storyCount(): Int =
@@ -88,6 +95,9 @@ class StoryDownload(
      * download, as when the connection drops, or comes with the wrong hash, keeping those it has,
      * so the next try carries on from there.
      *
+     * Where it [mayDownloadRecordings] not, such as on mobile data, it stops once it has the
+     * stories file, so the phone knows how many recordings wait.
+     *
      * It stops as soon as [isStopped] says so, without finishing, because Android stops a long
      * background download and starts it again later, and a stopped one that carried on would run
      * beside the new one.
@@ -107,9 +117,12 @@ class StoryDownload(
         // doesn't fetch it again.
         val next = File(dir, "$sha256.json")
         if (!next.exists() && !downloadOne(manifest.getString("url"), sha256, next, isStopped)) return
+        // Any other is from stories the manifest has moved on from.
+        dir.listFiles { file -> file.name.endsWith(".json") && file != next }?.forEach { it.delete() }
         val files = RecordingFile.listFromJson(next.readText())
 
         val missing = files.filterNot { fileFor(it.sha256).exists() }
+        if (missing.isNotEmpty() && !mayDownloadRecordings()) return
         var done = files.size - missing.size
         onProgress(done, files.size)
         for (file in missing) {
