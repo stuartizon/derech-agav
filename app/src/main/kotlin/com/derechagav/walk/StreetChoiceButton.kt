@@ -23,15 +23,14 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.derechagav.R
-import com.derechagav.stories.PortraitPlaceholder
 import com.derechagav.ui.theme.Bougainvillea
 import com.derechagav.ui.theme.BrandFontFamily
 import com.derechagav.ui.theme.Ink
 import com.derechagav.ui.theme.SandEdge
 
 /**
- * A street you might be on: the portrait of who it's named after, the street's name, and a play
- * sign, as tapping it plays the story.
+ * A street you might be on: the street's name and a play sign, as tapping it plays the story. It
+ * shows no picture, since you're choosing a street, not the person it's named after.
  */
 @Composable
 fun StreetChoiceButton(choice: StreetChoice, onClick: () -> Unit) {
@@ -48,14 +47,8 @@ fun StreetChoiceButton(choice: StreetChoice, onClick: () -> Unit) {
         Row(
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(12.dp),
-            modifier = Modifier.padding(start = 14.dp, top = 12.dp, end = 12.dp, bottom = 12.dp),
+            modifier = Modifier.padding(start = 20.dp, top = 12.dp, end = 12.dp, bottom = 12.dp),
         ) {
-            PortraitPlaceholder(
-                person = choice.story.name,
-                shape = CircleShape,
-                fontSize = 15.sp,
-                modifier = Modifier.size(44.dp),
-            )
             Text(
                 text = street.nameEn ?: street.name,
                 fontFamily = BrandFontFamily,
