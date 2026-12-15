@@ -373,3 +373,15 @@ def test_records_the_part_of_a_chosen_picture_and_crops_again_when_it_changes(
     assert (
         bialik["picture"]["sha256"] != whole["pictures"]["ביאליק, חיים נחמן"]["picture"]["sha256"]
     )
+
+
+def test_puts_a_see_through_picture_on_white_not_black() -> None:
+    drawing = Image.new("RGBA", (400, 400), (0, 0, 0, 0))
+    out = io.BytesIO()
+    drawing.save(out, "PNG")
+
+    square = square_picture(out.getvalue(), faces=False)
+
+    with Image.open(io.BytesIO(square)) as picture:
+        pixel = picture.convert("RGB").getpixel((10, 10))
+    assert pixel == (255, 255, 255)
