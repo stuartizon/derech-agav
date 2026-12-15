@@ -3,45 +3,48 @@ package com.derechagav.stories
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.LinkAnnotation
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.TextLinkStyles
 import androidx.compose.ui.text.buildAnnotatedString
-import androidx.compose.ui.text.style.TextDecoration
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.text.withLink
 import androidx.compose.ui.unit.sp
 import com.derechagav.ui.theme.BrandFontFamily
 import com.derechagav.ui.theme.InkMuted
 
 /**
- * The credit a picture's licence asks for, under the story: who it's by, its licence, linked to
- * its terms, and Wikimedia Commons, linked to the picture's page there.
+ * The credit a picture's licence asks for, as a small caption under the portrait: who it's by
+ * and its licence, opening the picture's page on Wikimedia Commons when tapped. A picture free
+ * of copyright has none.
  */
 @Composable
 fun PictureCredit(credit: Credit, modifier: Modifier = Modifier) {
+    val text = creditText(credit) ?: return
     Text(
-        text = creditText(credit),
+        text = buildAnnotatedString { withLink(LinkAnnotation.Url(credit.source, TextLinkStyles(SpanStyle(color = InkMuted)))) { append(text) } },
         fontFamily = BrandFontFamily,
-        fontSize = 12.sp,
-        lineHeight = 17.sp,
+        fontSize = 11.sp,
+        lineHeight = 14.sp,
         color = InkMuted,
+        textAlign = TextAlign.Center,
+        maxLines = 1,
+        overflow = TextOverflow.Ellipsis,
         modifier = modifier,
     )
 }
 
-/** Such as "Picture: Ephraim Moses Lilien, CC BY-SA 4.0, via Wikimedia Commons", with its links. */
-fun creditText(credit: Credit): AnnotatedString = buildAnnotatedString {
-    append("Picture: ")
-    credit.author?.let { append("$it, ") }
-    link(credit.licence, credit.licenceUrl)
-    append(", via ")
-    link("Wikimedia Commons", credit.source)
+/**
+ * Such as "Ephraim Moses Lilien, CC BY-SA 4.0", or only the licence when the author isn't known,
+ * or null for a picture in the public domain or under CC0, which needs no credit.
+ */
+fun creditText(credit: Credit): String? {
+    val licence = credit.licence.lowercase()
+    if (FREE.any { licence.startsWith(it) }) return null
+    val author = credit.author?.takeUnless { it.equals("Unknown author", ignoreCase = true) }
+    return listOfNotNull(author, credit.licence).joinToString(", ")
 }
 
-private val linkStyles = TextLinkStyles(SpanStyle(textDecoration = TextDecoration.Underline))
-
-/** Appends [text], linked to [url] if there is one. */
-private fun AnnotatedString.Builder.link(text: String, url: String?) {
-    if (url == null) append(text) else withLink(LinkAnnotation.Url(url, linkStyles)) { append(text) }
-}
+/** How the licences of pictures free of copyright start, as Wikimedia Commons names them. */
+private val FREE = listOf("public domain", "pd", "cc0", "no restrictions")

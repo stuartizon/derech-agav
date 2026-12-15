@@ -14,7 +14,7 @@ The hard part is the right picture for the right story: people share names, and 
 
 - Show the real picture from Commons, as it is, cropped square. No AI illustration and no tint.
 - Find each story's Wikidata entry by searching its English and Hebrew names, and let Claude pick the entry the story is about, checking dates and facts against the story's text, or none when it isn't sure. Haiku answers first and says whether it's sure; Opus answers again only where Haiku is unsure, which costs a fraction of asking Opus about every story. Its picture is the entry's Wikidata image (`P18`).
-- Use only licences whose terms a credit meets: public domain, CC0, CC BY and CC BY-SA. The app credits each picture with its author, licence and a link to its Commons page.
+- Use only licences whose terms a credit meets: public domain, CC0, CC BY and CC BY-SA. The app credits each CC picture with its author, licence and a link to its Commons page, in a caption under the portrait; public domain and CC0 pictures need no credit, and About says the pictures come from Wikimedia Commons.
 - Crop around the face, found with OpenCV, with room for the whole head; otherwise the top of a tall picture or the middle of a wide one. 512 by 512 pixels, WebP.
 - Keep the pictures on R2 under their SHA-256, like the recordings, and list them in the stories file, so they download with the stories ([0035](0035-download-the-stories-from-the-manifest.md)).
 - Run it by hand from a workflow, since Claude's answers cost money and Wikimedia limits shared cloud addresses, and check every picture on a review page before it merges.

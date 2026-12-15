@@ -35,7 +35,6 @@ import com.derechagav.ui.theme.SeaMist
 import com.derechagav.streets.Street
 import com.derechagav.walk.StreetChoice
 import com.derechagav.walk.WalkProgress
-import com.derechagav.stories.Picture
 import com.derechagav.stories.dizengoffPicture
 import com.derechagav.stories.recordedStory
 import com.github.takahirom.roborazzi.ExperimentalRoborazziApi
@@ -240,13 +239,14 @@ class ScreenshotsTest {
     }
 
     @Test
-    fun `full player crediting the picture`() {
+    fun `full player crediting a picture whose licence asks for it`() {
         composeRule.setContent {
             DerechAgavTheme {
                 FullPlayer(
                     nowPlaying = NowPlaying(
+                        // A stand-in credit, as Dizengoff's picture is in the public domain and needs none.
                         story = recordedStory(id = "דיזנגוף, מאיר", name = "Meir Dizengoff", text = DIZENGOFF_STORY)
-                            .copy(picture = dizengoffPicture()),
+                            .copy(picture = dizengoffPicture().let { it.copy(credit = it.credit.copy(author = "Photographer's name", licence = "CC BY-SA 4.0")) }),
                         street = "Dizengoff",
                         playing = true,
                         progress = 0.45f,
@@ -256,7 +256,6 @@ class ScreenshotsTest {
                 )
             }
         }
-        composeRule.onNodeWithText("via Wikimedia Commons", substring = true).performScrollTo()
         capture("full-player-picture-credit")
     }
 
@@ -358,7 +357,7 @@ class ScreenshotsTest {
                         minutes = 0,
                         storiesHeard = 0,
                         choices = listOf(
-                            choice("דיזנגוף", "Dizengoff", "Meir Dizengoff", dizengoffPicture()),
+                            choice("דיזנגוף", "Dizengoff", "Meir Dizengoff"),
                             choice("פרישמן", "Frishman", "David Frishman"),
                         ),
                     ),
@@ -368,9 +367,9 @@ class ScreenshotsTest {
         capture("full-player-walk-pick")
     }
 
-    private fun choice(name: String, nameEn: String, person: String, picture: Picture? = null) = StreetChoice(
+    private fun choice(name: String, nameEn: String, person: String) = StreetChoice(
         street = Street(name = name, nameEn = nameEn, lines = emptyList()),
-        story = recordedStory(id = name, name = person, text = "").copy(picture = picture),
+        story = recordedStory(id = name, name = person, text = ""),
     )
 
     @Test
