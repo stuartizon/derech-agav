@@ -1,0 +1,23 @@
+package com.derechagav.map
+
+import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.res.stringResource
+import com.derechagav.R
+
+/**
+ * Asks "Use mobile data?" before downloading the stories, about 800 MB, without Wi-Fi: Wait for
+ * Wi-Fi [onWait]s, and Download now [onDownload]s. A Material dialog with text buttons.
+ */
+@Composable
+fun UseMobileDataDialog(onWait: () -> Unit, onDownload: () -> Unit) {
+    AlertDialog(
+        onDismissRequest = onWait,
+        title = { Text(stringResource(R.string.story_download_mobile_data_title)) },
+        text = { Text(stringResource(R.string.story_download_mobile_data_body)) },
+        dismissButton = { TextButton(onClick = onWait) { Text(stringResource(R.string.story_download_wait_for_wifi)) } },
+        confirmButton = { TextButton(onClick = onDownload) { Text(stringResource(R.string.story_download_now)) } },
+    )
+}

@@ -2,8 +2,10 @@ package com.derechagav.map
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -12,7 +14,12 @@ import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -31,10 +38,21 @@ import com.derechagav.ui.theme.SunshineDark
 
 /**
  * How the story download is getting on: a card where Start a walk will be, full width with a
- * card's light shadow, so it reads as news rather than a button. It can't be tapped.
+ * card's light shadow, so it reads as news rather than a button. Only waiting for Wi-Fi has
+ * something to tap: Use mobile data, which asks first, then [onUseMobileData]s.
  */
 @Composable
-fun StoryDownloadCard(status: StoryDownloadStatus, modifier: Modifier = Modifier) {
+fun StoryDownloadCard(status: StoryDownloadStatus, modifier: Modifier = Modifier, onUseMobileData: () -> Unit = {}) {
+    var asking by remember { mutableStateOf(false) }
+    if (asking) {
+        UseMobileDataDialog(
+            onWait = { asking = false },
+            onDownload = {
+                asking = false
+                onUseMobileData()
+            },
+        )
+    }
     val (icon, tint, text) = when (status) {
         is StoryDownloadStatus.Downloading ->
             Triple(R.drawable.ic_download, Sea, stringResource(R.string.story_download_downloading, status.percent))
@@ -61,8 +79,13 @@ fun StoryDownloadCard(status: StoryDownloadStatus, modifier: Modifier = Modifier
                     style = MaterialTheme.typography.titleSmall,
                     fontWeight = FontWeight.Bold,
                     maxLines = 1,
-                    modifier = Modifier.padding(start = 10.dp),
+                    modifier = Modifier.padding(start = 10.dp).weight(1f),
                 )
+                if (status == StoryDownloadStatus.WaitingForWiFi) {
+                    TextButton(onClick = { asking = true }, modifier = Modifier.height(32.dp), contentPadding = PaddingValues(horizontal = 8.dp)) {
+                        Text(stringResource(R.string.story_download_use_mobile_data))
+                    }
+                }
             }
             if (status is StoryDownloadStatus.Downloading) {
                 LinearProgressIndicator(

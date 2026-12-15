@@ -38,6 +38,9 @@ interface StoryDownloads {
 
     /** Starts downloading the recordings the phone doesn't have yet, unless it already is. */
     fun start()
+
+    /** Downloads now on any connection, mobile data too, for the rest of this download. */
+    fun useMobileData()
 }
 
 /** The app's story download, which lasts as long as the app does. */
@@ -78,11 +81,16 @@ class WorkStoryDownloads(private val context: Context, scope: CoroutineScope) : 
     // How far it got last, so the map doesn't drop back to 0% between tries.
     private var lastPercent = 0
 
-    override fun start() {
+    override fun start() = enqueue(NetworkType.UNMETERED, ExistingWorkPolicy.KEEP)
+
+    // Takes the place of the download waiting for Wi-Fi. Later downloads wait for Wi-Fi again.
+    override fun useMobileData() = enqueue(NetworkType.CONNECTED, ExistingWorkPolicy.REPLACE)
+
+    private fun enqueue(network: NetworkType, policy: ExistingWorkPolicy) {
         val request = OneTimeWorkRequestBuilder<StoryDownloadWorker>()
-            .setConstraints(Constraints(requiredNetworkType = NetworkType.UNMETERED))
+            .setConstraints(Constraints(requiredNetworkType = network))
             .build()
-        work.enqueueUniqueWork(WORK_NAME, ExistingWorkPolicy.KEEP, request)
+        work.enqueueUniqueWork(WORK_NAME, policy, request)
     }
 
     override val status: StateFlow<StoryDownloadStatus> =

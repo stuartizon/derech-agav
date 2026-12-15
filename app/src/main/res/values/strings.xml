@@ -26,6 +26,11 @@
     <string name="story_download_downloading">Downloading stories, %1$d%%</string>
     <string name="story_download_waiting_for_wifi">Stories download on Wi-Fi</string>
     <string name="story_download_offline">Offline, stories download later</string>
+    <string name="story_download_use_mobile_data">Use mobile data</string>
+    <string name="story_download_mobile_data_title">Use mobile data?</string>
+    <string name="story_download_mobile_data_body">The stories are a one-time download of about 800 MB. Or wait, and they download by themselves on Wi-Fi.</string>
+    <string name="story_download_wait_for_wifi">Wait for Wi-Fi</string>
+    <string name="story_download_now">Download now</string>
     <string name="walk_end">End walk</string>
     <string name="walk_channel">Walks</string>
     <string name="walk_in_progress">Walk in progress</string>
