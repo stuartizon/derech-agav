@@ -1,0 +1,20 @@
+# Throwaway: fetches picture candidates for the trial. Not for main.
+name: Picture trial
+on:
+  push:
+    branches: [claude/project-thread-o46su6]
+    paths: [trial/names.json, trial/fetch.py, .github/workflows/picture-trial.yml]
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+      - run: python3 trial/fetch.py
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git add trial/out
+          git commit -m "🧪 Fetch picture trial candidates"
+          git push origin "HEAD:$GITHUB_REF_NAME"
