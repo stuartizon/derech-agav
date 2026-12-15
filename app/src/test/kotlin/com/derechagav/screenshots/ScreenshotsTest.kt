@@ -241,6 +241,27 @@ class ScreenshotsTest {
     }
 
     @Test
+    fun `asking whether to end a walk`() {
+        composeRule.setContent {
+            DerechAgavTheme {
+                FullPlayer(
+                    nowPlaying = NowPlaying(
+                        story = recordedStory(id = "דיזנגוף, מאיר", name = "Meir Dizengoff", text = DIZENGOFF_STORY),
+                        street = "Dizengoff",
+                        playing = true,
+                        progress = 0.18f,
+                    ),
+                    controls = PlayerControls(),
+                    onMinimize = {},
+                    walk = WalkProgress(minutes = 12, storiesHeard = 5),
+                )
+            }
+        }
+        composeRule.onNodeWithText("End walk").performClick()
+        captureScreen("full-player-end-walk")
+    }
+
+    @Test
     fun `full player at the start of a walk`() {
         composeRule.setContent {
             DerechAgavTheme {
