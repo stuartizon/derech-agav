@@ -71,6 +71,11 @@ fun StoriesCard(
                 title = stringResource(R.string.story_download_offline),
                 body = stringResource(R.string.about_stories_offline_body),
             )
+            update != null && update.waitingForWiFi -> StoriesStatus(
+                icon = R.drawable.ic_wifi, tint = SunshineDark, mist = SunshineMist,
+                title = pluralStringResource(R.plurals.about_stories_update_waiting, update.total, update.total),
+                body = stringResource(R.string.about_stories_update_waiting_body),
+            )
             update != null -> StoriesStatus(
                 icon = R.drawable.ic_download, tint = Sea, mist = SeaMist,
                 title = stringResource(R.string.about_stories_updating, update.done, update.total),

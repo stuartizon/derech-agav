@@ -62,4 +62,12 @@ class StoryDownloadStatusTest {
         assertEquals(null, storyUpdate(complete = false, running = true, done = 1, total = 4))
         assertEquals(null, storyUpdate(complete = true, running = false, done = 1, total = 4))
     }
+
+    @Test
+    fun `newer recordings found but not downloading are an update waiting for Wi-Fi`() {
+        assertEquals(
+            StoryUpdate(done = 0, total = 4, waitingForWiFi = true),
+            storyUpdate(complete = true, running = false, done = 0, total = 0, waiting = 4),
+        )
+    }
 }

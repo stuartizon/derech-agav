@@ -872,6 +872,14 @@ class AppScreensTest {
     }
 
     @Test
+    fun `About says when an update's new files wait for Wi-Fi`() {
+        downloads.update.value = StoryUpdate(done = 0, total = 4, waitingForWiFi = true)
+        openAbout()
+
+        composeRule.onNodeWithText("4 new files waiting for Wi-Fi").performScrollTo().assertIsDisplayed()
+    }
+
+    @Test
     fun `About shows how the first download is getting on`() {
         downloads.status.value = StoryDownloadStatus.WaitingForWiFi
         openAbout()

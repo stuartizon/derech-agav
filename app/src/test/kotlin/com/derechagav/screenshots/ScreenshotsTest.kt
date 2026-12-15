@@ -419,6 +419,23 @@ class ScreenshotsTest {
     }
 
     @Test
+    fun `about, with an update waiting for Wi-Fi`() {
+        composeRule.setContent {
+            DerechAgavTheme {
+                AboutScreen(
+                    onBack = {},
+                    useMobileData = false,
+                    onUseMobileDataChange = {},
+                    update = StoryUpdate(done = 0, total = 4, waitingForWiFi = true),
+                    storyCount = 1819,
+                )
+            }
+        }
+        composeRule.onNodeWithText("Permissions").performScrollTo()
+        capture("about-stories-update-waiting")
+    }
+
+    @Test
     fun `about, during the first download`() {
         composeRule.setContent {
             DerechAgavTheme {

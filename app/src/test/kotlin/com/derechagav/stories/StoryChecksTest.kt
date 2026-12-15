@@ -3,6 +3,7 @@ package com.derechagav.stories
 import android.content.Context
 import androidx.test.core.app.ApplicationProvider
 import androidx.work.ListenableWorker
+import androidx.work.NetworkType
 import androidx.work.WorkInfo
 import androidx.work.WorkManager
 import androidx.work.testing.TestListenableWorkerBuilder
@@ -69,5 +70,15 @@ class StoryChecksTest {
 
         assertTrue(result is ListenableWorker.Result.Success)
         assertEquals(1, waitFor(WorkStoryDownloads.WORK_NAME).size)
+    }
+
+    @Test
+    fun `once the stories are on the phone, looks for newer ones on any connection`() {
+        storiesFile(context).writeText("""{"stories": []}""")
+        val settings = Settings(File.createTempFile("settings", ".json").also { it.delete() }, scope)
+
+        WorkStoryDownloads(context, settings, scope).start()
+
+        assertEquals(NetworkType.CONNECTED, waitFor(WorkStoryDownloads.WORK_NAME).single().constraints.requiredNetworkType)
     }
 }

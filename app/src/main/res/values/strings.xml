@@ -85,6 +85,11 @@
     <string name="about_stories_on_phone_count_unknown">Stories on your phone</string>
     <string name="about_stories_on_phone_body">Walks don\'t use mobile data. New recordings and pictures download by themselves.</string>
     <string name="about_stories_updating">Updating, %1$d of %2$d new files</string>
+    <plurals name="about_stories_update_waiting">
+        <item quantity="one">%1$d new file waiting for Wi-Fi</item>
+        <item quantity="other">%1$d new files waiting for Wi-Fi</item>
+    </plurals>
+    <string name="about_stories_update_waiting_body">They download by themselves on Wi-Fi, or turn on Use mobile data below.</string>
     <string name="about_stories_updating_body">The new ones play from your next walk.</string>
     <string name="about_stories_downloading_body">About 800 MB in all. Walks start once they\'re all here.</string>
     <string name="about_stories_waiting_body">The stories are about 800 MB. Or turn on Use mobile data below.</string>
