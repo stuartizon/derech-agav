@@ -5772,14 +5772,15 @@
     "החיטה": {
       "input_hash": "f93d80ff9e633b4a07abf2e289280b62ab6f024bd20cb23f99eda20b916ee954",
       "wikidata": "Q15645384",
+      "chosen": "Vehnäpelto_6.jpg",
       "picture": {
-        "url": "https://pub-5e092e9cf4bc41f39b4debb908ef6ee7.r2.dev/app/pictures/804242997331c110ebd215acee45e919150807c397a40958ea176ed16feea15f.webp",
-        "sha256": "804242997331c110ebd215acee45e919150807c397a40958ea176ed16feea15f",
+        "url": "https://pub-5e092e9cf4bc41f39b4debb908ef6ee7.r2.dev/app/pictures/04b0b75626858040e9291772bad61f4db45d402a15a79c2b25ba76785c80efed.webp",
+        "sha256": "04b0b75626858040e9291772bad61f4db45d402a15a79c2b25ba76785c80efed",
         "credit": {
-          "author": "User:Bluemoose",
-          "licence": "CC BY-SA 3.0",
-          "licence_url": "http://creativecommons.org/licenses/by-sa/3.0/",
-          "source": "https://commons.wikimedia.org/wiki/File:Wheat_close-up.JPG"
+          "author": "kallerna",
+          "licence": "CC BY-SA 4.0",
+          "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+          "source": "https://commons.wikimedia.org/wiki/File:Vehn%C3%A4pelto_6.jpg"
         }
       },
       "picture_size": 768
