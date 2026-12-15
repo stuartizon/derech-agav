@@ -316,3 +316,24 @@ def test_never_asks_claude_about_a_story_with_a_chosen_picture(tmp_path: Path) -
     )
     assert again["asked"] == []
     assert again["pictures"] == chosen["pictures"]
+
+
+def test_looks_for_a_face_in_a_chosen_picture_only_when_the_story_is_about_a_person(
+    tmp_path: Path, monkeypatch
+) -> None:
+    from derech_agav_pipeline.pictures import find
+
+    run(tmp_path, [BIALIK, AV], {"Hayim Nahman Bialik": "Q359705", "Av": "Q2"})
+    looked: list[bool] = []
+    monkeypatch.setattr(
+        find, "square_picture", lambda p, faces: looked.append(faces) or square_picture(p, faces)
+    )
+
+    run(
+        tmp_path,
+        [BIALIK, AV],
+        {},
+        choices={"ביאליק, חיים נחמן": "Bialik_1920.jpg", "אב": "Bialik.jpg"},
+    )
+
+    assert sorted(looked) == [False, True]
