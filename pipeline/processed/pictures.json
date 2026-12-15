@@ -3080,14 +3080,21 @@
     "בר כוכבא שמעון": {
       "input_hash": "15230ce38d7b5c1a01b4f11de1336457c232cff70df73475010b76f005deea71",
       "wikidata": "Q273117",
+      "chosen": "Barkokhba-silver-tetradrachm.jpg",
+      "part": [
+        0,
+        0,
+        0.5,
+        1
+      ],
       "picture": {
-        "url": "https://pub-5e092e9cf4bc41f39b4debb908ef6ee7.r2.dev/app/pictures/176a945d52bf4bf25792325865a63e9a9c0e2b4789c45c71d3a86fb0fdaa0b58.webp",
-        "sha256": "176a945d52bf4bf25792325865a63e9a9c0e2b4789c45c71d3a86fb0fdaa0b58",
+        "url": "https://pub-5e092e9cf4bc41f39b4debb908ef6ee7.r2.dev/app/pictures/e8d66b47f7ce93c129cc6624acf1e8074b0015129c125d9b4ca57b0f01935143.webp",
+        "sha256": "e8d66b47f7ce93c129cc6624acf1e8074b0015129c125d9b4ca57b0f01935143",
         "credit": {
-          "author": "Arthur Szyk",
-          "licence": "CC BY-SA 4.0",
-          "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
-          "source": "https://commons.wikimedia.org/wiki/File:Arthur_Szyk_(1894-1951)._Bar_Kochba_(1927),_Paris.jpg"
+          "author": "CNG",
+          "licence": "CC BY-SA 3.0",
+          "licence_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+          "source": "https://commons.wikimedia.org/wiki/File:Barkokhba-silver-tetradrachm.jpg"
         }
       },
       "picture_size": 768
@@ -3262,14 +3269,15 @@
     "ברזיל": {
       "input_hash": "940ac7ed056e80da9c6bf56a2b684df4375d9e541ad9b1b4bf9b452fc202eec0",
       "wikidata": "Q155",
+      "chosen": "Flag_of_Brazil.svg",
       "picture": {
-        "url": "https://pub-5e092e9cf4bc41f39b4debb908ef6ee7.r2.dev/app/pictures/869040c9f3163289b8ad83cb3d198074971026700e8616e24aac534dd78e628e.webp",
-        "sha256": "869040c9f3163289b8ad83cb3d198074971026700e8616e24aac534dd78e628e",
+        "url": "https://pub-5e092e9cf4bc41f39b4debb908ef6ee7.r2.dev/app/pictures/8fcace7b67eb48ddc1a85f0320513b14d6f0a06effb4a065bc3fae55763ab686.webp",
+        "sha256": "8fcace7b67eb48ddc1a85f0320513b14d6f0a06effb4a065bc3fae55763ab686",
         "credit": {
-          "author": "The original uploader was Captain Blood at English Wikipedia .",
-          "licence": "CC BY-SA 3.0",
-          "licence_url": "http://creativecommons.org/licenses/by-sa/3.0/",
-          "source": "https://commons.wikimedia.org/wiki/File:Brazil_topo.jpg"
+          "author": "Raimundo Teixeira Mendes",
+          "licence": "Public domain",
+          "licence_url": null,
+          "source": "https://commons.wikimedia.org/wiki/File:Flag_of_Brazil.svg"
         }
       },
       "picture_size": 768
