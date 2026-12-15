@@ -175,14 +175,15 @@
     "שלמה אִבְּן גַּבִּירוֹל": {
       "input_hash": "39ecedcb178881032b6c8d83e74d5169d508030998012ba33c6ba507b0e43ed1",
       "wikidata": "Q239355",
+      "chosen": "Ibn_Gabirol,_Caesarea.jpg",
       "picture": {
-        "url": "https://pub-5e092e9cf4bc41f39b4debb908ef6ee7.r2.dev/app/pictures/e16f727b6da390bdca3ebfda9844be8f3ecdcfb105c2eb735fd7ec8979aa4003.webp",
-        "sha256": "e16f727b6da390bdca3ebfda9844be8f3ecdcfb105c2eb735fd7ec8979aa4003",
+        "url": "https://pub-5e092e9cf4bc41f39b4debb908ef6ee7.r2.dev/app/pictures/8f7fa7749381d71bbe6106881d33ef82001fca52fe7cc7072aa541250c25f52f.webp",
+        "sha256": "8f7fa7749381d71bbe6106881d33ef82001fca52fe7cc7072aa541250c25f52f",
         "credit": {
-          "author": "Hamilton Reed Armstrong",
-          "licence": "CC BY-SA 3.0",
-          "licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
-          "source": "https://commons.wikimedia.org/wiki/File:Malaga-Al_Malaqui-20110921.jpg"
+          "author": "Raananms at Hebrew Wikipedia",
+          "licence": "Public domain",
+          "licence_url": null,
+          "source": "https://commons.wikimedia.org/wiki/File:Ibn_Gabirol,_Caesarea.jpg"
         }
       },
       "picture_size": 768
@@ -196,14 +197,15 @@
     "אלחוסיין אִבְּן סינא": {
       "input_hash": "54ae5dd85856327e7741f35b9779337ff24c8cebca92894272f2de34c9234585",
       "wikidata": "Q8011",
+      "chosen": "Avicenna_Bust,_left_profile_(cropped).jpg",
       "picture": {
-        "url": "https://pub-5e092e9cf4bc41f39b4debb908ef6ee7.r2.dev/app/pictures/f6a7c35e749514ad1c4662b06ff55640d2bf2ba4314f86396073dcaecc5a8fa8.webp",
-        "sha256": "f6a7c35e749514ad1c4662b06ff55640d2bf2ba4314f86396073dcaecc5a8fa8",
+        "url": "https://pub-5e092e9cf4bc41f39b4debb908ef6ee7.r2.dev/app/pictures/32c882b3283403b0a47f7cee94ea5c7c6c0bb4bf6a6420549df79afed7a1ad62.webp",
+        "sha256": "32c882b3283403b0a47f7cee94ea5c7c6c0bb4bf6a6420549df79afed7a1ad62",
         "credit": {
-          "author": "Adam Jones from Kelowna, BC, Canada",
-          "licence": "Public domain",
-          "licence_url": null,
-          "source": "https://commons.wikimedia.org/wiki/File:Avicenna_Portrait_on_Silver_Vase_-_Museum_at_BuAli_Sina_(Avicenna)_Mausoleum_-_Hamadan_-_Western_Iran_(7423560860).jpg"
+          "author": "National Library of Medicine",
+          "licence": "No restrictions",
+          "licence_url": "https://www.flickr.com/commons/usage/",
+          "source": "https://commons.wikimedia.org/wiki/File:Avicenna_Bust,_left_profile_(cropped).jpg"
         }
       },
       "picture_size": 768
