@@ -16331,14 +16331,15 @@
     "צה\"ל": {
       "input_hash": "1571a2f0ec112458f90717cc43f9c51f66baf2b58a391bf941df721c08cb9854",
       "wikidata": "Q58967",
+      "chosen": "Badge_of_the_Israeli_Defense_Forces_2022_version.svg",
       "picture": {
-        "url": "https://pub-5e092e9cf4bc41f39b4debb908ef6ee7.r2.dev/app/pictures/1275447cb9963bbc0a12e177bdc933065639837027283214194f5539acd81ca0.webp",
-        "sha256": "1275447cb9963bbc0a12e177bdc933065639837027283214194f5539acd81ca0",
+        "url": "https://pub-5e092e9cf4bc41f39b4debb908ef6ee7.r2.dev/app/pictures/ff9db9966d04a4332f8b79833c716e2f7cc457fdec3a03c21f7fbdac8344a898.webp",
+        "sha256": "ff9db9966d04a4332f8b79833c716e2f7cc457fdec3a03c21f7fbdac8344a898",
         "credit": {
-          "author": "MathKnight",
-          "licence": "CC BY-SA 4.0",
-          "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
-          "source": "https://commons.wikimedia.org/wiki/File:IDF-Arsenal-09.jpg"
+          "author": "User:Matan2001",
+          "licence": "CC BY-SA 3.0",
+          "licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
+          "source": "https://commons.wikimedia.org/wiki/File:Badge_of_the_Israeli_Defense_Forces_2022_version.svg"
         }
       },
       "picture_size": 768
