@@ -16,6 +16,7 @@ import androidx.work.WorkManager
 import androidx.work.WorkerParameters
 import androidx.work.workDataOf
 import com.derechagav.DerechAgavApplication
+import com.derechagav.settings.Settings
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.channels.awaitClose
@@ -26,6 +27,7 @@ import kotlinx.coroutines.flow.callbackFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.stateIn
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import java.io.File
 import java.io.IOException
@@ -39,7 +41,7 @@ interface StoryDownloads {
     /** Starts downloading the recordings the phone doesn't have yet, unless it already is. */
     fun start()
 
-    /** Downloads now on any connection, mobile data too, for the rest of this download. */
+    /** Downloads now on any connection, mobile data too, and later downloads too from now on. */
     fun useMobileData()
 }
 
@@ -70,10 +72,15 @@ private fun open(url: String): InputStream = URL(url).openConnection().apply {
 
 /**
  * Downloads the stories' recordings in the background with Android's WorkManager, so it carries
- * on when the app closes and picks up after an interruption. It downloads only on Wi-Fi (or any
- * connection that isn't metered) and waits for one otherwise.
+ * on when the app closes and picks up after an interruption. Unless the [settings] say to use
+ * mobile data, it downloads only on Wi-Fi (or any connection that isn't metered) and waits for
+ * one otherwise.
  */
-class WorkStoryDownloads(private val context: Context, scope: CoroutineScope) : StoryDownloads {
+class WorkStoryDownloads(
+    private val context: Context,
+    private val settings: Settings,
+    private val scope: CoroutineScope,
+) : StoryDownloads {
 
     private val work = WorkManager.getInstance(context)
     private val download = storyDownload(context)
@@ -81,10 +88,18 @@ class WorkStoryDownloads(private val context: Context, scope: CoroutineScope) : 
     // How far it got last, so the map doesn't drop back to 0% between tries.
     private var lastPercent = 0
 
-    override fun start() = enqueue(NetworkType.UNMETERED, ExistingWorkPolicy.KEEP)
+    override fun start() {
+        scope.launch {
+            val network = if (settings.useMobileData()) NetworkType.CONNECTED else NetworkType.UNMETERED
+            enqueue(network, ExistingWorkPolicy.KEEP)
+        }
+    }
 
-    // Takes the place of the download waiting for Wi-Fi. Later downloads wait for Wi-Fi again.
-    override fun useMobileData() = enqueue(NetworkType.CONNECTED, ExistingWorkPolicy.REPLACE)
+    // Takes the place of the download waiting for Wi-Fi.
+    override fun useMobileData() {
+        enqueue(NetworkType.CONNECTED, ExistingWorkPolicy.REPLACE)
+        scope.launch { settings.setUseMobileData(true) }
+    }
 
     private fun enqueue(network: NetworkType, policy: ExistingWorkPolicy) {
         val request = OneTimeWorkRequestBuilder<StoryDownloadWorker>()
