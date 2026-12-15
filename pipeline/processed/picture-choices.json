@@ -303,6 +303,10 @@
     "הציונות": {
       "name": "Zionism",
       "file": "Star_of_David.svg"
+    },
+    "התנופה": {
+      "name": "Momentum",
+      "file": "Newtons_Cradle.jpg"
     }
   }
 }
