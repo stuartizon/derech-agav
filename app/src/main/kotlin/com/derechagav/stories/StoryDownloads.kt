@@ -6,6 +6,7 @@ import android.net.Network
 import android.net.NetworkCapabilities
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.platform.LocalContext
+import androidx.work.BackoffPolicy
 import androidx.work.Constraints
 import androidx.work.CoroutineWorker
 import androidx.work.ExistingWorkPolicy
@@ -33,6 +34,7 @@ import java.io.File
 import java.io.IOException
 import java.io.InputStream
 import java.net.URL
+import java.util.concurrent.TimeUnit
 
 /** The story download: how it's getting on, and a way to start it. */
 interface StoryDownloads {
@@ -85,9 +87,6 @@ class WorkStoryDownloads(
     private val work = WorkManager.getInstance(context)
     private val download = storyDownload(context)
 
-    // How far it got last, so the map doesn't drop back to 0% between tries.
-    private var lastPercent = 0
-
     override fun start() {
         scope.launch {
             val network = if (settings.useMobileData()) NetworkType.CONNECTED else NetworkType.UNMETERED
@@ -104,6 +103,9 @@ class WorkStoryDownloads(
     private fun enqueue(network: NetworkType, policy: ExistingWorkPolicy) {
         val request = OneTimeWorkRequestBuilder<StoryDownloadWorker>()
             .setConstraints(Constraints(requiredNetworkType = network))
+            // A try fails whenever the connection changes, so don't let the waits between tries
+            // double into hours.
+            .setBackoffCriteria(BackoffPolicy.LINEAR, 30, TimeUnit.SECONDS)
             .build()
         work.enqueueUniqueWork(WORK_NAME, policy, request)
     }
@@ -112,10 +114,11 @@ class WorkStoryDownloads(
         combine(work.getWorkInfosForUniqueWorkFlow(WORK_NAME), connection(context)) { infos, connection ->
             val info = infos.firstOrNull()
             val running = info?.state == WorkInfo.State.RUNNING
-            if (running) lastPercent = info.progress.getInt(PERCENT, lastPercent)
+            // Between tries, and before a try says, how far it got is worked out from the files.
+            val percent = info?.progress?.getInt(PERCENT, -1)?.takeIf { running && it >= 0 } ?: download.percentDone()
             // Between tries, a download allowed on mobile data isn't waiting for Wi-Fi.
             val mobileDataAllowed = info?.constraints?.requiredNetworkType == NetworkType.CONNECTED
-            storyDownloadStatus(download.isComplete, running, lastPercent, connection, mobileDataAllowed)
+            storyDownloadStatus(download.isComplete, running, percent, connection, mobileDataAllowed)
         }.stateIn(
             scope,
             SharingStarted.Eagerly,
