@@ -42,6 +42,18 @@ class StoryDownload(
     /** Whether every story, with its recording, has downloaded once. */
     val isComplete: Boolean get() = storiesFile.exists()
 
+    /**
+     * How far the download has got, as a percentage of the recordings it has, from the files on
+     * the phone, so it's known between tries too. 0 before it has the stories file.
+     */
+    fun percentDone(): Int {
+        val next = dir.listFiles { file -> file.name.endsWith(".json") }?.maxByOrNull { it.lastModified() } ?: return 0
+        val files = RecordingFile.listFromJson(next.readText())
+        return percentOf(files.count { fileFor(it.sha256).exists() }, files.size)
+    }
+
+    private fun percentOf(done: Int, total: Int) = if (total == 0) 100 else done * 100 / total
+
     /** Newer stories whose recordings have all downloaded, until the app switches to them. */
     private val newerFile = File(storiesFile.parentFile, "${storiesFile.nameWithoutExtension}.newer.json")
 
@@ -90,7 +102,7 @@ class StoryDownload(
 
         val missing = files.filterNot { fileFor(it.sha256).exists() }
         var done = files.size - missing.size
-        val percent = { if (files.isEmpty()) 100 else done * 100 / files.size }
+        val percent = { percentOf(done, files.size) }
         onProgress(percent())
         for (file in missing) {
             if (isStopped() || !downloadOne(file.url, file.sha256, fileFor(file.sha256), isStopped)) return

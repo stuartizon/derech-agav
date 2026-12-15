@@ -1152,13 +1152,64 @@ class AppScreensTest {
     }
 
     @Test
-    fun `on mobile data, the map says the stories download on Wi-Fi`() {
+    fun `on mobile data, the map says the stories are waiting for Wi-Fi`() {
         shadowOf(app).grantPermissions(ACCESS_FINE_LOCATION, ACCESS_COARSE_LOCATION)
         downloads.status.value = StoryDownloadStatus.WaitingForWiFi
         openMap()
 
-        composeRule.onNodeWithText("Stories download on Wi-Fi").assertIsDisplayed()
+        composeRule.onNodeWithText("Waiting for Wi-Fi").assertIsDisplayed()
         composeRule.onAllNodesWithText("Start a walk").assertCountEquals(0)
+    }
+
+    @Test
+    fun `waiting for Wi-Fi, the card offers to use mobile data, asking first`() {
+        shadowOf(app).grantPermissions(ACCESS_FINE_LOCATION, ACCESS_COARSE_LOCATION)
+        downloads.status.value = StoryDownloadStatus.WaitingForWiFi
+        openMap()
+
+        composeRule.onNodeWithText("Use mobile data").performClick()
+
+        composeRule.onNodeWithText("Use mobile data?").assertIsDisplayed()
+        composeRule.onNodeWithText(
+            "The stories are a one-time download of about 800 MB. Or wait, and they download by themselves on Wi-Fi.",
+        ).assertIsDisplayed()
+        assertEquals(0, downloads.mobileDataUses)
+    }
+
+    @Test
+    fun `download now downloads the stories on mobile data`() {
+        shadowOf(app).grantPermissions(ACCESS_FINE_LOCATION, ACCESS_COARSE_LOCATION)
+        downloads.status.value = StoryDownloadStatus.WaitingForWiFi
+        openMap()
+
+        composeRule.onNodeWithText("Use mobile data").performClick()
+        composeRule.onNodeWithText("Download now").performClick()
+
+        assertEquals(1, downloads.mobileDataUses)
+        composeRule.onAllNodesWithText("Use mobile data?").assertCountEquals(0)
+    }
+
+    @Test
+    fun `wait closes the question and keeps waiting for Wi-Fi`() {
+        shadowOf(app).grantPermissions(ACCESS_FINE_LOCATION, ACCESS_COARSE_LOCATION)
+        downloads.status.value = StoryDownloadStatus.WaitingForWiFi
+        openMap()
+
+        composeRule.onNodeWithText("Use mobile data").performClick()
+        composeRule.onNodeWithText("Wait").performClick()
+
+        assertEquals(0, downloads.mobileDataUses)
+        composeRule.onAllNodesWithText("Use mobile data?").assertCountEquals(0)
+        composeRule.onNodeWithText("Waiting for Wi-Fi").assertIsDisplayed()
+    }
+
+    @Test
+    fun `only the waiting card offers mobile data`() {
+        shadowOf(app).grantPermissions(ACCESS_FINE_LOCATION, ACCESS_COARSE_LOCATION)
+        downloads.status.value = StoryDownloadStatus.Downloading(40)
+        openMap()
+
+        composeRule.onAllNodesWithText("Use mobile data").assertCountEquals(0)
     }
 
     @Test
@@ -1194,12 +1245,18 @@ class AppScreensTest {
     }
 }
 
-/** A stand-in story download, at [status] until a test changes it, counting its [starts]. */
+/** A stand-in story download, at [status] until a test changes it, counting its [starts] and [mobileDataUses]. */
 private class StandInDownloads(status: StoryDownloadStatus) : StoryDownloads {
     override val status = MutableStateFlow(status)
     var starts = 0
 
     override fun start() {
         starts++
+    }
+
+    var mobileDataUses = 0
+
+    override fun useMobileData() {
+        mobileDataUses++
     }
 }

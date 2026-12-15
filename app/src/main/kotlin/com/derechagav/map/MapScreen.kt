@@ -72,7 +72,8 @@ import kotlinx.coroutines.flow.first
  * [visited] streets, by Hebrew name, are drawn in pink.
  *
  * Until every story has downloaded, a card at the bottom says how the [storyDownload] is getting
- * on, in place of Start a walk, whether or not location is allowed. Then, once [location] is
+ * on, in place of Start a walk, whether or not location is allowed. Waiting for Wi-Fi, it
+ * offers to [onUseMobileData] instead. Then, once [location] is
  * allowed and no walk is in progress, a Start a walk button at the bottom goes to [onStartWalk];
  * until then the banner is the way to allow it. Once a [walk] starts, the full
  * player opens, with the walk at its top and End walk, going to [onEndWalk], at its bottom. A
@@ -94,6 +95,7 @@ fun MapScreen(
     visited: Set<String> = emptySet(),
     onMyTelAviv: () -> Unit = {},
     storyDownload: StoryDownloadStatus = StoryDownloadStatus.Done,
+    onUseMobileData: () -> Unit = {},
 ) {
     var creditShown by rememberSaveable { mutableStateOf(true) }
     val centreOnMe = remember { CentreOnMe() }
@@ -175,6 +177,7 @@ fun MapScreen(
                 // The same 16 dp margins as Start a walk, which takes its place once it's done.
                 StoryDownloadCard(
                     status = storyDownload,
+                    onUseMobileData = onUseMobileData,
                     modifier = Modifier.padding(start = 16.dp, end = 16.dp, bottom = 16.dp),
                 )
             } else if (!walking && location.granted) {

@@ -166,6 +166,16 @@ class StoryDownloadTest {
     }
 
     @Test
+    fun `knows how far it got between tries, from the files it has`() {
+        assertEquals(0, download.percentDone())
+        server.remove("https://example.com/lassalle.mp3")
+
+        downloadExpectingFailure()
+
+        assertEquals(33, StoryDownload(dir, storiesFile, fetch).percentDone())
+    }
+
+    @Test
     fun `stops when told to, before the next recording, so a stopped download doesn't run on beside its next try`() {
         var stopped = false
         val stoppingDownload = StoryDownload(dir, storiesFile) { url ->

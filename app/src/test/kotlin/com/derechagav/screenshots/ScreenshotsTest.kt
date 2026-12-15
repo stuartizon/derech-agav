@@ -13,6 +13,7 @@ import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onRoot
 import androidx.test.core.app.ApplicationProvider
 import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import com.derechagav.R
 import com.derechagav.about.AboutScreen
@@ -33,7 +34,9 @@ import com.derechagav.streets.Street
 import com.derechagav.walk.StreetChoice
 import com.derechagav.walk.WalkProgress
 import com.derechagav.stories.recordedStory
+import com.github.takahirom.roborazzi.ExperimentalRoborazziApi
 import com.github.takahirom.roborazzi.RobolectricDeviceQualifiers
+import com.github.takahirom.roborazzi.captureScreenRoboImage
 import com.github.takahirom.roborazzi.captureRoboImage
 import com.github.takahirom.roborazzi.roborazziSystemPropertyOutputDirectory
 import org.junit.Rule
@@ -119,6 +122,21 @@ class ScreenshotsTest {
             }
         }
         capture("map-stories-waiting-for-wifi")
+    }
+
+    @Test
+    fun `asking whether to download the stories on mobile data`() {
+        composeRule.setContent {
+            DerechAgavTheme {
+                MapScreen(
+                    map = standInMap,
+                    location = LocationPermission(granted = true) {},
+                    storyDownload = StoryDownloadStatus.WaitingForWiFi,
+                )
+            }
+        }
+        composeRule.onNodeWithText("Use mobile data").performClick()
+        captureScreen("map-stories-use-mobile-data")
     }
 
     @Test
@@ -331,6 +349,13 @@ class ScreenshotsTest {
 
     private fun capture(name: String) {
         composeRule.onRoot().captureRoboImage("${roborazziSystemPropertyOutputDirectory()}/$name.png")
+    }
+
+    /** Captures every window on screen, so a dialog shows over the screen it opened on. */
+    @OptIn(ExperimentalRoborazziApi::class)
+    private fun captureScreen(name: String) {
+        composeRule.waitForIdle()
+        captureScreenRoboImage("${roborazziSystemPropertyOutputDirectory()}/$name.png")
     }
 }
 

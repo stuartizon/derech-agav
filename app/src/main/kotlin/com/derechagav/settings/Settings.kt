@@ -1,0 +1,49 @@
+package com.derechagav.settings
+
+import androidx.datastore.core.CorruptionException
+import androidx.datastore.core.DataStore
+import androidx.datastore.core.DataStoreFactory
+import androidx.datastore.core.Serializer
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.flow.first
+import org.json.JSONException
+import org.json.JSONObject
+import java.io.File
+import java.io.InputStream
+import java.io.OutputStream
+
+/** The app's settings, kept in a small [file] on the phone, read and written in [scope]. */
+class Settings(file: File, scope: CoroutineScope) {
+
+    private val store: DataStore<JSONObject> = DataStoreFactory.create(
+        serializer = SettingsFile,
+        scope = scope,
+        produceFile = { file },
+    )
+
+    /** Whether the stories may download on mobile data, not only on Wi-Fi. */
+    suspend fun useMobileData(): Boolean = store.data.first().optBoolean(USE_MOBILE_DATA, false)
+
+    suspend fun setUseMobileData(use: Boolean) {
+        store.updateData { JSONObject(it.toString()).put(USE_MOBILE_DATA, use) }
+    }
+
+    private companion object {
+        const val USE_MOBILE_DATA = "use_mobile_data"
+    }
+}
+
+/** The settings as JSON, such as `{"use_mobile_data": true}`. A setting that isn't there is off. */
+private object SettingsFile : Serializer<JSONObject> {
+    override val defaultValue: JSONObject get() = JSONObject()
+
+    override suspend fun readFrom(input: InputStream): JSONObject = try {
+        JSONObject(input.bufferedReader().readText())
+    } catch (e: JSONException) {
+        throw CorruptionException("The settings file isn't the JSON it should be", e)
+    }
+
+    override suspend fun writeTo(t: JSONObject, output: OutputStream) {
+        output.write(t.toString().toByteArray())
+    }
+}

@@ -35,6 +35,14 @@ class StoryDownloadStatusTest {
     }
 
     @Test
+    fun `on mobile data after Use mobile data it's downloading, even between tries`() {
+        assertEquals(
+            Downloading(40),
+            storyDownloadStatus(complete = false, running = false, percent = 40, connection = MobileData, mobileDataAllowed = true),
+        )
+    }
+
+    @Test
     fun `with no connection it's offline`() {
         assertEquals(Offline, storyDownloadStatus(complete = false, running = false, percent = 40, connection = None))
     }

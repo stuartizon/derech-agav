@@ -1,6 +1,7 @@
 package com.derechagav
 
 import android.app.Application
+import com.derechagav.settings.Settings
 import com.derechagav.stories.Playback
 import com.derechagav.stories.RecordingPlayer
 import com.derechagav.stories.StoryDownloads
@@ -23,7 +24,10 @@ class DerechAgavApplication : Application() {
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
 
     /** The download of the stories' recordings, which carries on in the background. */
-    val storyDownloads: StoryDownloads by lazy { WorkStoryDownloads(this, scope) }
+    val storyDownloads: StoryDownloads by lazy { WorkStoryDownloads(this, settings, scope) }
+
+    /** The app's settings, kept on the phone. */
+    val settings: Settings by lazy { Settings(dataStoreFile("settings.json"), scope) }
 
     /**
      * The walk, shared by the app's screens and the walk service, so stories carry on with the

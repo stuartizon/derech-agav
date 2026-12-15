@@ -95,6 +95,7 @@ fun AppScreens(
                 visited = theWalk.visitedStreets,
                 onMyTelAviv = { showMyTelAviv = true },
                 storyDownload = storyDownloads.status.collectAsState().value,
+                onUseMobileData = storyDownloads::useMobileData,
             )
             if (showMyTelAviv) {
                 MyTelAvivScreen(

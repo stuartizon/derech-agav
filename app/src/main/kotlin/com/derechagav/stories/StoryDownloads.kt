@@ -6,6 +6,7 @@ import android.net.Network
 import android.net.NetworkCapabilities
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.platform.LocalContext
+import androidx.work.BackoffPolicy
 import androidx.work.Constraints
 import androidx.work.CoroutineWorker
 import androidx.work.ExistingWorkPolicy
@@ -16,6 +17,7 @@ import androidx.work.WorkManager
 import androidx.work.WorkerParameters
 import androidx.work.workDataOf
 import com.derechagav.DerechAgavApplication
+import com.derechagav.settings.Settings
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.channels.awaitClose
@@ -26,11 +28,13 @@ import kotlinx.coroutines.flow.callbackFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.stateIn
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import java.io.File
 import java.io.IOException
 import java.io.InputStream
 import java.net.URL
+import java.util.concurrent.TimeUnit
 
 /** The story download: how it's getting on, and a way to start it. */
 interface StoryDownloads {
@@ -38,6 +42,9 @@ interface StoryDownloads {
 
     /** Starts downloading the recordings the phone doesn't have yet, unless it already is. */
     fun start()
+
+    /** Downloads now on any connection, mobile data too, and later downloads too from now on. */
+    fun useMobileData()
 }
 
 /** The app's story download, which lasts as long as the app does. */
@@ -67,30 +74,51 @@ private fun open(url: String): InputStream = URL(url).openConnection().apply {
 
 /**
  * Downloads the stories' recordings in the background with Android's WorkManager, so it carries
- * on when the app closes and picks up after an interruption. It downloads only on Wi-Fi (or any
- * connection that isn't metered) and waits for one otherwise.
+ * on when the app closes and picks up after an interruption. Unless the [settings] say to use
+ * mobile data, it downloads only on Wi-Fi (or any connection that isn't metered) and waits for
+ * one otherwise.
  */
-class WorkStoryDownloads(private val context: Context, scope: CoroutineScope) : StoryDownloads {
+class WorkStoryDownloads(
+    private val context: Context,
+    private val settings: Settings,
+    private val scope: CoroutineScope,
+) : StoryDownloads {
 
     private val work = WorkManager.getInstance(context)
     private val download = storyDownload(context)
 
-    // How far it got last, so the map doesn't drop back to 0% between tries.
-    private var lastPercent = 0
-
     override fun start() {
+        scope.launch {
+            val network = if (settings.useMobileData()) NetworkType.CONNECTED else NetworkType.UNMETERED
+            enqueue(network, ExistingWorkPolicy.KEEP)
+        }
+    }
+
+    // Takes the place of the download waiting for Wi-Fi.
+    override fun useMobileData() {
+        enqueue(NetworkType.CONNECTED, ExistingWorkPolicy.REPLACE)
+        scope.launch { settings.setUseMobileData(true) }
+    }
+
+    private fun enqueue(network: NetworkType, policy: ExistingWorkPolicy) {
         val request = OneTimeWorkRequestBuilder<StoryDownloadWorker>()
-            .setConstraints(Constraints(requiredNetworkType = NetworkType.UNMETERED))
+            .setConstraints(Constraints(requiredNetworkType = network))
+            // A try fails whenever the connection changes, so don't let the waits between tries
+            // double into hours.
+            .setBackoffCriteria(BackoffPolicy.LINEAR, 30, TimeUnit.SECONDS)
             .build()
-        work.enqueueUniqueWork(WORK_NAME, ExistingWorkPolicy.KEEP, request)
+        work.enqueueUniqueWork(WORK_NAME, policy, request)
     }
 
     override val status: StateFlow<StoryDownloadStatus> =
         combine(work.getWorkInfosForUniqueWorkFlow(WORK_NAME), connection(context)) { infos, connection ->
             val info = infos.firstOrNull()
             val running = info?.state == WorkInfo.State.RUNNING
-            if (running) lastPercent = info.progress.getInt(PERCENT, lastPercent)
-            storyDownloadStatus(download.isComplete, running, lastPercent, connection)
+            // Between tries, and before a try says, how far it got is worked out from the files.
+            val percent = info?.progress?.getInt(PERCENT, -1)?.takeIf { running && it >= 0 } ?: download.percentDone()
+            // Between tries, a download allowed on mobile data isn't waiting for Wi-Fi.
+            val mobileDataAllowed = info?.constraints?.requiredNetworkType == NetworkType.CONNECTED
+            storyDownloadStatus(download.isComplete, running, percent, connection, mobileDataAllowed)
         }.stateIn(
             scope,
             SharingStarted.Eagerly,
