@@ -45,6 +45,10 @@ class StoryDownload(
     /** Whether every story, with its recording, has downloaded once. */
     val isComplete: Boolean get() = storiesFile.exists()
 
+    /** How many stories the phone has, 0 before the first download is complete. */
+    fun storyCount(): Int =
+        if (isComplete) JSONObject(storiesFile.readText()).getJSONArray("stories").length() else 0
+
     /**
      * How far the download has got, as a percentage of the recordings it has, from the files on
      * the phone, so it's known between tries too. 0 before it has the stories file.

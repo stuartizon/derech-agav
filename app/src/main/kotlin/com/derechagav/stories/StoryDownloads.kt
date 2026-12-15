@@ -32,6 +32,7 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.callbackFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -56,6 +57,12 @@ interface StoryDownloads {
 
     /** Lets the stories download on mobile data from now on, or has them wait for Wi-Fi. */
     fun setUseMobileData(use: Boolean)
+
+    /** The update downloading now, if there is one. */
+    val update: StateFlow<StoryUpdate?>
+
+    /** How many stories are on the phone. */
+    suspend fun storyCount(): Int
 }
 
 /** The app's story download, which lasts as long as the app does. */
@@ -141,10 +148,27 @@ class WorkStoryDownloads(
             storyDownloadStatus(download.isComplete, running = false, percent = 0, connection = currentConnection(context)),
         )
 
+    override val update: StateFlow<StoryUpdate?> =
+        work.getWorkInfosForUniqueWorkFlow(WORK_NAME).map { infos ->
+            val info = infos.firstOrNull()
+            storyUpdate(
+                complete = download.isComplete,
+                running = info?.state == WorkInfo.State.RUNNING,
+                done = info?.progress?.getInt(NEW_DONE, 0) ?: 0,
+                total = info?.progress?.getInt(NEW_TOTAL, 0) ?: 0,
+            )
+        }.stateIn(scope, SharingStarted.Eagerly, null)
+
+    override suspend fun storyCount(): Int = withContext(Dispatchers.IO) { download.storyCount() }
+
     companion object {
         const val WORK_NAME = "story-download"
         const val CHECK_NAME = "story-check"
         const val PERCENT = "percent"
+
+        /** How many of the recordings this download didn't start with it has, of how many. */
+        const val NEW_DONE = "new_done"
+        const val NEW_TOTAL = "new_total"
     }
 }
 
@@ -171,9 +195,17 @@ class StoryDownloadWorker(context: Context, params: WorkerParameters) : Coroutin
     override suspend fun doWork(): Result = withContext(Dispatchers.IO) {
         val download = storyDownload(applicationContext)
         val progress = DownloadProgress(applicationContext, first = !download.isComplete, inForeground = ::showProgress)
+        var doneAtStart: Int? = null
         try {
             download.download(STORIES_MANIFEST, isStopped = { isStopped }) { done, total ->
-                setProgressAsync(workDataOf(WorkStoryDownloads.PERCENT to percentOf(done, total)))
+                val before = doneAtStart ?: done.also { doneAtStart = it }
+                setProgressAsync(
+                    workDataOf(
+                        WorkStoryDownloads.PERCENT to percentOf(done, total),
+                        WorkStoryDownloads.NEW_DONE to done - before,
+                        WorkStoryDownloads.NEW_TOTAL to total - before,
+                    ),
+                )
                 progress.onProgress(done, total)
             }
             Result.success()

@@ -27,6 +27,7 @@ import com.derechagav.stories.FullPlayer
 import com.derechagav.stories.NowPlaying
 import com.derechagav.stories.PlayerControls
 import com.derechagav.stories.StoryDownloadStatus
+import com.derechagav.stories.StoryUpdate
 import com.derechagav.stories.WalkStory
 import com.derechagav.ui.theme.DerechAgavTheme
 import com.derechagav.ui.theme.Ink
@@ -366,15 +367,48 @@ class ScreenshotsTest {
 
     @Test
     fun about() {
-        composeRule.setContent { DerechAgavTheme { AboutScreen(onBack = {}, useMobileData = false, onUseMobileDataChange = {}) } }
+        composeRule.setContent { DerechAgavTheme { AboutScreen(onBack = {}, useMobileData = false, onUseMobileDataChange = {}, storyCount = 1819) } }
         capture("about")
     }
 
     @Test
     fun `about, scrolled to the end`() {
-        composeRule.setContent { DerechAgavTheme { AboutScreen(onBack = {}, useMobileData = false, onUseMobileDataChange = {}) } }
+        composeRule.setContent { DerechAgavTheme { AboutScreen(onBack = {}, useMobileData = false, onUseMobileDataChange = {}, storyCount = 1819) } }
         composeRule.onNodeWithText("Made in Tel Aviv").performScrollTo()
         capture("about-end")
+    }
+
+    @Test
+    fun `about, while the stories update`() {
+        composeRule.setContent {
+            DerechAgavTheme {
+                AboutScreen(
+                    onBack = {},
+                    useMobileData = false,
+                    onUseMobileDataChange = {},
+                    update = StoryUpdate(done = 3, total = 4),
+                    storyCount = 1819,
+                )
+            }
+        }
+        composeRule.onNodeWithText("Permissions").performScrollTo()
+        capture("about-stories-updating")
+    }
+
+    @Test
+    fun `about, during the first download`() {
+        composeRule.setContent {
+            DerechAgavTheme {
+                AboutScreen(
+                    onBack = {},
+                    useMobileData = false,
+                    onUseMobileDataChange = {},
+                    download = StoryDownloadStatus.Downloading(40),
+                )
+            }
+        }
+        composeRule.onNodeWithText("Permissions").performScrollTo()
+        capture("about-stories-downloading")
     }
 
     private fun captureDrawable(drawable: android.graphics.drawable.Drawable, name: String) {
