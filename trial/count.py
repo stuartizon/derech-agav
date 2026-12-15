@@ -8,15 +8,16 @@ NAMEISH = {"Q202444", "Q101352", "Q4167410", "Q13442814", "Q12308941", "Q1187959
 
 def get(host, params):
     url = f"https://{host}/w/api.php?" + urllib.parse.urlencode({**params, "format": "json"})
-    for attempt in range(8):
+    for attempt in range(30):
         try:
             with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": UA}), timeout=30) as r:
-                time.sleep(0.2)
+                time.sleep(0.3)
                 return json.load(r)
         except (urllib.error.URLError, TimeoutError) as e:
-            print("retry", host, getattr(e, "code", e), file=sys.stderr)
-            time.sleep(10 + attempt * 15)
-    raise SystemExit("gave up")
+            wait = int((getattr(e, "headers", None) or {}).get("Retry-After") or 0) or 10 + attempt * 5
+            print("retry", host, getattr(e, "code", e), wait, file=sys.stderr)
+            time.sleep(wait + 1)
+    return None
 
 
 def claims(e, p):
@@ -36,13 +37,23 @@ def hebrew(he):
 
 
 def search(q, lang):
-    return [r["id"] for r in get("www.wikidata.org", dict(action="wbsearchentities", search=q, language=lang, uselang="en", limit=5))["search"]]
+    found = get("www.wikidata.org", dict(action="wbsearchentities", search=q, language=lang, uselang="en", limit=5))
+    if found is None:
+        raise LookupError
+    return [r["id"] for r in found["search"]]
 
 
 def main():
     entries = json.load(open("pipeline/processed/street-guide.en.json"))["entries"]
     OUT.mkdir(parents=True, exist_ok=True)
     def one(e):
+        try:
+            return found(e)
+        except Exception as x:
+            print("failed", e["name"], repr(x), file=sys.stderr)
+            return dict(he_name=e["he_name"], name=e["name"], failed=True)
+
+    def found(e):
         ids = list(dict.fromkeys(search(e["name"], "en") + search(hebrew(e["he_name"]), "he")))
         ents = get("www.wikidata.org", dict(action="wbgetentities", ids="|".join(ids), props="labels|descriptions|claims", languages="en"))["entities"] if ids else {}
         cands = []
@@ -56,17 +67,18 @@ def main():
         first_image = next((c for c in cands if c["image"]), None)
         if first_image:
             info = get("commons.wikimedia.org", dict(action="query", titles="File:" + first_image["image"], prop="imageinfo", iiprop="extmetadata"))
-            page = next(iter(info["query"]["pages"].values()))
+            page = next(iter(info["query"]["pages"].values())) if info else {}
             meta = (page.get("imageinfo") or [{}])[0].get("extmetadata", {})
             first_image["licence"] = meta.get("LicenseShortName", {}).get("value")
         return dict(he_name=e["he_name"], name=e["name"], candidates=cands)
 
-    with concurrent.futures.ThreadPoolExecutor(8) as pool:
+    with concurrent.futures.ThreadPoolExecutor(4) as pool:
         result = []
         for n, r in enumerate(pool.map(one, entries)):
             result.append(r)
             if n % 100 == 0:
                 print(n, r["name"], flush=True)
+                json.dump(result, open(OUT / "all-candidates.json", "w"), ensure_ascii=False)
     json.dump(result, open(OUT / "all-candidates.json", "w"), ensure_ascii=False, indent=0)
 
 
