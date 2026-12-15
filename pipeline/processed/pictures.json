@@ -743,14 +743,15 @@
     "גימנסיה הרצליה": {
       "input_hash": "1c542330c403058993103d9b9304dba0e2eb6beb814820f9c2990a944052f102",
       "wikidata": "Q1592883",
+      "chosen": "Herzliya_Hebrew_Gymnasium,_Tel_Aviv.jpg",
       "picture": {
-        "url": "https://pub-5e092e9cf4bc41f39b4debb908ef6ee7.r2.dev/app/pictures/1cc692f927beba03b82fcd593b643f0c627474a8c0a97691ea6064ff25d39874.webp",
-        "sha256": "1cc692f927beba03b82fcd593b643f0c627474a8c0a97691ea6064ff25d39874",
+        "url": "https://pub-5e092e9cf4bc41f39b4debb908ef6ee7.r2.dev/app/pictures/e16d6a5fdd98564ab614d86ac4cd7e2422c459c40e16c1f841403303720e5343.webp",
+        "sha256": "e16d6a5fdd98564ab614d86ac4cd7e2422c459c40e16c1f841403303720e5343",
         "credit": {
-          "author": "User:Sambach",
-          "licence": "CC BY-SA 2.5",
-          "licence_url": "https://creativecommons.org/licenses/by-sa/2.5",
-          "source": "https://commons.wikimedia.org/wiki/File:New_Gymnasia_Herzlia.JPG"
+          "author": "American Colony (Jerusalem). Photo Dept., photographer.",
+          "licence": "Public domain",
+          "licence_url": null,
+          "source": "https://commons.wikimedia.org/wiki/File:Herzliya_Hebrew_Gymnasium,_Tel_Aviv.jpg"
         }
       },
       "picture_size": 768
@@ -5163,14 +5164,15 @@
     "הגימנסיה העברית הרצליה": {
       "input_hash": "5b3f518985a0ca8dceee9b682d9cba7f4d97b20cfb2cf3c5f27f3c5e0a7c991d",
       "wikidata": "Q1592883",
+      "chosen": "Herzliya_Hebrew_Gymnasium,_Tel_Aviv.jpg",
       "picture": {
-        "url": "https://pub-5e092e9cf4bc41f39b4debb908ef6ee7.r2.dev/app/pictures/1cc692f927beba03b82fcd593b643f0c627474a8c0a97691ea6064ff25d39874.webp",
-        "sha256": "1cc692f927beba03b82fcd593b643f0c627474a8c0a97691ea6064ff25d39874",
+        "url": "https://pub-5e092e9cf4bc41f39b4debb908ef6ee7.r2.dev/app/pictures/e16d6a5fdd98564ab614d86ac4cd7e2422c459c40e16c1f841403303720e5343.webp",
+        "sha256": "e16d6a5fdd98564ab614d86ac4cd7e2422c459c40e16c1f841403303720e5343",
         "credit": {
-          "author": "User:Sambach",
-          "licence": "CC BY-SA 2.5",
-          "licence_url": "https://creativecommons.org/licenses/by-sa/2.5",
-          "source": "https://commons.wikimedia.org/wiki/File:New_Gymnasia_Herzlia.JPG"
+          "author": "American Colony (Jerusalem). Photo Dept., photographer.",
+          "licence": "Public domain",
+          "licence_url": null,
+          "source": "https://commons.wikimedia.org/wiki/File:Herzliya_Hebrew_Gymnasium,_Tel_Aviv.jpg"
         }
       },
       "picture_size": 768
