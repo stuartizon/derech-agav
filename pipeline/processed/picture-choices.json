@@ -223,6 +223,14 @@
     "דניאל": {
       "name": "Daniel",
       "file": "Sir_Peter_Paul_Rubens_-_Daniel_in_the_Lions'_Den_-_Google_Art_Project.jpg"
+    },
+    "האגוז": {
+      "name": "Walnut",
+      "file": "Walnuts_-_whole_and_open_with_halved_kernel.jpg"
+    },
+    "האשכולית": {
+      "name": "Grapefruit",
+      "file": "Grapefruits_-_whole-halved-segments.jpg"
     }
   }
 }
