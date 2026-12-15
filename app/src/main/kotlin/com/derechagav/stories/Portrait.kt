@@ -51,7 +51,7 @@ fun pictureBitmap(uri: String): ImageBitmap? = BitmapFactory.decodeFile(Uri.pars
  * filling the [shape].
  */
 @Composable
-fun PortraitPlaceholder(person: String, shape: Shape, fontSize: TextUnit, modifier: Modifier = Modifier) {
+private fun PortraitPlaceholder(person: String, shape: Shape, fontSize: TextUnit, modifier: Modifier = Modifier) {
     Box(
         contentAlignment = Alignment.Center,
         modifier = modifier.background(SeaLight, shape),
