@@ -97,6 +97,16 @@
     "בייליס מנדל": {
       "name": "Mendel Beilis",
       "file": "Mendel1.jpg"
+    },
+    "אל-רשיד הארון": {
+      "name": "Harun Al-Rashid",
+      "file": "Hārūn_al-Rashīd.png",
+      "part": [
+        0.2,
+        0.12,
+        0.6,
+        0.48
+      ]
     }
   }
 }
