@@ -6,6 +6,7 @@ plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.compose)
     alias(libs.plugins.roborazzi)
+    alias(libs.plugins.aboutlibraries)
 }
 
 android {
@@ -175,6 +176,17 @@ val copyMapFont = tasks.register<CopyMapFont>("copyMapFont") {
     assetsDir = layout.buildDirectory.dir("generated/map-font-assets")
 }
 
+// The open-source licenses screen lists the libraries each build ships with, from their Maven
+// metadata, so it stays right as dependencies change. Offline, so builds don't depend on the network.
+// aboutlibraries/ adds what the metadata leaves out, such as the notices of the C++ libraries
+// inside MapLibre's native engine.
+aboutLibraries {
+    offlineMode = true
+    collect {
+        configPath = layout.projectDirectory.dir("aboutlibraries")
+    }
+}
+
 androidComponents {
     onVariants { variant ->
         variant.sources.assets?.addGeneratedSourceDirectory(downloadMap, DownloadPinnedFile::assetsDir)
@@ -201,6 +213,7 @@ dependencies {
     implementation(libs.androidx.work.runtime)
     implementation(libs.maplibre.android)
     implementation(libs.androidx.media3.exoplayer)
+    implementation(libs.aboutlibraries.compose.m3)
     debugImplementation(libs.androidx.compose.ui.tooling)
     debugImplementation(libs.androidx.compose.ui.test.manifest)
 
