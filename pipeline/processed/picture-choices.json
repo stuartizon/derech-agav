@@ -27,6 +27,14 @@
     "אוריאל אקוסטה": {
       "name": "Uriel da Costa",
       "file": "Uriel_da_Costa.jpg"
+    },
+    "גימנסיה הרצליה": {
+      "name": "Herzliya Gymnasium",
+      "file": "Herzliya_Hebrew_Gymnasium,_Tel_Aviv.jpg"
+    },
+    "הגימנסיה העברית הרצליה": {
+      "name": "Herzliya Hebrew Gymnasium",
+      "file": "Herzliya_Hebrew_Gymnasium,_Tel_Aviv.jpg"
     }
   }
 }
