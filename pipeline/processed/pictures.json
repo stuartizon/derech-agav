@@ -13754,14 +13754,15 @@
     "נוה צדק": {
       "input_hash": "8d41ce0d4e34ce08aa2fab9ab54749cee01f9554b19a2df2b0f7aeac806e22e6",
       "wikidata": "Q2632900",
+      "chosen": "PikiWiki_Israel_50278_neve_zedek,_tel_aviv.jpg",
       "picture": {
-        "url": "https://pub-5e092e9cf4bc41f39b4debb908ef6ee7.r2.dev/app/pictures/a1f344664caa99eabe98fc180ce7d0a540f688b2a8a7b182b83b654fa6c999ba.webp",
-        "sha256": "a1f344664caa99eabe98fc180ce7d0a540f688b2a8a7b182b83b654fa6c999ba",
+        "url": "https://pub-5e092e9cf4bc41f39b4debb908ef6ee7.r2.dev/app/pictures/96d0448e654451506f37c62980ca197cb8b9281ad5f1a23e6d34b40beb09fbe3.webp",
+        "sha256": "96d0448e654451506f37c62980ca197cb8b9281ad5f1a23e6d34b40beb09fbe3",
         "credit": {
-          "author": "Giladtop",
-          "licence": "CC BY-SA 4.0",
-          "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
-          "source": "https://commons.wikimedia.org/wiki/File:%D7%A0%D7%95%D7%95%D7%94_%D7%A6%D7%93%D7%A7_-_%D7%94%D7%A9%D7%9B%D7%95%D7%A0%D7%94_%D7%94%D7%90%D7%93%D7%95%D7%9E%D7%94.jpg"
+          "author": "הרווי ספיר",
+          "licence": "CC BY 2.5",
+          "licence_url": "https://creativecommons.org/licenses/by/2.5",
+          "source": "https://commons.wikimedia.org/wiki/File:PikiWiki_Israel_50278_neve_zedek,_tel_aviv.jpg"
         }
       },
       "picture_size": 768
