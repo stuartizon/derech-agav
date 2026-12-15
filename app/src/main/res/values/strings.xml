@@ -83,7 +83,6 @@
         <item quantity="other">%1$s stories on your phone</item>
     </plurals>
     <string name="about_stories_on_phone_count_unknown">Stories on your phone</string>
-    <string name="about_stories_on_phone_body_wifi">Walks don\'t use mobile data. New recordings download by themselves on Wi-Fi.</string>
     <string name="about_stories_on_phone_body">Walks don\'t use mobile data. New recordings download by themselves.</string>
     <string name="about_stories_updating">Updating, %1$d of %2$d new recordings</string>
     <string name="about_stories_updating_body">The new ones play from your next walk.</string>

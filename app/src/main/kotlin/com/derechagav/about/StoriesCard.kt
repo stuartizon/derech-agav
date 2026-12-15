@@ -42,16 +42,15 @@ import java.util.Locale
 
 /**
  * Where the stories are up to: how the first [download] is getting on, as the map's card says,
- * then how many stories ([count]) are on the phone, or the [update] downloading. With
- * [useMobileData] off, it says new recordings wait for Wi-Fi. Nothing here to tap: the Use
- * mobile data switch, in the settings below, is the one thing to change.
+ * then how many stories ([count]) are on the phone, or the [update] downloading. It reads the
+ * same whatever the Use mobile data switch says. Nothing here to tap: that switch, in the
+ * settings below, is the one thing to change.
  */
 @Composable
 fun StoriesCard(
     download: StoryDownloadStatus,
     update: StoryUpdate?,
     count: Int?,
-    useMobileData: Boolean,
     modifier: Modifier = Modifier,
 ) {
     AboutCard(title = stringResource(R.string.about_stories), modifier = modifier) {
@@ -85,9 +84,7 @@ fun StoriesCard(
                 } else {
                     pluralStringResource(R.plurals.about_stories_on_phone, count, NumberFormat.getIntegerInstance(Locale.US).format(count))
                 },
-                body = stringResource(
-                    if (useMobileData) R.string.about_stories_on_phone_body else R.string.about_stories_on_phone_body_wifi,
-                ),
+                body = stringResource(R.string.about_stories_on_phone_body),
             )
         }
     }

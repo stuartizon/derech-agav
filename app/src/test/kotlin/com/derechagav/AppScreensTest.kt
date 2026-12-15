@@ -860,14 +860,6 @@ class AppScreensTest {
         openAbout()
 
         composeRule.onNodeWithText("1,819 stories on your phone").performScrollTo().assertIsDisplayed()
-        composeRule.onNodeWithText("Walks don't use mobile data. New recordings download by themselves on Wi-Fi.").performScrollTo().assertIsDisplayed()
-    }
-
-    @Test
-    fun `with mobile data on, About doesn't say updates wait for Wi-Fi`() {
-        downloads.usesMobileData.value = true
-        openAbout()
-
         composeRule.onNodeWithText("Walks don't use mobile data. New recordings download by themselves.").performScrollTo().assertIsDisplayed()
     }
 

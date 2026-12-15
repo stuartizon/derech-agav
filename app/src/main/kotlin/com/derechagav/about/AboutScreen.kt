@@ -67,7 +67,7 @@ fun AboutScreen(
             ) {
                 AboutHeader(version = version)
                 MadeByCard(onSupport = {}, onFeedback = context::writeFeedback)
-                StoriesCard(download = download, update = update, count = storyCount, useMobileData = useMobileData)
+                StoriesCard(download = download, update = update, count = storyCount)
                 SettingsCard(
                     useMobileData = useMobileData,
                     onUseMobileDataChange = onUseMobileDataChange,
