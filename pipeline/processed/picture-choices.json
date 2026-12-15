@@ -243,6 +243,22 @@
     "הדואר": {
       "name": "Post Office",
       "file": "Jerusalem_boulevard_Post_office_Tel_Aviv_Jaffa.jpg"
+    },
+    "הדגה": {
+      "name": "Fish",
+      "image": "raw/pictures/colorful-tropical-fish.jpg",
+      "part": [
+        0.0573,
+        0.2342,
+        0.5104,
+        0.765
+      ],
+      "credit": {
+        "author": "Public Domain Pictures",
+        "licence": "CC0",
+        "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "source": "https://www.publicdomainpictures.net/en/view-image.php?image=767698&picture=colorful-tropical-fish"
+      }
     }
   }
 }
