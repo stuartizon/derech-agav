@@ -36,6 +36,10 @@ def hebrew(he):
     return he
 
 
+TITLES = re.compile(r"^(Rabbi|Rav|Rabban|Dr\.|Prof\.|General|Major General|Colonel|Captain|Lord|Sir|King|Queen|Judge|Mrs?\.)\s+")
+HE_TITLES = re.compile(r"^(הרב|רבי|רב|רבן|ד\"ר|דר|פרופ'|פרופסור|האלוף|אלוף|סגן|רס\"ן|השופט|המלך|המלכה)\s+|\s+(דר|ד\"ר|פרופ'|הרב|רבי)$")
+
+
 def search(q, lang):
     found = get("www.wikidata.org", dict(action="wbsearchentities", search=q, language=lang, uselang="en", limit=5))
     if found is None:
@@ -45,6 +49,8 @@ def search(q, lang):
 
 def main():
     entries = json.load(open("pipeline/processed/street-guide.en.json"))["entries"]
+    retry = set(json.load(open("trial/retry.json")))
+    entries = [e for e in entries if e["name"] in retry]
     OUT.mkdir(parents=True, exist_ok=True)
     def one(e):
         try:
@@ -54,7 +60,8 @@ def main():
             return dict(he_name=e["he_name"], name=e["name"], failed=True)
 
     def found(e):
-        ids = list(dict.fromkeys(search(e["name"], "en") + search(hebrew(e["he_name"]), "he")))
+        en, he = TITLES.sub("", e["name"]), HE_TITLES.sub("", hebrew(e["he_name"]))
+        ids = list(dict.fromkeys(search(en, "en") + search(he, "he")))
         ents = get("www.wikidata.org", dict(action="wbgetentities", ids="|".join(ids), props="labels|descriptions|claims", languages="en"))["entities"] if ids else {}
         cands = []
         for i in ids:
@@ -78,8 +85,8 @@ def main():
             result.append(r)
             if n % 100 == 0:
                 print(n, r["name"], flush=True)
-                json.dump(result, open(OUT / "all-candidates.json", "w"), ensure_ascii=False)
-    json.dump(result, open(OUT / "all-candidates.json", "w"), ensure_ascii=False, indent=0)
+                json.dump(result, open(OUT / "retry-candidates.json", "w"), ensure_ascii=False)
+    json.dump(result, open(OUT / "retry-candidates.json", "w"), ensure_ascii=False, indent=0)
 
 
 main()
