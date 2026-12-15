@@ -1829,6 +1829,21 @@
       },
       "picture_size": 768
     },
+    "אָריסטו": {
+      "input_hash": "8f31d813968e85032923300650620f0c488d3ddfafe244c2b6da52620fe6ea03",
+      "wikidata": "Q868",
+      "picture": {
+        "url": "https://pub-5e092e9cf4bc41f39b4debb908ef6ee7.r2.dev/app/pictures/4c98bd0ed6470445a253f394c9c20a322859c6972a4f5ebbd85e81b99a9ed471.webp",
+        "sha256": "4c98bd0ed6470445a253f394c9c20a322859c6972a4f5ebbd85e81b99a9ed471",
+        "credit": {
+          "author": "After Lysippos",
+          "licence": "Public domain",
+          "licence_url": null,
+          "source": "https://commons.wikimedia.org/wiki/File:Aristotle_Altemps_Inv8575.jpg"
+        }
+      },
+      "picture_size": 768
+    },
     "אריסטובולוס": {
       "input_hash": "08b45524c13d0693da57523c0ebb19248a0aa7d4ed2ad97ffb7d277720c6e4e7",
       "wikidata": "Q335124",
@@ -2789,6 +2804,21 @@
       "wikidata": null,
       "picture": null
     },
+    "בן יהודה אליעזר": {
+      "input_hash": "9a5afe6706e1c9f7810ba3369bc37a6b99153a176875ac66fa83faf346d135e3",
+      "wikidata": "Q181728",
+      "picture": {
+        "url": "https://pub-5e092e9cf4bc41f39b4debb908ef6ee7.r2.dev/app/pictures/c3ae050a7ec161cad9c9d3b3fcd438bd53afcf1249857eec0b1d689cd66b0513.webp",
+        "sha256": "c3ae050a7ec161cad9c9d3b3fcd438bd53afcf1249857eec0b1d689cd66b0513",
+        "credit": {
+          "author": "Ya'ackov Ben-Dov",
+          "licence": "Public domain",
+          "licence_url": null,
+          "source": "https://commons.wikimedia.org/wiki/File:Portrait_of_Eliezer_Ben-Yehuda_(cropped).jpg"
+        }
+      },
+      "picture_size": 768
+    },
     "בן יוסף שלמה": {
       "input_hash": "a20cd7317a2b6f5a1f29c4e41f975d8721f936c4a04acb033e14ed4d2572323d",
       "wikidata": "Q2910853",
@@ -3571,6 +3601,12 @@
       "input_hash": "6b9e63e27b4ab9aff91f812595fcf9020407d58c081eabccad40ef1f1fbedecc",
       "wikidata": null,
       "picture": null
+    },
+    "בת ציון": {
+      "input_hash": "95cd8fd78e93857cbc5dab29d04dd4ab05ea2a4fda923fc6b2ecb9ac598fac3b",
+      "wikidata": null,
+      "picture": null,
+      "picture_size": 768
     },
     "גאולה": {
       "input_hash": "1ccf737db3f8fa2d047937402251ad7b145523843b8cb62573a345693c04c7a7",
@@ -5043,6 +5079,12 @@
       "wikidata": null,
       "picture": null
     },
+    "האמוראים": {
+      "input_hash": "adc70d07a11bfa19e62bac82655d406fee3bd262144890706bc4430a9e6f116b",
+      "wikidata": "Q474035",
+      "picture": null,
+      "picture_size": 768
+    },
     "האסיף": {
       "input_hash": "0014f86da4e574e17c02a7d1c84033387a5315fbf940b4dffef78d6ec9f7d6b5",
       "wikidata": "Q25489473",
@@ -5056,6 +5098,42 @@
           "source": "https://commons.wikimedia.org/wiki/File:%D7%94%D7%90%D7%A1%D7%99%D7%A3.jpg"
         }
       },
+      "picture_size": 768
+    },
+    "האספרגוס": {
+      "input_hash": "46738825ffe0507af853cf0c4e6e60590c2e6609a82ecca7ecacbaa125b6d44a",
+      "wikidata": "Q28367",
+      "picture": {
+        "url": "https://pub-5e092e9cf4bc41f39b4debb908ef6ee7.r2.dev/app/pictures/0501133ba2657288147d1d4f3d1e0b30edc125ffd296f1856f73930edc7e17ac.webp",
+        "sha256": "0501133ba2657288147d1d4f3d1e0b30edc125ffd296f1856f73930edc7e17ac",
+        "credit": {
+          "author": "Evelyn Simak",
+          "licence": "CC BY-SA 2.0",
+          "licence_url": "https://creativecommons.org/licenses/by-sa/2.0",
+          "source": "https://commons.wikimedia.org/wiki/File:Asparagus_plants_-_geograph.org.uk_-_552470.jpg"
+        }
+      },
+      "picture_size": 768
+    },
+    "האקליפטוס": {
+      "input_hash": "9eb3fe568a571b8592b576139f887385e71428445fb50e5d28561bb18bba3ce7",
+      "wikidata": "Q45669",
+      "picture": {
+        "url": "https://pub-5e092e9cf4bc41f39b4debb908ef6ee7.r2.dev/app/pictures/8165f04c9e2161af023f25addc9a09d69eeea7787ed5a8aa17a591356cf61b0d.webp",
+        "sha256": "8165f04c9e2161af023f25addc9a09d69eeea7787ed5a8aa17a591356cf61b0d",
+        "credit": {
+          "author": "Ethel Aardvark",
+          "licence": "CC BY 3.0",
+          "licence_url": "https://creativecommons.org/licenses/by/3.0",
+          "source": "https://commons.wikimedia.org/wiki/File:Eucalyptus_tereticornis_flowers,_capsules,_buds_and_foliage.jpeg"
+        }
+      },
+      "picture_size": 768
+    },
+    "האפרתי, יוסף": {
+      "input_hash": "6b1915480085114121e5adaf05809611de3a8ac3bbf8d237381524380c7afc3c",
+      "wikidata": "Q6783388",
+      "picture": null,
       "picture_size": 768
     },
     "הארבעה": {
@@ -5079,6 +5157,21 @@
       },
       "picture_size": 768
     },
+    "האר\"י": {
+      "input_hash": "7ec92def48ec2233ec605f461ca2cccfabca1a4b0b63167fe116d22431ae6c46",
+      "wikidata": "Q339509",
+      "picture": {
+        "url": "https://pub-5e092e9cf4bc41f39b4debb908ef6ee7.r2.dev/app/pictures/e0480993791fc53db1f1953fe4fe070a182b169d98606335e55442a4e26b98ce.webp",
+        "sha256": "e0480993791fc53db1f1953fe4fe070a182b169d98606335e55442a4e26b98ce",
+        "credit": {
+          "author": "Louski1",
+          "licence": "CC BY-SA 3.0",
+          "licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
+          "source": "https://commons.wikimedia.org/wiki/File:%D7%A8%D7%91%D7%99_%D7%9E%D7%A9%D7%94.JPG"
+        }
+      },
+      "picture_size": 768
+    },
     "האשכולית": {
       "input_hash": "1a00135d28a284f98bb843e06aebe2e392079ea46e5b5176e197cb2d580afd91",
       "wikidata": "Q41350",
@@ -5090,6 +5183,36 @@
           "licence": "CC BY 3.0",
           "licence_url": "https://creativecommons.org/licenses/by/3.0",
           "source": "https://commons.wikimedia.org/wiki/File:Citrus_x_paradisi_(Macfad.)_Pompelino_Grapefruit_002.jpg"
+        }
+      },
+      "picture_size": 768
+    },
+    "האתרוג": {
+      "input_hash": "566cd68b65c16dead8ef8efe3246c39c8870ba183697054dde3c8fe3d8ff78e6",
+      "wikidata": "Q150064",
+      "picture": {
+        "url": "https://pub-5e092e9cf4bc41f39b4debb908ef6ee7.r2.dev/app/pictures/41368ee40c11e9149c13215f999d343ec71fc82952a99d493b1b90233967f03d.webp",
+        "sha256": "41368ee40c11e9149c13215f999d343ec71fc82952a99d493b1b90233967f03d",
+        "credit": {
+          "author": "de:Benutzer:K reger (Klaus Reger)",
+          "licence": "CC BY-SA 3.0",
+          "licence_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+          "source": "https://commons.wikimedia.org/wiki/File:Citrus_medicus_fruit.jpg"
+        }
+      },
+      "picture_size": 768
+    },
+    "הבעש\"ט": {
+      "input_hash": "0b6c1d6a12a6b5fe08b962a6282a87baddd7e1046f6b6bc6306175884541eb54",
+      "wikidata": "Q319062",
+      "picture": {
+        "url": "https://pub-5e092e9cf4bc41f39b4debb908ef6ee7.r2.dev/app/pictures/282be99a6357584798655a6172b6fd326b884535bac6ea0a78d27e7dbebcb319.webp",
+        "sha256": "282be99a6357584798655a6172b6fd326b884535bac6ea0a78d27e7dbebcb319",
+        "credit": {
+          "author": "Eliyahu (Eli)",
+          "licence": "Public domain",
+          "licence_url": null,
+          "source": "https://commons.wikimedia.org/wiki/File:Ohel_Baal_Shem_Tov.jpg"
         }
       },
       "picture_size": 768
@@ -5113,6 +5236,21 @@
       "input_hash": "024eaf76fa5c0ee3406061b9258372def551b3476f40627b8f4f57b16537bb77",
       "wikidata": "Q677",
       "picture": null,
+      "picture_size": 768
+    },
+    "הבימה": {
+      "input_hash": "9c5eb783c6d24c9e3f5d02d3c05f9511bbf71d6e885157bfedd657be05fe8e50",
+      "wikidata": "Q555750",
+      "picture": {
+        "url": "https://pub-5e092e9cf4bc41f39b4debb908ef6ee7.r2.dev/app/pictures/3da533ed34d9701516c1ebd6e0c7015d900fe3d711802e33e0cac709688600f0.webp",
+        "sha256": "3da533ed34d9701516c1ebd6e0c7015d900fe3d711802e33e0cac709688600f0",
+        "credit": {
+          "author": "StateofIsrael",
+          "licence": "CC BY-SA 2.0",
+          "licence_url": "https://creativecommons.org/licenses/by-sa/2.0",
+          "source": "https://commons.wikimedia.org/wiki/File:Habima_Theatre_(cropped).jpg"
+        }
+      },
       "picture_size": 768
     },
     "הבשן": {
@@ -5208,6 +5346,21 @@
       "input_hash": "a322ecd86279ad9709b2191458e4a1256404f3b7bfcf1fb84087f3869e640043",
       "wikidata": null,
       "picture": null,
+      "picture_size": 768
+    },
+    "הגלבוע": {
+      "input_hash": "c9e1e079e611cbbbd0063b9f55390532b69e88e3d036d47866c08b8a3f4bdcef",
+      "wikidata": "Q1161616",
+      "picture": {
+        "url": "https://pub-5e092e9cf4bc41f39b4debb908ef6ee7.r2.dev/app/pictures/b75a9eb271626cf59c78332e6879931a531b251d0b387374d41954e7fc8b3694.webp",
+        "sha256": "b75a9eb271626cf59c78332e6879931a531b251d0b387374d41954e7fc8b3694",
+        "credit": {
+          "author": "Aaadir",
+          "licence": "CC0",
+          "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+          "source": "https://commons.wikimedia.org/wiki/File:%D7%94%D7%A8_%D7%92%D7%9C%D7%91%D7%95%D7%A2_%D7%9E%D7%91%D7%98_%D7%9E%D7%A6%D7%A4%D7%95%D7%9F4.jpg"
+        }
+      },
       "picture_size": 768
     },
     "הגליל": {
@@ -5333,6 +5486,21 @@
       "input_hash": "7fc24d5398664da88e20d2db94ba11dad6b6db2be69e36344991bd8b26f7532a",
       "wikidata": "Q2917939",
       "picture": null,
+      "picture_size": 768
+    },
+    "הדר יוסף": {
+      "input_hash": "f48a9454ca22dda20d794e9c4d1965a2b3df543dc170ed0cc707bf5f1934a4d5",
+      "wikidata": "Q2776706",
+      "picture": {
+        "url": "https://pub-5e092e9cf4bc41f39b4debb908ef6ee7.r2.dev/app/pictures/3007a7a48553c1b095cfbfcaf754f2662fe14918ff1935f3e740b4ef9545f8e4.webp",
+        "sha256": "3007a7a48553c1b095cfbfcaf754f2662fe14918ff1935f3e740b4ef9545f8e4",
+        "credit": {
+          "author": "Ori~",
+          "licence": "Attribution",
+          "licence_url": null,
+          "source": "https://commons.wikimedia.org/wiki/File:Hadar_jossef11.jpg"
+        }
+      },
       "picture_size": 768
     },
     "ההגה": {
@@ -5505,8 +5673,29 @@
       },
       "picture_size": 768
     },
+    "הזית": {
+      "input_hash": "440b65611716159008ba47abfb78eea5a42de8f83ab87de2782d8fbec187eb6d",
+      "wikidata": "Q37083",
+      "picture": {
+        "url": "https://pub-5e092e9cf4bc41f39b4debb908ef6ee7.r2.dev/app/pictures/1ca9984666526b8ae81d47d6994c5e8cf0fae1e5eb99e3ce5a1542d6f14930ea.webp",
+        "sha256": "1ca9984666526b8ae81d47d6994c5e8cf0fae1e5eb99e3ce5a1542d6f14930ea",
+        "credit": {
+          "author": "Hans Hillewaert",
+          "licence": "CC BY-SA 3.0",
+          "licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
+          "source": "https://commons.wikimedia.org/wiki/File:El_Perell%C3%B3_-_Old_olive_tree.jpg"
+        }
+      },
+      "picture_size": 768
+    },
     "הזמיר": {
       "input_hash": "acde7d146e561ec76604d7d0dd4261bee654a3f07e6cfc7a66d0abeb78d2acb7",
+      "wikidata": null,
+      "picture": null,
+      "picture_size": 768
+    },
+    "הזרם": {
+      "input_hash": "061c2080e9757776e361ece62802a6142fead11cc3ca4693009fd3fd7479cff4",
       "wikidata": null,
       "picture": null,
       "picture_size": 768
@@ -5630,6 +5819,27 @@
           "licence": "CC BY-SA 3.0",
           "licence_url": "http://creativecommons.org/licenses/by-sa/3.0/",
           "source": "https://commons.wikimedia.org/wiki/File:20.Falz.JPG"
+        }
+      },
+      "picture_size": 768
+    },
+    "החרצית": {
+      "input_hash": "d8b94a8c821148da3a4206ee51b82de30434ecf1b48fd34161fa3b154f849e20",
+      "wikidata": "Q59882",
+      "picture": null,
+      "picture_size": 768
+    },
+    "החרש": {
+      "input_hash": "a25456d01a1f186470f5bdc6e554a598e8a1d233009cd09a773a0292baa12e62",
+      "wikidata": "Q1294787",
+      "picture": {
+        "url": "https://pub-5e092e9cf4bc41f39b4debb908ef6ee7.r2.dev/app/pictures/7cef68685682838c4b2c5901e0b9235d00c9f14551ce01bf4d9b8e7c3d2080d9.webp",
+        "sha256": "7cef68685682838c4b2c5901e0b9235d00c9f14551ce01bf4d9b8e7c3d2080d9",
+        "credit": {
+          "author": "Unknown",
+          "licence": "CC BY-SA 3.0",
+          "licence_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+          "source": "https://commons.wikimedia.org/wiki/File:Bamun_artisan.jpg"
         }
       },
       "picture_size": 768
@@ -5786,6 +5996,21 @@
       },
       "picture_size": 768
     },
+    "הירש, מוריס, ברון": {
+      "input_hash": "1d64fb0a5b0e47f7770daf0cc2507bffb30fe5222a8cda0ceeaa7874eba51055",
+      "wikidata": "Q45214",
+      "picture": {
+        "url": "https://pub-5e092e9cf4bc41f39b4debb908ef6ee7.r2.dev/app/pictures/667c03347a5ee337d7a250c746d7c6dd27644af9e54ca6e17574f1c9133983ec.webp",
+        "sha256": "667c03347a5ee337d7a250c746d7c6dd27644af9e54ca6e17574f1c9133983ec",
+        "credit": {
+          "author": "Remi Jouan",
+          "licence": "CC BY-SA 3.0",
+          "licence_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+          "source": "https://commons.wikimedia.org/wiki/File:Maurice_de_Hirsch_-_Tableau.jpg"
+        }
+      },
+      "picture_size": 768
+    },
     "הירשביין, פרץ": {
       "input_hash": "5e338bab88b69b70589edd3b04d8aeaa5af0ff894fafe83f46a59f57e5171f05",
       "wikidata": "Q444009",
@@ -5833,6 +6058,21 @@
       "wikidata": null,
       "picture": null
     },
+    "הכוזרי": {
+      "input_hash": "b114a693af9ebb7fdfc00a1440c26b27e1fa15b42132deb7aeb1836bf550ff08",
+      "wikidata": "Q2315123",
+      "picture": {
+        "url": "https://pub-5e092e9cf4bc41f39b4debb908ef6ee7.r2.dev/app/pictures/c275699e77a63f4c30bf549fad809d734d58e9b191fec69fb5413b5cb576ba8b.webp",
+        "sha256": "c275699e77a63f4c30bf549fad809d734d58e9b191fec69fb5413b5cb576ba8b",
+        "credit": {
+          "author": "Judah Halevi",
+          "licence": "Public domain",
+          "licence_url": null,
+          "source": "https://commons.wikimedia.org/wiki/File:1880_Warsaw_Kuzari2.jpg"
+        }
+      },
+      "picture_size": 768
+    },
     "הכינור": {
       "input_hash": "47361e6199f5c972c4ebb04f57559635c718bc4d75885d3da9ca60d82d6769ca",
       "wikidata": "Q8355",
@@ -5844,6 +6084,21 @@
           "licence": "CC0",
           "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
           "source": "https://commons.wikimedia.org/wiki/File:Violin_VL100.png"
+        }
+      },
+      "picture_size": 768
+    },
+    "הכישור": {
+      "input_hash": "019cc67309e940066829a7f5bfa83c5963fe8580b7e0ebda5c1c0d8035ef7596",
+      "wikidata": "Q962104",
+      "picture": {
+        "url": "https://pub-5e092e9cf4bc41f39b4debb908ef6ee7.r2.dev/app/pictures/97bb2f3f69f68a80649ac443693d85c1a26d6411c90e3d1810db18118da9d8ed.webp",
+        "sha256": "97bb2f3f69f68a80649ac443693d85c1a26d6411c90e3d1810db18118da9d8ed",
+        "credit": {
+          "author": "Ioannes2909",
+          "licence": "CC BY-SA 4.0",
+          "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+          "source": "https://commons.wikimedia.org/wiki/File:Preslice.jpg"
         }
       },
       "picture_size": 768
@@ -5950,6 +6205,21 @@
           "licence": "CC BY-SA 2.5",
           "licence_url": "https://creativecommons.org/licenses/by-sa/2.5",
           "source": "https://commons.wikimedia.org/wiki/File:Lemon.jpg"
+        }
+      },
+      "picture_size": 768
+    },
+    "הלל הזקן": {
+      "input_hash": "eb5ef1a94a948ae5bf5800aa509894864cf1fc95670facc999a1fdd2152a6107",
+      "wikidata": "Q319219",
+      "picture": {
+        "url": "https://pub-5e092e9cf4bc41f39b4debb908ef6ee7.r2.dev/app/pictures/fbe7bcc12fe94f8c22b022acfedb8db3b81ff4e5680f2542a7b6c7dfa1274e07.webp",
+        "sha256": "fbe7bcc12fe94f8c22b022acfedb8db3b81ff4e5680f2542a7b6c7dfa1274e07",
+        "credit": {
+          "author": "Deror avi",
+          "licence": "CC BY-SA 3.0",
+          "licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
+          "source": "https://commons.wikimedia.org/wiki/File:Knesset_Menorah_P5200009_Hilel.JPG"
         }
       },
       "picture_size": 768
@@ -6073,6 +6343,12 @@
           "source": "https://commons.wikimedia.org/wiki/File:Hamagid22.jpg"
         }
       },
+      "picture_size": 768
+    },
+    "המגיד מדובנא": {
+      "input_hash": "23aca1443c162afcd7c3105155ceec9c340e67420fb9d94138b1cb320a89d3e4",
+      "wikidata": "Q975883",
+      "picture": null,
       "picture_size": 768
     },
     "המגן": {
@@ -6235,6 +6511,21 @@
       },
       "picture_size": 768
     },
+    "המקצוע": {
+      "input_hash": "8a4973934eb4be1713ed4f526d6172615caa61468e3e212f4476e9ab5d76704d",
+      "wikidata": "Q2207288",
+      "picture": {
+        "url": "https://pub-5e092e9cf4bc41f39b4debb908ef6ee7.r2.dev/app/pictures/9a374686363fd6abd996c99de726ab6db861f6265f93ae6bf226e277bac18fb0.webp",
+        "sha256": "9a374686363fd6abd996c99de726ab6db861f6265f93ae6bf226e277bac18fb0",
+        "credit": {
+          "author": "Johann Jaritz",
+          "licence": "CC BY-SA 3.0",
+          "licence_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+          "source": "https://commons.wikimedia.org/wiki/File:Velden_Christkindlmarkt_Schmied_Demo_16122007_21.jpg"
+        }
+      },
+      "picture_size": 768
+    },
     "המרד": {
       "input_hash": "7fadf1e0f436748b30c2e939fd7b64de729b27c38899374552d53c080ed24157",
       "wikidata": null,
@@ -6337,6 +6628,12 @@
           "source": "https://commons.wikimedia.org/wiki/File:Negev-2005-1.JPG"
         }
       },
+      "picture_size": 768
+    },
+    "הנגרים": {
+      "input_hash": "0bda8a52807fb251a799d7ed725e5fca5b6fe5924aea86aad81cb388ff5132c7",
+      "wikidata": null,
+      "picture": null,
       "picture_size": 768
     },
     "הנוטר": {
@@ -6582,6 +6879,12 @@
       "picture": null,
       "picture_size": 768
     },
+    "העמל": {
+      "input_hash": "288f39fbb1c39a81a045d1b06e20ca1b5437a4675017ea27a3e3104ea05f4893",
+      "wikidata": null,
+      "picture": null,
+      "picture_size": 768
+    },
     "הערבה": {
       "input_hash": "7876b8083af67546cd222b19248f8180134b5813592167c37e81ded5ab6d4d8b",
       "wikidata": null,
@@ -6687,10 +6990,31 @@
       },
       "picture_size": 768
     },
+    "הפרדס": {
+      "input_hash": "0671ffdf41d86b72828b42f2b0b900c3187936fe1e018e2c0e50284762e1a33e",
+      "wikidata": "Q107293007",
+      "picture": null,
+      "picture_size": 768
+    },
     "הפרטיזן היהודי": {
       "input_hash": "3a1d290c03c2e3143aaf66ef3df5721911e6fb5372681cd07e20b5a015a61ce8",
       "wikidata": null,
       "picture": null
+    },
+    "הפרסה": {
+      "input_hash": "f1440f59f930d7b92591b6c394e3f8bd82daef456e2927dd7eff1c2c0a07e26a",
+      "wikidata": "Q192130",
+      "picture": {
+        "url": "https://pub-5e092e9cf4bc41f39b4debb908ef6ee7.r2.dev/app/pictures/5cafd533539fdb5000961ec1e4709238ba58d44349a052cbab2f1e7a0b9380fa.webp",
+        "sha256": "5cafd533539fdb5000961ec1e4709238ba58d44349a052cbab2f1e7a0b9380fa",
+        "credit": {
+          "author": "Unknown",
+          "licence": "CC BY-SA 3.0",
+          "licence_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+          "source": "https://commons.wikimedia.org/wiki/File:Horseshoe.jpg"
+        }
+      },
+      "picture_size": 768
     },
     "הצבי": {
       "input_hash": "9b02f894184dbaa90dbee2d819f106668b3c9c1987d830d3a462e150124749d7",
@@ -6728,6 +7052,12 @@
       "picture": null,
       "picture_size": 768
     },
+    "הצורפים": {
+      "input_hash": "26b383863a66c89526730e8cc4f556f74b4aace929bc5baea34a8b271d8e1c6b",
+      "wikidata": null,
+      "picture": null,
+      "picture_size": 768
+    },
     "הציונות": {
       "input_hash": "f16f669f08efefc0c8c6d9b2c49bc286ed42223cdc7e96bb01aff6d73904c298",
       "wikidata": "Q42388",
@@ -6754,6 +7084,21 @@
           "licence": "CC BY-SA 1.0",
           "licence_url": "https://creativecommons.org/licenses/by-sa/1.0",
           "source": "https://commons.wikimedia.org/wiki/File:Gartennelke_1.jpg"
+        }
+      },
+      "picture_size": 768
+    },
+    "הצלף": {
+      "input_hash": "e1882e9fbc6525018e168f9e9292fbc60715e0e3cbb8c172a2bb97b1fa3273e8",
+      "wikidata": "Q156251",
+      "picture": {
+        "url": "https://pub-5e092e9cf4bc41f39b4debb908ef6ee7.r2.dev/app/pictures/0e24e9591b1325f75d599647166b3ec59557cfbc9951f43959562a19a7a1d199.webp",
+        "sha256": "0e24e9591b1325f75d599647166b3ec59557cfbc9951f43959562a19a7a1d199",
+        "credit": {
+          "author": "IssamBarhoumi",
+          "licence": "CC BY-SA 4.0",
+          "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+          "source": "https://commons.wikimedia.org/wiki/File:Capparis_spinosa_Ichkeul_National_Parc.jpg"
         }
       },
       "picture_size": 768
@@ -7067,6 +7412,21 @@
       },
       "picture_size": 768
     },
+    "הרימון": {
+      "input_hash": "a47690bebb7ae3b42e07ace1f829e5cc7fc9fcf5571949dcfb945c3907723477",
+      "wikidata": "Q13188",
+      "picture": {
+        "url": "https://pub-5e092e9cf4bc41f39b4debb908ef6ee7.r2.dev/app/pictures/34c47505e85eebc74c6b8564961ab87fc1433749ae62e46ae12fb105acbd33a5.webp",
+        "sha256": "34c47505e85eebc74c6b8564961ab87fc1433749ae62e46ae12fb105acbd33a5",
+        "credit": {
+          "author": "H. Zell",
+          "licence": "CC BY-SA 3.0",
+          "licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
+          "source": "https://commons.wikimedia.org/wiki/File:Punica_granatum_004.JPG"
+        }
+      },
+      "picture_size": 768
+    },
     "הרכב": {
       "input_hash": "ac2d220268e009c4111aff96b0ac0ac71ed7072b7d2bd7dfa83ab703f6612271",
       "wikidata": "Q42889",
@@ -7128,6 +7488,21 @@
       "picture": null,
       "picture_size": 768
     },
+    "הרצוג, יצחק אייזיק הלוי, הרב ד\"ר": {
+      "input_hash": "8ba48e459a946dad637ebd1fd2f194024dbf848688a1d9c7bc3f9bb99b821e94",
+      "wikidata": "Q1391502",
+      "picture": {
+        "url": "https://pub-5e092e9cf4bc41f39b4debb908ef6ee7.r2.dev/app/pictures/f66d3f9548d457803bdb50ece821070fcc9da82f3f29567c8980067512b49c9c.webp",
+        "sha256": "f66d3f9548d457803bdb50ece821070fcc9da82f3f29567c8980067512b49c9c",
+        "credit": {
+          "author": "Unknown author",
+          "licence": "Public domain",
+          "licence_url": null,
+          "source": "https://commons.wikimedia.org/wiki/File:Yitzhak_HaLevi_Herzog_1945_portrait.jpg"
+        }
+      },
+      "picture_size": 768
+    },
     "הרצל, בנימין זאב, ד\"ר": {
       "input_hash": "0b7dd2fc09355ed3e7104329c2f331793c8bb71305b313d077185a054e4905a5",
       "wikidata": "Q44003",
@@ -7143,6 +7518,36 @@
       },
       "picture_size": 768
     },
+    "הרצפלד, אברהם": {
+      "input_hash": "a8720fa7ebf20dd56dc2f47ceffd8e220406bd0a5275c918356eb65c6e112ebb",
+      "wikidata": "Q2910619",
+      "picture": {
+        "url": "https://pub-5e092e9cf4bc41f39b4debb908ef6ee7.r2.dev/app/pictures/15251f131211e32fee54d4548c24bb0a8ccc73c942861f8e7505bed606867eea.webp",
+        "sha256": "15251f131211e32fee54d4548c24bb0a8ccc73c942861f8e7505bed606867eea",
+        "credit": {
+          "author": "Théodore Brauner",
+          "licence": "Public domain",
+          "licence_url": null,
+          "source": "https://commons.wikimedia.org/wiki/File:Avraham_Herzfeld.jpg"
+        }
+      },
+      "picture_size": 768
+    },
+    "הרקפת": {
+      "input_hash": "7e9ea89223497dbb907e8ccece62935bb3e26053eab02a7fed4f6e07ce204139",
+      "wikidata": "Q147295",
+      "picture": {
+        "url": "https://pub-5e092e9cf4bc41f39b4debb908ef6ee7.r2.dev/app/pictures/e9425f4c9ea4db1f07d8b9cd58faa2390e032712fb570899bb98649245209cac.webp",
+        "sha256": "e9425f4c9ea4db1f07d8b9cd58faa2390e032712fb570899bb98649245209cac",
+        "credit": {
+          "author": "Unknown",
+          "licence": "CC BY-SA 3.0",
+          "licence_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+          "source": "https://commons.wikimedia.org/wiki/File:Wild_cyclamens.jpg"
+        }
+      },
+      "picture_size": 768
+    },
     "הררי, חיים": {
       "input_hash": "2564fd6b0ab370fe3104cdcbe3a3a41e64d2b7cbb19d133e22eb91ddb7c12c70",
       "wikidata": "Q30527645",
@@ -7154,6 +7559,27 @@
           "licence": "Public domain",
           "licence_url": null,
           "source": "https://commons.wikimedia.org/wiki/File:Haim_Harari_age_24.jpg"
+        }
+      },
+      "picture_size": 768
+    },
+    "השוטר": {
+      "input_hash": "1aeb053bc253ea9566339d48974832c6e2312857bbba22b956dbf403e4ff01c3",
+      "wikidata": null,
+      "picture": null,
+      "picture_size": 768
+    },
+    "השומר": {
+      "input_hash": "e87645aa272f7f890bc463c8b745be9adad50ba0051b0ab444fed4a870483cd7",
+      "wikidata": "Q607080",
+      "picture": {
+        "url": "https://pub-5e092e9cf4bc41f39b4debb908ef6ee7.r2.dev/app/pictures/5d47a67694c11c868f140451838cdcf6c2f494e901c3e09e844d894696490ccd.webp",
+        "sha256": "5d47a67694c11c868f140451838cdcf6c2f494e901c3e09e844d894696490ccd",
+        "credit": {
+          "author": "Unknown author",
+          "licence": "Public domain",
+          "licence_url": null,
+          "source": "https://commons.wikimedia.org/wiki/File:%D7%93%D7%92%D7%9C_%D7%94%D7%A9%D7%95%D7%9E%D7%A8.png"
         }
       },
       "picture_size": 768
@@ -7281,6 +7707,27 @@
       "wikidata": null,
       "picture": null
     },
+    "הש\"ך": {
+      "input_hash": "e8f72b3a0ee2a8f2a672131fb66a4679230a632627a486541ddb6150c9d3f158",
+      "wikidata": "Q472619",
+      "picture": {
+        "url": "https://pub-5e092e9cf4bc41f39b4debb908ef6ee7.r2.dev/app/pictures/f48599622644b9665c0e038491db9dcddc29c97b337dde0874a537a769b5ed81.webp",
+        "sha256": "f48599622644b9665c0e038491db9dcddc29c97b337dde0874a537a769b5ed81",
+        "credit": {
+          "author": "Unknown author",
+          "licence": "Public domain",
+          "licence_url": null,
+          "source": "https://commons.wikimedia.org/wiki/File:Shabsai_HaKohen.jpg"
+        }
+      },
+      "picture_size": 768
+    },
+    "הַשְׂכֵּל": {
+      "input_hash": "68db60128ad3da3c9714a28901e34d9b05f40df10ff807a5e4f41ca7911dfea1",
+      "wikidata": null,
+      "picture": null,
+      "picture_size": 768
+    },
     "השל\"ה": {
       "input_hash": "1245860a36235ae2c96211df81fcd0d4d007f6b1ef340879afb48122481cbdf8",
       "wikidata": "Q473318",
@@ -7405,6 +7852,21 @@
           "licence": "CC BY-SA 4.0",
           "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
           "source": "https://commons.wikimedia.org/wiki/File:Smokve_na_grani.jpg"
+        }
+      },
+      "picture_size": 768
+    },
+    "התבור": {
+      "input_hash": "5f474a2280efb21d485c87f20b12415fb9006d0d1fd7c1bdbfd1b1129db6cd5d",
+      "wikidata": "Q193785",
+      "picture": {
+        "url": "https://pub-5e092e9cf4bc41f39b4debb908ef6ee7.r2.dev/app/pictures/9fa850c62e77e70382b6a75f4a4fe094d4be2727d4ce317f49503760a41b52a4.webp",
+        "sha256": "9fa850c62e77e70382b6a75f4a4fe094d4be2727d4ce317f49503760a41b52a4",
+        "credit": {
+          "author": "Mount_Tabor3.jpg : Eliot from The Negev derivative work: TheCuriousGnome ( talk )",
+          "licence": "CC BY 2.0",
+          "licence_url": "https://creativecommons.org/licenses/by/2.0",
+          "source": "https://commons.wikimedia.org/wiki/File:Mount_Tabor4.jpg"
         }
       },
       "picture_size": 768
@@ -7546,6 +8008,12 @@
       "wikidata": null,
       "picture": null
     },
+    "התשעים ושלוש": {
+      "input_hash": "30e8b42ca4b7fdf734c2a41d7acfc2ffb2a91e3bad82d0b27448fc2eb53fddd0",
+      "wikidata": null,
+      "picture": null,
+      "picture_size": 768
+    },
     "יריד המזרח": {
       "input_hash": "ea3fe9c03755ce214d0c56654723c3ba29e1f9bc0b985e255b568f2c003d070e",
       "wikidata": "Q213203",
@@ -7654,6 +8122,12 @@
       "wikidata": "Q481335",
       "picture": null
     },
+    "ויינר, זאב": {
+      "input_hash": "4f97a70d7cd051faf1538ba45002e16f81013618f1e1f149fe0012c5a10813ff",
+      "wikidata": "Q12407186",
+      "picture": null,
+      "picture_size": 768
+    },
     "ויינשל, יעקב, ד\"ר": {
       "input_hash": "1176352a0654275a000d6faa410f8bac72350208ec80f8bb9ab5aee2ab7dcf2b",
       "wikidata": "Q12408172",
@@ -7680,6 +8154,21 @@
           "licence": "Public domain",
           "licence_url": null,
           "source": "https://commons.wikimedia.org/wiki/File:Brockhaus_and_Efron_Jewish_Encyclopedia_e5_393-0.jpg"
+        }
+      },
+      "picture_size": 768
+    },
+    "וייס, יעקב": {
+      "input_hash": "b7b3cb7bfefbc4bfb4d6d3ae89b63c58d1148b9d3b3ac8a2f8e467eaf8ba1267",
+      "wikidata": "Q4022346",
+      "picture": {
+        "url": "https://pub-5e092e9cf4bc41f39b4debb908ef6ee7.r2.dev/app/pictures/513789d18f49430768968ca6b71c0a79a7dabd1d6d692082a72013dcbca245ec.webp",
+        "sha256": "513789d18f49430768968ca6b71c0a79a7dabd1d6d692082a72013dcbca245ec",
+        "credit": {
+          "author": "unknown; Original uploader was Yanivreg at he.wikipedia",
+          "licence": "Public domain",
+          "licence_url": null,
+          "source": "https://commons.wikimedia.org/wiki/File:%D7%99%D7%A2%D7%A7%D7%91_%D7%95%D7%99%D7%99%D7%A1.jpg"
         }
       },
       "picture_size": 768
@@ -7740,6 +8229,21 @@
           "licence": "Public domain",
           "licence_url": null,
           "source": "https://commons.wikimedia.org/wiki/File:President_Woodrow_Wilson_Harris_%26_Ewing_(3x4_cropped_b).jpg"
+        }
+      },
+      "picture_size": 768
+    },
+    "וִינ גֵיְיט, אוֹרד צ'רלס": {
+      "input_hash": "c6af9413b10fcdf5d11caacf34581f5aecafd5b1415076f43b4f470d1a33366f",
+      "wikidata": "Q451466",
+      "picture": {
+        "url": "https://pub-5e092e9cf4bc41f39b4debb908ef6ee7.r2.dev/app/pictures/ee7373994cb4da19a65f85f1f53e3c6d6a2a2303a3382a37956696f02e8d9b62.webp",
+        "sha256": "ee7373994cb4da19a65f85f1f53e3c6d6a2a2303a3382a37956696f02e8d9b62",
+        "credit": {
+          "author": "U.S. military photo",
+          "licence": "Public domain",
+          "licence_url": null,
+          "source": "https://commons.wikimedia.org/wiki/File:Ordecharleswingate.jpg"
         }
       },
       "picture_size": 768
@@ -7906,6 +8410,36 @@
       "picture": null,
       "picture_size": 768
     },
+    "ורמיזה": {
+      "input_hash": "98dd8dc9a8f8c19e3c2df0bfdac32bf8bd10eda25f39bd97067cd6653edceac6",
+      "wikidata": "Q3852",
+      "picture": {
+        "url": "https://pub-5e092e9cf4bc41f39b4debb908ef6ee7.r2.dev/app/pictures/29a0283c5ea6194652be6019ad9e90113ee4da568f20bbe46262b4f144b410f7.webp",
+        "sha256": "29a0283c5ea6194652be6019ad9e90113ee4da568f20bbe46262b4f144b410f7",
+        "credit": {
+          "author": "Pratz53",
+          "licence": "CC BY-SA 4.0",
+          "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+          "source": "https://commons.wikimedia.org/wiki/File:Wormser_T%C3%BCrme.JPG"
+        }
+      },
+      "picture_size": 768
+    },
+    "וַר שַׁבסקי, מַרק": {
+      "input_hash": "e30a992cd4ffcf6fa7fa06f437ce8b336009534c7eaeac44d1cf14566ee3cebf",
+      "wikidata": "Q2908908",
+      "picture": {
+        "url": "https://pub-5e092e9cf4bc41f39b4debb908ef6ee7.r2.dev/app/pictures/84f9eab9796fc3fd68aa318b10229aa667a1c33b251d1ff3732abd860a94b82b.webp",
+        "sha256": "84f9eab9796fc3fd68aa318b10229aa667a1c33b251d1ff3732abd860a94b82b",
+        "credit": {
+          "author": "Anonymous photographer of Russian Empire",
+          "licence": "Public domain",
+          "licence_url": null,
+          "source": "https://commons.wikimedia.org/wiki/File:150892095_Mark_Warshawsky.jpg"
+        }
+      },
+      "picture_size": 768
+    },
     "וָתיק": {
       "input_hash": "36d831287de0c38f3f2e9191ee2dd45e1fe160f19ba2a00138818e0fcfbaaa05",
       "wikidata": null,
@@ -7950,6 +8484,27 @@
           "licence": "Public domain",
           "licence_url": null,
           "source": "https://commons.wikimedia.org/wiki/File:Zeev_Jabotinsky_portrait.png"
+        }
+      },
+      "picture_size": 768
+    },
+    "זְבוּלוּן": {
+      "input_hash": "6be41927cafa3ce0aced9af9cf5a35246d5bb39d47a17337683c5479f38684ed",
+      "wikidata": "Q2534999",
+      "picture": null,
+      "picture_size": 768
+    },
+    "זוֹ לָא, אֶמיל": {
+      "input_hash": "133ebd8db847d438e1803b85b35ebc8754fb929c78942e37998a8feb3d7efe96",
+      "wikidata": "Q504",
+      "picture": {
+        "url": "https://pub-5e092e9cf4bc41f39b4debb908ef6ee7.r2.dev/app/pictures/b511a4b9cec30be7a677b3875c8e6335eb24cc0e96218af8f32b6cef6ef3f03e.webp",
+        "sha256": "b511a4b9cec30be7a677b3875c8e6335eb24cc0e96218af8f32b6cef6ef3f03e",
+        "credit": {
+          "author": "Émile Zola",
+          "licence": "Public domain",
+          "licence_url": null,
+          "source": "https://commons.wikimedia.org/wiki/File:Emile_Zola_1902.jpg"
         }
       },
       "picture_size": 768
@@ -8043,6 +8598,21 @@
       "input_hash": "8cf1af90a76e53693ed71f27f16ede32de28256dc6315dc084ddc5489c5d2306",
       "wikidata": "Q1148266",
       "picture": null,
+      "picture_size": 768
+    },
+    "זכרון יעקב": {
+      "input_hash": "ffc070f01d1173fc7b1b0051193debeb5514b78b558664be6559c61d73c8da04",
+      "wikidata": "Q198399",
+      "picture": {
+        "url": "https://pub-5e092e9cf4bc41f39b4debb908ef6ee7.r2.dev/app/pictures/6054a0925a0b0ddc25b6f882d24192368cc37d5b47c8eea3751b7ddf07af987f.webp",
+        "sha256": "6054a0925a0b0ddc25b6f882d24192368cc37d5b47c8eea3751b7ddf07af987f",
+        "credit": {
+          "author": "RickP 14:43, 3 June 2006 (UTC)",
+          "licence": "CC BY 2.5",
+          "licence_url": "https://creativecommons.org/licenses/by/2.5",
+          "source": "https://commons.wikimedia.org/wiki/File:Ohel_Yaakov_sinagogue_Zichron_Yaacov_from_north_east.jpg"
+        }
+      },
       "picture_size": 768
     },
     "זכרון קדושים": {
@@ -8253,6 +8823,21 @@
       },
       "picture_size": 768
     },
+    "חביב, אבשלום": {
+      "input_hash": "ee706e8c129a27a4fe28a40ca892b3b4b8399f0df5056e8731ca188f2832dfae",
+      "wikidata": "Q2777496",
+      "picture": {
+        "url": "https://pub-5e092e9cf4bc41f39b4debb908ef6ee7.r2.dev/app/pictures/336ab0e8885d0038a83a9efd52b0dbe3ba739ab190adad70ea3011af02752c2b.webp",
+        "sha256": "336ab0e8885d0038a83a9efd52b0dbe3ba739ab190adad70ea3011af02752c2b",
+        "credit": {
+          "author": "Unknown author",
+          "licence": "Public domain",
+          "licence_url": null,
+          "source": "https://commons.wikimedia.org/wiki/File:Avshalom_Haviv.jpg"
+        }
+      },
+      "picture_size": 768
+    },
     "חבצלת": {
       "input_hash": "2026a089efcc8a6814d4193258c64bc52ef839a602d29f543d3e5c2376b27e75",
       "wikidata": "Q1068564",
@@ -8403,6 +8988,21 @@
       "wikidata": "Q42189176",
       "picture": null
     },
+    "חולדה": {
+      "input_hash": "7fc614b490ef8cfdd8bd474738e915027ac6f5bb229ce3f4d90c522419c0775f",
+      "wikidata": "Q2916639",
+      "picture": {
+        "url": "https://pub-5e092e9cf4bc41f39b4debb908ef6ee7.r2.dev/app/pictures/ae6b8871c500bd122aecd25046380b1148d279b388d96f9ffb9020d9cdedad80.webp",
+        "sha256": "ae6b8871c500bd122aecd25046380b1148d279b388d96f9ffb9020d9cdedad80",
+        "credit": {
+          "author": "MathKnight",
+          "licence": "CC BY-SA 2.5",
+          "licence_url": "https://creativecommons.org/licenses/by-sa/2.5",
+          "source": "https://commons.wikimedia.org/wiki/File:Handasa-monument01.jpg"
+        }
+      },
+      "picture_size": 768
+    },
     "חומה ומגדל": {
       "input_hash": "1b313b0cd5bc0d5f5ffb5a08a785a2db2e5bef2405e27c87ea58063001bb985c",
       "wikidata": "Q1399734",
@@ -8417,6 +9017,36 @@
       "input_hash": "5ed7fdceb1280331f2c7b6d8b9774146c6c89fc4cfc4669223afab2a8434e484",
       "wikidata": null,
       "picture": null
+    },
+    "חזן, יעקב": {
+      "input_hash": "bf630ce84e282b18582e886f47949f609c589bf538243784a257fe7b91c43d5a",
+      "wikidata": "Q2910166",
+      "picture": {
+        "url": "https://pub-5e092e9cf4bc41f39b4debb908ef6ee7.r2.dev/app/pictures/434a52de5c9a1d31b3d494e2d58c2e387cff54d98b074173803dab52e2d6cf43.webp",
+        "sha256": "434a52de5c9a1d31b3d494e2d58c2e387cff54d98b074173803dab52e2d6cf43",
+        "credit": {
+          "author": "COHEN FRITZ",
+          "licence": "Public domain",
+          "licence_url": null,
+          "source": "https://commons.wikimedia.org/wiki/File:Yaakov_hazan.jpg"
+        }
+      },
+      "picture_size": 768
+    },
+    "חזנוביץ, יוסף, ד\"ר": {
+      "input_hash": "76254eac767af70e9600c5d589a7092c764466bf1fe670fadc9942f05a08d20d",
+      "wikidata": "Q11730032",
+      "picture": {
+        "url": "https://pub-5e092e9cf4bc41f39b4debb908ef6ee7.r2.dev/app/pictures/ec2e65d34029e7e2a76e728d8eb346902b46d3fc0c3931e92f925abdc2a009e3.webp",
+        "sha256": "ec2e65d34029e7e2a76e728d8eb346902b46d3fc0c3931e92f925abdc2a009e3",
+        "credit": {
+          "author": "An unknown photographer",
+          "licence": "Public domain",
+          "licence_url": null,
+          "source": "https://commons.wikimedia.org/wiki/File:Joseph_Chasanowitz.jpg"
+        }
+      },
+      "picture_size": 768
     },
     "חֲזָק": {
       "input_hash": "d4299cd2d540edb41f1650282ae63c47470470d3f2ed97c71c76d237e4dd9266",
@@ -8570,6 +9200,12 @@
       "picture": null,
       "picture_size": 768
     },
+    "חי\"ש": {
+      "input_hash": "e47433cb4bf4a8a7e2edb334b6e819f81d52edc2fbdc346fd2882e867b960b93",
+      "wikidata": "Q2916400",
+      "picture": null,
+      "picture_size": 768
+    },
     "חכים, אליהו": {
       "input_hash": "2d67a41d10afa58997cbf726e416ccfaea93bd86db6ca815202a46d648487be1",
       "wikidata": "Q1961122",
@@ -8670,6 +9306,27 @@
       "input_hash": "52f773f1259f545061ce6d3a2027ea631b0439e87b14bd9cf84ab7af70af0784",
       "wikidata": "Q568935",
       "picture": null,
+      "picture_size": 768
+    },
+    "חנינא בן תרדיון": {
+      "input_hash": "229ba822fd2ee5323b0c81b7ae09148aa63d695a7d88a04f730b57e4511e1c5c",
+      "wikidata": "Q982179",
+      "picture": null,
+      "picture_size": 768
+    },
+    "חניתה": {
+      "input_hash": "063ca9160030914d4ba83cc653cb6ea92d62a2154de8dd659e6330d9d9da53b7",
+      "wikidata": "Q2890402",
+      "picture": {
+        "url": "https://pub-5e092e9cf4bc41f39b4debb908ef6ee7.r2.dev/app/pictures/a9b01afada751d0adf2d230730c7327ca4a5384f689e96bee4b34b6a92ce6d7a.webp",
+        "sha256": "a9b01afada751d0adf2d230730c7327ca4a5384f689e96bee4b34b6a92ce6d7a",
+        "credit": {
+          "author": "Zoltan Kluger",
+          "licence": "Public domain",
+          "licence_url": null,
+          "source": "https://commons.wikimedia.org/wiki/File:Hanita1938.JPG"
+        }
+      },
       "picture_size": 768
     },
     "חנניה": {
@@ -8923,6 +9580,21 @@
       },
       "picture_size": 768
     },
+    "טולוז": {
+      "input_hash": "a3b67609a36fa55bef8d23c21d349d9f06edbd0b57e1226a0ce951f4ef5fcb91",
+      "wikidata": "Q7880",
+      "picture": {
+        "url": "https://pub-5e092e9cf4bc41f39b4debb908ef6ee7.r2.dev/app/pictures/05dea3e75cdc0498c4d5b252bea01ed34bad42dca206afd33ee45c08168324a6.webp",
+        "sha256": "05dea3e75cdc0498c4d5b252bea01ed34bad42dca206afd33ee45c08168324a6",
+        "credit": {
+          "author": "Tonio94 ( talk · contribs )",
+          "licence": "CC BY-SA 2.5",
+          "licence_url": "https://creativecommons.org/licenses/by-sa/2.5",
+          "source": "https://commons.wikimedia.org/wiki/File:Toulouse_-_View_on_Saint_Sernin.jpg"
+        }
+      },
+      "picture_size": 768
+    },
     "טולידאנו, יעקב משה, הרב": {
       "input_hash": "f3b4b906e71768eff2bb975a274dc29ea2be2cd56bff21b61052e5e7b3e84f70",
       "wikidata": "Q2906690",
@@ -8999,6 +9671,21 @@
       },
       "picture_size": 768
     },
+    "טיומקין, זאב": {
+      "input_hash": "6cf79a795993ce1df1e00b943e7a7db805e35f4ab4dbe86b9d85d7f390365545",
+      "wikidata": "Q4468052",
+      "picture": {
+        "url": "https://pub-5e092e9cf4bc41f39b4debb908ef6ee7.r2.dev/app/pictures/1ea004e3ef48ebd328d7c25915c7683a80cd8d7eee35ed3881976d03db839188.webp",
+        "sha256": "1ea004e3ef48ebd328d7c25915c7683a80cd8d7eee35ed3881976d03db839188",
+        "credit": {
+          "author": "B. Podolski.",
+          "licence": "Public domain",
+          "licence_url": null,
+          "source": "https://commons.wikimedia.org/wiki/File:Vladimir_Temkin_1897.jpg"
+        }
+      },
+      "picture_size": 768
+    },
     "טייב יצחק, הרב": {
       "input_hash": "b88ed0568e7e5180df2c35d6ab972e70e40d97b9652b10fc702580312c2087ae",
       "wikidata": null,
@@ -9025,10 +9712,40 @@
       "picture": null,
       "picture_size": 768
     },
+    "טירת צבי": {
+      "input_hash": "27b6a6a6e894556f58ad5afacf1de7cd8494665691e32398ab87ce6ba63593b5",
+      "wikidata": "Q550025",
+      "picture": {
+        "url": "https://pub-5e092e9cf4bc41f39b4debb908ef6ee7.r2.dev/app/pictures/3748a5c7839f9cd7b0304b677acbe293d9056acdda9739707ab46ff372f1eb91.webp",
+        "sha256": "3748a5c7839f9cd7b0304b677acbe293d9056acdda9739707ab46ff372f1eb91",
+        "credit": {
+          "author": "dr. avishai teicher User:Avi1111",
+          "licence": "Public domain",
+          "licence_url": null,
+          "source": "https://commons.wikimedia.org/wiki/File:The_Synagogue_in_Kibbutz_Tirat_Tzvi.jpg"
+        }
+      },
+      "picture_size": 768
+    },
     "טלמון": {
       "input_hash": "191b289d20762993315904231fd72cedf25815e59431f7e945c8b035bd0cef0f",
       "wikidata": null,
       "picture": null
+    },
+    "טרומפלדור, יוסף": {
+      "input_hash": "6a770a41f442fbbd33a1744322f47d1a941b2928d38e9492327d9929c6ab4775",
+      "wikidata": "Q733064",
+      "picture": {
+        "url": "https://pub-5e092e9cf4bc41f39b4debb908ef6ee7.r2.dev/app/pictures/ad0bd35635b5203ef89d8f8da4f1d7fc10c6ef233bc15ccb54901c8cea0c5f35.webp",
+        "sha256": "ad0bd35635b5203ef89d8f8da4f1d7fc10c6ef233bc15ccb54901c8cea0c5f35",
+        "credit": {
+          "author": "Unknown author",
+          "licence": "Public domain",
+          "licence_url": null,
+          "source": "https://commons.wikimedia.org/wiki/File:Joseph_Trumpeldor.jpg"
+        }
+      },
+      "picture_size": 768
     },
     "טריטש, דוד": {
       "input_hash": "cbdb08a561242bfe99edd09fced551fecdbb8c76cc2919647c267db3401c0a8f",
@@ -9055,6 +9772,21 @@
       "input_hash": "3ccf8640b05bf3c3d3033770e04279069e477315898d7c395e2af77f7165e05b",
       "wikidata": "Q12411717",
       "picture": null,
+      "picture_size": 768
+    },
+    "טשרניחובסקי, שאול, ד\"ר": {
+      "input_hash": "a7440ffaf3bf9024094e30287aaae56708c5de7850582a36bafa1bd0f3e39553",
+      "wikidata": "Q521410",
+      "picture": {
+        "url": "https://pub-5e092e9cf4bc41f39b4debb908ef6ee7.r2.dev/app/pictures/e6a8f7ad064f4f92162bfe8d180352cc614876d9c91f8c2a16e3820454fb4f0c.webp",
+        "sha256": "e6a8f7ad064f4f92162bfe8d180352cc614876d9c91f8c2a16e3820454fb4f0c",
+        "credit": {
+          "author": "Š. Bajeris ( Laisvės Al. 58, Kaunas)",
+          "licence": "Public domain",
+          "licence_url": null,
+          "source": "https://commons.wikimedia.org/wiki/File:Shaul_Tchernichovsky_1927.jpg"
+        }
+      },
       "picture_size": 768
     },
     "יא": {
@@ -9378,6 +10110,12 @@
       },
       "picture_size": 768
     },
+    "יוחנן הסנדלר": {
+      "input_hash": "2dee29d6ad2d8b472db8b5922bf1e586fb9d3b4bdd0cd6a6a5b29124aa5eaf20",
+      "wikidata": "Q449248",
+      "picture": null,
+      "picture_size": 768
+    },
     "יום טוב": {
       "input_hash": "935579acc5d0b3ad07469c17a081ec75d0fe6d2464270d5ebae68d2c9c544bf6",
       "wikidata": "Q3572511",
@@ -9402,6 +10140,21 @@
       "input_hash": "9e28cb6279449d8b02c37e6480807b74a3f0f7ea675e8275ccd0b38092a50ab4",
       "wikidata": null,
       "picture": null
+    },
+    "יונה הנביא": {
+      "input_hash": "b07b2bcf7d82012ac1f0389c223b3af790f571504f7e4535e88d76d7bb2891bf",
+      "wikidata": "Q2468262",
+      "picture": {
+        "url": "https://pub-5e092e9cf4bc41f39b4debb908ef6ee7.r2.dev/app/pictures/90312a23b6933bf48f18741d42927ad24a0d55c51621e4386a51211826493f69.webp",
+        "sha256": "90312a23b6933bf48f18741d42927ad24a0d55c51621e4386a51211826493f69",
+        "credit": {
+          "author": "18 century icon painter",
+          "licence": "Public domain",
+          "licence_url": null,
+          "source": "https://commons.wikimedia.org/wiki/File:Jonah.jpg"
+        }
+      },
+      "picture_size": 768
     },
     "יוניצ'מן, שמשון": {
       "input_hash": "82b4e1ad6242833bdd6c9aee3e6259f1c349cdc64b1d0b202a08c560154bb95a",
@@ -9543,6 +10296,21 @@
       },
       "picture_size": 768
     },
+    "יחיעם": {
+      "input_hash": "2265de9014c65de25de6cfc61ad08c9d96056548a765fd9497068288e929c8f0",
+      "wikidata": "Q2889861",
+      "picture": {
+        "url": "https://pub-5e092e9cf4bc41f39b4debb908ef6ee7.r2.dev/app/pictures/fbcd0ce32dafbe2fdc84cedb1cf314a17c79bb6b180472f4b198af29d16fab1e.webp",
+        "sha256": "fbcd0ce32dafbe2fdc84cedb1cf314a17c79bb6b180472f4b198af29d16fab1e",
+        "credit": {
+          "author": "jacob",
+          "licence": "CC BY 3.0",
+          "licence_url": "https://creativecommons.org/licenses/by/3.0",
+          "source": "https://commons.wikimedia.org/wiki/File:Yehiam-fortress.JPG"
+        }
+      },
+      "picture_size": 768
+    },
     "יטבת": {
       "input_hash": "f7c79dd4ea0bab1945d2d0964d090ecde217e85ed21ff98c00a443bbb3807cc0",
       "wikidata": "Q634253",
@@ -9588,6 +10356,12 @@
       },
       "picture_size": 768
     },
+    "ילקוט הרועים": {
+      "input_hash": "236ef66c829ab65998f251fad725e49585c6328597f5b73605eae84f0ac837ed",
+      "wikidata": "Q94694240",
+      "picture": null,
+      "picture_size": 768
+    },
     "ים סוף": {
       "input_hash": "252b008128c0bb7b682abfb906d0561d2b5ac365320aee487ab1a9807ad5c799",
       "wikidata": "Q23406",
@@ -9607,6 +10381,21 @@
       "input_hash": "c944bc03fb4b289e4863da67b39a76dd07d173678d0bc342c6bf462571a4df5c",
       "wikidata": null,
       "picture": null,
+      "picture_size": 768
+    },
+    "ינון": {
+      "input_hash": "22c923c741ecce5a20843e056525ccdbfcbc93b162aca4a41b11ba9c32ce4d1d",
+      "wikidata": "Q2113253",
+      "picture": {
+        "url": "https://pub-5e092e9cf4bc41f39b4debb908ef6ee7.r2.dev/app/pictures/07f3a92929d75712d7789c95bd0f201e7b664d73cf180e3841e9572b4d3782e8.webp",
+        "sha256": "07f3a92929d75712d7789c95bd0f201e7b664d73cf180e3841e9572b4d3782e8",
+        "credit": {
+          "author": "Ariel Palmon אריאל פלמון",
+          "licence": "CC BY-SA 3.0",
+          "licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
+          "source": "https://commons.wikimedia.org/wiki/File:Yinon_street.JPG"
+        }
+      },
       "picture_size": 768
     },
     "יניב": {
@@ -9656,6 +10445,21 @@
           "licence": "CC BY-SA 4.0",
           "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
           "source": "https://commons.wikimedia.org/wiki/File:2021-05-05_Phalacrocorax_carbo_carbo,_Killingworth_Lake,_Northumberland_1-2.jpg"
+        }
+      },
+      "picture_size": 768
+    },
+    "יעבץ, זאב": {
+      "input_hash": "1c85814dedc8a85241e12f8ec043ffac6e1d4b437036fba2e85a386e3ba1c722",
+      "wikidata": "Q12407187",
+      "picture": {
+        "url": "https://pub-5e092e9cf4bc41f39b4debb908ef6ee7.r2.dev/app/pictures/1f8021045dc2925d8e44cd169e3b0753276bbd606ab39c958d5cc31f5dfcaf6f.webp",
+        "sha256": "1f8021045dc2925d8e44cd169e3b0753276bbd606ab39c958d5cc31f5dfcaf6f",
+        "credit": {
+          "author": "\"Book Toldot haMizrachi\", 1927; originally uploaded to Hebrew Wikipedia by User:שפ2000 on 2008-09-29",
+          "licence": "Public domain",
+          "licence_url": null,
+          "source": "https://commons.wikimedia.org/wiki/File:Zeev_yaabetz.jpg"
         }
       },
       "picture_size": 768
@@ -9769,6 +10573,21 @@
           "licence": "Public domain",
           "licence_url": null,
           "source": "https://commons.wikimedia.org/wiki/File:Shem,_Ham_and_Japheth_(cropped)3.jpg"
+        }
+      },
+      "picture_size": 768
+    },
+    "יפתח": {
+      "input_hash": "b3c334fe226b40154fc0b6c4d04ac503cdcd5158b821f3f620cd62fdff7bd18b",
+      "wikidata": "Q2777748",
+      "picture": {
+        "url": "https://pub-5e092e9cf4bc41f39b4debb908ef6ee7.r2.dev/app/pictures/700c3269d37c21114afa5c29e0d5638e3734ca64d0bf967c92320ef293498953.webp",
+        "sha256": "700c3269d37c21114afa5c29e0d5638e3734ca64d0bf967c92320ef293498953",
+        "credit": {
+          "author": "Fritz Shlezinger",
+          "licence": "Public domain",
+          "licence_url": null,
+          "source": "https://commons.wikimedia.org/wiki/File:KibuzYiftah.jpg"
         }
       },
       "picture_size": 768
@@ -9915,6 +10734,21 @@
           "licence": "CC BY-SA 3.0",
           "licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
           "source": "https://commons.wikimedia.org/wiki/File:Jerycho-panorama.jpg"
+        }
+      },
+      "picture_size": 768
+    },
+    "ירמיהו הנביא": {
+      "input_hash": "2043e0f69507c5c741495ceab78d806371f52a4191d6d633ffb8b330ce843024",
+      "wikidata": "Q158825",
+      "picture": {
+        "url": "https://pub-5e092e9cf4bc41f39b4debb908ef6ee7.r2.dev/app/pictures/7436600ddf52bb3841944b85badaa6a1f31b88b9abbd10b29582675f85887b47.webp",
+        "sha256": "7436600ddf52bb3841944b85badaa6a1f31b88b9abbd10b29582675f85887b47",
+        "credit": {
+          "author": "18 century icon painter",
+          "licence": "Public domain",
+          "licence_url": null,
+          "source": "https://commons.wikimedia.org/wiki/File:Jeremiah.jpg"
         }
       },
       "picture_size": 768
@@ -10143,6 +10977,21 @@
       },
       "picture_size": 768
     },
+    "כיסופים": {
+      "input_hash": "c31473b619e4b41677b26d14b9cb7ae7fcc2215efb39dbbc23233018538f3a50",
+      "wikidata": "Q249491",
+      "picture": {
+        "url": "https://pub-5e092e9cf4bc41f39b4debb908ef6ee7.r2.dev/app/pictures/c2b2092a63a4034a64da49b41f8818c50496bfb1433d800ce6f4bf34a4d13ed9.webp",
+        "sha256": "c2b2092a63a4034a64da49b41f8818c50496bfb1433d800ce6f4bf34a4d13ed9",
+        "credit": {
+          "author": "The original uploader was Coolkof at English Wikipedia .",
+          "licence": "Public domain",
+          "licence_url": null,
+          "source": "https://commons.wikimedia.org/wiki/File:Kissufim.jpg"
+        }
+      },
+      "picture_size": 768
+    },
     "כל ישראל חברים": {
       "input_hash": "712aadb651f53937bb1d5ce402fc7714b2a227ba4af107907e4b50848b1750b9",
       "wikidata": "Q1316546",
@@ -10152,6 +11001,21 @@
       "input_hash": "82c3ab3bc57009ca1700ab973b1ecf5ab5afc63941d08cd4479c5aa3e3b68aff",
       "wikidata": null,
       "picture": null
+    },
+    "כנרת": {
+      "input_hash": "5825659be6320de9ab48349c7ad90dc806d22f9842b824ea26049550456fc24d",
+      "wikidata": "Q126982",
+      "picture": {
+        "url": "https://pub-5e092e9cf4bc41f39b4debb908ef6ee7.r2.dev/app/pictures/6c2fd5c787061df3af1ea6781eba39c206df347e97c3e31c04e2c58f7642f309.webp",
+        "sha256": "6c2fd5c787061df3af1ea6781eba39c206df347e97c3e31c04e2c58f7642f309",
+        "credit": {
+          "author": "This image was taken by the NASA Expedition 20 crew.",
+          "licence": "Public domain",
+          "licence_url": null,
+          "source": "https://commons.wikimedia.org/wiki/File:Lake_Tiberias_(Sea_of_Galilee),_Northern_Israel.jpg"
+        }
+      },
+      "picture_size": 768
     },
     "כסלו": {
       "input_hash": "b713f4619d9407ff1a59bd4312970bf5bdcdd30a2dc68c43c50894ff83c66fb1",
@@ -10227,6 +11091,12 @@
           "source": "https://commons.wikimedia.org/wiki/File:Kerem_hatemanim05-bird_view.jpg"
         }
       },
+      "picture_size": 768
+    },
+    "כרם חמד": {
+      "input_hash": "4ef90d2407f38f85b55771a18ecbd656f513717de0b2273ca82411a172d8f60a",
+      "wikidata": "Q6829055",
+      "picture": null,
       "picture_size": 768
     },
     "כרמי": {
@@ -10357,6 +11227,21 @@
       "picture": null,
       "picture_size": 768
     },
+    "לבנדה, יהודה ליב": {
+      "input_hash": "90fafe07dd46344bd22905b347cc7bc96a07a3d2aa4213698bd59047128d181c",
+      "wikidata": "Q12404248",
+      "picture": {
+        "url": "https://pub-5e092e9cf4bc41f39b4debb908ef6ee7.r2.dev/app/pictures/282acbe6676862be48108142b3f754b267097ea36380c973ba8754e9b482bc7c.webp",
+        "sha256": "282acbe6676862be48108142b3f754b267097ea36380c973ba8754e9b482bc7c",
+        "credit": {
+          "author": "Unknown author",
+          "licence": "Public domain",
+          "licence_url": null,
+          "source": "https://commons.wikimedia.org/wiki/File:Lev_Osipovich_Levanda_portrait.jpg"
+        }
+      },
+      "picture_size": 768
+    },
     "לבנדובסקי, אליעזר": {
       "input_hash": "6767ec247536490063ee4d79302ad51a30f4adcb4a985ecb8c3cfe72d12ee68c",
       "wikidata": "Q565666",
@@ -10368,6 +11253,21 @@
           "licence": "Public domain",
           "licence_url": null,
           "source": "https://commons.wikimedia.org/wiki/File:Louis_Lewandowski.jpg"
+        }
+      },
+      "picture_size": 768
+    },
+    "לבנון, חיים": {
+      "input_hash": "84accc8b399cf656820becaf3f4beb1df983f0489146a4126fbd9fbbc1b81813",
+      "wikidata": "Q2908941",
+      "picture": {
+        "url": "https://pub-5e092e9cf4bc41f39b4debb908ef6ee7.r2.dev/app/pictures/6c7480e184df3332cb225477196b033fafa07b398011b3a9c4452b36a410eedb.webp",
+        "sha256": "6c7480e184df3332cb225477196b033fafa07b398011b3a9c4452b36a410eedb",
+        "credit": {
+          "author": "Hans Pinn",
+          "licence": "Public domain",
+          "licence_url": null,
+          "source": "https://commons.wikimedia.org/wiki/File:%D7%A1%D7%95%D7%9C_%D7%99%D7%95%D7%A8%D7%95%D7%A7_%D7%95%D7%97%D7%99%D7%99%D7%9D_%D7%9C%D7%91%D7%A0%D7%95%D7%9F_(cropped).jpg"
         }
       },
       "picture_size": 768
@@ -10632,6 +11532,21 @@
       },
       "picture_size": 768
     },
+    "לֵיוִיק, ה'": {
+      "input_hash": "c414f965adf66e5edf5e05f83fa61984cc8135183e5311a974d7434b9effdbfb",
+      "wikidata": "Q972092",
+      "picture": {
+        "url": "https://pub-5e092e9cf4bc41f39b4debb908ef6ee7.r2.dev/app/pictures/867d3dca4b028eeff8f9aa101b9bf3a4a98e81d8be57d474a25c206587696c61.webp",
+        "sha256": "867d3dca4b028eeff8f9aa101b9bf3a4a98e81d8be57d474a25c206587696c61",
+        "credit": {
+          "author": "Unknown author",
+          "licence": "Public domain",
+          "licence_url": null,
+          "source": "https://commons.wikimedia.org/wiki/File:H._Leivick_1940.jpg"
+        }
+      },
+      "picture_size": 768
+    },
     "לִילְיֶן, אפרים משה": {
       "input_hash": "c816f05a4bab84a65d0e1671b92182d92ea84e2fa7aeeb3b7a92f2484abc3297",
       "wikidata": "Q1273537",
@@ -10658,6 +11573,21 @@
           "licence": "Public domain",
           "licence_url": null,
           "source": "https://commons.wikimedia.org/wiki/File:Lilienblum_old.jpg"
+        }
+      },
+      "picture_size": 768
+    },
+    "לינקולן, אברהם": {
+      "input_hash": "9b8eab5222c76d84645a687f1a1a15ea30dced23adce12218ec54fe7fe106be7",
+      "wikidata": "Q91",
+      "picture": {
+        "url": "https://pub-5e092e9cf4bc41f39b4debb908ef6ee7.r2.dev/app/pictures/3889ae042583cb6bf3226bb5681fd1b742397a7efdd034c1a92caffe68f77498.webp",
+        "sha256": "3889ae042583cb6bf3226bb5681fd1b742397a7efdd034c1a92caffe68f77498",
+        "credit": {
+          "author": "Alexander Gardner",
+          "licence": "Public domain",
+          "licence_url": null,
+          "source": "https://commons.wikimedia.org/wiki/File:Abraham_Lincoln_O-77_matte_collodion_print.jpg"
         }
       },
       "picture_size": 768
@@ -10908,6 +11838,12 @@
       "picture": null,
       "picture_size": 768
     },
+    "מאיר בעל הנס, רבי או ה־13 לספירה": {
+      "input_hash": "b9d171a7938157e94877fcf4211ab2013dccc0a0f6e93b0eb2b7e4a8b205b59b",
+      "wikidata": null,
+      "picture": null,
+      "picture_size": 768
+    },
     "מאיר, גולדה, ומרכז גולדה": {
       "input_hash": "0e33e90720bcb231a673af43e7bf97b49ccddc5e02d6cb8579d7d8a9d0f96b17",
       "wikidata": "Q42992",
@@ -10939,6 +11875,21 @@
           "licence": "Public domain",
           "licence_url": null,
           "source": "https://commons.wikimedia.org/wiki/File:Meyerbeer_d%27apr%C3%A8s_P._Petit_b_1865.jpg"
+        }
+      },
+      "picture_size": 768
+    },
+    "מאנגר, איציק": {
+      "input_hash": "f0b236b28907db8510571995fc4f212a728a132ccf75537d5c9168fdfedfd010",
+      "wikidata": "Q113310",
+      "picture": {
+        "url": "https://pub-5e092e9cf4bc41f39b4debb908ef6ee7.r2.dev/app/pictures/cb40d402138a294e6b74f0d92d62219abe03e43c70d2d2852b7647a1331c5cc9.webp",
+        "sha256": "cb40d402138a294e6b74f0d92d62219abe03e43c70d2d2852b7647a1331c5cc9",
+        "credit": {
+          "author": "Unknown author",
+          "licence": "Public domain",
+          "licence_url": null,
+          "source": "https://commons.wikimedia.org/wiki/File:Czernowitz_Conference_anniversary_1928_(cropped).png"
         }
       },
       "picture_size": 768
@@ -11065,6 +12016,36 @@
           "licence": "Public domain",
           "licence_url": null,
           "source": "https://commons.wikimedia.org/wiki/File:SA-OH2b.pdf"
+        }
+      },
+      "picture_size": 768
+    },
+    "מגן דוד": {
+      "input_hash": "7a5cda26f9b407e8366cdda664d0b6bbc4415683f4610b22f5fb7df0daa1de1e",
+      "wikidata": "Q2889987",
+      "picture": {
+        "url": "https://pub-5e092e9cf4bc41f39b4debb908ef6ee7.r2.dev/app/pictures/4eef97339d22718633024f60358f56ecaefb755b3c49d4538b724fb33af40e09.webp",
+        "sha256": "4eef97339d22718633024f60358f56ecaefb755b3c49d4538b724fb33af40e09",
+        "credit": {
+          "author": "Unknown",
+          "licence": "Public domain",
+          "licence_url": null,
+          "source": "https://commons.wikimedia.org/wiki/File:Tel_Aviv_Magen-david-Sq_panorama.jpg"
+        }
+      },
+      "picture_size": 768
+    },
+    "מגן, קלמן": {
+      "input_hash": "fdce61f0afb17276528a443b3d1a45c2257a82f9505969ccdaa2b027d3b4a75b",
+      "wikidata": "Q7053771",
+      "picture": {
+        "url": "https://pub-5e092e9cf4bc41f39b4debb908ef6ee7.r2.dev/app/pictures/a9761fc96256204c8a4978bf723c64f3ed0b2e5383c194b0e4e19f2343e09398.webp",
+        "sha256": "a9761fc96256204c8a4978bf723c64f3ed0b2e5383c194b0e4e19f2343e09398",
+        "credit": {
+          "author": "מוריס / IDF Spokesperson's Unit photographer",
+          "licence": "CC BY-SA 3.0",
+          "licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
+          "source": "https://commons.wikimedia.org/wiki/File:Kalman_Magen_(5198-8320-%D7%911)_(cropped).jpg"
         }
       },
       "picture_size": 768
@@ -11237,6 +12218,21 @@
       },
       "picture_size": 768
     },
+    "מונש, ג'ון, סֶר": {
+      "input_hash": "002ceb5f7acb0390d2e0d20221f2f6f62d42e76b7919d8e549dc721ee6416ba9",
+      "wikidata": "Q2731333",
+      "picture": {
+        "url": "https://pub-5e092e9cf4bc41f39b4debb908ef6ee7.r2.dev/app/pictures/9c3a4fb54c41d36db236a126224b91d10a8f0f3916cfa4ddf8e1abdadde6bfaa.webp",
+        "sha256": "9c3a4fb54c41d36db236a126224b91d10a8f0f3916cfa4ddf8e1abdadde6bfaa",
+        "credit": {
+          "author": "Unknown author",
+          "licence": "Public domain",
+          "licence_url": null,
+          "source": "https://commons.wikimedia.org/wiki/File:6230649_Monash_group_portrait_Captains_cropped.jpg"
+        }
+      },
+      "picture_size": 768
+    },
     "מוסינזון, יגאל": {
       "input_hash": "7728196d75527d103c9626cd1a6a2b2e41d29748efc5349e91d0d55de1505a9b",
       "wikidata": "Q8053570",
@@ -11324,6 +12320,21 @@
       },
       "picture_size": 768
     },
+    "מוריץ דניאל": {
+      "input_hash": "e6153085b338d34f75cb8ed62c92b71494ab1b9f3bded248f7af0e6c72051090",
+      "wikidata": "Q215073",
+      "picture": {
+        "url": "https://pub-5e092e9cf4bc41f39b4debb908ef6ee7.r2.dev/app/pictures/e7c431603f3faadb0968bf67f94944616e9cab3d637e62be2d0231bdd3738fe9.webp",
+        "sha256": "e7c431603f3faadb0968bf67f94944616e9cab3d637e62be2d0231bdd3738fe9",
+        "credit": {
+          "author": "Moritz Daniel Oppenheim",
+          "licence": "Public domain",
+          "licence_url": null,
+          "source": "https://commons.wikimedia.org/wiki/File:Moritz_Daniel_Oppenheim_-_Self-Portrait_-_Google_Art_Project.jpg"
+        }
+      },
+      "picture_size": 768
+    },
     "מורשת": {
       "input_hash": "9e7669649c5eda16614742a7fd659a53ee4d54561aeab58f1d37596619d683a9",
       "wikidata": "Q2434238",
@@ -11399,6 +12410,21 @@
       },
       "picture_size": 768
     },
+    "מזל גדי": {
+      "input_hash": "018775d79d65c785459552d937b3a13f8218aa7f5fde035e840eef3c7f477e4d",
+      "wikidata": "Q164272",
+      "picture": {
+        "url": "https://pub-5e092e9cf4bc41f39b4debb908ef6ee7.r2.dev/app/pictures/9053045f3c1e3c35d0b7a0aaab2e3150ec39d62b3c610474a8fcfc2c711a5adf.webp",
+        "sha256": "9053045f3c1e3c35d0b7a0aaab2e3150ec39d62b3c610474a8fcfc2c711a5adf",
+        "credit": {
+          "author": "Банк России",
+          "licence": "Public domain",
+          "licence_url": null,
+          "source": "https://commons.wikimedia.org/wiki/File:RR5110-0045R_%D0%9A%D0%BE%D0%B7%D0%B5%D1%80%D0%BE%D0%B3.gif"
+        }
+      },
+      "picture_size": 768
+    },
     "מזל דגים": {
       "input_hash": "9a666493a219560244ed00b218a80310424b06df7cc2f39ff94315c5de77b9b9",
       "wikidata": "Q1254190",
@@ -11459,6 +12485,36 @@
       },
       "picture_size": 768
     },
+    "מזל סרטן": {
+      "input_hash": "35aefaef43687f9efcfbc7597e6507d12dc2b726c1ad1112131c981dc54e27d8",
+      "wikidata": "Q161701",
+      "picture": {
+        "url": "https://pub-5e092e9cf4bc41f39b4debb908ef6ee7.r2.dev/app/pictures/1bc2a7f6ef079d445817f0d63861a43b28518b6446c143b86537a92c19f4de81.webp",
+        "sha256": "1bc2a7f6ef079d445817f0d63861a43b28518b6446c143b86537a92c19f4de81",
+        "credit": {
+          "author": "Банк России",
+          "licence": "Public domain",
+          "licence_url": null,
+          "source": "https://commons.wikimedia.org/wiki/File:RR5110-0052R.gif"
+        }
+      },
+      "picture_size": 768
+    },
+    "מזל עקרב": {
+      "input_hash": "6f6d3f71ec3959c2aab31252d297bf39dfb377cf7bc40ca094253e5aa1246268",
+      "wikidata": "Q134398",
+      "picture": {
+        "url": "https://pub-5e092e9cf4bc41f39b4debb908ef6ee7.r2.dev/app/pictures/2c15d98cfc2e2db81e187ece6720f9df21fbb30d25e6fbbc915da63ba8fe6c59.webp",
+        "sha256": "2c15d98cfc2e2db81e187ece6720f9df21fbb30d25e6fbbc915da63ba8fe6c59",
+        "credit": {
+          "author": "Банк России",
+          "licence": "Public domain",
+          "licence_url": null,
+          "source": "https://commons.wikimedia.org/wiki/File:RR5110-0043R_%D0%A1%D0%BA%D0%BE%D1%80%D0%BF%D0%B8%D0%BE%D0%BD.gif"
+        }
+      },
+      "picture_size": 768
+    },
     "מזל קשת": {
       "input_hash": "2c735cfe369d89841d8a057a86b85cb0dfbef41da51c4370fff2639b9ee686f2",
       "wikidata": "Q2194186",
@@ -11512,6 +12568,12 @@
     "מח\"ל": {
       "input_hash": "c9f30bb91e5c6e114104bb11b6d11e8554ad3e1836190d211c97a92c1309a2ce",
       "wikidata": "Q1075662",
+      "picture": null,
+      "picture_size": 768
+    },
+    "מחנה יוסף": {
+      "input_hash": "c36ebd4a9143e9e7b886f128df3a56448eead31ca3feffa340e12719b20e414f",
+      "wikidata": null,
       "picture": null,
       "picture_size": 768
     },
@@ -11606,6 +12668,51 @@
       "input_hash": "591dcc2c471f5b6f6785f844962bb9439bf888bcc4c8ae128de7a5acaae071b7",
       "wikidata": null,
       "picture": null
+    },
+    "מיכ\"ל": {
+      "input_hash": "823070149381fcc1d4464e40cb456ef48d06463803330f0298e164ad1e5bffaf",
+      "wikidata": "Q973591",
+      "picture": {
+        "url": "https://pub-5e092e9cf4bc41f39b4debb908ef6ee7.r2.dev/app/pictures/4af05c72347b2ea3ff696bee7d0d39f502a9ef117c139296ec7247ba7d579c64.webp",
+        "sha256": "4af05c72347b2ea3ff696bee7d0d39f502a9ef117c139296ec7247ba7d579c64",
+        "credit": {
+          "author": "Unknown author",
+          "licence": "Public domain",
+          "licence_url": null,
+          "source": "https://commons.wikimedia.org/wiki/File:Micha_Josef_Lebensohn.jpg"
+        }
+      },
+      "picture_size": 768
+    },
+    "מיכֶּלאנג'לו בואונרוטי": {
+      "input_hash": "ebf1293cbc570dae5426800b4f4814a9f2c4754aebea548afe027fb27ce7bbe3",
+      "wikidata": "Q5592",
+      "picture": {
+        "url": "https://pub-5e092e9cf4bc41f39b4debb908ef6ee7.r2.dev/app/pictures/eddecac3e18e74e357329834262acdcced0eaa336107504de0213790ba56883e.webp",
+        "sha256": "eddecac3e18e74e357329834262acdcced0eaa336107504de0213790ba56883e",
+        "credit": {
+          "author": "Attributed to Daniele da Volterra",
+          "licence": "Public domain",
+          "licence_url": null,
+          "source": "https://commons.wikimedia.org/wiki/File:Michelangelo_Daniele_da_Volterra_(dettaglio).jpg"
+        }
+      },
+      "picture_size": 768
+    },
+    "מילאנו": {
+      "input_hash": "2b4ed0db188015c567558ebcca08334bb9786456c20c1c2c86cc2c0e6a42cfe5",
+      "wikidata": "Q490",
+      "picture": {
+        "url": "https://pub-5e092e9cf4bc41f39b4debb908ef6ee7.r2.dev/app/pictures/b3c53aa9886c20dfdc8c65423a1398f62421ed6133ac46c449357333daaf63d2.webp",
+        "sha256": "b3c53aa9886c20dfdc8c65423a1398f62421ed6133ac46c449357333daaf63d2",
+        "credit": {
+          "author": "Steffen Schmitz",
+          "licence": "CC BY-SA 4.0",
+          "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+          "source": "https://commons.wikimedia.org/wiki/File:Milano,_Duomo_with_Milan_Cathedral_and_Galleria_Vittorio_Emanuele_II,_2016.jpg"
+        }
+      },
+      "picture_size": 768
     },
     "מילוא, יוסף": {
       "input_hash": "6a3f72fc2d2100de0ef822322382f7578f8e4ad34d1ab9ea11f123e4a88296de",
@@ -11712,10 +12819,31 @@
       },
       "picture_size": 768
     },
+    "מִכְלַל יופי": {
+      "input_hash": "94a60fa83618b8b2dc0ffde038d28cce9855f938b12c64cec0e092718474e534",
+      "wikidata": null,
+      "picture": null,
+      "picture_size": 768
+    },
     "מלאכי הנביא": {
       "input_hash": "7f9c0d356ef4c67d44ff35a7980c11095ccf159faa666b0488a83f2c7624b728",
       "wikidata": null,
       "picture": null
+    },
+    "מלבי\"ם": {
+      "input_hash": "429ca9e48106eafd141f5a94149f9fa5c52411f4a022e5a53ae5d2d2a9858be9",
+      "wikidata": "Q1391091",
+      "picture": {
+        "url": "https://pub-5e092e9cf4bc41f39b4debb908ef6ee7.r2.dev/app/pictures/6c85cbab30fdf39c56ad2b3ad254cd1a0e72ebaa88d1d593feda534334bd3dc2.webp",
+        "sha256": "6c85cbab30fdf39c56ad2b3ad254cd1a0e72ebaa88d1d593feda534334bd3dc2",
+        "credit": {
+          "author": "Unknown author",
+          "licence": "Public domain",
+          "licence_url": null,
+          "source": "https://commons.wikimedia.org/wiki/File:Malbim_1.jpg"
+        }
+      },
+      "picture_size": 768
     },
     "מל\"ן, משה לוי נחום": {
       "input_hash": "2861834fa53f1a8d1cc013cd40e96c38c4498d2ff3686fbc01c7d7169bb8c9d4",
@@ -11785,6 +12913,21 @@
           "licence": "Public domain",
           "licence_url": null,
           "source": "https://commons.wikimedia.org/wiki/File:Mendele_Mos_big.jpg"
+        }
+      },
+      "picture_size": 768
+    },
+    "מנדלסון, משה": {
+      "input_hash": "bde2c55b7ce8b613e8557c644cb1ab9cd9d9d528977ae5ef8735a03ea757c882",
+      "wikidata": "Q76997",
+      "picture": {
+        "url": "https://pub-5e092e9cf4bc41f39b4debb908ef6ee7.r2.dev/app/pictures/d977f769a3a7a7f0ad16010a8ea4bd906d42d10ff636a0a7806bb6d001317c2e.webp",
+        "sha256": "d977f769a3a7a7f0ad16010a8ea4bd906d42d10ff636a0a7806bb6d001317c2e",
+        "credit": {
+          "author": "After Anton Graff",
+          "licence": "Public domain",
+          "licence_url": null,
+          "source": "https://commons.wikimedia.org/wiki/File:Moses_Mendelson_P7160073.JPG"
         }
       },
       "picture_size": 768
@@ -12101,6 +13244,21 @@
       },
       "picture_size": 768
     },
+    "מצובה": {
+      "input_hash": "3da876438b53bd19cfe148b79281cc97ee1402cb4548631447e3723df16263b1",
+      "wikidata": "Q2888757",
+      "picture": {
+        "url": "https://pub-5e092e9cf4bc41f39b4debb908ef6ee7.r2.dev/app/pictures/9bf40405c0dc5c2a984fb7e3a38369f6a7b00595208709edc0c7ed469085cd37.webp",
+        "sha256": "9bf40405c0dc5c2a984fb7e3a38369f6a7b00595208709edc0c7ed469085cd37",
+        "credit": {
+          "author": "Pacman",
+          "licence": "Public domain",
+          "licence_url": null,
+          "source": "https://commons.wikimedia.org/wiki/File:Mezuba.JPG"
+        }
+      },
+      "picture_size": 768
+    },
     "מצודת בֵּיתָר": {
       "input_hash": "d99a49e54907e1f4ff1f9328407299a641e2ad919ca416235ac83575c6981abf",
       "wikidata": null,
@@ -12233,6 +13391,27 @@
       "picture": null,
       "picture_size": 768
     },
+    "מרטון, ארנו יחזקאל": {
+      "input_hash": "e1fc64ade394e0b98d6a0d72a6d2edf6bd60dccfb4343f31b19288c18f83910e",
+      "wikidata": "Q1166103",
+      "picture": null,
+      "picture_size": 768
+    },
+    "מרידור, יעקב": {
+      "input_hash": "ed60cfdb61aa5ae7c3910c5d974b22b32c3e8f94cb5bb3dbe4ff9c89d3806e5b",
+      "wikidata": "Q2613811",
+      "picture": {
+        "url": "https://pub-5e092e9cf4bc41f39b4debb908ef6ee7.r2.dev/app/pictures/e5c009492390795b2cafbcdfd7707fa133e8ae27e486b5475759e74b862cd9ff.webp",
+        "sha256": "e5c009492390795b2cafbcdfd7707fa133e8ae27e486b5475759e74b862cd9ff",
+        "credit": {
+          "author": "Fritz Cohen",
+          "licence": "Public domain",
+          "licence_url": null,
+          "source": "https://commons.wikimedia.org/wiki/File:Meridor_yaakov.jpeg"
+        }
+      },
+      "picture_size": 768
+    },
     "מרים החשמונאית": {
       "input_hash": "79985f825b160848e0723e6b56b6323b4e222530effb7054e2b4e1ca77363859",
       "wikidata": "Q266601",
@@ -12299,6 +13478,21 @@
           "licence": "CC BY 3.0",
           "licence_url": "https://creativecommons.org/licenses/by/3.0",
           "source": "https://commons.wikimedia.org/wiki/File:Alexander_Marmorek.jpg"
+        }
+      },
+      "picture_size": 768
+    },
+    "מרק, אברהם יעקב, ד\"ר": {
+      "input_hash": "da99cc68b3e2a08cbc95ae488c27448156033a12253774f94eeb7a47c48a7f44",
+      "wikidata": "Q330118",
+      "picture": {
+        "url": "https://pub-5e092e9cf4bc41f39b4debb908ef6ee7.r2.dev/app/pictures/6abe8a3eef047c7f35ecf72f76d192ae8adbc1d711e8fdf1754a080d46c23017.webp",
+        "sha256": "6abe8a3eef047c7f35ecf72f76d192ae8adbc1d711e8fdf1754a080d46c23017",
+        "credit": {
+          "author": "Original uploader was Cezarika1 at ro.wikipedia",
+          "licence": "Public domain",
+          "licence_url": null,
+          "source": "https://commons.wikimedia.org/wiki/File:Abraham_Jakob_Mark.jpg"
         }
       },
       "picture_size": 768
@@ -12461,6 +13655,12 @@
       },
       "picture_size": 768
     },
+    "נהרדעא": {
+      "input_hash": "dbab69a38a455a9b11689c690432cd087c800364ca5b7e88699c44ad23ffd9cf",
+      "wikidata": "Q337751",
+      "picture": null,
+      "picture_size": 768
+    },
     "נהריים": {
       "input_hash": "4080e19782015127a7a1d4294a79b7613837dbc9de61990814ca57cf7c4f8a0c",
       "wikidata": "Q2890328",
@@ -12501,6 +13701,21 @@
       "input_hash": "89dd056669066ff69fb9ebf186d3c2f5196e650c39d99c7e68e6ec3c1a715b38",
       "wikidata": "Q6966107",
       "picture": null,
+      "picture_size": 768
+    },
+    "נועם": {
+      "input_hash": "ded64ab111ba852ac877c764f6135c56db27d4eb96409ad3081b8968f15fcda2",
+      "wikidata": "Q2919797",
+      "picture": {
+        "url": "https://pub-5e092e9cf4bc41f39b4debb908ef6ee7.r2.dev/app/pictures/888c2c5bbdfa0646310d08c09e94d19e663526ebbf56bbe29b2a1104b305d819.webp",
+        "sha256": "888c2c5bbdfa0646310d08c09e94d19e663526ebbf56bbe29b2a1104b305d819",
+        "credit": {
+          "author": "אסף.צ",
+          "licence": "CC BY 2.5",
+          "licence_url": "https://creativecommons.org/licenses/by/2.5",
+          "source": "https://commons.wikimedia.org/wiki/File:Noam,_Israel.JPG"
+        }
+      },
       "picture_size": 768
     },
     "נורדאו, מקס, ד\"ר": {
@@ -12568,6 +13783,21 @@
       "input_hash": "1532056217480d8dea0917d62b5925a0abf9efc773ccd96740dafc80ea599788",
       "wikidata": null,
       "picture": null,
+      "picture_size": 768
+    },
+    "נחל איילון": {
+      "input_hash": "238bb3ac35e02e5506f05e707000a8294ad9c3dbc129a9825e793407fb39d223",
+      "wikidata": "Q412019",
+      "picture": {
+        "url": "https://pub-5e092e9cf4bc41f39b4debb908ef6ee7.r2.dev/app/pictures/e60ebd538b274577f3799699c502f71fe66e11393784c45d8ecfe082b236af3e.webp",
+        "sha256": "e60ebd538b274577f3799699c502f71fe66e11393784c45d8ecfe082b236af3e",
+        "credit": {
+          "author": "Beivushtang at English Wikipedia",
+          "licence": "CC BY-SA 3.0",
+          "licence_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+          "source": "https://commons.wikimedia.org/wiki/File:Azrli_29.JPG"
+        }
+      },
       "picture_size": 768
     },
     "נחל הבשור": {
@@ -12657,6 +13887,27 @@
       },
       "picture_size": 768
     },
+    "נחמה": {
+      "input_hash": "5917be31552466f62429355039df08ac179adc5c0bcaccb36880c791d97d8baa",
+      "wikidata": null,
+      "picture": null,
+      "picture_size": 768
+    },
+    "נחמיה": {
+      "input_hash": "737d71589b2b8f163591efca9f00a7147e7484cc49c66cd983453fc181b0cf55",
+      "wikidata": "Q1025598",
+      "picture": {
+        "url": "https://pub-5e092e9cf4bc41f39b4debb908ef6ee7.r2.dev/app/pictures/94db4e49fa52b020d3da79e8f99f7bc76207173face9bb89d3d28fffd058799f.webp",
+        "sha256": "94db4e49fa52b020d3da79e8f99f7bc76207173face9bb89d3d28fffd058799f",
+        "credit": {
+          "author": "Russian Icon Painter",
+          "licence": "Public domain",
+          "licence_url": null,
+          "source": "https://commons.wikimedia.org/wiki/File:Prophet_nehemiah.jpg"
+        }
+      },
+      "picture_size": 768
+    },
     "נחמן מברסלב": {
       "input_hash": "2ccd70c23678a6c14caf6d572cfa1a75beaef7b44e95b30887435b80e0839005",
       "wikidata": "Q467182",
@@ -12670,6 +13921,27 @@
           "source": "https://commons.wikimedia.org/wiki/File:Nahmantomb.JPG"
         }
       },
+      "picture_size": 768
+    },
+    "נחמני": {
+      "input_hash": "6ef93702bdd9e299165bd750204f584d714cff1a13a23606f8f3b7c7c5669523",
+      "wikidata": "Q355455",
+      "picture": {
+        "url": "https://pub-5e092e9cf4bc41f39b4debb908ef6ee7.r2.dev/app/pictures/c2d00fe20dc89f04de35bf09e5a25f31b12be9fa617024997ebf5902aa717725.webp",
+        "sha256": "c2d00fe20dc89f04de35bf09e5a25f31b12be9fa617024997ebf5902aa717725",
+        "credit": {
+          "author": "Chesdovi",
+          "licence": "CC BY-SA 3.0",
+          "licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
+          "source": "https://commons.wikimedia.org/wiki/File:Nahmanides_painting.jpg"
+        }
+      },
+      "picture_size": 768
+    },
+    "נחשון": {
+      "input_hash": "7a72fce5fce8d2a7567bc371b3546e98901e11febd028f147a14b6cac2d6243a",
+      "wikidata": null,
+      "picture": null,
       "picture_size": 768
     },
     "נ\"ט": {
@@ -12820,6 +14092,21 @@
       },
       "picture_size": 768
     },
+    "נמל תל־אביב": {
+      "input_hash": "8a99f53f13ac78329fb6aa24643477af724de9952620680db17eba4408246aae",
+      "wikidata": "Q2889387",
+      "picture": {
+        "url": "https://pub-5e092e9cf4bc41f39b4debb908ef6ee7.r2.dev/app/pictures/e1a9a9a5f55737d69f7f2915efa8ba1602a2652aebc11f34157de6a65c426aae.webp",
+        "sha256": "e1a9a9a5f55737d69f7f2915efa8ba1602a2652aebc11f34157de6a65c426aae",
+        "credit": {
+          "author": "אילן ארד",
+          "licence": "CC BY-SA 3.0",
+          "licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
+          "source": "https://commons.wikimedia.org/wiki/File:Tel_Aviv_Port_Lowshot.jpg"
+        }
+      },
+      "picture_size": 768
+    },
     "נ\"ס": {
       "input_hash": "e6df09bf3e81863cdacd7de32b781bf40da87bfd2fabec9acacd7a8b5abd29b2",
       "wikidata": null,
@@ -12901,6 +14188,36 @@
       "picture": null,
       "picture_size": 768
     },
+    "נרקיס, עוזי": {
+      "input_hash": "35d628afb079f5bbd60176a1a5bb723d1123a282b7096b3f26969c03b1300c4c",
+      "wikidata": "Q448886",
+      "picture": {
+        "url": "https://pub-5e092e9cf4bc41f39b4debb908ef6ee7.r2.dev/app/pictures/91c544b5806e88ee4e06bd5e7ce709a056bc760698b3654fe20795ad5284f76e.webp",
+        "sha256": "91c544b5806e88ee4e06bd5e7ce709a056bc760698b3654fe20795ad5284f76e",
+        "credit": {
+          "author": "State of Israel-National Photo Collection",
+          "licence": "Public domain",
+          "licence_url": null,
+          "source": "https://commons.wikimedia.org/wiki/File:Uzi_Narkis_1959.jpg"
+        }
+      },
+      "picture_size": 768
+    },
+    "נשרי, צבי אריה": {
+      "input_hash": "b37355eb71a717c22b87a2aa5ba948786af213a316190f1debe150a6848015be",
+      "wikidata": "Q8075543",
+      "picture": {
+        "url": "https://pub-5e092e9cf4bc41f39b4debb908ef6ee7.r2.dev/app/pictures/2cd89b5db52e7da96f878b21a27c23645e731e33ebaf13e01afe681e001e4494.webp",
+        "sha256": "2cd89b5db52e7da96f878b21a27c23645e731e33ebaf13e01afe681e001e4494",
+        "credit": {
+          "author": "ביתמונה",
+          "licence": "Public domain",
+          "licence_url": null,
+          "source": "https://commons.wikimedia.org/wiki/File:%D7%AA%D7%9E%D7%95%D7%A0%D7%AA%D7%95_%D7%A9%D7%9C_%D7%A6%D7%91%D7%99_%D7%90%D7%95%D7%A8%D7%9C%D7%95%D7%91_(%D7%A0%D7%A9%D7%A8%D7%99)_%D7%A2%D7%9D_%D7%94%D7%A7%D7%93%D7%A9%D7%94_%D7%9C%D7%99%D7%93%D7%99%D7%93%D7%95_%D7%90%D7%91%D7%A8%D7%94%D7%9D_%D7%90%D7%9C%D7%93%D7%9E%D7%A2_%D7%99%D7%A4%D7%95_%D7%AA%D7%A8%D7%A2%D7%91_1912_btm10126.jpeg"
+        }
+      },
+      "picture_size": 768
+    },
     "נתיבות": {
       "input_hash": "403661c5965de79e73609fe44f9246f1e828c66b8b154bb4e9ba0fcd0a1e062d",
       "wikidata": "Q167649",
@@ -12957,6 +14274,36 @@
       "input_hash": "d7dcfe83df83c58787bd8c6a182a9e3158759f97702f3620bcaa35573e5319e2",
       "wikidata": null,
       "picture": null
+    },
+    "סביון": {
+      "input_hash": "3f1ae3cd42428e4722a95e8b776d2645374c3194b730715afad52bbfaa30ebad",
+      "wikidata": "Q209596",
+      "picture": {
+        "url": "https://pub-5e092e9cf4bc41f39b4debb908ef6ee7.r2.dev/app/pictures/96fa0ab5eea3313f51acf62208d890bf30f04dd49b58e1d8b69ea03c7ba29166.webp",
+        "sha256": "96fa0ab5eea3313f51acf62208d890bf30f04dd49b58e1d8b69ea03c7ba29166",
+        "credit": {
+          "author": "Kurt Stueber",
+          "licence": "Public domain",
+          "licence_url": null,
+          "source": "https://commons.wikimedia.org/wiki/File:Illustration_Senecio_vulgaris0.jpg"
+        }
+      },
+      "picture_size": 768
+    },
+    "סגולה": {
+      "input_hash": "61e988bcdee80d4c9a84b1c94770bdc8aeeda0a911fe3941c4a709b4488a858c",
+      "wikidata": "Q2778083",
+      "picture": {
+        "url": "https://pub-5e092e9cf4bc41f39b4debb908ef6ee7.r2.dev/app/pictures/24dccadac0991a529e996737ef3ba4abfcb8c812d858db2831018bcecb5d6ddd.webp",
+        "sha256": "24dccadac0991a529e996737ef3ba4abfcb8c812d858db2831018bcecb5d6ddd",
+        "credit": {
+          "author": "Amos Meron",
+          "licence": "CC BY-SA 3.0",
+          "licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
+          "source": "https://commons.wikimedia.org/wiki/File:Sgula_Aerial_View.jpg"
+        }
+      },
+      "picture_size": 768
     },
     "סגל, שמוליק": {
       "input_hash": "b63e60642ac40c49088038482b033ddcc5173ca0126bb079e4e340ee4095609c",
@@ -13114,6 +14461,21 @@
       "picture": null,
       "picture_size": 768
     },
+    "סטימצקי, אביגדור": {
+      "input_hash": "6d229daa42e537d744e8170585b1ab8216e639017d1026872ffa3a091c7008af",
+      "wikidata": "Q2907434",
+      "picture": {
+        "url": "https://pub-5e092e9cf4bc41f39b4debb908ef6ee7.r2.dev/app/pictures/2cc0f7da44b38e65abaede9d763b8e3a84b036fe309b4cac12f849162904b086.webp",
+        "sha256": "2cc0f7da44b38e65abaede9d763b8e3a84b036fe309b4cac12f849162904b086",
+        "credit": {
+          "author": "Talmoryair ( talk )",
+          "licence": "Public domain",
+          "licence_url": null,
+          "source": "https://commons.wikimedia.org/wiki/File:Avigdor_Stematsky_001.jpg"
+        }
+      },
+      "picture_size": 768
+    },
     "סטרומה": {
       "input_hash": "855d87fa40375db20bc899336802a0d83fae97b57cad175f82572b91439296e5",
       "wikidata": "Q690414",
@@ -13167,6 +14529,12 @@
           "source": "https://commons.wikimedia.org/wiki/File:Nachman_Syrkin.jpg"
         }
       },
+      "picture_size": 768
+    },
+    "סלואדור, יוסף, ד\"ר": {
+      "input_hash": "8308fb4b18f83a7b42b1cc6f1c5da93e160717c6c158730a4b0114408804bbd0",
+      "wikidata": "Q1707946",
+      "picture": null,
       "picture_size": 768
     },
     "סלומון, יואל משה": {
@@ -13365,6 +14733,21 @@
           "licence": "Public domain",
           "licence_url": null,
           "source": "https://commons.wikimedia.org/wiki/File:Eliyahu_Sapir.jpg"
+        }
+      },
+      "picture_size": 768
+    },
+    "סרלין, יוסף": {
+      "input_hash": "31e5e91279f9d414bc76e7b26685bf44dda9da5404983b77a70deea457be98aa",
+      "wikidata": "Q2613074",
+      "picture": {
+        "url": "https://pub-5e092e9cf4bc41f39b4debb908ef6ee7.r2.dev/app/pictures/ceb0afcbe20542843ad7ff8052cce186cd6aa51c2a1fa761c8499613d86b74d2.webp",
+        "sha256": "ceb0afcbe20542843ad7ff8052cce186cd6aa51c2a1fa761c8499613d86b74d2",
+        "credit": {
+          "author": "Théodore Brauner",
+          "licence": "Public domain",
+          "licence_url": null,
+          "source": "https://commons.wikimedia.org/wiki/File:Yosef_Serlin.jpg"
         }
       },
       "picture_size": 768
@@ -13689,6 +15072,12 @@
       },
       "picture_size": 768
     },
+    "עין דור": {
+      "input_hash": "34bef30b621dfc705333a3545db07d7ded3cb32cbca69046be370590203bb6c3",
+      "wikidata": "Q431722",
+      "picture": null,
+      "picture_size": 768
+    },
     "עין הקורא": {
       "input_hash": "6c86c2c5b46dddca19c75d3358025e105fe321ea4bc88dce770af3972a59fd97",
       "wikidata": "Q12409021",
@@ -13758,6 +15147,21 @@
       "input_hash": "fd42199cd201f86742198379248498c7d9e0b1d0762bc674c169b841923b1853",
       "wikidata": "Q128782028",
       "picture": null,
+      "picture_size": 768
+    },
+    "עירית": {
+      "input_hash": "81eeb5542ad001fb16627034f61b51696b7444e9aeb6ab64df1722f04a1ae00b",
+      "wikidata": "Q382873",
+      "picture": {
+        "url": "https://pub-5e092e9cf4bc41f39b4debb908ef6ee7.r2.dev/app/pictures/365db82f76dd9023d54e418ce425849f47870ce454151218a75687c7b4acf640.webp",
+        "sha256": "365db82f76dd9023d54e418ce425849f47870ce454151218a75687c7b4acf640",
+        "credit": {
+          "author": "Unknown",
+          "licence": "CC BY-SA 3.0",
+          "licence_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+          "source": "https://commons.wikimedia.org/wiki/File:Asphodelus_albus0.jpg"
+        }
+      },
       "picture_size": 768
     },
     "עכו": {
@@ -13866,6 +15270,21 @@
       },
       "picture_size": 768
     },
+    "עמיעד": {
+      "input_hash": "94ca407f3b192b946b854cf4e40548f5da4d898bf05f2b91da136248c2f743bb",
+      "wikidata": "Q2910412",
+      "picture": {
+        "url": "https://pub-5e092e9cf4bc41f39b4debb908ef6ee7.r2.dev/app/pictures/85af36a8366b49e1fc53eae403587cd8c6f1fbd1839dbbcc96507408234f10b1.webp",
+        "sha256": "85af36a8366b49e1fc53eae403587cd8c6f1fbd1839dbbcc96507408234f10b1",
+        "credit": {
+          "author": "user:Rav",
+          "licence": "Public domain",
+          "licence_url": null,
+          "source": "https://commons.wikimedia.org/wiki/File:Ami%27ad.jpg"
+        }
+      },
+      "picture_size": 768
+    },
     "עמיקם": {
       "input_hash": "ccaaab2ce85a12a3ace22113adad7dfb3028bfdc6acf59684e067f5f426ca155",
       "wikidata": "Q2340747",
@@ -13900,6 +15319,12 @@
       "input_hash": "0028d25822f2581b071ddb492cfc9860748dcd60f6a93dabbc02737c9be34c20",
       "wikidata": null,
       "picture": null
+    },
+    "עמישב": {
+      "input_hash": "523bd3ac0bbc27c00b79bd0f84c4a4faf7c98289c569fb2060cc97ea879bbe6f",
+      "wikidata": null,
+      "picture": null,
+      "picture_size": 768
     },
     "עמנואל הרומי": {
       "input_hash": "a1918db5f83ddee96459e261335dc0dde1ed17330ec05784a857542c534c9ba4",
@@ -14029,6 +15454,12 @@
       },
       "picture_size": 768
     },
+    "פאת השולחן": {
+      "input_hash": "1ccb9067c962867f967dd4b23b7302c3fab5b13390e88601ede26b4f1cd8816a",
+      "wikidata": null,
+      "picture": null,
+      "picture_size": 768
+    },
     "פ\"ד": {
       "input_hash": "4e22e38fbea48a7bb4b0496af2c3e3ca43e8d07beb6d31a775e9a1d2cc04c530",
       "wikidata": null,
@@ -14046,6 +15477,21 @@
           "licence": "CC BY-SA 3.0",
           "licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
           "source": "https://commons.wikimedia.org/wiki/File:Pduyim.jpg"
+        }
+      },
+      "picture_size": 768
+    },
+    "פוזננסקי, שמואל אברהם, ד\"ר": {
+      "input_hash": "0b06761480eafb072ea1590703ccaeba60df0e5dd1590ac8fc84e624c25d9a94",
+      "wikidata": "Q2355571",
+      "picture": {
+        "url": "https://pub-5e092e9cf4bc41f39b4debb908ef6ee7.r2.dev/app/pictures/1e520a49b1b6cd0f88c352209a152f15b30eabc9f0601d0bf787133595c29c30.webp",
+        "sha256": "1e520a49b1b6cd0f88c352209a152f15b30eabc9f0601d0bf787133595c29c30",
+        "credit": {
+          "author": "Unknown author",
+          "licence": "Public domain",
+          "licence_url": null,
+          "source": "https://commons.wikimedia.org/wiki/File:Samuel_Abraham_Pozna%C5%84ski_or_Shemuel_Avraham_Poznanski.png"
         }
       },
       "picture_size": 768
@@ -14136,6 +15582,12 @@
       "input_hash": "0da1811b4ae09170c1ba40c3bc2a15f7e01e994cac8593f061e6f02b530d4a43",
       "wikidata": "Q12410542",
       "picture": null
+    },
+    "פטאי, יוסף": {
+      "input_hash": "f4fc494eea26983c884a279b35b5d0ed63a9b8717a141f17d31613d681833121",
+      "wikidata": "Q20435826",
+      "picture": null,
+      "picture_size": 768
     },
     "פטריה": {
       "input_hash": "e0b2231207727b9181bf0f8fe81449d3ed8c34eb8b2f9b265365979788a45f17",
@@ -14309,6 +15761,21 @@
       },
       "picture_size": 768
     },
+    "פינקל, שמעון": {
+      "input_hash": "c7793608404d05a094b78249ddcd0c042538895c5a45199088e07f534b1216ea",
+      "wikidata": "Q12411871",
+      "picture": {
+        "url": "https://pub-5e092e9cf4bc41f39b4debb908ef6ee7.r2.dev/app/pictures/e2189da778472f4eef8ee3d0d889840cbbcf4f67ce183dc5ad997d76d91c7f0b.webp",
+        "sha256": "e2189da778472f4eef8ee3d0d889840cbbcf4f67ce183dc5ad997d76d91c7f0b",
+        "credit": {
+          "author": "David Eldan",
+          "licence": "Public domain",
+          "licence_url": null,
+          "source": "https://commons.wikimedia.org/wiki/File:Caesar_and_Cleopatra_Habima_1953.jpg"
+        }
+      },
+      "picture_size": 768
+    },
     "פיקוס": {
       "input_hash": "41e256dcfb1fd900b591c932d3fb151cde470e204afa2b2a47a15dacc7525615",
       "wikidata": "Q59798",
@@ -14355,6 +15822,18 @@
       "wikidata": null,
       "picture": null
     },
+    "ְּפלּו ֶמר, הרברט צ'רלס": {
+      "input_hash": "f04327e9600bcd9f9e5bc4dee9bcf3029a5705e123bb5a9ffc2532b1888c0050",
+      "wikidata": null,
+      "picture": null,
+      "picture_size": 768
+    },
+    "פלונית": {
+      "input_hash": "036a8e6d358d07e7b16f17a62375e1e5cd6ffb29b42c0126cd1c577566ee6ea3",
+      "wikidata": null,
+      "picture": null,
+      "picture_size": 768
+    },
     "פלורנטין, דוד": {
       "input_hash": "378c15bceff716855cd30aad0b46d1be8a69616ca92506a20d548ad927fa9d8f",
       "wikidata": "Q12405732",
@@ -14380,6 +15859,12 @@
       "input_hash": "08fe39d9adbbb6c91d8b1e1ac2824a56840def42f1e5e2f55591c81cc2875db1",
       "wikidata": null,
       "picture": null
+    },
+    "ַפַלLיTה, שם טוב": {
+      "input_hash": "c7bfcd942d29dcbed099f5400a3a81128867215df95b5095283d246a77bc4763",
+      "wikidata": "Q1383938",
+      "picture": null,
+      "picture_size": 768
     },
     "פן, אלכסנדר": {
       "input_hash": "24bdc0037b53680293db0723ca67f8e714de8cb60532f65d7b6b331f6aa57c63",
@@ -14507,6 +15992,21 @@
       },
       "picture_size": 768
     },
+    "פעמונית": {
+      "input_hash": "b7f54f5f88dd06294551ffed53c22f0574eeea94f797552f0da04d80617173db",
+      "wikidata": "Q157069",
+      "picture": {
+        "url": "https://pub-5e092e9cf4bc41f39b4debb908ef6ee7.r2.dev/app/pictures/90260c1bfec9cce5232486ed92967818358265c671bdc2da07847c7633c23ea9.webp",
+        "sha256": "90260c1bfec9cce5232486ed92967818358265c671bdc2da07847c7633c23ea9",
+        "credit": {
+          "author": "Wilson44691",
+          "licence": "CC0",
+          "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+          "source": "https://commons.wikimedia.org/wiki/File:Campanula_persicifolia_Tehumardi_Saaremaa.jpg"
+        }
+      },
+      "picture_size": 768
+    },
     "פקיעין": {
       "input_hash": "a308fa08ca34ec05029a0835b1b82694745b50dc6dfe9aba44e2292985a8b113",
       "wikidata": "Q2915001",
@@ -14533,6 +16033,21 @@
           "licence": "CC BY-SA 4.0",
           "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
           "source": "https://commons.wikimedia.org/wiki/File:Pet%C5%99%C3%ADn_Tower_View_IMG_3020.JPG"
+        }
+      },
+      "picture_size": 768
+    },
+    "פראנצויז, קרל אמיל": {
+      "input_hash": "ce5ed447f604f6fa5b95f216fb51417d7e34d87ce542931e25ff7eb0b37071cb",
+      "wikidata": "Q78846",
+      "picture": {
+        "url": "https://pub-5e092e9cf4bc41f39b4debb908ef6ee7.r2.dev/app/pictures/2260f3ae41e6b04095b4ebaa4064e58dd998b6d0e9c95b026df1a9a07402b7dc.webp",
+        "sha256": "2260f3ae41e6b04095b4ebaa4064e58dd998b6d0e9c95b026df1a9a07402b7dc",
+        "credit": {
+          "author": "photographer: Unknown Unknown",
+          "licence": "Public domain",
+          "licence_url": null,
+          "source": "https://commons.wikimedia.org/wiki/File:Karl_Emil_Franzos_Photographie_1891_(K%C3%B6nnecke_1895).png"
         }
       },
       "picture_size": 768
@@ -14582,6 +16097,21 @@
       },
       "picture_size": 768
     },
+    "פרופס, אהרן צבי": {
+      "input_hash": "e8b7e3c68d0363c9cccbe1a303cd1a53ad7af17785be39d7b8211be0b8cbc71b",
+      "wikidata": "Q4380882",
+      "picture": {
+        "url": "https://pub-5e092e9cf4bc41f39b4debb908ef6ee7.r2.dev/app/pictures/e4e43f8faa350b07db06f85b327b5125b2e5488f78d710856c958eac9ce996a1.webp",
+        "sha256": "e4e43f8faa350b07db06f85b327b5125b2e5488f78d710856c958eac9ce996a1",
+        "credit": {
+          "author": "אנשי תנועת הנוער בית\"ר ורשה 1939",
+          "licence": "Public domain",
+          "licence_url": null,
+          "source": "https://commons.wikimedia.org/wiki/File:Aaron_Zvi_Propes_1939_(cropped).jpg"
+        }
+      },
+      "picture_size": 768
+    },
     "פרזון": {
       "input_hash": "4c435c4bd87dd03b0447ac4f3b3f8e33cb5c2e29825810459440e05dd0bdafbf",
       "wikidata": "Q2777708",
@@ -14627,6 +16157,21 @@
       "input_hash": "f3d5e890ff94a758921d479150b9bffa46e5ca78fec603b1f23be950d20fb5b7",
       "wikidata": null,
       "picture": null,
+      "picture_size": 768
+    },
+    "פרידלנד, צבי": {
+      "input_hash": "6b13667f1657f2e0c1b0c1b14c5e22dbcb8e4dc121fccf11b6ccf6ae7a4cdf28",
+      "wikidata": "Q4492724",
+      "picture": {
+        "url": "https://pub-5e092e9cf4bc41f39b4debb908ef6ee7.r2.dev/app/pictures/84dbadc64de057605e1b4482656cfde6ae1b220880b98a6da598d0df19feaa0a.webp",
+        "sha256": "84dbadc64de057605e1b4482656cfde6ae1b220880b98a6da598d0df19feaa0a",
+        "credit": {
+          "author": "Zoltan Kluger",
+          "licence": "CC BY-SA 3.0",
+          "licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
+          "source": "https://commons.wikimedia.org/wiki/File:Zvi_Friedland_(cropped).jpg"
+        }
+      },
       "picture_size": 768
     },
     "פרידמן, דוד": {
@@ -14685,6 +16230,21 @@
       "wikidata": null,
       "picture": null
     },
+    "פרלשטיין, יצחק": {
+      "input_hash": "db5a62471deda09a3c8e2c52a5a57d43cd25cc5dca360a8cdd3832e09db0c70f",
+      "wikidata": "Q6669066",
+      "picture": {
+        "url": "https://pub-5e092e9cf4bc41f39b4debb908ef6ee7.r2.dev/app/pictures/23aad840ea8694f04a2cb1b3eea46a0b753f752d48308e09cf0265231177117b.webp",
+        "sha256": "23aad840ea8694f04a2cb1b3eea46a0b753f752d48308e09cf0265231177117b",
+        "credit": {
+          "author": "פוטו גורדון",
+          "licence": "CC0",
+          "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+          "source": "https://commons.wikimedia.org/wiki/File:Yitzhaq_Perlstein,_RIBA_AMTPI_-_ARCHITECT_%26_TOWN_PLANNER_(cropped).jpg"
+        }
+      },
+      "picture_size": 768
+    },
     "פרנקל, יצחק ידידיה": {
       "input_hash": "147992458544ca65f60ac30e1dc6e1dd56e61a35fe78f698e4a4a527ad483ed9",
       "wikidata": "Q12408255",
@@ -14696,6 +16256,21 @@
           "licence": "Public domain",
           "licence_url": null,
           "source": "https://commons.wikimedia.org/wiki/File:RABBI_YEDIDIA_FRENKEL_(cropped).jpg"
+        }
+      },
+      "picture_size": 768
+    },
+    "פרנקפורט": {
+      "input_hash": "f9520724e880085c424816f158b67a4f46061847100f7c83a4216864b05386ef",
+      "wikidata": "Q1794",
+      "picture": {
+        "url": "https://pub-5e092e9cf4bc41f39b4debb908ef6ee7.r2.dev/app/pictures/d48bb9bf552b3dc4bc77bef814e00d0b69f1ac9b00deec61398d348fd08f899f.webp",
+        "sha256": "d48bb9bf552b3dc4bc77bef814e00d0b69f1ac9b00deec61398d348fd08f899f",
+        "credit": {
+          "author": "Jörg Braukmann",
+          "licence": "CC BY-SA 4.0",
+          "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+          "source": "https://commons.wikimedia.org/wiki/File:Blick_vom_Kaiserdom_%C3%BCber_Frankfurt_zur_Skyline.jpg"
         }
       },
       "picture_size": 768
@@ -14806,6 +16381,21 @@
       },
       "picture_size": 768
     },
+    "צונץ, ליפמן יום טוב, ד\"ר": {
+      "input_hash": "12c16e8b5a0bdbabeba441fb6eb20954bcd99cc0dbef56c4b08edb82bc87ebbf",
+      "wikidata": "Q76998",
+      "picture": {
+        "url": "https://pub-5e092e9cf4bc41f39b4debb908ef6ee7.r2.dev/app/pictures/7e83484062faa2c83c507f149929f75a7b2cb92fce1cbe4369a7264466126338.webp",
+        "sha256": "7e83484062faa2c83c507f149929f75a7b2cb92fce1cbe4369a7264466126338",
+        "credit": {
+          "author": "Moritz Daniel Oppenheim",
+          "licence": "Public domain",
+          "licence_url": null,
+          "source": "https://commons.wikimedia.org/wiki/File:Moritz_Daniel_Oppenheim_Portrait_Leopold_Zunz.jpeg"
+        }
+      },
+      "picture_size": 768
+    },
     "צוִפית": {
       "input_hash": "66002c756e6dfa6374e54eae48d2f903777d371a8ba6ab4ee7e89df790ad9386",
       "wikidata": "Q2908691",
@@ -14830,6 +16420,21 @@
       "input_hash": "c4e5fb7551983f0c5b44f42384f89970ea7c4e2bd57df5d55141fbd320b7caab",
       "wikidata": "Q123121015",
       "picture": null,
+      "picture_size": 768
+    },
+    "צידון": {
+      "input_hash": "2bb79211a71c1afe948231158e2b14b7a11a50c5dd0eb2f675ad29e1b85f5df2",
+      "wikidata": "Q163490",
+      "picture": {
+        "url": "https://pub-5e092e9cf4bc41f39b4debb908ef6ee7.r2.dev/app/pictures/238c854686b0f772a40311d3f7635ce0704e52ee6d5463a256c0eb0d45eeef70.webp",
+        "sha256": "238c854686b0f772a40311d3f7635ce0704e52ee6d5463a256c0eb0d45eeef70",
+        "credit": {
+          "author": "Heretiq",
+          "licence": "CC BY-SA 2.5",
+          "licence_url": "https://creativecommons.org/licenses/by-sa/2.5",
+          "source": "https://commons.wikimedia.org/wiki/File:SidonNewCity.jpg"
+        }
+      },
       "picture_size": 768
     },
     "ציהתל\"י": {
@@ -14932,6 +16537,21 @@
       },
       "picture_size": 768
     },
+    "צמחי היהודים": {
+      "input_hash": "33e4b47db1fbb841757b936b6d19f68bf2ecae3c73b4b9637907b68f117dd7c7",
+      "wikidata": "Q434073",
+      "picture": {
+        "url": "https://pub-5e092e9cf4bc41f39b4debb908ef6ee7.r2.dev/app/pictures/3b2bdf15b91e4f9cf4d26ac3c94a663c1e5f54c74263d9e5d8a8e5fe94e09917.webp",
+        "sha256": "3b2bdf15b91e4f9cf4d26ac3c94a663c1e5f54c74263d9e5d8a8e5fe94e09917",
+        "credit": {
+          "author": "Csanády",
+          "licence": "Public domain",
+          "licence_url": null,
+          "source": "https://commons.wikimedia.org/wiki/File:L%C3%B6w_Imm%C3%A1nuel_Szeged.jpg"
+        }
+      },
+      "picture_size": 768
+    },
     "צ'מרינסקי, ברוך": {
       "input_hash": "4e246a6829c93876752206e001a168f3a1d0d331efdc7fa9c60cbfe3b519aec6",
       "wikidata": "Q16131146",
@@ -14993,6 +16613,21 @@
           "licence": "CC BY-SA 3.0",
           "licence_url": "http://creativecommons.org/licenses/by-sa/3.0/",
           "source": "https://commons.wikimedia.org/wiki/File:Safed1.jpg"
+        }
+      },
+      "picture_size": 768
+    },
+    "צקלג": {
+      "input_hash": "bfafc105cd767114ffe1e20081b65e56e8fb6286e33bc092cdefb17ba40c3525",
+      "wikidata": "Q6127412",
+      "picture": {
+        "url": "https://pub-5e092e9cf4bc41f39b4debb908ef6ee7.r2.dev/app/pictures/dfdeb885a3137e32e298fafbebe604fb0fd2f53742fce507a6e7920b87512e87.webp",
+        "sha256": "dfdeb885a3137e32e298fafbebe604fb0fd2f53742fce507a6e7920b87512e87",
+        "credit": {
+          "author": "Cush",
+          "licence": "CC0",
+          "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+          "source": "https://commons.wikimedia.org/wiki/File:Philistines_pentapolis.jpg"
         }
       },
       "picture_size": 768
@@ -15077,6 +16712,12 @@
       "input_hash": "fb08b415004ad5afb6121f35d9229f0d42cf5dd33b4dee04ad242d4c78118cd2",
       "wikidata": "Q12404122",
       "picture": null
+    },
+    "קדמיאל": {
+      "input_hash": "194db3562c40491ec376cebfbec2e2f549803d86f15f6cbbc261ad37f6b7579d",
+      "wikidata": "Q6345611",
+      "picture": null,
+      "picture_size": 768
     },
     "קדרון": {
       "input_hash": "7025a6af42e0a0bc9b5e437ac56976e5e5c56c884276b8b81baa3246d3d0d08d",
@@ -15350,6 +16991,21 @@
       },
       "picture_size": 768
     },
+    "קורדובה": {
+      "input_hash": "789a54f61176a59d21353d53582906c5a749ba49641acc3f45db3186130160b4",
+      "wikidata": "Q5818",
+      "picture": {
+        "url": "https://pub-5e092e9cf4bc41f39b4debb908ef6ee7.r2.dev/app/pictures/868ad021cdc59ce88557341919d2da1ee81b045bb299b3a881cab1b795ccb6c2.webp",
+        "sha256": "868ad021cdc59ce88557341919d2da1ee81b045bb299b3a881cab1b795ccb6c2",
+        "credit": {
+          "author": "Jose María Ligero Loarte",
+          "licence": "CC BY-SA 4.0",
+          "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+          "source": "https://commons.wikimedia.org/wiki/File:Centro_Hist%C3%B3rico,_16.9_--_2023_--_C%C3%B3rdoba,_Espa%C3%B1a.jpg"
+        }
+      },
+      "picture_size": 768
+    },
     "קורדובירו, משה": {
       "input_hash": "4446a8b8d60a6d363ff8c80403ba1a70202c5de2f07806dfe043cd664a154be2",
       "wikidata": "Q733598",
@@ -15422,6 +17078,27 @@
       },
       "picture_size": 768
     },
+    "קיסרי, אורי": {
+      "input_hash": "5f1d0d71d9edde342d91ad654f16dbe06079e5c6fb5df232117289210f93cd60",
+      "wikidata": "Q7037042",
+      "picture": null,
+      "picture_size": 768
+    },
+    "קיסריה": {
+      "input_hash": "f4005676dde87870e02f91436c145eacf6d6e587c17037e0b51905026301d933",
+      "wikidata": "Q319242",
+      "picture": {
+        "url": "https://pub-5e092e9cf4bc41f39b4debb908ef6ee7.r2.dev/app/pictures/5a4a2f0e921eff72e02ba8d392ca812949bb906b261f26cf066092851dd124d4.webp",
+        "sha256": "5a4a2f0e921eff72e02ba8d392ca812949bb906b261f26cf066092851dd124d4",
+        "credit": {
+          "author": "Idomeir",
+          "licence": "CC BY-SA 4.0",
+          "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+          "source": "https://commons.wikimedia.org/wiki/File:%D7%A7%D7%99%D7%A1%D7%A8%D7%99%D7%94_%D7%94%D7%A2%D7%AA%D7%99%D7%A7%D7%94.jpg"
+        }
+      },
+      "picture_size": 768
+    },
     "קיפניס, לוין": {
       "input_hash": "be24336872de60a590a01247326c75502c3ebd182b1ec78e5301f629277d7e4c",
       "wikidata": "Q6535633",
@@ -15457,6 +17134,21 @@
       },
       "picture_size": 768
     },
+    "קלוזנר, יוסף גדליה, ד\"ר": {
+      "input_hash": "db53ee1a39ab1b58ff99ae92008b661806f478a445c7d85361a946294620ec96",
+      "wikidata": "Q964668",
+      "picture": {
+        "url": "https://pub-5e092e9cf4bc41f39b4debb908ef6ee7.r2.dev/app/pictures/add756cfc50ec240b0d09da909a27b885fb09abce1e84a61d56fac8d02bbda01.webp",
+        "sha256": "add756cfc50ec240b0d09da909a27b885fb09abce1e84a61d56fac8d02bbda01",
+        "credit": {
+          "author": "לא ידוע (Transferred by Matanya /Originally uploaded by תמרה )",
+          "licence": "Public domain",
+          "licence_url": null,
+          "source": "https://commons.wikimedia.org/wiki/File:Joseph_Klausner.jpg"
+        }
+      },
+      "picture_size": 768
+    },
     "קלונימוס בן קלונימוס הנשיא": {
       "input_hash": "6871a3eefcce01b5a4841fe1e875f006d91fa0337cd06affa22de9e09e00664c",
       "wikidata": null,
@@ -15472,6 +17164,12 @@
       "wikidata": null,
       "picture": null
     },
+    "קלמן": {
+      "input_hash": "ca852aaae1cba5ebeceaa7b22e3bdef3a73db969233fab24fd0465dc117da449",
+      "wikidata": null,
+      "picture": null,
+      "picture_size": 768
+    },
     "קלמר, משה": {
       "input_hash": "75327b9f04a1cb322348affae925a42fc24c5ce4a262f8a9f864ab8aa38983ba",
       "wikidata": "Q2900595",
@@ -15483,6 +17181,21 @@
           "licence": "Public domain",
           "licence_url": null,
           "source": "https://commons.wikimedia.org/wiki/File:Moshe_Kelmer,_D710-119.jpg"
+        }
+      },
+      "picture_size": 768
+    },
+    "קלצקין, יעקב": {
+      "input_hash": "66336ddada25c1b6711b17b39cfa28ee9a200036942cc52a252b56010968e6a8",
+      "wikidata": "Q216576",
+      "picture": {
+        "url": "https://pub-5e092e9cf4bc41f39b4debb908ef6ee7.r2.dev/app/pictures/19c3217fc887383bf152032cace75f9effbf576336498c948a64dd4158f27268.webp",
+        "sha256": "19c3217fc887383bf152032cace75f9effbf576336498c948a64dd4158f27268",
+        "credit": {
+          "author": "צלמי אוניברסיטה",
+          "licence": "Public domain",
+          "licence_url": null,
+          "source": "https://commons.wikimedia.org/wiki/File:%D7%99%D7%A2%D7%A7%D7%91_%D7%A7%D7%9C%D7%A6%27%D7%A7%D7%99%D7%9F-JNF012541.jpeg"
         }
       },
       "picture_size": 768
@@ -15502,6 +17215,21 @@
       "input_hash": "ecea5d3afb1f96f9073aa3b9e4a809df2cc771a0d4d05f1dace91c7708ae1e4c",
       "wikidata": "Q124763187",
       "picture": null
+    },
+    "קמינסקה, אסתר רחל": {
+      "input_hash": "13f166c413d7b15870bf1c21d100b8d4639c42f0334e24e86b1db76b8df6b3c5",
+      "wikidata": "Q274359",
+      "picture": {
+        "url": "https://pub-5e092e9cf4bc41f39b4debb908ef6ee7.r2.dev/app/pictures/a56a12a62ed4d2ab1dbf779b0e2f708e51692198635cd8684c0dd3f14344438b.webp",
+        "sha256": "a56a12a62ed4d2ab1dbf779b0e2f708e51692198635cd8684c0dd3f14344438b",
+        "credit": {
+          "author": "Unknown author",
+          "licence": "Public domain",
+          "licence_url": null,
+          "source": "https://commons.wikimedia.org/wiki/File:Ester_Rachel_Kami%C5%84ska.jpg"
+        }
+      },
+      "picture_size": 768
     },
     "קנטור, יהודה ליב, ד\"ר": {
       "input_hash": "2b4e55fe8b865127849b7797f661e1531fdcc8a0646b3b8ea8bccb5dbc45d399",
@@ -15548,6 +17276,21 @@
       },
       "picture_size": 768
     },
+    "קפקא, פרנץ": {
+      "input_hash": "f54327a2ff4fc1817d5c89ba7735cd50ccc7d4e069609df0a7600adf1e2bfc1d",
+      "wikidata": "Q905",
+      "picture": {
+        "url": "https://pub-5e092e9cf4bc41f39b4debb908ef6ee7.r2.dev/app/pictures/9058e058e57dfacf6866bae9b4d8fcd3c4a2c986c66f52ccd1a39829901c785f.webp",
+        "sha256": "9058e058e57dfacf6866bae9b4d8fcd3c4a2c986c66f52ccd1a39829901c785f",
+        "credit": {
+          "author": "Atelier Jacobi: Sigismund Jacobi (1860–1935)",
+          "licence": "Public domain",
+          "licence_url": null,
+          "source": "https://commons.wikimedia.org/wiki/File:Kafka1906_cropped.jpg"
+        }
+      },
+      "picture_size": 768
+    },
     "קפריסין": {
       "input_hash": "c6972a81fa6c873d39e42855266d4b74e4584ba6ee63c4996aae18eb9ac31886",
       "wikidata": "Q644636",
@@ -15582,6 +17325,21 @@
       "input_hash": "66e6f6d9dc4caed4f655d69096f6e0ed25c9fb2281dd9d89ceadc887b7811c79",
       "wikidata": "Q12404704",
       "picture": null,
+      "picture_size": 768
+    },
+    "קרויס, שמואל, ד\"ר": {
+      "input_hash": "786a1caa35f82c4db3f75f8ba427f5b241cea0ec47d46fc639a380f6c9e0869d",
+      "wikidata": "Q749349",
+      "picture": {
+        "url": "https://pub-5e092e9cf4bc41f39b4debb908ef6ee7.r2.dev/app/pictures/fca6e0325d3fefab1174532d0394f26bf73f612107e5d5d24263c030cbf3d001.webp",
+        "sha256": "fca6e0325d3fefab1174532d0394f26bf73f612107e5d5d24263c030cbf3d001",
+        "credit": {
+          "author": "Unknown author",
+          "licence": "Public domain",
+          "licence_url": null,
+          "source": "https://commons.wikimedia.org/wiki/File:Samuel_Krauss_(1912).jpg"
+        }
+      },
       "picture_size": 768
     },
     "קריגר, משה, ד\"ר": {
@@ -15660,6 +17418,27 @@
       "input_hash": "184f6ad1919cbfd32dfed8352db858bbc291608ccb7caf4a832c82baf5aafca7",
       "wikidata": "Q1626788",
       "picture": null,
+      "picture_size": 768
+    },
+    "קרן קיימת לישראל": {
+      "input_hash": "b1a3daef349379830257571f1c9544307c2bd572e0f6de8971b64687c88404ed",
+      "wikidata": "Q696658",
+      "picture": null,
+      "picture_size": 768
+    },
+    "קרני, יהודה": {
+      "input_hash": "4658841847be784e31acc927ad23d9aceb2a530a34f62332cf8bd4dae563651a",
+      "wikidata": "Q2813345",
+      "picture": {
+        "url": "https://pub-5e092e9cf4bc41f39b4debb908ef6ee7.r2.dev/app/pictures/f0953a04668d24ef3ec7b137b82f42585c37a4bfd7d4c645530493a0902616fb.webp",
+        "sha256": "f0953a04668d24ef3ec7b137b82f42585c37a4bfd7d4c645530493a0902616fb",
+        "credit": {
+          "author": "הארכיון הציוני המרכזי",
+          "licence": "Public domain",
+          "licence_url": null,
+          "source": "https://commons.wikimedia.org/wiki/File:%D7%99%D7%94%D7%95%D7%93%D7%94_%D7%A7%D7%A8%D7%A0%D7%99_(%D7%9E%D7%A9%D7%95%D7%A8%D7%A8)_9.1.1940-PHZPR-1253901.png"
+        }
+      },
       "picture_size": 768
     },
     "קרפל, פתחיה ליפא, ד\"ר": {
@@ -15895,10 +17674,52 @@
       },
       "picture_size": 768
     },
+    "רבין, יצחק": {
+      "input_hash": "4d4efd8497b03ba246134fec18cc48905668f534309d14b725e47eed6fcf0c62",
+      "wikidata": "Q34060",
+      "picture": {
+        "url": "https://pub-5e092e9cf4bc41f39b4debb908ef6ee7.r2.dev/app/pictures/ebea32c9f156f719b1261cdfd92c27f080bb9d72c644d20b845fdb79fadfe2d5.webp",
+        "sha256": "ebea32c9f156f719b1261cdfd92c27f080bb9d72c644d20b845fdb79fadfe2d5",
+        "credit": {
+          "author": "Yaakov Saar",
+          "licence": "CC BY-SA 3.0",
+          "licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
+          "source": "https://commons.wikimedia.org/wiki/File:Flickr_-_Israel_Defense_Forces_-_Life_of_Lt._Gen._Yitzhak_Rabin,_7th_IDF_Chief_of_Staff_in_photos_(11).jpg"
+        }
+      },
+      "picture_size": 768
+    },
+    "רבינא": {
+      "input_hash": "e498f7826dfe3479d55a4ddadff531c0ef3a09462db7dda32b57a2d56a9a3c33",
+      "wikidata": null,
+      "picture": null,
+      "picture_size": 768
+    },
+    "רבן גמליאל": {
+      "input_hash": "ae071f3d735dc937e195b5d0d29c68eba2d2799a3c755407cffb238123cd53c5",
+      "wikidata": "Q310584",
+      "picture": {
+        "url": "https://pub-5e092e9cf4bc41f39b4debb908ef6ee7.r2.dev/app/pictures/110bb65040c6f9c33db05eaa041b135c04f7e9d67a55ad7746bde0d640884083.webp",
+        "sha256": "110bb65040c6f9c33db05eaa041b135c04f7e9d67a55ad7746bde0d640884083",
+        "credit": {
+          "author": "Unknown author",
+          "licence": "Public domain",
+          "licence_url": null,
+          "source": "https://commons.wikimedia.org/wiki/File:Brockhaus_and_Efron_Jewish_Encyclopedia_e6_135-0.jpg"
+        }
+      },
+      "picture_size": 768
+    },
     "רבנו חננאל": {
       "input_hash": "e345aa617a7327bdc56ec0e42c4bda8fc15143f507f2f4c77c5d4bb8a0c683b0",
       "wikidata": "Q1061624",
       "picture": null
+    },
+    "רבנו ירוחם בר' משולם": {
+      "input_hash": "0cc9fdf956c7215005d661a4c3fc7b525b0f8ec86d66a6f9cf988ecc738face0",
+      "wikidata": "Q2907087",
+      "picture": null,
+      "picture_size": 768
     },
     "רבנו תם": {
       "input_hash": "13066a877f05ba6c4b791683ae74c84fa55f3e7834147c36bea6cd883ff0baed",
@@ -16009,6 +17830,12 @@
           "source": "https://commons.wikimedia.org/wiki/File:Actor_Shmuel_Rodenski_playing_in_the_movie_%27Tuvia_the_milk-man_and_his_seven_daughters%27._003994505_(cropped).jpg"
         }
       },
+      "picture_size": 768
+    },
+    "רוויגו, אברהם": {
+      "input_hash": "a64ba555a1ba84a5603702ec8544dc428bec402d2efce432807174da2b8a16cd",
+      "wikidata": "Q4669158",
+      "picture": null,
       "picture_size": 768
     },
     "רוזוב, ישראל בנימין": {
@@ -16178,6 +18005,12 @@
       "wikidata": null,
       "picture": null
     },
+    "רוני": {
+      "input_hash": "51beef2220a4bf77dffd0a6d4b111dda85159b778f79d2edb528bb083c015def",
+      "wikidata": null,
+      "picture": null,
+      "picture_size": 768
+    },
     "רוסלאן": {
       "input_hash": "3e93d71ff4c7a2e81474979c3759d0bf44482eead977adb8e79344a892d90a53",
       "wikidata": "Q4400360",
@@ -16199,6 +18032,21 @@
           "licence": "Public domain",
           "licence_url": null,
           "source": "https://commons.wikimedia.org/wiki/File:PikiWiki_Israel_7352_Artur_Ruppin.jpg"
+        }
+      },
+      "picture_size": 768
+    },
+    "רוקח, ישראל": {
+      "input_hash": "c8d34cf9681bfd39b6a8afa3df86ef883366c0552d67c1f3756abddf0591db06",
+      "wikidata": "Q129676",
+      "picture": {
+        "url": "https://pub-5e092e9cf4bc41f39b4debb908ef6ee7.r2.dev/app/pictures/e4e3bc8256b701fe534d4ac7983a52268410493a9801637a3a65429a27011422.webp",
+        "sha256": "e4e3bc8256b701fe534d4ac7983a52268410493a9801637a3a65429a27011422",
+        "credit": {
+          "author": "Fritz Cohen",
+          "licence": "Public domain",
+          "licence_url": null,
+          "source": "https://commons.wikimedia.org/wiki/File:Israel_Rokach_1950.jpg"
         }
       },
       "picture_size": 768
@@ -16239,6 +18087,36 @@
       "picture": null,
       "picture_size": 768
     },
+    "רזיאל, דוד": {
+      "input_hash": "c7ee1d1b9bafcec3bf972ac8aaa64f0e5d7e938155d8d04a88b621f9ba0e131f",
+      "wikidata": "Q977292",
+      "picture": {
+        "url": "https://pub-5e092e9cf4bc41f39b4debb908ef6ee7.r2.dev/app/pictures/5ea2b3fb668b7558c689576ab5fb0c6405d6912bb19db40d64c49d22da2f9c6f.webp",
+        "sha256": "5ea2b3fb668b7558c689576ab5fb0c6405d6912bb19db40d64c49d22da2f9c6f",
+        "credit": {
+          "author": "Not relevant for the copyrigit in British mandate of palestine and israël, because the copyright laws ar not based on the death pf the author, but on the date of the photo. See Below.",
+          "licence": "Public domain",
+          "licence_url": null,
+          "source": "https://commons.wikimedia.org/wiki/File:David_raziel.jpg"
+        }
+      },
+      "picture_size": 768
+    },
+    "רחל": {
+      "input_hash": "0b86c8b29d5eb64d56bdc382726b953c5bb0fa2c10591282eeb236e9ac2a96df",
+      "wikidata": "Q241180",
+      "picture": {
+        "url": "https://pub-5e092e9cf4bc41f39b4debb908ef6ee7.r2.dev/app/pictures/c22779c4585833a4549c296f7f6947cd0a39e385a7da9e900f25eec31af797f9.webp",
+        "sha256": "c22779c4585833a4549c296f7f6947cd0a39e385a7da9e900f25eec31af797f9",
+        "credit": {
+          "author": "Unknown author",
+          "licence": "Public domain",
+          "licence_url": null,
+          "source": "https://commons.wikimedia.org/wiki/File:RachelBluwstein.jpg"
+        }
+      },
+      "picture_size": 768
+    },
     "רחל ושמואל": {
       "input_hash": "ddb33b4bd6496e17c649724f71c9e655e4fa7ade5cdb70081ccc5f15f1452b64",
       "wikidata": null,
@@ -16272,6 +18150,12 @@
           "source": "https://commons.wikimedia.org/wiki/File:Issac_Baer_Levinsohn.png"
         }
       },
+      "picture_size": 768
+    },
+    "רי\"ז": {
+      "input_hash": "6d341b9b5358d8adebded75922d5e3f42dc4955d2de175e50d2805ad49dcb285",
+      "wikidata": null,
+      "picture": null,
       "picture_size": 768
     },
     "רייך, לאון, ד\"ר": {
@@ -16444,10 +18328,40 @@
       },
       "picture_size": 768
     },
+    "רמברנדט": {
+      "input_hash": "dd5f7c6918c501d2f38265fa8d9497b4e34e569d47f063920931ca3d78b85c1e",
+      "wikidata": "Q5598",
+      "picture": {
+        "url": "https://pub-5e092e9cf4bc41f39b4debb908ef6ee7.r2.dev/app/pictures/ec2ebe40fc33cb763e814bc2101e5d2c429e1823f6397d730bc67070c81e2ab6.webp",
+        "sha256": "ec2ebe40fc33cb763e814bc2101e5d2c429e1823f6397d730bc67070c81e2ab6",
+        "credit": {
+          "author": "Rembrandt",
+          "licence": "Public domain",
+          "licence_url": null,
+          "source": "https://commons.wikimedia.org/wiki/File:Rembrandt_van_Rijn_-_Self-Portrait_-_Google_Art_Project.jpg"
+        }
+      },
+      "picture_size": 768
+    },
     "רמה": {
       "input_hash": "79619089efae84a149db09949fbcce294eed5f47709ad0ef9334446ff8c73e97",
       "wikidata": "Q926868",
       "picture": null
+    },
+    "רמות נפתלי": {
+      "input_hash": "c4eca63c4a54a21e650e218f959fd6301b7531f246104ce1b40c0cea84e3344f",
+      "wikidata": "Q2888997",
+      "picture": {
+        "url": "https://pub-5e092e9cf4bc41f39b4debb908ef6ee7.r2.dev/app/pictures/1642cb77f83ed41754b08cc0c2fa90b767333e2f86367a94c7603bb58c866caa.webp",
+        "sha256": "1642cb77f83ed41754b08cc0c2fa90b767333e2f86367a94c7603bb58c866caa",
+        "credit": {
+          "author": "Someone35",
+          "licence": "CC BY-SA 3.0",
+          "licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
+          "source": "https://commons.wikimedia.org/wiki/File:Nice_house_in_ramot_naftali.jpg"
+        }
+      },
+      "picture_size": 768
     },
     "רמז, דוד": {
       "input_hash": "ac39f40ba15bd66198ee8b014e9649bbecb6654bbb337045b8b71e3745d973b9",
@@ -16460,6 +18374,21 @@
           "licence": "Public domain",
           "licence_url": null,
           "source": "https://commons.wikimedia.org/wiki/File:David_Remez.jpg"
+        }
+      },
+      "picture_size": 768
+    },
+    "רמח\"ל": {
+      "input_hash": "d3014c92bd36e88d8e1715e8497c5eebdbacada6de4dd68bc5564b316cfe1381",
+      "wikidata": "Q982845",
+      "picture": {
+        "url": "https://pub-5e092e9cf4bc41f39b4debb908ef6ee7.r2.dev/app/pictures/84ab9d2c56b70fe6c387d44f32f8eedebacdd33dae1cd6648c733dbfd1375ec6.webp",
+        "sha256": "84ab9d2c56b70fe6c387d44f32f8eedebacdd33dae1cd6648c733dbfd1375ec6",
+        "credit": {
+          "author": "Picture taken by Yuval Y",
+          "licence": "CC BY-SA 3.0",
+          "licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
+          "source": "https://commons.wikimedia.org/wiki/File:Moshe_Chaim_Luzzatto_(ramhal)_-_Wall_painting_in_Acre,_Israel.jpg"
         }
       },
       "picture_size": 768
@@ -16505,14 +18434,15 @@
     "רש\"י": {
       "input_hash": "c0a637bd0dc9ede479342313e41a9d1cc5d9bf8c5effb4483080f30b3c25b385",
       "wikidata": "Q26456",
+      "chosen": "Postcard_portrait_of_Rashi_by_Meir_Kunstadt,_early_1900s.jpg",
       "picture": {
-        "url": "https://pub-5e092e9cf4bc41f39b4debb908ef6ee7.r2.dev/app/pictures/e00fa6772ffbab621a8e4b1b6e826a1eae29f38db5a48cff3cb221ebcb8f5c2b.webp",
-        "sha256": "e00fa6772ffbab621a8e4b1b6e826a1eae29f38db5a48cff3cb221ebcb8f5c2b",
+        "url": "https://pub-5e092e9cf4bc41f39b4debb908ef6ee7.r2.dev/app/pictures/77b299317cd9f45f5abd1efb0ca0220bf154c6d2f4cd921a80e926d05964184f.webp",
+        "sha256": "77b299317cd9f45f5abd1efb0ca0220bf154c6d2f4cd921a80e926d05964184f",
         "credit": {
-          "author": "Unknown author",
+          "author": "Meir Kunstadt",
           "licence": "Public domain",
           "licence_url": null,
-          "source": "https://commons.wikimedia.org/wiki/File:Rashi_woodcut.jpg"
+          "source": "https://commons.wikimedia.org/wiki/File:Postcard_portrait_of_Rashi_by_Meir_Kunstadt,_early_1900s.jpg"
         }
       },
       "picture_size": 768
@@ -16598,6 +18528,12 @@
       },
       "picture_size": 768
     },
+    "שבח": {
+      "input_hash": "8f9c1cc994e555fedb011c1cc8d5baa7b45d9fcac31d83ee9cdeb5fb4f2a1852",
+      "wikidata": null,
+      "picture": null,
+      "picture_size": 768
+    },
     "שָבט": {
       "input_hash": "64a6d9e8c45d90d603932c87659d5347bed3214c3be0b45288a118997112ba3e",
       "wikidata": "Q217642",
@@ -16635,6 +18571,12 @@
       "input_hash": "8346620b4d1383480342a727808c8803db96cf5ac6990ace915f5a5399e73ca9",
       "wikidata": "Q783246",
       "picture": null
+    },
+    "שבט שמעון": {
+      "input_hash": "51ab939d428eeac18b6b086330c4f7342c85e524820250e85c08a47026aa9d3b",
+      "wikidata": "Q1370197",
+      "picture": null,
+      "picture_size": 768
     },
     "שבטי ישראל": {
       "input_hash": "2920885a6ad30fa31d3619084eff5a737034bc616f08045016e10c9a01330329",
@@ -16813,6 +18755,21 @@
           "licence": "Public domain",
           "licence_url": null,
           "source": "https://commons.wikimedia.org/wiki/File:Schorr.jpg"
+        }
+      },
+      "picture_size": 768
+    },
+    "שורר, חיים": {
+      "input_hash": "25853e9280417d0d712e517b8e2cea6033129d0baea9aea750752520d81fc03e",
+      "wikidata": "Q7059896",
+      "picture": {
+        "url": "https://pub-5e092e9cf4bc41f39b4debb908ef6ee7.r2.dev/app/pictures/35004882091cf541dd4da334af950ba02ee2803320072484a9368105407ad6ed.webp",
+        "sha256": "35004882091cf541dd4da334af950ba02ee2803320072484a9368105407ad6ed",
+        "credit": {
+          "author": "Unknown author",
+          "licence": "Public domain",
+          "licence_url": null,
+          "source": "https://commons.wikimedia.org/wiki/File:Chaim_Shorer._1946_(id.14256685).jpg"
         }
       },
       "picture_size": 768
@@ -17017,6 +18974,21 @@
       "input_hash": "e8aa2da6cc0ac53b0f13260fd00542cda3af454ac3f20c1f60032b0c839c65be",
       "wikidata": null,
       "picture": null
+    },
+    "שיבת ציון": {
+      "input_hash": "e712ec847b1fc289c47f189efdfcf54537c65d15fe2750d4251377dee814bb78",
+      "wikidata": "Q2891592",
+      "picture": {
+        "url": "https://pub-5e092e9cf4bc41f39b4debb908ef6ee7.r2.dev/app/pictures/e2d20aa85bf66283947872f495ff367874b0413be03b08b49e9788958d491636.webp",
+        "sha256": "e2d20aa85bf66283947872f495ff367874b0413be03b08b49e9788958d491636",
+        "credit": {
+          "author": "Gustave Doré",
+          "licence": "Public domain",
+          "licence_url": null,
+          "source": "https://commons.wikimedia.org/wiki/File:104.Cyrus_Restores_the_Vessels_of_the_Temple.jpg"
+        }
+      },
+      "picture_size": 768
     },
     "שיינקין, מנחם": {
       "input_hash": "eb3df2de3facee0ededd82c1f75a43021da72689a7eaf2279a1ea149c66a1b06",
@@ -17251,14 +19223,15 @@
     "שְׁלֹמֹה המלך": {
       "input_hash": "dceae46702aa0425e0ff1eefe7d5e7eaf78acafbcd0c3dd0e026b0396a59bb22",
       "wikidata": "Q37085",
+      "chosen": "Simeon_Solomon,_King_Solomon,_1872_or_1874,_NGA_76152_(cropped).jpg",
       "picture": {
-        "url": "https://pub-5e092e9cf4bc41f39b4debb908ef6ee7.r2.dev/app/pictures/3f4477025b4d04869fb1acd52176d42cfb3a28887947598626793edfb86d1124.webp",
-        "sha256": "3f4477025b4d04869fb1acd52176d42cfb3a28887947598626793edfb86d1124",
+        "url": "https://pub-5e092e9cf4bc41f39b4debb908ef6ee7.r2.dev/app/pictures/43657a5ebed41edc39af09baeb790bbcea723478a7a1d6329b84026e9c82d608.webp",
+        "sha256": "43657a5ebed41edc39af09baeb790bbcea723478a7a1d6329b84026e9c82d608",
         "credit": {
-          "author": "Nazary Istomin Savin",
-          "licence": "Public domain",
-          "licence_url": null,
-          "source": "https://commons.wikimedia.org/wiki/File:Nazary_Istomin_Savin._Church_of_the_Deposition_of_the_Virgin%27s_Robe._Prophet_Solomon.jpg"
+          "author": "Simeon Solomon",
+          "licence": "CC0",
+          "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+          "source": "https://commons.wikimedia.org/wiki/File:Simeon_Solomon,_King_Solomon,_1872_or_1874,_NGA_76152_(cropped).jpg"
         }
       },
       "picture_size": 768
@@ -17402,6 +19375,21 @@
       "input_hash": "bec563cb23b3c0a510c342e2bd29f585cd53a205652b6a3ca2d6c7b73ff4d02c",
       "wikidata": "Q2664632",
       "picture": null
+    },
+    "שמעון התרסי": {
+      "input_hash": "b88adf5cae7fb4f9f3b533a0a17eee802ba3c9d34651eee970dcbd779699f0d4",
+      "wikidata": "Q359711",
+      "picture": {
+        "url": "https://pub-5e092e9cf4bc41f39b4debb908ef6ee7.r2.dev/app/pictures/aef7e781c4ba0b72cc8c14cd6fc4d608188a4f7c9eba650e04f2d9e2612d4115.webp",
+        "sha256": "aef7e781c4ba0b72cc8c14cd6fc4d608188a4f7c9eba650e04f2d9e2612d4115",
+        "credit": {
+          "author": "Georges Reverdy",
+          "licence": "Public domain",
+          "licence_url": null,
+          "source": "https://commons.wikimedia.org/wiki/File:Simon_Thassi_medal.svg"
+        }
+      },
+      "picture_size": 768
     },
     "שמעוני, דוד": {
       "input_hash": "833e47bbd4668f86a370b735ee5fe61da90a81695533ab6bf66a946127bdd4c1",
@@ -17663,17 +19651,33 @@
       },
       "picture_size": 768
     },
+    "ש\"ץ, גרשון": {
+      "input_hash": "fca494a635a3c654d78ed66756037c8282941f87c3514bb9743551f4ff122e14",
+      "wikidata": "Q12405012",
+      "picture": {
+        "url": "https://pub-5e092e9cf4bc41f39b4debb908ef6ee7.r2.dev/app/pictures/b103aede5ca1d967754e08d388a86a66fb5f3a8862d04dac6d31f6a85839e99a.webp",
+        "sha256": "b103aede5ca1d967754e08d388a86a66fb5f3a8862d04dac6d31f6a85839e99a",
+        "credit": {
+          "author": "Unknown author",
+          "licence": "Public domain",
+          "licence_url": null,
+          "source": "https://commons.wikimedia.org/wiki/File:Gershon_Shatz.jpg"
+        }
+      },
+      "picture_size": 768
+    },
     "שקד": {
       "input_hash": "0c15ff6803efd987d44fe3a44ebccb7470fe811eea0d599e96d8bb4e56b73abe",
       "wikidata": "Q39918",
+      "chosen": "Almonds.png",
       "picture": {
-        "url": "https://pub-5e092e9cf4bc41f39b4debb908ef6ee7.r2.dev/app/pictures/6f24044acb5ca5474f9319e735755f418227951d9ddc6aa8ac33291a334ed41e.webp",
-        "sha256": "6f24044acb5ca5474f9319e735755f418227951d9ddc6aa8ac33291a334ed41e",
+        "url": "https://pub-5e092e9cf4bc41f39b4debb908ef6ee7.r2.dev/app/pictures/2680fda2ddb8d6aea37fddeb09e93fa8ec6c8c40e259729d00424f6d541de1ba.webp",
+        "sha256": "2680fda2ddb8d6aea37fddeb09e93fa8ec6c8c40e259729d00424f6d541de1ba",
         "credit": {
-          "author": "Franz Eugen Köhler, Köhler's Medizinal-Pflanzen",
-          "licence": "Public domain",
-          "licence_url": null,
-          "source": "https://commons.wikimedia.org/wiki/File:Prunus_dulcis_-_K%C3%B6hler%E2%80%93s_Medizinal-Pflanzen-250.jpg"
+          "author": "M.Verkerk, J.J.G.Claessens",
+          "licence": "CC BY-SA 2.5",
+          "licence_url": "https://creativecommons.org/licenses/by-sa/2.5",
+          "source": "https://commons.wikimedia.org/wiki/File:Almonds.png"
         }
       },
       "picture_size": 768
@@ -17751,14 +19755,15 @@
     "ששת הימים": {
       "input_hash": "15ae1c5e44acbdcfe99c30b193b31edccdfebb67edcd1f74f4aadab7863528ad",
       "wikidata": "Q49077",
+      "chosen": "צנחנים_בכותל_המערבי.jpg",
       "picture": {
-        "url": "https://pub-5e092e9cf4bc41f39b4debb908ef6ee7.r2.dev/app/pictures/4931c2a8f39ee436461f3cc36f88d76f008af36f60d7e54ab844e60952e48137.webp",
-        "sha256": "4931c2a8f39ee436461f3cc36f88d76f008af36f60d7e54ab844e60952e48137",
+        "url": "https://pub-5e092e9cf4bc41f39b4debb908ef6ee7.r2.dev/app/pictures/4ff5cc9142438b6d371d6f1623f9d1e61122030b963c113fbf762ddf54473a5a.webp",
+        "sha256": "4ff5cc9142438b6d371d6f1623f9d1e61122030b963c113fbf762ddf54473a5a",
         "credit": {
-          "author": "Nicolas Eynaud",
-          "licence": "CC BY-SA 3.0",
-          "licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
-          "source": "https://commons.wikimedia.org/wiki/File:Gu%C3%A8rra_dei_Si%C3%A8is_Jorns.png"
+          "author": "David Rubinger",
+          "licence": "Public domain",
+          "licence_url": null,
+          "source": "https://commons.wikimedia.org/wiki/File:%D7%A6%D7%A0%D7%97%D7%A0%D7%99%D7%9D_%D7%91%D7%9B%D7%95%D7%AA%D7%9C_%D7%94%D7%9E%D7%A2%D7%A8%D7%91%D7%99.jpg"
         }
       },
       "picture_size": 768
@@ -17848,6 +19853,12 @@
       },
       "picture_size": 768
     },
+    "תוספתא": {
+      "input_hash": "e64128cf11b143d8e5e99a9d2ffc1b30c99038aba2ca13e76253ff59f7e04e6d",
+      "wikidata": "Q1341410",
+      "picture": null,
+      "picture_size": 768
+    },
     "תוצרת הארץ": {
       "input_hash": "192895fb8852d4fe0b886e2f1e7b492317e61a6fcf1515801bb90d71cb9356bd",
       "wikidata": "Q7047542",
@@ -17871,14 +19882,15 @@
     "תות": {
       "input_hash": "7e59c5de3cda39bcbf83b912f11447616a63c0b9074876cbc1e215d319dbeadf",
       "wikidata": "Q44789",
+      "chosen": "Wild_mulberry.jpg",
       "picture": {
-        "url": "https://pub-5e092e9cf4bc41f39b4debb908ef6ee7.r2.dev/app/pictures/f8de02ad48cf9cba52e8100bf4d5da2a4692d45a930f83ab1d1e79ce0affd9be.webp",
-        "sha256": "f8de02ad48cf9cba52e8100bf4d5da2a4692d45a930f83ab1d1e79ce0affd9be",
+        "url": "https://pub-5e092e9cf4bc41f39b4debb908ef6ee7.r2.dev/app/pictures/12dc8e9d8de43ef0ed1ba6edaea4e04883f867fa3278472984800359c3e3dc2c.webp",
+        "sha256": "12dc8e9d8de43ef0ed1ba6edaea4e04883f867fa3278472984800359c3e3dc2c",
         "credit": {
-          "author": "Jean-Pol GRANDMONT",
-          "licence": "CC BY 3.0",
-          "licence_url": "https://creativecommons.org/licenses/by/3.0",
-          "source": "https://commons.wikimedia.org/wiki/File:Morus_alba_FrJPG.jpg"
+          "author": "Geo Lightspeed7",
+          "licence": "CC BY-SA 4.0",
+          "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+          "source": "https://commons.wikimedia.org/wiki/File:Wild_mulberry.jpg"
         }
       },
       "picture_size": 768
@@ -18044,6 +20056,21 @@
       },
       "picture_size": 768
     },
+    "תרצה": {
+      "input_hash": "6f82e4588da147df54c7f70470bf727a5ea15f9f249452096098dae797842c1f",
+      "wikidata": "Q2002121",
+      "picture": {
+        "url": "https://pub-5e092e9cf4bc41f39b4debb908ef6ee7.r2.dev/app/pictures/bfc78b480ae66a7f05a46c576c5d74b7923dcaf1f581f28fb344f057b39dd3ec.webp",
+        "sha256": "bfc78b480ae66a7f05a46c576c5d74b7923dcaf1f581f28fb344f057b39dd3ec",
+        "credit": {
+          "author": "עדירל",
+          "licence": "CC BY-SA 4.0",
+          "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+          "source": "https://commons.wikimedia.org/wiki/File:Tirzah_(Tell_el-Far%27ah_North)_from_Mount_Kabir.jpg"
+        }
+      },
+      "picture_size": 768
+    },
     "תרצ\"ו": {
       "input_hash": "7f7d08b0f4f1a676814d63a13c929f85a8b018901a2a021da9f2c66fc3fd7224",
       "wikidata": "Q2817604",
@@ -18068,6 +20095,12 @@
       "input_hash": "0faa39b80eb0679d4cbb968c428cbd4af78864045fcf897b927e1607595aa0a3",
       "wikidata": null,
       "picture": null
+    },
+    "אבולעפיה": {
+      "input_hash": "c411a2701c997b2bf987fe668bfcecdfeca44c5bd2a76283edaf37a8b400e354",
+      "wikidata": null,
+      "picture": null,
+      "picture_size": 768
     },
     "אבנור חנה": {
       "input_hash": "d82b9288bba7eca1d26ec605e7fb1f6be58b6d482d75ea35e81491c30010ea94",
@@ -18119,6 +20152,12 @@
       "wikidata": null,
       "picture": null
     },
+    "אוורבוך ג'ניה": {
+      "input_hash": "2fc10122250e67e25d36b881e73bca9cfe6e95804cfc441e869476dd892092de",
+      "wikidata": "Q528902",
+      "picture": null,
+      "picture_size": 768
+    },
     "אולשן יצחק": {
       "input_hash": "c15a1154bc6d295474130f84e0d14401f63bf674369ac69c1061621f74ca668a",
       "wikidata": "Q2906384",
@@ -18138,6 +20177,21 @@
       "input_hash": "4c2fec0aa3daf1156e43d0c6639e7ac5b3a9e976c0fc5392098e490f887f7047",
       "wikidata": null,
       "picture": null
+    },
+    "אופיר שייקה": {
+      "input_hash": "47b8c107073a16e2155a6352b2b829467b15ea201ea46412f8cdb237214278f7",
+      "wikidata": "Q205000",
+      "picture": {
+        "url": "https://pub-5e092e9cf4bc41f39b4debb908ef6ee7.r2.dev/app/pictures/b76af5fc4e12bcc56aa19e740dc7052a61fa4d06183e4503ef4ab3fabe81f916.webp",
+        "sha256": "b76af5fc4e12bcc56aa19e740dc7052a61fa4d06183e4503ef4ab3fabe81f916",
+        "credit": {
+          "author": "ארתור רוסמן",
+          "licence": "CC BY 2.5",
+          "licence_url": "https://creativecommons.org/licenses/by/2.5",
+          "source": "https://commons.wikimedia.org/wiki/File:PikiWiki_Israel_56509_people_of_israel.jpg"
+        }
+      },
+      "picture_size": 768
     },
     "אופנבך ז'ק": {
       "input_hash": "93cbb337e5cff76a9009f8713234fa37409a376bb163796b06a4e98f9082d21c",
@@ -18180,6 +20234,21 @@
           "licence": "Public domain",
           "licence_url": null,
           "source": "https://commons.wikimedia.org/wiki/File:Atat%C3%BCrk_Kemal.jpg"
+        }
+      },
+      "picture_size": 768
+    },
+    "אלוני ניסים": {
+      "input_hash": "093c394ad5d097d0451f4abdf390b33b3cee366d244b102dae52d15d64df502b",
+      "wikidata": "Q721905",
+      "picture": {
+        "url": "https://pub-5e092e9cf4bc41f39b4debb908ef6ee7.r2.dev/app/pictures/f07549217146399da3c90806a801e0de50d7d2db099a5198606bec9caff1d755.webp",
+        "sha256": "f07549217146399da3c90806a801e0de50d7d2db099a5198606bec9caff1d755",
+        "credit": {
+          "author": "Unknown. Copyright belongs to Yael Chiskiyahu.",
+          "licence": "CC BY-SA 3.0",
+          "licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
+          "source": "https://commons.wikimedia.org/wiki/File:%D7%A0%D7%99%D7%A1%D7%99%D7%9D_%D7%95%D7%97%D7%96%D7%A7%D7%99_%D7%91%D7%97%D7%96%D7%A8%D7%95%D7%AA_%D7%94%D7%97%D7%95%D7%9C%D7%94_%D7%94%D7%9E%D7%93%D7%95%D7%9E%D7%94_92_%D7%91%D7%A7%D7%90%D7%9E%D7%A8%D7%99.jpg"
         }
       },
       "picture_size": 768
@@ -18242,14 +20311,21 @@
     "אל-רשיד הארון": {
       "input_hash": "049745a7f309c74b97b409216bb25447f6a7d48bec94808a4c73325be936fb33",
       "wikidata": "Q131002",
+      "chosen": "Hārūn_al-Rashīd.png",
+      "part": [
+        0.2,
+        0.12,
+        0.6,
+        0.48
+      ],
       "picture": {
-        "url": "https://pub-5e092e9cf4bc41f39b4debb908ef6ee7.r2.dev/app/pictures/8a0e166c40f62728fdf472d36d68719655dd5f40f1fe62d3aedf80151e85d2dc.webp",
-        "sha256": "8a0e166c40f62728fdf472d36d68719655dd5f40f1fe62d3aedf80151e85d2dc",
+        "url": "https://pub-5e092e9cf4bc41f39b4debb908ef6ee7.r2.dev/app/pictures/64061b7d53428c0d36cc7bf60c131a97713594632491ea27dae35e1f65d227e1.webp",
+        "sha256": "64061b7d53428c0d36cc7bf60c131a97713594632491ea27dae35e1f65d227e1",
         "credit": {
-          "author": "Unknown artist",
+          "author": "Unknown author",
           "licence": "Public domain",
           "licence_url": null,
-          "source": "https://commons.wikimedia.org/wiki/File:Harun_Al-Rashid_and_the_World_of_the_Thousand_and_One_Nights.jpg"
+          "source": "https://commons.wikimedia.org/wiki/File:H%C4%81r%C5%ABn_al-Rash%C4%ABd.png"
         }
       },
       "picture_size": 768
@@ -18327,14 +20403,15 @@
     "בייליס מנדל": {
       "input_hash": "bd75b1425cf7181cb52052717454695488f64a9d373807fce30541a87ac0bce1",
       "wikidata": "Q814751",
+      "chosen": "Mendel1.jpg",
       "picture": {
-        "url": "https://pub-5e092e9cf4bc41f39b4debb908ef6ee7.r2.dev/app/pictures/b488294932cff0f909e9b37cf3c720227058ffe2b2c0c496247771fbef5c8834.webp",
-        "sha256": "b488294932cff0f909e9b37cf3c720227058ffe2b2c0c496247771fbef5c8834",
+        "url": "https://pub-5e092e9cf4bc41f39b4debb908ef6ee7.r2.dev/app/pictures/3dc0139e8a8f868c7113166ffa9cc5486fef9a15a8bf03cbcfcdb7fc58b6cb18.webp",
+        "sha256": "3dc0139e8a8f868c7113166ffa9cc5486fef9a15a8bf03cbcfcdb7fc58b6cb18",
         "credit": {
-          "author": "The original uploader was FLLL at French Wikipedia .",
+          "author": "Unknown author",
           "licence": "Public domain",
           "licence_url": null,
-          "source": "https://commons.wikimedia.org/wiki/File:Beilis-Mendel.jpg"
+          "source": "https://commons.wikimedia.org/wiki/File:Mendel1.jpg"
         }
       },
       "picture_size": 768
@@ -18956,6 +21033,12 @@
       "wikidata": null,
       "picture": null
     },
+    "ילדי טהרן": {
+      "input_hash": "24f0594809ef94343d9daa431c1509b9d2f91521e47e7ae21cd9e7f828f52fdd",
+      "wikidata": "Q20898448",
+      "picture": null,
+      "picture_size": 768
+    },
     "יקותיאלי יוסף": {
       "input_hash": "1d22119627c0b50821664403235abaa9e29535c0d5af195bc605286ab4f89dc1",
       "wikidata": null,
@@ -19046,6 +21129,21 @@
       },
       "picture_size": 768
     },
+    "לוינסון אברהם": {
+      "input_hash": "83fa8c07bf686dbfa088fa4c1b1eb33116912764bb772ab120e5d46b94094af9",
+      "wikidata": "Q9138411",
+      "picture": {
+        "url": "https://pub-5e092e9cf4bc41f39b4debb908ef6ee7.r2.dev/app/pictures/72fd3ca6735f12403fdde59fc838753ed803d300acd6d0b4b0860b093a7669f0.webp",
+        "sha256": "72fd3ca6735f12403fdde59fc838753ed803d300acd6d0b4b0860b093a7669f0",
+        "credit": {
+          "author": "Elioruzan",
+          "licence": "Public domain",
+          "licence_url": null,
+          "source": "https://commons.wikimedia.org/wiki/File:%D7%90%D7%91%D7%A8%D7%94%D7%9D_%D7%9C%D7%95%D7%99%D7%A0%D7%A1%D7%95%D7%9F.jpg"
+        }
+      },
+      "picture_size": 768
+    },
     "ליבוביץ ישעיהו, פרופ'": {
       "input_hash": "d863b817d4af0a6ebe29cadbe5564b9ea33f77fcbb43018f34f4a30ed92a1356",
       "wikidata": "Q215927",
@@ -19090,6 +21188,12 @@
       "input_hash": "d0b63e7833036b71c09cfadff8eb3779974e54cf6ac58909cb81407eed1d6014",
       "wikidata": null,
       "picture": null
+    },
+    "מוהר יחיאל": {
+      "input_hash": "1f526235972fd4627e054bcf0f24b4e1352133157c214f19f8fdc7586202303a",
+      "wikidata": "Q6870007",
+      "picture": null,
+      "picture_size": 768
     },
     "מוזס ולטר, ד\"ר": {
       "input_hash": "d530029b8c3154e916ebe37bf7f21961f5a04b8dd7fb63c9faf6168d13c450a8",
@@ -19159,14 +21263,15 @@
     "מרד גטו ורשה": {
       "input_hash": "ea42fbf554c0cb9b009d0eb47fe2bb9e2f3e47a455ef90b2369ecf211664c000",
       "wikidata": "Q160161",
+      "chosen": "Stroop_Report_-_Warsaw_Ghetto_Uprising_-_26556.jpg",
       "picture": {
-        "url": "https://pub-5e092e9cf4bc41f39b4debb908ef6ee7.r2.dev/app/pictures/f63a4f67ada1d2f3000a2e192c32a4abc3c449b54471663c74d6453362dd2df4.webp",
-        "sha256": "f63a4f67ada1d2f3000a2e192c32a4abc3c449b54471663c74d6453362dd2df4",
+        "url": "https://pub-5e092e9cf4bc41f39b4debb908ef6ee7.r2.dev/app/pictures/e8686698f4835c17d227f7f55ed4af1b6cac42e6d3e130d467c3af8c938db77d.webp",
+        "sha256": "e8686698f4835c17d227f7f55ed4af1b6cac42e6d3e130d467c3af8c938db77d",
         "credit": {
           "author": "Unknown author Unknown author ( Franz Konrad confessed to taking some of the photographs, the rest was probably taken by photographers from Propaganda Kompanie nr 689. [ 1 ] [ 2 ] )",
           "licence": "Public domain",
           "licence_url": null,
-          "source": "https://commons.wikimedia.org/wiki/File:Ghetto_Uprising_Warsaw2.jpg"
+          "source": "https://commons.wikimedia.org/wiki/File:Stroop_Report_-_Warsaw_Ghetto_Uprising_-_26556.jpg"
         }
       },
       "picture_size": 768
