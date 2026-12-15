@@ -34,3 +34,9 @@ val LeafMist = Color(0xFFDFF1E4)
 val Ink = Color(0xFF1E2A3A)
 val InkMuted = Color(0xFF4A5568)
 val InkSubtle = Color(0xFF5A6472)
+
+/**
+ * For small print that should step back, such as a picture's credit: as light as small text on
+ * sand can be and still meet the 4.5:1 contrast accessibility asks for.
+ */
+val InkFaint = Color(0xFF636D7C)

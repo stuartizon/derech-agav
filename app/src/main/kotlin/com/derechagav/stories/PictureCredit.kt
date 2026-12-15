@@ -12,7 +12,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.text.withLink
 import androidx.compose.ui.unit.sp
 import com.derechagav.ui.theme.BrandFontFamily
-import com.derechagav.ui.theme.InkMuted
+import com.derechagav.ui.theme.InkFaint
 
 /**
  * The credit a picture's licence asks for, as a small caption under the portrait: who it's by
@@ -23,11 +23,11 @@ import com.derechagav.ui.theme.InkMuted
 fun PictureCredit(credit: Credit, modifier: Modifier = Modifier) {
     val text = creditText(credit) ?: return
     Text(
-        text = buildAnnotatedString { withLink(LinkAnnotation.Url(credit.source, TextLinkStyles(SpanStyle(color = InkMuted)))) { append(text) } },
+        text = buildAnnotatedString { withLink(LinkAnnotation.Url(credit.source, TextLinkStyles(SpanStyle(color = InkFaint)))) { append(text) } },
         fontFamily = BrandFontFamily,
         fontSize = 11.sp,
         lineHeight = 14.sp,
-        color = InkMuted,
+        color = InkFaint,
         textAlign = TextAlign.Center,
         maxLines = 1,
         overflow = TextOverflow.Ellipsis,
