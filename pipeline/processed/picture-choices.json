@@ -337,8 +337,12 @@
         "author": "Unknown artist",
         "licence": "Unknown",
         "licence_url": null,
-        "source": null
+        "source": "https://github.com/stuartizon/derech-agav/blob/main/pipeline/raw/pictures/chafetz-chaim.png"
       }
+    },
+    "מלכי ישראל": {
+      "name": "Kings of Israel",
+      "file": "Sir_Edward_John_Poynter_-_The_visit_of_the_Queen_of_Sheba_to_King_Solomon_-_Google_Art_ProjectFXD.jpg"
     }
   }
 }
