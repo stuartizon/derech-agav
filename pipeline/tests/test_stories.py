@@ -43,6 +43,25 @@ RECORDINGS = {
         "הבימה": recording("h1", 20.0),
     }
 }
+PICTURES = {
+    "pictures": {
+        "ביאליק, חיים נחמן": {
+            "input_hash": "p",
+            "wikidata": "Q359705",
+            "picture": {
+                "url": "https://example.com/app/pictures/p1.webp",
+                "sha256": "p1",
+                "credit": {
+                    "author": "Avraham Soskin",
+                    "licence": "Public domain",
+                    "licence_url": None,
+                    "source": "https://commons.wikimedia.org/wiki/File:Bialik.jpg",
+                },
+            },
+        },
+        "שבזי, שלום": {"input_hash": "q", "wikidata": None, "picture": None},
+    }
+}
 ROWS = [
     row("ביאליק", 300, "ביאליק, חיים נחמן"),
     row("שבזי", 900, "שבזי, שלום"),
@@ -55,7 +74,7 @@ ROWS = [
 
 
 def test_gives_each_story_its_text_recording_and_street_ids() -> None:
-    stories = build_stories(GUIDE, RECORDINGS, ROWS)
+    stories = build_stories(GUIDE, RECORDINGS, PICTURES, ROWS)
 
     assert stories["format"] == 1
     bialik = next(s for s in stories["stories"] if s["id"] == "ביאליק, חיים נחמן")
@@ -69,20 +88,23 @@ def test_gives_each_story_its_text_recording_and_street_ids() -> None:
             "sha256": "b1",
             "seconds": 40.5,
         },
+        "picture": PICTURES["pictures"]["ביאליק, חיים נחמן"]["picture"],
         "streets": [300],
     }
 
 
 def test_lists_each_street_id_once_in_order() -> None:
-    stories = build_stories(GUIDE, RECORDINGS, ROWS)
+    stories = build_stories(GUIDE, RECORDINGS, PICTURES, ROWS)
 
     shabazi = next(s for s in stories["stories"] if s["id"] == "שבזי, שלום")
     assert shabazi["streets"] == [900, 901]
     assert shabazi["text"] == "Poet of Yemenite Jewry."
+    # A story with no picture has none in the file, and the app shows its initials.
+    assert "picture" not in shabazi
 
 
 def test_leaves_out_stories_with_no_recording_or_no_street() -> None:
-    stories = build_stories(GUIDE, RECORDINGS, ROWS)
+    stories = build_stories(GUIDE, RECORDINGS, PICTURES, ROWS)
 
     # Sorted by entry, so the file only changes when the stories do.
     assert [s["id"] for s in stories["stories"]] == ["ביאליק, חיים נחמן", "שבזי, שלום"]
@@ -90,13 +112,15 @@ def test_leaves_out_stories_with_no_recording_or_no_street() -> None:
 
 def test_writes_the_same_bytes_for_the_same_stories(tmp_path: Path) -> None:
     guide, recordings, index = tmp_path / "guide.json", tmp_path / "rec.json", tmp_path / "i.json"
+    pictures = tmp_path / "pictures.json"
     guide.write_text(json.dumps(GUIDE))
     recordings.write_text(json.dumps(RECORDINGS))
+    pictures.write_text(json.dumps(PICTURES))
     index.write_text(json.dumps({"streets": ROWS}))
     first, second = tmp_path / "1.json", tmp_path / "2.json"
 
-    write_stories(guide, recordings, index, first)
-    write_stories(guide, recordings, index, second)
+    write_stories(guide, recordings, pictures, index, first)
+    write_stories(guide, recordings, pictures, index, second)
 
     assert first.read_bytes() == second.read_bytes()
-    assert json.loads(first.read_text()) == build_stories(GUIDE, RECORDINGS, ROWS)
+    assert json.loads(first.read_text()) == build_stories(GUIDE, RECORDINGS, PICTURES, ROWS)

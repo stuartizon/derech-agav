@@ -7,7 +7,9 @@ requires-python = ">=3.13"
 dependencies = [
     "anthropic>=2.14.0",
     "mapbox-vector-tile>=2.2.0",
+    "opencv-python-headless>=5.1.0.95",
     "osmium>=4.3.2",
+    "pillow>=13.0.0",
     "pmtiles>=3.8.1",
     "pyyaml>=6.0.4",
     "shapely>=2.2.0",
