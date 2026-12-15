@@ -225,14 +225,15 @@
     "מוחמד אִבְּן רוּשד": {
       "input_hash": "d43a815b64c41dc94bc4e558b8919e2613dfd4ba6235ce9e2381a96858f5c68c",
       "wikidata": "Q39837",
+      "chosen": "AverroesColor.jpg",
       "picture": {
-        "url": "https://pub-5e092e9cf4bc41f39b4debb908ef6ee7.r2.dev/app/pictures/06540ece8b72484b89d0470601ed9290885f6c8478e8074dc1a692dd6a19aef1.webp",
-        "sha256": "06540ece8b72484b89d0470601ed9290885f6c8478e8074dc1a692dd6a19aef1",
+        "url": "https://pub-5e092e9cf4bc41f39b4debb908ef6ee7.r2.dev/app/pictures/a16df0eb033a54e82fe19b92cb8da1b6faa0435383cfd3b449d949af7dea780f.webp",
+        "sha256": "a16df0eb033a54e82fe19b92cb8da1b6faa0435383cfd3b449d949af7dea780f",
         "credit": {
-          "author": "Saleemzohaib",
-          "licence": "CC BY 3.0",
-          "licence_url": "https://creativecommons.org/licenses/by/3.0",
-          "source": "https://commons.wikimedia.org/wiki/File:Statue_of_Averroes_in_C%C3%B3rdoba,_Spain.jpg"
+          "author": "Unknown",
+          "licence": "Public domain",
+          "licence_url": null,
+          "source": "https://commons.wikimedia.org/wiki/File:AverroesColor.jpg"
         }
       },
       "picture_size": 768
