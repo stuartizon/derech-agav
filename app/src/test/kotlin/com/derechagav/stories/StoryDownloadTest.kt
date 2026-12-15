@@ -138,13 +138,13 @@ class StoryDownloadTest {
     }
 
     @Test
-    fun `says how far it has got, counting recordings it already has`() {
+    fun `says how far it has got, as recordings it has of how many, counting recordings it already has`() {
         download.fileFor(sha256(dizengoff)).writeBytes(dizengoff)
-        val progress = mutableListOf<Int>()
+        val progress = mutableListOf<Pair<Int, Int>>()
 
-        download.download(manifestUrl) { progress += it }
+        download.download(manifestUrl) { done, total -> progress += done to total }
 
-        assertEquals(listOf(33, 66, 100), progress)
+        assertEquals(listOf(1 to 3, 2 to 3, 3 to 3), progress)
     }
 
     @Test
