@@ -93,9 +93,10 @@ private fun open(url: String): InputStream = URL(url).openConnection().apply {
 /**
  * Downloads the stories' recordings in the background with Android's WorkManager, so it carries
  * on when the app closes and picks up after an interruption. Unless the [settings] say to use
- * mobile data, it downloads only on Wi-Fi (or any connection that isn't metered) and waits for
- * one otherwise. Once started, it also checks for newer stories once a day, so they arrive even
- * if the app isn't opened.
+ * mobile data, it downloads recordings only on Wi-Fi (or any connection that isn't metered) and
+ * waits for one otherwise. Once the stories are on the phone, it looks for newer ones on any
+ * connection, so it knows when their recordings are waiting. Once started, it also checks for
+ * newer stories once a day, so they arrive even if the app isn't opened.
  */
 class WorkStoryDownloads(
     private val context: Context,
@@ -110,8 +111,10 @@ class WorkStoryDownloads(
         val daily = PeriodicWorkRequestBuilder<StoryCheckWorker>(1, TimeUnit.DAYS).build()
         work.enqueueUniquePeriodicWork(CHECK_NAME, ExistingPeriodicWorkPolicy.KEEP, daily)
         scope.launch {
-            val network = if (settings.useMobileData()) NetworkType.CONNECTED else NetworkType.UNMETERED
-            enqueue(network, ExistingWorkPolicy.KEEP)
+            // Once the stories are on the phone, it looks for newer ones on any connection, since
+            // the manifest is tiny, and only their recordings wait for Wi-Fi.
+            val anyConnection = settings.useMobileData() || download.isComplete
+            enqueue(if (anyConnection) NetworkType.CONNECTED else NetworkType.UNMETERED, ExistingWorkPolicy.KEEP)
         }
     }
 
@@ -123,19 +126,11 @@ class WorkStoryDownloads(
         scope.launch { settings.setUseMobileData(use) }
     }
 
-    private fun enqueue(network: NetworkType, policy: ExistingWorkPolicy) {
-        val request = OneTimeWorkRequestBuilder<StoryDownloadWorker>()
-            .setConstraints(Constraints(requiredNetworkType = network))
-            // A try fails whenever the connection changes, so don't let the waits between tries
-            // double into hours.
-            .setBackoffCriteria(BackoffPolicy.LINEAR, 30, TimeUnit.SECONDS)
-            .build()
-        work.enqueueUniqueWork(WORK_NAME, policy, request)
-    }
+    private fun enqueue(network: NetworkType, policy: ExistingWorkPolicy) = enqueueStoryDownload(context, network, policy)
 
     override val status: StateFlow<StoryDownloadStatus> =
         combine(work.getWorkInfosForUniqueWorkFlow(WORK_NAME), connection(context)) { infos, connection ->
-            val info = infos.firstOrNull()
+            val info = infos.current()
             val running = info?.state == WorkInfo.State.RUNNING
             // Between tries, and before a try says, how far it got is worked out from the files.
             val percent = info?.progress?.getInt(PERCENT, -1)?.takeIf { running && it >= 0 } ?: download.percentDone()
@@ -150,12 +145,13 @@ class WorkStoryDownloads(
 
     override val update: StateFlow<StoryUpdate?> =
         work.getWorkInfosForUniqueWorkFlow(WORK_NAME).map { infos ->
-            val info = infos.firstOrNull()
+            val info = infos.current()
             storyUpdate(
                 complete = download.isComplete,
                 running = info?.state == WorkInfo.State.RUNNING,
                 done = info?.progress?.getInt(NEW_DONE, 0) ?: 0,
                 total = info?.progress?.getInt(NEW_TOTAL, 0) ?: 0,
+                waiting = download.waitingRecordings(),
             )
         }.stateIn(scope, SharingStarted.Eagerly, null)
 
@@ -173,6 +169,23 @@ class WorkStoryDownloads(
 }
 
 /**
+ * Enqueues the stories' download as unique work, to run on the [network] it needs, with
+ * [policy] saying what happens to one already waiting or running.
+ */
+private fun enqueueStoryDownload(context: Context, network: NetworkType, policy: ExistingWorkPolicy) {
+    val request = OneTimeWorkRequestBuilder<StoryDownloadWorker>()
+        .setConstraints(Constraints(requiredNetworkType = network))
+        // A try fails whenever the connection changes, so don't let the waits between tries
+        // double into hours.
+        .setBackoffCriteria(BackoffPolicy.LINEAR, 30, TimeUnit.SECONDS)
+        .build()
+    WorkManager.getInstance(context).enqueueUniqueWork(WorkStoryDownloads.WORK_NAME, policy, request)
+}
+
+/** The download that's waiting or running, if any, else the last one, since one can follow another. */
+private fun List<WorkInfo>.current(): WorkInfo? = firstOrNull { !it.state.isFinished } ?: firstOrNull()
+
+/**
  * Once a day, starts a download of the stories, as opening the app does, which fetches only the
  * small manifest unless there are newer stories. The download waits for Wi-Fi, unless the
  * settings say to use mobile data.
@@ -188,16 +201,22 @@ class StoryCheckWorker(context: Context, params: WorkerParameters) : CoroutineWo
 /**
  * Downloads the stories the manifest points to, saying how far it has got. The first download
  * runs in the foreground with a notification of its progress, so Android lets it run to the end
- * rather than stopping it every few minutes. Updates download quietly, with no notification.
+ * rather than stopping it every few minutes. Updates download quietly, with an ordinary
+ * notification.
  */
 class StoryDownloadWorker(context: Context, params: WorkerParameters) : CoroutineWorker(context, params) {
 
     override suspend fun doWork(): Result = withContext(Dispatchers.IO) {
         val download = storyDownload(applicationContext)
-        val progress = DownloadProgress(applicationContext, first = !download.isComplete, inForeground = ::showProgress)
+        val first = !download.isComplete
+        val progress = DownloadProgress(applicationContext, first, inForeground = ::showProgress)
+        val settings = (applicationContext as DerechAgavApplication).settings
+        // An update looks for newer stories on any connection, but downloads their recordings
+        // only where the first download would.
+        val mayDownloadRecordings = first || settings.useMobileData() || currentConnection(applicationContext) == Connection.WiFi
         var doneAtStart: Int? = null
         try {
-            download.download(STORIES_MANIFEST, isStopped = { isStopped }) { done, total ->
+            download.download(STORIES_MANIFEST, isStopped = { isStopped }, mayDownloadRecordings = { mayDownloadRecordings }) { done, total ->
                 val before = doneAtStart ?: done.also { doneAtStart = it }
                 setProgressAsync(
                     workDataOf(
@@ -207,6 +226,10 @@ class StoryDownloadWorker(context: Context, params: WorkerParameters) : Coroutin
                     ),
                 )
                 progress.onProgress(done, total)
+            }
+            // Newer recordings it may not download here wait for Wi-Fi, after this.
+            if (download.waitingRecordings() > 0 && !mayDownloadRecordings) {
+                enqueueStoryDownload(applicationContext, NetworkType.UNMETERED, ExistingWorkPolicy.APPEND_OR_REPLACE)
             }
             Result.success()
         } catch (e: IOException) {

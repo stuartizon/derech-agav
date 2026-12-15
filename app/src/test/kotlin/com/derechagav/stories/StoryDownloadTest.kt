@@ -242,6 +242,29 @@ class StoryDownloadTest {
     }
 
     @Test
+    fun `where it may not download recordings, finds newer stories, and says how many recordings wait`() {
+        download.download(manifestUrl)
+        publish(newer)
+        server["https://example.com/dizengoff-again.mp3"] = newTake
+
+        download.download(manifestUrl, mayDownloadRecordings = { false })
+
+        assertEquals(1, download.waitingRecordings())
+        assertFalse("https://example.com/dizengoff-again.mp3" in fetched)
+
+        download.download(manifestUrl)
+
+        assertEquals(0, download.waitingRecordings())
+    }
+
+    @Test
+    fun `with nothing newer, no recordings wait`() {
+        download.download(manifestUrl)
+
+        assertEquals(0, download.waitingRecordings())
+    }
+
+    @Test
     fun `keeps the stories it has while newer ones download`() {
         download.download(manifestUrl)
         publish(newer)
