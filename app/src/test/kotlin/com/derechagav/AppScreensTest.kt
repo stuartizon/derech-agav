@@ -859,8 +859,8 @@ class AppScreensTest {
         downloads.storyCount = 1819
         openAbout()
 
-        composeRule.onNodeWithText("1,819 stories on your phone").assertIsDisplayed()
-        composeRule.onNodeWithText("Walks don't use mobile data. New recordings download by themselves on Wi-Fi.").assertIsDisplayed()
+        composeRule.onNodeWithText("1,819 stories on your phone").performScrollTo().assertIsDisplayed()
+        composeRule.onNodeWithText("Walks don't use mobile data. New recordings download by themselves on Wi-Fi.").performScrollTo().assertIsDisplayed()
     }
 
     @Test
@@ -868,7 +868,7 @@ class AppScreensTest {
         downloads.usesMobileData.value = true
         openAbout()
 
-        composeRule.onNodeWithText("Walks don't use mobile data. New recordings download by themselves.").assertIsDisplayed()
+        composeRule.onNodeWithText("Walks don't use mobile data. New recordings download by themselves.").performScrollTo().assertIsDisplayed()
     }
 
     @Test
@@ -876,7 +876,7 @@ class AppScreensTest {
         downloads.update.value = StoryUpdate(done = 3, total = 4)
         openAbout()
 
-        composeRule.onNodeWithText("Updating, 3 of 4 new recordings").assertIsDisplayed()
+        composeRule.onNodeWithText("Updating, 3 of 4 new recordings").performScrollTo().assertIsDisplayed()
     }
 
     @Test
@@ -884,7 +884,8 @@ class AppScreensTest {
         downloads.status.value = StoryDownloadStatus.WaitingForWiFi
         openAbout()
 
-        composeRule.onNode(hasText("Waiting for Wi-Fi") and hasAnyAncestor(hasText("Stories"))).assertIsDisplayed()
+        composeRule.onNodeWithText("Waiting for Wi-Fi").performScrollTo().assertIsDisplayed()
+        composeRule.onNodeWithText("The stories are about 800 MB. Or turn on Use mobile data below.").performScrollTo().assertIsDisplayed()
     }
 
     @Test

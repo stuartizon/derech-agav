@@ -27,6 +27,10 @@ val Sunshine = Color(0xFFF5C242)
 val SunshineDark = Color(0xFF8A6410)
 val SunshineMist = Color(0xFFFFF1C7)
 
+/** For things that are done and all well, such as the stories all being on the phone. */
+val Leaf = Color(0xFF1F7A3E)
+val LeafMist = Color(0xFFDFF1E4)
+
 val Ink = Color(0xFF1E2A3A)
 val InkMuted = Color(0xFF4A5568)
 val InkSubtle = Color(0xFF5A6472)

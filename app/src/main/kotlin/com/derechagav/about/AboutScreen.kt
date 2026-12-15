@@ -23,13 +23,16 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.derechagav.R
+import com.derechagav.stories.StoryDownloadStatus
+import com.derechagav.stories.StoryUpdate
 import com.derechagav.ui.BackButton
 import com.derechagav.ui.ScreenTitle
 import com.derechagav.ui.theme.InkSubtle
 import com.derechagav.ui.theme.Sand
 
 /**
- * About, opened from My Tel Aviv: the app's name and version, who made it, settings and privacy,
+ * About, opened from My Tel Aviv: the app's name and version, who made it, where the stories are
+ * up to (the first [download], an [update], or the [storyCount] on the phone), settings and privacy,
  * credits and the source code, in one scrolling screen. The back arrow and Android's Back go to [onBack].
  */
 @Composable
@@ -38,6 +41,9 @@ fun AboutScreen(
     useMobileData: Boolean,
     onUseMobileDataChange: (Boolean) -> Unit,
     modifier: Modifier = Modifier,
+    download: StoryDownloadStatus = StoryDownloadStatus.Done,
+    update: StoryUpdate? = null,
+    storyCount: Int? = null,
 ) {
     BackHandler(onBack = onBack)
     val context = LocalContext.current
@@ -61,6 +67,7 @@ fun AboutScreen(
             ) {
                 AboutHeader(version = version)
                 MadeByCard(onSupport = {}, onFeedback = context::writeFeedback)
+                StoriesCard(download = download, update = update, count = storyCount, useMobileData = useMobileData)
                 SettingsCard(
                     useMobileData = useMobileData,
                     onUseMobileDataChange = onUseMobileDataChange,

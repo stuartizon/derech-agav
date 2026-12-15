@@ -116,6 +116,15 @@ class StoryDownloadTest {
     }
 
     @Test
+    fun `counts the stories on the phone, none before the first download is complete`() {
+        assertEquals(0, download.storyCount())
+
+        download.download(manifestUrl)
+
+        assertEquals(3, download.storyCount())
+    }
+
+    @Test
     fun `keeps the stories file aside until every recording it lists has downloaded`() {
         server.remove("https://example.com/herzl.mp3")
 

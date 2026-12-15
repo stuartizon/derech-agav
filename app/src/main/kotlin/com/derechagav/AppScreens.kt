@@ -6,6 +6,7 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.produceState
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
@@ -108,10 +109,19 @@ fun AppScreens(
                 )
             }
             if (showAbout) {
+                val download by storyDownloads.status.collectAsState()
+                val update by storyDownloads.update.collectAsState()
+                // Counted each time About opens, and again once the first download is done.
+                val storyCount by produceState<Int?>(null, download) {
+                    value = if (download == StoryDownloadStatus.Done) storyDownloads.storyCount() else null
+                }
                 AboutScreen(
                     onBack = { showAbout = false },
                     useMobileData = storyDownloads.usesMobileData.collectAsState().value,
                     onUseMobileDataChange = storyDownloads::setUseMobileData,
+                    download = download,
+                    update = update,
+                    storyCount = storyCount,
                 )
             }
         } else {

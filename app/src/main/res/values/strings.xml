@@ -77,6 +77,19 @@
     <string name="about_settings">Settings</string>
     <string name="about_mobile_data">Use mobile data</string>
     <string name="about_mobile_data_body">Download the stories and their updates on mobile data too, not only on Wi-Fi</string>
+    <string name="about_stories">Stories</string>
+    <plurals name="about_stories_on_phone">
+        <item quantity="one">%1$s story on your phone</item>
+        <item quantity="other">%1$s stories on your phone</item>
+    </plurals>
+    <string name="about_stories_on_phone_count_unknown">Stories on your phone</string>
+    <string name="about_stories_on_phone_body_wifi">Walks don\'t use mobile data. New recordings download by themselves on Wi-Fi.</string>
+    <string name="about_stories_on_phone_body">Walks don\'t use mobile data. New recordings download by themselves.</string>
+    <string name="about_stories_updating">Updating, %1$d of %2$d new recordings</string>
+    <string name="about_stories_updating_body">The new ones play from your next walk.</string>
+    <string name="about_stories_downloading_body">About 800 MB in all. Walks start once they\'re all here.</string>
+    <string name="about_stories_waiting_body">The stories are about 800 MB. Or turn on Use mobile data below.</string>
+    <string name="about_stories_offline_body">They download by themselves once you\'re online.</string>
     <string name="about_permissions">Permissions</string>
     <string name="about_permissions_body">Location and notifications, in your phone\'s settings</string>
     <string name="about_credits">Credits</string>
