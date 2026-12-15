@@ -13,6 +13,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import com.derechagav.about.AboutScreen
 import com.derechagav.location.rememberLocationPermission
+import com.derechagav.notifications.rememberNotificationsPermission
 import com.derechagav.map.CentreOnMe
 import com.derechagav.map.MapScreen
 import com.derechagav.map.TelAvivMap
@@ -67,6 +68,7 @@ fun AppScreens(
     DerechAgavTheme {
         if (showMap) {
             val location = rememberLocationPermission()
+            val notifications = rememberNotificationsPermission()
             val theWalk = walk()
             LaunchedEffect(theWalk) { theWalk.loadWalked() }
             val playback = theWalk.playback
@@ -96,6 +98,7 @@ fun AppScreens(
                 onMyTelAviv = { showMyTelAviv = true },
                 storyDownload = storyDownloads.status.collectAsState().value,
                 onUseMobileData = storyDownloads::useMobileData,
+                notifications = notifications,
             )
             if (showMyTelAviv) {
                 MyTelAvivScreen(
