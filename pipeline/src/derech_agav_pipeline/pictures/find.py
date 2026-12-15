@@ -120,14 +120,14 @@ def find_pictures(
     public_url: str,
     names: list[str] | None = None,
     again: bool = False,
-    choices: dict[str, str | None] | None = None,
+    choices: dict[str, dict] | None = None,
 ) -> dict:
     """Find the stories' pictures, or only the named ones', and write them to `pictures_path`.
 
     Writes each new picture to `out` as <sha256>.webp, for uploading to R2 under app/pictures/.
     Stories already looked up are kept as they are, unless they've changed, or they're named and
-    `again` is set. A story in `choices`, by its Hebrew name, gets the Commons file chosen for
-    it, or no picture for None, and Claude is never asked about it.
+    `again` is set. A story in `choices`, by its Hebrew name, gets the Commons `file` chosen for
+    it, or no picture for None, only its `part` if given, and Claude is never asked about it.
     """
     choices = choices or {}
     stories = [e for e in json.loads(guide_path.read_text())["entries"]]
@@ -185,21 +185,26 @@ def find_pictures(
 
 def _choose(
     done: dict[str, dict],
-    choices: dict[str, str | None],
+    choices: dict[str, dict],
     stories: list[dict],
     wikimedia: Wikimedia,
     out: Path,
     public_url: str,
 ) -> None:
     """Gives each story with a chosen picture that picture, unless it already has it."""
+
+    def applied(found: dict, choice: dict) -> bool:
+        return (
+            found.get("chosen", "") == choice["file"]
+            and found.get("part") == choice.get("part")
+            and found.get("picture_size") == SIZE
+        )
+
     changed = [
         s
         for s in stories
         if s["he_name"] in choices
-        and not (
-            done.get(s["he_name"], {}).get("chosen", "") == choices[s["he_name"]]
-            and done[s["he_name"]].get("picture_size") == SIZE
-        )
+        and not applied(done.get(s["he_name"], {}), choices[s["he_name"]])
     ]
     ids = sorted(
         {
@@ -211,7 +216,7 @@ def _choose(
     entities = wikimedia.entities(ids) if ids else {}
     for story in changed:
         key = story["he_name"]
-        file = choices[key]
+        file, part = choices[key]["file"], choices[key].get("part")
         previous = done.get(key, {})
         entity = entities.get(previous.get("wikidata") or "")
         # A face is looked for only in a person's picture, or when who it's about isn't known.
@@ -220,7 +225,8 @@ def _choose(
             "input_hash": input_hash(story),
             "wikidata": previous.get("wikidata"),
             "chosen": file,
-            "picture": _picture({"image": file, "person": person}, wikimedia, out, public_url)
+            **({"part": part} if part else {}),
+            "picture": _picture({"image": file, "person": person}, wikimedia, out, public_url, part)
             if file
             else None,
             "picture_size": SIZE,
@@ -247,13 +253,17 @@ def _crop_again(done: dict[str, dict], wikimedia: Wikimedia, out: Path, public_u
             found["picture_size"] = SIZE
 
 
-def _picture(entry: dict, wikimedia: Wikimedia, out: Path, public_url: str) -> dict | None:
+def _picture(
+    entry: dict, wikimedia: Wikimedia, out: Path, public_url: str, part: list | None = None
+) -> dict | None:
     if not entry["image"]:
         return None
     file = wikimedia.picture(entry["image"])
     if not usable(file["licence"]):
         return None
-    webp = square_picture(wikimedia.download(file["url"]), faces=entry["person"])
+    webp = square_picture(
+        wikimedia.download(file["url"]), faces=entry["person"], part=tuple(part) if part else None
+    )
     sha256 = hashlib.sha256(webp).hexdigest()
     (out / f"{sha256}.webp").write_bytes(webp)
     return {

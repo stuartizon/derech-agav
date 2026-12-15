@@ -35,6 +35,16 @@
     "הגימנסיה העברית הרצליה": {
       "name": "Herzliya Hebrew Gymnasium",
       "file": "Herzliya_Hebrew_Gymnasium,_Tel_Aviv.jpg"
+    },
+    "אלכסנדר ינאי": {
+      "name": "Alexander Jannaeus",
+      "file": "Alexander_Jannaeus_coin.JPG",
+      "part": [
+        0.47,
+        0,
+        0.53,
+        1
+      ]
     }
   }
 }

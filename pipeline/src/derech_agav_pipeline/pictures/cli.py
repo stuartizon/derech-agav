@@ -31,8 +31,7 @@ def find_main() -> None:
     args = parser.parse_args()
     choices = {}
     if args.choices and args.choices.exists():
-        chosen = json.loads(args.choices.read_text())["choices"]
-        choices = {key: choice["file"] for key, choice in chosen.items()}
+        choices = json.loads(args.choices.read_text())["choices"]
     pictures = find_pictures(
         args.en,
         args.pictures,

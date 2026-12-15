@@ -56,10 +56,26 @@ def find_face(picture: Image.Image) -> Box | None:
     return Box(int(left), int(top), int(width), int(height))
 
 
-def square_picture(data: bytes, faces: bool = True) -> bytes:
-    """The picture cropped square, around its face if `faces` and it has one, as a WebP."""
+def square_picture(
+    data: bytes, faces: bool = True, part: tuple[float, float, float, float] | None = None
+) -> bytes:
+    """The picture cropped square, around its face if `faces` and it has one, as a WebP.
+
+    With `part`, only that part of the picture is used: its left, top, width and height, each as
+    a fraction of the picture's, such as (0, 0, 0.5, 1) for its left half.
+    """
     with Image.open(io.BytesIO(data)) as opened:
         picture = ImageOps.exif_transpose(opened).convert("RGB")
+    if part:
+        left, top, width, height = part
+        picture = picture.crop(
+            (
+                round(left * picture.width),
+                round(top * picture.height),
+                round((left + width) * picture.width),
+                round((top + height) * picture.height),
+            )
+        )
     face = find_face(picture) if faces else None
     box = square_around(picture.width, picture.height, face)
     square = picture.crop((box.left, box.top, box.left + box.width, box.top + box.height))

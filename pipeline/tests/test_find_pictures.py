@@ -331,7 +331,9 @@ def test_looks_for_a_face_in_a_chosen_picture_only_when_the_story_is_about_a_per
     run(tmp_path, [BIALIK, AV], {"Hayim Nahman Bialik": "Q359705", "Av": "Q2"})
     looked: list[bool] = []
     monkeypatch.setattr(
-        find, "square_picture", lambda p, faces: looked.append(faces) or square_picture(p, faces)
+        find,
+        "square_picture",
+        lambda p, faces, **kwargs: looked.append(faces) or square_picture(p, faces),
     )
 
     run(
