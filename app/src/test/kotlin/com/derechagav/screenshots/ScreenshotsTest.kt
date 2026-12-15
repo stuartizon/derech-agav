@@ -17,6 +17,7 @@ import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import com.derechagav.R
 import com.derechagav.about.AboutScreen
+import com.derechagav.about.LicensesScreen
 import com.derechagav.mytelaviv.MyTelAvivScreen
 import com.derechagav.location.LocationPermission
 import com.derechagav.map.CentreOnMe
@@ -398,6 +399,19 @@ class ScreenshotsTest {
         composeRule.setContent { DerechAgavTheme { AboutScreen(onBack = {}, useMobileData = false, onUseMobileDataChange = {}, storyCount = 1819) } }
         composeRule.onNodeWithText("Made in Tel Aviv").performScrollTo()
         capture("about-end")
+    }
+
+    @Test
+    fun `open-source licenses`() {
+        composeRule.setContent { DerechAgavTheme { LicensesScreen(onBack = {}) } }
+        capture("open-source-licenses")
+    }
+
+    @Test
+    fun `an open-source license`() {
+        composeRule.setContent { DerechAgavTheme { LicensesScreen(onBack = {}) } }
+        composeRule.onNodeWithText("Activity").performClick()
+        captureScreen("open-source-license")
     }
 
     @Test

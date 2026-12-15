@@ -2,6 +2,7 @@ package com.derechagav.about
 
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
@@ -15,11 +16,16 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.derechagav.R
@@ -33,7 +39,8 @@ import com.derechagav.ui.theme.Sand
 /**
  * About, opened from My Tel Aviv: the app's name and version, who made it, where the stories are
  * up to (the first [download], an [update], or the [storyCount] on the phone), settings and privacy,
- * credits and the source code, in one scrolling screen. The back arrow and Android's Back go to [onBack].
+ * credits, the source code and the open-source licenses, in one scrolling screen. The licenses open
+ * over it. The back arrow and Android's Back go to [onBack].
  */
 @Composable
 fun AboutScreen(
@@ -48,8 +55,14 @@ fun AboutScreen(
     BackHandler(onBack = onBack)
     val context = LocalContext.current
     val version = remember(context) { context.versionText() }
-    // A Surface takes the touches, so nothing underneath can be reached through it.
-    Surface(color = Sand, modifier = modifier.fillMaxSize()) {
+    var showLicenses by rememberSaveable { mutableStateOf(false) }
+    Box(modifier.fillMaxSize()) {
+    // A Surface takes the touches, so nothing underneath can be reached through it. Under the
+    // licenses it's out of reach for TalkBack too.
+    Surface(
+        color = Sand,
+        modifier = if (showLicenses) Modifier.fillMaxSize().clearAndSetSemantics {} else Modifier.fillMaxSize(),
+    ) {
         Column(Modifier.statusBarsPadding()) {
             Row(
                 verticalAlignment = Alignment.CenterVertically,
@@ -74,7 +87,10 @@ fun AboutScreen(
                     onPermissions = context::openAppSettings,
                 )
                 CreditsCard(onMapCopyright = { context.openWebPage(AboutLinks.MAP_COPYRIGHT) })
-                OpenSourceCard(onSourceCode = { context.openWebPage(AboutLinks.SOURCE_CODE) })
+                OpenSourceCard(
+                    onSourceCode = { context.openWebPage(AboutLinks.SOURCE_CODE) },
+                    onLicenses = { showLicenses = true },
+                )
                 Text(
                     text = stringResource(R.string.about_made_in),
                     style = MaterialTheme.typography.bodySmall,
@@ -84,5 +100,7 @@ fun AboutScreen(
                 )
             }
         }
+    }
+    if (showLicenses) LicensesScreen(onBack = { showLicenses = false })
     }
 }

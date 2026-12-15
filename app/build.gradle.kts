@@ -213,7 +213,6 @@ dependencies {
     implementation(libs.androidx.work.runtime)
     implementation(libs.maplibre.android)
     implementation(libs.androidx.media3.exoplayer)
-    implementation(libs.aboutlibraries.compose.m3)
     debugImplementation(libs.androidx.compose.ui.tooling)
     debugImplementation(libs.androidx.compose.ui.test.manifest)
 

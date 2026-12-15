@@ -130,7 +130,7 @@ class AboutScreenTest {
 
         composeRule.onNodeWithText("MapLibre Android").performClick()
 
-        composeRule.onNodeWithText("HarfBuzz", substring = true).assertExists()
+        composeRule.onNodeWithText("RapidJSON", substring = true).assertExists()
     }
 
     @Test
