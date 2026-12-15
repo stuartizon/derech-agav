@@ -1164,7 +1164,24 @@
     "רבי אליעזר בן הורקנוס": {
       "input_hash": "70aceaf9657421a7a0cf48314e8d212f1b5c892362b68685599e0b3fdbc964da",
       "wikidata": "Q1329310",
-      "picture": null
+      "chosen": "raw/pictures/rylands-haggadah-62.jpg",
+      "part": [
+        0.7068,
+        0.255,
+        0.1905,
+        0.155
+      ],
+      "picture": {
+        "url": "https://pub-5e092e9cf4bc41f39b4debb908ef6ee7.r2.dev/app/pictures/7755eda82df3d8d7866c76318048cc670060655d255df0d5e810a2c8e5c8270b.webp",
+        "sha256": "7755eda82df3d8d7866c76318048cc670060655d255df0d5e810a2c8e5c8270b",
+        "credit": {
+          "author": "Rylands Haggadah",
+          "licence": "Public domain",
+          "licence_url": null,
+          "source": "https://www.digitalcollections.manchester.ac.uk/view/MS-HEBREW-00006/62"
+        }
+      },
+      "picture_size": 768
     },
     "אליפלט": {
       "input_hash": "4b65d9ad6675edb64d7b45668db99c9b2787ef2a250e6ef2c14f072a14cbc451",
@@ -17636,14 +17653,21 @@
     "רבי עקיבא": {
       "input_hash": "a9a5b21b972f162beeb53877b7b6693d57b1298c904bcf66a90f596f2044e6b5",
       "wikidata": "Q310821",
+      "chosen": "raw/pictures/rylands-haggadah-62.jpg",
+      "part": [
+        0.7007,
+        0.62,
+        0.1905,
+        0.155
+      ],
       "picture": {
-        "url": "https://pub-5e092e9cf4bc41f39b4debb908ef6ee7.r2.dev/app/pictures/f84815967847887e85bc4cec104a539c1701d75651a6682b173e2f8e1651bbf0.webp",
-        "sha256": "f84815967847887e85bc4cec104a539c1701d75651a6682b173e2f8e1651bbf0",
+        "url": "https://pub-5e092e9cf4bc41f39b4debb908ef6ee7.r2.dev/app/pictures/370e78b2d428a6a1e781112c0d2c998daa163a9ea1b118d37371d2cc1d8e03b7.webp",
+        "sha256": "370e78b2d428a6a1e781112c0d2c998daa163a9ea1b118d37371d2cc1d8e03b7",
         "credit": {
-          "author": "Unknown author",
+          "author": "Rylands Haggadah",
           "licence": "Public domain",
           "licence_url": null,
-          "source": "https://commons.wikimedia.org/wiki/File:Akiva.png"
+          "source": "https://www.digitalcollections.manchester.ac.uk/view/MS-HEBREW-00006/62"
         }
       },
       "picture_size": 768
@@ -17698,14 +17722,21 @@
     "רבן גמליאל": {
       "input_hash": "ae071f3d735dc937e195b5d0d29c68eba2d2799a3c755407cffb238123cd53c5",
       "wikidata": "Q310584",
+      "chosen": "raw/pictures/rylands-haggadah-66.jpg",
+      "part": [
+        0.7353,
+        0.4,
+        0.2083,
+        0.17
+      ],
       "picture": {
-        "url": "https://pub-5e092e9cf4bc41f39b4debb908ef6ee7.r2.dev/app/pictures/110bb65040c6f9c33db05eaa041b135c04f7e9d67a55ad7746bde0d640884083.webp",
-        "sha256": "110bb65040c6f9c33db05eaa041b135c04f7e9d67a55ad7746bde0d640884083",
+        "url": "https://pub-5e092e9cf4bc41f39b4debb908ef6ee7.r2.dev/app/pictures/bebd6ae56ac537ec66fa181f120b7e2fe434cb95f95c5defd60e4eb700a3d0eb.webp",
+        "sha256": "bebd6ae56ac537ec66fa181f120b7e2fe434cb95f95c5defd60e4eb700a3d0eb",
         "credit": {
-          "author": "Unknown author",
+          "author": "Rylands Haggadah",
           "licence": "Public domain",
           "licence_url": null,
-          "source": "https://commons.wikimedia.org/wiki/File:Brockhaus_and_Efron_Jewish_Encyclopedia_e6_135-0.jpg"
+          "source": "https://www.digitalcollections.manchester.ac.uk/view/MS-HEBREW-00006/66"
         }
       },
       "picture_size": 768
