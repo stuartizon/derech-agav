@@ -54,6 +54,8 @@ class FakeWikimedia:
         return {i: self.entities_by_id[i] for i in ids}
 
     def picture(self, file: str) -> dict:
+        if file not in self.files:
+            raise WikimediaError(f"No file {file} on Commons")
         return self.files[file]
 
     def download(self, url: str) -> bytes:
@@ -386,3 +388,11 @@ def test_puts_a_see_through_picture_on_white_not_black() -> None:
     with Image.open(io.BytesIO(square)) as picture:
         pixel = picture.convert("RGB").getpixel((10, 10))
     assert pixel == (255, 255, 255)
+
+
+def test_keeps_a_storys_picture_when_its_chosen_file_is_not_on_commons(tmp_path: Path) -> None:
+    first = run(tmp_path, [BIALIK], {"Hayim Nahman Bialik": "Q359705"})["pictures"]
+
+    chosen = run(tmp_path, [BIALIK], {}, choices={"ביאליק, חיים נחמן": {"file": "Elsewhere.jpg"}})
+
+    assert chosen["pictures"] == first
