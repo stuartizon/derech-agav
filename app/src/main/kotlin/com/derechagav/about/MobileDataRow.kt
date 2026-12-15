@@ -1,5 +1,6 @@
 package com.derechagav.about
 
+import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -10,6 +11,7 @@ import androidx.compose.foundation.selection.toggleable
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
@@ -24,17 +26,25 @@ import com.derechagav.ui.theme.InkMuted
 
 /**
  * Whether the stories, and their updates, may download on mobile data, with a switch. The whole
- * row toggles it, not only the switch, as in Android's own settings.
+ * row toggles it, not only the switch, as in Android's own settings. Only the switch shows the
+ * touch, with no ripple across the row, since the switch moving already shows it.
  */
 @Composable
 fun MobileDataRow(checked: Boolean, onCheckedChange: (Boolean) -> Unit, modifier: Modifier = Modifier) {
+    val touches = remember { MutableInteractionSource() }
     Row(
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(12.dp),
         modifier = modifier
             .fillMaxWidth()
             .heightIn(min = 48.dp)
-            .toggleable(value = checked, role = Role.Switch, onValueChange = onCheckedChange)
+            .toggleable(
+                value = checked,
+                interactionSource = touches,
+                indication = null,
+                role = Role.Switch,
+                onValueChange = onCheckedChange,
+            )
             .padding(vertical = 8.dp),
     ) {
         Column(Modifier.weight(1f)) {
@@ -54,7 +64,7 @@ fun MobileDataRow(checked: Boolean, onCheckedChange: (Boolean) -> Unit, modifier
                 modifier = Modifier.padding(top = 2.dp),
             )
         }
-        // The row takes the touches, so the switch only shows the setting.
-        Switch(checked = checked, onCheckedChange = null)
+        // The row takes the touches, and shares them with the switch so its knob shows the press.
+        Switch(checked = checked, onCheckedChange = null, interactionSource = touches)
     }
 }
