@@ -56,6 +56,13 @@ def find_face(picture: Image.Image) -> Box | None:
     return Box(int(left), int(top), int(width), int(height))
 
 
+def _on_white(picture: Image.Image) -> Image.Image:
+    """The picture in RGB, with any see-through part white, as on its Commons page, not black."""
+    rgba = picture.convert("RGBA")
+    white = Image.new("RGBA", rgba.size, "white")
+    return Image.alpha_composite(white, rgba).convert("RGB")
+
+
 def square_picture(
     data: bytes, faces: bool = True, part: tuple[float, float, float, float] | None = None
 ) -> bytes:
@@ -65,7 +72,7 @@ def square_picture(
     a fraction of the picture's, such as (0, 0, 0.5, 1) for its left half.
     """
     with Image.open(io.BytesIO(data)) as opened:
-        picture = ImageOps.exif_transpose(opened).convert("RGB")
+        picture = _on_white(ImageOps.exif_transpose(opened))
     if part:
         left, top, width, height = part
         picture = picture.crop(
