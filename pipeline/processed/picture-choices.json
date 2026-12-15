@@ -81,6 +81,10 @@
         0.5,
         1
       ]
+    },
+    "ברזיל": {
+      "name": "Brazil",
+      "file": "Flag_of_Brazil.svg"
     }
   }
 }
