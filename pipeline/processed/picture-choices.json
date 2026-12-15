@@ -71,6 +71,16 @@
     "בנימין מטוּדֶלָה": {
       "name": "Benjamin of Tudela",
       "file": "Benjamín_de_Tudela_(cropped).jpg"
+    },
+    "בר כוכבא שמעון": {
+      "name": "Simon Bar Kokhba",
+      "file": "Barkokhba-silver-tetradrachm.jpg",
+      "part": [
+        0,
+        0,
+        0.5,
+        1
+      ]
     }
   }
 }
