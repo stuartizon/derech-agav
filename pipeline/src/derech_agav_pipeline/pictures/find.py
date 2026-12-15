@@ -195,7 +195,7 @@ def _choose(
 
     def applied(found: dict, choice: dict) -> bool:
         return (
-            found.get("chosen", "") == choice["file"]
+            found.get("chosen", "") == _chosen(choice)
             and found.get("part") == choice.get("part")
             and found.get("picture_size") == SIZE
         )
@@ -216,17 +216,21 @@ def _choose(
     entities = wikimedia.entities(ids) if ids else {}
     for story in changed:
         key = story["he_name"]
-        file, part = choices[key]["file"], choices[key].get("part")
+        choice = choices[key]
+        file, part = _chosen(choice), choice.get("part")
         previous = done.get(key, {})
         entity = entities.get(previous.get("wikidata") or "")
         # A face is looked for only in a person's picture, or when who it's about isn't known.
         person = entity is None or _PERSON in _values(entity, "P31")
         try:
-            picture = (
-                _picture({"image": file, "person": person}, wikimedia, out, public_url, part)
-                if file
-                else None
-            )
+            if "image" in choice:
+                picture = _saved_picture(choice, out, public_url)
+            elif file:
+                picture = _picture(
+                    {"image": file, "person": person}, wikimedia, out, public_url, part
+                )
+            else:
+                picture = None
         except WikimediaError as error:
             # The story keeps the picture it had, and the next run tries again.
             print(f"Couldn't use the picture chosen for {key}: {error}", file=sys.stderr)
@@ -242,6 +246,30 @@ def _choose(
             "picture": picture,
             "picture_size": SIZE,
         }
+
+
+def _chosen(choice: dict) -> str | None:
+    """What was chosen: a Commons file's name, or the path of a picture saved in the repo."""
+    return choice["image"] if "image" in choice else choice["file"]
+
+
+def _saved_picture(choice: dict, out: Path, public_url: str) -> dict:
+    """A picture saved in the repo, cropped to the part chosen, with the credit written for it.
+
+    For pictures that aren't on Commons, such as a public domain manuscript a library shares
+    itself, so the part chosen is all that's kept and no face is looked for.
+    """
+    part = choice.get("part")
+    webp = square_picture(
+        Path(choice["image"]).read_bytes(), faces=False, part=tuple(part) if part else None
+    )
+    sha256 = hashlib.sha256(webp).hexdigest()
+    (out / f"{sha256}.webp").write_bytes(webp)
+    return {
+        "url": f"{public_url}/app/pictures/{sha256}.webp",
+        "sha256": sha256,
+        "credit": choice["credit"],
+    }
 
 
 def _crop_again(done: dict[str, dict], wikimedia: Wikimedia, out: Path, public_url: str) -> None:

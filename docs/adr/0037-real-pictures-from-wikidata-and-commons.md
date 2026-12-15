@@ -20,6 +20,7 @@ The hard part is the right picture for the right story: people share names, and 
 - Run it by hand from a workflow, since Claude's answers cost money and Wikimedia limits shared cloud addresses, and check every picture on a review page before it merges.
 - Stories with no usable picture keep their initials for now.
 - A story's picture can be chosen by hand, as a Commons file, where Wikidata's picture isn't the best one, such as a painting where Commons has a photo. Claude isn't asked about those stories.
+- A public domain picture that isn't on Commons, such as a page of a manuscript shared by the library that holds it, can be saved in the repo and chosen for a story, with its credit written by hand. Its licence is the work's, public domain, as Commons would record a faithful photo of a public domain artwork, not the library's licence for its photo.
 
 ## Alternatives considered
 

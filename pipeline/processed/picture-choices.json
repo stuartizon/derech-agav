@@ -127,6 +127,54 @@
     "רש\"י": {
       "name": "Rashi",
       "file": "Postcard_portrait_of_Rashi_by_Meir_Kunstadt,_early_1900s.jpg"
+    },
+    "רבן גמליאל": {
+      "name": "Rabban Gamliel",
+      "image": "raw/pictures/rylands-haggadah-66.jpg",
+      "part": [
+        0.7353,
+        0.4,
+        0.2083,
+        0.17
+      ],
+      "credit": {
+        "author": "Rylands Haggadah",
+        "licence": "Public domain",
+        "licence_url": null,
+        "source": "https://www.digitalcollections.manchester.ac.uk/view/MS-HEBREW-00006/66"
+      }
+    },
+    "רבי אליעזר בן הורקנוס": {
+      "name": "Rabbi Eliezer ben Horkanus",
+      "image": "raw/pictures/rylands-haggadah-62.jpg",
+      "part": [
+        0.7068,
+        0.255,
+        0.1905,
+        0.155
+      ],
+      "credit": {
+        "author": "Rylands Haggadah",
+        "licence": "Public domain",
+        "licence_url": null,
+        "source": "https://www.digitalcollections.manchester.ac.uk/view/MS-HEBREW-00006/62"
+      }
+    },
+    "רבי עקיבא": {
+      "name": "Rabbi Akiva",
+      "image": "raw/pictures/rylands-haggadah-62.jpg",
+      "part": [
+        0.7007,
+        0.62,
+        0.1905,
+        0.155
+      ],
+      "credit": {
+        "author": "Rylands Haggadah",
+        "licence": "Public domain",
+        "licence_url": null,
+        "source": "https://www.digitalcollections.manchester.ac.uk/view/MS-HEBREW-00006/62"
+      }
     }
   }
 }
