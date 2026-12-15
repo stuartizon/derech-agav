@@ -295,6 +295,10 @@
     "הכינור": {
       "name": "Violin",
       "file": "Stainer.jpg"
+    },
+    "הצבר": {
+      "name": "Prickly Pear",
+      "file": "Prickly_Pear_Closeup.jpg"
     }
   }
 }
