@@ -355,7 +355,9 @@ def test_crops_only_the_part_of_a_picture_chosen() -> None:
     right = square_picture(out.getvalue(), faces=False, part=(0.5, 0, 0.5, 1))
 
     with Image.open(io.BytesIO(right)) as picture:
-        red, green, blue = picture.convert("RGB").getpixel((10, 10))
+        pixel = picture.convert("RGB").getpixel((10, 10))
+    assert isinstance(pixel, tuple)
+    red, _, blue = pixel
     assert blue > 200 and red < 50
 
 
