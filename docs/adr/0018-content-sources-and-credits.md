@@ -2,7 +2,7 @@
 
 Date: 2026-11-28
 
-Its source for streets named since 2005 is superseded by [0031](0031-streets-named-since-2005-from-the-municipality-s-pdf.md).
+Its source for streets named since 2005 is superseded by [0031](0031-streets-named-since-2005-from-the-municipality-s-pdf.md), and its portraits and their credits by [0037](0037-real-pictures-from-wikidata-and-commons.md).
 
 ## Context
 

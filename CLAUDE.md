@@ -17,7 +17,7 @@ Guidance for Claude working in this repository. The README and CONTRIBUTING.md, 
 
 - Street and person IDs in the content are permanent ([ADR 0016](docs/adr/0016-publish-content-as-versioned-json.md)). Never renumber or reuse them, because user progress depends on them.
 - Never log, send or store location, or the IDs of streets or stories a user has played, anywhere off the phone ([ADR 0015](docs/adr/0015-no-analytics-crash-data-from-android-vitals.md)). Location permission is "while using the app" only ([ADR 0011](docs/adr/0011-location-only-while-using-the-app.md)).
-- Don't regenerate audio or portraits that haven't changed. Generation is keyed by input hash and costs money ([ADR 0019](docs/adr/0019-build-and-publish-content-in-ci.md)).
+- Don't regenerate audio or look up pictures again for stories that haven't changed. Both are keyed by input hash and cost money ([ADR 0019](docs/adr/0019-build-and-publish-content-in-ci.md)).
 
 ## Other guidance
 

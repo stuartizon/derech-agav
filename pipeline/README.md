@@ -4,13 +4,14 @@ The offline content pipeline, in Python ([ADR 0013](../docs/adr/0013-build-the-c
 
 ## Data sources
 
-The pipeline works from three outside sources:
+The pipeline works from four outside sources:
 
 | Source | What it gives us | How it gets here | Kept in |
 | --- | --- | --- | --- |
 | [OpenStreetMap](https://www.openstreetmap.org), from the [Geofabrik extract for Israel](https://download.geofabrik.de/asia/israel-and-palestine.html) | The offline map, and the street shapes the app works out your street from | The **Refresh OpenStreetMap data** workflow, monthly or by hand | Cloudflare R2, as it's too large to commit. `raw/osm.properties` pins the extract every build uses |
 | The Tel Aviv-Yafo Municipality's [street guide](https://he.wikisource.org/wiki/מדריך_רחובות_תל_אביב_יפו), on Hebrew Wikisource, and its [PDF of the streets named since 2005](https://www.tel-aviv.gov.il/Visitors/KnowTelAviv/Pages/streets.aspx) | The text the stories start from, one entry per street namesake | `./go fetch-street-guide`, by hand on your own computer, since the municipality's site turns away cloud machines | `raw/street-guide.json`, parsed |
 | The national [street register](https://data.gov.il/he/datasets/population_authority/israel-streets-synom), on data.gov.il | Official street codes, which become the permanent street IDs | `./go fetch-street-register`, by hand on your own computer, since data.gov.il turns away some cloud machines | `raw/street-register.json` |
+| [Wikidata](https://www.wikidata.org) and [Wikimedia Commons](https://commons.wikimedia.org) | A real picture of who or what each story is about, with its credit | `./go find-pictures`, from the **Find pictures** workflow, since Wikimedia limits shared cloud addresses | The pictures on Cloudflare R2, and what was found in `processed/pictures.json` |
 
 `raw/` holds only copies of outside data, written by the fetch commands and the refresh workflow, or a pin to one. Don't edit them by hand; fetch them again.
 
@@ -19,9 +20,10 @@ The pipeline works from three outside sources:
 - `street-guide.en.json`: the guide's English translation (see [Translating it](#translating-it)).
 - `pointed-names.json`: the Hebrew names the stories are recorded with (see [Pointed names](#pointed-names)).
 - `recordings.json`: the stories recorded so far, each with its MP3's URL on R2 (see [Recording the stories](#recording-the-stories)).
+- `pictures.json`: each story's Wikidata entry and picture, with the picture's URL on R2 and its credit (see [Finding the pictures](#finding-the-pictures)).
 - `street-index.json`: one row for each street, with its permanent ID (see [Street IDs](#street-ids)), the guide entry that tells its story (see [Matching it to the streets](#matching-it-to-the-streets)), each with how it was matched, and its English name (see [English names](#english-names)). The refresh workflow adds rows for new streets, for a person to check (see [Checking new streets](#checking-new-streets)).
 
-The map, the street shapes and the stories file aren't committed. CI builds the map and street shapes from the pinned extract and uploads them to Cloudflare R2, and the app pins them (see [The map](#the-map)). CI builds the stories file from the translation, the recordings and the street index, and publishes it to R2, where the app downloads it (see [The stories file](#the-stories-file)).
+The map, the street shapes and the stories file aren't committed. CI builds the map and street shapes from the pinned extract and uploads them to Cloudflare R2, and the app pins them (see [The map](#the-map)). CI builds the stories file from the translation, the recordings, the pictures and the street index, and publishes it to R2, where the app downloads it (see [The stories file](#the-stories-file)).
 
 ## How the steps fit together
 
@@ -145,7 +147,8 @@ The app bundles the map and the street shapes, and downloads the stories (see [O
 | `fetch-street-register` | By hand, on your own computer | data.gov.il turns away some cloud machines. The register changes only when streets are named |
 | `translate-street-guide` | By hand | Each run costs money, and the translation is reviewed in a pull request |
 | `record-stories` | By hand, from the **Record stories** workflow in the Actions tab | Each recording costs money, and is listened to before it ships |
-| `build-stories`, `build-manifest` | In CI's **publish-stories** job, after a merge to `main` that changes the translation, the recordings, the street index or their code, or when started by hand from the Actions tab on `main` | The app downloads the stories, so they're published from `main` only, after review, and reach installed apps without a new release |
+| `find-pictures` | By hand, from the **Find pictures** workflow in the Actions tab | Claude's answers cost money, each picture is checked before it ships, and Wikimedia limits shared cloud addresses |
+| `build-stories`, `build-manifest` | In CI's **publish-stories** job, after a merge to `main` that changes the translation, the recordings, the pictures, the street index or their code, or when started by hand from the Actions tab on `main` | The app downloads the stories, so they're published from `main` only, after review, and reach installed apps without a new release |
 
 They're all in one Python project because they share code, and the street shapes build uses the register and the guide.
 
@@ -316,6 +319,19 @@ It needs `GEMINI_API_KEY` and `R2_PUBLIC_URL`, and costs money, so it's usually 
 
 To listen to them, open the link in the run's summary: a web page on R2, `review/<branch>.html`, with every story the branch has recorded, its audio, the text the app shows and the spoken text. Stories whose take still has problems come first, with what was written and heard, then the rest, newest take first, with when each was recorded, in Israel time, and the stories new or re-taken since `main` marked. Recordings made before takes were timed come after, those new or re-taken first. Run the workflow with no stories to only make the page. `./go review-recordings BEFORE` builds the same page as `out/review.html`, marking the stories new or re-taken since `BEFORE`, an earlier `recordings.json`; the page plays the recordings from R2.
 
+### Finding the pictures
+
+Each story shows a real picture of who or what it's about, where Wikimedia Commons has one we can use ([ADR 0037](../docs/adr/0037-real-pictures-from-wikidata-and-commons.md)). `./go find-pictures` finds them, for every story, or only the named ones, by English or Hebrew name. For each story it:
+
+1. Searches Wikidata by the story's English name and its Hebrew name, in the usual order ("חיים נחמן ביאליק", not the guide's "ביאליק, חיים נחמן"), without titles such as Rabbi, Dr. or הרב. Entries that are only a name, such as "Bialik (family name)", or a disambiguation page are left out.
+2. Asks Claude (`claude-opus-5-5`) which of the entries found the story is about, from the story's English name and text and each entry's name, description and dates, or none. People often share a name (three biblical Abimelechs, a footballer called David Elazar), so it checks the facts, and it answers none when it isn't sure: a missing picture is better than a wrong one. All the stories go to Claude in one batch, through its [Batch API](https://platform.claude.com/docs/en/build-with-claude/batch-processing), at half the price; a batch usually takes minutes. The prompt is in `src/derech_agav_pipeline/pictures/pick.py`.
+3. Takes the entry's picture on Commons, its Wikidata `P18`, if its licence lets the app show it, cropped, with a credit: public domain, CC0, CC BY or CC BY-SA. Not GFDL, GPL, or licences that forbid changes or commercial use.
+4. Crops it square for the app's players: around the face, with room for the whole head and the top of the shoulders, when the entry is a person and OpenCV finds a face; otherwise the top of a tall picture, where a portrait's head is, or the middle of a wide one. It's saved at 512 by 512 pixels as a WebP, named by its SHA-256, into `out/pictures/`.
+
+It lists every story it looked up in `processed/pictures.json`, by the story's Hebrew name, with its `wikidata` ID, or `null`, and its `picture`, or `null`: the picture's `url` on R2 (`app/pictures/<sha256>.webp`), `sha256`, and `credit`, the picture's `author`, `licence`, `licence_url` and `source`, its page on Commons. Each has an `input_hash` of the story and Claude's prompt and model, so a story is only looked up again when one of those changes, or when it's named with `--again`. It prints how many stories it found pictures for.
+
+It needs `ANTHROPIC_API_KEY` and `R2_PUBLIC_URL`, and costs money: about half a US cent a story. So it's run from the **Find pictures** workflow in the Actions tab, on a branch: give it stories one per line, or none for every story not yet looked up, and tick "again" to look the named ones up again. The workflow uploads the new pictures to R2 and commits `processed/pictures.json` back to the branch, and links a page on R2, `review/pictures-<branch>.html`, with every story's picture, credit and Wikidata entry, for checking before the pull request merges. `./go review-pictures` builds the same page as `out/pictures.html`. To drop a wrong picture, set the story's `picture` to `null` by hand: later runs keep it so, until the story's text changes.
+
 ### Matching it to the streets
 
 When `build-street-shapes --add-new-streets` adds a row for a new street, it also links the street to its entry in the guide, by comparing their Hebrew names, in the row's `guide_entry` and `guide_entry_matched_by`. The two sources write names differently: "שדרות רוטשילד" in OpenStreetMap is "רוטשילד, בנימין אדמונד דה, הברון" in the guide. So names are compared as sets of words, without Hebrew points, punctuation, street types like "שדרות" or "סמטת", or titles like "הרב" or "ד\"ר". A street matches an entry when:
@@ -337,6 +353,7 @@ Most streets with no entry are numbered streets, bridges, parks and squares. Mos
 - `name`: the English name of who or what it's about, from the translation.
 - `text`: the English text, starting with its opening in place of the words it replaces (see [Translating it](#translating-it)).
 - `recording`: the recording's `url` on R2, `sha256` and length in `seconds`, from `processed/recordings.json`.
+- `picture`, if it has one: the picture's `url` on R2, `sha256` and `credit` (`author`, `licence`, `licence_url` and `source`), from `processed/pictures.json`. A story without one has no `picture`.
 - `streets`: the permanent IDs of the streets whose row in the street index names this entry.
 
 Only stories with a recording and at least one street go in. The app finds the story for the street you're on by its ID, so the street shapes don't say which story a street has. The code is in `src/derech_agav_pipeline/stories/`.
