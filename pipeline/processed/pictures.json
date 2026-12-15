@@ -6010,14 +6010,15 @@
     "היסמין": {
       "input_hash": "ddcc1fbaca83da7b5ed75f45fd71fd48d46eb12292a8c26d8b5a6b49990b985d",
       "wikidata": "Q82014",
+      "chosen": "Jasminum_sambac_'Grand_Duke_of_Tuscany'.jpg",
       "picture": {
-        "url": "https://pub-5e092e9cf4bc41f39b4debb908ef6ee7.r2.dev/app/pictures/ae833f32a8dba1b27bec86639b0a106c840da502b252ae19a4d355944526bb94.webp",
-        "sha256": "ae833f32a8dba1b27bec86639b0a106c840da502b252ae19a4d355944526bb94",
+        "url": "https://pub-5e092e9cf4bc41f39b4debb908ef6ee7.r2.dev/app/pictures/4001b6428aa1e4699a1357bb2e0d615d0d084c304dc6c5e31d2ea3b99b333982.webp",
+        "sha256": "4001b6428aa1e4699a1357bb2e0d615d0d084c304dc6c5e31d2ea3b99b333982",
         "credit": {
-          "author": "HelenOnline",
-          "licence": "CC BY-SA 3.0",
-          "licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
-          "source": "https://commons.wikimedia.org/wiki/File:Chinese_jasmine_in_spring_bloom.JPG"
+          "author": "Scott Zona",
+          "licence": "CC BY 2.0",
+          "licence_url": "https://creativecommons.org/licenses/by/2.0",
+          "source": "https://commons.wikimedia.org/wiki/File:Jasminum_sambac_%27Grand_Duke_of_Tuscany%27.jpg"
         }
       },
       "picture_size": 768
@@ -6025,14 +6026,15 @@
     "הירדן": {
       "input_hash": "e667d21ee9172f5bc9b5d17e3fbd27220049192f4ea06245d8b4e403fc1c5159",
       "wikidata": "Q40059",
+      "chosen": "20100923_mer_morte13.JPG",
       "picture": {
-        "url": "https://pub-5e092e9cf4bc41f39b4debb908ef6ee7.r2.dev/app/pictures/070eff698f87140ea5c7e40f2e341c9f681b0a0f964d06464ed6817dbff8a9f2.webp",
-        "sha256": "070eff698f87140ea5c7e40f2e341c9f681b0a0f964d06464ed6817dbff8a9f2",
+        "url": "https://pub-5e092e9cf4bc41f39b4debb908ef6ee7.r2.dev/app/pictures/d84f01f54e69b6407108b793057b5e5fe9f55899f6cb26e0713ef26646915161.webp",
+        "sha256": "d84f01f54e69b6407108b793057b5e5fe9f55899f6cb26e0713ef26646915161",
         "credit": {
-          "author": "User:Matthäus Wander",
-          "licence": "Public domain",
-          "licence_url": null,
-          "source": "https://commons.wikimedia.org/wiki/File:Aerial_jordan.jpg"
+          "author": "Jean Housen",
+          "licence": "CC BY-SA 3.0",
+          "licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
+          "source": "https://commons.wikimedia.org/wiki/File:20100923_mer_morte13.JPG"
         }
       },
       "picture_size": 768
@@ -6132,14 +6134,15 @@
     "הכינור": {
       "input_hash": "47361e6199f5c972c4ebb04f57559635c718bc4d75885d3da9ca60d82d6769ca",
       "wikidata": "Q8355",
+      "chosen": "Stainer.jpg",
       "picture": {
-        "url": "https://pub-5e092e9cf4bc41f39b4debb908ef6ee7.r2.dev/app/pictures/81865db9fc19cef7e016455eb2988fd7df4ce9c4f287b59d8f0980b297eccf4e.webp",
-        "sha256": "81865db9fc19cef7e016455eb2988fd7df4ce9c4f287b59d8f0980b297eccf4e",
+        "url": "https://pub-5e092e9cf4bc41f39b4debb908ef6ee7.r2.dev/app/pictures/d0471df9e06f43a381036a11b29db716fe286804f55aad2369e36e7d818e65e0.webp",
+        "sha256": "d0471df9e06f43a381036a11b29db716fe286804f55aad2369e36e7d818e65e0",
         "credit": {
-          "author": "Just plain Bill",
-          "licence": "CC0",
-          "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
-          "source": "https://commons.wikimedia.org/wiki/File:Violin_VL100.png"
+          "author": "User:Frinck51",
+          "licence": "CC BY-SA 3.0",
+          "licence_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+          "source": "https://commons.wikimedia.org/wiki/File:Stainer.jpg"
         }
       },
       "picture_size": 768
