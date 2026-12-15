@@ -45,6 +45,9 @@ class StoryDownload(
     /** Whether every story, with its recording, has downloaded once. */
     val isComplete: Boolean get() = storiesFile.exists()
 
+    /** Stand-in, so the tests compile and fail for the right reason. */
+    fun waitingRecordings(): Int = -1
+
     /** How many stories the phone has, 0 before the first download is complete. */
     fun storyCount(): Int =
         if (isComplete) JSONObject(storiesFile.readText()).getJSONArray("stories").length() else 0
@@ -92,6 +95,7 @@ class StoryDownload(
     fun download(
         manifestUrl: String,
         isStopped: () -> Boolean = { false },
+        mayDownloadRecordings: () -> Boolean = { true },
         onProgress: (done: Int, total: Int) -> Unit = { _, _ -> },
     ) {
         dir.mkdirs()
