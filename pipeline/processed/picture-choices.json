@@ -323,6 +323,40 @@
     "חזקיהו המלך": {
       "name": "King Chizkiyahu",
       "file": "Åhus_kyrka-10.jpg"
+    },
+    "חָפֵץ חַיִּים": {
+      "name": "Chafetz Chaim",
+      "image": "raw/pictures/chafetz-chaim.png",
+      "part": [
+        0.0,
+        0.03,
+        1.0,
+        0.756
+      ],
+      "credit": {
+        "author": "Unknown artist",
+        "licence": "Unknown",
+        "licence_url": null,
+        "source": "https://github.com/stuartizon/derech-agav/blob/main/pipeline/raw/pictures/chafetz-chaim.png"
+      }
+    },
+    "מלכי ישראל": {
+      "name": "Kings of Israel",
+      "file": "Sir_Edward_John_Poynter_-_The_visit_of_the_Queen_of_Sheba_to_King_Solomon_-_Google_Art_ProjectFXD.jpg",
+      "part": [
+        0.5104,
+        0.2955,
+        0.3125,
+        0.4666
+      ]
+    },
+    "נוה צדק": {
+      "name": "Neve Tzedek",
+      "file": "PikiWiki_Israel_50278_neve_zedek,_tel_aviv.jpg"
+    },
+    "אלטנוילנד – תל־אביב": {
+      "name": "Altneuland – Tel Aviv",
+      "file": "Altneuland.png"
     }
   }
 }
