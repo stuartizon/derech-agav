@@ -9015,7 +9015,18 @@
     "חגי הנביא": {
       "input_hash": "4cbe925a28e1bf283a649f1d7244f7beca9762de1b24ea5b11a1e92afea3bde7",
       "wikidata": null,
-      "picture": null
+      "chosen": "Haggai_(Menologion_of_Basil_II).jpg",
+      "picture": {
+        "url": "https://pub-5e092e9cf4bc41f39b4debb908ef6ee7.r2.dev/app/pictures/8f3324fd740ffcdab6d2184c48e4851d4ab58222a0ea5a63a139d6228f4c2bb0.webp",
+        "sha256": "8f3324fd740ffcdab6d2184c48e4851d4ab58222a0ea5a63a139d6228f4c2bb0",
+        "credit": {
+          "author": "Authors of Menologion of Basil II (circa 985 AC, Constantinople), Byzantine manuscript illuminators [1] : Pantoleon with Georgios, Michael the Younger, Michael of Blachernae, Symeon, Symeon of Blachernae, Menas, and Nestor ( Online on Vatican site )",
+          "licence": "Public domain",
+          "licence_url": null,
+          "source": "https://commons.wikimedia.org/wiki/File:Haggai_(Menologion_of_Basil_II).jpg"
+        }
+      },
+      "picture_size": 768
     },
     "חדרה": {
       "input_hash": "f8376b67696286cca48209d79d8777e35174fd7310257ce646e8b6f27e834c4a",
