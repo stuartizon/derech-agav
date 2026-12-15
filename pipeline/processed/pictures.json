@@ -9131,14 +9131,15 @@
     "חזקיהו המלך": {
       "input_hash": "29ec773c1d94bb563dc541e35f978a617b2567f2b5f4ef629c9d18ab2ad187ec",
       "wikidata": "Q244912",
+      "chosen": "Åhus_kyrka-10.jpg",
       "picture": {
-        "url": "https://pub-5e092e9cf4bc41f39b4debb908ef6ee7.r2.dev/app/pictures/28bb0a5160bbe711de71f7b3537942c144b1b9ee77cc17f18b095091209fd023.webp",
-        "sha256": "28bb0a5160bbe711de71f7b3537942c144b1b9ee77cc17f18b095091209fd023",
+        "url": "https://pub-5e092e9cf4bc41f39b4debb908ef6ee7.r2.dev/app/pictures/b900cdcadadb8821c5ff476ee6c752028e92f68e7ada307b7c07ed6a729d196b.webp",
+        "sha256": "b900cdcadadb8821c5ff476ee6c752028e92f68e7ada307b7c07ed6a729d196b",
         "credit": {
-          "author": "Guillaume Rouille",
+          "author": "This image was produced by me, David Castor ( user:dcastor ). The pictures I submit to the Wikipedia Project are released to the public domain. This gives you the right to use them in any way you like, without any kind of notification. This said, I would still appreciate to be mentioned as the originator whenever you think it complies well with your use of the picture. A message to me about how it has been used would also be welcome. You are obviously not required to respond to these wishes of mine, just in a friendly manner encouraged to. (All my photos are placed in Category:Images by David Castor or a subcategory thereof.)",
           "licence": "Public domain",
           "licence_url": null,
-          "source": "https://commons.wikimedia.org/wiki/File:Ezechias-Hezekiah.png"
+          "source": "https://commons.wikimedia.org/wiki/File:%C3%85hus_kyrka-10.jpg"
         }
       },
       "picture_size": 768
