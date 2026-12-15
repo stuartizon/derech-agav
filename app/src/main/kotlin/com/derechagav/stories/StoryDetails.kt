@@ -2,9 +2,12 @@ package com.derechagav.stories
 
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -21,7 +24,8 @@ import com.derechagav.ui.theme.Ink
 import com.derechagav.ui.theme.InkMuted
 
 /**
- * The portrait, name, street, progress, controls and text of the story [nowPlaying]. The portrait
+ * The portrait, with its picture's credit, and the name, street, progress, controls and text of
+ * the story [nowPlaying]. The portrait
  * slides between the walk's stories, and swipes to them.
  */
 @Composable
@@ -34,15 +38,19 @@ fun StoryDetails(nowPlaying: NowPlaying, controls: PlayerControls) {
         val side = min(maxWidth - 56.dp, 300.dp)
         // Only the portrait swipes between the walk's stories; the rest changes with it.
         StoryPager(nowPlaying, controls.onNext, controls.onPrevious, Modifier.testTag("portrait")) { shown ->
-            Box(contentAlignment = Alignment.Center, modifier = Modifier.fillMaxWidth()) {
-                PortraitPlaceholder(
-                    person = shown.story.name,
+            Column(horizontalAlignment = Alignment.CenterHorizontally, modifier = Modifier.fillMaxWidth()) {
+                Portrait(
+                    story = shown.story,
                     shape = RoundedCornerShape(24.dp),
                     fontSize = 96.sp,
                     modifier = Modifier
                         .size(side)
                         .shadow(12.dp, RoundedCornerShape(24.dp)),
                 )
+                // The same height with or without a credit, so the name doesn't move between stories.
+                Box(contentAlignment = Alignment.Center, modifier = Modifier.width(side).height(24.dp)) {
+                    shown.story.picture?.let { PictureCredit(it.credit) }
+                }
             }
         }
     }
@@ -53,7 +61,7 @@ fun StoryDetails(nowPlaying: NowPlaying, controls: PlayerControls) {
         fontSize = 26.sp,
         lineHeight = 29.sp,
         color = Ink,
-        modifier = Modifier.padding(start = 28.dp, top = 18.dp, end = 28.dp),
+        modifier = Modifier.padding(start = 28.dp, top = 6.dp, end = 28.dp),
     )
     Text(
         text = nowPlaying.street,

@@ -83,11 +83,11 @@
         <item quantity="other">%1$s stories on your phone</item>
     </plurals>
     <string name="about_stories_on_phone_count_unknown">Stories on your phone</string>
-    <string name="about_stories_on_phone_body">Walks don\'t use mobile data. New recordings download by themselves.</string>
-    <string name="about_stories_updating">Updating, %1$d of %2$d new recordings</string>
+    <string name="about_stories_on_phone_body">Walks don\'t use mobile data. New recordings and pictures download by themselves.</string>
+    <string name="about_stories_updating">Updating, %1$d of %2$d new files</string>
     <plurals name="about_stories_update_waiting">
-        <item quantity="one">%1$d new recording waiting for Wi-Fi</item>
-        <item quantity="other">%1$d new recordings waiting for Wi-Fi</item>
+        <item quantity="one">%1$d new file waiting for Wi-Fi</item>
+        <item quantity="other">%1$d new files waiting for Wi-Fi</item>
     </plurals>
     <string name="about_stories_update_waiting_body">They download by themselves on Wi-Fi, or turn on Use mobile data below.</string>
     <string name="about_stories_updating_body">The new ones play from your next walk.</string>
@@ -103,8 +103,8 @@
     <string name="about_credit_stories_body">Translated and adapted from the street guide of the Tel Aviv-Yafo Municipality, with thanks to the municipality.</string>
     <string name="about_credit_narration">Narration</string>
     <string name="about_credit_narration_body">Read by an AI voice, made with Google Gemini text to speech.</string>
-    <string name="about_credit_portraits">Portraits</string>
-    <string name="about_credit_portraits_body">Illustrated with AI from photos on Wikimedia Commons. Each photo\'s credit is on the person\'s page.</string>
+    <string name="about_credit_portraits">Pictures</string>
+    <string name="about_credit_portraits_body">From Wikimedia Commons, most in the public domain. Others show their author and licence under the picture.</string>
     <string name="about_credit_font">Font</string>
     <string name="about_credit_font_body">Rubik, under the SIL Open Font License.</string>
     <string name="about_privacy">Privacy</string>

@@ -164,7 +164,7 @@ class StorySession(
         // Phones fill an empty second line with "Unknown", so it names the app.
         .putString(MediaMetadata.METADATA_KEY_ARTIST, context.getString(R.string.app_name))
         .putLong(MediaMetadata.METADATA_KEY_DURATION, nowPlaying.durationSeconds * 1000L)
-        .putBitmap(MediaMetadata.METADATA_KEY_ART, portraitArt(context, nowPlaying.story.name))
+        .putBitmap(MediaMetadata.METADATA_KEY_ART, portraitArt(context, nowPlaying.story))
         .build()
 
     /** Takes the story off the lock screen, once the walk ends. */

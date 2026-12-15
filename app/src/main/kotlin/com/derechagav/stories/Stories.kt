@@ -12,15 +12,30 @@ import kotlin.math.roundToLong
 /**
  * The story of who or what a street is named after, from the street guide: its [id], the
  * entry's Hebrew heading, which is unique and rarely changes, the English [name] of who or what
- * it's about, its English [text] and its [recording].
+ * it's about, its English [text], its [recording] and its [picture], if it has one.
  */
-data class Story(val id: String, val name: String, val text: String, val recording: Recording)
+data class Story(
+    val id: String,
+    val name: String,
+    val text: String,
+    val recording: Recording,
+    val picture: Picture? = null,
+)
 
 /** A story's recording: the [uri] of its file, downloaded to the phone, and how long it is. */
 data class Recording(val uri: String, val seconds: Float) {
     /** How long it is, in milliseconds. */
     val millis: Long get() = (seconds * 1000).roundToLong()
 }
+
+/** A picture of who or what a story is about: the [uri] of its file, downloaded to the phone, and its [credit]. */
+data class Picture(val uri: String, val credit: Credit)
+
+/**
+ * Who a picture is by, if that's known, its [licence], with a link to its terms if it has any,
+ * and its [source], its page on Wikimedia Commons.
+ */
+data class Credit(val author: String?, val licence: String, val licenceUrl: String?, val source: String)
 
 /** The stories, by the permanent IDs of the streets that tell them. */
 class Stories(private val byStreetId: Map<Int, Story>) {
@@ -31,15 +46,15 @@ class Stories(private val byStreetId: Map<Int, Story>) {
     companion object {
         /**
          * Reads the stories from the downloaded [storiesFile] whose recording is downloaded to
-         * [recordingsDir], or none until it has downloaded.
+         * [recordingsDir], with their pictures, or none until it has downloaded.
          */
         fun read(storiesFile: File, recordingsDir: File): Stories =
             if (storiesFile.exists()) fromJson(storiesFile.readText(), recordingsDir) else Stories(emptyMap())
 
         /**
          * Reads the stories from the stories file, [json], whose recording is downloaded to
-         * [recordingsDir]. A story whose recording isn't on the phone yet is left out, so its
-         * streets wait until it is.
+         * [recordingsDir], beside their pictures. A story whose recording isn't on the phone yet is
+         * left out, so its streets wait until it is. One whose picture isn't is told without it.
          */
         fun fromJson(json: String, recordingsDir: File): Stories {
             val stories = JSONObject(json).getJSONArray("stories")
@@ -54,12 +69,33 @@ class Stories(private val byStreetId: Map<Int, Story>) {
                     name = story.getString("name"),
                     text = story.getString("text"),
                     recording = Recording(uri = Uri.fromFile(file).toString(), seconds = recording.getDouble("seconds").toFloat()),
+                    picture = story.optJSONObject("picture")?.let { picture(it, recordingsDir) },
                 )
                 val streets = story.getJSONArray("streets")
                 for (j in 0 until streets.length()) byStreetId[streets.getInt(j)] = told
             }
             return Stories(byStreetId)
         }
+
+        /** The [picture] a story lists, if it's downloaded to [dir]. */
+        private fun picture(picture: JSONObject, dir: File): Picture? {
+            val file = File(dir, "${picture.getString("sha256")}.webp")
+            if (!file.exists()) return null
+            val credit = picture.getJSONObject("credit")
+            return Picture(
+                uri = Uri.fromFile(file).toString(),
+                credit = Credit(
+                    author = credit.optStringOrNull("author"),
+                    licence = credit.getString("licence"),
+                    licenceUrl = credit.optStringOrNull("licence_url"),
+                    source = credit.getString("source"),
+                ),
+            )
+        }
+
+        /** The string at [key], or null if it's missing, null or empty. */
+        private fun JSONObject.optStringOrNull(key: String): String? =
+            if (isNull(key)) null else optString(key).ifEmpty { null }
     }
 }
 

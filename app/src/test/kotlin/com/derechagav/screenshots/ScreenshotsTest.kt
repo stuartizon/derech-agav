@@ -35,6 +35,7 @@ import com.derechagav.ui.theme.SeaMist
 import com.derechagav.streets.Street
 import com.derechagav.walk.StreetChoice
 import com.derechagav.walk.WalkProgress
+import com.derechagav.stories.dizengoffPicture
 import com.derechagav.stories.recordedStory
 import com.github.takahirom.roborazzi.ExperimentalRoborazziApi
 import com.github.takahirom.roborazzi.RobolectricDeviceQualifiers
@@ -178,7 +179,7 @@ class ScreenshotsTest {
                     map = standInMap,
                     location = LocationPermission(granted = true) {},
                     nowPlaying = NowPlaying(
-                        story = recordedStory(id = "דיזנגוף, מאיר", name = "Meir Dizengoff", text = "The first mayor."),
+                        story = recordedStory(id = "דיזנגוף, מאיר", name = "Meir Dizengoff", text = "The first mayor.").copy(picture = dizengoffPicture()),
                         street = "Dizengoff",
                         playing = true,
                         progress = 0.45f,
@@ -213,7 +214,7 @@ class ScreenshotsTest {
 
     @Test
     fun `full player playing a story`() {
-        val dizengoff = recordedStory(id = "דיזנגוף, מאיר", name = "Meir Dizengoff", text = DIZENGOFF_STORY)
+        val dizengoff = recordedStory(id = "דיזנגוף, מאיר", name = "Meir Dizengoff", text = DIZENGOFF_STORY).copy(picture = dizengoffPicture())
         val lassalle = recordedStory(id = "לסל, פרדיננד", name = "Ferdinand Lassalle", text = "A German socialist.")
         composeRule.setContent {
             DerechAgavTheme {
@@ -238,12 +239,33 @@ class ScreenshotsTest {
     }
 
     @Test
+    fun `full player crediting a picture whose licence asks for it`() {
+        composeRule.setContent {
+            DerechAgavTheme {
+                FullPlayer(
+                    nowPlaying = NowPlaying(
+                        // A stand-in credit, as Dizengoff's picture is in the public domain and needs none.
+                        story = recordedStory(id = "דיזנגוף, מאיר", name = "Meir Dizengoff", text = DIZENGOFF_STORY)
+                            .copy(picture = dizengoffPicture().let { it.copy(credit = it.credit.copy(author = "Photographer's name", licence = "CC BY-SA 4.0")) }),
+                        street = "Dizengoff",
+                        playing = true,
+                        progress = 0.45f,
+                    ),
+                    controls = PlayerControls(),
+                    onMinimize = {},
+                )
+            }
+        }
+        capture("full-player-picture-credit")
+    }
+
+    @Test
     fun `full player during a walk`() {
         composeRule.setContent {
             DerechAgavTheme {
                 FullPlayer(
                     nowPlaying = NowPlaying(
-                        story = recordedStory(id = "דיזנגוף, מאיר", name = "Meir Dizengoff", text = DIZENGOFF_STORY),
+                        story = recordedStory(id = "דיזנגוף, מאיר", name = "Meir Dizengoff", text = DIZENGOFF_STORY).copy(picture = dizengoffPicture()),
                         street = "Dizengoff",
                         playing = true,
                         progress = 0.18f,

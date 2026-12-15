@@ -101,7 +101,7 @@ class AboutScreenTest {
 
     @Test
     fun `credits the street guide, the narration, the portraits and the font`() {
-        listOf("Street stories", "Narration", "Portraits", "Font").forEach {
+        listOf("Street stories", "Narration", "Pictures", "Font").forEach {
             composeRule.onNodeWithText(it).performScrollTo().assertIsDisplayed()
         }
     }

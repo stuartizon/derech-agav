@@ -106,6 +106,65 @@ class StoryDownloadTest {
         assertArrayEquals(herzl, download.fileFor(sha256(herzl)).readBytes())
     }
 
+    private val dizengoffPicture = "Dizengoff's picture".toByteArray()
+
+    /** The same stories, with a picture for Dizengoff's story. */
+    private val pictured by lazy {
+        val json = JSONObject(String(stories))
+        json.getJSONArray("stories").getJSONObject(0).put(
+            "picture",
+            JSONObject().put("url", "https://example.com/dizengoff.webp").put("sha256", sha256(dizengoffPicture))
+                .put("credit", JSONObject().put("author", "A").put("licence", "Public domain").put("source", "https://example.com")),
+        )
+        json.toString().toByteArray()
+    }
+
+    private val dizengoffPictureFile by lazy { File(dir, "${sha256(dizengoffPicture)}.webp") }
+
+    @Test
+    fun `downloads each story's picture with its recording, named by its hash`() {
+        publish(pictured)
+        server["https://example.com/dizengoff.webp"] = dizengoffPicture
+
+        download.download(manifestUrl)
+
+        assertArrayEquals(dizengoffPicture, dizengoffPictureFile.readBytes())
+    }
+
+    @Test
+    fun `isn't complete until every picture has downloaded too`() {
+        publish(pictured)
+
+        downloadExpectingFailure()
+
+        assertFalse(download.isComplete)
+    }
+
+    @Test
+    fun `counts pictures in how far it has got`() {
+        publish(pictured)
+        server["https://example.com/dizengoff.webp"] = dizengoffPicture
+        val progress = mutableListOf<Pair<Int, Int>>()
+
+        download.download(manifestUrl) { done, total -> progress += done to total }
+
+        assertEquals(4 to 4, progress.last())
+    }
+
+    @Test
+    fun `switching deletes the pictures the newer stories don't show`() {
+        publish(pictured)
+        server["https://example.com/dizengoff.webp"] = dizengoffPicture
+        download.download(manifestUrl)
+        publish(newer)
+        server["https://example.com/dizengoff-again.mp3"] = newTake
+        download.download(manifestUrl)
+
+        download.switchToNewer()
+
+        assertFalse(dizengoffPictureFile.exists())
+    }
+
     @Test
     fun `is complete once every recording has downloaded, and not before`() {
         assertFalse(download.isComplete)
@@ -329,11 +388,13 @@ class StoryDownloadTest {
     }
 
     @Test
-    fun `reads the recordings from the stories file`() {
+    fun `reads the recordings and pictures from the stories file`() {
         val json = """
             {"format": 1, "stories": [
               {"id": "דיזנגוף, מאיר", "name": "Meir Dizengoff", "text": "T.", "streets": [404],
-               "recording": {"url": "https://example.com/dizengoff.mp3", "sha256": "abc", "seconds": 47.5}},
+               "recording": {"url": "https://example.com/dizengoff.mp3", "sha256": "abc", "seconds": 47.5},
+               "picture": {"url": "https://example.com/dizengoff.webp", "sha256": "fed",
+                           "credit": {"author": "A", "licence": "Public domain", "source": "https://example.com"}}},
               {"id": "לסל, פרדיננד", "name": "Ferdinand Lassalle", "text": "T.", "streets": [538],
                "recording": {"url": "https://example.com/lassalle.mp3", "sha256": "def", "seconds": 30.0}}
             ]}
@@ -341,10 +402,11 @@ class StoryDownloadTest {
 
         assertEquals(
             listOf(
-                RecordingFile("abc", "https://example.com/dizengoff.mp3"),
-                RecordingFile("def", "https://example.com/lassalle.mp3"),
+                StoryFile("abc.mp3", "abc", "https://example.com/dizengoff.mp3"),
+                StoryFile("fed.webp", "fed", "https://example.com/dizengoff.webp"),
+                StoryFile("def.mp3", "def", "https://example.com/lassalle.mp3"),
             ),
-            RecordingFile.listFromJson(json),
+            StoryFile.listFromJson(json),
         )
     }
 }

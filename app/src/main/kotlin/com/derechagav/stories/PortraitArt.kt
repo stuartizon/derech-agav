@@ -2,20 +2,28 @@ package com.derechagav.stories
 
 import android.content.Context
 import android.graphics.Bitmap
+import android.graphics.BitmapFactory
 import android.graphics.Canvas
 import android.graphics.Color
 import android.graphics.Paint
+import android.net.Uri
 import androidx.compose.ui.graphics.toArgb
 import androidx.core.content.res.ResourcesCompat
 import com.derechagav.R
 import com.derechagav.ui.theme.SeaLight
 
 /**
- * The [person]'s portrait as a picture for the lock screen and the notification, [size] pixels
- * square. Until there are portraits it's the same stand-in as in the app: their initials on light
- * sea.
+ * The [story]'s portrait for the lock screen and the notification, [size] pixels square: its
+ * picture, or, as in the app, its initials on light sea if it has none.
  */
-fun portraitArt(context: Context, person: String, size: Int = 512): Bitmap {
+fun portraitArt(context: Context, story: Story, size: Int = 512): Bitmap {
+    story.picture?.let { picture ->
+        BitmapFactory.decodeFile(Uri.parse(picture.uri).path)?.let { return Bitmap.createScaledBitmap(it, size, size, true) }
+    }
+    return initialsArt(context, story.name, size)
+}
+
+private fun initialsArt(context: Context, person: String, size: Int): Bitmap {
     val bitmap = Bitmap.createBitmap(size, size, Bitmap.Config.ARGB_8888)
     val canvas = Canvas(bitmap)
     canvas.drawColor(SeaLight.toArgb())

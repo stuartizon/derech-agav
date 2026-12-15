@@ -9,7 +9,7 @@ import android.os.SystemClock
  * Shows how a story download is getting on, in a notification. The [first] download's goes
  * [inForeground], with about how long is left. An update's is an ordinary quiet one, since
  * Android won't let work that starts in the background go into the foreground, and counts only
- * the update's new recordings. An update with none shows nothing. It changes at most once a
+ * the update's new recordings and pictures. An update with none shows nothing. It changes at most once a
  * second, and an update's goes when it has [ended].
  */
 class DownloadProgress(

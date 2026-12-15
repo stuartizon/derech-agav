@@ -9,16 +9,27 @@ import java.security.MessageDigest
 /** [done] of [total] as a percentage: 100 when there's nothing to download. */
 fun percentOf(done: Int, total: Int) = if (total == 0) 100 else done * 100 / total
 
-/** A story's recording to download: its file's SHA-256, which also names it, and where it is. */
-data class RecordingFile(val sha256: String, val url: String) {
+/**
+ * A story's recording or picture to download: the [name] it's kept under, its SHA-256 then the
+ * kind of file it is, its file's [sha256], and where it is.
+ */
+data class StoryFile(val name: String, val sha256: String, val url: String) {
     companion object {
-        /** The stories' recordings, from the stories file. */
-        fun listFromJson(json: String): List<RecordingFile> {
+        /** The stories' recordings and pictures, from the stories file. */
+        fun listFromJson(json: String): List<StoryFile> {
             val stories = JSONObject(json).getJSONArray("stories")
-            return (0 until stories.length()).map { i ->
-                val recording = stories.getJSONObject(i).getJSONObject("recording")
-                RecordingFile(recording.getString("sha256"), recording.getString("url"))
+            return (0 until stories.length()).flatMap { i ->
+                val story = stories.getJSONObject(i)
+                listOfNotNull(
+                    file(story.getJSONObject("recording"), "mp3"),
+                    story.optJSONObject("picture")?.let { file(it, "webp") },
+                )
             }
+        }
+
+        private fun file(json: JSONObject, extension: String): StoryFile {
+            val sha256 = json.getString("sha256")
+            return StoryFile("$sha256.$extension", sha256, json.getString("url"))
         }
     }
 }
@@ -29,8 +40,8 @@ data class RecordingFile(val sha256: String, val url: String) {
  * recording downloads, not only those near the user, and nothing is sent but the files' addresses,
  * so downloading says nothing about where anyone is or what they've heard.
  *
- * The first stories file goes to [storiesFile] once every recording it lists is there, so the
- * download [isComplete] from then on. Newer stories, once all their recordings are there too, wait
+ * The first stories file goes to [storiesFile] once every file it lists is there, so the
+ * download [isComplete] from then on. Newer stories, once all their files are there too, wait
  * beside it until the app [switchToNewer]s, between walks, so the stories never change mid-walk.
  */
 class StoryDownload(
@@ -42,17 +53,19 @@ class StoryDownload(
     /** Where the recording with this [sha256] is, once it has downloaded. */
     fun fileFor(sha256: String) = File(dir, "$sha256.mp3")
 
-    /** Whether every story, with its recording, has downloaded once. */
+    private fun fileFor(file: StoryFile) = File(dir, file.name)
+
+    /** Whether every story, with its recording and picture, has downloaded once. */
     val isComplete: Boolean get() = storiesFile.exists()
 
     /**
-     * How many recordings newer stories, found but not yet downloaded, are waiting for, such as on
+     * How many recordings and pictures newer stories, found but not yet downloaded, are waiting for, such as on
      * mobile data. 0 when there are none, and before the first download is complete.
      */
     fun waitingRecordings(): Int {
         if (!isComplete) return 0
         val next = dir.listFiles { file -> file.name.endsWith(".json") }?.maxByOrNull { it.lastModified() } ?: return 0
-        return RecordingFile.listFromJson(next.readText()).count { !fileFor(it.sha256).exists() }
+        return StoryFile.listFromJson(next.readText()).count { !fileFor(it).exists() }
     }
 
     /** How many stories the phone has, 0 before the first download is complete. */
@@ -60,13 +73,13 @@ class StoryDownload(
         if (isComplete) JSONObject(storiesFile.readText()).getJSONArray("stories").length() else 0
 
     /**
-     * How far the download has got, as a percentage of the recordings it has, from the files on
+     * How far the download has got, as a percentage of the recordings and pictures it has, from the files on
      * the phone, so it's known between tries too. 0 before it has the stories file.
      */
     fun percentDone(): Int {
         val next = dir.listFiles { file -> file.name.endsWith(".json") }?.maxByOrNull { it.lastModified() } ?: return 0
-        val files = RecordingFile.listFromJson(next.readText())
-        return percentOf(files.count { fileFor(it.sha256).exists() }, files.size)
+        val files = StoryFile.listFromJson(next.readText())
+        return percentOf(files.count { fileFor(it).exists() }, files.size)
     }
 
     /** Newer stories whose recordings have all downloaded, until the app switches to them. */
@@ -81,17 +94,17 @@ class StoryDownload(
         if (newerFile.exists() && newerFile.renameTo(storiesFile)) deleteUnused()
     }
 
-    /** Deletes the recordings the stories don't tell, such as old takes. */
+    /** Deletes the recordings and pictures the stories don't use, such as old takes. */
     private fun deleteUnused() {
-        val told = RecordingFile.listFromJson(storiesFile.readText()).map { "${it.sha256}.mp3" }.toSet()
-        dir.listFiles { file -> file.name.endsWith(".mp3") && file.name !in told }?.forEach { it.delete() }
+        val used = StoryFile.listFromJson(storiesFile.readText()).map { it.name }.toSet()
+        dir.listFiles { file -> file.extension in setOf("mp3", "webp") && file.name !in used }?.forEach { it.delete() }
         File(dir, ".complete").delete() // Left by an earlier version of the app.
     }
 
     /**
      * Fetches the manifest at [manifestUrl] and, unless it points to stories the phone has,
-     * downloads the stories file and the recordings it doesn't have yet, calling [onProgress] with
-     * how many recordings it has, of how many, after each. It throws an [IOException] if a file can't
+     * downloads the stories file and the recordings and pictures it doesn't have yet, calling [onProgress] with
+     * how many files it has, of how many, after each. It throws an [IOException] if a file can't
      * download, as when the connection drops, or comes with the wrong hash, keeping those it has,
      * so the next try carries on from there.
      *
@@ -119,14 +132,14 @@ class StoryDownload(
         if (!next.exists() && !downloadOne(manifest.getString("url"), sha256, next, isStopped)) return
         // Any other is from stories the manifest has moved on from.
         dir.listFiles { file -> file.name.endsWith(".json") && file != next }?.forEach { it.delete() }
-        val files = RecordingFile.listFromJson(next.readText())
+        val files = StoryFile.listFromJson(next.readText())
 
-        val missing = files.filterNot { fileFor(it.sha256).exists() }
+        val missing = files.filterNot { fileFor(it).exists() }
         if (missing.isNotEmpty() && !mayDownloadRecordings()) return
         var done = files.size - missing.size
         onProgress(done, files.size)
         for (file in missing) {
-            if (isStopped() || !downloadOne(file.url, file.sha256, fileFor(file.sha256), isStopped)) return
+            if (isStopped() || !downloadOne(file.url, file.sha256, fileFor(file), isStopped)) return
             done++
             onProgress(done, files.size)
         }

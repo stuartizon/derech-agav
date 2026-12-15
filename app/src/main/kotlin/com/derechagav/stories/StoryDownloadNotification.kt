@@ -12,7 +12,7 @@ import java.util.Locale
 import kotlin.math.ceil
 
 /**
- * The first story download's notification: "Downloading stories", how many recordings it has
+ * The first story download's notification: "Downloading stories", how many files it has
  * of how many and about how long is left, with a progress bar. It can't be swiped away while the
  * download runs, and goes when it ends. Tapping it opens the app.
  */
@@ -21,7 +21,7 @@ fun storyDownloadNotification(context: Context, done: Int, total: Int, minutesLe
 
 /**
  * An update's notification, like the first download's but "Updating stories", counting only the
- * update's [total] new recordings, without a guess at how long is left, since updates are short.
+ * update's [total] new files, without a guess at how long is left, since updates are short.
  */
 fun storyUpdateNotification(context: Context, done: Int, total: Int): Notification =
     progressNotification(context, R.string.story_update_notification_title, done, total, minutesLeft = null)
@@ -59,8 +59,8 @@ fun downloadProgressText(context: Context, done: Int, total: Int, minutesLeft: I
 }
 
 /**
- * About how many minutes the [left] recordings take, rounded up, at the pace of the [doneSoFar]
- * recordings this try downloaded in [millisSoFar]. Not known until there's enough to go on.
+ * About how many minutes the [left] files take, rounded up, at the pace of the [doneSoFar]
+ * files this try downloaded in [millisSoFar]. Not known until there's enough to go on.
  */
 fun minutesLeft(doneSoFar: Int, millisSoFar: Long, left: Int): Int? {
     if (doneSoFar < ENOUGH_TO_GO_ON) return null
@@ -68,7 +68,7 @@ fun minutesLeft(doneSoFar: Int, millisSoFar: Long, left: Int): Int? {
     return ceil(millisLeft / 60_000).toInt()
 }
 
-/** How many recordings to download before guessing how long the rest take. */
+/** How many files to download before guessing how long the rest take. */
 private const val ENOUGH_TO_GO_ON = 10
 
 private const val CHANNEL_ID = "story-download"

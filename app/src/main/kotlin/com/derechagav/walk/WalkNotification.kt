@@ -42,7 +42,7 @@ fun walkNotification(context: Context, started: Boolean, nowPlaying: NowPlaying?
     // Android 13 and later take the button from the media session; earlier versions show this.
     return builder
         .setContentTitle(nowPlaying.street)
-        .setLargeIcon(portraitArt(context, nowPlaying.story.name, size = 256))
+        .setLargeIcon(portraitArt(context, nowPlaying.story, size = 256))
         .setStyle(Notification.MediaStyle().setMediaSession(session).setShowActionsInCompactView(0))
         .addAction(
             if (nowPlaying.playing) {

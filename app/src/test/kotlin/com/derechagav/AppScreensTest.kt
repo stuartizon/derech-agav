@@ -860,23 +860,23 @@ class AppScreensTest {
         openAbout()
 
         composeRule.onNodeWithText("1,819 stories on your phone").performScrollTo().assertIsDisplayed()
-        composeRule.onNodeWithText("Walks don't use mobile data. New recordings download by themselves.").performScrollTo().assertIsDisplayed()
+        composeRule.onNodeWithText("Walks don't use mobile data. New recordings and pictures download by themselves.").performScrollTo().assertIsDisplayed()
     }
 
     @Test
-    fun `About shows an update's new recordings as they download`() {
+    fun `About shows an update's new recordings and pictures as they download`() {
         downloads.update.value = StoryUpdate(done = 3, total = 4)
         openAbout()
 
-        composeRule.onNodeWithText("Updating, 3 of 4 new recordings").performScrollTo().assertIsDisplayed()
+        composeRule.onNodeWithText("Updating, 3 of 4 new files").performScrollTo().assertIsDisplayed()
     }
 
     @Test
-    fun `About says when an update's new recordings wait for Wi-Fi`() {
+    fun `About says when an update's new files wait for Wi-Fi`() {
         downloads.update.value = StoryUpdate(done = 0, total = 4, waitingForWiFi = true)
         openAbout()
 
-        composeRule.onNodeWithText("4 new recordings waiting for Wi-Fi").performScrollTo().assertIsDisplayed()
+        composeRule.onNodeWithText("4 new files waiting for Wi-Fi").performScrollTo().assertIsDisplayed()
     }
 
     @Test

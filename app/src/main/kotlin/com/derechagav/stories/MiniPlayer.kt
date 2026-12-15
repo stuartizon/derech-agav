@@ -44,8 +44,8 @@ fun MiniPlayer(nowPlaying: NowPlaying, onPlayPause: () -> Unit, onOpen: () -> Un
                 verticalAlignment = Alignment.CenterVertically,
                 modifier = Modifier.padding(start = 8.dp, top = 8.dp, end = 6.dp, bottom = 8.dp),
             ) {
-                PortraitPlaceholder(
-                    person = nowPlaying.story.name,
+                Portrait(
+                    story = nowPlaying.story,
                     shape = RoundedCornerShape(10.dp),
                     fontSize = 18.sp,
                     modifier = Modifier.size(48.dp),
