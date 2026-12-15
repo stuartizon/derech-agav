@@ -1,7 +1,7 @@
 package com.derechagav.stories
 
-import androidx.compose.ui.text.LinkAnnotation
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNull
 import org.junit.Test
 
 class PictureCreditTest {
@@ -14,34 +14,21 @@ class PictureCreditTest {
     )
 
     @Test
-    fun `credits the picture's author and licence, and where it's from`() {
-        assertEquals("Picture: Ephraim Moses Lilien, CC BY-SA 4.0, via Wikimedia Commons", creditText(herzl).text)
+    fun `credits a CC picture's author and licence`() {
+        assertEquals("Ephraim Moses Lilien, CC BY-SA 4.0", creditText(herzl))
     }
 
     @Test
-    fun `leaves out an author that isn't known`() {
-        assertEquals("Picture: Public domain, via Wikimedia Commons", creditText(herzl.copy(author = null, licence = "Public domain")).text)
+    fun `credits only the licence when the author isn't known`() {
+        assertEquals("CC BY 4.0", creditText(herzl.copy(author = null, licence = "CC BY 4.0")))
+        assertEquals("CC BY 4.0", creditText(herzl.copy(author = "Unknown author", licence = "CC BY 4.0")))
     }
 
     @Test
-    fun `links the licence to its terms and Wikimedia Commons to the picture's page`() {
-        val links = creditText(herzl).getLinkAnnotations(0, Int.MAX_VALUE).associate { link ->
-            creditText(herzl).text.substring(link.start, link.end) to (link.item as LinkAnnotation.Url).url
-        }
-
-        assertEquals(
-            mapOf(
-                "CC BY-SA 4.0" to "https://creativecommons.org/licenses/by-sa/4.0",
-                "Wikimedia Commons" to "https://commons.wikimedia.org/wiki/File:Herzl.jpg",
-            ),
-            links,
-        )
-    }
-
-    @Test
-    fun `a licence with no terms to link to isn't a link`() {
-        val credit = creditText(herzl.copy(licence = "Public domain", licenceUrl = null))
-
-        assertEquals(listOf("Wikimedia Commons"), credit.getLinkAnnotations(0, Int.MAX_VALUE).map { credit.text.substring(it.start, it.end) })
+    fun `a picture free of copyright needs no credit`() {
+        assertNull(creditText(herzl.copy(licence = "Public domain")))
+        assertNull(creditText(herzl.copy(licence = "PD-old-70")))
+        assertNull(creditText(herzl.copy(licence = "CC0")))
+        assertNull(creditText(herzl.copy(licence = "No restrictions")))
     }
 }
