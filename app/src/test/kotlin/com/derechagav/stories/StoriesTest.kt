@@ -21,18 +21,35 @@ class StoriesTest {
         {"format": 1, "stories": [
           {"id": "דיזנגוף, מאיר", "name": "Meir Dizengoff", "text": "The first mayor of Tel Aviv.",
            "recording": {"url": "https://audio.example/app/audio/abc.mp3", "sha256": "abc", "seconds": 101.5},
+           "picture": {"url": "https://audio.example/app/pictures/fed.webp", "sha256": "fed",
+                       "credit": {"author": "Unknown author", "licence": "Public domain", "licence_url": null,
+                                  "source": "https://commons.wikimedia.org/wiki/File:Meir_Dizengoff.jpg"}},
            "streets": [404, 405]},
           {"id": "לסל, פרדיננד", "name": "Ferdinand Lassalle", "text": "A German socialist.",
            "recording": {"url": "https://audio.example/app/audio/def.mp3", "sha256": "def", "seconds": 30},
-           "streets": [538]}
+           "streets": [538]},
+          {"id": "הרצל, בנימין זאב", "name": "Theodor Herzl", "text": "The father of Zionism.",
+           "recording": {"url": "https://audio.example/app/audio/ghi.mp3", "sha256": "ghi", "seconds": 60},
+           "picture": {"url": "https://audio.example/app/pictures/cba.webp", "sha256": "cba",
+                       "credit": {"author": "Ephraim Moses Lilien", "licence": "CC BY-SA 4.0",
+                                  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+                                  "source": "https://commons.wikimedia.org/wiki/File:Herzl.jpg"}},
+           "streets": [100]}
         ]}
     """.trimIndent()
 
     @get:Rule
     val folder = TemporaryFolder()
 
-    /** Where the recordings download to, with only Dizengoff's downloaded. */
-    private val recordingsDir: File by lazy { folder.newFolder("recordings").also { File(it, "abc.mp3").writeText("mp3") } }
+    /**
+     * Where the recordings and pictures download to, with Dizengoff's recording and picture and
+     * Herzl's recording, but not his picture yet.
+     */
+    private val recordingsDir: File by lazy {
+        folder.newFolder("recordings").also { dir ->
+            listOf("abc.mp3", "fed.webp", "ghi.mp3").forEach { File(dir, it).writeText("file") }
+        }
+    }
 
     private val stories by lazy { Stories.fromJson(json, recordingsDir) }
 
@@ -46,9 +63,39 @@ class StoriesTest {
     @Test
     fun `a street has the story that lists its ID`() {
         assertEquals(
-            Story(id = "דיזנגוף, מאיר", name = "Meir Dizengoff", text = "The first mayor of Tel Aviv.", recording = dizengoffRecording),
+            Story(
+                id = "דיזנגוף, מאיר",
+                name = "Meir Dizengoff",
+                text = "The first mayor of Tel Aviv.",
+                recording = dizengoffRecording,
+                picture = Picture(
+                    uri = Uri.fromFile(File(recordingsDir, "fed.webp")).toString(),
+                    credit = Credit(
+                        author = "Unknown author",
+                        licence = "Public domain",
+                        licenceUrl = null,
+                        source = "https://commons.wikimedia.org/wiki/File:Meir_Dizengoff.jpg",
+                    ),
+                ),
+            ),
             stories.forStreet(dizengoff),
         )
+    }
+
+    @Test
+    fun `a story with no picture has none`() {
+        val file = File(folder.root, "stories.json").apply { writeText(json) }
+        File(recordingsDir, "def.mp3").writeText("file")
+
+        assertNull(Stories.read(file, recordingsDir).forStreet(street("לסל", 538))!!.picture)
+    }
+
+    @Test
+    fun `a story whose picture hasn't downloaded yet is told without it`() {
+        val herzl = stories.forStreet(street("הרצל", 100))!!
+
+        assertEquals("Theodor Herzl", herzl.name)
+        assertNull(herzl.picture)
     }
 
     @Test
