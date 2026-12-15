@@ -5,11 +5,15 @@ import android.provider.Settings
 import androidx.activity.ComponentActivity
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsNotEnabled
+import androidx.compose.ui.test.getBoundsInRoot
+import androidx.compose.ui.test.hasClickAction
+import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.unit.dp
 import com.derechagav.ui.theme.DerechAgavTheme
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
@@ -63,6 +67,16 @@ class AboutScreenTest {
     @Test
     fun `Rate the app is disabled until the app is on Google Play`() {
         composeRule.onNodeWithText("Rate the app").performScrollTo().assertIsNotEnabled()
+    }
+
+    @Test
+    fun `a link row reaches the card's edges, so a tap's ripple fills the card, with its text in line with the card's title`() {
+        val settings = composeRule.onNodeWithText("Settings").performScrollTo().getBoundsInRoot()
+        val permissions = composeRule.onNodeWithText("Permissions", useUnmergedTree = true).performScrollTo().getBoundsInRoot()
+        val row = composeRule.onNode(hasClickAction() and hasText("Permissions")).getBoundsInRoot()
+
+        assertEquals(settings.left, permissions.left)
+        assertEquals(settings.left - 16.dp, row.left)
     }
 
     @Test

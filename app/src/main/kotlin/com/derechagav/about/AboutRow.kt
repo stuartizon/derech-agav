@@ -42,8 +42,10 @@ fun AboutRow(
         horizontalArrangement = Arrangement.spacedBy(12.dp),
         modifier = modifier
             .fillMaxWidth()
+            .toCardEdges()
             .heightIn(min = 48.dp)
             .then(if (onClick != null) Modifier.clickable(role = Role.Button, onClick = onClick) else Modifier)
+            .insideCardEdges()
             .padding(vertical = 8.dp),
     ) {
         Column(Modifier.weight(1f)) {
