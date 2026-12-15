@@ -873,51 +873,72 @@ class AppScreensTest {
     }
 
     @Test
-    fun `the first walk asks for notifications, and starts whatever the answer`() {
+    fun `starting a walk doesn't ask for notifications`() {
         shadowOf(app).grantPermissions(ACCESS_FINE_LOCATION, ACCESS_COARSE_LOCATION)
         openMap()
 
         composeRule.onNodeWithText("Start a walk").performClick()
+
+        assertNull(shadowOf(activity).lastRequestedPermission)
+        assertEquals(WalkService.ACTION_START, walkServiceAction())
+    }
+
+    @Test
+    fun `once location is allowed, a banner asks for notifications`() {
+        shadowOf(app).grantPermissions(ACCESS_FINE_LOCATION, ACCESS_COARSE_LOCATION)
+        openMap()
+
+        composeRule.onNodeWithText("Turn on notifications").assertIsDisplayed()
+    }
+
+    @Test
+    fun `until location is allowed, only the location banner shows`() {
+        openMap()
+
+        composeRule.onNodeWithText("Allow precise location").assertIsDisplayed()
+        composeRule.onAllNodesWithText("Turn on notifications").assertCountEquals(0)
+    }
+
+    @Test
+    fun `allowing notifications asks Android, and the banner goes whatever the answer`() {
+        shadowOf(app).grantPermissions(ACCESS_FINE_LOCATION, ACCESS_COARSE_LOCATION)
+        openMap()
+
+        composeRule.onNodeWithText("Allow").performClick()
 
         assertEquals(listOf(POST_NOTIFICATIONS), shadowOf(activity).lastRequestedPermission.requestedPermissions.toList())
-        assertNull(walkServiceAction())
         answerPrompt()
-        assertEquals(WalkService.ACTION_START, walkServiceAction())
+        composeRule.onAllNodesWithText("Turn on notifications").assertCountEquals(0)
     }
 
     @Test
-    fun `a later walk asks once more for notifications, then never again`() {
+    fun `Not now hides the notifications banner without asking`() {
         shadowOf(app).grantPermissions(ACCESS_FINE_LOCATION, ACCESS_COARSE_LOCATION)
         openMap()
 
-        repeat(3) { walkNumber ->
-            val before = shadowOf(activity).lastRequestedPermission
-            composeRule.onNodeWithText("Start a walk").performClick()
-            composeRule.waitForIdle()
-            val asked = shadowOf(activity).lastRequestedPermission.takeIf { it !== before }
-            if (walkNumber < 2) {
-                assertEquals(listOf(POST_NOTIFICATIONS), asked?.requestedPermissions?.toList())
-                answerPrompt()
-            } else {
-                assertNull(asked)
-            }
-            assertEquals(WalkService.ACTION_START, walkServiceAction())
-        }
+        composeRule.onNodeWithText("Not now").performClick()
+
+        composeRule.onAllNodesWithText("Turn on notifications").assertCountEquals(0)
+        assertNull(shadowOf(activity).lastRequestedPermission)
     }
 
     @Test
-    fun `once notifications are allowed, a walk doesn't ask for them`() {
+    fun `once notifications are allowed, there's no banner for them`() {
+        shadowOf(app).grantPermissions(ACCESS_FINE_LOCATION, ACCESS_COARSE_LOCATION, POST_NOTIFICATIONS)
+        openMap()
+
+        composeRule.onAllNodesWithText("Turn on notifications").assertCountEquals(0)
+    }
+
+    @Test
+    fun `notifications allowed in the phone's settings take the banner away on coming back`() {
         shadowOf(app).grantPermissions(ACCESS_FINE_LOCATION, ACCESS_COARSE_LOCATION)
         openMap()
-        composeRule.onNodeWithText("Start a walk").performClick()
-        answerPrompt(POST_NOTIFICATIONS)
-        walkServiceAction()
-        val before = shadowOf(activity).lastRequestedPermission
 
-        composeRule.onNodeWithText("Start a walk").performClick()
+        shadowOf(app).grantPermissions(POST_NOTIFICATIONS)
+        leaveAndComeBack()
 
-        assertTrue(shadowOf(activity).lastRequestedPermission === before)
-        assertEquals(WalkService.ACTION_START, walkServiceAction())
+        composeRule.onAllNodesWithText("Turn on notifications").assertCountEquals(0)
     }
 
     /** Opens the map and starts a walk, as the walk service does once Start a walk asks it to. */
