@@ -221,14 +221,22 @@ def _choose(
         entity = entities.get(previous.get("wikidata") or "")
         # A face is looked for only in a person's picture, or when who it's about isn't known.
         person = entity is None or _PERSON in _values(entity, "P31")
+        try:
+            picture = (
+                _picture({"image": file, "person": person}, wikimedia, out, public_url, part)
+                if file
+                else None
+            )
+        except WikimediaError as error:
+            # The story keeps the picture it had, and the next run tries again.
+            print(f"Couldn't use the picture chosen for {key}: {error}", file=sys.stderr)
+            continue
         done[key] = {
             "input_hash": input_hash(story),
             "wikidata": previous.get("wikidata"),
             "chosen": file,
             **({"part": part} if part else {}),
-            "picture": _picture({"image": file, "person": person}, wikimedia, out, public_url, part)
-            if file
-            else None,
+            "picture": picture,
             "picture_size": SIZE,
         }
 

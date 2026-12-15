@@ -59,7 +59,10 @@ class Wikimedia:
             iiprop="url|extmetadata",
             iiurlwidth=_WIDTH,
         )
-        info = next(iter(found["query"]["pages"].values()))["imageinfo"][0]
+        page = next(iter(found["query"]["pages"].values()))
+        if "imageinfo" not in page:
+            raise WikimediaError(f"No file {file} on Commons")
+        info = page["imageinfo"][0]
         meta = {key: value.get("value") for key, value in info.get("extmetadata", {}).items()}
         return {
             "url": info.get("thumburl") or info["url"],
