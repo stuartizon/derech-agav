@@ -1,5 +1,5 @@
 """Throwaway: search Wikidata for every story and count which have a picture."""
-import json, pathlib, re, sys, time, urllib.error, urllib.parse, urllib.request
+import concurrent.futures, json, pathlib, re, sys, time, urllib.error, urllib.parse, urllib.request
 
 UA = "DerechAgavPictures/0.1 (https://github.com/stuartizon/derech-agav)"
 OUT = pathlib.Path("trial/out")
@@ -42,8 +42,7 @@ def search(q, lang):
 def main():
     entries = json.load(open("pipeline/processed/street-guide.en.json"))["entries"]
     OUT.mkdir(parents=True, exist_ok=True)
-    result = []
-    for n, e in enumerate(entries):
+    def one(e):
         ids = list(dict.fromkeys(search(e["name"], "en") + search(hebrew(e["he_name"]), "he")))
         ents = get("www.wikidata.org", dict(action="wbgetentities", ids="|".join(ids), props="labels|descriptions|claims", languages="en"))["entities"] if ids else {}
         cands = []
@@ -60,10 +59,14 @@ def main():
             page = next(iter(info["query"]["pages"].values()))
             meta = (page.get("imageinfo") or [{}])[0].get("extmetadata", {})
             first_image["licence"] = meta.get("LicenseShortName", {}).get("value")
-        result.append(dict(he_name=e["he_name"], name=e["name"], candidates=cands))
-        if n % 100 == 0:
-            print(n, e["name"], flush=True)
-            json.dump(result, open(OUT / "all-candidates.json", "w"), ensure_ascii=False)
+        return dict(he_name=e["he_name"], name=e["name"], candidates=cands)
+
+    with concurrent.futures.ThreadPoolExecutor(8) as pool:
+        result = []
+        for n, r in enumerate(pool.map(one, entries)):
+            result.append(r)
+            if n % 100 == 0:
+                print(n, r["name"], flush=True)
     json.dump(result, open(OUT / "all-candidates.json", "w"), ensure_ascii=False, indent=0)
 
 
