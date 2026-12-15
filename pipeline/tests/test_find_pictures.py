@@ -57,7 +57,10 @@ class FakeWikimedia:
         return self.files[file]
 
     def download(self, url: str) -> bytes:
-        return jpeg(300, 400)
+        # Darker to the right, so each part of it looks different.
+        out = io.BytesIO()
+        Image.linear_gradient("L").rotate(90).resize((300, 400)).save(out, "JPEG")
+        return out.getvalue()
 
 
 def commons_file(name: str, licence: str, author: str = "Avraham Soskin") -> dict:
@@ -289,7 +292,7 @@ def test_review_page_shows_each_picture_with_its_credit(tmp_path: Path) -> None:
 def test_uses_the_commons_file_chosen_for_a_story_without_asking_claude(tmp_path: Path) -> None:
     run(tmp_path, [BIALIK], {"Hayim Nahman Bialik": "Q359705"})
 
-    chosen = run(tmp_path, [BIALIK], {}, choices={"ביאליק, חיים נחמן": "Bialik_1920.jpg"})
+    chosen = run(tmp_path, [BIALIK], {}, choices={"ביאליק, חיים נחמן": {"file": "Bialik_1920.jpg"}})
 
     bialik = chosen["pictures"]["ביאליק, חיים נחמן"]
     assert chosen["asked"] == []
@@ -301,14 +304,16 @@ def test_uses_the_commons_file_chosen_for_a_story_without_asking_claude(tmp_path
 def test_a_story_chosen_to_have_no_picture_gets_none(tmp_path: Path) -> None:
     run(tmp_path, [BIALIK], {"Hayim Nahman Bialik": "Q359705"})
 
-    chosen = run(tmp_path, [BIALIK], {}, choices={"ביאליק, חיים נחמן": None})
+    chosen = run(tmp_path, [BIALIK], {}, choices={"ביאליק, חיים נחמן": {"file": None}})
 
     assert chosen["pictures"]["ביאליק, חיים נחמן"]["picture"] is None
 
 
 def test_never_asks_claude_about_a_story_with_a_chosen_picture(tmp_path: Path) -> None:
-    chosen = run(tmp_path, [BIALIK, AV], {"Av": None}, choices={"ביאליק, חיים נחמן": "Bialik.jpg"})
-    again = run(tmp_path, [BIALIK, AV], {}, choices={"ביאליק, חיים נחמן": "Bialik.jpg"})
+    chosen = run(
+        tmp_path, [BIALIK, AV], {"Av": None}, choices={"ביאליק, חיים נחמן": {"file": "Bialik.jpg"}}
+    )
+    again = run(tmp_path, [BIALIK, AV], {}, choices={"ביאליק, חיים נחמן": {"file": "Bialik.jpg"}})
 
     assert chosen["asked"] == ["אב"]
     assert chosen["pictures"]["ביאליק, חיים נחמן"]["picture"]["credit"]["licence"] == (
@@ -333,7 +338,34 @@ def test_looks_for_a_face_in_a_chosen_picture_only_when_the_story_is_about_a_per
         tmp_path,
         [BIALIK, AV],
         {},
-        choices={"ביאליק, חיים נחמן": "Bialik_1920.jpg", "אב": "Bialik.jpg"},
+        choices={"ביאליק, חיים נחמן": {"file": "Bialik_1920.jpg"}, "אב": {"file": "Bialik.jpg"}},
     )
 
     assert sorted(looked) == [False, True]
+
+
+def test_crops_only_the_part_of_a_picture_chosen() -> None:
+    halves = Image.new("RGB", (800, 400), "red")
+    halves.paste("blue", (400, 0, 800, 400))
+    out = io.BytesIO()
+    halves.save(out, "PNG")
+
+    right = square_picture(out.getvalue(), faces=False, part=(0.5, 0, 0.5, 1))
+
+    with Image.open(io.BytesIO(right)) as picture:
+        red, green, blue = picture.convert("RGB").getpixel((10, 10))
+    assert blue > 200 and red < 50
+
+
+def test_records_the_part_of_a_chosen_picture_and_crops_again_when_it_changes(
+    tmp_path: Path,
+) -> None:
+    whole = run(tmp_path, [BIALIK], {}, choices={"ביאליק, חיים נחמן": {"file": "Bialik.jpg"}})
+    part = {"file": "Bialik.jpg", "part": [0, 0, 0.5, 1]}
+    half = run(tmp_path, [BIALIK], {}, choices={"ביאליק, חיים נחמן": part})
+
+    bialik = half["pictures"]["ביאליק, חיים נחמן"]
+    assert bialik["part"] == [0, 0, 0.5, 1]
+    assert (
+        bialik["picture"]["sha256"] != whole["pictures"]["ביאליק, חיים נחמן"]["picture"]["sha256"]
+    )
