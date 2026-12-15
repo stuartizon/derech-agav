@@ -19,6 +19,7 @@ The hard part is the right picture for the right story: people share names, and 
 - Keep the pictures on R2 under their SHA-256, like the recordings, and list them in the stories file, so they download with the stories ([0035](0035-download-the-stories-from-the-manifest.md)).
 - Run it by hand from a workflow, since Claude's answers cost money and Wikimedia limits shared cloud addresses, and check every picture on a review page before it merges.
 - Stories with no usable picture keep their initials for now.
+- A story's picture can be chosen by hand, as a Commons file, where Wikidata's picture isn't the best one, such as a painting where Commons has a photo. Claude isn't asked about those stories.
 
 ## Alternatives considered
 

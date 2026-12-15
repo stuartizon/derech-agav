@@ -120,13 +120,16 @@ def find_pictures(
     public_url: str,
     names: list[str] | None = None,
     again: bool = False,
+    choices: dict[str, str | None] | None = None,
 ) -> dict:
     """Find the stories' pictures, or only the named ones', and write them to `pictures_path`.
 
     Writes each new picture to `out` as <sha256>.webp, for uploading to R2 under app/pictures/.
     Stories already looked up are kept as they are, unless they've changed, or they're named and
-    `again` is set.
+    `again` is set. A story in `choices`, by its Hebrew name, gets the Commons file chosen for
+    it, or no picture for None, and Claude is never asked about it.
     """
+    choices = choices or {}
     stories = [e for e in json.loads(guide_path.read_text())["entries"]]
     if names is not None:
         known = {e["name"] for e in stories} | {e["he_name"] for e in stories}
@@ -139,7 +142,7 @@ def find_pictures(
 
     def wanted(story: dict) -> bool:
         named = names is None or story["name"] in names or story["he_name"] in names
-        if not named:
+        if not named or story["he_name"] in choices:
             return False
         previous = done.get(story["he_name"])
         return previous is None or previous["input_hash"] != input_hash(story) or again
@@ -175,8 +178,37 @@ def find_pictures(
         if n % 50 == 0:
             _write(pictures_path, done, stories)
     _crop_again(done, wikimedia, out, public_url)
+    _choose(done, choices, stories, wikimedia, out, public_url)
     _write(pictures_path, done, stories)
     return done
+
+
+def _choose(
+    done: dict[str, dict],
+    choices: dict[str, str | None],
+    stories: list[dict],
+    wikimedia: Wikimedia,
+    out: Path,
+    public_url: str,
+) -> None:
+    """Gives each story with a chosen picture that picture, unless it already has it."""
+    for story in stories:
+        key = story["he_name"]
+        if key not in choices:
+            continue
+        file = choices[key]
+        previous = done.get(key, {})
+        if previous.get("chosen", "") == file and previous.get("picture_size") == SIZE:
+            continue
+        done[key] = {
+            "input_hash": input_hash(story),
+            "wikidata": previous.get("wikidata"),
+            "chosen": file,
+            "picture": _picture({"image": file, "person": True}, wikimedia, out, public_url)
+            if file
+            else None,
+            "picture_size": SIZE,
+        }
 
 
 def _crop_again(done: dict[str, dict], wikimedia: Wikimedia, out: Path, public_url: str) -> None:
@@ -184,7 +216,7 @@ def _crop_again(done: dict[str, dict], wikimedia: Wikimedia, out: Path, public_u
     older = {
         key: found
         for key, found in done.items()
-        if found["picture"] and found.get("picture_size") != SIZE
+        if found["picture"] and found.get("picture_size") != SIZE and "chosen" not in found
     }
     if not older:
         return
