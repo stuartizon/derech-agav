@@ -2259,14 +2259,15 @@
     "בושם": {
       "input_hash": "c4db60b6cf4e579d8c0a2bc914b2eb79cd1792f52ca7f05ea5563cd5347a342f",
       "wikidata": "Q131746",
+      "chosen": "Glass_perfume_bottle_MET_DP108896.jpg",
       "picture": {
-        "url": "https://pub-5e092e9cf4bc41f39b4debb908ef6ee7.r2.dev/app/pictures/4fc737b839237d0d57b15c340baf539d8fb70639c16d52217580bdfe58c26735.webp",
-        "sha256": "4fc737b839237d0d57b15c340baf539d8fb70639c16d52217580bdfe58c26735",
+        "url": "https://pub-5e092e9cf4bc41f39b4debb908ef6ee7.r2.dev/app/pictures/528cbc5b63c07e179fde0a4c0277faf9c87b0171bdae657d890cd11a5c1c78b8.webp",
+        "sha256": "528cbc5b63c07e179fde0a4c0277faf9c87b0171bdae657d890cd11a5c1c78b8",
         "credit": {
-          "author": "Takkk",
-          "licence": "CC BY-SA 3.0",
-          "licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
-          "source": "https://commons.wikimedia.org/wiki/File:Perfume_set_from_Sovjetunio_cca_1965.jpg"
+          "author": "This file was donated to Wikimedia Commons as part of a project by the Metropolitan Museum of Art . See the Image and Data Resources Open Access Policy",
+          "licence": "CC0",
+          "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+          "source": "https://commons.wikimedia.org/wiki/File:Glass_perfume_bottle_MET_DP108896.jpg"
         }
       },
       "picture_size": 768
