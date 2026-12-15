@@ -28,6 +28,7 @@ import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.derechagav.R
 import com.derechagav.stories.StoryDownloadStatus
@@ -40,7 +41,7 @@ import com.derechagav.ui.theme.SunshineDark
 /**
  * How the story download is getting on: a card where Start a walk will be, full width with a
  * card's light shadow, so it reads as news rather than a button. Only waiting for Wi-Fi has
- * something to tap: Use mobile data, under the status, which asks first, then [onUseMobileData]s.
+ * something to tap: Use mobile data, beside the status, which asks first, then [onUseMobileData]s.
  */
 @Composable
 fun StoryDownloadCard(status: StoryDownloadStatus, modifier: Modifier = Modifier, onUseMobileData: () -> Unit = {}) {
@@ -79,18 +80,21 @@ fun StoryDownloadCard(status: StoryDownloadStatus, modifier: Modifier = Modifier
                     text = text,
                     style = MaterialTheme.typography.titleSmall,
                     fontWeight = FontWeight.Bold,
-                    modifier = Modifier.padding(start = 10.dp),
+                    maxLines = 1,
+                    // With very large text, the status gives way to the button, rather than be
+                    // cut off mid-word.
+                    overflow = TextOverflow.Ellipsis,
+                    modifier = Modifier.padding(start = 10.dp).weight(1f),
                 )
-            }
-            // On a row of its own, at the end like a card's actions, so the status always has
-            // the width it needs, on narrow phones and with large text too.
-            if (status == StoryDownloadStatus.WaitingForWiFi) {
-                TextButton(
-                    onClick = { asking = true },
-                    contentPadding = PaddingValues(horizontal = 12.dp),
-                    modifier = Modifier.align(Alignment.End).offset(x = 12.dp).height(32.dp),
-                ) {
-                    Text(stringResource(R.string.story_download_use_mobile_data))
+                if (status == StoryDownloadStatus.WaitingForWiFi) {
+                    // Its text lines up with the card's edge, as the icon does on the other side.
+                    TextButton(
+                        onClick = { asking = true },
+                        contentPadding = PaddingValues(horizontal = 12.dp),
+                        modifier = Modifier.offset(x = 12.dp).height(32.dp),
+                    ) {
+                        Text(stringResource(R.string.story_download_use_mobile_data))
+                    }
                 }
             }
             if (status is StoryDownloadStatus.Downloading) {
