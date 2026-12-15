@@ -2574,14 +2574,15 @@
     "בית לחם": {
       "input_hash": "ad940bf80f488a603fb2f95f8b332806b079c7edfdfbe1934b3a03854d56dd09",
       "wikidata": "Q5776",
+      "chosen": "Bethlehem_by_Mujaddara_-_panoramio_(2857).jpg",
       "picture": {
-        "url": "https://pub-5e092e9cf4bc41f39b4debb908ef6ee7.r2.dev/app/pictures/25e902b615a34364a9a369334ce9e1ef65557f8151c19c4f025e69534751a7e0.webp",
-        "sha256": "25e902b615a34364a9a369334ce9e1ef65557f8151c19c4f025e69534751a7e0",
+        "url": "https://pub-5e092e9cf4bc41f39b4debb908ef6ee7.r2.dev/app/pictures/6057eba29524b56f5dd09e1c83639f9b126b687b9424ad384a161ba0953c31ab.webp",
+        "sha256": "6057eba29524b56f5dd09e1c83639f9b126b687b9424ad384a161ba0953c31ab",
         "credit": {
-          "author": "Dennis G. Jarvis",
-          "licence": "CC BY-SA 2.0",
-          "licence_url": "https://creativecommons.org/licenses/by-sa/2.0",
-          "source": "https://commons.wikimedia.org/wiki/File:Palestine-06314_-_West_Bank_(34121979493).jpg"
+          "author": "Mujaddara",
+          "licence": "CC BY-SA 3.0",
+          "licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
+          "source": "https://commons.wikimedia.org/wiki/File:Bethlehem_by_Mujaddara_-_panoramio_(2857).jpg"
         }
       },
       "picture_size": 768
@@ -2954,14 +2955,15 @@
     "בני ברק": {
       "input_hash": "e9659f50817f48ff272522fe2614ea6265a77380584bb88cc7206943e7dfb758",
       "wikidata": "Q4887206",
+      "chosen": "A_settlement_for_Haredi_Jews_in_Bnei_Brak._1928_(id.15610996).jpg",
       "picture": {
-        "url": "https://pub-5e092e9cf4bc41f39b4debb908ef6ee7.r2.dev/app/pictures/77bbc06c94651c41d173b339589d32cf540c02e329bc08ca5529b57028861760.webp",
-        "sha256": "77bbc06c94651c41d173b339589d32cf540c02e329bc08ca5529b57028861760",
+        "url": "https://pub-5e092e9cf4bc41f39b4debb908ef6ee7.r2.dev/app/pictures/a24beaa34d1f52b23d8b3e6819189d9becbe86d691ef93737b3c71c415b09230.webp",
+        "sha256": "a24beaa34d1f52b23d8b3e6819189d9becbe86d691ef93737b3c71c415b09230",
         "credit": {
-          "author": "Davidbena",
-          "licence": "CC BY-SA 4.0",
-          "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
-          "source": "https://commons.wikimedia.org/wiki/File:Near_old_ruin_of_Benei_Barak.jpg"
+          "author": "Unknown author",
+          "licence": "Public domain",
+          "licence_url": null,
+          "source": "https://commons.wikimedia.org/wiki/File:A_settlement_for_Haredi_Jews_in_Bnei_Brak._1928_(id.15610996).jpg"
         }
       },
       "picture_size": 768
