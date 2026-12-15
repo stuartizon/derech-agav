@@ -5479,14 +5479,15 @@
     "הדואר": {
       "input_hash": "0a1fe7e5250bdcbc0256175f595f8dd3348e37192b26de559423a7ab7ddecc5f",
       "wikidata": "Q35054",
+      "chosen": "Jerusalem_boulevard_Post_office_Tel_Aviv_Jaffa.jpg",
       "picture": {
-        "url": "https://pub-5e092e9cf4bc41f39b4debb908ef6ee7.r2.dev/app/pictures/19eacd35f365dc6ce0ca3efd5929f5e4ccb0f644f58a1547abf8d006b295e8ac.webp",
-        "sha256": "19eacd35f365dc6ce0ca3efd5929f5e4ccb0f644f58a1547abf8d006b295e8ac",
+        "url": "https://pub-5e092e9cf4bc41f39b4debb908ef6ee7.r2.dev/app/pictures/7de6b0f4442fb95aefc1e8080f876d04d54a740a7659023f2cde2df406ca2fcb.webp",
+        "sha256": "7de6b0f4442fb95aefc1e8080f876d04d54a740a7659023f2cde2df406ca2fcb",
         "credit": {
-          "author": "P199",
-          "licence": "Public domain",
-          "licence_url": null,
-          "source": "https://commons.wikimedia.org/wiki/File:Postal_facility_interior.JPG"
+          "author": "LeRenartQuiPense",
+          "licence": "CC BY 4.0",
+          "licence_url": "https://creativecommons.org/licenses/by/4.0",
+          "source": "https://commons.wikimedia.org/wiki/File:Jerusalem_boulevard_Post_office_Tel_Aviv_Jaffa.jpg"
         }
       },
       "picture_size": 768
