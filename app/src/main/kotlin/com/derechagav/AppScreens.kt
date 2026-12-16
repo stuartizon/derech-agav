@@ -43,7 +43,9 @@ import kotlinx.coroutines.launch
  * app closes, unless progress is reset in About, which ends any walk first.
  *
  * My Tel Aviv, opened from the map, and About, opened from My Tel Aviv, each cover the screen
- * before it, and the back arrow or Android's Back uncovers it again.
+ * before it, and the back arrow or Android's Back uncovers it again. When asked to [openAbout],
+ * such as from the notification while the stories update, About opens at once over both, without
+ * onboarding, since the stories only update once they've downloaded, and [onAboutOpened] is told.
  *
  * Get started starts downloading the stories, and until they have all downloaded the map shows
  * how it's getting on where Start a walk will be, so walks start only once every story can play.
@@ -58,10 +60,20 @@ fun AppScreens(
         },
     walk: @Composable () -> Walk = { rememberWalk() },
     downloads: @Composable () -> StoryDownloads = { rememberStoryDownloads() },
+    openAbout: Boolean = false,
+    onAboutOpened: () -> Unit = {},
 ) {
     var showMap by rememberSaveable { mutableStateOf(false) }
     var showMyTelAviv by rememberSaveable { mutableStateOf(false) }
     var showAbout by rememberSaveable { mutableStateOf(false) }
+    LaunchedEffect(openAbout) {
+        if (openAbout) {
+            showMap = true
+            showMyTelAviv = true
+            showAbout = true
+            onAboutOpened()
+        }
+    }
     val storyDownloads = downloads()
     // Once the stories have downloaded, each time the app opens it checks for newer ones, which
     // download quietly. Before that, Get started starts the first download.

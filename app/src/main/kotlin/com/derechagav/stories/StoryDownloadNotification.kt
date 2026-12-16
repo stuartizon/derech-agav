@@ -3,9 +3,11 @@ package com.derechagav.stories
 import android.app.Notification
 import android.app.NotificationChannel
 import android.app.NotificationManager
+import android.app.PendingIntent
 import android.content.Context
 import android.os.Build
 import com.derechagav.R
+import com.derechagav.openAboutIntent
 import com.derechagav.walk.openAppIntent
 import java.text.NumberFormat
 import java.util.Locale
@@ -14,7 +16,8 @@ import kotlin.math.ceil
 /**
  * The first story download's notification: "Downloading stories", how many files it has
  * of how many and about how long is left, with a progress bar. It can't be swiped away while the
- * download runs, and goes when it ends. Tapping it opens the app.
+ * download runs, and goes when it ends. Tapping it opens the app, where the map's card shows the
+ * same progress.
  */
 fun storyDownloadNotification(context: Context, done: Int, total: Int, minutesLeft: Int?): Notification =
     progressNotification(context, R.string.story_download_notification_title, done, total, minutesLeft)
@@ -22,11 +25,19 @@ fun storyDownloadNotification(context: Context, done: Int, total: Int, minutesLe
 /**
  * An update's notification, like the first download's but "Updating stories", counting only the
  * update's [total] new files, without a guess at how long is left, since updates are short.
+ * Tapping it opens About, which says how the update is getting on, since the map doesn't.
  */
 fun storyUpdateNotification(context: Context, done: Int, total: Int): Notification =
-    progressNotification(context, R.string.story_update_notification_title, done, total, minutesLeft = null)
+    progressNotification(context, R.string.story_update_notification_title, done, total, minutesLeft = null, openAboutIntent(context))
 
-private fun progressNotification(context: Context, title: Int, done: Int, total: Int, minutesLeft: Int?): Notification {
+private fun progressNotification(
+    context: Context,
+    title: Int,
+    done: Int,
+    total: Int,
+    minutesLeft: Int?,
+    onTap: PendingIntent = openAppIntent(context),
+): Notification {
     context.getSystemService(NotificationManager::class.java).createNotificationChannel(
         NotificationChannel(CHANNEL_ID, context.getString(R.string.story_download_channel), NotificationManager.IMPORTANCE_LOW),
     )
@@ -35,7 +46,7 @@ private fun progressNotification(context: Context, title: Int, done: Int, total:
         .setContentTitle(context.getString(title))
         .setContentText(downloadProgressText(context, done, total, minutesLeft))
         .setProgress(total, done, false)
-        .setContentIntent(openAppIntent(context))
+        .setContentIntent(onTap)
         .setOngoing(true)
         .setOnlyAlertOnce(true)
     if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
