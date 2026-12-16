@@ -18,9 +18,8 @@ import com.derechagav.ui.theme.InkMuted
 
 /**
  * The full player when the walk can't tell which street you're on before its first story: the
- * streets you might be on, the likeliest first, to [onChoose] yours. Until there are any, the same
- * title stays and the text under it says why: the walk is still finding where you are, or it has
- * found you [offStreet], away from any street.
+ * streets you might be on, the likeliest first, to [onChoose] yours. If it has found you
+ * [offStreet], away from any street, the same title stays and the text under it says so.
  */
 @Composable
 fun StreetPicker(
@@ -45,11 +44,7 @@ fun StreetPicker(
         )
         Text(
             text = stringResource(
-                when {
-                    choices.isNotEmpty() -> R.string.walk_pick_body
-                    offStreet -> R.string.walk_off_street
-                    else -> R.string.walk_finding_street
-                },
+                if (offStreet && choices.isEmpty()) R.string.walk_off_street else R.string.walk_pick_body,
             ),
             fontFamily = BrandFontFamily,
             fontSize = 15.sp,
