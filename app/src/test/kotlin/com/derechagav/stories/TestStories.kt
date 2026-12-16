@@ -22,7 +22,7 @@ fun recordedStories(json: String): Stories {
         val story = stories.getJSONObject(i)
         story.put(
             "recording",
-            JSONObject().put("url", "https://example.com/$i.mp3").put("sha256", "$i")
+            JSONObject().put("sha256", "$i")
                 .put("seconds", story.getString("text").length / 15.0),
         )
     }

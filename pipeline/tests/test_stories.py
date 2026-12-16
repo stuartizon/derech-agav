@@ -19,9 +19,6 @@ def recording(sha256: str, seconds: float) -> dict:
     }
 
 
-URL = "https://files.example"
-
-
 def row(street: str, id: int, guide_entry: str | None) -> dict:
     return {"street": street, "id": id, "guide_entry": guide_entry}
 
@@ -75,30 +72,24 @@ ROWS = [
 
 
 def test_gives_each_story_its_text_recording_picture_and_street_ids() -> None:
-    stories = build_stories(GUIDE, RECORDINGS, PICTURES, ROWS, URL)
+    stories = build_stories(GUIDE, RECORDINGS, PICTURES, ROWS)
 
-    assert stories["format"] == 1
+    assert stories["format"] == 2
     bialik = next(s for s in stories["stories"] if s["id"] == "ביאליק, חיים נחמן")
     assert bialik == {
         "id": "ביאליק, חיים נחמן",
         "name": "Hayim Nahman Bialik",
         "text": "Bialik Street is named for Hayim Nahman Bialik, poet and translator. "
         "Born in Ukraine.",
-        "recording": {
-            "url": "https://files.example/app/audio/b1.mp3",
-            "sha256": "b1",
-            "seconds": 40.5,
-        },
-        "picture": {
-            "url": "https://files.example/app/pictures/p1.webp",
-            **PICTURES["pictures"]["ביאליק, חיים נחמן"]["picture"],
-        },
+        # Only hashes: the app finds the files from the manifest's base address.
+        "recording": {"sha256": "b1", "seconds": 40.5},
+        "picture": PICTURES["pictures"]["ביאליק, חיים נחמן"]["picture"],
         "streets": [300],
     }
 
 
 def test_lists_each_street_id_once_in_order() -> None:
-    stories = build_stories(GUIDE, RECORDINGS, PICTURES, ROWS, URL)
+    stories = build_stories(GUIDE, RECORDINGS, PICTURES, ROWS)
 
     shabazi = next(s for s in stories["stories"] if s["id"] == "שבזי, שלום")
     assert shabazi["streets"] == [900, 901]
@@ -108,7 +99,7 @@ def test_lists_each_street_id_once_in_order() -> None:
 
 
 def test_leaves_out_stories_with_no_recording_or_no_street() -> None:
-    stories = build_stories(GUIDE, RECORDINGS, PICTURES, ROWS, URL)
+    stories = build_stories(GUIDE, RECORDINGS, PICTURES, ROWS)
 
     # Sorted by entry, so the file only changes when the stories do.
     assert [s["id"] for s in stories["stories"]] == ["ביאליק, חיים נחמן", "שבזי, שלום"]
@@ -123,8 +114,8 @@ def test_writes_the_same_bytes_for_the_same_stories(tmp_path: Path) -> None:
     index.write_text(json.dumps({"streets": ROWS}))
     first, second = tmp_path / "1.json", tmp_path / "2.json"
 
-    write_stories(guide, recordings, pictures, index, URL, first)
-    write_stories(guide, recordings, pictures, index, URL, second)
+    write_stories(guide, recordings, pictures, index, first)
+    write_stories(guide, recordings, pictures, index, second)
 
     assert first.read_bytes() == second.read_bytes()
-    assert json.loads(first.read_text()) == build_stories(GUIDE, RECORDINGS, PICTURES, ROWS, URL)
+    assert json.loads(first.read_text()) == build_stories(GUIDE, RECORDINGS, PICTURES, ROWS)

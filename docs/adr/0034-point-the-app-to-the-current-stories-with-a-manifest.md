@@ -8,10 +8,10 @@ Story text, which streets tell each story, and the recordings change often: re-t
 
 ## Decision
 
-- **One manifest at a fixed address**, `app/v1/manifest.json`, is the only file on R2 that changes. It points to the current stories file by its URL and SHA-256. The app will check it now and then, and download what it doesn't have.
+- **One manifest at a fixed address**, `app/manifest/v2.json`, is the only file on R2 that changes, and the only one with a version in its name. It points to the current stories file by its SHA-256. The app finds the manifest and every file under one address built into it, our own `https://files.derechagav.com`, each other file at a path made from its hash (`app/stories/<sha256>.json`, `app/audio/<sha256>.mp3`, `app/pictures/<sha256>.webp`). So the stories file gives hashes only, and the files can move by pointing the domain elsewhere, without a new app. The app will check it now and then, and download what it doesn't have.
 - **Everything else stays named by its hash.** The stories file goes to `app/stories/<sha256>.json`, next to the recordings in `app/audio/`.
 - **Merging to `main` publishes.** When the stories change, the Pipeline workflow builds the stories file again, checks that every recording it lists is already on R2, uploads it, and only then writes the manifest. So the manifest never points to a file, or a recording, that isn't there.
-- **The format version is in the address.** `v1` and the manifest's `format` are the version of its shape, not of its content: story fixes keep it at 1. It only goes up for a change an installed app can't read, and then CI writes both versions while older apps are still installed, so an app never reads a shape it doesn't understand.
+- **The format version is in the address.** `v2` and the manifest's `format` are the version of its shape, not of its content: story fixes keep it at 2. It only goes up for a change an installed app can't read, and then CI writes both versions while older apps are still installed, so an app never reads a shape it doesn't understand.
 - The manifest is cached for five minutes; the files it points to forever.
 
 ## Alternatives considered
@@ -24,3 +24,7 @@ Story text, which streets tell each story, and the recordings change often: re-t
 - Only `main` publishes, so a branch's stories never reach installed apps. Story changes on a branch are checked on the review page instead, before merging.
 - Old stories files and re-taken recordings stay on R2. They cost little, and a cleanup can come later.
 - Cloudflare's `r2.dev` address is rate limited and not meant for production, so the app needs a custom domain before release; only the address changes.
+
+## Amended
+
+On 2026-12-16 the manifest went to format 2 at `app/manifest/v2.json` (from `app/v1/manifest.json`), pointing to the stories file by SHA-256 only, and the stories file to format 2, giving each recording and picture its SHA-256 only. A base address in the manifest was considered, but the app already needs one to find the manifest, and the domain is ours. Full addresses repeated the base address about 3,700 times, about 330 KB of the 2.2 MB file ([#365](https://github.com/stuartizon/derech-agav/issues/365)). Only debug builds were out, so `app/v1/manifest.json` was left pointing to the last format 1 stories rather than written alongside.

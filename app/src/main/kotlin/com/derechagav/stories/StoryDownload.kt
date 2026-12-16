@@ -11,9 +11,9 @@ fun percentOf(done: Int, total: Int) = if (total == 0) 100 else done * 100 / tot
 
 /**
  * A story's recording or picture to download: the [name] it's kept under, its SHA-256 then the
- * kind of file it is, its file's [sha256], and where it is.
+ * kind of file it is, its file's [sha256], and its [path] under the manifest's base address.
  */
-data class StoryFile(val name: String, val sha256: String, val url: String) {
+data class StoryFile(val name: String, val sha256: String, val path: String) {
     companion object {
         /** The stories' recordings and pictures, from the stories file. */
         fun listFromJson(json: String): List<StoryFile> {
@@ -21,18 +21,25 @@ data class StoryFile(val name: String, val sha256: String, val url: String) {
             return (0 until stories.length()).flatMap { i ->
                 val story = stories.getJSONObject(i)
                 listOfNotNull(
-                    file(story.getJSONObject("recording"), "mp3"),
-                    story.optJSONObject("picture")?.let { file(it, "webp") },
+                    file(story.getJSONObject("recording"), "audio", "mp3"),
+                    story.optJSONObject("picture")?.let { file(it, "pictures", "webp") },
                 )
             }
         }
 
-        private fun file(json: JSONObject, extension: String): StoryFile {
+        private fun file(json: JSONObject, folder: String, extension: String): StoryFile {
             val sha256 = json.getString("sha256")
-            return StoryFile("$sha256.$extension", sha256, json.getString("url"))
+            return StoryFile("$sha256.$extension", sha256, "app/$folder/$sha256.$extension")
         }
     }
 }
+
+/**
+ * The manifest's path. Its v2 is the manifest's format version, which changes only when a change
+ * would break apps that already read it. Every other file is named by its hash, so only the
+ * manifest has a version.
+ */
+const val MANIFEST = "app/manifest/v2.json"
 
 /**
  * Downloads the stories: the stories file that a small manifest points to, and every recording
@@ -102,7 +109,8 @@ class StoryDownload(
     }
 
     /**
-     * Fetches the manifest at [manifestUrl] and, unless it points to stories the phone has,
+     * Fetches the manifest under [baseUrl], where every file is, and, unless it points to stories
+     * the phone has,
      * downloads the stories file and the recordings and pictures it doesn't have yet, calling [onProgress] with
      * how many files it has, of how many, after each. It throws an [IOException] if a file can't
      * download, as when the connection drops, or comes with the wrong hash, keeping those it has,
@@ -116,20 +124,20 @@ class StoryDownload(
      * beside the new one.
      */
     fun download(
-        manifestUrl: String,
+        baseUrl: String,
         isStopped: () -> Boolean = { false },
         mayDownloadRecordings: () -> Boolean = { true },
         onProgress: (done: Int, total: Int) -> Unit = { _, _ -> },
     ) {
         dir.mkdirs()
-        val manifest = fetch(manifestUrl).use { JSONObject(it.reader().readText()) }.getJSONObject("stories")
-        val sha256 = manifest.getString("sha256")
+        val manifest = fetch("$baseUrl/$MANIFEST").use { JSONObject(it.reader().readText()) }
+        val sha256 = manifest.getJSONObject("stories").getString("sha256")
         if (listOf(storiesFile, newerFile).any { it.exists() && sha256Of(it) == sha256 }) return
 
         // Hash-named beside the recordings until they've all downloaded, so a stopped download
         // doesn't fetch it again.
         val next = File(dir, "$sha256.json")
-        if (!next.exists() && !downloadOne(manifest.getString("url"), sha256, next, isStopped)) return
+        if (!next.exists() && !downloadOne("$baseUrl/app/stories/$sha256.json", sha256, next, isStopped)) return
         // Any other is from stories the manifest has moved on from.
         dir.listFiles { file -> file.name.endsWith(".json") && file != next }?.forEach { it.delete() }
         val files = StoryFile.listFromJson(next.readText())
@@ -139,7 +147,7 @@ class StoryDownload(
         var done = files.size - missing.size
         onProgress(done, files.size)
         for (file in missing) {
-            if (isStopped() || !downloadOne(file.url, file.sha256, fileFor(file), isStopped)) return
+            if (isStopped() || !downloadOne("$baseUrl/${file.path}", file.sha256, fileFor(file), isStopped)) return
             done++
             onProgress(done, files.size)
         }
