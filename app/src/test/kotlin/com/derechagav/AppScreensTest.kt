@@ -898,7 +898,8 @@ class AppScreensTest {
 
         resetProgressRow().performClick()
         dialogButton("Reset").performClick()
-        composeRule.waitUntil { mapVisited.isEmpty() }
+        // The map clears first, then the phone's copy, so wait for both.
+        composeRule.waitUntil { mapVisited.isEmpty() && runBlocking { walked.all() }.isEmpty() }
 
         assertEquals(emptySet<String>(), mapVisited)
         assertTrue(runBlocking { walked.all() }.isEmpty())
