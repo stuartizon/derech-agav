@@ -59,7 +59,6 @@ def test_points_to_the_map_by_the_hashes_of_its_tiles_street_shapes_and_style(
     write_manifest(stories, out, map_entry(style, tiles="t1", street_shapes="s1", current=None))
 
     assert json.loads(out.read_text())["map"] == {
-        "format": 1,
         "tiles": {"sha256": "t1"},
         "street_shapes": {"sha256": "s1"},
         "style": {"sha256": hashlib.sha256(style.read_bytes()).hexdigest()},
@@ -70,7 +69,6 @@ CURRENT = {
     "format": 2,
     "stories": {"sha256": "old"},
     "map": {
-        "format": 1,
         "tiles": {"sha256": "t0"},
         "street_shapes": {"sha256": "s0"},
         "style": {"sha256": "y0"},
@@ -88,7 +86,6 @@ def test_keeps_the_published_tiles_and_street_shapes_when_the_map_was_not_built_
 
     # The style is the one in the repo, since it's published without building the map again.
     assert entry == {
-        "format": 1,
         "tiles": {"sha256": "t0"},
         "street_shapes": {"sha256": "s0"},
         "style": {"sha256": hashlib.sha256(style.read_bytes()).hexdigest()},
