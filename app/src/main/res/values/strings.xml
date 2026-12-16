@@ -111,7 +111,7 @@
     <string name="about_privacy_body">Your location and the streets you\'ve walked stay on your phone.</string>
     <string name="about_open_source">Open source</string>
     <string name="about_source_code">Source code on GitHub</string>
-    <string name="about_licenses">Open-source licenses</string>
+    <string name="about_licenses">Licenses</string>
     <string name="about_licenses_body">The libraries the app is built with</string>
     <string name="about_licenses_close">Close</string>
     <string name="about_made_in">Made in Tel Aviv</string>

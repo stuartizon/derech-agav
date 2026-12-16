@@ -116,8 +116,8 @@ class AboutScreenTest {
     }
 
     @Test
-    fun `Open-source licenses lists the libraries the app ships with`() {
-        composeRule.onNodeWithText("Open-source licenses").performScrollTo().performClick()
+    fun `Licenses lists the libraries the app ships with`() {
+        composeRule.onNodeWithText("Licenses").performScrollTo().performClick()
 
         composeRule.onNode(hasScrollToNodeAction()).performScrollToNode(hasText("MapLibre Android"))
         composeRule.onNodeWithText("MapLibre Android").assertIsDisplayed()
@@ -125,7 +125,7 @@ class AboutScreenTest {
 
     @Test
     fun `MapLibre's license includes the notices of the libraries inside its map engine`() {
-        composeRule.onNodeWithText("Open-source licenses").performScrollTo().performClick()
+        composeRule.onNodeWithText("Licenses").performScrollTo().performClick()
         composeRule.onNode(hasScrollToNodeAction()).performScrollToNode(hasText("MapLibre Android"))
 
         composeRule.onNodeWithText("MapLibre Android").performClick()
@@ -135,7 +135,7 @@ class AboutScreenTest {
 
     @Test
     fun `back from the licenses goes back to About`() {
-        composeRule.onNodeWithText("Open-source licenses").performScrollTo().performClick()
+        composeRule.onNodeWithText("Licenses").performScrollTo().performClick()
 
         composeRule.onNodeWithContentDescription("Back").performClick()
 

@@ -8,7 +8,7 @@ The app ships other people's code, and their licenses ask for credit wherever it
 
 ## Decision
 
-The [AboutLibraries](https://github.com/mikepenz/AboutLibraries) Gradle plugin (`com.mikepenz.aboutlibraries.plugin.android`, Apache 2.0) writes the list at build time from each variant's runtime dependencies and their Maven metadata, into `res/raw/aboutlibraries.json`. About's Open source card has an **Open-source licenses** row that opens our own screen of it: each library's name, version and license in About's white card, with its license in full in a dialog when tapped.
+The [AboutLibraries](https://github.com/mikepenz/AboutLibraries) Gradle plugin (`com.mikepenz.aboutlibraries.plugin.android`, Apache 2.0) writes the list at build time from each variant's runtime dependencies and their Maven metadata, into `res/raw/aboutlibraries.json`. About's Open source card has a **Licenses** row that opens our own screen of it: each library's name, version and license in About's white card, with its license in full in a dialog when tapped.
 
 - The plugin runs in **offline mode**, so builds don't depend on the network. Offline it knows each license by name only, so `app/aboutlibraries/` supplies the texts: Apache 2.0 from apache.org, and MapLibre's own license files, with their copyrights filled in. MapLibre Android's is its `platform/android/LICENSE.md` at the tag of the version the app uses, which includes the notices of the libraries inside its native engine. When MapLibre is updated, copy that file again.
 - A unit test fails if any shipped library has no license text, so a new dependency under a new license is caught in CI.
