@@ -40,7 +40,7 @@ import kotlinx.coroutines.launch
  * Start a walk on the map starts the walk service and opens the full player, and during a walk
  * each street's story plays as you walk onto it, with the phone locked too. Stories play only on
  * a walk. A street's story starting colors it in on the map, and it stays colored in after the
- * app closes, until progress is reset in About, which ends any walk first.
+ * app closes, unless progress is reset in About, which ends any walk first.
  *
  * My Tel Aviv, opened from the map, and About, opened from My Tel Aviv, each cover the screen
  * before it, and the back arrow or Android's Back uncovers it again.

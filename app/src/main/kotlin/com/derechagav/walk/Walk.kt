@@ -33,7 +33,7 @@ import java.time.ZoneId
  * one. It tells the time with [clock], in milliseconds.
  *
  * Each street whose story starts is saved in [walked], in [scope], so it stays colored in once
- * the app closes, until you [resetProgress].
+ * the app closes, unless you [resetProgress].
  */
 class Walk(
     val playback: Playback,
