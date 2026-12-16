@@ -42,3 +42,4 @@ One file per decision, numbered in sequence. See [0001](0001-record-architecture
 | [0036](0036-ask-for-notifications-with-a-banner-on-the-map.md) | Ask for notifications with a banner on the map |
 | [0037](0037-real-pictures-from-wikidata-and-commons.md) | Show real pictures from Wikidata and Wikimedia Commons |
 | [0038](0038-list-open-source-licenses-with-the-aboutlibraries-plugin.md) | List the open-source licenses with the AboutLibraries Gradle plugin |
+| [0039](0039-download-pinned-files-with-gradle-download-task.md) | Download the pinned map files with gradle-download-task |
