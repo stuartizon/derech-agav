@@ -4,8 +4,9 @@ name: Pipeline
 # publish-map: build the real map and street shapes from the pinned OpenStreetMap extract, check
 # them and publish them to Cloudflare R2, when either build or the pin changes on main, or when
 # run by hand from the Actions tab on any branch.
-# publish-stories: publish the stories file to R2 and point the manifest the app checks to it,
-# when the stories change on main, or when run by hand from the Actions tab on main.
+# publish-manifest: publish the stories file and the map style to R2 and point the manifest the
+# app checks to them and to the map, when any of them changes on main, or when run by hand from
+# the Actions tab on main. It's the only job that writes the manifest.
 
 on:
   pull_request:
@@ -43,6 +44,9 @@ jobs:
     needs: check
     if: github.event_name != 'pull_request'
     runs-on: ubuntu-latest
+    outputs:
+      tiles: ${{ steps.publish.outputs.tiles }}
+      street_shapes: ${{ steps.publish.outputs.street_shapes }}
     concurrency:
       group: publish-map
       cancel-in-progress: false
@@ -90,6 +94,7 @@ jobs:
         run: ./go build-street-shapes
 
       - name: Publish the map and street shapes to R2
+        id: publish
         if: steps.changed.outputs.map
         run: |
           # Files the app downloads go under app/, apart from the pipeline's own inputs.
@@ -97,32 +102,41 @@ jobs:
           streets=pipeline/out/streets.geojson
           map_pin=$(.github/scripts/upload-to-r2 "$map" app/map pmtiles)
           streets_pin=$(.github/scripts/upload-to-r2 "$streets" app/street-shapes geojson)
+          echo "tiles=$(sed -n 's/^sha256=//p' <<< "$map_pin")" >> "$GITHUB_OUTPUT"
+          echo "street_shapes=$(sed -n 's/^sha256=//p' <<< "$streets_pin")" >> "$GITHUB_OUTPUT"
           {
             echo "Built by run $GITHUB_RUN_ID on $GITHUB_REF_NAME from the OpenStreetMap extract pinned in pipeline/raw/osm.properties, $(sed -n 's/^url=//p' pipeline/raw/osm.properties)."
             echo
-            echo "tel-aviv.pmtiles, $(numfmt --to=si --suffix=B "$(stat -c %s "$map")"). To ship it, put these lines in app/map.properties:"
+            echo "tel-aviv.pmtiles, $(numfmt --to=si --suffix=B "$(stat -c %s "$map")"):"
             echo
             echo '```'
             echo "$map_pin"
             echo '```'
             echo
-            echo "streets.geojson, the shapes of $(jq '.features | length' "$streets") streets, $(numfmt --to=si --suffix=B "$(stat -c %s "$streets")"). To ship it, put these lines in app/street-shapes.properties:"
+            echo "streets.geojson, the shapes of $(jq '.features | length' "$streets") streets, $(numfmt --to=si --suffix=B "$(stat -c %s "$streets")"):"
             echo
             echo '```'
             echo "$streets_pin"
             echo '```'
+            echo
+            if [ "$GITHUB_REF" = refs/heads/main ]; then
+              echo "The publish-manifest job points the manifest to them."
+            else
+              echo "Built from a branch, so the manifest doesn't point to them."
+            fi
           } | tee -a "$GITHUB_STEP_SUMMARY"
 
-
-
-  publish-stories:
-    name: Publish the stories and their manifest
-    needs: check
-    # Only from main: a branch's stories mustn't reach installed apps.
-    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+  publish-manifest:
+    name: Publish the stories, the map style and the manifest
+    needs: [check, publish-map]
+    # Only from main: a branch's stories and map mustn't reach installed apps. It runs after
+    # publish-map, so the manifest can point to a map just built, and also when the map wasn't.
+    if: >-
+      always() && needs.check.result == 'success' && needs.publish-map.result == 'success'
+      && github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
     runs-on: ubuntu-latest
     concurrency:
-      group: publish-stories
+      group: publish-manifest
       cancel-in-progress: false
     permissions:
       contents: read
@@ -135,55 +149,71 @@ jobs:
       AWS_RESPONSE_CHECKSUM_VALIDATION: when_required
       R2_ENDPOINT: https://${{ vars.R2_ACCOUNT_ID }}.r2.cloudflarestorage.com
       R2_PUBLIC_URL: ${{ vars.R2_PUBLIC_URL }}
+      TILES: ${{ needs.publish-map.outputs.tiles }}
+      STREET_SHAPES: ${{ needs.publish-map.outputs.street_shapes }}
     steps:
       - uses: actions/checkout@v7
         with:
           fetch-depth: 2
 
-      - name: Check whether the stories changed
+      - name: Check whether the stories, the map or its style changed
         id: changed
         run: |
-          if [ "$GITHUB_EVENT_NAME" = workflow_dispatch ] || ! git diff --quiet HEAD^ HEAD -- \
+          if [ "$GITHUB_EVENT_NAME" = workflow_dispatch ] || [ -n "$TILES" ] || ! git diff --quiet HEAD^ HEAD -- \
               pipeline/processed/street-guide.en.json pipeline/processed/recordings.json pipeline/processed/pictures.json \
-              pipeline/processed/street-index.json pipeline/src/derech_agav_pipeline/stories \
+              pipeline/processed/street-index.json pipeline/src/derech_agav_pipeline/stories map-style/style.json \
               pipeline/Dockerfile pipeline/uv.lock docker-compose.yml; then
-            echo "stories=true" >> "$GITHUB_OUTPUT"
+            echo "changed=true" >> "$GITHUB_OUTPUT"
           else
-            echo "The stories didn't change, so there's nothing new to publish." >> "$GITHUB_STEP_SUMMARY"
+            echo "The stories, the map and its style didn't change, so there's nothing new to publish." >> "$GITHUB_STEP_SUMMARY"
           fi
 
       # The folder is made here, by the runner, before Docker writes into it as root, so the next
-      # step can write there too.
+      # step can write there too. The stories file comes out the same for the same stories, so
+      # building it again when only the map changed leaves it as it is.
       - name: Build the stories file
-        if: steps.changed.outputs.stories
+        if: steps.changed.outputs.changed
         run: |
           mkdir -p pipeline/out
           ./go build-stories
 
       # The recordings are uploaded when they're recorded. The manifest is written only if every
       # one the stories file lists is on R2, so the app never sees a recording it can't download.
+      # Unless publish-map just built one, the map stays the one the manifest on R2 names now.
       - name: Write the manifest
-        if: steps.changed.outputs.stories
+        if: steps.changed.outputs.changed
         run: |
           aws s3api list-objects-v2 --endpoint-url "$R2_ENDPOINT" --bucket derech-agav --prefix app/audio/ \
               --query 'Contents[].Key' --output text | tr '\t' '\n' | sed 's#.*/##' > pipeline/out/recordings-on-r2.txt
-          ./go build-manifest out/recordings-on-r2.txt
+          aws s3 cp --endpoint-url "$R2_ENDPOINT" --no-progress s3://derech-agav/app/manifest/v2.json \
+              pipeline/out/current-manifest.json || echo "There's no manifest on R2 yet."
+          if [ -n "$TILES" ]; then
+            ./go build-manifest out/recordings-on-r2.txt --tiles "$TILES" --street-shapes "$STREET_SHAPES"
+          else
+            ./go build-manifest out/recordings-on-r2.txt
+          fi
 
-      # The stories file first, then the manifest that points to it, so the manifest never points
-      # to a file that isn't there yet. The manifest is the only file that changes, so it's cached
-      # for five minutes only.
-      - name: Publish the stories file and the manifest to R2
-        if: steps.changed.outputs.stories
+      # The files first, then the manifest that points to them, so the manifest never points to a
+      # file that isn't there yet. The manifest is the only file that changes, so it's cached for
+      # five minutes only.
+      - name: Publish the stories file, the map style and the manifest to R2
+        if: steps.changed.outputs.changed
         run: |
           stories_pin=$(.github/scripts/upload-to-r2 pipeline/out/stories.json app/stories json)
+          style_pin=$(.github/scripts/upload-to-r2 map-style/style.json app/style json)
           aws s3 cp --endpoint-url "$R2_ENDPOINT" --no-progress --content-type application/json \
               --cache-control "public, max-age=300" pipeline/out/manifest.json s3://derech-agav/app/manifest/v2.json
           {
-            echo "Published $(jq '.stories | length' pipeline/out/stories.json) stories:"
+            echo "Published $(jq '.stories | length' pipeline/out/stories.json) stories, and the map style:"
             echo
             echo '```'
             echo "$stories_pin"
+            echo "$style_pin"
             echo '```'
             echo
-            echo "The manifest, $R2_PUBLIC_URL/app/manifest/v2.json, now points to them."
+            echo "The manifest, $R2_PUBLIC_URL/app/manifest/v2.json, now says:"
+            echo
+            echo '```json'
+            cat pipeline/out/manifest.json
+            echo '```'
           } | tee -a "$GITHUB_STEP_SUMMARY"
