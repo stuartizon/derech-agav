@@ -1,10 +1,11 @@
 """Command-line entry point for the stories step, which ./go runs."""
 
 import argparse
+import json
 from pathlib import Path
 
 from .build import write_stories
-from .manifest import missing_recordings, write_manifest
+from .manifest import map_entry, missing_recordings, write_manifest
 
 
 def stories_main() -> None:
@@ -22,13 +23,19 @@ def stories_main() -> None:
 
 def manifest_main() -> None:
     parser = argparse.ArgumentParser(
-        description="Write the manifest that points the app to a stories file on R2."
+        description="Write the manifest that points the app to the stories and map on R2."
     )
     parser.add_argument("stories", type=Path, help="the stories file")
     parser.add_argument(
         "on_r2", type=Path, help="the names of the recording files on R2, one to a line"
     )
+    parser.add_argument("style", type=Path, help="the map style")
+    parser.add_argument(
+        "current", type=Path, help="the manifest on R2 now, if there is one, for its map"
+    )
     parser.add_argument("out", type=Path, help="JSON file to write")
+    parser.add_argument("--tiles", help="the SHA-256 of a map just built and published")
+    parser.add_argument("--street-shapes", help="the SHA-256 of street shapes just published")
     args = parser.parse_args()
     on_r2 = set(args.on_r2.read_text().split())
     missing = missing_recordings(args.stories, lambda name: name in on_r2)
@@ -37,5 +44,9 @@ def manifest_main() -> None:
             f"{len(missing)} recordings aren't on R2, so the app couldn't download them: "
             + ", ".join(missing)
         )
-    manifest = write_manifest(args.stories, args.out)
-    print(f"Wrote {args.out}, pointing to stories {manifest['stories']['sha256']}")
+    current = json.loads(args.current.read_text()) if args.current.exists() else None
+    map = map_entry(args.style, args.tiles, args.street_shapes, current)
+    if map is None:
+        print("No map has been published yet, so the manifest has none.")
+    manifest = write_manifest(args.stories, args.out, map)
+    print(f"Wrote {args.out}:\n{json.dumps(manifest, indent=2)}")
