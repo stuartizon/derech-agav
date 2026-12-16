@@ -418,6 +418,17 @@ class WalkTest {
     }
 
     @Test
+    fun `resetting progress during a walk ends it and uncolors its streets`() {
+        runBlocking { walk.start() }
+        fixes.take(60).forEach(walk::onFix)
+
+        runBlocking { walk.resetProgress() }
+
+        assertFalse(walk.inProgress)
+        assertEquals(emptySet<String>(), walk.visitedStreets)
+    }
+
+    @Test
     fun `a street walked after resetting progress is colored in again`() {
         runBlocking { walk.start() }
         fixes.take(60).forEach(walk::onFix)

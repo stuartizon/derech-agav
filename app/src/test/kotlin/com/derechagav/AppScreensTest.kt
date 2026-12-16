@@ -921,15 +921,18 @@ class AppScreensTest {
     }
 
     @Test
-    fun `Reset progress can't be used during a walk`() {
-        startWalk()
-        activity.onBackPressedDispatcher.onBackPressed()
+    fun `Reset progress during a walk says the walk will end, and confirming ends it`() {
+        openAbout()
+        runBlocking { walk.start() }
         composeRule.waitForIdle()
-        composeRule.onNodeWithContentDescription("My Tel Aviv").performClick()
-        composeRule.onNodeWithContentDescription("About").performClick()
 
-        resetProgressRow().assertIsNotEnabled()
-        composeRule.onNodeWithText("End your walk to reset").assertIsDisplayed()
+        resetProgressRow().performClick()
+        composeRule.onNodeWithText("Your walk will end", substring = true).assertIsDisplayed()
+        dialogButton("Reset").performClick()
+        composeRule.waitForIdle()
+
+        assertFalse(walk.inProgress)
+        assertEquals(WalkService.ACTION_END, walkServiceAction())
     }
 
     @Test
