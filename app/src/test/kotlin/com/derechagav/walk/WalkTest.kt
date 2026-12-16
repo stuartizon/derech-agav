@@ -324,14 +324,12 @@ class WalkTest {
     }
 
     @Test
-    fun `a fix too inaccurate to find the street still offers the streets around it`() {
+    fun `a fix too inaccurate to find the street offers no streets`() {
         runBlocking { walk.start() }
 
         walk.onFix(fixes[1000].copy(accuracy = 60f))
 
-        assertTrue(
-            walk.choices.map { it.street.nameEn }.containsAll(listOf("Sderot David Ben Gurion", "Ben Yehuda")),
-        )
+        assertTrue(walk.choices.isEmpty())
         assertTrue(spoken.isEmpty())
     }
 

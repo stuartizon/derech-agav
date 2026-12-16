@@ -17,9 +17,7 @@ import kotlin.math.sin
  * winning over [SWITCH_DISTANCE] metres of walking, so standing still never switches.
  *
  * A fix less accurate than [MAX_ACCURACY], or far from every street, says nothing about the
- * current street, which stays as it was. So does a gap in fixes. A rough fix still lists the
- * streets [nearby] until an accurate one has, since indoors that's all there is, and you choose
- * from that list yourself.
+ * current street or the streets [nearby], which stay as they were. So does a gap in fixes.
  */
 class StreetDetector(private val streets: List<Street>) {
 
@@ -29,8 +27,8 @@ class StreetDetector(private val streets: List<Street>) {
 
     /**
      * The streets that match the last fix, the likeliest first, scored as for [current]. Before
-     * [current] is found, these are the streets you might be on. A fix far from every street
-     * leaves them as they were, and so does a rough one once an accurate fix has listed them.
+     * [current] is found, these are the streets you might be on. A fix far from every street,
+     * or a rough one, leaves them as they were.
      */
     var nearby: List<Street> = emptyList()
         private set
@@ -41,14 +39,10 @@ class StreetDetector(private val streets: List<Street>) {
     private var challenger: Street? = null
     private var challengerDistance = 0.0
     private var previous: Point? = null
-    private var listedAccurately = false
 
     /** Takes the next fix and answers with the street you're now on. */
     fun update(fix: Fix): Street? {
-        if (fix.accuracy != null && fix.accuracy > MAX_ACCURACY) {
-            if (!listedAccurately) listRoughly(fix)
-            return current
-        }
+        if (fix.accuracy != null && fix.accuracy > MAX_ACCURACY) return current
 
         val point = projection.project(fix.latitude, fix.longitude)
         val moving = fix.speed == null || fix.speed >= MIN_WALKING_SPEED
@@ -58,7 +52,6 @@ class StreetDetector(private val streets: List<Street>) {
         val matches = matches(point, fix.bearing.takeIf { moving })
         val best = matches.firstOrNull() ?: return current
         nearby = matches
-        listedAccurately = true
         when (best) {
             current -> {
                 challenger = null
@@ -80,23 +73,12 @@ class StreetDetector(private val streets: List<Street>) {
         return current
     }
 
-    /**
-     * Lists the streets within [MAX_DISTANCE] of anywhere the rough [fix] might be, nearest first,
-     * unless it's too rough to narrow them down.
-     */
-    private fun listRoughly(fix: Fix) {
-        val accuracy = fix.accuracy ?: return
-        if (accuracy > MAX_ROUGH_ACCURACY) return
-        val point = projection.project(fix.latitude, fix.longitude)
-        matches(point, bearing = null, within = MAX_DISTANCE + accuracy).takeIf { it.isNotEmpty() }?.let { nearby = it }
-    }
-
-    /** The streets within [within] metres of [point], by their best segment's score, lowest first. */
-    private fun matches(point: Point, bearing: Float?, within: Double = MAX_DISTANCE): List<Street> {
+    /** The streets within [MAX_DISTANCE] of [point], by their best segment's score, lowest first. */
+    private fun matches(point: Point, bearing: Float?): List<Street> {
         val scores = HashMap<Int, Double>()
-        for (segment in index.near(point, within)) {
+        for (segment in index.near(point, MAX_DISTANCE)) {
             val distance = segment.distanceTo(point)
-            if (distance > within) continue
+            if (distance > MAX_DISTANCE) continue
             val score = distance + (bearing?.let { HEADING_WEIGHT * segment.across(it) } ?: 0.0)
             scores.merge(segment.street, score, ::minOf)
         }
@@ -106,9 +88,6 @@ class StreetDetector(private val streets: List<Street>) {
     companion object {
         /** Fixes less accurate than this, in metres, are ignored. */
         const val MAX_ACCURACY = 25f
-
-        /** Fixes less accurate than this, in metres, are too rough even to list the streets nearby. */
-        const val MAX_ROUGH_ACCURACY = 100f
 
         /** Streets further than this from a fix, in metres, can't match it. */
         const val MAX_DISTANCE = 30.0

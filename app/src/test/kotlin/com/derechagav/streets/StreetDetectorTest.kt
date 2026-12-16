@@ -114,11 +114,11 @@ class StreetDetectorTest {
     }
 
     @Test
-    fun `a rough fix, as indoors, lists the streets it might be near, the nearest first`() {
+    fun `a rough fix, as indoors, lists no streets, as it could be near too many`() {
         // 20 m from Cross and 40 m from Main, but only good to 60 m.
         detector.update(fix(x = -20.0, y = 40.0, bearing = null, speed = null, accuracy = 60f))
 
-        assertEquals(listOf(cross, main), detector.nearby)
+        assertEquals(emptyList<Street>(), detector.nearby)
     }
 
     @Test
@@ -126,14 +126,6 @@ class StreetDetectorTest {
         val streets = walkEast(from = -200, to = -100, y = 3.0, accuracy = 40f)
 
         assertEquals(listOf<Street?>(null), streets.distinct())
-        assertEquals(listOf(main), detector.nearby)
-    }
-
-    @Test
-    fun `a very rough fix lists nothing`() {
-        detector.update(fix(x = -20.0, y = 40.0, bearing = null, speed = null, accuracy = 500f))
-
-        assertEquals(emptyList<Street>(), detector.nearby)
     }
 
     private fun walkEast(from: Int, to: Int, y: Double, accuracy: Float = 5f) =
