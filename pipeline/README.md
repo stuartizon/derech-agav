@@ -1,17 +1,242 @@
 # Pipeline
 
-The offline content pipeline, in Python ([ADR 0013](../docs/adr/0013-build-the-content-pipeline-in-python.md)). It runs in CI ([ADR 0019](../docs/adr/0019-build-and-publish-content-in-ci.md)), and can be run locally while developing.
+The pipeline, in Python, to build the various data used by the app. Parts of this run in CI, others only ad hoc/by hand. It can all be run locally while developing.
 
-## Data sources
+### Contents
+- [Inputs](#inputs) - the raw data sources consumed by the pipeline
+- [Outputs](#outputs) - the outputs from the pipeline
+- [Structure](#structure) - the structure of the repository
+- [Commands](#commands) - CLI commands
+- [Manual steps](#manual-steps) - flows for updating the street register, guide, translating and recording the story entries
+- [Monthly refresh](#monthly-refresh) - monthly flow for updating OSM and updating the street index
 
-The pipeline works from four outside sources:
+## Inputs
 
-| Source | What it gives us | How it gets here | Kept in |
+There are several raw data sources that we consume:
+
+| Source | What it gives us | Data velocity | Kept in |
 | --- | --- | --- | --- |
-| [OpenStreetMap](https://www.openstreetmap.org), from the [Geofabrik extract for Israel](https://download.geofabrik.de/asia/israel-and-palestine.html) | The offline map, and the street shapes the app works out your street from | The **Refresh OpenStreetMap data** workflow, monthly or by hand | Cloudflare R2, as it's too large to commit. `raw/osm.properties` pins the extract every build uses |
-| The Tel Aviv-Yafo Municipality's [street guide](https://he.wikisource.org/wiki/מדריך_רחובות_תל_אביב_יפו), on Hebrew Wikisource, and its [PDF of the streets named since 2005](https://www.tel-aviv.gov.il/Visitors/KnowTelAviv/Pages/streets.aspx) | The text the stories start from, one entry per street namesake | `./go fetch-street-guide`, by hand on your own computer, since the municipality's site turns away cloud machines | `raw/street-guide.json`, parsed |
-| The national [street register](https://data.gov.il/he/datasets/population_authority/israel-streets-synom), on data.gov.il | Official street codes, which become the permanent street IDs | `./go fetch-street-register`, by hand on your own computer, since data.gov.il turns away some cloud machines | `raw/street-register.json` |
-| [Wikidata](https://www.wikidata.org) and [Wikimedia Commons](https://commons.wikimedia.org) | A real picture of who or what each story is about, with its credit | `./go find-pictures`, from the **Find pictures** workflow, since Wikimedia limits shared cloud addresses | The pictures on Cloudflare R2, and what was found in `processed/pictures.json` |
+| Mapping data from the [OpenStreetMap extract for Israel](https://download.geofabrik.de/asia/israel-and-palestine.html) | The offline map, and the street shapes the app works out your street from | Assumed to change daily | Cloudflare R2, as it's too large to commit. Referenced in `raw/osm.properties` |
+| The Israeli government [street register](https://data.gov.il/he/datasets/population_authority/israel-streets-synom) | Official street codes, which become our permanent street IDs | Infrequently | Parsed into `raw/street-register.json` |
+| The Tel Aviv-Yafo Municipality's [street guide](https://he.wikisource.org/wiki/מדריך_רחובות_תל_אביב_יפו) on Hebrew Wikisource and attached PDFs | The text the stories start from, one entry per street namesake | Infrequently | Parsed into `raw/street-guide.json` |
+
+## Outputs
+
+Here are the main outputs our pipeline produces, as required by the phone app.
+
+| Name | Description |
+| --- | --- |
+| `tel-aviv.pmtiles` | The offline vector map. Built from the OpenStreetMap extract, used to display the map of Tel Aviv to the user. |
+| `street-shapes.geojson` | A list of geometric coordinates for every street, also built from the OpenStreetMap extract, used to accurately detect which street a user is walking along. |
+| `style.json` | The styles, colors, fonts etc. used to render the map on the user's device. |
+| `stories.json` | A complete list of stories, with descriptions in English, the street ids each one relates to, and links to audio recordings and images for each. |
+| `manifest.json` | The complete manifest of latest resources (the pmtiles, geojson, stories etc.) This is the only file that can update in place. All the others include unique hashes in their filenames.|
+
+These outputs are all hosted on Cloudflare R2, along with the various recordings and images for each story.
+
+## Intermediate datasets
+
+### The street index
+This is perhaps the most confusing of the datasets in this repo. We need to join several raw sources in order to create it, but we commit it to the repo so that we can track changes on it, and it's used as an input to several other steps.
+
+This is the file `processed/street-index.json` with one row for each street, created by matching the street names from OSM to the names in the street register, as well as the entries in the guide. Each street is listed here uniquely, with its relevant guide entry and preferred English spelling.
+
+
+Having this committed to the repo ensures that builds are repeatably consistent with matching and naming, and we can easily identify when streets are added or renamed in our raw sources. This is discussed in more detail below.
+
+## Structure
+```
+└── pipeline                     
+    ├── map_checks                     # Directory
+    ├── processed                      # Processed datasets: street index, translated street guide
+    ├── raw                            # Raw datasets: street guide, street register and link to raw OSM dataset on R2
+    ├── src                            
+    │   └── derech_agav_pipeline       # Directory
+    │       ├── map                    # Directory
+    │       ├── pictures               # Directory
+    │       ├── recordings             # Directory
+    │       ├── stories                # Directory
+    │       ├── street_guide           # Directory
+    │       ├── street_ids             # Directory
+    │       ├── street_matches         # Directory
+    │       └── street_shapes          # Directory
+    ├── street_guide_checks            # Directory
+    ├── street_shapes_checks           # Directory
+    └── tests                          # Test files
+
+```
+
+## Commands
+
+| Command |  What it does |
+| --- | --- | 
+| `./go build-street-index` | Updates the street index to identify new/renamed streets |
+| `./go fetch-street-guide` | Fetches and parses the municipality street guide |
+| `./go fetch-street-register` | Fetches and parses the official street register |
+| `./go record-stories` | Records audio files for each guide entry using Gemini TTS |
+| `./go translate-street-guide` | Translates the guide entries into English |
+
+## Manual steps
+
+These steps are manual because the data doesn't change very frequently, the steps are expensive to rerun, or they require some level of human oversight to validate:
+
+### Fetching the street register
+The register is published on data.gov.il and changes only when streets are named/renamed. It's committed into the raw folder in the repo.
+
+```mermaid
+flowchart LR
+  datagov[(Street register on data.gov.il)]
+  fetchRegister[[fetch-street-register]]
+  register(raw/street-register.json)
+
+  datagov --> fetchRegister --> register
+  
+  classDef process fill:#E8E8E8,stroke:#6B6B6B,color:#1E2A3A
+  classDef file fill:#7FB8E6,stroke:#1D5FA8,color:#1E2A3A
+  class fetchRegister process
+  class register file
+```
+
+### Fetching and translating the street guide
+The guide is a 2005 book, with a few streets named each year since then. The parsed text is committed to the repo and can be reviewed in a pull request.
+
+Afterwards we translate the guide's entries into English using Claude, into `processed/street-guide.en.json`. This translation reads the street index for its English street names, so that the stories and streets spell the names consistently with each other. As this uses Claude under the hood and each run costs money, it's run by hand, not in the CI. The result is committed back to the repo and can be reviewed in a pull request. 
+
+In the output file we keep a hash of the Hebrew text, prompt and model, so if the data is the same or if a run interrupts halfway, a restart skips the previous entries. Only a source edit or change to the parsing logic will retranslate previous entries.
+
+```mermaid
+flowchart LR
+  wikisource[(Street guide on Wikisource)]
+  fetchGuide[[fetch-street-guide]]
+  translate[[translate-street-guide]]
+  guide(raw/street-guide.json)
+  english(processed/street-guide.en.json)
+  index(processed/street-index.json)
+
+  wikisource --> fetchGuide --> guide --> translate --> english
+  index --> translate
+
+  classDef process fill:#E8E8E8,stroke:#6B6B6B,color:#1E2A3A
+  classDef file fill:#7FB8E6,stroke:#1D5FA8,color:#1E2A3A
+  class fetchGuide,translate process
+  class guide,english,index file
+```
+
+### Recording the guide entries
+The stories (in English) are recorded with Gemini TTS's Sadaltager voice. However, these guide entries are filled with Hebrew (transliterated) words and names and places from other languages. It turns out that Gemini pronounces these best when they are written in Hebrew characters. To assist with the pronunciation, we maintain a word pointing dictionary `lookup/word-pointing.json`. While this might seem like a backwards step, after we've translated these words from Hebrew to English, it's only for the purpose of making the recording - the text will appear still in English on the user's phone screen.
+
+After matching with the word pointing list, each story is recorded with gemini-3.8-flash-tts. The recording is rechecked to see if there are any words read differently to how they were intended, and can be retaken up to 4 times. As this is also a potentially expensive step to run, it is done by hand, not in the CI.
+
+In the output file we keep a hash of the text, model, voice and style, so a story is only rerecorded when one of these values changes.
+
+
+```mermaid
+flowchart LR
+  english(processed/street-guide.en.json)
+  wordPointing(lookup/word-pointing.json)
+  recordStories[[record-stories]]
+  recordings(recordings.json)
+
+  english & wordPointing --> recordStories --> recordings
+
+  classDef process fill:#E8E8E8,stroke:#6B6B6B,color:#1E2A3A
+  classDef file fill:#7FB8E6,stroke:#1D5FA8,color:#1E2A3A
+  classDef r2 fill:#F8BBD7,stroke:#E0408A,color:#1E2A3A
+
+  class recordStories process
+  class english,wordPointing file
+  class recordings r2
+```
+
+## Transforming/uploading the images
+Each story shows a picture of who or what it's about, taken from Wikimedia Commons. First we search Wikidata by the story's English and Hebrew names (ignoring titles), and then verify this is the right entry using the text of the story. We only allow images which are public domain, CC0, CC BY or CC BY-SA. 
+
+something something
+
+This list of images is committed back the repo under `/processed/images.json`, so we can easily override with a different picture if we prefer. In practice Claude is not entirely reliable with its choices for images. Only stories without images listed are included if this search is rerun.
+
+Then each picture is cropped to a square using Claude. Where it is a person's face we identify that for the crop. The images are uploaded to `/app/images/<sha256>.webp` on R2 and we store each hash along with the licence and credits in `images<sha256>.json` on R2.
+
+Each of these steps costs money, so they are run manually only.
+
+The workflow uploads the new pictures to R2 and commits processed/pictures.json back to the branch, and links a page on R2, review/pictures-<branch>.html, with every story's picture, credit and Wikidata entry, for checking before the pull request merges. ./go review-pictures builds the same page as out/pictures.html, which shows the pictures only once it's on R2, like the recordings page. To drop a wrong picture, set the story's picture to null by hand: later runs keep it so, until the story's text changes.
+
+To choose a story's picture by hand, add it to processed/picture-choices.json, by its Hebrew name, with its English name to tell people which it is and the Commons file to use, its name without "File:", as in "Ibn_Gabirol,_Caesarea.jpg", or null for no picture. Add a part to use only part of the file: its left, top, width and height, each as a fraction of the picture's, as in [0.5, 0, 0.5, 1] for the right half of a picture of both sides of a coin. The next run crops and credits that file as above, and records it in the story's chosen, and Claude is never asked about the story. Use it when the entry is right but its picture isn't the best one, such as a painting where Commons has a photo, or when Claude picked the wrong entry.
+
+A picture that isn't on Commons, such as a page of a public domain manuscript a library shares itself, is saved in raw/pictures/ and chosen with image, its path from pipeline/, in place of file, with a part and the credit to show, written by hand with the same fields as a Commons picture's. No face is looked for in it, so the part should frame the person. Only use it for public domain work, where the library's own licence covers its photo but not the work.
+
+
+
+
+## Monthly refresh
+On the first day of each month, we refresh the OSM data. OSM is assumed to change fairly frequently, so this process allows us to pick up the latest edits, rebuilding the map and the street shapes. This process is also the primary mechanism to update the street index, so it is advisable to manually trigger it after updating the raw street register or street guide.
+
+Because [Geofabrik](https://download.geofabrik.de/asia/israel-and-palestine.html) only keeps the latest extract of the raw OSM data, the first thing we do in this pipeline is fetch the raw data and upload it to our R2 bucket, with a unique hash. We pin the new version in `raw/osm.properties`. Then we update the street index, using the OSM data, the street register and guide. (This process is explained in more detail [here](#the-street-index)).
+
+If there are changes, they are committed back to the repo, and this process opens a pull request (which triggers the main CI build on merge).
+
+```mermaid
+flowchart TD
+  osm[(OpenStreetMap, from Geofabrik)]
+  keep[[Upload to R2]]
+  r2osm(raw/osm/&lt;sha256&gt;.osm.pbf)
+  register(raw/street-register.json)
+  guide(raw/street-guide.json)
+  buildIndex[[build-street-index]]
+  streetIndex(processed/street-index.json)
+
+  osm --> keep --> r2osm --> buildIndex
+  register & guide --> buildIndex
+  buildIndex --> streetIndex
+
+  classDef process fill:#E8E8E8,stroke:#6B6B6B,color:#1E2A3A
+  classDef file fill:#7FB8E6,stroke:#1D5FA8,color:#1E2A3A
+  classDef r2 fill:#F8BBD7,stroke:#E0408A,color:#1E2A3A
+
+  class keep,buildIndex process
+  class r2osm r2
+  class register,guide,streetIndex file
+```
+
+## Main CI
+On commit to main, the CI joins the OSM data (from the pinned extract) to the street index, to produce the vector map and the street shapes json.
+
+Once the map outputs have been uploaded to R2, `build-manifest` updates the manifest file and uploads that.
+
+```mermaid
+---
+config:
+  layout: layered
+  layered:
+    edgeRouting: straight
+    lineHops: false
+---
+flowchart TD
+  r2osm(raw/osm/&lt;sha256&gt;.osm.pbf)
+  streetIndex(processed/street-index.json)
+  buildMap[[build-map]]
+  buildShapes[[build-street-shapes]]
+  tiles(app/map/&lt;sha256&gt;.pmtiles)
+  shapes(app/street-shapes/&lt;sha256&gt;.geojson)
+  buildManifest[[build-manifest]]
+  manifest(app/manifest/v2.json)
+  
+  r2osm & streetIndex --> buildMap & buildShapes
+  buildMap --> tiles
+  buildShapes --> shapes
+  tiles & shapes --> buildManifest --> manifest
+
+  classDef process fill:#E8E8E8,stroke:#6B6B6B,color:#1E2A3A
+  classDef file fill:#7FB8E6,stroke:#1D5FA8,color:#1E2A3A
+  classDef r2 fill:#F8BBD7,stroke:#E0408A,color:#1E2A3A
+
+  class buildMap,buildShapes,buildManifest process
+  class r2osm,tiles,shapes,manifest r2
+  class streetIndex file
+```
+
+
+## asdasdfasdfasdfasdfasdfasdfasf
 
 `raw/` holds only copies of outside data, written by the fetch commands and the refresh workflow, or a pin to one. Don't edit them by hand; fetch them again.
 
@@ -196,17 +421,17 @@ The **Refresh OpenStreetMap data** workflow brings in new data. It runs on the f
 
 ## The street shapes
 
-`build-street-shapes` builds `streets.geojson`, the street shapes the app matches your location against to work out which street you're on ([ADR 0005](../docs/adr/0005-detect-the-current-street-on-the-phone.md)), from the same extract as the map. The map's tiles are too simplified for that ([ADR 0016](../docs/adr/0016-publish-content-as-versioned-json.md)).
+`build-street-shapes` builds `street-shapes.geojson`, the street shapes the app matches your location against to work out which street you're on ([ADR 0005](../docs/adr/0005-detect-the-current-street-on-the-phone.md)), from the same extract as the map. The map's tiles are too simplified for that ([ADR 0016](../docs/adr/0016-publish-content-as-versioned-json.md)).
 
 ```sh
 ./go download-osm        # if you haven't already
-./go build-street-shapes # writes pipeline/out/streets.geojson and checks it
+./go build-street-shapes # writes pipeline/out/street-shapes.geojson and checks it
 ./go build-street-shapes --add-new-streets  # also adds rows to processed/street-index.json for new streets
 ```
 
 Each feature is one street: all the OpenStreetMap ways with the same Hebrew `name`, counting the Hebrew geresh and gershayim (׳ ״) as a plain apostrophe and quote mark, since OpenStreetMap spells some streets both ways, joined into a `MultiLineString`, with its permanent `id` (see [Street IDs](#street-ids)), `name`, `name_en` (its English name from its row in the street index, or `null`; see [English names](#english-names)) and `osm_way_ids` properties. It has only walkable highways, so no motorways or trunk roads, and no service roads with names that describe them, like the Central Bus Station's ramps ("Floor 2") and car park entrances, and only streets inside Tel Aviv-Yafo's municipal boundary from OpenStreetMap; a way that crosses the city line is kept whole. The code is in `src/derech_agav_pipeline/street_shapes/`, and the tests in `street_shapes_checks/` check the real file: that well-known streets are there with English names, that the neighbouring towns aren't, that every street's row is checked, and that it fits a 5 MB budget.
 
-The publish-map job uploads `streets.geojson` to R2 with the map, and the manifest's `map` entry names it with the map.
+The publish-map job uploads `street-shapes.geojson` to R2 with the map, and the manifest's `map` entry names it with the map.
 
 The file isn't committed. The **publish-map** job builds and checks it too, and uploads it with the map. Neighbourhoods come later.
 
