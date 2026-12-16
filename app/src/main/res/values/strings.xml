@@ -9,8 +9,7 @@
     <string name="onboarding_feature_location">Your location never leaves your phone</string>
     <string name="onboarding_feature_offline">Over 1,800 stories work offline once downloaded</string>
     <string name="onboarding_get_started">Get started</string>
-    <string name="onboarding_download">Get started downloads the stories, about 800 MB, on Wi-Fi.</string>
-    <string name="onboarding_no_account">No account needed.</string>
+    <string name="onboarding_download">Get started downloads the stories, about 800 MB, on Wi-Fi. No account needed.</string>
     <string name="map_attribution">© OpenStreetMap contributors</string>
     <string name="location_banner_title">Allow precise location</string>
     <string name="location_banner_body">Show where you are on the map</string>
