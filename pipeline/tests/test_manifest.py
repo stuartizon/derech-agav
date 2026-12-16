@@ -27,19 +27,15 @@ STORIES = {
 }
 
 
-def test_gives_the_base_address_and_the_stories_file_by_its_hash(tmp_path: Path) -> None:
+def test_points_to_the_stories_file_by_its_hash(tmp_path: Path) -> None:
     stories = tmp_path / "stories.json"
     stories.write_text(json.dumps(STORIES))
     sha256 = hashlib.sha256(stories.read_bytes()).hexdigest()
     out = tmp_path / "manifest.json"
 
-    write_manifest(stories, "https://r2.example", out)
+    write_manifest(stories, out)
 
-    assert json.loads(out.read_text()) == {
-        "format": 2,
-        "base_url": "https://r2.example",
-        "stories": {"sha256": sha256},
-    }
+    assert json.loads(out.read_text()) == {"format": 2, "stories": {"sha256": sha256}}
 
 
 def test_lists_the_recordings_r2_does_not_have(tmp_path: Path) -> None:

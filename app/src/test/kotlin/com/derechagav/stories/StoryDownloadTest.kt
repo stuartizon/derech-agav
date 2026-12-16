@@ -33,10 +33,10 @@ class StoryDownloadTest {
     private val lassalle = "Lassalle's recording".toByteArray()
     private val herzl = "Herzl's recording".toByteArray()
 
-    private val manifestUrl = "https://example.com/app/v2/manifest.json"
-
-    /** Where the manifest says the files are, each under its hash. */
+    /** Where the app's files are: the manifest, and every other file under its hash. */
     private val baseUrl = "https://files.example.com"
+
+    private val manifestUrl = "$baseUrl/app/manifest/v2.json"
 
     private fun audio(bytes: ByteArray) = "$baseUrl/app/audio/${sha256(bytes)}.mp3"
 
@@ -67,7 +67,7 @@ class StoryDownloadTest {
     /** Puts these [stories] on the stand-in server, hash-named, and points the manifest to them. */
     private fun publish(stories: ByteArray) {
         server["$baseUrl/app/stories/${sha256(stories)}.json"] = stories
-        server[manifestUrl] = JSONObject().put("format", 2).put("base_url", baseUrl)
+        server[manifestUrl] = JSONObject().put("format", 2)
             .put("stories", JSONObject().put("sha256", sha256(stories)))
             .toString().toByteArray()
     }
@@ -90,7 +90,7 @@ class StoryDownloadTest {
 
     private fun downloadExpectingFailure(download: StoryDownload = this.download) {
         try {
-            download.download(manifestUrl)
+            download.download(baseUrl)
             fail("The download should have failed")
         } catch (expected: IOException) {
         }
@@ -98,7 +98,7 @@ class StoryDownloadTest {
 
     @Test
     fun `downloads the stories file the manifest points to, and every recording it lists, named by its hash`() {
-        download.download(manifestUrl)
+        download.download(baseUrl)
 
         assertArrayEquals(stories, storiesFile.readBytes())
         assertArrayEquals(dizengoff, download.fileFor(sha256(dizengoff)).readBytes())
@@ -126,7 +126,7 @@ class StoryDownloadTest {
         publish(pictured)
         server[picture(dizengoffPicture)] = dizengoffPicture
 
-        download.download(manifestUrl)
+        download.download(baseUrl)
 
         assertArrayEquals(dizengoffPicture, dizengoffPictureFile.readBytes())
     }
@@ -146,7 +146,7 @@ class StoryDownloadTest {
         server[picture(dizengoffPicture)] = dizengoffPicture
         val progress = mutableListOf<Pair<Int, Int>>()
 
-        download.download(manifestUrl) { done, total -> progress += done to total }
+        download.download(baseUrl) { done, total -> progress += done to total }
 
         assertEquals(4 to 4, progress.last())
     }
@@ -155,10 +155,10 @@ class StoryDownloadTest {
     fun `switching deletes the pictures the newer stories don't show`() {
         publish(pictured)
         server[picture(dizengoffPicture)] = dizengoffPicture
-        download.download(manifestUrl)
+        download.download(baseUrl)
         publish(newer)
         server[audio(newTake)] = newTake
-        download.download(manifestUrl)
+        download.download(baseUrl)
 
         download.switchToNewer()
 
@@ -169,7 +169,7 @@ class StoryDownloadTest {
     fun `is complete once every recording has downloaded, and not before`() {
         assertFalse(download.isComplete)
 
-        download.download(manifestUrl)
+        download.download(baseUrl)
 
         assertTrue(download.isComplete)
     }
@@ -178,7 +178,7 @@ class StoryDownloadTest {
     fun `counts the stories on the phone, none before the first download is complete`() {
         assertEquals(0, download.storyCount())
 
-        download.download(manifestUrl)
+        download.download(baseUrl)
 
         assertEquals(3, download.storyCount())
     }
@@ -197,7 +197,7 @@ class StoryDownloadTest {
     fun `doesn't download a recording it already has`() {
         download.fileFor(sha256(lassalle)).writeBytes(lassalle)
 
-        download.download(manifestUrl)
+        download.download(baseUrl)
 
         assertEquals(
             listOf(manifestUrl, "$baseUrl/app/stories/${sha256(stories)}.json", audio(dizengoff), audio(herzl)),
@@ -210,7 +210,7 @@ class StoryDownloadTest {
         download.fileFor(sha256(dizengoff)).writeBytes(dizengoff)
         val progress = mutableListOf<Pair<Int, Int>>()
 
-        download.download(manifestUrl) { done, total -> progress += done to total }
+        download.download(baseUrl) { done, total -> progress += done to total }
 
         assertEquals(listOf(1 to 3, 2 to 3, 3 to 3), progress)
     }
@@ -227,7 +227,7 @@ class StoryDownloadTest {
 
         server[audio(lassalle)] = lassalle
         fetched.clear()
-        download.download(manifestUrl)
+        download.download(baseUrl)
 
         assertTrue(download.isComplete)
         assertEquals(listOf(manifestUrl, audio(lassalle), audio(herzl)), fetched)
@@ -252,7 +252,7 @@ class StoryDownloadTest {
             ByteArrayInputStream(server.getValue(url))
         }
 
-        stoppingDownload.download(manifestUrl, isStopped = { stopped })
+        stoppingDownload.download(baseUrl, isStopped = { stopped })
 
         assertEquals(audio(dizengoff), fetched.last())
         assertFalse(stoppingDownload.isComplete)
@@ -281,10 +281,10 @@ class StoryDownloadTest {
 
     @Test
     fun `fetches only the manifest when it points to the stories it has`() {
-        download.download(manifestUrl)
+        download.download(baseUrl)
         fetched.clear()
 
-        download.download(manifestUrl)
+        download.download(baseUrl)
 
         assertEquals(listOf(manifestUrl), fetched)
     }
@@ -297,30 +297,30 @@ class StoryDownloadTest {
 
     @Test
     fun `where it may not download recordings, finds newer stories, and says how many recordings wait`() {
-        download.download(manifestUrl)
+        download.download(baseUrl)
         publish(newer)
         server[audio(newTake)] = newTake
 
-        download.download(manifestUrl, mayDownloadRecordings = { false })
+        download.download(baseUrl, mayDownloadRecordings = { false })
 
         assertEquals(1, download.waitingRecordings())
         assertFalse(audio(newTake) in fetched)
 
-        download.download(manifestUrl)
+        download.download(baseUrl)
 
         assertEquals(0, download.waitingRecordings())
     }
 
     @Test
     fun `with nothing newer, no recordings wait`() {
-        download.download(manifestUrl)
+        download.download(baseUrl)
 
         assertEquals(0, download.waitingRecordings())
     }
 
     @Test
     fun `keeps the stories it has while newer ones download`() {
-        download.download(manifestUrl)
+        download.download(baseUrl)
         publish(newer)
 
         downloadExpectingFailure()
@@ -331,11 +331,11 @@ class StoryDownloadTest {
 
     @Test
     fun `once newer stories have downloaded, keeps them aside until it switches to them`() {
-        download.download(manifestUrl)
+        download.download(baseUrl)
         publish(newer)
         server[audio(newTake)] = newTake
 
-        download.download(manifestUrl)
+        download.download(baseUrl)
 
         assertArrayEquals(stories, storiesFile.readBytes())
 
@@ -346,10 +346,10 @@ class StoryDownloadTest {
 
     @Test
     fun `switching deletes the recordings the newer stories don't tell`() {
-        download.download(manifestUrl)
+        download.download(baseUrl)
         publish(newer)
         server[audio(newTake)] = newTake
-        download.download(manifestUrl)
+        download.download(baseUrl)
 
         download.switchToNewer()
 
@@ -361,7 +361,7 @@ class StoryDownloadTest {
 
     @Test
     fun `switching with nothing newer changes nothing`() {
-        download.download(manifestUrl)
+        download.download(baseUrl)
 
         download.switchToNewer()
 
@@ -371,13 +371,13 @@ class StoryDownloadTest {
 
     @Test
     fun `fetches only the manifest when the stories it points to are waiting to be switched to`() {
-        download.download(manifestUrl)
+        download.download(baseUrl)
         publish(newer)
         server[audio(newTake)] = newTake
-        download.download(manifestUrl)
+        download.download(baseUrl)
         fetched.clear()
 
-        download.download(manifestUrl)
+        download.download(baseUrl)
 
         assertEquals(listOf(manifestUrl), fetched)
     }
