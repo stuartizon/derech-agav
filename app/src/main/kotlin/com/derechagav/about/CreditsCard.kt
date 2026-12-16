@@ -9,7 +9,8 @@ import com.derechagav.R
 import com.derechagav.ui.theme.SandTonal
 
 /**
- * Where the app's map, stories, voice, portraits and font come from. The map's credit links to
+ * Where the app's map, stories, voice and portraits come from. The font is under Licenses, with
+ * the code the app is built from. The map's credit links to
  * OpenStreetMap's copyright page through [onMapCopyright]: the credit on the map fades after a
  * few seconds, which OpenStreetMap allows only if the full credit and licence are here.
  */
@@ -28,8 +29,6 @@ fun CreditsCard(onMapCopyright: () -> Unit, modifier: Modifier = Modifier) {
             AboutRow(stringResource(R.string.about_credit_narration), body = stringResource(R.string.about_credit_narration_body))
             HorizontalDivider(color = SandTonal)
             AboutRow(stringResource(R.string.about_credit_portraits), body = stringResource(R.string.about_credit_portraits_body))
-            HorizontalDivider(color = SandTonal)
-            AboutRow(stringResource(R.string.about_credit_font), body = stringResource(R.string.about_credit_font_body))
         }
     }
 }

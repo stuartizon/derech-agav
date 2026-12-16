@@ -1,0 +1,9 @@
+{
+  "uniqueId": "com.github.googlefonts:rubik",
+  "name": "Rubik",
+  "description": "The app's font",
+  "website": "https://github.com/googlefonts/rubik",
+  "licenses": [
+    "OFL-1.1"
+  ]
+}
