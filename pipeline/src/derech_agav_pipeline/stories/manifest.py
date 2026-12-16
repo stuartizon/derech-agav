@@ -8,9 +8,9 @@ reach it when the manifest points to them. Its address has the manifest's format
 Its `stories` entry gives the stories file's SHA-256, which says where it is
 (`app/stories/<sha256>.json`) and lets the app check what it downloads. Its `map` entry does the
 same for the map's tiles (`app/map/<sha256>.pmtiles`), street shapes
-(`app/street-shapes/<sha256>.geojson`) and style (`app/style/<sha256>.json`). The style is in the
-app's own build, so the map's `format` covers what the app's code relies on in the tiles and the
-style together, such as the layers it colors in.
+(`app/street-shapes/<sha256>.geojson`) and style (`app/style/<sha256>.json`). The manifest's
+format covers all of them, including what the app's code relies on in the tiles and the style,
+such as the layers it colors in.
 """
 
 import hashlib
@@ -19,7 +19,6 @@ from collections.abc import Callable
 from pathlib import Path
 
 FORMAT = 2
-MAP_FORMAT = 1
 
 
 def map_entry(
@@ -37,7 +36,6 @@ def map_entry(
             return None
         tiles, street_shapes = published["tiles"]["sha256"], published["street_shapes"]["sha256"]
     return {
-        "format": MAP_FORMAT,
         "tiles": {"sha256": tiles},
         "street_shapes": {"sha256": street_shapes},
         "style": {"sha256": hashlib.sha256(style_path.read_bytes()).hexdigest()},

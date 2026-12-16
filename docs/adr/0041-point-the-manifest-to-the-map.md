@@ -12,11 +12,11 @@ The app pins one map and one set of street shapes by URL and SHA-256, in `app/ma
 
 - **The manifest has a `map` entry** next to `stories`, naming the map's tiles (`app/map/<sha256>.pmtiles`), street shapes (`app/street-shapes/<sha256>.geojson`) and style (`app/style/<sha256>.json`) by SHA-256 only, like everything else in it:
   ```json
-  "map": {"format": 1, "tiles": {"sha256": "…"}, "street_shapes": {"sha256": "…"}, "style": {"sha256": "…"}}
+  "map": {"tiles": {"sha256": "…"}, "street_shapes": {"sha256": "…"}, "style": {"sha256": "…"}}
   ```
   Old apps ignore the new field, so the manifest stays at format 2.
 - **The style goes with the tiles.** It's published by hash whenever it changes on `main`, without building the map again, so the tiles and the style always arrive as a matching set. The labels' font stays in the app, since it hardly ever changes.
-- **The map has its own `format`.** The app's code relies on parts of the style and the tiles: it finds the `streets` and `visited-streets` layers by ID, and colors in walked streets by their Hebrew `name`. Changes that only add things keep the number. One that breaks what an installed app relies on bumps it, and apps that don't know the new number keep the map they have.
+- **The manifest's format covers the map too.** The app's code relies on parts of the style and the tiles: it finds the `streets` and `visited-streets` layers by ID, and colors in walked streets by their Hebrew `name`. Changes that only add things keep the format. One that breaks what an installed app relies on moves to the next manifest, such as `v3`, and CI keeps writing `v2` for older apps, with new stories but the last map they can read. The map has no format of its own, so there's one version to reason about.
 - **Merging to `main` publishes.** When the map is built on `main` (see [pipeline/README.md](../../pipeline/README.md#publishing-the-stories-and-the-map)), the manifest points to it straight away, with no pin to copy. A map built by hand on a branch is uploaded but never reaches the manifest. The monthly OpenStreetMap refresh still comes as a pull request, since it changes the pinned extract.
 - **One job writes the whole manifest**, publish-manifest, after publish-map. It takes the map just built, or keeps the one the manifest on R2 names, so publishing the stories and publishing the map can't overwrite each other.
 - **The app bundles the map the manifest names** when it builds, checked against the hashes, so it shows Tel Aviv offline at first open. The `.properties` pins go. Building the same commit later can bundle a newer map, as with the stories.
@@ -31,5 +31,5 @@ The app pins one map and one set of street shapes by URL and SHA-256, in `app/ma
 ## Consequences
 
 - A map, street name or style change reaches installed apps once it merges, once the app downloads newer maps.
-- Every tile or style change from then on must keep to what the app relies on, or bump the map's format.
+- Every tile or style change from then on must keep to what the app relies on, or move to a new manifest format.
 - The first build after this needs a map in the manifest, so the Pipeline workflow is run by hand on `main` once to put one there.

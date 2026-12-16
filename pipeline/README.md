@@ -382,7 +382,6 @@ The manifest is the only file on R2 that changes, and the only one with a versio
   "format": 2,
   "stories": {"sha256": "<sha256>"},
   "map": {
-    "format": 1,
     "tiles": {"sha256": "<sha256>"},
     "street_shapes": {"sha256": "<sha256>"},
     "style": {"sha256": "<sha256>"}
@@ -390,8 +389,8 @@ The manifest is the only file on R2 that changes, and the only one with a versio
 }
 ```
 
-Each is at a path made from its hash: `app/stories/<sha256>.json`, `app/map/<sha256>.pmtiles`, `app/street-shapes/<sha256>.geojson` and `app/style/<sha256>.json`. The style goes with the tiles, so they always arrive as a matching set. The map's own `format` covers what the app's code relies on in the tiles and the style: the `streets` and `visited-streets` layers by ID, and the Hebrew `name` it colors walked streets in by. A change that only adds things keeps it at 1. One that breaks those bumps it, and apps that don't know the new number keep the map they have.
+Each is at a path made from its hash: `app/stories/<sha256>.json`, `app/map/<sha256>.pmtiles`, `app/street-shapes/<sha256>.geojson` and `app/style/<sha256>.json`. The style goes with the tiles, so they always arrive as a matching set. The app's code relies on parts of the tiles and the style: the `streets` and `visited-streets` layers by ID, and the Hebrew `name` it colors walked streets in by. A change that only adds things is fine. One that breaks those needs a new manifest format, as below, with the old manifest keeping the last map older apps can read.
 
 The app finds the manifest and every file under one address, `https://files.derechagav.com`. It's our own domain, so the files can move elsewhere by pointing it there, without a new app.
 
-`format` and the `v2` in its address are the manifest's format version, not the stories' version: fixing a story keeps them at 2. They only go up for a change an installed app can't read, such as renaming a field it uses; then CI writes both the old and new manifest while older apps are still installed. (Going from 1 to 2, when the addresses left the stories file, only debug builds were out, so the old `app/v1/manifest.json` was left as it was: older builds keep the stories they have and get no more updates.) A new field an older app can ignore doesn't count. Running the Pipeline workflow by hand from the Actions tab, on `main`, builds the map again and publishes it and the stories whether or not they changed.
+`format` and the `v2` in its address are the manifest's format version, not the stories' version: fixing a story keeps them at 2. They cover everything the manifest points to, the map included, and only go up for a change an installed app can't read, such as renaming a field it uses or a layer of the map; then CI writes both the old and new manifest while older apps are still installed. (Going from 1 to 2, when the addresses left the stories file, only debug builds were out, so the old `app/v1/manifest.json` was left as it was: older builds keep the stories they have and get no more updates.) A new field an older app can ignore doesn't count. Running the Pipeline workflow by hand from the Actions tab, on `main`, builds the map again and publishes it and the stories whether or not they changed.
