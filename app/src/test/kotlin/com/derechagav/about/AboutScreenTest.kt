@@ -142,4 +142,16 @@ class AboutScreenTest {
         composeRule.onNodeWithText("Source code on GitHub").performScrollTo().assertIsDisplayed()
         assertEquals(0, backs)
     }
+
+    @Test
+    fun `back from a license goes back to the list of libraries`() {
+        composeRule.onNodeWithText("Licenses").performScrollTo().performClick()
+        composeRule.onNode(hasScrollToNodeAction()).performScrollToNode(hasText("MapLibre Android"))
+        composeRule.onNodeWithText("MapLibre Android").performClick()
+
+        composeRule.onNodeWithContentDescription("Back").performClick()
+
+        composeRule.onNodeWithText("MapLibre Android").assertIsDisplayed()
+        composeRule.onNodeWithText("RapidJSON", substring = true).assertDoesNotExist()
+    }
 }

@@ -411,7 +411,7 @@ class ScreenshotsTest {
     fun `an open-source license`() {
         composeRule.setContent { DerechAgavTheme { LicensesScreen(onBack = {}) } }
         composeRule.onNodeWithText("Activity").performClick()
-        captureScreen("open-source-license")
+        capture("open-source-license")
     }
 
     @Test

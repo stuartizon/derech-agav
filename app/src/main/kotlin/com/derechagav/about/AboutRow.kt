@@ -28,7 +28,7 @@ import com.derechagav.ui.theme.InkMuted
  * A line in one of About's cards: a [title], and [body] under it if there is one. With [onClick]
  * the whole row is a link, with an arrow out of the app at its end by default, since most links
  * leave the app for a browser, email or Android's settings. A different [icon] suits a link that
- * stays in the app, and none one that opens a dialog.
+ * stays in the app, and none suits a row in a list.
  */
 @Composable
 fun AboutRow(

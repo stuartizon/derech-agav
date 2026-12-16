@@ -3,7 +3,7 @@ package com.derechagav.about
 import org.junit.Assert.assertEquals
 import org.junit.Test
 
-class LicenseDialogTest {
+class LicenseScreenTest {
 
     @Test
     fun `joins the lines of each paragraph, so the text wraps to the phone`() {
