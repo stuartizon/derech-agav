@@ -18,13 +18,11 @@ import com.derechagav.ui.theme.InkMuted
 
 /**
  * The full player when the walk can't tell which street you're on before its first story: the
- * streets you might be on, the likeliest first, to [onChoose] yours. If it has found you
- * [offStreet], away from any street, the same title stays and the text under it says so.
+ * streets you might be on, the likeliest first, to [onChoose] yours.
  */
 @Composable
 fun StreetPicker(
     choices: List<StreetChoice>,
-    offStreet: Boolean,
     onChoose: (StreetChoice) -> Unit,
     modifier: Modifier = Modifier,
 ) {
@@ -43,9 +41,7 @@ fun StreetPicker(
             color = Ink,
         )
         Text(
-            text = stringResource(
-                if (offStreet && choices.isEmpty()) R.string.walk_off_street else R.string.walk_pick_body,
-            ),
+            text = stringResource(R.string.walk_pick_body),
             fontFamily = BrandFontFamily,
             fontSize = 15.sp,
             lineHeight = 22.sp,

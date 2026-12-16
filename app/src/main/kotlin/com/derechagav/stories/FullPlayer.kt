@@ -25,12 +25,13 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
 import com.derechagav.ui.theme.Sand
 import com.derechagav.ui.theme.SandEdge
-import com.derechagav.walk.CantFindYou
 import com.derechagav.walk.EndWalkBar
 import com.derechagav.walk.StreetChoice
+import com.derechagav.walk.CantFindYou
+import com.derechagav.walk.HeadForAStreet
+import com.derechagav.walk.WaitingForFirstStory
 import com.derechagav.walk.StreetPicker
 import com.derechagav.walk.EndWalkDialog
-import com.derechagav.walk.WaitingForFirstStory
 import com.derechagav.walk.WalkHeader
 import com.derechagav.walk.WalkProgress
 
@@ -90,10 +91,12 @@ fun FullPlayer(
             }
             if (nowPlaying != null) {
                 StoryDetails(nowPlaying, controls)
-            } else if (walk != null && (walk.offStreet || walk.choices.isNotEmpty())) {
-                StreetPicker(walk.choices, walk.offStreet, onChooseStreet, Modifier.padding(top = 28.dp))
+            } else if (walk != null && walk.choices.isNotEmpty()) {
+                StreetPicker(walk.choices, onChooseStreet, Modifier.padding(top = 28.dp))
             } else if (walk != null && walk.finding) {
                 CantFindYou(Modifier.padding(top = 96.dp))
+            } else if (walk != null && walk.offStreet) {
+                HeadForAStreet(Modifier.padding(top = 96.dp))
             } else {
                 WaitingForFirstStory(Modifier.padding(top = 96.dp))
             }

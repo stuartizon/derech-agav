@@ -1241,14 +1241,16 @@ class AppScreensTest {
     }
 
     @Test
-    fun `far from any street, the full player says you're not on one yet`() {
+    fun `far from any street, the full player says to head for one`() {
         startWalk()
 
         walk.onFix(Fix(32.0, 34.0, accuracy = 5f, speed = 0f, bearing = null))
         composeRule.waitForIdle()
 
-        composeRule.onNodeWithText("Which street are you on?").assertIsDisplayed()
-        composeRule.onNodeWithText("You're not on a street yet. Walk onto one and it'll show here.").assertIsDisplayed()
+        composeRule.onNodeWithText("Head for a street").assertIsDisplayed()
+        composeRule.onNodeWithText("Stories play on Tel Aviv's streets. Walk onto one and your first story starts.")
+            .assertIsDisplayed()
+        composeRule.onAllNodesWithText("Which street are you on?").assertCountEquals(0)
     }
 
     @Test
