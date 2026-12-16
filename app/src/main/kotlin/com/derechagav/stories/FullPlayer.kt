@@ -23,12 +23,13 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
-import com.derechagav.R
 import com.derechagav.ui.theme.Sand
 import com.derechagav.ui.theme.SandEdge
 import com.derechagav.walk.EndWalkBar
 import com.derechagav.walk.StreetChoice
-import com.derechagav.walk.StartingWalkMessage
+import com.derechagav.walk.CantFindYou
+import com.derechagav.walk.HeadForAStreet
+import com.derechagav.walk.WaitingForFirstStory
 import com.derechagav.walk.StreetPicker
 import com.derechagav.walk.EndWalkDialog
 import com.derechagav.walk.WalkHeader
@@ -93,26 +94,11 @@ fun FullPlayer(
             } else if (walk != null && walk.choices.isNotEmpty()) {
                 StreetPicker(walk.choices, onChooseStreet, Modifier.padding(top = 28.dp))
             } else if (walk != null && walk.finding) {
-                StartingWalkMessage(
-                    icon = R.drawable.ic_location_unknown,
-                    title = R.string.walk_cant_find_title,
-                    text = R.string.walk_cant_find_body,
-                    modifier = Modifier.padding(top = 96.dp),
-                )
+                CantFindYou(Modifier.padding(top = 96.dp))
             } else if (walk != null && walk.offStreet) {
-                StartingWalkMessage(
-                    icon = R.drawable.ic_near_me,
-                    title = R.string.walk_off_street_title,
-                    text = R.string.walk_off_street_body,
-                    modifier = Modifier.padding(top = 96.dp),
-                )
+                HeadForAStreet(Modifier.padding(top = 96.dp))
             } else {
-                StartingWalkMessage(
-                    icon = R.drawable.ic_walk,
-                    title = R.string.walk_first_story_title,
-                    text = R.string.walk_first_story_body,
-                    modifier = Modifier.padding(top = 96.dp),
-                )
+                WaitingForFirstStory(Modifier.padding(top = 96.dp))
             }
         }
         if (walk != null) {
