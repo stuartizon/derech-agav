@@ -6,6 +6,7 @@ plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.compose)
     alias(libs.plugins.roborazzi)
+    alias(libs.plugins.aboutlibraries)
 }
 
 android {
@@ -173,6 +174,17 @@ abstract class CopyMapFont : DefaultTask() {
 val copyMapFont = tasks.register<CopyMapFont>("copyMapFont") {
     font = layout.projectDirectory.file("src/main/res/font/rubik_medium.ttf")
     assetsDir = layout.buildDirectory.dir("generated/map-font-assets")
+}
+
+// The open-source licenses screen lists the libraries each build ships with, from their Maven
+// metadata, so it stays right as dependencies change. Offline, so builds don't depend on the network.
+// aboutlibraries/ adds what the metadata leaves out, such as the notices of the C++ libraries
+// inside MapLibre's native engine.
+aboutLibraries {
+    offlineMode = true
+    collect {
+        configPath = layout.projectDirectory.dir("aboutlibraries")
+    }
 }
 
 androidComponents {

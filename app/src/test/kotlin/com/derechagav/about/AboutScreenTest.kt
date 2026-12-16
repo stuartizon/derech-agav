@@ -7,12 +7,14 @@ import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.getBoundsInRoot
 import androidx.compose.ui.test.hasClickAction
+import androidx.compose.ui.test.hasScrollToNodeAction
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.test.performScrollToNode
 import androidx.compose.ui.unit.dp
 import com.derechagav.ui.theme.DerechAgavTheme
 import org.junit.Assert.assertEquals
@@ -100,8 +102,8 @@ class AboutScreenTest {
     }
 
     @Test
-    fun `credits the street guide, the narration, the portraits and the font`() {
-        listOf("Street stories", "Narration", "Pictures", "Font").forEach {
+    fun `credits the street guide, the narration and the portraits`() {
+        listOf("Street stories", "Narration", "Pictures").forEach {
             composeRule.onNodeWithText(it).performScrollTo().assertIsDisplayed()
         }
     }
@@ -111,5 +113,56 @@ class AboutScreenTest {
         composeRule.onNodeWithText("Source code on GitHub").performScrollTo().performClick()
 
         assertTrue(startedIntent().dataString == "https://github.com/stuartizon/derech-agav")
+    }
+
+    @Test
+    fun `Licenses lists the libraries the app ships with`() {
+        composeRule.onNodeWithText("Licenses").performScrollTo().performClick()
+
+        composeRule.onNode(hasScrollToNodeAction()).performScrollToNode(hasText("MapLibre Android"))
+        composeRule.onNodeWithText("MapLibre Android").assertIsDisplayed()
+    }
+
+    @Test
+    fun `MapLibre's license includes the notices of the libraries inside its map engine`() {
+        composeRule.onNodeWithText("Licenses").performScrollTo().performClick()
+        composeRule.onNode(hasScrollToNodeAction()).performScrollToNode(hasText("MapLibre Android"))
+
+        composeRule.onNodeWithText("MapLibre Android").performClick()
+
+        composeRule.onNodeWithText("RapidJSON", substring = true).assertExists()
+    }
+
+    @Test
+    fun `back from the licenses goes back to About`() {
+        composeRule.onNodeWithText("Licenses").performScrollTo().performClick()
+
+        composeRule.onNodeWithContentDescription("Back").performClick()
+
+        composeRule.onNodeWithText("Source code on GitHub").performScrollTo().assertIsDisplayed()
+        assertEquals(0, backs)
+    }
+
+    @Test
+    fun `back from a license goes back to the list of libraries`() {
+        composeRule.onNodeWithText("Licenses").performScrollTo().performClick()
+        composeRule.onNode(hasScrollToNodeAction()).performScrollToNode(hasText("MapLibre Android"))
+        composeRule.onNodeWithText("MapLibre Android").performClick()
+
+        composeRule.onNodeWithContentDescription("Back").performClick()
+
+        composeRule.onNodeWithText("MapLibre Android").assertIsDisplayed()
+        composeRule.onNodeWithText("RapidJSON", substring = true).assertDoesNotExist()
+    }
+
+    @Test
+    fun `the font is under Licenses, with its license, not in the credits`() {
+        composeRule.onNodeWithText("Font").assertDoesNotExist()
+        composeRule.onNodeWithText("Licenses").performScrollTo().performClick()
+        composeRule.onNode(hasScrollToNodeAction()).performScrollToNode(hasText("Rubik"))
+
+        composeRule.onNodeWithText("Rubik").performClick()
+
+        composeRule.onNodeWithText("SIL OPEN FONT LICENSE", substring = true).assertExists()
     }
 }

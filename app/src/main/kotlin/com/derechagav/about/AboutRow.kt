@@ -26,8 +26,9 @@ import com.derechagav.ui.theme.InkMuted
 
 /**
  * A line in one of About's cards: a [title], and [body] under it if there is one. With [onClick]
- * the whole row is a link, with an arrow out of the app at its end, since each link leaves the
- * app for a browser, email or Android's settings.
+ * the whole row is a link, with an arrow out of the app at its end by default, since most links
+ * leave the app for a browser, email or Android's settings. A different [icon] suits a link that
+ * stays in the app, and none suits a row in a list.
  */
 @Composable
 fun AboutRow(
@@ -35,7 +36,7 @@ fun AboutRow(
     modifier: Modifier = Modifier,
     body: String? = null,
     onClick: (() -> Unit)? = null,
-    @DrawableRes icon: Int = R.drawable.ic_open_in_new,
+    @DrawableRes icon: Int? = R.drawable.ic_open_in_new,
 ) {
     Row(
         verticalAlignment = Alignment.CenterVertically,
@@ -61,7 +62,7 @@ fun AboutRow(
                 )
             }
         }
-        if (onClick != null) {
+        if (onClick != null && icon != null) {
             Icon(painterResource(icon), contentDescription = null, tint = InkMuted, modifier = Modifier.size(20.dp))
         }
     }
