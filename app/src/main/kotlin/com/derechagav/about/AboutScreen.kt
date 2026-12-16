@@ -84,16 +84,12 @@ fun AboutScreen(
             ) {
                 AboutHeader(version = version)
                 MadeByCard(onSupport = {}, onFeedback = context::writeFeedback)
-                StoriesCard(
-                    download = download,
-                    update = update,
-                    count = storyCount,
-                    onResetProgress = { askToReset = true },
-                )
+                StoriesCard(download = download, update = update, count = storyCount)
                 SettingsCard(
                     useMobileData = useMobileData,
                     onUseMobileDataChange = onUseMobileDataChange,
                     onPermissions = context::openAppSettings,
+                    onResetProgress = { askToReset = true },
                 )
                 CreditsCard(onMapCopyright = { context.openWebPage(AboutLinks.MAP_COPYRIGHT) })
                 OpenSourceCard(

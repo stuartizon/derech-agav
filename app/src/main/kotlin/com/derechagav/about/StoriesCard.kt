@@ -9,7 +9,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.Text
@@ -44,15 +43,14 @@ import java.util.Locale
 /**
  * Where the stories are up to: how the first [download] is getting on, as the map's card says,
  * then how many stories ([count]) are on the phone, or the [update] downloading. It reads the
- * same whatever the Use mobile data switch says, which is in the settings below. Under it, Reset
- * progress goes to [onResetProgress], to clear the streets you've walked and start over.
+ * same whatever the Use mobile data switch says. Nothing here to tap: that switch, in the
+ * settings below, is the one thing to change.
  */
 @Composable
 fun StoriesCard(
     download: StoryDownloadStatus,
     update: StoryUpdate?,
     count: Int?,
-    onResetProgress: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     AboutCard(title = stringResource(R.string.about_stories), modifier = modifier) {
@@ -94,13 +92,6 @@ fun StoriesCard(
                 body = stringResource(R.string.about_stories_on_phone_body),
             )
         }
-        HorizontalDivider(color = SandTonal, modifier = Modifier.padding(top = 8.dp))
-        AboutRow(
-            title = stringResource(R.string.about_reset_progress),
-            body = stringResource(R.string.about_reset_progress_body),
-            onClick = onResetProgress,
-            icon = null,
-        )
     }
 }
 
