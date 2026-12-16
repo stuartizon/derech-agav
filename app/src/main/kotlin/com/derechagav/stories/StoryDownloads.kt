@@ -27,6 +27,7 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.channels.awaitClose
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.callbackFlow
@@ -45,6 +46,8 @@ import java.util.concurrent.TimeUnit
 /** The story download: how it's getting on, and a way to start it. */
 interface StoryDownloads {
     val status: StateFlow<StoryDownloadStatus>
+
+    val started: StateFlow<Boolean?>
 
     /** Starts downloading the recordings and pictures the phone doesn't have yet, unless it already is. */
     fun start()
@@ -117,6 +120,8 @@ class WorkStoryDownloads(
             enqueue(if (anyConnection) NetworkType.CONNECTED else NetworkType.UNMETERED, ExistingWorkPolicy.KEEP)
         }
     }
+
+    override val started: StateFlow<Boolean?> = MutableStateFlow(false)
 
     override val usesMobileData: StateFlow<Boolean> = settings.mobileData.stateIn(scope, SharingStarted.Eagerly, false)
 

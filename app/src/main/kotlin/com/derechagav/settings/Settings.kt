@@ -7,6 +7,7 @@ import androidx.datastore.core.Serializer
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.map
 import org.json.JSONException
 import org.json.JSONObject
@@ -32,6 +33,10 @@ class Settings(file: File, scope: CoroutineScope) {
     suspend fun setUseMobileData(use: Boolean) {
         store.updateData { JSONObject(it.toString()).put(USE_MOBILE_DATA, use) }
     }
+
+    val downloadStarted: Flow<Boolean> = flowOf(false)
+
+    suspend fun setDownloadStarted() {}
 
     private companion object {
         const val USE_MOBILE_DATA = "use_mobile_data"

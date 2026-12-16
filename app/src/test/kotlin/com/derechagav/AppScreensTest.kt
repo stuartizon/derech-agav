@@ -237,6 +237,24 @@ class AppScreensTest {
     }
 
     @Test
+    fun `once the stories have started downloading, the app opens on the map`() {
+        downloads.started.value = true
+        composeRule.setContent { AppScreens(map = standInMap, walk = { walk }, downloads = { downloads }) }
+
+        composeRule.onNodeWithTag("map").assertIsDisplayed()
+        composeRule.onAllNodesWithText("Get started").assertCountEquals(0)
+    }
+
+    @Test
+    fun `shows neither onboarding nor the map until it knows whether the stories have started downloading`() {
+        downloads.started.value = null
+        composeRule.setContent { AppScreens(map = standInMap, walk = { walk }, downloads = { downloads }) }
+
+        composeRule.onAllNodesWithText("Get started").assertCountEquals(0)
+        composeRule.onAllNodesWithTag("map").assertCountEquals(0)
+    }
+
+    @Test
     fun `the map credits OpenStreetMap when it opens, then the credit fades`() {
         composeRule.setContent { AppScreens(map = standInMap, walk = { walk }, downloads = { downloads }) }
         composeRule.onNodeWithText("Get started").performClick()
@@ -1420,10 +1438,12 @@ class AppScreensTest {
 /** A stand-in story download, at [status] until a test changes it, counting its [starts] and [mobileDataUses]. */
 private class StandInDownloads(status: StoryDownloadStatus) : StoryDownloads {
     override val status = MutableStateFlow(status)
+    override val started = MutableStateFlow<Boolean?>(false)
     var starts = 0
 
     override fun start() {
         starts++
+        started.value = true
     }
 
     var mobileDataUses = 0
