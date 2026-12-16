@@ -35,6 +35,13 @@ data class StoryFile(val name: String, val sha256: String, val path: String) {
 }
 
 /**
+ * The manifest's path. Its v2 is the manifest's format version, which changes only when a change
+ * would break apps that already read it. Every other file is named by its hash, so only the
+ * manifest has a version.
+ */
+const val MANIFEST = "app/manifest/v2.json"
+
+/**
  * Downloads the stories: the stories file that a small manifest points to, and every recording
  * it lists, into [dir], each named by its SHA-256, getting each file's bytes from [fetch]. Every
  * recording downloads, not only those near the user, and nothing is sent but the files' addresses,
@@ -102,7 +109,8 @@ class StoryDownload(
     }
 
     /**
-     * Fetches the manifest at [manifestUrl] and, unless it points to stories the phone has,
+     * Fetches the manifest under [baseUrl], where every file is, and, unless it points to stories
+     * the phone has,
      * downloads the stories file and the recordings and pictures it doesn't have yet, calling [onProgress] with
      * how many files it has, of how many, after each. It throws an [IOException] if a file can't
      * download, as when the connection drops, or comes with the wrong hash, keeping those it has,
@@ -116,16 +124,13 @@ class StoryDownload(
      * beside the new one.
      */
     fun download(
-        manifestUrl: String,
+        baseUrl: String,
         isStopped: () -> Boolean = { false },
         mayDownloadRecordings: () -> Boolean = { true },
         onProgress: (done: Int, total: Int) -> Unit = { _, _ -> },
     ) {
         dir.mkdirs()
-        val manifest = fetch(manifestUrl).use { JSONObject(it.reader().readText()) }
-        // Every file is under this address, at a path made from its hash, so they can move
-        // without a new app.
-        val baseUrl = manifest.getString("base_url")
+        val manifest = fetch("$baseUrl/$MANIFEST").use { JSONObject(it.reader().readText()) }
         val sha256 = manifest.getJSONObject("stories").getString("sha256")
         if (listOf(storiesFile, newerFile).any { it.exists() && sha256Of(it) == sha256 }) return
 

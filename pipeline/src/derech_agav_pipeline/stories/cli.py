@@ -25,7 +25,6 @@ def manifest_main() -> None:
         description="Write the manifest that points the app to a stories file on R2."
     )
     parser.add_argument("stories", type=Path, help="the stories file")
-    parser.add_argument("public_url", help="the R2 bucket's public URL, with no trailing slash")
     parser.add_argument(
         "on_r2", type=Path, help="the names of the recording files on R2, one to a line"
     )
@@ -38,5 +37,5 @@ def manifest_main() -> None:
             f"{len(missing)} recordings aren't on R2, so the app couldn't download them: "
             + ", ".join(missing)
         )
-    manifest = write_manifest(args.stories, args.public_url, args.out)
+    manifest = write_manifest(args.stories, args.out)
     print(f"Wrote {args.out}, pointing to stories {manifest['stories']['sha256']}")

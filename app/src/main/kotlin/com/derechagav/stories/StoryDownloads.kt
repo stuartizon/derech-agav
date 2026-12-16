@@ -74,10 +74,11 @@ fun rememberStoryDownloads(): StoryDownloads =
     (LocalContext.current.applicationContext as DerechAgavApplication).storyDownloads
 
 /**
- * The manifest that points to the current stories, on Cloudflare R2. Its v2 is the manifest's
- * format version, which changes only when a change would break apps that already read it.
+ * Where the app's files are, on Cloudflare R2: the manifest that points to the current stories,
+ * and every file it leads to, by its hash. It's our own domain, so the files can move without a
+ * new app.
  */
-const val STORIES_MANIFEST = "https://files.derechagav.com/app/v2/manifest.json"
+const val FILES_URL = "https://files.derechagav.com"
 
 /** Where the stories' recordings and pictures are downloaded to, in the app's own files. */
 fun recordingsDir(context: Context) = File(context.filesDir, "recordings")
@@ -222,7 +223,7 @@ class StoryDownloadWorker(context: Context, params: WorkerParameters) : Coroutin
         val mayDownloadRecordings = first || settings.useMobileData() || currentConnection(applicationContext) == Connection.WiFi
         var doneAtStart: Int? = null
         try {
-            download.download(STORIES_MANIFEST, isStopped = { isStopped }, mayDownloadRecordings = { mayDownloadRecordings }) { done, total ->
+            download.download(FILES_URL, isStopped = { isStopped }, mayDownloadRecordings = { mayDownloadRecordings }) { done, total ->
                 val before = doneAtStart ?: done.also { doneAtStart = it }
                 setProgressAsync(
                     workDataOf(
