@@ -113,7 +113,6 @@ SHABAZI = {
     "replaces": "",
 }
 POINTED = {"Rachel": "רָחֵל", "Rehovot": None}
-URL = "https://audio.example"
 NOW = datetime(2026, 12, 12, 7, 41, 5, 123456, tzinfo=UTC)
 
 
@@ -160,7 +159,6 @@ def record(
         out,
         voice,
         names,
-        URL,
         again,
         encode=fake_mp3,
         batch_size=batch_size,
@@ -179,7 +177,8 @@ def test_records_the_spoken_text_and_lists_the_recording(tmp_path: Path) -> None
     assert (tmp_path / "out" / f"{sha256}.mp3").read_bytes() == mp3
     listed = json.loads((tmp_path / "made.json").read_text())["recordings"]
     assert list(listed) == ["רחל"]
-    assert listed["רחל"]["url"] == f"{URL}/app/audio/{sha256}.mp3"
+    # Where it is follows from its hash, so the stories file adds the address when published.
+    assert "url" not in listed["רחל"]
     assert listed["רחל"]["sha256"] == sha256
     assert listed["רחל"]["seconds"] == pytest.approx(0.5 + 49 / 50 + 0.5)
     assert listed["רחל"]["recording_hash"]
