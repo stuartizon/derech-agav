@@ -231,7 +231,7 @@ private fun MapLibreMap.limitCamera(widthPx: Int, heightPx: Int, density: Float,
 /** Where the map opens, and how far it can move. */
 object TelAvivCamera {
     /** The area the bundled map file covers, as set in the pipeline's planetiler.yml. */
-    val MAP_FILE_AREA = MapArea(west = 34.73, south = 32.00, east = 34.87, north = 32.16)
+    val MAP_FILE_AREA = MapArea(west = 34.73, south = 32.01, east = 34.87, north = 32.16)
 
     /** Dizengoff Square. */
     const val START_LAT = 32.0779

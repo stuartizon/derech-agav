@@ -7,9 +7,9 @@ schema_description: Offline map of Tel Aviv-Yafo for Derech Agav
 attribution: <a href="https://www.openstreetmap.org/copyright">&copy; OpenStreetMap contributors</a>
 args:
   # Tel Aviv-Yafo plus about 1 km on every side, so the map doesn't stop dead at the city's edge,
-  # and about 3 km to the south, so the south of the city can move up clear of the buttons
+  # and about 2 km to the south, so the south of the city can move up clear of the buttons
   # at the bottom of the map.
-  bounds: 34.73,32.00,34.87,32.16
+  bounds: 34.73,32.01,34.87,32.16
   # Zoom 10 shows the whole city on a phone; 15 shows every footpath and building.
   # The app overzooms beyond 15.
   minzoom: 10

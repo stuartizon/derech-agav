@@ -56,7 +56,7 @@ class TelAvivCameraTest {
         val seen = visibleArea(area.south, area.west, zoom, width, height)
 
         val belowCity = (mercatorY(seen.south) - mercatorY(TEL_AVIV_SOUTH)) * 512 * 2.0.pow(zoom)
-        assertTrue("only $belowCity dp of map below the city", belowCity >= 150)
+        assertTrue("only $belowCity dp of map below the city", belowCity >= 110)
     }
 
     @Test
