@@ -33,7 +33,7 @@ import java.time.ZoneId
  * one. It tells the time with [clock], in milliseconds.
  *
  * Each street whose story starts is saved in [walked], in [scope], so it stays colored in once
- * the app closes.
+ * the app closes, until you [resetProgress].
  */
 class Walk(
     val playback: Playback,
@@ -97,7 +97,21 @@ class Walk(
      * street's story counts as walking it, so these are colored in on the map, the one you're on
      * included.
      */
-    val visitedStreets: Set<String> get() = walkedBefore + playback.started
+    val visitedStreets: Set<String> get() = walkedBefore + playback.started.drop(startedBeforeReset)
+
+    /** How many stories had started when progress was last reset, as those streets no longer count. */
+    private var startedBeforeReset by mutableIntStateOf(0)
+
+    /**
+     * Forgets every street you've walked, on the phone too, so none is colored in on the map.
+     * A walk in progress ends first, as its stories would otherwise stay in its list to go back to.
+     */
+    suspend fun resetProgress() {
+        if (inProgress) end()
+        walkedBefore = emptySet()
+        startedBeforeReset = playback.started.size
+        walked.clear()
+    }
 
     /**
      * Reads the streets walked before the app opened, by ID, and finds their names in the street
