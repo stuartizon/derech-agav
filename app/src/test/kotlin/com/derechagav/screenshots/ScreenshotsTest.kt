@@ -402,6 +402,13 @@ class ScreenshotsTest {
     }
 
     @Test
+    fun `about, asking to reset progress`() {
+        composeRule.setContent { DerechAgavTheme { AboutScreen(onBack = {}, useMobileData = false, onUseMobileDataChange = {}, storyCount = 1819) } }
+        composeRule.onNodeWithText("Reset progress").performScrollTo().performClick()
+        captureScreen("about-reset-progress")
+    }
+
+    @Test
     fun `open-source licenses`() {
         composeRule.setContent { DerechAgavTheme { LicensesScreen(onBack = {}) } }
         capture("open-source-licenses")

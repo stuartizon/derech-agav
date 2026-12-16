@@ -53,4 +53,16 @@ class WalkedStreetsTest {
 
         assertEquals(mapOf(404 to monday, 1063 to tuesday), runBlocking { reopen().all() })
     }
+
+    @Test
+    fun `forgets every street walked once cleared, after closing too`() {
+        val walked = open()
+        runBlocking {
+            walked.add(404, monday)
+            walked.add(1063, tuesday)
+            walked.clear()
+        }
+
+        assertEquals(emptyMap<Int, LocalDate>(), runBlocking { reopen().all() })
+    }
 }
