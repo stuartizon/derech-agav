@@ -23,7 +23,7 @@ The pipeline works from four outside sources:
 - `pictures.json`: each story's Wikidata entry and picture, with the picture's URL on R2 and its credit (see [Finding the pictures](#finding-the-pictures)).
 - `street-index.json`: one row for each street, with its permanent ID (see [Street IDs](#street-ids)), the guide entry that tells its story (see [Matching it to the streets](#matching-it-to-the-streets)), each with how it was matched, and its English name (see [English names](#english-names)). The refresh workflow adds rows for new streets, for a person to check (see [Checking new streets](#checking-new-streets)).
 
-The map, the street shapes and the stories file aren't committed. CI builds the map and street shapes from the pinned extract and uploads them to Cloudflare R2, and the app pins them (see [The map](#the-map)). CI builds the stories file from the translation, the recordings, the pictures and the street index, and publishes it to R2, where the app downloads it (see [The stories file](#the-stories-file)).
+The map, the street shapes and the stories file aren't committed. CI builds the map and street shapes from the pinned extract and uploads them to Cloudflare R2, and the manifest points the app to them (see [The map](#the-map)). CI builds the stories file from the translation, the recordings, the pictures and the street index, and publishes it to R2, where the app downloads it (see [The stories file](#the-stories-file)).
 
 ## How the steps fit together
 
@@ -135,7 +135,7 @@ flowchart TD
 
 The translation reads the street index for its English street names, so the stories spell names the way the streets do (see [Translating it](#translating-it)). The street index never reads the translation.
 
-The app bundles the map and the street shapes, and downloads the stories (see [On a merge to main](#on-a-merge-to-main)).
+The app bundles the map, street shapes and style that the manifest names when it builds, and downloads the stories (see [On a merge to main](#on-a-merge-to-main)).
 
 ## What runs in CI and what's run by hand
 

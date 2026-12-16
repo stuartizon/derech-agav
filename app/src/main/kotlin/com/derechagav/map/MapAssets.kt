@@ -1,8 +1,8 @@
 package com.derechagav.map
 
 /**
- * Paths of the map's files in the app's assets. The style comes from map-style/, and the build
- * adds the map file, the labels' font and the street shapes. The stories aren't bundled: they
+ * Paths of the map's files in the app's assets. The build adds the map file, its style and the
+ * street shapes that the manifest names, and the labels' font. The stories aren't bundled: they
  * download.
  */
 object MapAssets {

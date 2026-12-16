@@ -1,6 +1,6 @@
 import de.undercouch.gradle.tasks.download.Download
-import de.undercouch.gradle.tasks.download.Verify
-import java.util.Properties
+import groovy.json.JsonSlurper
+import java.security.MessageDigest
 
 plugins {
     alias(libs.plugins.android.application)
@@ -46,11 +46,6 @@ android {
         targetCompatibility = JavaVersion.VERSION_17
     }
 
-    sourceSets {
-        // The map style lives in map-style/ at the root of the repo.
-        getByName("main").assets.directories.add("../map-style")
-    }
-
     androidResources {
         // MapLibre reads the map file in small pieces, which needs it stored uncompressed.
         noCompress += listOf("pmtiles")
@@ -76,38 +71,64 @@ roborazzi {
     outputDir.set(file("src/test/screenshots"))
 }
 
-// Files too big for the repo, downloaded when the app builds.
-val pinnedAssets = layout.buildDirectory.dir("generated/pinned-assets")
-android.sourceSets.getByName("main").assets.directories.add(pinnedAssets.get().asFile.path)
+// The map the app starts with: the tiles, street shapes and style that the manifest on R2 names
+// when the app builds, so it shows Tel Aviv offline before it has downloaded anything.
+val filesUrl = "https://files.derechagav.com"
+val mapAssets = layout.buildDirectory.dir("generated/map-assets")
+android.sourceSets.getByName("main").assets.directories.add(mapAssets.get().asFile.path)
+
+val manifestFile = layout.buildDirectory.file("manifest/v2.json").get().asFile
+val downloadManifest = tasks.register<Download>("downloadManifest") {
+    src("$filesUrl/app/manifest/v2.json")
+    dest(manifestFile)
+    // The manifest changes, so every build fetches it again.
+    outputs.upToDateWhen { false }
+}
+
+/** The SHA-256 of the map's [part] in the manifest, once it has downloaded. */
+fun mapPart(part: String): Provider<String> = providers.provider {
+    @Suppress("UNCHECKED_CAST")
+    val map = (JsonSlurper().parse(manifestFile) as Map<String, Any>)["map"] as Map<String, Map<String, String>>?
+        ?: throw GradleException("The manifest at $filesUrl names no map yet. Run the Pipeline workflow on main.")
+    map.getValue(part).getValue("sha256")
+}
+
+fun sha256Of(file: File): String =
+    MessageDigest.getInstance("SHA-256").digest(file.readBytes()).joinToString("") { "%02x".format(it) }
 
 /**
- * Downloads the file that the properties file [pinFile] pins by URL and SHA-256 into generated
- * assets at [assetPath], and checks its hash. Gradle skips the download while the pin is unchanged.
+ * Downloads the map's [part] that the manifest names, from [folder] on R2, into the map's assets at
+ * [assetPath], and checks its hash. Gradle skips the download while the file there is the one the
+ * manifest names.
  */
-fun downloadPinned(name: String, pinFile: String, assetPath: String): TaskProvider<Verify> {
-    val pin = Properties().apply { file(pinFile).reader().use(::load) }
-    val asset = pinnedAssets.get().file(assetPath).asFile
-    val download = tasks.register<Download>("download$name") {
-        src(pin.getProperty("url"))
+fun downloadMapPart(name: String, part: String, folder: String, extension: String, assetPath: String): TaskProvider<Download> {
+    val sha256 = mapPart(part)
+    val asset = mapAssets.get().file(assetPath).asFile
+    return tasks.register<Download>("download$name") {
+        dependsOn(downloadManifest)
+        src(sha256.map { "$filesUrl/app/$folder/$it.$extension" })
         dest(asset)
         // Otherwise the plugin downloads on every build. It then keeps a file that's already
-        // there, so when the pin changes the old file goes first.
+        // there, so when the manifest names another, the old file goes first.
         overwrite(false)
-        doFirst { asset.delete() }
-    }
-    return tasks.register<Verify>("verify$name") {
-        dependsOn(download)
-        src(asset)
-        algorithm("SHA-256")
-        checksum(pin.getProperty("sha256"))
+        doFirst { if (asset.exists() && sha256Of(asset) != sha256.get()) asset.delete() }
+        // The plugin's Verify task needs the hash before the manifest has downloaded.
+        doLast {
+            val actual = sha256Of(asset)
+            if (actual != sha256.get()) {
+                asset.delete()
+                throw GradleException("$asset has SHA-256 $actual, not ${sha256.get()} as the manifest says")
+            }
+        }
     }
 }
 
-val verifyPinnedAssets = listOf(
-    downloadPinned("Map", "map.properties", "map/tel-aviv.pmtiles"),
-    downloadPinned("StreetShapes", "street-shapes.properties", "streets/streets.geojson"),
+val mapAssetDownloads = listOf(
+    downloadMapPart("Map", "tiles", "map", "pmtiles", "map/tel-aviv.pmtiles"),
+    downloadMapPart("StreetShapes", "street_shapes", "street-shapes", "geojson", "streets/streets.geojson"),
+    downloadMapPart("MapStyle", "style", "style", "json", "style.json"),
 )
-tasks.named("preBuild") { dependsOn(verifyPinnedAssets) }
+tasks.named("preBuild") { dependsOn(mapAssetDownloads) }
 
 /**
  * Copies the app's Rubik Medium into assets at fonts/Rubik-Medium.ttf, where the map style's

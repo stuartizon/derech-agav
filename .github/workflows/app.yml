@@ -5,7 +5,6 @@ on:
     paths:
       - "app/**"
       - "schema/**"
-      - "map-style/**"
       - "go"
       - ".github/workflows/app.yml"
   push:
@@ -13,7 +12,6 @@ on:
     paths:
       - "app/**"
       - "schema/**"
-      - "map-style/**"
       - "go"
       - ".github/workflows/app.yml"
 
