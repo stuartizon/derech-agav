@@ -2,6 +2,8 @@
 
 Date: 2026-12-07
 
+Superseded in part by [0041](0041-point-the-manifest-to-the-map.md), for the app's pins.
+
 ## Context
 
 CI publishes each build of the map and street shapes as a GitHub release, and the app pins one by URL and SHA-256 ([0004](0004-maplibre-with-offline-openstreetmap-tiles.md)). That was a stopgap until R2 ([0012](0012-host-content-on-cloudflare-r2.md)) was set up. Every build leaves another release on the repo's Releases page. Nothing records which OpenStreetMap extract a map was built from, and Geofabrik keeps only the latest one, so an old map can't be traced back to its source.

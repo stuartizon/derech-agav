@@ -62,9 +62,12 @@ usage() {
     echo "Stories, in Docker:"
     echo "  build-stories        Build pipeline/out/stories.json, the stories file the app downloads, from the guide in"
     echo "                       English, the recordings, the pictures and the street index (CI runs it when publishing the stories)"
-    echo "  build-manifest ON_R2 Write pipeline/out/manifest.json, which points the app to the stories file on R2, after"
-    echo "                       checking every recording it lists is in ON_R2, a list of the recording files on R2,"
-    echo "                       relative to pipeline/ (CI runs it when publishing the stories)"
+    echo "  build-manifest ON_R2 [--tiles SHA --street-shapes SHA]"
+    echo "                       Write pipeline/out/manifest.json, which points the app to the stories file and the map"
+    echo "                       on R2, after checking every recording it lists is in ON_R2, a list of the recording"
+    echo "                       files on R2, relative to pipeline/. The map is the one just built if its hashes are"
+    echo "                       given, else the one in out/current-manifest.json, with map-style/style.json"
+    echo "                       (CI runs it on main)"
     echo
     echo "App, with Gradle:"
     echo "  app-build            Build the debug APK"
@@ -185,7 +188,7 @@ case "$command" in
             processed/pictures.json processed/street-index.json out/stories.json
         ;;
     build-manifest)
-        pipeline uv run --locked build-manifest out/stories.json "$1" out/manifest.json
+        pipeline uv run --locked build-manifest out/stories.json "$1" ../map-style/style.json out/current-manifest.json out/manifest.json "${@:2}"
         ;;
     record-stories)
         pipeline uv run --locked record-stories processed/street-guide.en.json processed/pointed-names.json processed/recordings.json out/recordings "$@"

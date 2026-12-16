@@ -33,7 +33,7 @@ Steps are grey, and each is a `./go` command, apart from uploading to R2. Arrows
 
 This runs in CI on a merge to `main`. The map and street shapes are built when the map or street shapes code, `processed/street-index.json` or the pin change. It builds from the pinned extract, so the same commit always gives the same map and street shapes, and both come from the same OpenStreetMap data. `build-street-shapes` only reads `processed/street-index.json`, and gives each street the ID in its row. A street with no row fails the build. `build-map` reads it too, to label each street with its English name. Since the extract is pinned, new streets only come with a refresh, which adds their rows (see below), or a change to which streets the build takes.
 
-The stories are published when they change: `build-stories` builds the stories file, and once `build-manifest` has checked that every recording it lists is on R2, CI uploads it and then the manifest that points to it (see [Publishing the stories](#publishing-the-stories)).
+Then the manifest is written when the stories, the map or its style change: `build-stories` builds the stories file, and once `build-manifest` has checked that every recording it lists is on R2, CI uploads it and the style, and then the manifest that points to them and to the map (see [Publishing the stories and the map](#publishing-the-stories-and-the-map)).
 
 ```mermaid
 ---
@@ -53,6 +53,7 @@ flowchart TD
     streetIndex("processed/street-index.json")
     english("processed/street-guide.en.json")
     recordings("processed/recordings.json")
+    style("map-style/style.json")
     tiles("app/map/&lt;sha256&gt;.pmtiles")
     shapes("app/street-shapes/&lt;sha256&gt;.geojson")
     audio("app/audio/&lt;sha256&gt;.mp3")
@@ -64,14 +65,14 @@ flowchart TD
     buildMap --> tiles
     buildShapes --> shapes
     english & recordings & streetIndex --> buildStories --> stories
-    stories & audio --> buildManifest --> manifest
+    stories & audio & style & tiles & shapes --> buildManifest --> manifest
 
     classDef step fill:#E8E8E8,stroke:#6B6B6B,color:#1E2A3A
     classDef r2 fill:#F8BBD7,stroke:#E0408A,color:#1E2A3A
     classDef repo fill:#7FB8E6,stroke:#1D5FA8,color:#1E2A3A
     class buildMap,buildShapes,buildStories,buildManifest step
     class r2osm,tiles,shapes,audio,stories,manifest r2
-    class streetIndex,english,recordings repo
+    class streetIndex,english,recordings,style repo
 ```
 
 ### Refreshing the OpenStreetMap data
@@ -142,13 +143,13 @@ The app bundles the map and the street shapes, and downloads the stories (see [O
 | --- | --- | --- |
 | `check` | In CI on every pull request | Lints and tests the code on a small hand-made map, so it needs nothing from outside |
 | **Refresh OpenStreetMap data** | In CI, on the first of each month, or when started by hand from the Actions tab | OpenStreetMap changes every day, so new data comes in on purpose, in a pull request you can review, rather than with whatever else merges |
-| `download-osm`, `build-map`, `build-street-shapes` | In CI's **publish-map** job, after a merge to `main` that changes their code, the pinned extract or `processed/street-index.json`, or when started by hand from the Actions tab | The extract is too large to commit, so CI builds from the pinned one and uploads the results to R2. The app only takes new ones when someone pins them in a pull request |
+| `download-osm`, `build-map`, `build-street-shapes` | In CI's **publish-map** job, after a merge to `main` that changes their code, the pinned extract or `processed/street-index.json`, or when started by hand from the Actions tab | The extract is too large to commit, so CI builds from the pinned one and uploads the results to R2. On `main`, the manifest then points to them |
 | `fetch-street-guide` | By hand, on your own computer | The guide is a 2005 book that rarely changes, the streets named since then come a few a year, and the parsed text is reviewed in a pull request. The municipality's site turns away cloud machines |
 | `fetch-street-register` | By hand, on your own computer | data.gov.il turns away some cloud machines. The register changes only when streets are named |
 | `translate-street-guide` | By hand | Each run costs money, and the translation is reviewed in a pull request |
 | `record-stories` | By hand, from the **Record stories** workflow in the Actions tab | Each recording costs money, and is listened to before it ships |
 | `find-pictures` | By hand, from the **Find pictures** workflow in the Actions tab | Claude's answers cost money, each picture is checked before it ships, and Wikimedia limits shared cloud addresses |
-| `build-stories`, `build-manifest` | In CI's **publish-stories** job, after a merge to `main` that changes the translation, the recordings, the pictures, the street index or their code, or when started by hand from the Actions tab on `main` | The app downloads the stories, so they're published from `main` only, after review, and reach installed apps without a new release |
+| `build-stories`, `build-manifest` | In CI's **publish-manifest** job, after publish-map, on a merge to `main` that changes the translation, the recordings, the pictures, the street index, the map, the style or their code, or when started by hand from the Actions tab on `main` | The app downloads the stories and the map, so they're published from `main` only, after review, and reach installed apps without a new release |
 
 They're all in one Python project because they share code, and the street shapes build uses the register and the guide.
 
@@ -185,7 +186,7 @@ For anything else, `docker compose run --rm pipeline <command>` runs it in the i
 
 `./go build-map` runs five steps, each in its own container: `build-sea` (Python) builds the sea from the coastline, `build-city-edge` (Python) builds the land outside Tel Aviv-Yafo and the city limit from its municipal boundary, so the style can set the city apart from its neighbours, `name-streets` (Python) copies the extract with each street's English name from `processed/street-index.json` in place of OpenStreetMap's `name:en`, so the map labels streets with the same names as the app (see [English names](#english-names)), Planetiler builds the tiles from that copy with the schema in `src/derech_agav_pipeline/map/planetiler.yml`, which also sets the map's bounds and zooms, and `check-map` (Python) checks the result. They share files through the mounted repo. Then the tests in `map_checks/` check the real map: that real streets have our English names, the sea and beaches are where they should be, Ramat Gan is outside the city, and it fits the 20 MB size budget. To upgrade Planetiler, change its image version and digest in `docker-compose.yml`.
 
-The map isn't committed to the repo ([ADR 0004](../docs/adr/0004-maplibre-with-offline-openstreetmap-tiles.md)). The **publish-map** job of the Pipeline workflow builds it from the pinned extract, checks it and uploads it to Cloudflare R2 ([ADR 0028](../docs/adr/0028-keep-map-files-on-r2-by-content-hash.md)). Each file is stored under its own SHA-256, such as `app/map/<sha256>.pmtiles`, under `app/` with everything else the app downloads, so a URL always gives the same bytes. It runs when a change to the map build or the pinned extract merges to `main`, or when you run the Pipeline workflow by hand from the Actions tab, on any branch. The app pins one map in `app/map.properties`; to ship a new map, copy the two lines from the run's summary into that file in a pull request, and say in the description what changed and the new size. Gradle downloads the pinned file when it builds the app and fails if its SHA-256 doesn't match.
+The map isn't committed to the repo ([ADR 0004](../docs/adr/0004-maplibre-with-offline-openstreetmap-tiles.md)). The **publish-map** job of the Pipeline workflow builds it from the pinned extract, checks it and uploads it to Cloudflare R2 ([ADR 0028](../docs/adr/0028-keep-map-files-on-r2-by-content-hash.md)). Each file is stored under its own SHA-256, such as `app/map/<sha256>.pmtiles`, under `app/` with everything else the app downloads, so a URL always gives the same bytes. It runs when a change to the map build or the pinned extract merges to `main`, or when you run the Pipeline workflow by hand from the Actions tab, on any branch. On `main`, the publish-manifest job then points the manifest's `map` entry to it (see [Publishing the stories and the map](#publishing-the-stories-and-the-map)). A map built on a branch is uploaded, and its summary gives its hash, but the manifest never points to it.
 
 ### The OpenStreetMap extract
 
@@ -205,7 +206,7 @@ The **Refresh OpenStreetMap data** workflow brings in new data. It runs on the f
 
 Each feature is one street: all the OpenStreetMap ways with the same Hebrew `name`, counting the Hebrew geresh and gershayim (׳ ״) as a plain apostrophe and quote mark, since OpenStreetMap spells some streets both ways, joined into a `MultiLineString`, with its permanent `id` (see [Street IDs](#street-ids)), `name`, `name_en` (its English name from its row in the street index, or `null`; see [English names](#english-names)) and `osm_way_ids` properties. It has only walkable highways, so no motorways or trunk roads, and no service roads with names that describe them, like the Central Bus Station's ramps ("Floor 2") and car park entrances, and only streets inside Tel Aviv-Yafo's municipal boundary from OpenStreetMap; a way that crosses the city line is kept whole. The code is in `src/derech_agav_pipeline/street_shapes/`, and the tests in `street_shapes_checks/` check the real file: that well-known streets are there with English names, that the neighbouring towns aren't, that every street's row is checked, and that it fits a 5 MB budget.
 
-The publish-map job uploads `streets.geojson` to R2 with the map. The app pins it in `app/street-shapes.properties`, the same way as the map, and bundles it.
+The publish-map job uploads `streets.geojson` to R2 with the map, and the manifest's `map` entry names it with the map.
 
 The file isn't committed. The **publish-map** job builds and checks it too, and uploads it with the map. Neighbourhoods come later.
 
@@ -366,22 +367,30 @@ Only stories with a recording and at least one street go in. The app finds the s
 
 It isn't committed: CI builds it when it publishes the stories (see below), and the app downloads it ([ADR 0035](../docs/adr/0035-download-the-stories-from-the-manifest.md)). Run it yourself to look at the file.
 
-### Publishing the stories
+### Publishing the stories and the map
 
-On a merge to `main` that changes the stories, the Pipeline workflow's **publish-stories** job builds the stories file and publishes it to R2, for apps to download without a new release ([ADR 0034](../docs/adr/0034-point-the-app-to-the-current-stories-with-a-manifest.md)):
+On a merge to `main` that changes the stories, the map or its style, the Pipeline workflow's **publish-manifest** job, which runs after publish-map, publishes them to R2 for apps to download without a new release ([ADR 0034](../docs/adr/0034-point-the-app-to-the-current-stories-with-a-manifest.md), [ADR 0041](../docs/adr/0041-point-the-manifest-to-the-map.md)). It's the only job that writes the manifest, so publishing one can't undo the other:
 
-1. `build-manifest` checks that every recording the stories file lists is on R2 under `app/audio/`, where Record stories uploads them, and fails if one isn't. Then it writes the manifest.
-2. CI uploads the stories file under its SHA-256, `app/stories/<sha256>.json`, which never changes, then the manifest, `app/manifest/v2.json`, last.
+1. `build-stories` builds the stories file. It comes out the same for the same stories, so building it when only the map changed leaves it as it is.
+2. `build-manifest` checks that every recording the stories file lists is on R2 under `app/audio/`, where Record stories uploads them, and fails if one isn't. Then it writes the manifest, with the map publish-map just built, or else the map the manifest on R2 names now, and `map-style/style.json`.
+3. CI uploads the stories file under its SHA-256, `app/stories/<sha256>.json`, and the style, `app/style/<sha256>.json`, which never change, then the manifest, `app/manifest/v2.json`, last.
 
-The manifest is the only file on R2 that changes, and the only one with a version in its name. Every other file is named by its SHA-256, so a new version is a new file. The manifest is small, cached for five minutes, and says which stories file is current, at `app/stories/<sha256>.json`:
+The manifest is the only file on R2 that changes, and the only one with a version in its name. Every other file is named by its SHA-256, so a new version is a new file. The manifest is small, cached for five minutes, and says which stories file and which map are current:
 
 ```json
 {
   "format": 2,
-  "stories": {"sha256": "<sha256>"}
+  "stories": {"sha256": "<sha256>"},
+  "map": {
+    "tiles": {"sha256": "<sha256>"},
+    "street_shapes": {"sha256": "<sha256>"},
+    "style": {"sha256": "<sha256>"}
+  }
 }
 ```
 
+Each is at a path made from its hash: `app/stories/<sha256>.json`, `app/map/<sha256>.pmtiles`, `app/street-shapes/<sha256>.geojson` and `app/style/<sha256>.json`. The style goes with the tiles, so they always arrive as a matching set. The app's code relies on parts of the tiles and the style: the `streets` and `visited-streets` layers by ID, and the Hebrew `name` it colors walked streets in by. A change that only adds things is fine. One that breaks those needs a new manifest format, as below, with the old manifest keeping the last map older apps can read.
+
 The app finds the manifest and every file under one address, `https://files.derechagav.com`. It's our own domain, so the files can move elsewhere by pointing it there, without a new app.
 
-`format` and the `v2` in its address are the manifest's format version, not the stories' version: fixing a story keeps them at 2. They only go up for a change an installed app can't read, such as renaming a field it uses; then CI writes both the old and new manifest while older apps are still installed. (Going from 1 to 2, when the addresses left the stories file, only debug builds were out, so the old `app/v1/manifest.json` was left as it was: older builds keep the stories they have and get no more updates.) A new field an older app can ignore doesn't count. Running the job by hand from the Actions tab, on `main`, publishes the stories whether or not they changed.
+`format` and the `v2` in its address are the manifest's format version, not the stories' version: fixing a story keeps them at 2. They cover everything the manifest points to, the map included, and only go up for a change an installed app can't read, such as renaming a field it uses or a layer of the map; then CI writes both the old and new manifest while older apps are still installed. (Going from 1 to 2, when the addresses left the stories file, only debug builds were out, so the old `app/v1/manifest.json` was left as it was: older builds keep the stories they have and get no more updates.) A new field an older app can ignore doesn't count. Running the Pipeline workflow by hand from the Actions tab, on `main`, builds the map again and publishes it and the stories whether or not they changed.

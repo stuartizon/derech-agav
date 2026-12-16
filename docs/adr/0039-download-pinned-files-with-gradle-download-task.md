@@ -2,6 +2,8 @@
 
 Date: 2026-12-16
 
+Superseded in part by [0041](0041-point-the-manifest-to-the-map.md), for the pins: the build downloads the map the manifest names.
+
 ## Context
 
 The app bundles the map and the street shapes, which are too big for the repo. Each is pinned by URL and SHA-256 in a properties file in `app/` ([0004](0004-maplibre-with-offline-openstreetmap-tiles.md), [0028](0028-keep-map-files-on-r2-by-content-hash.md)), and the Gradle build downloads it, checks the hash and adds it to the app's assets. That was about 50 lines of our own download and hashing code in `app/build.gradle.kts`. The build keeps doing this even once the map updates without an app release, because the app still needs a first version to start with.
