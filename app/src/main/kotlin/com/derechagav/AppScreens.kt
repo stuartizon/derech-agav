@@ -4,6 +4,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.produceState
@@ -30,6 +31,7 @@ import com.derechagav.walk.WalkService
 import com.derechagav.walk.rememberStartWalk
 import com.derechagav.walk.rememberWalkProgress
 import com.derechagav.walk.rememberWalk
+import kotlinx.coroutines.launch
 
 /**
  * The app's screens. [map] draws the map itself, showing where the user is when asked to, and
@@ -38,7 +40,7 @@ import com.derechagav.walk.rememberWalk
  * Start a walk on the map starts the walk service and opens the full player, and during a walk
  * each street's story plays as you walk onto it, with the phone locked too. Stories play only on
  * a walk. A street's story starting colors it in on the map, and it stays colored in after the
- * app closes.
+ * app closes, unless progress is reset in About, which ends any walk first.
  *
  * My Tel Aviv, opened from the map, and About, opened from My Tel Aviv, each cover the screen
  * before it, and the back arrow or Android's Back uncovers it again.
@@ -75,6 +77,7 @@ fun AppScreens(
             val playback = theWalk.playback
             val context = LocalContext.current
             val startWalk = rememberStartWalk()
+            val scope = rememberCoroutineScope()
             val covered = showMyTelAviv || showAbout
             MapScreen(
                 // Out of reach while a screen covers it, for TalkBack too, but still there, so
@@ -122,6 +125,11 @@ fun AppScreens(
                     download = download,
                     update = update,
                     storyCount = storyCount,
+                    walking = theWalk.inProgress,
+                    onResetProgress = {
+                        if (theWalk.inProgress) WalkService.end(context)
+                        scope.launch { theWalk.resetProgress() }
+                    },
                 )
             }
         } else {

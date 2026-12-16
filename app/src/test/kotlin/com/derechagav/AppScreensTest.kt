@@ -888,6 +888,53 @@ class AppScreensTest {
         composeRule.onNodeWithText("The stories are about 800 MB. Or turn on Use mobile data below.").performScrollTo().assertIsDisplayed()
     }
 
+    private fun resetProgressRow() = composeRule.onNodeWithText("Reset progress").performScrollTo()
+
+    @Test
+    fun `Reset progress in About, once confirmed, clears the walked streets from the map and the phone`() {
+        runBlocking { walked.add(404, LocalDate.of(2026, 12, 7)) }
+        openAbout()
+        composeRule.waitUntil { mapVisited.isNotEmpty() }
+
+        resetProgressRow().performClick()
+        dialogButton("Reset").performClick()
+        composeRule.waitUntil { mapVisited.isEmpty() }
+
+        assertEquals(emptySet<String>(), mapVisited)
+        assertTrue(runBlocking { walked.all() }.isEmpty())
+        composeRule.onAllNodes(isDialog()).assertCountEquals(0)
+    }
+
+    @Test
+    fun `cancelling Reset progress keeps the walked streets`() {
+        runBlocking { walked.add(404, LocalDate.of(2026, 12, 7)) }
+        openAbout()
+        composeRule.waitUntil { mapVisited.isNotEmpty() }
+
+        resetProgressRow().performClick()
+        dialogButton("Cancel").performClick()
+        composeRule.waitForIdle()
+
+        assertEquals(setOf(dizengoff.name), mapVisited)
+        assertEquals(setOf(404), runBlocking { walked.all() }.keys)
+        composeRule.onAllNodes(isDialog()).assertCountEquals(0)
+    }
+
+    @Test
+    fun `Reset progress during a walk says the walk will end, and confirming ends it`() {
+        openAbout()
+        runBlocking { walk.start() }
+        composeRule.waitForIdle()
+
+        resetProgressRow().performClick()
+        composeRule.onNodeWithText("Your walk will end", substring = true).assertIsDisplayed()
+        dialogButton("Reset").performClick()
+        composeRule.waitForIdle()
+
+        assertFalse(walk.inProgress)
+        assertEquals(WalkService.ACTION_END, walkServiceAction())
+    }
+
     @Test
     fun `while My Tel Aviv is open, the map underneath can't be reached`() {
         shadowOf(app).grantPermissions(ACCESS_FINE_LOCATION, ACCESS_COARSE_LOCATION)

@@ -388,4 +388,57 @@ class WalkTest {
 
         assertEquals(setOf("בן יהודה"), reopened.visitedStreets)
     }
+
+    @Test
+    fun `resetting progress uncolors the streets walked since the app opened`() {
+        runBlocking { walk.start() }
+        fixes.forEach(walk::onFix)
+        walk.end()
+
+        runBlocking { walk.resetProgress() }
+
+        assertEquals(emptySet<String>(), walk.visitedStreets)
+    }
+
+    @Test
+    fun `resetting progress uncolors the streets walked before, and they stay uncolored after the app opens again`() {
+        runBlocking { walk.start() }
+        fixes.take(60).forEach(walk::onFix)
+        closeApp()
+        val reopened = newWalk()
+        runBlocking { reopened.loadWalked() }
+
+        runBlocking { reopened.resetProgress() }
+        closeApp()
+        val reopenedAgain = newWalk()
+        runBlocking { reopenedAgain.loadWalked() }
+
+        assertEquals(emptySet<String>(), reopened.visitedStreets)
+        assertEquals(emptySet<String>(), reopenedAgain.visitedStreets)
+    }
+
+    @Test
+    fun `resetting progress during a walk ends it and uncolors its streets`() {
+        runBlocking { walk.start() }
+        fixes.take(60).forEach(walk::onFix)
+
+        runBlocking { walk.resetProgress() }
+
+        assertFalse(walk.inProgress)
+        assertEquals(emptySet<String>(), walk.visitedStreets)
+    }
+
+    @Test
+    fun `a street walked after resetting progress is colored in again`() {
+        runBlocking { walk.start() }
+        fixes.take(60).forEach(walk::onFix)
+        walk.end()
+        runBlocking { walk.resetProgress() }
+
+        runBlocking { walk.start() }
+        walkFixes(1000, 1000)
+        walk.choose(walk.choices.first { it.street.nameEn == "Ben Yehuda" })
+
+        assertEquals(setOf("בן יהודה"), walk.visitedStreets)
+    }
 }

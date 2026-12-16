@@ -107,6 +107,13 @@
     <string name="about_credit_portraits_body">From Wikimedia Commons, most in the public domain. Others show their author and licence under the picture.</string>
     <string name="about_privacy">Privacy</string>
     <string name="about_privacy_body">Your location and the streets you\'ve walked stay on your phone.</string>
+    <string name="about_reset_progress">Reset progress</string>
+    <string name="about_reset_progress_body">Clear every street you\'ve walked from the map</string>
+    <string name="about_reset_progress_title">Reset progress?</string>
+    <string name="about_reset_progress_dialog_body">Every street you\'ve walked will be cleared from the map. This can\'t be undone.</string>
+    <string name="about_reset_progress_dialog_body_walking">Your walk will end, and every street you\'ve walked will be cleared from the map. This can\'t be undone.</string>
+    <string name="about_reset_progress_cancel">Cancel</string>
+    <string name="about_reset_progress_confirm">Reset</string>
     <string name="about_open_source">Open source</string>
     <string name="about_source_code">Source code on GitHub</string>
     <string name="about_licenses">Licenses</string>

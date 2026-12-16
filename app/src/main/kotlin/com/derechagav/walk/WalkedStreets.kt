@@ -34,6 +34,11 @@ class WalkedStreets(file: java.io.File, scope: CoroutineScope) {
     suspend fun add(id: Int, day: LocalDate) {
         store.updateData { walked -> if (id in walked) walked else walked + (id to day) }
     }
+
+    /** Forgets every street walked, to start over. */
+    suspend fun clear() {
+        store.updateData { emptyMap() }
+    }
 }
 
 /**

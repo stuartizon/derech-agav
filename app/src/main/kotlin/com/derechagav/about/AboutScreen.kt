@@ -40,7 +40,8 @@ import com.derechagav.ui.theme.Sand
  * About, opened from My Tel Aviv: the app's name and version, who made it, where the stories are
  * up to (the first [download], an [update], or the [storyCount] on the phone), settings and privacy,
  * credits, the source code and the open-source licenses, in one scrolling screen. The licenses open
- * over it. The back arrow and Android's Back go to [onBack].
+ * over it. The back arrow and Android's Back go to [onBack]. Reset progress asks first, saying
+ * the walk will end if [walking], then goes to [onResetProgress].
  */
 @Composable
 fun AboutScreen(
@@ -51,11 +52,14 @@ fun AboutScreen(
     download: StoryDownloadStatus = StoryDownloadStatus.Done,
     update: StoryUpdate? = null,
     storyCount: Int? = null,
+    walking: Boolean = false,
+    onResetProgress: () -> Unit = {},
 ) {
     BackHandler(onBack = onBack)
     val context = LocalContext.current
     val version = remember(context) { context.versionText() }
     var showLicenses by rememberSaveable { mutableStateOf(false) }
+    var askToReset by rememberSaveable { mutableStateOf(false) }
     Box(modifier.fillMaxSize()) {
     // A Surface takes the touches, so nothing underneath can be reached through it. Under the
     // licenses it's out of reach for TalkBack too.
@@ -85,6 +89,7 @@ fun AboutScreen(
                     useMobileData = useMobileData,
                     onUseMobileDataChange = onUseMobileDataChange,
                     onPermissions = context::openAppSettings,
+                    onResetProgress = { askToReset = true },
                 )
                 CreditsCard(onMapCopyright = { context.openWebPage(AboutLinks.MAP_COPYRIGHT) })
                 OpenSourceCard(
@@ -102,5 +107,15 @@ fun AboutScreen(
         }
     }
     if (showLicenses) LicensesScreen(onBack = { showLicenses = false })
+    if (askToReset) {
+        ResetProgressDialog(
+            walking = walking,
+            onCancel = { askToReset = false },
+            onReset = {
+                askToReset = false
+                onResetProgress()
+            },
+        )
+    }
     }
 }
