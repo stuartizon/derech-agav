@@ -1056,7 +1056,18 @@ class AppScreensTest {
         composeRule.onNodeWithTag("full player").assertIsDisplayed()
         composeRule.onNodeWithText("STARTING YOUR WALK").assertIsDisplayed()
         composeRule.onAllNodesWithText("0 min, 0 streets").assertCountEquals(0)
-        composeRule.onNodeWithText("Finding where you are. If you're outside, it only takes a moment.").assertIsDisplayed()
+    }
+
+    @Test
+    fun `a walk that hasn't found you yet says it can't find you, with no street list`() {
+        startWalk()
+
+        composeRule.onNodeWithText("Can't find you yet").assertIsDisplayed()
+        composeRule.onNodeWithText(
+            "We can't pin down where you are yet. If you're indoors, step outside where your phone can see " +
+                "the sky. Your first story starts as soon as we know your street.",
+        ).assertIsDisplayed()
+        composeRule.onAllNodesWithText("Which street are you on?").assertCountEquals(0)
     }
 
     @Test

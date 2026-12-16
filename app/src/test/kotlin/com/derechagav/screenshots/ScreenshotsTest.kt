@@ -317,7 +317,7 @@ class ScreenshotsTest {
     }
 
     @Test
-    fun `full player finding your street`() {
+    fun `full player can't find you yet`() {
         composeRule.setContent {
             DerechAgavTheme {
                 FullPlayer(
@@ -328,7 +328,7 @@ class ScreenshotsTest {
                 )
             }
         }
-        capture("full-player-walk-finding")
+        capture("full-player-walk-cant-find-you")
     }
 
     @Test
