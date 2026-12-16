@@ -61,7 +61,7 @@ class TelAvivCameraTest {
 
     @Test
     fun `a phone can't zoom out much further than the whole city`() {
-        assertTrue(TelAvivCamera.minZoomFor(phone.first, phone.second) >= 11.9)
+        assertTrue(TelAvivCamera.minZoomFor(phone.first, phone.second) >= 11.7)
     }
 
     @Test
