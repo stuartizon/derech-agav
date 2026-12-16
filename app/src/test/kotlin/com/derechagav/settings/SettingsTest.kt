@@ -4,6 +4,7 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.cancelAndJoin
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
 import org.junit.After
 import org.junit.Assert.assertFalse
@@ -44,5 +45,17 @@ class SettingsTest {
         runBlocking { open().setUseMobileData(true) }
 
         assertTrue(runBlocking { reopen().useMobileData() })
+    }
+
+    @Test
+    fun `the stories haven't started downloading on a new phone`() {
+        assertFalse(runBlocking { open().downloadStarted.first() })
+    }
+
+    @Test
+    fun `remembers the stories started downloading after closing`() {
+        runBlocking { open().setDownloadStarted() }
+
+        assertTrue(runBlocking { reopen().downloadStarted.first() })
     }
 }

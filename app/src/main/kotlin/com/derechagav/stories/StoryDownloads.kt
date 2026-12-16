@@ -46,6 +46,9 @@ import java.util.concurrent.TimeUnit
 interface StoryDownloads {
     val status: StateFlow<StoryDownloadStatus>
 
+    /** Whether the download has ever been started, as Get started does, or null until that's known. */
+    val started: StateFlow<Boolean?>
+
     /** Starts downloading the recordings and pictures the phone doesn't have yet, unless it already is. */
     fun start()
 
@@ -111,12 +114,15 @@ class WorkStoryDownloads(
         val daily = PeriodicWorkRequestBuilder<StoryCheckWorker>(1, TimeUnit.DAYS).build()
         work.enqueueUniquePeriodicWork(CHECK_NAME, ExistingPeriodicWorkPolicy.KEEP, daily)
         scope.launch {
+            settings.setDownloadStarted()
             // Once the stories are on the phone, it looks for newer ones on any connection, since
             // the manifest is tiny, and only their recordings wait for Wi-Fi.
             val anyConnection = settings.useMobileData() || download.isComplete
             enqueue(if (anyConnection) NetworkType.CONNECTED else NetworkType.UNMETERED, ExistingWorkPolicy.KEEP)
         }
     }
+
+    override val started: StateFlow<Boolean?> = settings.downloadStarted.stateIn(scope, SharingStarted.Eagerly, null)
 
     override val usesMobileData: StateFlow<Boolean> = settings.mobileData.stateIn(scope, SharingStarted.Eagerly, false)
 
