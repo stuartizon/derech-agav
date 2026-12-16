@@ -13,7 +13,8 @@ import com.derechagav.ui.theme.SandTonal
  * where they change. What
  * stays on the phone sits under it: not a setting, but it belongs beside the permissions and
  * matters more than the credits below. Reset progress comes last, out of the way as Android's
- * settings keep what can't be undone, going to [onResetProgress].
+ * settings keep what can't be undone, going to [onResetProgress]. Like every row you can tap, it
+ * has an icon at its end, a restart arrow for what it does.
  */
 @Composable
 fun SettingsCard(
@@ -38,7 +39,7 @@ fun SettingsCard(
             title = stringResource(R.string.about_reset_progress),
             body = stringResource(R.string.about_reset_progress_body),
             onClick = onResetProgress,
-            icon = null,
+            icon = R.drawable.ic_restart,
         )
     }
 }
