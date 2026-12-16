@@ -61,7 +61,7 @@ Icons are [Material Symbols](https://fonts.google.com/icons) Rounded, filled, co
 
 ## Screens and journey
 
-Numbered as on the design canvas.
+Numbered as on the design canvas. Every screen is portrait only, since you hold the phone upright in one hand as you walk, and turning the phone sideways doesn't offer to rotate the app. Android 16 and later ignore this on tablets and foldables, which do rotate.
 
 1. **Onboarding:** a welcome screen. The "Derech Agav" name, with "דרך אגב" under it, sits at the top, over the sky of a flat illustration of the Tel Aviv seafront seen from Jaffa: towers and Bauhaus blocks along the curving shore, and a busy beach. The illustration sits right above the pitch and the feature lines, with a single "Get started" button and "No account needed" underneath. Its sand fades into the screen's sand, and on taller phones its sky simply carries on upwards, so there's never a gap between picture and text. The illustration was generated with Gemini from photos of the seafront, then recoloured to the palette. There's no login ([0010](adr/0010-no-accounts-progress-on-the-phone.md)).
 2. **Map:** the home screen, with no bottom navigation bar. At the top right are a **My location** button, which moves the map back to where you are, and a **My Tel Aviv** button, both white Material floating action buttons. My location shows only once location is allowed. My Tel Aviv shows either way, under the location banner until location is allowed. There's no search in v1.
