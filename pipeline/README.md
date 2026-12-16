@@ -57,7 +57,7 @@ flowchart TD
     shapes("app/street-shapes/&lt;sha256&gt;.geojson")
     audio("app/audio/&lt;sha256&gt;.mp3")
     stories("app/stories/&lt;sha256&gt;.json")
-    manifest("app/v1/manifest.json")
+    manifest("app/v2/manifest.json")
 
     r2osm --> buildMap & buildShapes
     streetIndex --> buildMap & buildShapes
@@ -356,8 +356,10 @@ Most streets with no entry are numbered streets, bridges, parks and squares. Mos
 - `id`: the guide entry's Hebrew heading, which identifies the story. It isn't shown: the app uses it to play each story once per walk, to list the walk's stories and as the lock screen's media ID. It's the Hebrew heading rather than the English name because the English names aren't unique (two stories are both "Righteous Among the Nations") and change when names are respelled (Judah Leib became Yehuda Leib), while the headings come straight from the guide, are all different and rarely change. The street index's `guide_entry` points to it too. It isn't a street ID: one story can belong to several streets, like Nordau Boulevard and Nordau Alley.
 - `name`: the English name of who or what it's about, from the translation.
 - `text`: the English text, starting with its opening in place of the words it replaces (see [Translating it](#translating-it)).
-- `recording`: the recording's `url` on R2, `sha256` and length in `seconds`, from `processed/recordings.json`. The `url` is made from `R2_PUBLIC_URL` and the SHA-256 as the file is built, so moving the files to another address only needs that variable changed and the stories published.
-- `picture`, if it has one: the picture's `url` on R2, made the same way, `sha256` and `credit` (`author`, `licence`, `licence_url` and `source`), from `processed/pictures.json`. A story without one has no `picture`.
+- `recording`: the recording's `sha256` and length in `seconds`, from `processed/recordings.json`.
+- `picture`, if it has one: the picture's `sha256` and `credit` (`author`, `licence`, `licence_url` and `source`), from `processed/pictures.json`. A story without one has no `picture`.
+
+The file gives no addresses. The app finds each recording at `app/audio/<sha256>.mp3` and each picture at `app/pictures/<sha256>.webp`, under the base address the manifest gives.
 - `streets`: the permanent IDs of the streets whose row in the street index names this entry.
 
 Only stories with a recording and at least one street go in. The app finds the story for the street you're on by its ID, so the street shapes don't say which story a street has. The code is in `src/derech_agav_pipeline/stories/`.
@@ -369,15 +371,18 @@ It isn't committed: CI builds it when it publishes the stories (see below), and 
 On a merge to `main` that changes the stories, the Pipeline workflow's **publish-stories** job builds the stories file and publishes it to R2, for apps to download without a new release ([ADR 0034](../docs/adr/0034-point-the-app-to-the-current-stories-with-a-manifest.md)):
 
 1. `build-manifest` checks that every recording the stories file lists is on R2 under `app/audio/`, where Record stories uploads them, and fails if one isn't. Then it writes the manifest.
-2. CI uploads the stories file under its SHA-256, `app/stories/<sha256>.json`, which never changes, then the manifest, `app/v1/manifest.json`, last.
+2. CI uploads the stories file under its SHA-256, `app/stories/<sha256>.json`, which never changes, then the manifest, `app/v2/manifest.json`, last.
 
-The manifest is the only file on R2 that changes. It's small, cached for five minutes, and says which stories file is current:
+The manifest is the only file on R2 that changes. It's small, cached for five minutes, and says where the files are and which stories file is current:
 
 ```json
 {
-  "format": 1,
-  "stories": {"url": ".../app/stories/<sha256>.json", "sha256": "<sha256>"}
+  "format": 2,
+  "base_url": "https://files.derechagav.com",
+  "stories": {"sha256": "<sha256>"}
 }
 ```
 
-`format` and the `v1` in its address are the manifest's format version, not the stories' version: fixing a story keeps them at 1. They only go up for a change an installed app can't read, such as renaming a field it uses; then CI writes both `v1` and `v2` while older apps are still installed. A new field an older app can ignore doesn't count. Running the job by hand from the Actions tab, on `main`, publishes the stories whether or not they changed.
+`base_url` is `R2_PUBLIC_URL`, the address every file the app downloads is under, each at a path made from its SHA-256: the stories file at `app/stories/<sha256>.json`, and the recordings and pictures as above. Moving the files to another address only needs that variable changed and the stories published.
+
+`format` and the `v2` in its address are the manifest's format version, not the stories' version: fixing a story keeps them at 2. They only go up for a change an installed app can't read, such as renaming a field it uses; then CI writes both the old and new manifest while older apps are still installed. (Going from 1 to 2, when the addresses left the stories file, only debug builds were out, so `app/v1/manifest.json` was left as it was: older builds keep the stories they have and get no more updates.) A new field an older app can ignore doesn't count. Running the job by hand from the Actions tab, on `main`, publishes the stories whether or not they changed.
