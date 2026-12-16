@@ -2,7 +2,6 @@
 
 import argparse
 import json
-import os
 from pathlib import Path
 
 from ..street_guide.spoken import load_pointed_names
@@ -35,7 +34,6 @@ def record_main() -> None:
         help="how many more times to take a story whose take has problems (default 4)",
     )
     args = parser.parse_args()
-    public_url = os.environ["R2_PUBLIC_URL"]
     recorded = record_stories(
         args.en,
         args.pointed,
@@ -43,7 +41,6 @@ def record_main() -> None:
         args.out,
         GeminiBatch(),
         args.names,
-        public_url,
         args.again,
         batch_size=args.batch_size,
         check=both(pace, GeminiListener()),

@@ -117,7 +117,6 @@ def find_pictures(
     out: Path,
     wikimedia: Wikimedia,
     pick_all: PickAll,
-    public_url: str,
     names: list[str] | None = None,
     again: bool = False,
     choices: dict[str, dict] | None = None,
@@ -172,13 +171,13 @@ def find_pictures(
         done[key] = {
             "input_hash": input_hash(story),
             "wikidata": wikidata,
-            "picture": _picture(entry, wikimedia, out, public_url) if entry else None,
+            "picture": _picture(entry, wikimedia, out) if entry else None,
             "picture_size": SIZE,
         }
         if n % 50 == 0:
             _write(pictures_path, done, stories)
-    _crop_again(done, wikimedia, out, public_url)
-    _choose(done, choices, stories, wikimedia, out, public_url)
+    _crop_again(done, wikimedia, out)
+    _choose(done, choices, stories, wikimedia, out)
     _write(pictures_path, done, stories)
     return done
 
@@ -189,7 +188,6 @@ def _choose(
     stories: list[dict],
     wikimedia: Wikimedia,
     out: Path,
-    public_url: str,
 ) -> None:
     """Gives each story with a chosen picture that picture, unless it already has it."""
 
@@ -224,11 +222,9 @@ def _choose(
         person = entity is None or _PERSON in _values(entity, "P31")
         try:
             if "image" in choice:
-                picture = _saved_picture(choice, out, public_url)
+                picture = _saved_picture(choice, out)
             elif file:
-                picture = _picture(
-                    {"image": file, "person": person}, wikimedia, out, public_url, part
-                )
+                picture = _picture({"image": file, "person": person}, wikimedia, out, part)
             else:
                 picture = None
         except WikimediaError as error:
@@ -253,7 +249,7 @@ def _chosen(choice: dict) -> str | None:
     return choice["image"] if "image" in choice else choice["file"]
 
 
-def _saved_picture(choice: dict, out: Path, public_url: str) -> dict:
+def _saved_picture(choice: dict, out: Path) -> dict:
     """A picture saved in the repo, cropped to the part chosen, with the credit written for it.
 
     For pictures that aren't on Commons, such as a public domain manuscript a library shares
@@ -266,13 +262,12 @@ def _saved_picture(choice: dict, out: Path, public_url: str) -> dict:
     sha256 = hashlib.sha256(webp).hexdigest()
     (out / f"{sha256}.webp").write_bytes(webp)
     return {
-        "url": f"{public_url}/app/pictures/{sha256}.webp",
         "sha256": sha256,
         "credit": choice["credit"],
     }
 
 
-def _crop_again(done: dict[str, dict], wikimedia: Wikimedia, out: Path, public_url: str) -> None:
+def _crop_again(done: dict[str, dict], wikimedia: Wikimedia, out: Path) -> None:
     """Crops the pictures cropped at another size again, from the entries Claude picked."""
     older = {
         key: found
@@ -286,15 +281,11 @@ def _crop_again(done: dict[str, dict], wikimedia: Wikimedia, out: Path, public_u
     for found in older.values():
         entity = entities.get(found["wikidata"])
         if entity:
-            found["picture"] = _picture(
-                _candidate(found["wikidata"], entity), wikimedia, out, public_url
-            )
+            found["picture"] = _picture(_candidate(found["wikidata"], entity), wikimedia, out)
             found["picture_size"] = SIZE
 
 
-def _picture(
-    entry: dict, wikimedia: Wikimedia, out: Path, public_url: str, part: list | None = None
-) -> dict | None:
+def _picture(entry: dict, wikimedia: Wikimedia, out: Path, part: list | None = None) -> dict | None:
     if not entry["image"]:
         return None
     file = wikimedia.picture(entry["image"])
@@ -306,7 +297,6 @@ def _picture(
     sha256 = hashlib.sha256(webp).hexdigest()
     (out / f"{sha256}.webp").write_bytes(webp)
     return {
-        "url": f"{public_url}/app/pictures/{sha256}.webp",
         "sha256": sha256,
         "credit": {
             "author": file["author"],

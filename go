@@ -44,7 +44,7 @@ usage() {
     echo "  record-stories [--again] NAME..."
     echo "                       Record the named stories, by English or Hebrew name, with Gemini into pipeline/out/recordings/,"
     echo "                       and list them in pipeline/processed/recordings.json; with --again, record them"
-    echo "                       again for a new take (needs GEMINI_API_KEY and R2_PUBLIC_URL; costs money, and"
+    echo "                       again for a new take (needs GEMINI_API_KEY; costs money, and"
     echo "                       skips stories already recorded from the same text)"
     echo "  review-recordings BEFORE"
     echo "                       Build pipeline/out/review.html, a page for listening to the recorded stories, newest"
@@ -54,14 +54,14 @@ usage() {
     echo "  find-pictures [--again] [NAME...]"
     echo "                       Find a picture for every story, or the named ones, into pipeline/out/pictures/, and list"
     echo "                       them with their credits in pipeline/processed/pictures.json; Claude picks each story's"
-    echo "                       Wikidata entry; with --again, look the named stories up again (needs ANTHROPIC_API_KEY"
-    echo "                       and R2_PUBLIC_URL; costs money, and skips stories already looked up); a story in"
+    echo "                       Wikidata entry; with --again, look the named stories up again (needs ANTHROPIC_API_KEY;"
+    echo "                       costs money, and skips stories already looked up); a story in"
     echo "                       pipeline/processed/picture-choices.json gets the Commons file chosen there instead"
     echo "  review-pictures      Build pipeline/out/pictures.html, a page for checking the pictures and their credits"
     echo
     echo "Stories, in Docker:"
     echo "  build-stories        Build pipeline/out/stories.json, the stories file the app downloads, from the guide in"
-    echo "                       English, the recordings, the pictures and the street index (CI runs it when publishing the stories)"
+    echo "                       English, the recordings, the pictures and the street index (needs R2_PUBLIC_URL; CI runs it when publishing the stories)"
     echo "  build-manifest ON_R2 Write pipeline/out/manifest.json, which points the app to the stories file on R2, after"
     echo "                       checking every recording it lists is in ON_R2, a list of the recording files on R2,"
     echo "                       relative to pipeline/ (needs R2_PUBLIC_URL; CI runs it when publishing the stories)"
@@ -182,7 +182,7 @@ case "$command" in
         ;;
     build-stories)
         pipeline uv run --locked build-stories processed/street-guide.en.json processed/recordings.json \
-            processed/pictures.json processed/street-index.json out/stories.json
+            processed/pictures.json processed/street-index.json "$R2_PUBLIC_URL" out/stories.json
         ;;
     build-manifest)
         pipeline uv run --locked build-manifest out/stories.json "$R2_PUBLIC_URL" "$1" out/manifest.json
