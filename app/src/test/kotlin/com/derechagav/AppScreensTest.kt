@@ -1316,6 +1316,7 @@ class AppScreensTest {
 
     @Test
     fun `opening the app with the stories downloaded checks for newer ones`() {
+        downloads.started.value = true
         composeRule.setContent { AppScreens(map = standInMap, walk = { walk }, downloads = { downloads }) }
         composeRule.waitForIdle()
 
@@ -1323,12 +1324,33 @@ class AppScreensTest {
     }
 
     @Test
-    fun `opening the app before the stories have downloaded leaves starting to Get started`() {
+    fun `opening the app before Get started leaves starting the download to it`() {
         downloads.status.value = StoryDownloadStatus.Offline
         composeRule.setContent { AppScreens(map = standInMap, walk = { walk }, downloads = { downloads }) }
         composeRule.waitForIdle()
 
         assertEquals(0, downloads.starts)
+    }
+
+    @Test
+    fun `opening the app after Get started carries on a download that stopped part way`() {
+        downloads.started.value = true
+        downloads.status.value = StoryDownloadStatus.Downloading(40)
+        composeRule.setContent { AppScreens(map = standInMap, walk = { walk }, downloads = { downloads }) }
+        composeRule.waitForIdle()
+
+        assertEquals(1, downloads.starts)
+    }
+
+    @Test
+    fun `tapping Get started starts the download only once`() {
+        downloads.status.value = StoryDownloadStatus.Offline
+        composeRule.setContent { AppScreens(map = standInMap, walk = { walk }, downloads = { downloads }) }
+        composeRule.onNodeWithText("Get started").performClick()
+        downloads.started.value = true
+        composeRule.waitForIdle()
+
+        assertEquals(1, downloads.starts)
     }
 
     @Test
