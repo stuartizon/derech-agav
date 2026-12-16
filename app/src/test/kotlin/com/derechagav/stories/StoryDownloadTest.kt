@@ -33,42 +33,42 @@ class StoryDownloadTest {
     private val lassalle = "Lassalle's recording".toByteArray()
     private val herzl = "Herzl's recording".toByteArray()
 
-    private val manifestUrl = "https://example.com/app/v1/manifest.json"
+    private val manifestUrl = "https://example.com/app/v2/manifest.json"
 
-    /** A stories file with a story for each of these recordings, by URL. */
-    private fun storiesFile(recordings: Map<String, ByteArray>): ByteArray {
+    /** Where the manifest says the files are, each under its hash. */
+    private val baseUrl = "https://files.example.com"
+
+    private fun audio(bytes: ByteArray) = "$baseUrl/app/audio/${sha256(bytes)}.mp3"
+
+    private fun picture(bytes: ByteArray) = "$baseUrl/app/pictures/${sha256(bytes)}.webp"
+
+    /** A stories file with a story for each of these recordings. */
+    private fun storiesFile(vararg recordings: ByteArray): ByteArray {
         val stories = JSONArray()
-        recordings.entries.forEachIndexed { i, (url, bytes) ->
+        recordings.forEachIndexed { i, bytes ->
             stories.put(
                 JSONObject().put("id", "$i").put("name", "Story $i").put("text", "T.")
                     .put("streets", JSONArray().put(i))
-                    .put("recording", JSONObject().put("url", url).put("sha256", sha256(bytes)).put("seconds", 10.0)),
+                    .put("recording", JSONObject().put("sha256", sha256(bytes)).put("seconds", 10.0)),
             )
         }
-        return JSONObject().put("format", 1).put("stories", stories).toString().toByteArray()
+        return JSONObject().put("format", 2).put("stories", stories).toString().toByteArray()
     }
 
-    private val stories = storiesFile(
-        linkedMapOf(
-            "https://example.com/dizengoff.mp3" to dizengoff,
-            "https://example.com/lassalle.mp3" to lassalle,
-            "https://example.com/herzl.mp3" to herzl,
-        ),
-    )
+    private val stories = storiesFile(dizengoff, lassalle, herzl)
 
     /** What the stand-in server holds, by URL. */
     private val server = mutableMapOf(
-        "https://example.com/dizengoff.mp3" to dizengoff,
-        "https://example.com/lassalle.mp3" to lassalle,
-        "https://example.com/herzl.mp3" to herzl,
+        audio(dizengoff) to dizengoff,
+        audio(lassalle) to lassalle,
+        audio(herzl) to herzl,
     )
 
     /** Puts these [stories] on the stand-in server, hash-named, and points the manifest to them. */
     private fun publish(stories: ByteArray) {
-        val url = "https://example.com/app/stories/${sha256(stories)}.json"
-        server[url] = stories
-        server[manifestUrl] = JSONObject().put("format", 1)
-            .put("stories", JSONObject().put("url", url).put("sha256", sha256(stories)))
+        server["$baseUrl/app/stories/${sha256(stories)}.json"] = stories
+        server[manifestUrl] = JSONObject().put("format", 2).put("base_url", baseUrl)
+            .put("stories", JSONObject().put("sha256", sha256(stories)))
             .toString().toByteArray()
     }
 
@@ -113,7 +113,7 @@ class StoryDownloadTest {
         val json = JSONObject(String(stories))
         json.getJSONArray("stories").getJSONObject(0).put(
             "picture",
-            JSONObject().put("url", "https://example.com/dizengoff.webp").put("sha256", sha256(dizengoffPicture))
+            JSONObject().put("sha256", sha256(dizengoffPicture))
                 .put("credit", JSONObject().put("author", "A").put("licence", "Public domain").put("source", "https://example.com")),
         )
         json.toString().toByteArray()
@@ -124,7 +124,7 @@ class StoryDownloadTest {
     @Test
     fun `downloads each story's picture with its recording, named by its hash`() {
         publish(pictured)
-        server["https://example.com/dizengoff.webp"] = dizengoffPicture
+        server[picture(dizengoffPicture)] = dizengoffPicture
 
         download.download(manifestUrl)
 
@@ -143,7 +143,7 @@ class StoryDownloadTest {
     @Test
     fun `counts pictures in how far it has got`() {
         publish(pictured)
-        server["https://example.com/dizengoff.webp"] = dizengoffPicture
+        server[picture(dizengoffPicture)] = dizengoffPicture
         val progress = mutableListOf<Pair<Int, Int>>()
 
         download.download(manifestUrl) { done, total -> progress += done to total }
@@ -154,10 +154,10 @@ class StoryDownloadTest {
     @Test
     fun `switching deletes the pictures the newer stories don't show`() {
         publish(pictured)
-        server["https://example.com/dizengoff.webp"] = dizengoffPicture
+        server[picture(dizengoffPicture)] = dizengoffPicture
         download.download(manifestUrl)
         publish(newer)
-        server["https://example.com/dizengoff-again.mp3"] = newTake
+        server[audio(newTake)] = newTake
         download.download(manifestUrl)
 
         download.switchToNewer()
@@ -185,7 +185,7 @@ class StoryDownloadTest {
 
     @Test
     fun `keeps the stories file aside until every recording it lists has downloaded`() {
-        server.remove("https://example.com/herzl.mp3")
+        server.remove(audio(herzl))
 
         downloadExpectingFailure()
 
@@ -200,7 +200,7 @@ class StoryDownloadTest {
         download.download(manifestUrl)
 
         assertEquals(
-            listOf(manifestUrl, "https://example.com/app/stories/${sha256(stories)}.json", "https://example.com/dizengoff.mp3", "https://example.com/herzl.mp3"),
+            listOf(manifestUrl, "$baseUrl/app/stories/${sha256(stories)}.json", audio(dizengoff), audio(herzl)),
             fetched,
         )
     }
@@ -217,7 +217,7 @@ class StoryDownloadTest {
 
     @Test
     fun `stops when the connection drops, keeping what it has, and carries on from there next time`() {
-        server.remove("https://example.com/lassalle.mp3")
+        server.remove(audio(lassalle))
 
         downloadExpectingFailure()
 
@@ -225,18 +225,18 @@ class StoryDownloadTest {
         assertTrue(download.fileFor(sha256(dizengoff)).exists())
         assertTrue(dir.list()!!.none { it.endsWith(".part") })
 
-        server["https://example.com/lassalle.mp3"] = lassalle
+        server[audio(lassalle)] = lassalle
         fetched.clear()
         download.download(manifestUrl)
 
         assertTrue(download.isComplete)
-        assertEquals(listOf(manifestUrl, "https://example.com/lassalle.mp3", "https://example.com/herzl.mp3"), fetched)
+        assertEquals(listOf(manifestUrl, audio(lassalle), audio(herzl)), fetched)
     }
 
     @Test
     fun `knows how far it got between tries, from the files it has`() {
         assertEquals(0, download.percentDone())
-        server.remove("https://example.com/lassalle.mp3")
+        server.remove(audio(lassalle))
 
         downloadExpectingFailure()
 
@@ -254,14 +254,14 @@ class StoryDownloadTest {
 
         stoppingDownload.download(manifestUrl, isStopped = { stopped })
 
-        assertEquals("https://example.com/dizengoff.mp3", fetched.last())
+        assertEquals(audio(dizengoff), fetched.last())
         assertFalse(stoppingDownload.isComplete)
         assertTrue(dir.list()!!.none { it.endsWith(".part") })
     }
 
     @Test
     fun `doesn't keep a recording whose hash is wrong`() {
-        server["https://example.com/lassalle.mp3"] = "Something else".toByteArray()
+        server[audio(lassalle)] = "Something else".toByteArray()
 
         downloadExpectingFailure()
 
@@ -271,7 +271,7 @@ class StoryDownloadTest {
 
     @Test
     fun `doesn't keep a stories file whose hash is wrong`() {
-        server["https://example.com/app/stories/${sha256(stories)}.json"] = "{}".toByteArray()
+        server["$baseUrl/app/stories/${sha256(stories)}.json"] = "{}".toByteArray()
 
         downloadExpectingFailure()
 
@@ -292,24 +292,19 @@ class StoryDownloadTest {
     /** Newer stories, telling Dizengoff's story with a new take, published but not yet downloaded. */
     private val newTake = "A new take".toByteArray()
     private val newer by lazy {
-        storiesFile(
-            linkedMapOf(
-                "https://example.com/dizengoff-again.mp3" to newTake,
-                "https://example.com/lassalle.mp3" to lassalle,
-            ),
-        )
+        storiesFile(newTake, lassalle)
     }
 
     @Test
     fun `where it may not download recordings, finds newer stories, and says how many recordings wait`() {
         download.download(manifestUrl)
         publish(newer)
-        server["https://example.com/dizengoff-again.mp3"] = newTake
+        server[audio(newTake)] = newTake
 
         download.download(manifestUrl, mayDownloadRecordings = { false })
 
         assertEquals(1, download.waitingRecordings())
-        assertFalse("https://example.com/dizengoff-again.mp3" in fetched)
+        assertFalse(audio(newTake) in fetched)
 
         download.download(manifestUrl)
 
@@ -338,7 +333,7 @@ class StoryDownloadTest {
     fun `once newer stories have downloaded, keeps them aside until it switches to them`() {
         download.download(manifestUrl)
         publish(newer)
-        server["https://example.com/dizengoff-again.mp3"] = newTake
+        server[audio(newTake)] = newTake
 
         download.download(manifestUrl)
 
@@ -353,7 +348,7 @@ class StoryDownloadTest {
     fun `switching deletes the recordings the newer stories don't tell`() {
         download.download(manifestUrl)
         publish(newer)
-        server["https://example.com/dizengoff-again.mp3"] = newTake
+        server[audio(newTake)] = newTake
         download.download(manifestUrl)
 
         download.switchToNewer()
@@ -378,7 +373,7 @@ class StoryDownloadTest {
     fun `fetches only the manifest when the stories it points to are waiting to be switched to`() {
         download.download(manifestUrl)
         publish(newer)
-        server["https://example.com/dizengoff-again.mp3"] = newTake
+        server[audio(newTake)] = newTake
         download.download(manifestUrl)
         fetched.clear()
 
@@ -388,23 +383,23 @@ class StoryDownloadTest {
     }
 
     @Test
-    fun `reads the recordings and pictures from the stories file`() {
+    fun `reads the recordings and pictures from the stories file, as paths under the manifest's base address`() {
         val json = """
-            {"format": 1, "stories": [
+            {"format": 2, "stories": [
               {"id": "דיזנגוף, מאיר", "name": "Meir Dizengoff", "text": "T.", "streets": [404],
-               "recording": {"url": "https://example.com/dizengoff.mp3", "sha256": "abc", "seconds": 47.5},
-               "picture": {"url": "https://example.com/dizengoff.webp", "sha256": "fed",
+               "recording": {"sha256": "abc", "seconds": 47.5},
+               "picture": {"sha256": "fed",
                            "credit": {"author": "A", "licence": "Public domain", "source": "https://example.com"}}},
               {"id": "לסל, פרדיננד", "name": "Ferdinand Lassalle", "text": "T.", "streets": [538],
-               "recording": {"url": "https://example.com/lassalle.mp3", "sha256": "def", "seconds": 30.0}}
+               "recording": {"sha256": "def", "seconds": 30.0}}
             ]}
         """.trimIndent()
 
         assertEquals(
             listOf(
-                StoryFile("abc.mp3", "abc", "https://example.com/dizengoff.mp3"),
-                StoryFile("fed.webp", "fed", "https://example.com/dizengoff.webp"),
-                StoryFile("def.mp3", "def", "https://example.com/lassalle.mp3"),
+                StoryFile("abc.mp3", "abc", "app/audio/abc.mp3"),
+                StoryFile("fed.webp", "fed", "app/pictures/fed.webp"),
+                StoryFile("def.mp3", "def", "app/audio/def.mp3"),
             ),
             StoryFile.listFromJson(json),
         )
