@@ -16,6 +16,9 @@ class TelAvivCameraTest {
     private val landscapePhone = 891f to 411f
     private val tablet = 800f to 1280f
 
+    /** The southern tip of Tel Aviv-Yafo's municipal boundary, from the pipeline. */
+    private val TEL_AVIV_SOUTH = 32.0293
+
     @Test
     fun `the map never shows past the edges of the map file`() {
         for ((width, height) in listOf(phone, landscapePhone, tablet)) {
@@ -46,8 +49,19 @@ class TelAvivCameraTest {
     }
 
     @Test
+    fun `moved to the bottom, the south of the city clears the buttons at the bottom of the map`() {
+        val (width, height) = phone
+        val zoom = TelAvivCamera.minZoomFor(width, height)
+        val area = TelAvivCamera.targetAreaFor(width, height, zoom)
+        val seen = visibleArea(area.south, area.west, zoom, width, height)
+
+        val belowCity = (mercatorY(seen.south) - mercatorY(TEL_AVIV_SOUTH)) * 512 * 2.0.pow(zoom)
+        assertTrue("only $belowCity dp of map below the city", belowCity >= 110)
+    }
+
+    @Test
     fun `a phone can't zoom out much further than the whole city`() {
-        assertTrue(TelAvivCamera.minZoomFor(phone.first, phone.second) >= 11.9)
+        assertTrue(TelAvivCamera.minZoomFor(phone.first, phone.second) >= 11.7)
     }
 
     @Test
@@ -64,11 +78,14 @@ class TelAvivCameraTest {
             area.south >= file.south - slack && area.north <= file.north + slack
     }
 
-    // Web Mercator as MapLibre draws it: the world is 512 dp wide at zoom 0.
+    // Web Mercator as MapLibre draws it, with y running from 0 at the top of the world to 1.
+    private fun mercatorY(lat: Double) = (1 - ln(tan(PI / 4 + Math.toRadians(lat) / 2)) / PI) / 2
+
+    // The world is 512 dp wide at zoom 0.
     private fun visibleArea(lat: Double, lon: Double, zoom: Double, width: Float, height: Float): MapArea {
         val world = 512 * 2.0.pow(zoom)
         val x = (lon + 180) / 360 * world
-        val y = (1 - ln(tan(PI / 4 + Math.toRadians(lat) / 2)) / PI) / 2 * world
+        val y = mercatorY(lat) * world
         fun lonAt(x: Double) = x / world * 360 - 180
         fun latAt(y: Double) = Math.toDegrees(2 * atan(exp(PI * (1 - 2 * y / world))) - PI / 2)
         return MapArea(
