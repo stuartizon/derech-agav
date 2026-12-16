@@ -2,10 +2,11 @@
 
 Each story is a street guide entry, with its `id` (the entry's Hebrew heading, which is unique
 and rarely changes), the English name of who or what it's about (`name`), its English text
-starting with its opening (`text`), its recording (`recording`: `url`, `sha256` and
-`seconds`), its picture if it has one (`picture`: `url`, `sha256` and its `credit`), and the
-permanent IDs of the streets that tell it (`streets`). The app finds the
-story for the street you're on by the street's ID.
+starting with its opening (`text`), its recording (`recording`: `sha256` and `seconds`), its
+picture if it has one (`picture`: `sha256` and its `credit`), and the permanent IDs of the
+streets that tell it (`streets`). The app finds the story for the street you're on by the
+street's ID. Recordings and pictures are on R2 under their SHA-256, so the file gives no
+addresses: the app makes them from the base address in the manifest.
 
 Only stories the app can play go in: those with a recording and at least one street. `format`
 says which shape the file has, so an app never reads a shape it doesn't understand.
@@ -14,23 +15,14 @@ says which shape the file has, so an app never reads a shape it doesn't understa
 import json
 from pathlib import Path
 
-FORMAT = 1
+FORMAT = 2
 
 
-def build_stories(
-    guide: dict, recordings: dict, pictures: dict, rows: list[dict], public_url: str
-) -> dict:
-    """The stories, from the translated guide, its recordings, pictures and the street index.
-
-    Recordings and pictures are on R2 under their SHA-256, so their addresses are made here, from
-    the bucket's `public_url`, and nothing else has to change when it does.
-    """
+def build_stories(guide: dict, recordings: dict, pictures: dict, rows: list[dict]) -> dict:
+    """The stories, from the translated guide, its recordings, pictures and the street index."""
     recorded = recordings["recordings"]
     pictured = {
-        key: {"url": f"{public_url}/app/pictures/{found['picture']['sha256']}.webp"}
-        | found["picture"]
-        for key, found in pictures["pictures"].items()
-        if found["picture"]
+        key: found["picture"] for key, found in pictures["pictures"].items() if found["picture"]
     }
     streets: dict[str, set[int]] = {}
     for row in rows:
@@ -42,7 +34,6 @@ def build_stories(
             "name": entry["name"],
             "text": _opened_text(entry),
             "recording": {
-                "url": f"{public_url}/app/audio/{recorded[entry['he_name']]['sha256']}.mp3",
                 "sha256": recorded[entry["he_name"]]["sha256"],
                 "seconds": recorded[entry["he_name"]]["seconds"],
             },
@@ -60,7 +51,6 @@ def write_stories(
     recordings_path: Path,
     pictures_path: Path,
     index_path: Path,
-    public_url: str,
     out: Path,
 ) -> dict:
     """Build the stories from these files and write them to `out`. Returns the stories."""
@@ -69,7 +59,6 @@ def write_stories(
         json.loads(recordings_path.read_text()),
         json.loads(pictures_path.read_text()),
         json.loads(index_path.read_text())["streets"],
-        public_url,
     )
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps(stories, ensure_ascii=False, separators=(",", ":")))

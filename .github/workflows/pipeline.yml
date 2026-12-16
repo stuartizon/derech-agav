@@ -177,7 +177,7 @@ jobs:
         run: |
           stories_pin=$(.github/scripts/upload-to-r2 pipeline/out/stories.json app/stories json)
           aws s3 cp --endpoint-url "$R2_ENDPOINT" --no-progress --content-type application/json \
-              --cache-control "public, max-age=300" pipeline/out/manifest.json s3://derech-agav/app/v1/manifest.json
+              --cache-control "public, max-age=300" pipeline/out/manifest.json s3://derech-agav/app/v2/manifest.json
           {
             echo "Published $(jq '.stories | length' pipeline/out/stories.json) stories:"
             echo
@@ -185,5 +185,5 @@ jobs:
             echo "$stories_pin"
             echo '```'
             echo
-            echo "The manifest, $R2_PUBLIC_URL/app/v1/manifest.json, now points to them."
+            echo "The manifest, $R2_PUBLIC_URL/app/v2/manifest.json, now points to them."
           } | tee -a "$GITHUB_STEP_SUMMARY"

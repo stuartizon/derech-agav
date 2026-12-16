@@ -74,10 +74,10 @@ fun rememberStoryDownloads(): StoryDownloads =
     (LocalContext.current.applicationContext as DerechAgavApplication).storyDownloads
 
 /**
- * The manifest that points to the current stories, on Cloudflare R2. Its v1 is the manifest's
+ * The manifest that points to the current stories, on Cloudflare R2. Its v2 is the manifest's
  * format version, which changes only when a change would break apps that already read it.
  */
-const val STORIES_MANIFEST = "https://files.derechagav.com/app/v1/manifest.json"
+const val STORIES_MANIFEST = "https://files.derechagav.com/app/v2/manifest.json"
 
 /** Where the stories' recordings and pictures are downloaded to, in the app's own files. */
 fun recordingsDir(context: Context) = File(context.filesDir, "recordings")
