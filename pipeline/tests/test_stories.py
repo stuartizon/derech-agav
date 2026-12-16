@@ -12,12 +12,14 @@ def english(he_name: str, name: str, text: str, **opening: str) -> dict:
 
 def recording(sha256: str, seconds: float) -> dict:
     return {
-        "url": f"https://example.com/app/audio/{sha256}.mp3",
         "sha256": sha256,
         "seconds": seconds,
         "recording_hash": "h",
         "recorded_at": "2026-12-14T10:00:00Z",
     }
+
+
+URL = "https://files.example"
 
 
 def row(street: str, id: int, guide_entry: str | None) -> dict:
@@ -49,7 +51,6 @@ PICTURES = {
             "input_hash": "p",
             "wikidata": "Q359705",
             "picture": {
-                "url": "https://example.com/app/pictures/p1.webp",
                 "sha256": "p1",
                 "credit": {
                     "author": "Avraham Soskin",
@@ -73,8 +74,8 @@ ROWS = [
 ]
 
 
-def test_gives_each_story_its_text_recording_and_street_ids() -> None:
-    stories = build_stories(GUIDE, RECORDINGS, PICTURES, ROWS)
+def test_gives_each_story_its_text_recording_picture_and_street_ids() -> None:
+    stories = build_stories(GUIDE, RECORDINGS, PICTURES, ROWS, URL)
 
     assert stories["format"] == 1
     bialik = next(s for s in stories["stories"] if s["id"] == "ביאליק, חיים נחמן")
@@ -84,17 +85,20 @@ def test_gives_each_story_its_text_recording_and_street_ids() -> None:
         "text": "Bialik Street is named for Hayim Nahman Bialik, poet and translator. "
         "Born in Ukraine.",
         "recording": {
-            "url": "https://example.com/app/audio/b1.mp3",
+            "url": "https://files.example/app/audio/b1.mp3",
             "sha256": "b1",
             "seconds": 40.5,
         },
-        "picture": PICTURES["pictures"]["ביאליק, חיים נחמן"]["picture"],
+        "picture": {
+            "url": "https://files.example/app/pictures/p1.webp",
+            **PICTURES["pictures"]["ביאליק, חיים נחמן"]["picture"],
+        },
         "streets": [300],
     }
 
 
 def test_lists_each_street_id_once_in_order() -> None:
-    stories = build_stories(GUIDE, RECORDINGS, PICTURES, ROWS)
+    stories = build_stories(GUIDE, RECORDINGS, PICTURES, ROWS, URL)
 
     shabazi = next(s for s in stories["stories"] if s["id"] == "שבזי, שלום")
     assert shabazi["streets"] == [900, 901]
@@ -104,7 +108,7 @@ def test_lists_each_street_id_once_in_order() -> None:
 
 
 def test_leaves_out_stories_with_no_recording_or_no_street() -> None:
-    stories = build_stories(GUIDE, RECORDINGS, PICTURES, ROWS)
+    stories = build_stories(GUIDE, RECORDINGS, PICTURES, ROWS, URL)
 
     # Sorted by entry, so the file only changes when the stories do.
     assert [s["id"] for s in stories["stories"]] == ["ביאליק, חיים נחמן", "שבזי, שלום"]
@@ -119,8 +123,8 @@ def test_writes_the_same_bytes_for_the_same_stories(tmp_path: Path) -> None:
     index.write_text(json.dumps({"streets": ROWS}))
     first, second = tmp_path / "1.json", tmp_path / "2.json"
 
-    write_stories(guide, recordings, pictures, index, first)
-    write_stories(guide, recordings, pictures, index, second)
+    write_stories(guide, recordings, pictures, index, URL, first)
+    write_stories(guide, recordings, pictures, index, URL, second)
 
     assert first.read_bytes() == second.read_bytes()
-    assert json.loads(first.read_text()) == build_stories(GUIDE, RECORDINGS, PICTURES, ROWS)
+    assert json.loads(first.read_text()) == build_stories(GUIDE, RECORDINGS, PICTURES, ROWS, URL)

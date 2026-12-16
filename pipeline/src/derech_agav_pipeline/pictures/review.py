@@ -21,7 +21,8 @@ def review_page(stories: list[dict], pictures: dict[str, dict]) -> str:
         if picture:
             found += 1
             credit = picture["credit"]
-            image = f'<img src="{_e(picture["url"])}" alt="" loading="lazy">'
+            src = f"../app/pictures/{_e(picture['sha256'])}.webp"
+            image = f'<img src="{src}" alt="" loading="lazy">'
             about = (
                 f"{_e(credit['author'])}, {_e(credit['licence'])}. "
                 f'<a href="{_e(credit["source"])}">On Commons</a>'

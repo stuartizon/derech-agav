@@ -165,7 +165,6 @@ def run(tmp_path: Path, guide: list[dict], picks: dict[str, str | None], **kwarg
         tmp_path / "out",
         WIKIMEDIA,
         pick_all,
-        "https://example.com",
         **kwargs,
     )
     return {"pictures": json.loads(pictures_path.read_text())["pictures"], "asked": asked}
@@ -178,7 +177,6 @@ def test_crops_the_picked_entrys_picture_and_credits_it(tmp_path: Path) -> None:
     sha256 = bialik["picture"]["sha256"]
     assert bialik["wikidata"] == "Q359705"
     assert bialik["picture"] == {
-        "url": f"https://example.com/app/pictures/{sha256}.webp",
         "sha256": sha256,
         "credit": {
             "author": "Avraham Soskin",
@@ -286,7 +284,9 @@ def test_review_page_shows_each_picture_with_its_credit(tmp_path: Path) -> None:
     page = review_page([BIALIK, AV], pictures["pictures"])
 
     assert "Hayim Nahman Bialik" in page
-    assert pictures["pictures"]["ביאליק, חיים נחמן"]["picture"]["url"] in page
+    # The page is on R2 too, in review/, beside app/.
+    sha256 = pictures["pictures"]["ביאליק, חיים נחמן"]["picture"]["sha256"]
+    assert f'src="../app/pictures/{sha256}.webp"' in page
     assert "Avraham Soskin" in page
     assert "https://www.wikidata.org/wiki/Q359705" in page
     assert "Av" in page and "No picture" in page

@@ -17,11 +17,20 @@ from pathlib import Path
 FORMAT = 1
 
 
-def build_stories(guide: dict, recordings: dict, pictures: dict, rows: list[dict]) -> dict:
-    """The stories, from the translated guide, its recordings, pictures and the street index."""
+def build_stories(
+    guide: dict, recordings: dict, pictures: dict, rows: list[dict], public_url: str
+) -> dict:
+    """The stories, from the translated guide, its recordings, pictures and the street index.
+
+    Recordings and pictures are on R2 under their SHA-256, so their addresses are made here, from
+    the bucket's `public_url`, and nothing else has to change when it does.
+    """
     recorded = recordings["recordings"]
     pictured = {
-        key: found["picture"] for key, found in pictures["pictures"].items() if found["picture"]
+        key: {"url": f"{public_url}/app/pictures/{found['picture']['sha256']}.webp"}
+        | found["picture"]
+        for key, found in pictures["pictures"].items()
+        if found["picture"]
     }
     streets: dict[str, set[int]] = {}
     for row in rows:
@@ -33,7 +42,9 @@ def build_stories(guide: dict, recordings: dict, pictures: dict, rows: list[dict
             "name": entry["name"],
             "text": _opened_text(entry),
             "recording": {
-                key: recorded[entry["he_name"]][key] for key in ("url", "sha256", "seconds")
+                "url": f"{public_url}/app/audio/{recorded[entry['he_name']]['sha256']}.mp3",
+                "sha256": recorded[entry["he_name"]]["sha256"],
+                "seconds": recorded[entry["he_name"]]["seconds"],
             },
             **({"picture": pictured[entry["he_name"]]} if entry["he_name"] in pictured else {}),
             "streets": sorted(streets[entry["he_name"]]),
@@ -45,7 +56,12 @@ def build_stories(guide: dict, recordings: dict, pictures: dict, rows: list[dict
 
 
 def write_stories(
-    guide_path: Path, recordings_path: Path, pictures_path: Path, index_path: Path, out: Path
+    guide_path: Path,
+    recordings_path: Path,
+    pictures_path: Path,
+    index_path: Path,
+    public_url: str,
+    out: Path,
 ) -> dict:
     """Build the stories from these files and write them to `out`. Returns the stories."""
     stories = build_stories(
@@ -53,6 +69,7 @@ def write_stories(
         json.loads(recordings_path.read_text()),
         json.loads(pictures_path.read_text()),
         json.loads(index_path.read_text())["streets"],
+        public_url,
     )
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps(stories, ensure_ascii=False, separators=(",", ":")))

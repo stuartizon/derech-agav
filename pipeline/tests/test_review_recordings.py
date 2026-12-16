@@ -35,7 +35,6 @@ def recording(
     problems: list[dict] | None = None,
 ) -> dict:
     made = {
-        "url": f"https://audio.example/app/audio/{sha256}.mp3",
         "sha256": sha256,
         "seconds": seconds,
     }
@@ -85,7 +84,8 @@ def test_lists_every_recorded_story_with_its_audio_and_both_texts() -> None:
     )
     [rachel] = page.stories
     assert rachel["name"] == "Rachel"
-    assert rachel["audio"] == "https://audio.example/app/audio/aaa.mp3"
+    # The page is on R2 too, in review/, beside app/.
+    assert rachel["audio"] == "../app/audio/aaa.mp3"
     assert (
         rachel["text"]
         == "Rachel Street is named for a poet. Rachel settled in Rehovot & wrote <poems>."

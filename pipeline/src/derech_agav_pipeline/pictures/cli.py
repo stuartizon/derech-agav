@@ -2,7 +2,6 @@
 
 import argparse
 import json
-import os
 from pathlib import Path
 
 from .find import find_pictures
@@ -38,7 +37,6 @@ def find_main() -> None:
         args.out,
         Wikimedia(),
         ClaudePicker(),
-        os.environ["R2_PUBLIC_URL"],
         args.names or None,
         args.again,
         choices,

@@ -180,7 +180,6 @@ def record_stories(
     out_dir: Path,
     speak: Speak,
     names: list[str],
-    public_url: str,
     again: bool = False,
     encode: Encode = to_mp3,
     batch_size: int = 25,
@@ -190,8 +189,8 @@ def record_stories(
 ) -> list[str]:
     """Record the named stories, by English or Hebrew name, that have changed, or all of them again.
 
-    Writes each MP3 into out_dir, named by its SHA-256, to be uploaded under app/audio/ at
-    public_url, and lists it in the recordings file, with when it was recorded, saying each story
+    Writes each MP3 into out_dir, named by its SHA-256, to be uploaded under app/audio/ on R2,
+    and lists it in the recordings file, with when it was recorded, saying each story
     as it's done. It asks for the takes in batches of batch_size stories, all at once. Each take
     is checked against its text, as shown and as recorded, and a story whose take has problems is
     taken again, up to retakes more times. Of its takes, it keeps the one with the fewest
@@ -229,7 +228,6 @@ def record_stories(
         sha256 = hashlib.sha256(mp3).hexdigest()
         (out_dir / f"{sha256}.mp3").write_bytes(mp3)
         recordings[he_name] = {
-            "url": f"{public_url}/app/audio/{sha256}.mp3",
             "sha256": sha256,
             "seconds": round(LEAD_SECONDS + len(take) / RATE + PAD_SECONDS, 2),
             "recording_hash": key,
