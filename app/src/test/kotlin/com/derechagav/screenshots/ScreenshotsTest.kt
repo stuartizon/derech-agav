@@ -343,7 +343,7 @@ class ScreenshotsTest {
                 )
             }
         }
-        capture("full-player-walk-off-street")
+        capture("full-player-walk-head-for-a-street")
     }
 
     @Test
