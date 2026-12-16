@@ -102,8 +102,8 @@ class AboutScreenTest {
     }
 
     @Test
-    fun `credits the street guide, the narration, the portraits and the font`() {
-        listOf("Street stories", "Narration", "Pictures", "Font").forEach {
+    fun `credits the street guide, the narration and the portraits`() {
+        listOf("Street stories", "Narration", "Pictures").forEach {
             composeRule.onNodeWithText(it).performScrollTo().assertIsDisplayed()
         }
     }
@@ -153,5 +153,16 @@ class AboutScreenTest {
 
         composeRule.onNodeWithText("MapLibre Android").assertIsDisplayed()
         composeRule.onNodeWithText("RapidJSON", substring = true).assertDoesNotExist()
+    }
+
+    @Test
+    fun `the font is under Licenses, with its license, not in the credits`() {
+        composeRule.onNodeWithText("Font").assertDoesNotExist()
+        composeRule.onNodeWithText("Licenses").performScrollTo().performClick()
+        composeRule.onNode(hasScrollToNodeAction()).performScrollToNode(hasText("Rubik"))
+
+        composeRule.onNodeWithText("Rubik").performClick()
+
+        composeRule.onNodeWithText("SIL OPEN FONT LICENSE", substring = true).assertExists()
     }
 }
