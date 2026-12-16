@@ -3,12 +3,16 @@ package com.derechagav.stories
 import android.app.Notification
 import android.content.Context
 import androidx.test.core.app.ApplicationProvider
+import com.derechagav.MainActivity
+import com.derechagav.opensAbout
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
+import org.robolectric.Shadows.shadowOf
 import org.robolectric.annotation.Config
 import java.util.concurrent.TimeUnit
 
@@ -53,5 +57,23 @@ class StoryDownloadNotificationTest {
         assertEquals(1819, notification.extras.getInt(Notification.EXTRA_PROGRESS_MAX))
         assertEquals(312, notification.extras.getInt(Notification.EXTRA_PROGRESS))
         assertTrue(notification.flags and Notification.FLAG_ONGOING_EVENT != 0)
+    }
+
+    @Test
+    fun `tapping an update's notification opens About`() {
+        val notification = storyUpdateNotification(context, done = 1, total = 4)
+
+        val opened = shadowOf(notification.contentIntent).savedIntent
+        assertEquals(MainActivity::class.java.name, opened.component?.className)
+        assertTrue(opensAbout(opened))
+    }
+
+    @Test
+    fun `tapping the first download's notification opens the map, where its card is`() {
+        val notification = storyDownloadNotification(context, done = 312, total = 1819, minutesLeft = 4)
+
+        val opened = shadowOf(notification.contentIntent).savedIntent
+        assertEquals(MainActivity::class.java.name, opened.component?.className)
+        assertFalse(opensAbout(opened))
     }
 }

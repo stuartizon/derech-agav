@@ -817,6 +817,21 @@ class AppScreensTest {
         composeRule.onNodeWithText("My Tel Aviv").assertIsDisplayed()
     }
 
+    @Test
+    fun `opening the app at About shows it at once, and Back goes to My Tel Aviv, then the map`() {
+        composeRule.setContent {
+            AppScreens(map = standInMap, walk = { walk }, downloads = { downloads }, openAbout = true)
+        }
+
+        composeRule.onNodeWithText("Made by Stuart").assertIsDisplayed()
+        activity.onBackPressedDispatcher.onBackPressed()
+        composeRule.waitForIdle()
+        composeRule.onNodeWithText("My Tel Aviv").assertIsDisplayed()
+        activity.onBackPressedDispatcher.onBackPressed()
+        composeRule.waitForIdle()
+        composeRule.onNodeWithTag("map").assertIsDisplayed()
+    }
+
     private fun openAbout() {
         openMap()
         composeRule.onNodeWithContentDescription("My Tel Aviv").performClick()
