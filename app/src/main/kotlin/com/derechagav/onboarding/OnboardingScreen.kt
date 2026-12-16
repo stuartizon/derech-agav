@@ -148,12 +148,16 @@ fun OnboardingScreen(onGetStarted: () -> Unit, modifier: Modifier = Modifier) {
             ) {
                 Text(stringResource(R.string.onboarding_get_started))
             }
-            Text(
-                text = stringResource(R.string.onboarding_no_account),
-                style = MaterialTheme.typography.bodySmall,
-                color = InkSubtle,
-                textAlign = TextAlign.Center,
-            )
+            Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                listOf(R.string.onboarding_download, R.string.onboarding_no_account).forEach { line ->
+                    Text(
+                        text = stringResource(line),
+                        style = MaterialTheme.typography.bodySmall,
+                        color = InkSubtle,
+                        textAlign = TextAlign.Center,
+                    )
+                }
+            }
         }
     }
 }

@@ -43,13 +43,23 @@ class OnboardingScreenTest {
     }
 
     @Test
+    fun `says the stories download before tapping get started`() {
+        composeRule.setContent { DerechAgavTheme { OnboardingScreen(onGetStarted = {}) } }
+
+        composeRule.onNodeWithText("Over 1,800 stories work offline once downloaded").performScrollTo().assertIsDisplayed()
+        composeRule.onNodeWithText("Get started downloads the stories, about 800 MB, on Wi-Fi.").assertIsDisplayed()
+        composeRule.onNodeWithText("No account needed.").assertIsDisplayed()
+    }
+
+    @Test
     @Config(qualifiers = "w384dp-h740dp")
     fun `fits on a Galaxy-sized screen without scrolling`() {
         composeRule.setContent { DerechAgavTheme { OnboardingScreen(onGetStarted = {}) } }
 
         composeRule.onNodeWithText("Derech Agav").assertIsDisplayed()
-        composeRule.onNodeWithText("Works offline once the city's stories are downloaded").assertIsDisplayed()
+        composeRule.onNodeWithText("Over 1,800 stories work offline once downloaded").assertIsDisplayed()
         composeRule.onNodeWithText("Get started").assertIsDisplayed()
+        composeRule.onNodeWithText("No account needed.").assertIsDisplayed()
     }
 
     @Test
