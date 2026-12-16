@@ -31,6 +31,7 @@ import com.derechagav.walk.WalkService
 import com.derechagav.walk.rememberStartWalk
 import com.derechagav.walk.rememberWalkProgress
 import com.derechagav.walk.rememberWalk
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 
 /**
@@ -77,10 +78,11 @@ fun AppScreens(
     }
     val storyDownloads = downloads()
     val downloadStarted by storyDownloads.started.collectAsState()
-    // Once the stories have downloaded, each time the app opens it checks for newer ones, which
-    // download quietly. Before that, Get started starts the first download.
+    // Once Get started has started the download, each time the app opens it starts it again,
+    // which carries on a download that stopped part way, or checks for newer stories once they've
+    // all downloaded. Before that, Get started starts the first download.
     LaunchedEffect(storyDownloads) {
-        if (storyDownloads.status.value == StoryDownloadStatus.Done) storyDownloads.start()
+        if (storyDownloads.started.first { it != null } == true) storyDownloads.start()
     }
     DerechAgavTheme {
         if (showMap || downloadStarted == true) {
