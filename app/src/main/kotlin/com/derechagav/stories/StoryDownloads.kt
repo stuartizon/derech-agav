@@ -27,7 +27,6 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.channels.awaitClose
 import kotlinx.coroutines.flow.Flow
-import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.callbackFlow
@@ -47,6 +46,7 @@ import java.util.concurrent.TimeUnit
 interface StoryDownloads {
     val status: StateFlow<StoryDownloadStatus>
 
+    /** Whether the download has ever been started, as Get started does, or null until that's known. */
     val started: StateFlow<Boolean?>
 
     /** Starts downloading the recordings and pictures the phone doesn't have yet, unless it already is. */
@@ -114,6 +114,7 @@ class WorkStoryDownloads(
         val daily = PeriodicWorkRequestBuilder<StoryCheckWorker>(1, TimeUnit.DAYS).build()
         work.enqueueUniquePeriodicWork(CHECK_NAME, ExistingPeriodicWorkPolicy.KEEP, daily)
         scope.launch {
+            settings.setDownloadStarted()
             // Once the stories are on the phone, it looks for newer ones on any connection, since
             // the manifest is tiny, and only their recordings wait for Wi-Fi.
             val anyConnection = settings.useMobileData() || download.isComplete
@@ -121,7 +122,7 @@ class WorkStoryDownloads(
         }
     }
 
-    override val started: StateFlow<Boolean?> = MutableStateFlow(false)
+    override val started: StateFlow<Boolean?> = settings.downloadStarted.stateIn(scope, SharingStarted.Eagerly, null)
 
     override val usesMobileData: StateFlow<Boolean> = settings.mobileData.stateIn(scope, SharingStarted.Eagerly, false)
 

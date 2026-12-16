@@ -50,7 +50,8 @@ import kotlinx.coroutines.launch
  * Get started starts downloading the stories, and until they have all downloaded the map shows
  * how it's getting on where Start a walk will be, so walks start only once every story can play.
  *
- * Onboarding shows on every launch for now; remembering it has been seen comes later.
+ * Onboarding shows until Get started has started the download once. After that, the app opens
+ * on the map. Until it knows which, it shows neither, so onboarding doesn't flash up first.
  */
 @Composable
 fun AppScreens(
@@ -75,13 +76,14 @@ fun AppScreens(
         }
     }
     val storyDownloads = downloads()
+    val downloadStarted by storyDownloads.started.collectAsState()
     // Once the stories have downloaded, each time the app opens it checks for newer ones, which
     // download quietly. Before that, Get started starts the first download.
     LaunchedEffect(storyDownloads) {
         if (storyDownloads.status.value == StoryDownloadStatus.Done) storyDownloads.start()
     }
     DerechAgavTheme {
-        if (showMap) {
+        if (showMap || downloadStarted == true) {
             val location = rememberLocationPermission()
             val notifications = rememberNotificationsPermission()
             val theWalk = walk()
@@ -144,7 +146,7 @@ fun AppScreens(
                     },
                 )
             }
-        } else {
+        } else if (downloadStarted == false) {
             OnboardingScreen(
                 onGetStarted = {
                     storyDownloads.start()

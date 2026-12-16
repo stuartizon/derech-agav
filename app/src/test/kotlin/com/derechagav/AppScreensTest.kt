@@ -1443,7 +1443,6 @@ private class StandInDownloads(status: StoryDownloadStatus) : StoryDownloads {
 
     override fun start() {
         starts++
-        started.value = true
     }
 
     var mobileDataUses = 0

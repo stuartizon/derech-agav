@@ -7,7 +7,6 @@ import androidx.datastore.core.Serializer
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.first
-import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.map
 import org.json.JSONException
 import org.json.JSONObject
@@ -34,12 +33,20 @@ class Settings(file: File, scope: CoroutineScope) {
         store.updateData { JSONObject(it.toString()).put(USE_MOBILE_DATA, use) }
     }
 
-    val downloadStarted: Flow<Boolean> = flowOf(false)
+    /**
+     * Whether the stories have started downloading, as Get started does once, as it changes.
+     * Until they have, the app opens on onboarding.
+     */
+    val downloadStarted: Flow<Boolean> = store.data.map { it.optBoolean(DOWNLOAD_STARTED, false) }
 
-    suspend fun setDownloadStarted() {}
+    suspend fun setDownloadStarted() {
+        // Left as it is once set, so later starts, such as the daily check, don't write the file again.
+        store.updateData { if (it.optBoolean(DOWNLOAD_STARTED)) it else JSONObject(it.toString()).put(DOWNLOAD_STARTED, true) }
+    }
 
     private companion object {
         const val USE_MOBILE_DATA = "use_mobile_data"
+        const val DOWNLOAD_STARTED = "download_started"
     }
 }
 
