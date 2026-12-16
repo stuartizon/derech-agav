@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Debug builds only, merged into the main manifest: the walk recorder. -->
-<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
 
     <!-- A foreground service that uses location while the app is in use. Fine
          location is in the main manifest too; it's repeated here because lint checks this file
@@ -23,6 +24,8 @@
             android:exported="true"
             android:label="@string/walk_recorder_name"
             android:launchMode="singleTask"
+            android:screenOrientation="portrait"
+            tools:ignore="DiscouragedApi,LockedOrientationActivity"
             android:taskAffinity="com.derechagav.walkrecorder">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
