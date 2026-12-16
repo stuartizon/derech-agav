@@ -1,5 +1,5 @@
-import java.net.URI
-import java.security.MessageDigest
+import de.undercouch.gradle.tasks.download.Download
+import de.undercouch.gradle.tasks.download.Verify
 import java.util.Properties
 
 plugins {
@@ -7,6 +7,7 @@ plugins {
     alias(libs.plugins.kotlin.compose)
     alias(libs.plugins.roborazzi)
     alias(libs.plugins.aboutlibraries)
+    alias(libs.plugins.download)
 }
 
 android {
@@ -75,84 +76,38 @@ roborazzi {
     outputDir.set(file("src/test/screenshots"))
 }
 
+// Files too big for the repo, downloaded when the app builds.
+val pinnedAssets = layout.buildDirectory.dir("generated/pinned-assets")
+android.sourceSets.getByName("main").assets.directories.add(pinnedAssets.get().asFile.path)
+
 /**
- * Downloads a file that a properties file pins by URL and SHA-256, and checks the hash, into
- * generated assets at [assetPath]. Gradle skips it while the pin is unchanged.
+ * Downloads the file that the properties file [pinFile] pins by URL and SHA-256 into generated
+ * assets at [assetPath], and checks its hash. Gradle skips the download while the pin is unchanged.
  */
-abstract class DownloadPinnedFile : DefaultTask() {
-    @get:Input
-    abstract val url: Property<String>
-
-    @get:Input
-    abstract val sha256: Property<String>
-
-    @get:Input
-    abstract val assetPath: Property<String>
-
-    @get:Input
-    abstract val pinFile: Property<String>
-
-    @get:OutputDirectory
-    abstract val assetsDir: DirectoryProperty
-
-    @TaskAction
-    fun download() {
-        PinnedDownload.download(url.get(), sha256.get(), assetsDir.file(assetPath).get().asFile, pinFile.get())
+fun downloadPinned(name: String, pinFile: String, assetPath: String): TaskProvider<Verify> {
+    val pin = Properties().apply { file(pinFile).reader().use(::load) }
+    val asset = pinnedAssets.get().file(assetPath).asFile
+    val download = tasks.register<Download>("download$name") {
+        src(pin.getProperty("url"))
+        dest(asset)
+        // Otherwise the plugin downloads on every build. It then keeps a file that's already
+        // there, so when the pin changes the old file goes first.
+        overwrite(false)
+        doFirst { asset.delete() }
+    }
+    return tasks.register<Verify>("verify$name") {
+        dependsOn(download)
+        src(asset)
+        algorithm("SHA-256")
+        checksum(pin.getProperty("sha256"))
     }
 }
 
-/**
- * Downloads [url] to [file], checking that it has the SHA-256 [sha256] that [pinFile] gives.
- * It downloads to a .part file first, so a failed download never leaves a file behind. It's in
- * an object, not a plain function, so the tasks that call it aren't tied to this script.
- */
-object PinnedDownload {
-    fun download(url: String, sha256: String, file: File, pinFile: String) {
-        file.parentFile.mkdirs()
-        val part = File(file.path + ".part")
-        URI(url).toURL().openStream().use { input ->
-            part.outputStream().use { input.copyTo(it) }
-        }
-        val digest = MessageDigest.getInstance("SHA-256")
-        part.inputStream().use { input ->
-            val buffer = ByteArray(64 * 1024)
-            while (true) {
-                val read = input.read(buffer)
-                if (read < 0) break
-                digest.update(buffer, 0, read)
-            }
-        }
-        val actual = digest.digest().joinToString("") { "%02x".format(it) }
-        if (actual != sha256) {
-            part.delete()
-            throw GradleException("$url has SHA-256 $actual, but $pinFile expects $sha256")
-        }
-        file.delete()
-        check(part.renameTo(file)) { "Couldn't move $part to $file" }
-    }
-}
-
-fun pin(fileName: String) = Properties().apply { file(fileName).reader().use(::load) }
-
-/** The map file that app/map.properties pins, at map/tel-aviv.pmtiles. */
-val downloadMap = tasks.register<DownloadPinnedFile>("downloadMap") {
-    val pin = pin("map.properties")
-    url = pin.getProperty("url")
-    sha256 = pin.getProperty("sha256")
-    assetPath = "map/tel-aviv.pmtiles"
-    pinFile = "app/map.properties"
-    assetsDir = layout.buildDirectory.dir("generated/map-assets")
-}
-
-/** The street shapes that app/street-shapes.properties pins, at streets/streets.geojson. */
-val downloadStreetShapes = tasks.register<DownloadPinnedFile>("downloadStreetShapes") {
-    val pin = pin("street-shapes.properties")
-    url = pin.getProperty("url")
-    sha256 = pin.getProperty("sha256")
-    assetPath = "streets/streets.geojson"
-    pinFile = "app/street-shapes.properties"
-    assetsDir = layout.buildDirectory.dir("generated/street-shapes-assets")
-}
+val verifyPinnedAssets = listOf(
+    downloadPinned("Map", "map.properties", "map/tel-aviv.pmtiles"),
+    downloadPinned("StreetShapes", "street-shapes.properties", "streets/streets.geojson"),
+)
+tasks.named("preBuild") { dependsOn(verifyPinnedAssets) }
 
 /**
  * Copies the app's Rubik Medium into assets at fonts/Rubik-Medium.ttf, where the map style's
@@ -189,8 +144,6 @@ aboutLibraries {
 
 androidComponents {
     onVariants { variant ->
-        variant.sources.assets?.addGeneratedSourceDirectory(downloadMap, DownloadPinnedFile::assetsDir)
-        variant.sources.assets?.addGeneratedSourceDirectory(downloadStreetShapes, DownloadPinnedFile::assetsDir)
         variant.sources.assets?.addGeneratedSourceDirectory(copyMapFont, CopyMapFont::assetsDir)
     }
 }
