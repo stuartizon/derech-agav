@@ -43,3 +43,4 @@ One file per decision, numbered in sequence. See [0001](0001-record-architecture
 | [0037](0037-real-pictures-from-wikidata-and-commons.md) | Show real pictures from Wikidata and Wikimedia Commons |
 | [0038](0038-list-open-source-licenses-with-the-aboutlibraries-plugin.md) | List the open-source licenses with the AboutLibraries Gradle plugin |
 | [0039](0039-download-pinned-files-with-gradle-download-task.md) | Download the pinned map files with gradle-download-task |
+| [0040](0040-serve-r2-files-from-files-derechagav-com.md) | Serve the R2 files from files.derechagav.com |

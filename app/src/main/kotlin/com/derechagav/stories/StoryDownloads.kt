@@ -74,7 +74,7 @@ fun rememberStoryDownloads(): StoryDownloads =
  * The manifest that points to the current stories, on Cloudflare R2. Its v1 is the manifest's
  * format version, which changes only when a change would break apps that already read it.
  */
-const val STORIES_MANIFEST = "https://pub-5e092e9cf4bc41f39b4debb908ef6ee7.r2.dev/app/v1/manifest.json"
+const val STORIES_MANIFEST = "https://files.derechagav.com/app/v1/manifest.json"
 
 /** Where the stories' recordings and pictures are downloaded to, in the app's own files. */
 fun recordingsDir(context: Context) = File(context.filesDir, "recordings")
