@@ -25,7 +25,7 @@ usage() {
     echo "                       Build the street shapes, pipeline/out/streets.geojson, from that extract, and check"
     echo "                       them; with --add-new-streets, first add rows for new streets to"
     echo "                       pipeline/processed/street-index.json, to check by hand"
-    echo "  validate-style       Check map-style/style.json against the MapLibre style spec (needs Node)"
+    echo "  validate-style       Check the map style against the MapLibre style spec (needs Node)"
     echo
     echo "Street register, from data.gov.il, in Docker:"
     echo "  fetch-street-register"
@@ -66,7 +66,7 @@ usage() {
     echo "                       Write pipeline/out/manifest.json, which points the app to the stories file and the map"
     echo "                       on R2, after checking every recording it lists is in ON_R2, a list of the recording"
     echo "                       files on R2, relative to pipeline/. The map is the one just built if its hashes are"
-    echo "                       given, else the one in out/current-manifest.json, with map-style/style.json"
+    echo "                       given, else the one in out/current-manifest.json, with the map style"
     echo "                       (CI runs it on main)"
     echo
     echo "App, with Gradle:"
@@ -188,7 +188,7 @@ case "$command" in
             processed/pictures.json processed/street-index.json out/stories.json
         ;;
     build-manifest)
-        pipeline uv run --locked build-manifest out/stories.json "$1" ../map-style/style.json out/current-manifest.json out/manifest.json "${@:2}"
+        pipeline uv run --locked build-manifest out/stories.json "$1" src/derech_agav_pipeline/map/style.json out/current-manifest.json out/manifest.json "${@:2}"
         ;;
     record-stories)
         pipeline uv run --locked record-stories processed/street-guide.en.json processed/pointed-names.json processed/recordings.json out/recordings "$@"
@@ -204,7 +204,7 @@ case "$command" in
         pipeline uv run --locked review-pictures processed/street-guide.en.json processed/pictures.json out/pictures.html
         ;;
     validate-style)
-        npx --yes --package @maplibre/maplibre-gl-style-spec@26.5.1 gl-style-validate map-style/style.json
+        npx --yes --package @maplibre/maplibre-gl-style-spec@26.5.1 gl-style-validate pipeline/src/derech_agav_pipeline/map/style.json
         ;;
     app-build)
         (cd app && ./gradlew assembleDebug)

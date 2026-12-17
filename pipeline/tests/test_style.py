@@ -1,4 +1,4 @@
-"""Checks on the map style in map-style/, which the app loads from its assets."""
+"""Checks on the map style, which the app draws the map's tiles with."""
 
 import json
 from pathlib import Path
@@ -8,8 +8,7 @@ import pytest
 
 from derech_agav_pipeline.map.build import LAYERS
 
-REPO = Path(__file__).parents[2]
-STYLE_DIR = REPO / "map-style"
+STYLE = Path(__file__).parents[1] / "src/derech_agav_pipeline/map/style.json"
 
 # The map's colours, from the design canvas and listed in docs/product.md.
 LAND = "#F3E4C4"
@@ -26,7 +25,7 @@ WALKED_PINK = "#F8BBD7"
 
 @pytest.fixture(scope="module")
 def style() -> dict[str, Any]:
-    return json.loads((STYLE_DIR / "style.json").read_text())
+    return json.loads(STYLE.read_text())
 
 
 def layer(style: dict[str, Any], layer_id: str) -> dict[str, Any]:

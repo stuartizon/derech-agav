@@ -55,7 +55,6 @@ Walks stay in the app's private storage until shared, and go if the app is unins
 | `app/` | Android app (Kotlin, Jetpack Compose) |
 | `pipeline/` | Offline content pipeline (Python) |
 | `schema/` | Shared contract: content JSON Schema and manifest format |
-| `map-style/` | MapLibre style |
 | `docs/product.md` | Product and design: screens, look, gamification, copy rules |
 | `docs/adr/` | Architecture decision records |
 

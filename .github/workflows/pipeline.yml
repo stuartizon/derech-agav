@@ -13,7 +13,6 @@ on:
     paths: &pipeline
       - "pipeline/**"
       - "schema/**"
-      - "map-style/**"
       - "docker-compose.yml"
       - "go"
       - ".github/workflows/pipeline.yml"
@@ -161,7 +160,7 @@ jobs:
         run: |
           if [ "$GITHUB_EVENT_NAME" = workflow_dispatch ] || [ -n "$TILES" ] || ! git diff --quiet HEAD^ HEAD -- \
               pipeline/processed/street-guide.en.json pipeline/processed/recordings.json pipeline/processed/pictures.json \
-              pipeline/processed/street-index.json pipeline/src/derech_agav_pipeline/stories map-style/style.json \
+              pipeline/processed/street-index.json pipeline/src/derech_agav_pipeline/stories pipeline/src/derech_agav_pipeline/map/style.json \
               pipeline/Dockerfile pipeline/uv.lock docker-compose.yml; then
             echo "changed=true" >> "$GITHUB_OUTPUT"
           else
@@ -200,7 +199,7 @@ jobs:
         if: steps.changed.outputs.changed
         run: |
           stories_pin=$(.github/scripts/upload-to-r2 pipeline/out/stories.json app/stories json)
-          style_pin=$(.github/scripts/upload-to-r2 map-style/style.json app/style json)
+          style_pin=$(.github/scripts/upload-to-r2 pipeline/src/derech_agav_pipeline/map/style.json app/style json)
           aws s3 cp --endpoint-url "$R2_ENDPOINT" --no-progress --content-type application/json \
               --cache-control "public, max-age=300" pipeline/out/manifest.json s3://derech-agav/app/manifest/v2.json
           {
