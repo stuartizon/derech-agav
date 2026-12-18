@@ -154,14 +154,14 @@ def open_stories(
     """
     rows = json.loads(index_path.read_text())["streets"]
     english = json.loads(en_path.read_text())
-    streets: dict[str, set[str]] = {}
+    streets: dict[int, set[str]] = {}
     for r in rows:
-        if r["guide_entry"] and r["name_en"]:
-            streets.setdefault(r["guide_entry"], set()).add(r["name_en"])
+        if r["story"] and r["name_en"]:
+            streets.setdefault(r["story"], set()).add(r["name_en"])
 
     todo = []
     for i, entry in enumerate(english["entries"]):
-        told_on = sorted(streets.get(entry["he_name"], set()))
+        told_on = sorted(streets.get(entry["id"], set()))
         if not told_on or (names is not None and entry["he_name"] not in names):
             continue
         key = opening_hash(entry, told_on)

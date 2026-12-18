@@ -173,7 +173,8 @@ class TestRespellGuide:
         respell_guide(*paths, respell)
         [(name, spellings)] = respell.asked
         assert name == "אביאסף"
-        assert spellings == street_spellings(AVIASAF, ROWS, REGISTER, headings())
+        # Only Aviasaf is in this guide, so no other story's heading gives a surname to look for.
+        assert spellings == street_spellings(AVIASAF, ROWS, REGISTER, {AVIASAF["id"]: "אביאסף"})
 
     def test_skips_entries_already_respelled_with_the_same_spellings(self, tmp_path: Path) -> None:
         paths = write_files(tmp_path, [AVIASAF, DIZENGOFF], [AVIASAF_EN, DIZENGOFF_EN], ROWS)
