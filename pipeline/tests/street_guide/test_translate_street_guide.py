@@ -108,6 +108,28 @@ class TestTranslateGuide:
         [entry] = json.loads(out.read_text())["entries"]
         assert entry["text"] == "EN סופר, עיתונאי ורופא."
 
+    def test_keeps_an_out_of_date_translation_it_wasnt_asked_about(
+        self, tmp_path: Path, capsys: pytest.CaptureFixture[str]
+    ) -> None:
+        out = tmp_path / "en.json"
+        translate_guide(
+            write_guide(tmp_path / "he.json", [NORDAU, LASSALLE]), out, FakeTranslator()
+        )
+
+        edited = {**NORDAU, "text": "סופר, עיתונאי ורופא."}
+        guide = write_guide(tmp_path / "he.json", [edited, LASSALLE])
+        translator = FakeTranslator()
+        translate_guide(guide, out, translator, names=[LASSALLE["name"]])
+        assert translator.asked == []
+        entries = json.loads(out.read_text())["entries"]
+        assert [e["text"] for e in entries] == [f"EN {NORDAU['text']}", f"EN {LASSALLE['text']}"]
+        assert f"{NORDAU['name']}: kept out of date" in capsys.readouterr().out
+
+        # A run without names still translates it again.
+        translator = FakeTranslator()
+        translate_guide(guide, out, translator)
+        assert translator.asked == [NORDAU["name"]]
+
     def test_drops_translations_of_entries_no_longer_in_the_guide(self, tmp_path: Path) -> None:
         out = tmp_path / "en.json"
         translate_guide(
