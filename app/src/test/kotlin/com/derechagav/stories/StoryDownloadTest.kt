@@ -16,7 +16,6 @@ import org.robolectric.annotation.Config
 import java.io.ByteArrayInputStream
 import java.io.File
 import java.io.IOException
-import java.io.InputStream
 import java.security.MessageDigest
 
 @RunWith(RobolectricTestRunner::class) // For org.json, which comes with Android.
@@ -40,7 +39,11 @@ class StoryDownloadTest {
 
     private fun audio(bytes: ByteArray) = "$baseUrl/app/audio/${sha256(bytes)}.mp3"
 
-    private fun picture(bytes: ByteArray) = "$baseUrl/app/pictures/${sha256(bytes)}.webp"
+    private fun md5(bytes: ByteArray) =
+        MessageDigest.getInstance("MD5").digest(bytes).joinToString("") { "%02x".format(it) }
+
+    /** Where the picture with this [key] is: pictures are named by what they're made from, not their bytes. */
+    private fun picture(key: String) = "$baseUrl/app/images/$key.webp"
 
     /** A stories file with a story for each of these recordings. */
     private fun storiesFile(vararg recordings: ByteArray): ByteArray {
@@ -79,9 +82,17 @@ class StoryDownloadTest {
     /** The URLs fetched, in order. */
     private val fetched = mutableListOf<String>()
 
-    private val fetch: (String) -> InputStream = { url ->
+    /** ETags the stand-in server sends instead of the MD5 of a file's bytes, as R2 does, by URL. */
+    private val etags = mutableMapOf<String, String>()
+
+    private fun fetched(url: String): Fetched {
+        val bytes = server[url] ?: throw IOException("No connection")
+        return Fetched(ByteArrayInputStream(bytes), etags[url] ?: "\"${md5(bytes)}\"")
+    }
+
+    private val fetch: (String) -> Fetched = { url ->
         fetched += url
-        ByteArrayInputStream(server[url] ?: throw IOException("No connection"))
+        fetched(url)
     }
 
     private val dir by lazy { folder.newFolder("recordings") }
@@ -108,23 +119,25 @@ class StoryDownloadTest {
 
     private val dizengoffPicture = "Dizengoff's picture".toByteArray()
 
+    private val dizengoffKey = "d1z"
+
     /** The same stories, with a picture for Dizengoff's story. */
     private val pictured by lazy {
         val json = JSONObject(String(stories))
         json.getJSONArray("stories").getJSONObject(0).put(
             "picture",
-            JSONObject().put("sha256", sha256(dizengoffPicture))
+            JSONObject().put("key", dizengoffKey)
                 .put("credit", JSONObject().put("author", "A").put("licence", "Public domain").put("source", "https://example.com")),
         )
         json.toString().toByteArray()
     }
 
-    private val dizengoffPictureFile by lazy { File(dir, "${sha256(dizengoffPicture)}.webp") }
+    private val dizengoffPictureFile by lazy { File(dir, "$dizengoffKey.webp") }
 
     @Test
-    fun `downloads each story's picture with its recording, named by its hash`() {
+    fun `downloads each story's picture with its recording, named by its key`() {
         publish(pictured)
-        server[picture(dizengoffPicture)] = dizengoffPicture
+        server[picture(dizengoffKey)] = dizengoffPicture
 
         download.download(baseUrl)
 
@@ -143,7 +156,7 @@ class StoryDownloadTest {
     @Test
     fun `counts pictures in how far it has got`() {
         publish(pictured)
-        server[picture(dizengoffPicture)] = dizengoffPicture
+        server[picture(dizengoffKey)] = dizengoffPicture
         val progress = mutableListOf<Pair<Int, Int>>()
 
         download.download(baseUrl) { done, total -> progress += done to total }
@@ -154,7 +167,7 @@ class StoryDownloadTest {
     @Test
     fun `switching deletes the pictures the newer stories don't show`() {
         publish(pictured)
-        server[picture(dizengoffPicture)] = dizengoffPicture
+        server[picture(dizengoffKey)] = dizengoffPicture
         download.download(baseUrl)
         publish(newer)
         server[audio(newTake)] = newTake
@@ -249,7 +262,7 @@ class StoryDownloadTest {
         val stoppingDownload = StoryDownload(dir, storiesFile) { url ->
             fetched += url
             if (url.endsWith(".mp3")) stopped = true
-            ByteArrayInputStream(server.getValue(url))
+            fetched(url)
         }
 
         stoppingDownload.download(baseUrl, isStopped = { stopped })
@@ -267,6 +280,29 @@ class StoryDownloadTest {
 
         assertFalse(download.fileFor(sha256(lassalle)).exists())
         assertFalse(download.isComplete)
+    }
+
+    @Test
+    fun `doesn't keep a picture whose bytes don't match the ETag the server sends`() {
+        publish(pictured)
+        server[picture(dizengoffKey)] = dizengoffPicture
+        etags[picture(dizengoffKey)] = "\"${md5("Something else".toByteArray())}\""
+
+        downloadExpectingFailure()
+
+        assertFalse(dizengoffPictureFile.exists())
+        assertFalse(download.isComplete)
+    }
+
+    @Test
+    fun `doesn't keep a picture the server sends no ETag with, since it can't be checked`() {
+        publish(pictured)
+        server[picture(dizengoffKey)] = dizengoffPicture
+        etags[picture(dizengoffKey)] = ""
+
+        downloadExpectingFailure()
+
+        assertFalse(dizengoffPictureFile.exists())
     }
 
     @Test
@@ -388,7 +424,7 @@ class StoryDownloadTest {
             {"format": 2, "stories": [
               {"id": "דיזנגוף, מאיר", "name": "Meir Dizengoff", "text": "T.", "streets": [404],
                "recording": {"sha256": "abc", "seconds": 47.5},
-               "picture": {"sha256": "fed",
+               "picture": {"key": "fed",
                            "credit": {"author": "A", "licence": "Public domain", "source": "https://example.com"}}},
               {"id": "לסל, פרדיננד", "name": "Ferdinand Lassalle", "text": "T.", "streets": [538],
                "recording": {"sha256": "def", "seconds": 30.0}}
@@ -398,7 +434,7 @@ class StoryDownloadTest {
         assertEquals(
             listOf(
                 StoryFile("abc.mp3", "abc", "app/audio/abc.mp3"),
-                StoryFile("fed.webp", "fed", "app/pictures/fed.webp"),
+                StoryFile("fed.webp", null, "app/images/fed.webp"),
                 StoryFile("def.mp3", "def", "app/audio/def.mp3"),
             ),
             StoryFile.listFromJson(json),
