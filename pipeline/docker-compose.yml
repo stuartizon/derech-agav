@@ -1,0 +1,22 @@
+# Development environments that need nothing installed but Docker.
+# ./go beside this file runs them; run it with no arguments to list its commands.
+services:
+  # The pipeline's Python steps.
+  pipeline:
+    build: .
+    volumes:
+      - ..:/repo
+    working_dir: /repo/pipeline
+    # For translating the street guide with Claude, and recording the stories with Gemini;
+    # passed through from your shell when set.
+    environment:
+      - ANTHROPIC_API_KEY
+      - GEMINI_API_KEY
+      - R2_PUBLIC_URL
+
+  # Planetiler builds the map's vector tiles. To upgrade, change the version and its digest.
+  planetiler:
+    image: ghcr.io/onthegomap/planetiler:0.10.2@sha256:cf32202dbc001a9ab4bc11534b642b13de3798179817da8558e567a3d13dd403
+    volumes:
+      - ..:/repo
+    working_dir: /repo/pipeline

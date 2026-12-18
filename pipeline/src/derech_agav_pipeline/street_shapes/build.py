@@ -20,7 +20,7 @@ from shapely.geometry import LineString, MultiLineString, mapping
 from shapely.geometry.base import BaseGeometry
 from shapely.ops import linemerge, unary_union
 
-from ..street_index import add_rows, read_rows, street_name, write_rows
+from ..street_index.rows import read_rows, street_name
 
 # Tel Aviv-Yafo's Wikidata ID, which picks out its municipal boundary in OpenStreetMap.
 TEL_AVIV_YAFO_WIKIDATA = "Q33935"
@@ -109,50 +109,25 @@ def read_streets(osm_path: Path, city: BaseGeometry) -> list[Street]:
     return [_street(name, ways[name]) for name in sorted(ways)]
 
 
-def build_streets(
-    osm_path: Path,
-    register_path: Path,
-    guide_path: Path,
-    streets_path: Path,
-    out_path: Path,
-    add_new_streets: bool = False,
-) -> tuple[list[Street], list[dict]]:
+def build_streets(osm_path: Path, streets_path: Path, out_path: Path) -> list[Street]:
     """Build the city's streets from an extract and write them as GeoJSON.
 
-    Each street gets its permanent ID and its English name from its row
-    in the street index. A street with no row
-    fails the build, unless `add_new_streets` is set: then it gets a new row there, from the
-    street register and the street guide, to check by hand. Returns the streets and the new
-    rows.
+    Each street gets its permanent ID and its English name from its row in the street index.
+    A street with no row fails the build. Returns the streets.
     """
     streets = read_streets(osm_path, read_city(osm_path))
-    old = read_rows(streets_path)
-    known = {row["street"] for row in old}
-    missing = [street.name for street in streets if street.name not in known]
-    if missing and not add_new_streets:
+    by_street = {row["name_osm"]: row for row in read_rows(streets_path)}
+    missing = [street.name for street in streets if street.name not in by_street]
+    if missing:
         raise ValueError(
             f"These streets have no row in {streets_path}: {', '.join(missing)}. "
-            "Run ./go build-street-shapes --add-new-streets to add them, then check the rows."
+            "Run ./go build-street-index to add them, then check the rows."
         )
-    rows = old
-    if missing:
-        register = json.loads(register_path.read_text())["rows"]
-        entries = json.loads(guide_path.read_text())["entries"]
-        rows = add_rows(
-            {s.name: s.geometry for s in streets},
-            {s.name: s.name_en for s in streets},
-            register,
-            entries,
-            old,
-        )
-        write_rows(streets_path, rows)
-
-    by_street = {row["street"]: row for row in rows}
     out_path.parent.mkdir(parents=True, exist_ok=True)
     features = [_feature(street, by_street[street.name]) for street in streets]
     collection = {"type": "FeatureCollection", "features": features}
     out_path.write_text(json.dumps(collection, ensure_ascii=False, separators=(",", ":")))
-    return streets, [row for row in rows if row["street"] not in known]
+    return streets
 
 
 def _street(name: str, ways: list[tuple[int, str | None, LineString]]) -> Street:

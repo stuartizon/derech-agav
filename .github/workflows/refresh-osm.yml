@@ -1,8 +1,8 @@
 name: Refresh OpenStreetMap data
 
 # Downloads today's OpenStreetMap extract for Israel from Geofabrik, keeps it on Cloudflare R2
-# and opens a pull request that pins it in pipeline/raw/osm.properties, with rows for any new
-# streets in pipeline/processed/street-index.json to check. Every map and street shapes build uses
+# and opens a pull request that pins it in pipeline/data/raw/osm.properties, with rows for any new
+# streets in pipeline/data/lookup/street-index.json to check. Every map and street shapes build uses
 # the pinned extract, so new OpenStreetMap data only comes in this way.
 # Runs on the first of each month, and by hand from the Actions tab.
 
@@ -34,7 +34,7 @@ jobs:
       - uses: actions/checkout@v7
 
       - name: Download today's extract
-        run: ./go download-latest-osm
+        run: pipeline/go download-latest-osm
 
       - name: Keep it on R2 and pin it
         id: pin
@@ -43,34 +43,37 @@ jobs:
           echo "$pin"
           url=$(sed -n 's/^url=//p' <<< "$pin")
           sha256=$(sed -n 's/^sha256=//p' <<< "$pin")
-          sed -i -e "s|^url=.*|url=$url|" -e "s|^sha256=.*|sha256=$sha256|" pipeline/raw/osm.properties
+          sed -i -e "s|^url=.*|url=$url|" -e "s|^sha256=.*|sha256=$sha256|" pipeline/data/raw/osm.properties
           if git diff --quiet; then
             echo "Geofabrik's extract hasn't changed since the pinned one, so there's nothing to refresh." | tee -a "$GITHUB_STEP_SUMMARY"
           else
             echo "changed=true" >> "$GITHUB_OUTPUT"
           fi
 
-      # A pull request opened by this workflow doesn't start other workflows, so the map and
-      # street shapes are built and checked here, and the result goes in its description.
-      # Building the street shapes adds rows for new streets, which go in the pull request.
+      # Draft rows for new streets go in the pull request, to check by hand, and its description
+      # lists them, with the streets gone since the published street shapes. The map is built
+      # after, so new streets get labelled.
+      - name: Add new streets to the street index
+        if: steps.pin.outputs.changed
+        run: |
+          mkdir -p pipeline/out
+          shapes=$(curl -fsSL "$R2_PUBLIC_URL/app/manifest/v2.json" | jq -r .map.street_shapes.sha256)
+          curl -fsSL -o pipeline/out/previous-streets.geojson "$R2_PUBLIC_URL/app/street-shapes/$shapes.geojson"
+          pipeline/go build-street-index --previous out/previous-streets.geojson --report out/street-index-report.md
+
+      # A pull request opened by this workflow doesn't start other workflows, so the map is
+      # built and checked here, and the result goes in its description.
       - name: Build and check the map
         id: map
         if: steps.pin.outputs.changed
         continue-on-error: true
-        run: ./go build-map
-
-      - name: Build and check the street shapes
-        id: streets
-        if: steps.pin.outputs.changed
-        continue-on-error: true
-        run: ./go build-street-shapes --add-new-streets
+        run: pipeline/go build-map
 
       - name: Open a pull request
         if: steps.pin.outputs.changed
         env:
           GH_TOKEN: ${{ github.token }}
           MAP: ${{ steps.map.outcome }}
-          STREETS: ${{ steps.streets.outcome }}
         run: |
           today=$(date -u +%Y-%m-%d)
           branch="refresh-osm-$today"
@@ -80,23 +83,17 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git switch -c "$branch"
-          git add pipeline/raw/osm.properties pipeline/processed/street-index.json
+          git add pipeline/data/raw/osm.properties pipeline/data/lookup/street-index.json
           git commit -m "⬆️ Refresh the OpenStreetMap data to $today"
           git push -u origin "$branch"
 
           {
-            echo "Pins Geofabrik's OpenStreetMap extract for Israel from $today, $(numfmt --to=si --suffix=B "$(stat -c %s pipeline/israel.osm.pbf)"), kept on R2. Merging it rebuilds the map and street shapes from it on \`main\`."
+            echo "Pins Geofabrik's OpenStreetMap extract for Israel from $today, $(numfmt --to=si --suffix=B "$(stat -c %s pipeline/israel.osm.pbf)"), kept on R2. Merging it rebuilds the map and street shapes from it on \`main\` and points the manifest to them, so apps download them."
             echo
-            echo "[This run]($run_url) built them from it to check them:"
+            echo "[This run]($run_url) built the map from it to check it: map checks $(result "$MAP")."
             echo
-            echo "- Map checks $(result "$MAP")"
-            echo "- Street shapes checks $(result "$STREETS")"
-            echo
-            to_check=$(jq '[.streets[] | select(.checked | not)] | length' pipeline/processed/street-index.json)
-            if [ "$to_check" != 0 ]; then
-              echo "**$to_check new streets have rows to check** in \`pipeline/processed/street-index.json\`: look for \`\"checked\": false\`. For each, fix the \`id\` and \`register_name\` or the \`guide_entry\` if they're wrong, setting that part's \`_matched_by\` to \`\"by hand\"\`, and set \`checked\` to \`true\`. Pushing to this branch runs CI, which fails until every row is checked."
-              echo
+            if [ -s pipeline/out/street-index-report.md ]; then
+              cat pipeline/out/street-index-report.md
             fi
-            echo "After merging, pin the new map and street shapes in the app (see pipeline/README.md)."
           } > body.md
           gh pr create --base main --head "$branch" --title "⬆️ Refresh the OpenStreetMap data to $today" --body-file body.md

@@ -20,10 +20,11 @@ build-sea = "derech_agav_pipeline.map.cli:sea_main"
 build-city-edge = "derech_agav_pipeline.map.cli:city_edge_main"
 name-streets = "derech_agav_pipeline.map.cli:street_names_main"
 check-map = "derech_agav_pipeline.map.cli:check_main"
+build-street-index = "derech_agav_pipeline.street_index.cli:street_index_main"
 build-street-shapes = "derech_agav_pipeline.street_shapes.cli:street_shapes_main"
 fetch-street-guide = "derech_agav_pipeline.street_guide.cli:street_guide_main"
 translate-street-guide = "derech_agav_pipeline.street_guide.cli:translate_main"
-fetch-street-register = "derech_agav_pipeline.street_ids.cli:fetch_register_main"
+fetch-street-register = "derech_agav_pipeline.street_register.cli:fetch_register_main"
 record-stories = "derech_agav_pipeline.recordings.cli:record_main"
 review-recordings = "derech_agav_pipeline.recordings.cli:review_main"
 find-pictures = "derech_agav_pipeline.pictures.cli:find_main"
@@ -50,7 +51,7 @@ line-length = 100
 select = ["E", "F", "I", "UP", "B", "SIM"]
 
 [tool.pyright]
-include = ["src", "tests", "map_checks", "street_shapes_checks", "street_guide_checks"]
+include = ["src", "tests", "checks"]
 typeCheckingMode = "standard"
 
 [tool.pytest.ini_options]

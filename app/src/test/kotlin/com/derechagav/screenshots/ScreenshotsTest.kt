@@ -52,8 +52,8 @@ import org.robolectric.annotation.GraphicsMode
 
 /**
  * Screenshots of the app's screens, committed in app/src/test/screenshots/ so a pull request
- * shows how it changes them without a phone. `./go app-screenshots` records them, and
- * `./go app-check` fails if a screen no longer matches its screenshot.
+ * shows how it changes them without a phone. `./gradlew recordRoborazziDebug` records them, and
+ * `./gradlew verifyRoborazziDebug` fails if a screen no longer matches its screenshot.
  */
 @RunWith(RobolectricTestRunner::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)

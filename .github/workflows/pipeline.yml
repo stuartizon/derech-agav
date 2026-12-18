@@ -12,8 +12,6 @@ on:
   pull_request:
     paths: &pipeline
       - "pipeline/**"
-      - "docker-compose.yml"
-      - "go"
       - ".github/workflows/pipeline.yml"
       - ".github/scripts/upload-to-r2"
   push:
@@ -32,10 +30,10 @@ jobs:
       - uses: actions/checkout@v7
 
       - name: Lint, type check and test
-        run: ./go check
+        run: pipeline/go check
 
       - name: Validate the map style
-        run: ./go validate-style
+        run: pipeline/go validate-style
 
   publish-map:
     name: Build and publish the Tel Aviv map and street shapes
@@ -68,12 +66,11 @@ jobs:
         id: changed
         run: |
           if [ "$GITHUB_EVENT_NAME" = workflow_dispatch ] || ! git diff --quiet HEAD^ HEAD -- \
-              pipeline/src/derech_agav_pipeline/map pipeline/map_checks \
-              pipeline/src/derech_agav_pipeline/street_shapes pipeline/street_shapes_checks \
-              pipeline/src/derech_agav_pipeline/street_ids pipeline/src/derech_agav_pipeline/street_matches \
-              pipeline/src/derech_agav_pipeline/street_index.py pipeline/processed/street-index.json \
-              pipeline/raw/osm.properties \
-              pipeline/Dockerfile pipeline/uv.lock docker-compose.yml; then
+              pipeline/src/derech_agav_pipeline/map pipeline/checks/map \
+              pipeline/src/derech_agav_pipeline/street_shapes pipeline/checks/street_shapes \
+              pipeline/src/derech_agav_pipeline/street_index pipeline/data/lookup/street-index.json \
+              pipeline/data/raw/osm.properties \
+              pipeline/Dockerfile pipeline/uv.lock pipeline/docker-compose.yml; then
             echo "map=true" >> "$GITHUB_OUTPUT"
           else
             echo "The map and street shapes builds didn't change, so there's nothing new to publish." >> "$GITHUB_STEP_SUMMARY"
@@ -81,15 +78,15 @@ jobs:
 
       - name: Download the pinned OpenStreetMap extract
         if: steps.changed.outputs.map
-        run: ./go download-osm
+        run: pipeline/go download-osm
 
       - name: Build and check the map
         if: steps.changed.outputs.map
-        run: ./go build-map
+        run: pipeline/go build-map
 
       - name: Build and check the street shapes
         if: steps.changed.outputs.map
-        run: ./go build-street-shapes
+        run: pipeline/go build-street-shapes
 
       - name: Publish the map and street shapes to R2
         id: publish
@@ -103,7 +100,7 @@ jobs:
           echo "tiles=$(sed -n 's/^sha256=//p' <<< "$map_pin")" >> "$GITHUB_OUTPUT"
           echo "street_shapes=$(sed -n 's/^sha256=//p' <<< "$streets_pin")" >> "$GITHUB_OUTPUT"
           {
-            echo "Built by run $GITHUB_RUN_ID on $GITHUB_REF_NAME from the OpenStreetMap extract pinned in pipeline/raw/osm.properties, $(sed -n 's/^url=//p' pipeline/raw/osm.properties)."
+            echo "Built by run $GITHUB_RUN_ID on $GITHUB_REF_NAME from the OpenStreetMap extract pinned in pipeline/data/raw/osm.properties, $(sed -n 's/^url=//p' pipeline/data/raw/osm.properties)."
             echo
             echo "tel-aviv.pmtiles, $(numfmt --to=si --suffix=B "$(stat -c %s "$map")"):"
             echo
@@ -158,9 +155,9 @@ jobs:
         id: changed
         run: |
           if [ "$GITHUB_EVENT_NAME" = workflow_dispatch ] || [ -n "$TILES" ] || ! git diff --quiet HEAD^ HEAD -- \
-              pipeline/processed/street-guide.en.json pipeline/processed/recordings.json pipeline/processed/pictures.json \
-              pipeline/processed/street-index.json pipeline/src/derech_agav_pipeline/stories pipeline/src/derech_agav_pipeline/map/style.json \
-              pipeline/Dockerfile pipeline/uv.lock docker-compose.yml; then
+              pipeline/data/processed/street-guide.en.json pipeline/data/processed/recordings.json pipeline/data/processed/pictures.json \
+              pipeline/data/lookup/street-index.json pipeline/src/derech_agav_pipeline/stories pipeline/src/derech_agav_pipeline/map/style.json \
+              pipeline/Dockerfile pipeline/uv.lock pipeline/docker-compose.yml; then
             echo "changed=true" >> "$GITHUB_OUTPUT"
           else
             echo "The stories, the map and its style didn't change, so there's nothing new to publish." >> "$GITHUB_STEP_SUMMARY"
@@ -173,7 +170,7 @@ jobs:
         if: steps.changed.outputs.changed
         run: |
           mkdir -p pipeline/out
-          ./go build-stories
+          pipeline/go build-stories
 
       # The recordings are uploaded when they're recorded. The manifest is written only if every
       # one the stories file lists is on R2, so the app never sees a recording it can't download.
@@ -186,9 +183,9 @@ jobs:
           aws s3 cp --endpoint-url "$R2_ENDPOINT" --no-progress s3://derech-agav/app/manifest/v2.json \
               pipeline/out/current-manifest.json || echo "There's no manifest on R2 yet."
           if [ -n "$TILES" ]; then
-            ./go build-manifest out/recordings-on-r2.txt --tiles "$TILES" --street-shapes "$STREET_SHAPES"
+            pipeline/go build-manifest out/recordings-on-r2.txt --tiles "$TILES" --street-shapes "$STREET_SHAPES"
           else
-            ./go build-manifest out/recordings-on-r2.txt
+            pipeline/go build-manifest out/recordings-on-r2.txt
           fi
 
       # The files first, then the manifest that points to them, so the manifest never points to a

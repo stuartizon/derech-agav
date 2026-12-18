@@ -3,7 +3,7 @@ name: Find pictures
 # Finds a picture of who or what each story is about, or each named story, on Wikidata and
 # Wikimedia Commons: Claude picks the story's Wikidata entry, and its picture is cropped square.
 # Uploads each new picture to R2 under app/pictures/, and commits
-# pipeline/processed/pictures.json, which lists them with their credits, back to the branch it's
+# pipeline/data/processed/pictures.json, which lists them with their credits, back to the branch it's
 # started on. Claude's answers cost money, so it only runs by hand from the Actions tab. A story
 # already looked up isn't looked up again unless it has changed, or it's named and "again" is
 # ticked. Then it puts a page for checking the pictures on R2, at review/pictures-<branch>.html,
@@ -56,7 +56,7 @@ jobs:
           mapfile -t names < <(printf '%s\n' "$NAMES" | sed '/^[[:space:]]*$/d')
           flags=()
           if [ "$AGAIN" = true ]; then flags+=(--again); fi
-          ./go find-pictures "${flags[@]}" "${names[@]}" | tee find.log
+          pipeline/go find-pictures "${flags[@]}" "${names[@]}" | tee find.log
           grep '^Found' find.log >> "$GITHUB_STEP_SUMMARY" || true
 
       # Even after a failure, upload what the run found: it saves as it goes.
@@ -73,7 +73,7 @@ jobs:
       - name: Commit the list of pictures
         if: always() && steps.upload.outcome == 'success'
         run: |
-          git add pipeline/processed/pictures.json
+          git add pipeline/data/processed/pictures.json
           if git diff --cached --quiet; then
             echo "Nothing changed."
             exit 0
@@ -86,7 +86,7 @@ jobs:
       - name: Put the review page on R2
         if: always() && steps.upload.outcome == 'success'
         run: |
-          ./go review-pictures
+          pipeline/go review-pictures
           key="review/pictures-${GITHUB_REF_NAME//\//-}.html"
           aws s3 cp --endpoint-url "$R2_ENDPOINT" --no-progress \
             --content-type "text/html; charset=utf-8" --cache-control "no-cache" \
