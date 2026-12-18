@@ -10,15 +10,15 @@ PIPELINE = Path(__file__).parents[2]
 
 
 def rows() -> list[dict]:
-    return json.loads((PIPELINE / "lookup/street-index.json").read_text())["streets"]
+    return json.loads((PIPELINE / "data/lookup/street-index.json").read_text())["streets"]
 
 
 def test_no_row_is_a_draft() -> None:
     drafts = [row["name_osm"] for row in rows() if row.get("draft")]
 
     assert drafts == [], (
-        "Check these streets' draft rows in pipeline/lookup/street-index.json, fix the ID, the "
-        'guide entry or the English name if they\'re wrong, and remove "draft"'
+        "Check these streets' draft rows in pipeline/data/lookup/street-index.json, fix the ID, "
+        'the guide entry or the English name if they\'re wrong, and remove "draft"'
     )
 
 
@@ -36,7 +36,7 @@ def test_has_one_row_per_street_with_only_what_is_used() -> None:
 
 
 def test_every_id_is_a_code_in_the_street_register_or_one_of_our_own() -> None:
-    register = json.loads((PIPELINE / "raw/street-register.json").read_text())["rows"]
+    register = json.loads((PIPELINE / "data/raw/street-register.json").read_text())["rows"]
     official = {row["code"] for row in register if row["code"] == row["official_code"]}
 
     wrong = [row for row in rows() if row["id"] < FIRST_OWN_ID and row["id"] not in official]
@@ -45,7 +45,7 @@ def test_every_id_is_a_code_in_the_street_register_or_one_of_our_own() -> None:
 
 
 def test_every_matched_entry_is_one_entry_with_text_in_the_guide() -> None:
-    guide = json.loads((PIPELINE / "raw/street-guide.json").read_text())["entries"]
+    guide = json.loads((PIPELINE / "data/raw/street-guide.json").read_text())["entries"]
     told = Counter(entry["name"] for entry in guide if entry["text"])
 
     wrong = [
@@ -63,7 +63,9 @@ def test_every_named_street_has_an_english_name() -> None:
         if row["name_en"] is None and not row["name_osm"].isdigit()
     ]
 
-    assert missing == [], "Give these streets an English name in pipeline/lookup/street-index.json"
+    assert missing == [], (
+        "Give these streets an English name in pipeline/data/lookup/street-index.json"
+    )
 
 
 def test_english_names_follow_the_naming_rules() -> None:
@@ -118,5 +120,5 @@ def test_pieces_of_one_street_have_one_english_name() -> None:
     split = {id: sorted(n or "" for n in ids) for id, ids in names.items() if len(ids) > 1}
 
     assert split == {}, (
-        "Give each of these streets one English name in pipeline/lookup/street-index.json"
+        "Give each of these streets one English name in pipeline/data/lookup/street-index.json"
     )

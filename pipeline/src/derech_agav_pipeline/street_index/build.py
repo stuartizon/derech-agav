@@ -56,7 +56,7 @@ def report(new: list[dict], gone: list[dict]) -> str:
     parts = []
     if new:
         parts.append(
-            f"**{_streets(len(new))} new**, with rows in `pipeline/lookup/street-index.json`. "
+            f"**{_streets(len(new))} new**, with rows in `pipeline/data/lookup/street-index.json`. "
             "Check each row with `draft`, by hand or by asking Claude: the ID and the story, which "
             "matched as the table says, and the English name, which comes from OpenStreetMap and "
             "may not follow our rules (see English names in pipeline/README.md). Fix what's "
