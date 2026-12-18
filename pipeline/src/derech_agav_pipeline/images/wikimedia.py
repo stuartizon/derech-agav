@@ -62,13 +62,16 @@ class Wikimedia:
                 prop="imageinfo",
                 iiprop="url|extmetadata",
                 iiurlwidth=_WIDTH,
+                redirects=1,
             )["query"]
-            # Commons answers with each title as it spells it, with spaces, not underscores.
-            spelled = {n["to"]: n["from"] for n in found.get("normalized", [])}
+            # Commons answers with each title as it spells it, with spaces, not underscores, and
+            # under its new name if it has been renamed, so each is traced back to the name given.
+            asked = {n["to"]: n["from"] for n in found.get("normalized", [])}
+            asked |= {r["to"]: asked.get(r["from"], r["from"]) for r in found.get("redirects", [])}
             for page in found["pages"].values():
                 if "imageinfo" not in page:
                     continue
-                title = spelled.get(page["title"], page["title"])
+                title = asked.get(page["title"], page["title"])
                 found_files[title.removeprefix("File:")] = _file(page["imageinfo"][0])
         return found_files
 
