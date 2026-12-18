@@ -16,9 +16,9 @@ There are several raw data sources that we consume:
 
 | Source | What it gives us | Data velocity | Kept in |
 | --- | --- | --- | --- |
-| Mapping data from the [OpenStreetMap extract for Israel](https://download.geofabrik.de/asia/israel-and-palestine.html) | The offline map, and the street shapes the app works out your street from | Assumed to change daily | Cloudflare R2, as it's too large to commit. Referenced in `raw/osm.properties` |
-| The Israeli government [street register](https://data.gov.il/he/datasets/population_authority/israel-streets-synom) | Official street codes, which become our permanent street IDs | Infrequently | Parsed into `raw/street-register.json` |
-| The Tel Aviv-Yafo Municipality's [street guide](https://he.wikisource.org/wiki/מדריך_רחובות_תל_אביב_יפו) on Hebrew Wikisource and attached PDFs | The text the stories start from, one entry per street namesake | Infrequently | Parsed into `raw/street-guide.json` |
+| Mapping data from the [OpenStreetMap extract for Israel](https://download.geofabrik.de/asia/israel-and-palestine.html) | The offline map, and the street shapes the app works out your street from | Assumed to change daily | Cloudflare R2, as it's too large to commit. Referenced in `data/raw/osm.properties` |
+| The Israeli government [street register](https://data.gov.il/he/datasets/population_authority/israel-streets-synom) | Official street codes, which become our permanent street IDs | Infrequently | Parsed into `data/raw/street-register.json` |
+| The Tel Aviv-Yafo Municipality's [street guide](https://he.wikisource.org/wiki/מדריך_רחובות_תל_אביב_יפו) on Hebrew Wikisource and attached PDFs | The text the stories start from, one entry per street namesake | Infrequently | Parsed into `data/raw/street-guide.json` |
 
 ## Outputs
 
@@ -39,7 +39,7 @@ These outputs are all hosted on Cloudflare R2, along with the various recordings
 ### The street index
 We need to join several raw sources in order to create it, but we commit it to the repo so that we can track changes on it, and it's used as an input to several other steps.
 
-This is the file `lookup/street-index.json` with one row for each street, created by matching the street names from OSM to the names in the street register, as well as the entries in the guide. Each street is listed here uniquely, with its relevant guide entry and preferred English spelling.
+This is the file `data/lookup/street-index.json` with one row for each street, created by matching the street names from OSM to the names in the street register, as well as the entries in the guide. Each street is listed here uniquely, with its relevant guide entry and preferred English spelling.
 
 
 Having this committed to the repo ensures that builds match and name streets the same way every time, and we can easily identify when streets are added or renamed in our raw sources. This is discussed in more detail below.
@@ -48,14 +48,18 @@ The matching only drafts a row, the first time a street appears. After that the 
 
 ## Structure
 ```
-└── pipeline                     
-    ├── map_checks                     # Tests run on the real built map
-    ├── lookup                         # Lists we keep by hand, or by asking Claude: the street index, the word pointing dictionary
-    ├── processed                      # Processed datasets: translated street guide, recordings, pictures
-    ├── raw                            # Raw datasets: street guide, street register, pictures not on Commons, and the pin to the OSM extract on R2
-    ├── src                            
+└── pipeline
+    ├── checks                         # Tests run on the real built files, one folder each
+    │   ├── map                        # the built map
+    │   ├── street_guide               # the parsed guide
+    │   └── street_shapes              # the built street shapes
+    ├── data
+    │   ├── lookup                     # Lists we keep by hand, or by asking Claude: the street index, the word pointing dictionary
+    │   ├── processed                  # Processed datasets: translated street guide, recordings, pictures
+    │   └── raw                        # Raw datasets: street guide, street register, pictures not on Commons, and the pin to the OSM extract on R2
+    ├── src
     │   └── derech_agav_pipeline       # The pipeline's code, one package per step
-    │       ├── map                    # build-map: sea, city edge, English street names, Planetiler
+    │       ├── map                    # build-map: sea, city edge, English street names, Planetiler, map style
     │       ├── pictures               # find-pictures and review-pictures
     │       ├── recordings             # record-stories and review-recordings
     │       ├── stories                # build-stories and build-manifest
@@ -63,9 +67,10 @@ The matching only drafts a row, the first time a street appears. After that the 
     │       ├── street_index           # build-street-index: IDs, guide entries and English names
     │       ├── street_register        # fetch-street-register
     │       └── street_shapes          # build-street-shapes
-    ├── street_guide_checks            # Tests run on the real parsed guide
-    ├── street_shapes_checks           # Tests run on the real built street shapes
-    └── tests                          # Unit tests, on a small hand-made map
+    ├── tests                          # Unit tests on small hand-made data, a folder for each package
+    ├── docker-compose.yml             # The pipeline and Planetiler containers
+    ├── Dockerfile                     # The Python environment
+    └── go                             # Shortcuts for every pipeline command
 
 ```
 
@@ -90,7 +95,7 @@ The register is published on data.gov.il and changes only when streets are named
 flowchart LR
   datagov[(Street register on data.gov.il)]
   fetchRegister[[fetch-street-register]]
-  register(raw/street-register.json)
+  register(data/raw/street-register.json)
 
   datagov --> fetchRegister --> register
   
@@ -103,7 +108,7 @@ flowchart LR
 ### Fetching and translating the street guide
 The guide is a 2005 book, with a few streets named each year since then. The parsed text is committed to the repo and can be reviewed in a pull request.
 
-Afterwards we translate the guide's entries into English using Claude, into `processed/street-guide.en.json`. This translation reads the street index for its English street names, so that the stories and streets spell the names consistently with each other. As this uses Claude under the hood and each run costs money, it's run by hand, not in the CI. The result is committed back to the repo and can be reviewed in a pull request. 
+Afterwards we translate the guide's entries into English using Claude, into `data/processed/street-guide.en.json`. This translation reads the street index for its English street names, so that the stories and streets spell the names consistently with each other. As this uses Claude under the hood and each run costs money, it's run by hand, not in the CI. The result is committed back to the repo and can be reviewed in a pull request. 
 
 In the output file we keep a hash of the Hebrew text, prompt and model, so if the data is the same or if a run interrupts halfway, a restart skips the previous entries. An entry is only translated again when its Hebrew text, the prompt or the model changes.
 
@@ -112,9 +117,9 @@ flowchart LR
   wikisource[(Street guide on Wikisource)]
   fetchGuide[[fetch-street-guide]]
   translate[[translate-street-guide]]
-  guide(raw/street-guide.json)
-  english(processed/street-guide.en.json)
-  index(lookup/street-index.json)
+  guide(data/raw/street-guide.json)
+  english(data/processed/street-guide.en.json)
+  index(data/lookup/street-index.json)
 
   wikisource --> fetchGuide --> guide --> translate --> english
   index --> translate
@@ -126,7 +131,7 @@ flowchart LR
 ```
 
 ### Recording the guide entries
-The stories (in English) are recorded with Gemini TTS's Sadaltager voice. However, these guide entries are filled with Hebrew (transliterated) words and names and places from other languages. It turns out that Gemini pronounces these best when they are written in Hebrew characters. To assist with the pronunciation, we maintain a word pointing dictionary `lookup/word-pointing.json`. While this might seem like a backwards step, after we've translated these words from Hebrew to English, it's only for the purpose of making the recording - the text will appear still in English on the user's phone screen.
+The stories (in English) are recorded with Gemini TTS's Sadaltager voice. However, these guide entries are filled with Hebrew (transliterated) words and names and places from other languages. It turns out that Gemini pronounces these best when they are written in Hebrew characters. To assist with the pronunciation, we maintain a word pointing dictionary `data/lookup/word-pointing.json`. While this might seem like a backwards step, after we've translated these words from Hebrew to English, it's only for the purpose of making the recording - the text will appear still in English on the user's phone screen.
 
 After matching with the word pointing list, each story is recorded with gemini-3.8-flash-tts. The recording is rechecked to see if there are any words read differently to how they were intended, and can be retaken up to 4 times. As this is also a potentially expensive step to run, it is done by hand, not in the CI.
 
@@ -135,10 +140,10 @@ In the output file we keep a hash of the text, model, voice and style, so a stor
 
 ```mermaid
 flowchart LR
-  english(processed/street-guide.en.json)
-  wordPointing(lookup/word-pointing.json)
+  english(data/processed/street-guide.en.json)
+  wordPointing(data/lookup/word-pointing.json)
   recordStories[[record-stories]]
-  recordings(processed/recordings.json)
+  recordings(data/processed/recordings.json)
   audio@{ shape: st-rect, label: "app/audio/#lt;sha256#gt;.mp3" }
   english & wordPointing --> recordStories --> recordings & audio
 
@@ -154,7 +159,7 @@ flowchart LR
 ### Finding the images
 Each story shows a picture of who or what it's about, taken from Wikimedia Commons. Every image must be on Commons, so if we want one that isn't, we upload it there first. We only allow images which are public domain, CC0, CC BY or CC BY-SA.
 
-The chosen images are listed in `processed/images.json`, one entry per story that has a picture: the story's English name, the Commons file, and optionally the part of it to crop to. Stories with no picture are left out. This file is edited by hand, or by asking Claude to change it, and every entry is checked in a pull request.
+The chosen images are listed in `data/processed/images.json`, one entry per story that has a picture: the story's English name, the Commons file, and optionally the part of it to crop to. Stories with no picture are left out. This file is edited by hand, or by asking Claude to change it, and every entry is checked in a pull request.
 
 `find-images` adds entries for stories that aren't in the file yet. It searches Wikidata (the database behind Wikipedia) by the story's English and Hebrew names, ignoring titles, uses Claude to check it's the right entry from the story's text, and takes that entry's Commons image. Claude isn't entirely reliable here, which is why every choice is checked. It costs money, so it's run by hand. Stories it finds nothing for are asked about again on the next run.
 
@@ -162,9 +167,9 @@ The images themselves are built from this file in the main CI (see [Main CI](#ma
 
 ```mermaid
 flowchart LR
-  english(processed/street-guide.en.json)
+  english(data/processed/street-guide.en.json)
   findImages[[find-images]]
-  choices(processed/images.json)
+  choices(data/processed/images.json)
 
   english --> findImages --> choices
 
@@ -178,7 +183,7 @@ flowchart LR
 ## Monthly refresh
 On the first day of each month, we refresh the OSM data. OSM is assumed to change fairly frequently, so this process allows us to pick up the latest edits, rebuilding the map and the street shapes. This process is also how new streets get added to the street index, so it's worth running by hand to pick up new streets, for example after a street is named.
 
-Because [Geofabrik](https://download.geofabrik.de/asia/israel-and-palestine.html) only keeps the latest extract of the raw OSM data, the first thing we do in this pipeline is fetch the raw data and upload it to our R2 bucket, with a unique hash. We pin the new version in `raw/osm.properties`. Then we update the street index, using the OSM data, the street register and guide. (This process is explained in more detail [here](#the-street-index)).
+Because [Geofabrik](https://download.geofabrik.de/asia/israel-and-palestine.html) only keeps the latest extract of the raw OSM data, the first thing we do in this pipeline is fetch the raw data and upload it to our R2 bucket, with a unique hash. We pin the new version in `data/raw/osm.properties`. Then we update the street index, using the OSM data, the street register and guide. (This process is explained in more detail [here](#the-street-index)).
 
 If there are changes, they are committed back to the repo, and this process opens a pull request (which triggers the main CI build on merge).
 
@@ -187,10 +192,10 @@ flowchart TD
   osm[(OpenStreetMap, from Geofabrik)]
   keep[[Upload to R2]]
   r2osm@{ shape: rect, label: "raw/osm/#lt;sha256#gt;.osm.pbf" }
-  register(raw/street-register.json)
-  guide(raw/street-guide.json)
+  register(data/raw/street-register.json)
+  guide(data/raw/street-guide.json)
   buildIndex[[build-street-index]]
-  streetIndex(lookup/street-index.json)
+  streetIndex(data/lookup/street-index.json)
 
   osm --> keep --> r2osm --> buildIndex
   register & guide --> buildIndex
@@ -208,7 +213,7 @@ flowchart TD
 ## Main CI
 On commit to main, the CI joins the OSM data (from the pinned extract) to the street index, to produce the vector map and the street shapes json. This only runs when the pin, the street index or the map code changes.
 
-`build-images` needs no Claude, since everything it needs is in `processed/images.json` (see [Finding the images](#finding-the-images)). Each image is named on R2 by a hash of what it's made from: the Commons file, the crop and a version number for the crop code, as `app/images/<sha256>.webp`. So build-images can work out every image's name from the file, and only downloads and crops the ones not yet on R2. It also fetches each image's credit from Commons for the stories file. Then `build-stories` joins the English translation, the recordings, the images and the street index into the stories file. The audio is already on R2, uploaded by the workflow that recorded it.
+`build-images` needs no Claude, since everything it needs is in `data/processed/images.json` (see [Finding the images](#finding-the-images)). Each image is named on R2 by a hash of what it's made from: the Commons file, the crop and a version number for the crop code, as `app/images/<sha256>.webp`. So build-images can work out every image's name from the file, and only downloads and crops the ones not yet on R2. It also fetches each image's credit from Commons for the stories file. Then `build-stories` joins the English translation, the recordings, the images and the street index into the stories file. The audio is already on R2, uploaded by the workflow that recorded it.
 
 Once the map outputs and the stories file have been uploaded to R2, along with the map style, `build-manifest` checks every recording the stories list is on R2, then updates the manifest file to point to them and uploads that. This runs when the stories, the map or its style change.
 
@@ -222,19 +227,19 @@ config:
 ---
 flowchart TD
   r2osm@{ shape: rect, label: "raw/osm/#lt;sha256#gt;.osm.pbf" }
-  streetIndex(lookup/street-index.json)
+  streetIndex(data/lookup/street-index.json)
   buildMap[[build-map]]
   buildShapes[[build-street-shapes]]
   tiles@{ shape: rect, label: "app/map/#lt;sha256#gt;.pmtiles" }
   shapes@{ shape: rect, label: "app/street-shapes/#lt;sha256#gt;.geojson" }
-  english(processed/street-guide.en.json)
-  recordings(processed/recordings.json)
-  choices(processed/images.json)
+  english(data/processed/street-guide.en.json)
+  recordings(data/processed/recordings.json)
+  choices(data/processed/images.json)
   buildImages[[build-images]]
   images@{ shape: st-rect, label: "app/images/#lt;sha256#gt;.webp" }
   buildStories[[build-stories]]
   stories@{ shape: rect, label: "app/stories/#lt;sha256#gt;.json" }
-  mapStyle(map-style/style.json)
+  mapStyle(src/derech_agav_pipeline/map/style.json)
   buildManifest[[build-manifest]]
   manifest@{ shape: rect, label: "app/manifest/v2.json" }
   r2osm & streetIndex --> buildMap & buildShapes
@@ -256,9 +261,9 @@ flowchart TD
 
 ## asdasdfasdfasdfasdfasdfasdfasf
 
-`raw/` holds only copies of outside data, written by the fetch commands and the refresh workflow, or a pin to one. Don't edit them by hand; fetch them again.
+`data/raw/` holds only copies of outside data, written by the fetch commands and the refresh workflow, or a pin to one. Don't edit them by hand; fetch them again.
 
-`processed/` holds what our code makes from the sources, with fixes made by hand that later runs keep:
+`data/processed/` holds what our code makes from the sources, with fixes made by hand that later runs keep:
 
 - `street-guide.en.json`: the guide's English translation (see [Translating it](#translating-it)).
 - `pointed-names.json`: the Hebrew names the stories are recorded with (see [Pointed names](#pointed-names)).
@@ -274,7 +279,7 @@ Steps are grey, and each is a `./go` command, apart from uploading to R2. Arrows
 
 ### On a merge to main
 
-This runs in CI on a merge to `main`. The map and street shapes are built when the map or street shapes code, `lookup/street-index.json` or the pin change. It builds from the pinned extract, so the same commit always gives the same map and street shapes, and both come from the same OpenStreetMap data. `build-street-shapes` only reads `lookup/street-index.json`, and gives each street the ID in its row. A street with no row fails the build. `build-map` reads it too, to label each street with its English name. Since the extract is pinned, new streets only come with a refresh, which adds their rows (see below), or a change to which streets the build takes.
+This runs in CI on a merge to `main`. The map and street shapes are built when the map or street shapes code, `data/lookup/street-index.json` or the pin change. It builds from the pinned extract, so the same commit always gives the same map and street shapes, and both come from the same OpenStreetMap data. `build-street-shapes` only reads `data/lookup/street-index.json`, and gives each street the ID in its row. A street with no row fails the build. `build-map` reads it too, to label each street with its English name. Since the extract is pinned, new streets only come with a refresh, which adds their rows (see below), or a change to which streets the build takes.
 
 Then the manifest is written when the stories, the map or its style change: `build-stories` builds the stories file, and once `build-manifest` has checked that every recording it lists is on R2, CI uploads it and the style, and then the manifest that points to them and to the map (see [Publishing the stories and the map](#publishing-the-stories-and-the-map)).
 
@@ -293,10 +298,10 @@ flowchart TD
     buildManifest["build-manifest"]
 
     r2osm@{ shape: rect, label: "raw/osm/#lt;sha256#gt;.osm.pbf" }
-    streetIndex("lookup/street-index.json")
-    english("processed/street-guide.en.json")
-    recordings("processed/recordings.json")
-    mapStyle("map-style/style.json")
+    streetIndex("data/lookup/street-index.json")
+    english("data/processed/street-guide.en.json")
+    recordings("data/processed/recordings.json")
+    mapStyle("src/derech_agav_pipeline/map/style.json")
     tiles@{ shape: rect, label: "app/map/#lt;sha256#gt;.pmtiles" }
     shapes@{ shape: rect, label: "app/street-shapes/#lt;sha256#gt;.geojson" }
     audio@{ shape: st-rect, label: "app/audio/#lt;sha256#gt;.mp3" }
@@ -319,7 +324,7 @@ flowchart TD
 
 ### Refreshing the OpenStreetMap data
 
-This runs in CI on the first of each month, or by hand. It's the only way new OpenStreetMap data comes in. It builds the map and street shapes from the new extract to check them, with `build-street-shapes --add-new-streets`, which adds a row to `lookup/street-index.json` for each new street, from the register and the guide. Then it opens a pull request that changes the pin, with those rows to check, and says whether the checks passed. Merging that pull request runs the build above.
+This runs in CI on the first of each month, or by hand. It's the only way new OpenStreetMap data comes in. It builds the map and street shapes from the new extract to check them, with `build-street-shapes --add-new-streets`, which adds a row to `data/lookup/street-index.json` for each new street, from the register and the guide. Then it opens a pull request that changes the pin, with those rows to check, and says whether the checks passed. Merging that pull request runs the build above.
 
 ```mermaid
 flowchart TD
@@ -330,9 +335,9 @@ flowchart TD
     buildShapes["build-street-shapes<br>--add-new-streets"]
 
     r2osm@{ shape: rect, label: "raw/osm/#lt;sha256#gt;.osm.pbf" }
-    register("raw/street-register.json")
-    guide("raw/street-guide.json")
-    streetIndex("lookup/street-index.json,<br>with rows for new streets")
+    register("data/raw/street-register.json")
+    guide("data/raw/street-guide.json")
+    streetIndex("data/lookup/street-index.json,<br>with rows for new streets")
 
     osm --> keep --> r2osm --> buildMap & buildShapes
     register & guide --> buildShapes
@@ -359,10 +364,10 @@ flowchart TD
     fetchGuide["fetch-street-guide"]
     translate["translate-street-guide"]
 
-    register("raw/street-register.json")
-    guide("raw/street-guide.json")
-    english("processed/street-guide.en.json")
-    index("lookup/street-index.json")
+    register("data/raw/street-register.json")
+    guide("data/raw/street-guide.json")
+    english("data/processed/street-guide.en.json")
+    index("data/lookup/street-index.json")
 
     datagov --> fetchRegister --> register
     wikisource --> fetchGuide --> guide --> translate --> english
@@ -385,7 +390,7 @@ The app bundles the map, street shapes and style that the manifest names when it
 | --- | --- | --- |
 | `check` | In CI on every pull request | Lints and tests the code on a small hand-made map, so it needs nothing from outside |
 | **Refresh OpenStreetMap data** | In CI, on the first of each month, or when started by hand from the Actions tab | OpenStreetMap changes every day, so new data comes in on purpose, in a pull request you can review, rather than with whatever else merges |
-| `download-osm`, `build-map`, `build-street-shapes` | In CI's **publish-map** job, after a merge to `main` that changes their code, the pinned extract or `lookup/street-index.json`, or when started by hand from the Actions tab | The extract is too large to commit, so CI builds from the pinned one and uploads the results to R2. On `main`, the manifest then points to them |
+| `download-osm`, `build-map`, `build-street-shapes` | In CI's **publish-map** job, after a merge to `main` that changes their code, the pinned extract or `data/lookup/street-index.json`, or when started by hand from the Actions tab | The extract is too large to commit, so CI builds from the pinned one and uploads the results to R2. On `main`, the manifest then points to them |
 | `fetch-street-guide` | By hand, on your own computer | The guide is a 2005 book that rarely changes, the streets named since then come a few a year, and the parsed text is reviewed in a pull request. The municipality's site turns away cloud machines |
 | `fetch-street-register` | By hand, on your own computer | data.gov.il turns away some cloud machines. The register changes only when streets are named |
 | `translate-street-guide` | By hand | Each run costs money, and the translation is reviewed in a pull request |
@@ -397,7 +402,7 @@ They're all in one Python project because they share code, and the street shapes
 
 ### Checking new streets
 
-A street with no row in `lookup/street-index.json`, because it's new in OpenStreetMap or was renamed there, gets one when the street shapes are built with `--add-new-streets`, as the refresh workflow does. Without it, the build fails until the street has a row. Where its name is the same as a name in the register, or as an entry in the guide, that part says `"same name"`. Otherwise it says `"similar name"`, `"own"` for an ID of our own, or `"none"` for no story found. Its English name is OpenStreetMap's. Each row also has `checked`, which is `true` only when both parts are `"same name"` and it has an English name (or is a numbered street), and `false` for a person to check. The street shapes checks fail while any street's row has `"checked": false`, and so does `./go check`, so nothing unchecked is published.
+A street with no row in `data/lookup/street-index.json`, because it's new in OpenStreetMap or was renamed there, gets one when the street shapes are built with `--add-new-streets`, as the refresh workflow does. Without it, the build fails until the street has a row. Where its name is the same as a name in the register, or as an entry in the guide, that part says `"same name"`. Otherwise it says `"similar name"`, `"own"` for an ID of our own, or `"none"` for no story found. Its English name is OpenStreetMap's. Each row also has `checked`, which is `true` only when both parts are `"same name"` and it has an English name (or is a numbered street), and `false` for a person to check. The street shapes checks fail while any street's row has `"checked": false`, and so does `./go check`, so nothing unchecked is published.
 
 The refresh workflow's pull request brings in the new rows, and says how many need checking. On its branch, for each row with `"checked": false`, fix the `id` and `register_name` (see [Street IDs](#street-ids)) or the `guide_entry` (see [Matching it to the streets](#matching-it-to-the-streets)) if they're wrong, setting that part's `_matched_by` to `"by hand"`, check the `name_en` against the rules in [English names](#english-names), and set `checked` to `true`. Pushing that runs CI on the pull request. If the street is new in the register too, run `./go fetch-street-register` on your own computer first.
 
@@ -405,7 +410,7 @@ Rows are never changed or removed once they're there, so a street keeps its ID a
 
 ## Running it
 
-It runs in Docker, so the only thing to install is [Docker](https://docs.docker.com/get-docker/). `Dockerfile` pins the Python environment: Python, [uv](https://docs.astral.sh/uv/) and the locked dependencies. Planetiler runs in its own container, from its official image pinned in `docker-compose.yml` at the root of the repo. Both mount the repo, and `./go` at the root of the repo wraps the commands. CI runs the same commands. From the root of the repo:
+It runs in Docker, so the only thing to install is [Docker](https://docs.docker.com/get-docker/). `Dockerfile` pins the Python environment: Python, [uv](https://docs.astral.sh/uv/) and the locked dependencies. Planetiler runs in its own container, from its official image pinned in `docker-compose.yml`. Both mount the repo. `./go`, beside them in `pipeline/`, is a small bash script of shortcuts for every pipeline command: run it with no arguments to list them. It works from any folder, with paths relative to `pipeline/`, and CI runs the same commands as `pipeline/go`. From `pipeline/`:
 
 ```sh
 ./go check               # lint, check formatting, type check and test, as CI does
@@ -415,7 +420,9 @@ It runs in Docker, so the only thing to install is [Docker](https://docs.docker.
 
 `./go test` first builds a small test map from the hand-made extract in `tests/osm_fixture.py`, through the same four steps, and the tests check it. Running pytest on its own needs that map, so use `./go test`. Each command rebuilds the Python image first if its Dockerfile or dependencies changed.
 
-For anything else, `docker compose run --rm pipeline <command>` runs it in the image. They run in `pipeline/`, so paths are relative to it.
+The code is in `src/derech_agav_pipeline/`, one package for each part of the pipeline. Its tests are in `tests/`, in a folder for each package, and run on small hand-made data. The checks in `checks/`, one folder for each built file, run on the real files after the command that builds them, not with `./go test`.
+
+For anything else, `docker compose run --rm pipeline <command>`, from `pipeline/`, runs it in the image, with paths relative to `pipeline/`.
 
 ## The map
 
@@ -426,13 +433,13 @@ For anything else, `docker compose run --rm pipeline <command>` runs it in the i
 ./go build-map           # writes pipeline/out/tel-aviv.pmtiles and checks it
 ```
 
-`./go build-map` runs five steps, each in its own container: `build-sea` (Python) builds the sea from the coastline, `build-city-edge` (Python) builds the land outside Tel Aviv-Yafo and the city limit from its municipal boundary, so the style can set the city apart from its neighbours, `name-streets` (Python) copies the extract with each street's English name from `lookup/street-index.json` in place of OpenStreetMap's `name:en`, so the map labels streets with the same names as the app (see [English names](#english-names)), Planetiler builds the tiles from that copy with the schema in `src/derech_agav_pipeline/map/planetiler.yml`, which also sets the map's bounds and zooms, and `check-map` (Python) checks the result. They share files through the mounted repo. Then the tests in `map_checks/` check the real map: that real streets have our English names, the sea and beaches are where they should be, Ramat Gan is outside the city, and it fits the 20 MB size budget. To upgrade Planetiler, change its image version and digest in `docker-compose.yml`.
+`./go build-map` runs five steps, each in its own container: `build-sea` (Python) builds the sea from the coastline, `build-city-edge` (Python) builds the land outside Tel Aviv-Yafo and the city limit from its municipal boundary, so the style can set the city apart from its neighbours, `name-streets` (Python) copies the extract with each street's English name from `data/lookup/street-index.json` in place of OpenStreetMap's `name:en`, so the map labels streets with the same names as the app (see [English names](#english-names)), Planetiler builds the tiles from that copy with the schema in `src/derech_agav_pipeline/map/planetiler.yml`, which also sets the map's bounds and zooms, and `check-map` (Python) checks the result. They share files through the mounted repo. Then the tests in `checks/map/` check the real map: that real streets have our English names, the sea and beaches are where they should be, Ramat Gan is outside the city, and it fits the 20 MB size budget. To upgrade Planetiler, change its image version and digest in `docker-compose.yml`.
 
 The map isn't committed to the repo ([ADR 0004](../docs/adr/0004-maplibre-with-offline-openstreetmap-tiles.md)). The **publish-map** job of the Pipeline workflow builds it from the pinned extract, checks it and uploads it to Cloudflare R2 ([ADR 0028](../docs/adr/0028-keep-map-files-on-r2-by-content-hash.md)). Each file is stored under its own SHA-256, such as `app/map/<sha256>.pmtiles`, under `app/` with everything else the app downloads, so a URL always gives the same bytes. It runs when a change to the map build or the pinned extract merges to `main`, or when you run the Pipeline workflow by hand from the Actions tab, on any branch. On `main`, the publish-manifest job then points the manifest's `map` entry to it (see [Publishing the stories and the map](#publishing-the-stories-and-the-map)). A map built on a branch is uploaded, and its summary gives its hash, but the manifest never points to it.
 
 ### The OpenStreetMap extract
 
-Every build uses the extract that `raw/osm.properties` pins, by URL and SHA-256 ([ADR 0029](../docs/adr/0029-build-the-map-from-a-pinned-openstreetmap-extract.md)), so a build of the same commit always gives the same map and street shapes, wherever it runs. `./go download-osm` downloads it and checks it. Geofabrik only keeps today's extract, so the pinned ones are kept on R2, as `raw/osm/<sha256>.osm.pbf`.
+Every build uses the extract that `data/raw/osm.properties` pins, by URL and SHA-256 ([ADR 0029](../docs/adr/0029-build-the-map-from-a-pinned-openstreetmap-extract.md)), so a build of the same commit always gives the same map and street shapes, wherever it runs. `./go download-osm` downloads it and checks it. Geofabrik only keeps today's extract, so the pinned ones are kept on R2, as `raw/osm/<sha256>.osm.pbf`.
 
 The **Refresh OpenStreetMap data** workflow brings in new data. It runs on the first of each month, or by hand from the Actions tab. It downloads today's extract from Geofabrik (`./go download-latest-osm`), uploads it to R2, builds the map and street shapes from it to check them, and opens a pull request that changes the pin, saying whether the checks passed. If the extract hasn't changed, it does nothing. See [Checking new streets](#checking-new-streets) for what to do with the pull request.
 
@@ -443,10 +450,10 @@ The **Refresh OpenStreetMap data** workflow brings in new data. It runs on the f
 ```sh
 ./go download-osm        # if you haven't already
 ./go build-street-shapes # writes pipeline/out/street-shapes.geojson and checks it
-./go build-street-shapes --add-new-streets  # also adds rows to lookup/street-index.json for new streets
+./go build-street-shapes --add-new-streets  # also adds rows to data/lookup/street-index.json for new streets
 ```
 
-Each feature is one street: all the OpenStreetMap ways with the same Hebrew `name`, counting the Hebrew geresh and gershayim (׳ ״) as a plain apostrophe and quote mark, since OpenStreetMap spells some streets both ways, joined into a `MultiLineString`, with its permanent `id` (see [Street IDs](#street-ids)), `name`, `name_en` (its English name from its row in the street index, or `null`; see [English names](#english-names)) and `osm_way_ids` properties. It has only walkable highways, so no motorways or trunk roads, and no service roads with names that describe them, like the Central Bus Station's ramps ("Floor 2") and car park entrances, and only streets inside Tel Aviv-Yafo's municipal boundary from OpenStreetMap; a way that crosses the city line is kept whole. The code is in `src/derech_agav_pipeline/street_shapes/`, and the tests in `street_shapes_checks/` check the real file: that well-known streets are there with English names, that the neighbouring towns aren't, that every street's row is checked, and that it fits a 5 MB budget.
+Each feature is one street: all the OpenStreetMap ways with the same Hebrew `name`, counting the Hebrew geresh and gershayim (׳ ״) as a plain apostrophe and quote mark, since OpenStreetMap spells some streets both ways, joined into a `MultiLineString`, with its permanent `id` (see [Street IDs](#street-ids)), `name`, `name_en` (its English name from its row in the street index, or `null`; see [English names](#english-names)) and `osm_way_ids` properties. It has only walkable highways, so no motorways or trunk roads, and no service roads with names that describe them, like the Central Bus Station's ramps ("Floor 2") and car park entrances, and only streets inside Tel Aviv-Yafo's municipal boundary from OpenStreetMap; a way that crosses the city line is kept whole. The code is in `src/derech_agav_pipeline/street_shapes/`, and the tests in `checks/street_shapes/` check the real file: that well-known streets are there with English names, that the neighbouring towns aren't, that every street's row is checked, and that it fits a 5 MB budget.
 
 The publish-map job uploads `street-shapes.geojson` to R2 with the map, and the manifest's `map` entry names it with the map.
 
@@ -456,13 +463,13 @@ The file isn't committed. The **publish-map** job builds and checks it too, and 
 
 The app saves the streets you've walked by ID, so each street has an ID that never changes ([ADR 0016](../docs/adr/0016-publish-content-as-versioned-json.md), [ADR 0027](../docs/adr/0027-street-ids-from-the-national-street-register.md)). OpenStreetMap has no ID for a street, only for its ways, which are split and merged all the time. So a street's ID is its code in the national street register, which the Population and Immigration Authority publishes [on data.gov.il](https://data.gov.il/he/datasets/population_authority/israel-streets-synom), with other names for each street, such as old spellings, and the number a street had before it was named.
 
-`fetch-street-register` saves Tel Aviv-Yafo's rows of the register to `raw/street-register.json`, sorted by code. Each row is a `code`, the street's `official_code`, and a `name`: the row whose code is the official code has the official name, and the others are other names for it. The register changes when streets are named, so run this by hand now and then, and commit the result. data.gov.il turns away some cloud machines, so run it on your own computer:
+`fetch-street-register` saves Tel Aviv-Yafo's rows of the register to `data/raw/street-register.json`, sorted by code. Each row is a `code`, the street's `official_code`, and a `name`: the row whose code is the official code has the official name, and the others are other names for it. The register changes when streets are named, so run this by hand now and then, and commit the result. data.gov.il turns away some cloud machines, so run it on your own computer:
 
 ```sh
-./go fetch-street-register  # rewrites pipeline/raw/street-register.json
+./go fetch-street-register  # rewrites pipeline/data/raw/street-register.json
 ```
 
-`build-street-shapes --add-new-streets` gives every street that has no row in `lookup/street-index.json` an ID, in a new row, keeping the rows already there. Each row is a `street` (the Hebrew name in OpenStreetMap), its `id`, the official name for its code in `register_name`, or `null`, and how it was matched in `id_matched_by`, followed by its story (see [Matching it to the streets](#matching-it-to-the-streets)). The ID is matched like this:
+`build-street-shapes --add-new-streets` gives every street that has no row in `data/lookup/street-index.json` an ID, in a new row, keeping the rows already there. Each row is a `street` (the Hebrew name in OpenStreetMap), its `id`, the official name for its code in `register_name`, or `null`, and how it was matched in `id_matched_by`, followed by its story (see [Matching it to the streets](#matching-it-to-the-streets)). The ID is matched like this:
 
 1. `"same name"`: the street's name is an official or other name in the register.
 2. `"similar name"`: the names are the same once Hebrew points, punctuation, word order, titles like "הרב", and ו and י are set aside, and then street types like "סמטת" too, as long as only one code fits.
@@ -474,7 +481,7 @@ Streets that share a code share the ID only if they touch, or nearly (within 100
 
 ## English names
 
-Each row of `lookup/street-index.json` has the street's English name in `name_en`, which the app shows and says and the map labels the street with, and `name_en_from`, which says where it came from: `"OpenStreetMap"`, `"by hand"`, or `"none"` ([ADR 0030](../docs/adr/0030-our-own-english-street-names.md)). A new row takes the commonest `name:en` of its ways in OpenStreetMap. OpenStreetMap's English names have typos, names written surname first and the odd wrong person, and the city's own English names are in capitals and surname first, so a person checks each one, and changes it by hand where it breaks these rules:
+Each row of `data/lookup/street-index.json` has the street's English name in `name_en`, which the app shows and says and the map labels the street with, and `name_en_from`, which says where it came from: `"OpenStreetMap"`, `"by hand"`, or `"none"` ([ADR 0030](../docs/adr/0030-our-own-english-street-names.md)). A new row takes the commonest `name:en` of its ways in OpenStreetMap. OpenStreetMap's English names have typos, names written surname first and the odd wrong person, and the city's own English names are in capitals and surname first, so a person checks each one, and changes it by hand where it breaks these rules:
 
 - A street is just its name, as people say it: Dizengoff, not Dizengoff Street.
 - Other kinds of street say what they are, in English, after the name: Rothschild Boulevard (שדרות), Habima Square (כיכר), Namir Road (דרך), Antebi Alley (סמטת), Reading Path (שביל, משעול), Wauchope Bridge, Carlebach Tunnel, Ayalon Promenade (טיילת) and Cinematheque Plaza (רחבת).
@@ -483,18 +490,18 @@ Each row of `lookup/street-index.json` has the street's English name in `name_en
 - Everything else stays in Hebrew, written as OpenStreetMap mostly writes it, with ה as Ha joined to the next word: HaYarkon, HaHagana Road, Shaul HaMelech, Haggai HaNavi, Binyamin MiTudela. English is used only where people already know the English name: King George, Jaffa, Tiberias, Plato, Aristotle. The story can explain a Hebrew name. Where א or ע splits a doubled vowel, an apostrophe goes between them (Ya'akov, Ze'ev, Be'er Sheva, HaMa'apilim), so English readers don't read one long vowel; other vowel pairs run together (Noam). The sound in "shy" is written ai (Shai), and the sound in "way" is written ei (Hei, Meitav), as are construct endings (Chachmei, Chasidei). Zion and Israel in a Hebrew phrase are Tzion and Yisrael (Chovevei Tzion, Am Yisrael Chai), but a city, a school or a person keeps its own spelling (Rishon LeZion, Mikve Israel, Israel Galili). צ is written Tz (HaChalutzim), and both כ and ח are written Ch (HaMelech, Chaim), unless a name has a set English spelling (Bar Kokhba, Smuts, Noah, Hebron, Yitzhak), is the usual English name of a place in Israel (Hadera, Tel Hai, Nahal Oz), is Arabic (Naguib Mahfouz), or is how a well-known person wrote their own name (Hannah Szenes, Nahum Gutman).
 - A numbered street has no English name, since its number is the same in English.
 
-`tests/test_committed_streets.py` checks the parts of this a test can: that every named street has an English name, with no "Street" and no words in capitals, and that rows with one ID, which are pieces of one street that OpenStreetMap may spell two ways, have one English name, give or take a kind of street after it (Nordau Boulevard and Nordau Alley). The street's English name comes from the Hebrew name, OpenStreetMap and the guide's Hebrew entry, not from the translation, so the street index doesn't depend on the translation.
+`tests/street_index/test_committed_streets.py` checks the parts of this a test can: that every named street has an English name, with no "Street" and no words in capitals, and that rows with one ID, which are pieces of one street that OpenStreetMap may spell two ways, have one English name, give or take a kind of street after it (Nordau Boulevard and Nordau Alley). The street's English name comes from the Hebrew name, OpenStreetMap and the guide's Hebrew entry, not from the translation, so the street index doesn't depend on the translation.
 
 ## The street guide
 
-`fetch-street-guide` fetches the Tel Aviv-Yafo Municipality's street guide (*מדריך הרחובות*) from its Hebrew [Wikisource copy](https://he.wikisource.org/wiki/מדריך_רחובות_תל_אביב_יפו), and the municipality's PDF of the people streets have been named after since then, and parses them into `raw/street-guide.json`, the text the stories start from ([ADR 0018](../docs/adr/0018-content-sources-and-credits.md), [ADR 0031](../docs/adr/0031-streets-named-since-2005-from-the-municipality-s-pdf.md)). The guide is a 2005 book that rarely changes, so the parsed file is committed: later steps and reviews work from it, and CI doesn't need Wikisource or the municipality's site. Run this by hand on your own computer when you change the parser, to take in Wikisource's edits, or when the municipality adds streets to the PDF, and commit the result:
+`fetch-street-guide` fetches the Tel Aviv-Yafo Municipality's street guide (*מדריך הרחובות*) from its Hebrew [Wikisource copy](https://he.wikisource.org/wiki/מדריך_רחובות_תל_אביב_יפו), and the municipality's PDF of the people streets have been named after since then, and parses them into `data/raw/street-guide.json`, the text the stories start from ([ADR 0018](../docs/adr/0018-content-sources-and-credits.md), [ADR 0031](../docs/adr/0031-streets-named-since-2005-from-the-municipality-s-pdf.md)). The guide is a 2005 book that rarely changes, so the parsed file is committed: later steps and reviews work from it, and CI doesn't need Wikisource or the municipality's site. Run this by hand on your own computer when you change the parser, to take in Wikisource's edits, or when the municipality adds streets to the PDF, and commit the result:
 
 ```sh
-./go fetch-street-guide  # rewrites pipeline/raw/street-guide.json and checks it
+./go fetch-street-guide  # rewrites pipeline/data/raw/street-guide.json and checks it
 ./go fetch-street-guide --since-2005 since-2005.pdf  # the same, with a copy of the PDF you downloaded, in pipeline/
 ```
 
-The municipality's site turns away cloud machines, and may turn away a script too. If the download fails, download "רחובות משנת 2005" from the [street guide page](https://www.tel-aviv.gov.il/Visitors/KnowTelAviv/Pages/streets.aspx) in your browser, put it in `pipeline/`, and pass it with `--since-2005`. Fetching takes the latest revision of every Wikisource page, so it also undoes any fix made by hand to the book's entries in `raw/street-guide.json`; check the diff.
+The municipality's site turns away cloud machines, and may turn away a script too. If the download fails, download "רחובות משנת 2005" from the [street guide page](https://www.tel-aviv.gov.il/Visitors/KnowTelAviv/Pages/streets.aspx) in your browser, put it in `pipeline/`, and pass it with `--since-2005`. Fetching takes the latest revision of every Wikisource page, so it also undoes any fix made by hand to the book's entries in `data/raw/street-guide.json`; check the diff.
 
 The guide has one Wikisource page per letter, and `src/derech_agav_pipeline/street_guide/fetch.py` asks the MediaWiki API for the latest revision of each in one request. Every entry records the `revision` it came from, so if a rebuild picks up an edit on Wikisource, the diff of `street-guide.json` shows it.
 
@@ -509,11 +516,11 @@ Each entry is one heading in the guide, with:
 
 The entries for the streets named since 2005 come after the book's, from the PDF, which the municipality links from its [street guide page](https://www.tel-aviv.gov.il/Visitors/KnowTelAviv/Pages/streets.aspx) with the same terms and credit as the book. The file's `since_2005` says where it is. They have the same fields, with `revision` `null`, `letter` the first letter of the name, and no pointers. The PDF writes names "surname first name", with a title after a comma, as in "ניסים יצחק, רב". An entry with the same name as one in the book, such as Lili Menachem, updates the book's entry where it stands, since the PDF is newer: it keeps the book's name and letter, so the streets that tell it still find it, and takes the PDF's text and years, with `revision` `null`. `src/derech_agav_pipeline/street_guide/since_2005.py` reads the PDF's text with Poppler's `pdftotext`, which is in the pipeline's Docker image, and splits it into entries: each entry is a paragraph that starts with a heading, the name, other names in brackets and years, then a dash. A paragraph that doesn't start with a heading carries on the entry before, as when an entry runs onto the next page. Like the PDF copy of the book's later letters, `pdftotext` moves numbers and the punctuation round them about, as in "( – )2003-1919" for "(1919-2003) –" and "ב .1906-" for "ב-1906.", so the parser puts them back.
 
-Letters נ to ת were pasted into Wikisource from the PDF without tidying, so the parser strips their hidden direction marks, copes with jumbled brackets and commas, and moves spaces and punctuation back to the right side of numbers, as in "ב־ ,1954לא" for "ב־1954, לא". On every page it puts ranges of years low to high, which the guide writes high to low, and drops the asides Wikisource's editors added that link to Wikipedia. Wikisource's footnotes are left out, but a few photo captions in the guide come through as entries. `./go fetch-street-guide` then runs the tests in `street_guide_checks/` on the new file: about 1,900 entries from the book and 170 from the PDF, each with a name and text, no markup left, tidy punctuation, and some well-known entries. It isn't published to the app. Matching entries to streets comes next (see [Matching it to the streets](#matching-it-to-the-streets)).
+Letters נ to ת were pasted into Wikisource from the PDF without tidying, so the parser strips their hidden direction marks, copes with jumbled brackets and commas, and moves spaces and punctuation back to the right side of numbers, as in "ב־ ,1954לא" for "ב־1954, לא". On every page it puts ranges of years low to high, which the guide writes high to low, and drops the asides Wikisource's editors added that link to Wikipedia. Wikisource's footnotes are left out, but a few photo captions in the guide come through as entries. `./go fetch-street-guide` then runs the tests in `checks/street_guide/` on the new file: about 1,900 entries from the book and 170 from the PDF, each with a name and text, no markup left, tidy punctuation, and some well-known entries. It isn't published to the app. Matching entries to streets comes next (see [Matching it to the streets](#matching-it-to-the-streets)).
 
 ### Translating it
 
-`translate-street-guide` translates the guide's entries into English with Claude, into `processed/street-guide.en.json` ([ADR 0023](../docs/adr/0023-translate-the-street-guide-with-claude.md)). Each run costs money, so it's run by hand, not in CI, and the result is committed and reviewed in a pull request. It needs an Anthropic API key in `ANTHROPIC_API_KEY`:
+`translate-street-guide` translates the guide's entries into English with Claude, into `data/processed/street-guide.en.json` ([ADR 0023](../docs/adr/0023-translate-the-street-guide-with-claude.md)). Each run costs money, so it's run by hand, not in CI, and the result is committed and reviewed in a pull request. It needs an Anthropic API key in `ANTHROPIC_API_KEY`:
 
 ```sh
 export ANTHROPIC_API_KEY=...
@@ -535,7 +542,7 @@ Last, it drafts pointed Hebrew for the names in each story, for the recordings (
 
 The stories are to be recorded with Gemini's Sadaltager voice ([ADR 0024](../docs/adr/0024-narrate-with-gemini-tts-names-in-pointed-hebrew.md)). An English voice reads "Rachel" as the English name and guesses at "Shabazi", so the text it reads has Hebrew names and places written in Hebrew letters with vowel points, inside the English sentence: "רָחֵל Street is named for a poet...". The points stop the voice guessing between sounds such as b and v.
 
-`processed/pointed-names.json` is the one list of them, from the English form in the stories to its pointed Hebrew, so each name is said the same way in every story and checked once. Review it in pull requests like story text. `spoken_text()` in `src/derech_agav_pipeline/street_guide/spoken.py` builds the text a story is recorded from: its opening in place of the start of the text it replaces, as the app shows it, with every name on the list in pointed Hebrew, longest first, as whole words, and not inside a longer name joined by a hyphen or apostrophe, as "Ben" is in "Ben-Gurion" (a possessive's "'s" can follow). Matching is case sensitive, so "Him", for the army corps, isn't "him", and a name written two ways, such as "Midrash" and "midrash", has an entry for each. The text shown in the app keeps the English names.
+`data/processed/pointed-names.json` is the one list of them, from the English form in the stories to its pointed Hebrew, so each name is said the same way in every story and checked once. Review it in pull requests like story text. `spoken_text()` in `src/derech_agav_pipeline/street_guide/spoken.py` builds the text a story is recorded from: its opening in place of the start of the text it replaces, as the app shows it, with every name on the list in pointed Hebrew, longest first, as whole words, and not inside a longer name joined by a hyphen or apostrophe, as "Ben" is in "Ben-Gurion" (a possessive's "'s" can follow). Matching is case sensitive, so "Him", for the army corps, isn't "him", and a name written two ways, such as "Midrash" and "midrash", has an entry for each. The text shown in the app keeps the English names.
 
 What goes on the list:
 
@@ -554,11 +561,11 @@ Claude drafts the list, as the last part of `translate-street-guide` (see [Trans
 
 ### Recording the stories
 
-The stories are recorded with Gemini's text to speech, model `gemini-3.8-flash-tts`, voice Sadaltager, with the style in `src/derech_agav_pipeline/recordings/record.py` ([ADR 0024](../docs/adr/0024-narrate-with-gemini-tts-names-in-pointed-hebrew.md)). `./go record-stories NAME...` records the named stories, by English or Hebrew name, from their spoken text (see [Pointed names](#pointed-names)). Gemini ends every take with a fifth of a second or so of loud noise, sometimes straight after the last word, so the step cuts it, by loudness, and any silence before it, then fades in over 20 ms, since a take can start mid-word at full volume, and out over 30 ms and adds half a second of silence before and after, so a story doesn't launch straight in or stop dead. Gemini sends a WAV file, so the step reads its samples, not its header, which would play as a click. It asks for the takes through Gemini's [Batch API](https://ai.google.dev/gemini-api/docs/batch-api), 25 stories to a batch (`--batch-size` changes that), sending every batch at once and waiting for them together, with each batch's re-takes sent as soon as its checks are done: a batch costs half as much as asking for each take on its own and isn't held to the limit of about 100 requests a day. A batch usually comes back in a few minutes, but Gemini allows it up to a day, so the step waits up to 5 hours for each and then gives up. It says when it sends each batch, and every five minutes while it waits, how far the batch has got ("running, 12 of 25 done"), so the run's log shows it's still going. A story whose take fails is printed and left out, to record again later. Each take is then checked, in `src/derech_agav_pipeline/recordings/check.py`: Gemini (`gemini-3.8-flash`) listens to it beside its text, as the app shows it and as it was recorded, with its names in pointed Hebrew, and lists any name or word said differently from how it's written ("el Parchi" for HaParchi), left out or said twice, and a take far slower or quicker than the voice's usual 13 or so characters a second is flagged too, as a take that says its text twice is. A flagged story is taken again, up to four more times (`--retakes` changes that), and the take with the fewest problems is kept. One still flagged keeps its `problems` in `processed/recordings.json`, each with what was `written` and what was `heard`. It says each story as it's recorded, with any problems, and each one it takes again. It writes each recording as a 64 kbit/s mono MP3 named by its SHA-256 into `out/recordings/`, and lists it in `processed/recordings.json`, by the story's Hebrew name, with its SHA-256, which says where it is on R2 (`app/audio/<sha256>.mp3`), length in seconds, `recording_hash` and `recorded_at`, when it was recorded, in UTC.
+The stories are recorded with Gemini's text to speech, model `gemini-3.8-flash-tts`, voice Sadaltager, with the style in `src/derech_agav_pipeline/recordings/record.py` ([ADR 0024](../docs/adr/0024-narrate-with-gemini-tts-names-in-pointed-hebrew.md)). `./go record-stories NAME...` records the named stories, by English or Hebrew name, from their spoken text (see [Pointed names](#pointed-names)). Gemini ends every take with a fifth of a second or so of loud noise, sometimes straight after the last word, so the step cuts it, by loudness, and any silence before it, then fades in over 20 ms, since a take can start mid-word at full volume, and out over 30 ms and adds half a second of silence before and after, so a story doesn't launch straight in or stop dead. Gemini sends a WAV file, so the step reads its samples, not its header, which would play as a click. It asks for the takes through Gemini's [Batch API](https://ai.google.dev/gemini-api/docs/batch-api), 25 stories to a batch (`--batch-size` changes that), sending every batch at once and waiting for them together, with each batch's re-takes sent as soon as its checks are done: a batch costs half as much as asking for each take on its own and isn't held to the limit of about 100 requests a day. A batch usually comes back in a few minutes, but Gemini allows it up to a day, so the step waits up to 5 hours for each and then gives up. It says when it sends each batch, and every five minutes while it waits, how far the batch has got ("running, 12 of 25 done"), so the run's log shows it's still going. A story whose take fails is printed and left out, to record again later. Each take is then checked, in `src/derech_agav_pipeline/recordings/check.py`: Gemini (`gemini-3.8-flash`) listens to it beside its text, as the app shows it and as it was recorded, with its names in pointed Hebrew, and lists any name or word said differently from how it's written ("el Parchi" for HaParchi), left out or said twice, and a take far slower or quicker than the voice's usual 13 or so characters a second is flagged too, as a take that says its text twice is. A flagged story is taken again, up to four more times (`--retakes` changes that), and the take with the fewest problems is kept. One still flagged keeps its `problems` in `data/processed/recordings.json`, each with what was `written` and what was `heard`. It says each story as it's recorded, with any problems, and each one it takes again. It writes each recording as a 64 kbit/s mono MP3 named by its SHA-256 into `out/recordings/`, and lists it in `data/processed/recordings.json`, by the story's Hebrew name, with its SHA-256, which says where it is on R2 (`app/audio/<sha256>.mp3`), length in seconds, `recording_hash` and `recorded_at`, when it was recorded, in UTC.
 
 `recording_hash` is a hash of the spoken text, the model, the voice and the style, so a story is only recorded again when one of those changes. Takes differ from run to run, so `--again` records the named stories again anyway, for a better take.
 
-It needs `GEMINI_API_KEY`, and costs money, so it's usually run from the **Record stories** workflow in the Actions tab, on a branch: give it the stories, one per line, and tick "again" for a new take. The workflow uploads the new recordings to R2 and commits `processed/recordings.json` back to the branch, for the pull request to be listened to on the review page before it merges. The app gets the new recordings once the pull request merges and the stories are published.
+It needs `GEMINI_API_KEY`, and costs money, so it's usually run from the **Record stories** workflow in the Actions tab, on a branch: give it the stories, one per line, and tick "again" for a new take. The workflow uploads the new recordings to R2 and commits `data/processed/recordings.json` back to the branch, for the pull request to be listened to on the review page before it merges. The app gets the new recordings once the pull request merges and the stories are published.
 
 To listen to them, open the link in the run's summary: a web page on R2, `review/<branch>.html`, with every story the branch has recorded, its audio, the text the app shows and the spoken text. Stories whose take still has problems come first, with what was written and heard, then the rest, newest take first, with when each was recorded, in Israel time, and the stories new or re-taken since `main` marked. Recordings made before takes were timed come after, those new or re-taken first. Run the workflow with no stories to only make the page. `./go review-recordings BEFORE` builds the same page as `out/review.html`, marking the stories new or re-taken since `BEFORE`, an earlier `recordings.json`; the page plays the recordings from R2, by links relative to `review/`, so they only play once the page is on R2 too.
 
@@ -571,13 +578,13 @@ Each story shows a real picture of who or what it's about, where Wikimedia Commo
 3. Takes the entry's picture on Commons, its Wikidata `P18`, if its licence lets the app show it, cropped, with a credit: public domain, CC0, CC BY or CC BY-SA. Not GFDL, GPL, or licences that forbid changes or commercial use.
 4. Crops it square for the app's players: around the face, with room for the whole head and the top of the shoulders, when the entry is a person and OpenCV finds a face; otherwise the top of a tall picture, where a portrait's head is, or the middle of a wide one. It's saved at 768 by 768 pixels, about as wide as the full player shows it on a large phone, as a WebP, named by its SHA-256, into `out/pictures/`.
 
-It lists every story it looked up in `processed/pictures.json`, by the story's Hebrew name, with its `wikidata` ID, or `null`, and its `picture`, or `null`: the picture's `sha256`, which says where it is on R2 (`app/pictures/<sha256>.webp`), and `credit`, the picture's `author`, `licence`, `licence_url` and `source`, its page on Commons. Each has an `input_hash` of the story and Claude's prompt and models, so a story is only looked up again when one of those changes, or when it's named with `--again`. Each also has the `picture_size` it was cropped at: when that changes, the next run crops the pictures again from the entries Claude picked, without asking Claude again. A story Wikidata answers with an error for is left out, and looked up on the next run. It prints how many stories it found pictures for.
+It lists every story it looked up in `data/processed/pictures.json`, by the story's Hebrew name, with its `wikidata` ID, or `null`, and its `picture`, or `null`: the picture's `sha256`, which says where it is on R2 (`app/pictures/<sha256>.webp`), and `credit`, the picture's `author`, `licence`, `licence_url` and `source`, its page on Commons. Each has an `input_hash` of the story and Claude's prompt and models, so a story is only looked up again when one of those changes, or when it's named with `--again`. Each also has the `picture_size` it was cropped at: when that changes, the next run crops the pictures again from the entries Claude picked, without asking Claude again. A story Wikidata answers with an error for is left out, and looked up on the next run. It prints how many stories it found pictures for.
 
-It needs `ANTHROPIC_API_KEY`, and costs money: about half a US cent a story. So it's run from the **Find pictures** workflow in the Actions tab, on a branch: give it stories one per line, or none for every story not yet looked up, and tick "again" to look the named ones up again. The workflow uploads the new pictures to R2 and commits `processed/pictures.json` back to the branch, and links a page on R2, `review/pictures-<branch>.html`, with every story's picture, credit and Wikidata entry, for checking before the pull request merges. `./go review-pictures` builds the same page as `out/pictures.html`, which shows the pictures only once it's on R2, like the recordings page. To drop a wrong picture, set the story's `picture` to `null` by hand: later runs keep it so, until the story's text changes.
+It needs `ANTHROPIC_API_KEY`, and costs money: about half a US cent a story. So it's run from the **Find pictures** workflow in the Actions tab, on a branch: give it stories one per line, or none for every story not yet looked up, and tick "again" to look the named ones up again. The workflow uploads the new pictures to R2 and commits `data/processed/pictures.json` back to the branch, and links a page on R2, `review/pictures-<branch>.html`, with every story's picture, credit and Wikidata entry, for checking before the pull request merges. `./go review-pictures` builds the same page as `out/pictures.html`, which shows the pictures only once it's on R2, like the recordings page. To drop a wrong picture, set the story's `picture` to `null` by hand: later runs keep it so, until the story's text changes.
 
-To choose a story's picture by hand, add it to `processed/picture-choices.json`, by its Hebrew name, with its English `name` to tell people which it is and the Commons `file` to use, its name without "File:", as in `"Ibn_Gabirol,_Caesarea.jpg"`, or `null` for no picture. Add a `part` to use only part of the file: its left, top, width and height, each as a fraction of the picture's, as in `[0.5, 0, 0.5, 1]` for the right half of a picture of both sides of a coin. The next run crops and credits that file as above, and records it in the story's `chosen`, and Claude is never asked about the story. Use it when the entry is right but its picture isn't the best one, such as a painting where Commons has a photo, or when Claude picked the wrong entry.
+To choose a story's picture by hand, add it to `data/processed/picture-choices.json`, by its Hebrew name, with its English `name` to tell people which it is and the Commons `file` to use, its name without "File:", as in `"Ibn_Gabirol,_Caesarea.jpg"`, or `null` for no picture. Add a `part` to use only part of the file: its left, top, width and height, each as a fraction of the picture's, as in `[0.5, 0, 0.5, 1]` for the right half of a picture of both sides of a coin. The next run crops and credits that file as above, and records it in the story's `chosen`, and Claude is never asked about the story. Use it when the entry is right but its picture isn't the best one, such as a painting where Commons has a photo, or when Claude picked the wrong entry.
 
-A picture that isn't on Commons, such as a page of a public domain manuscript a library shares itself, is saved in `raw/pictures/` and chosen with `image`, its path from `pipeline/`, in place of `file`, with a `part` and the `credit` to show, written by hand with the same fields as a Commons picture's. No face is looked for in it, so the `part` should frame the person. Only use it for public domain work, where the library's own licence covers its photo but not the work.
+A picture that isn't on Commons, such as a page of a public domain manuscript a library shares itself, is saved in `data/raw/pictures/` and chosen with `image`, its path from `pipeline/`, in place of `file`, with a `part` and the `credit` to show, written by hand with the same fields as a Commons picture's. No face is looked for in it, so the `part` should frame the person. Only use it for public domain work, where the library's own licence covers its photo but not the work.
 
 ### Matching it to the streets
 
@@ -599,8 +606,8 @@ Most streets with no entry are numbered streets, bridges, parks and squares. Mos
 - `id`: the guide entry's Hebrew heading, which identifies the story. It isn't shown: the app uses it to play each story once per walk, to list the walk's stories and as the lock screen's media ID. It's the Hebrew heading rather than the English name because the English names aren't unique (two stories are both "Righteous Among the Nations") and change when names are respelled (Judah Leib became Yehuda Leib), while the headings come straight from the guide, are all different and rarely change. The street index's `guide_entry` points to it too. It isn't a street ID: one story can belong to several streets, like Nordau Boulevard and Nordau Alley.
 - `name`: the English name of who or what it's about, from the translation.
 - `text`: the English text, starting with its opening in place of the words it replaces (see [Translating it](#translating-it)).
-- `recording`: the recording's `sha256` and length in `seconds`, from `processed/recordings.json`.
-- `picture`, if it has one: the picture's `sha256` and `credit` (`author`, `licence`, `licence_url` and `source`), from `processed/pictures.json`. A story without one has no `picture`.
+- `recording`: the recording's `sha256` and length in `seconds`, from `data/processed/recordings.json`.
+- `picture`, if it has one: the picture's `sha256` and `credit` (`author`, `licence`, `licence_url` and `source`), from `data/processed/pictures.json`. A story without one has no `picture`.
 
 The file gives no addresses. The app finds each recording at `app/audio/<sha256>.mp3` and each picture at `app/pictures/<sha256>.webp`, under the one address built into it, `https://files.derechagav.com`.
 - `streets`: the permanent IDs of the streets whose row in the street index names this entry.
@@ -614,7 +621,7 @@ It isn't committed: CI builds it when it publishes the stories (see below), and 
 On a merge to `main` that changes the stories, the map or its style, the Pipeline workflow's **publish-manifest** job, which runs after publish-map, publishes them to R2 for apps to download without a new release ([ADR 0034](../docs/adr/0034-point-the-app-to-the-current-stories-with-a-manifest.md), [ADR 0041](../docs/adr/0041-point-the-manifest-to-the-map.md)). It's the only job that writes the manifest, so publishing one can't undo the other:
 
 1. `build-stories` builds the stories file. It comes out the same for the same stories, so building it when only the map changed leaves it as it is.
-2. `build-manifest` checks that every recording the stories file lists is on R2 under `app/audio/`, where Record stories uploads them, and fails if one isn't. Then it writes the manifest, with the map publish-map just built, or else the map the manifest on R2 names now, and `map-style/style.json`.
+2. `build-manifest` checks that every recording the stories file lists is on R2 under `app/audio/`, where Record stories uploads them, and fails if one isn't. Then it writes the manifest, with the map publish-map just built, or else the map the manifest on R2 names now, and `src/derech_agav_pipeline/map/style.json`.
 3. CI uploads the stories file under its SHA-256, `app/stories/<sha256>.json`, and the style, `app/style/<sha256>.json`, which never change, then the manifest, `app/manifest/v2.json`, last.
 
 The manifest is the only file on R2 that changes, and the only one with a version in its name. Every other file is named by its SHA-256, so a new version is a new file. The manifest is small, cached for five minutes, and says which stories file and which map are current:
