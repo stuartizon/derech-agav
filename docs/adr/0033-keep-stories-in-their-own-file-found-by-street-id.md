@@ -4,7 +4,7 @@ Date: 2026-12-14
 
 Supersedes in part [0027](0027-street-ids-from-the-national-street-register.md), for where the street shapes carry each street's story, and [0032](0032-download-every-recording-before-the-first-walk.md), for the list of recordings to download.
 
-Superseded in part by [0035](0035-download-the-stories-from-the-manifest.md), for committing the stories file and bundling it in the app.
+Superseded in part by [0035](0035-download-the-stories-from-the-manifest.md), for committing the stories file and bundling it in the app, and by [0043](0043-give-each-story-a-permanent-number.md), for the story's ID.
 
 ## Context
 

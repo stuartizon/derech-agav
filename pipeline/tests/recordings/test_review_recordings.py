@@ -5,6 +5,7 @@ from html.parser import HTMLParser
 from derech_agav_pipeline.recordings.review import review_page
 
 RACHEL = {
+    "id": 1570,
     "he_name": "רחל",
     "name": "Rachel",
     "text": "Rachel settled in Rehovot & wrote <poems>.",
@@ -12,6 +13,7 @@ RACHEL = {
     "replaces": "",
 }
 SHABAZI = {
+    "id": 1801,
     "he_name": "שבזי, שלום",
     "name": "Shalom Shabazi",
     "text": "He was born in Shabaz.",
@@ -19,6 +21,7 @@ SHABAZI = {
     "replaces": "",
 }
 HERZL = {
+    "id": 532,
     "he_name": "הרצל",
     "name": "Herzl",
     "text": "Herzl dreamed of a state.",
@@ -79,7 +82,10 @@ class Page(HTMLParser):
 def test_lists_every_recorded_story_with_its_audio_and_both_texts() -> None:
     page = Page(
         review_page(
-            [RACHEL, SHABAZI, HERZL], POINTED, {"רחל": recording("aaa")}, {"רחל": recording("aaa")}
+            [RACHEL, SHABAZI, HERZL],
+            POINTED,
+            {"1570": recording("aaa")},
+            {"1570": recording("aaa")},
         )
     )
     [rachel] = page.stories
@@ -98,8 +104,8 @@ def test_lists_every_recorded_story_with_its_audio_and_both_texts() -> None:
 
 
 def test_puts_new_and_re_taken_stories_first_and_marks_them() -> None:
-    recordings = {"רחל": recording("aaa"), "שבזי, שלום": recording("new"), "הרצל": recording("bbb")}
-    before = {"רחל": recording("aaa"), "שבזי, שלום": recording("old")}
+    recordings = {"1570": recording("aaa"), "1801": recording("new"), "532": recording("bbb")}
+    before = {"1570": recording("aaa"), "1801": recording("old")}
     page = Page(review_page([RACHEL, SHABAZI, HERZL], POINTED, recordings, before))
     assert [(story["name"], story["mark"]) for story in page.stories] == [
         ("Herzl", "New"),
@@ -110,11 +116,11 @@ def test_puts_new_and_re_taken_stories_first_and_marks_them() -> None:
 
 def test_puts_the_newest_takes_first_and_says_when_they_were_recorded() -> None:
     recordings = {
-        "רחל": recording("aaa"),
-        "שבזי, שלום": recording("new", recorded_at="2026-12-12T07:41:05Z"),
-        "הרצל": recording("bbb", recorded_at="2026-12-11T21:05:00Z"),
+        "1570": recording("aaa"),
+        "1801": recording("new", recorded_at="2026-12-12T07:41:05Z"),
+        "532": recording("bbb", recorded_at="2026-12-11T21:05:00Z"),
     }
-    before = {"רחל": recording("aaa"), "שבזי, שלום": recording("old")}
+    before = {"1570": recording("aaa"), "1801": recording("old")}
     page = Page(review_page([RACHEL, SHABAZI, HERZL], POINTED, recordings, before))
     assert [(story["name"], story["when"]) for story in page.stories] == [
         ("Shalom Shabazi", "Recorded 12 Dec, 09:41"),
@@ -126,8 +132,8 @@ def test_puts_the_newest_takes_first_and_says_when_they_were_recorded() -> None:
 def test_puts_takes_the_check_flagged_first_with_what_was_written_and_heard() -> None:
     problems = [{"written": "Shabazi", "heard": "Shabatzi"}]
     recordings = {
-        "רחל": recording("aaa", recorded_at="2026-12-12T07:41:05Z"),
-        "שבזי, שלום": recording("bbb", recorded_at="2026-12-11T21:05:00Z", problems=problems),
+        "1570": recording("aaa", recorded_at="2026-12-12T07:41:05Z"),
+        "1801": recording("bbb", recorded_at="2026-12-11T21:05:00Z", problems=problems),
     }
     page = Page(review_page([RACHEL, SHABAZI], POINTED, recordings, recordings))
     assert [story["name"] for story in page.stories] == ["Shalom Shabazi", "Rachel"]

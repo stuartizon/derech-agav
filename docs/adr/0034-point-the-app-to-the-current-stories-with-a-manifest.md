@@ -30,3 +30,5 @@ Story text, which streets tell each story, and the recordings change often: re-t
 ## Amended
 
 On 2026-12-16 the manifest went to format 2 at `app/manifest/v2.json` (from `app/v1/manifest.json`), pointing to the stories file by SHA-256 only, and the stories file to format 2, giving each recording and picture its SHA-256 only. A base address in the manifest was considered, but the app already needs one to find the manifest, and the domain is ours. Full addresses repeated the base address about 3,700 times, about 330 KB of the 2.2 MB file ([#365](https://github.com/stuartizon/derech-agav/issues/365)). Only debug builds were out, so `app/v1/manifest.json` was left pointing to the last format 1 stories rather than written alongside.
+
+On 2026-12-18 the manifest went to format 3 at `app/manifest/v3.json`, and the stories file to format 3, when each story's `id` became a number ([0043](0043-give-each-story-a-permanent-number.md)). `app/manifest/v2.json` was left pointing to the last format 2 stories.

@@ -1,82 +1,82 @@
 {
   "images": {
-    "דוד בן יוסף אַבּוּדַרהם": {
+    "3": {
       "name": "David Abudarham",
       "file": "שער_הספר_אבודרהם.jpg"
     },
-    "אַבּוּלעפיה, חיים": {
+    "5": {
       "name": "Haim Abulafia",
       "file": "Hayyim_(Chaim)_Abulafia_tomb_1081_(511251968).jpg"
     },
-    "אבְטליון": {
+    "7": {
       "name": "Avtalyon",
       "file": "120134_gush_halab-kabri_shemaya_and_abtalion_PikiWiki_Israel.jpg"
     },
-    "אביאסף": {
+    "8": {
       "name": "Aviasaf",
       "file": "Korah_Botticelli.jpg"
     },
-    "שאול אֲביגוּר": {
+    "9": {
       "name": "Shaul Avigur",
       "file": "Shaul_Avigur.jpg"
     },
-    "דוד אֲבידָן": {
+    "10": {
       "name": "David Avidan",
       "file": "David_Avidan_sketch.png"
     },
-    "שמעון אֲבידָן": {
+    "11": {
       "name": "Shimon Avidan",
       "file": "Avidan_ii.jpg"
     },
-    "אבימלך": {
+    "13": {
       "name": "Avimelech",
       "file": "Abimelech.jpg"
     },
-    "יצחק אבינרי": {
+    "14": {
       "name": "Yitzhak Avineri",
       "file": "Avineri.jpg"
     },
-    "שלמה אִבְּן גַּבִּירוֹל": {
+    "17": {
       "name": "Solomon ibn Gabirol",
       "file": "Ibn_Gabirol,_Caesarea.jpg"
     },
-    "אלחוסיין אִבְּן סינא": {
+    "19": {
       "name": "Avicenna",
       "file": "Avicenna_Bust,_left_profile_(cropped).jpg"
     },
-    "מוחמד אִבְּן רוּשד": {
+    "22": {
       "name": "Ibn Rushd",
       "file": "AverroesColor.jpg"
     },
-    "אבנר בן נר": {
+    "25": {
       "name": "Avner ben Ner",
       "file": "Maciejowski_Bible_Leaf_37_3.jpg"
     },
-    "מאיר אֶבְּנֶר": {
+    "26": {
       "name": "Meir Ebner",
       "file": "Mayer_Ebner_portrait.jpg"
     },
-    "דון אַבְּרָבַּנאל": {
+    "28": {
       "name": "Don Isaac Abarbanel",
       "file": "Abravanel.JPG"
     },
-    "ברוך אגדתי": {
+    "30": {
       "name": "Baruch Agadati",
       "file": "Flickr_-_Government_Press_Office_(GPO)_-_Film_Producer_Baruch_Agadati.jpg"
     },
-    "אגריפס": {
+    "31": {
       "name": "Agripas",
       "file": "Piece_Agrippa_I.jpg"
     },
-    "אדירים": {
+    "34": {
       "name": "Adirim",
       "file": "10.11.20_16_Adirim.JPG"
     },
-    "אד\"ם הכהן": {
+    "35": {
       "name": "Adam HaCohen",
       "file": "Avraham_Dov_Ber_Lebensohn.jpg"
     },
-    "אהוד בן גרא": {
+    "38": {
       "name": "Ehud ben Gera",
       "file": "Speculum_Darmstadt_2505_55r_cropped.jpg",
       "part": [
@@ -86,95 +86,95 @@
         1
       ]
     },
-    "יוסף אהרונוביץ'": {
+    "40": {
       "name": "Yosef Aharonovitch",
       "file": "Yossef_Aharonovitz.jpg"
     },
-    "משה ברוך אוארבך": {
+    "42": {
       "name": "Berthold Auerbach",
       "file": "Berthold_Auerbach.jpg"
     },
-    "אוּגָרית": {
+    "43": {
       "name": "Ugarit",
       "file": "RasSchamraUgarit2.jpg"
     },
-    "אליזה אוֹזֶ'שקוֹבָה": {
+    "45": {
       "name": "Eliza Orzeszkowa",
       "file": "Eliza_Orzeszkowa_przed_1894_(cropped).jpg"
     },
-    "לוֹרֶנס אוֹלפַנט": {
+    "46": {
       "name": "Laurence Oliphant",
       "file": "LaurenceOliphant.jpg"
     },
-    "הרב איסר יהודה אונטרמן": {
+    "47": {
       "name": "Rabbi Isser Yehuda Unterman",
       "file": "Isser_Yehuda_Unterman_portrait_1964.jpg"
     },
-    "אוּנקלוֹס ותחילת ה־2 לספירה": {
+    "48": {
       "name": "Onkelos",
       "file": "Targum.jpg"
     },
-    "מנחם מנדל אוּסישקין": {
+    "49": {
       "name": "Menachem Ussishkin",
       "file": "Menachem_Ussishkin._1920-1940_(id.14933417).jpg"
     },
-    "יוסף אופטושו": {
+    "50": {
       "name": "Joseph Opatoshu",
       "file": "Józef_Opatoszu_(cropped).jpg"
     },
-    "פרנץ אוֹפֶּנהַיימֶר": {
+    "52": {
       "name": "Franz Oppenheimer",
       "file": "Franz_oppenheimer_1_(cropped).jpg"
     },
-    "אור החיים": {
+    "54": {
       "name": "Or HaChayim",
       "file": "OrHhiim.png"
     },
-    "לֶסֶר אוּרי": {
+    "55": {
       "name": "Lesser Ury",
       "file": "Lesser_Ury_1910_Selbstporträt_mit_Pinsel_und_Palette.JPG"
     },
-    "אוריאל אקוסטה": {
+    "56": {
       "name": "Uriel da Costa",
       "file": "Uriel_da_Costa.jpg"
     },
-    "אורים": {
+    "57": {
       "name": "Urim",
       "file": "Dining_room_urim_2013.jpg"
     },
-    "חנה אורלוב": {
+    "58": {
       "name": "Chana Orloff",
       "file": "Portrait_of_Chana_Orloff_by_Avraham_Soskin.jpg"
     },
-    "אוּשָׁה": {
+    "59": {
       "name": "Usha",
       "file": "Usha,_Israel_1.JPG"
     },
-    "אֵזוב": {
+    "60": {
       "name": "Hyssop",
       "file": "Origanum-vulgare.JPG"
     },
-    "אַזַ\"ר": {
+    "61": {
       "name": "Azar",
       "file": "Alexander_Ziskind_Rabinowitz.jpg"
     },
-    "אַחַד הָעם": {
+    "62": {
       "name": "Ahad Ha'am",
       "file": "Ahad_Haam.jpg"
     },
-    "אחוזת בית": {
+    "64": {
       "name": "Achuzat Bayit",
       "file": "AhuzatBayit.jpg"
     },
-    "אח\"י דקר": {
+    "65": {
       "name": "INS Dakar",
       "file": "HMS_Totem.jpg"
     },
-    "גימנסיה הרצליה": {
+    "66": {
       "name": "Herzliya Gymnasium",
       "file": "Herzliya_Hebrew_Gymnasium,_Tel_Aviv.jpg"
     },
-    "אחילוף": {
+    "67": {
       "name": "Biarum",
       "file": "Biarum_tenuifolium.jpg",
       "part": [
@@ -184,95 +184,95 @@
         1
       ]
     },
-    "אבא אחימאיר": {
+    "68": {
       "name": "Abba Ahimeir",
       "file": "ABBA_ACHIMEIR_FOUNDER_AND_LEADER_OF_THE_\"BRIT_HABIRYONIM\"_GROUP_IN_PALESTINE.D193-074.jpg"
     },
-    "אחימעץ": {
+    "69": {
       "name": "Achima'atz",
       "file": "Oria_-_Porta_degli_Ebrei.jpg"
     },
-    "יוסף אחרון": {
+    "71": {
       "name": "Joseph Achron",
       "file": "JosephAchron.jpg"
     },
-    "הרב עקיבא אֵיגֶר": {
+    "72": {
       "name": "Rabbi Akiva Eger",
       "file": "Akiva_ben_Eger_(cropped).jpg"
     },
-    "אברהם אידלסון": {
+    "73": {
       "name": "Avraham Idelson",
       "file": "Abraham_Idelson_portrait.jpg"
     },
-    "הרב יהונתן אייבשיץ": {
+    "75": {
       "name": "Rabbi Jonathan Eybeschutz",
       "file": "Johann_Kleinhard_and_Johann_Balzer._Jonathan_Eybeschütz.png"
     },
-    "איילת השחר": {
+    "76": {
       "name": "Ayelet HaShahar",
       "file": "PikiWiki_Israel_5755_ayelet_hashahar_in_the_30.jpg"
     },
-    "אלטנוילנד – תל־אביב": {
+    "77": {
       "name": "Altneuland – Tel Aviv",
       "file": "Altneuland.png"
     },
-    "איל\"ן": {
+    "79": {
       "name": "Ilan",
       "file": "Isaac_and_Michal_Herzog_hosting_the_opening_ceremony_of_the_ILAN_Association's_working_year,_March_2022_(GPOABG_6513).jpg"
     },
-    "אֵילת": {
+    "80": {
       "name": "Eilat",
       "file": "Eilat2.jpg"
     },
-    "נפתלי הֶרץ אימבֶּר": {
+    "81": {
       "name": "Naftali Herz Imber",
       "file": "Herzimber.jpg"
     },
-    "פרופ' אלברט אַינשטַיין": {
+    "82": {
       "name": "Prof. Albert Einstein",
       "file": "Einstein_1921_by_F_Schmutzer_-_restoration.jpg"
     },
-    "משה איסֶרליש": {
+    "84": {
       "name": "Moshe Isserles",
       "file": "Postcard_portrait_of_Moses_Isserles_by_Meir_Kunstadt,_early_1900s.jpg"
     },
-    "אירוּס": {
+    "85": {
       "name": "Iris",
       "file": "Iris_sanguinea_cultivar,_Wakehurst_Place,_UK_-_Diliff.jpg"
     },
-    "אהרון איתין": {
+    "87": {
       "name": "Aharon Itin",
       "file": "Aharon_Itin.jpg"
     },
-    "איתמר בן אב\"י": {
+    "88": {
       "name": "Itamar Ben Avi",
       "file": "Ben_avi.jpg"
     },
-    "נתן אלבז": {
+    "90": {
       "name": "Nathan Elbaz",
       "file": "נתן_אלבז.jpg"
     },
-    "המלך אלברט": {
+    "92": {
       "name": "King Albert",
       "file": "Albert_I_Koning_der_Belgen.jpg"
     },
-    "יגאל אלון": {
+    "96": {
       "name": "Yigal Allon",
       "file": "Yigal_Allon.jpg"
     },
-    "יהודה אַל חֲריזי": {
+    "100": {
       "name": "Judah Al-Harizi",
       "file": "Sefer_Refu'_at_ha_Geviyah,_Judah_Al_Harizi.jpg"
     },
-    "ג'ורג' אֶליוֹט": {
+    "103": {
       "name": "George Eliot",
       "file": "George_Eliot,_por_François_D'Albert_Durade.jpg"
     },
-    "רפאל אליעז": {
+    "104": {
       "name": "Rafael Eliaz",
       "file": "רפאל_אליעז_ומשה_ליפשיץ.jpg"
     },
-    "רבי אליעזר בן הורקנוס": {
+    "105": {
       "name": "Rabbi Eliezer ben Horkanus",
       "file": "Rylands_Haggadah_(MS_Hebrew_6),_image_62.jpg",
       "part": [
@@ -282,19 +282,19 @@
         0.155
       ]
     },
-    "אליפלט": {
+    "106": {
       "name": "Elifelet",
       "file": "Elifelet_6908.jpg"
     },
-    "אליקום": {
+    "107": {
       "name": "Elikum",
       "file": "Heinrich_Loewe_portrait.jpg"
     },
-    "בית הכנסת הגדול": {
+    "110": {
       "name": "Great Synagogue",
       "file": "108013_tel_aviv_-_the_great_synagogue_PikiWiki_Israel.jpg"
     },
-    "אלכסנדר ינאי": {
+    "111": {
       "name": "Alexander Jannaeus",
       "file": "Alexander_Jannaeus_coin.JPG",
       "part": [
@@ -304,67 +304,67 @@
         1
       ]
     },
-    "אַלמָגור": {
+    "112": {
       "name": "Almagor",
       "file": "Almagor_(2).JPG"
     },
-    "אדמונד היינמן הנרי אלנבי": {
+    "114": {
       "name": "Edmund Allenby",
       "file": "Edmund_Allenby.jpg"
     },
-    "רבי אלעזר בן עזריה": {
+    "118": {
       "name": "Rabbi Elazar ben Azariah",
       "file": "Rabbi_Eleazar_ben_Azaryah.jpg"
     },
-    "דוד אלעזר": {
+    "120": {
       "name": "David Elazar",
       "file": "David_Elazar_(Dado).jpg"
     },
-    "אלעזר החורני": {
+    "121": {
       "name": "Elazar Avaran",
       "file": "The_Death_of_Eleazar_(cropped).jpg"
     },
-    "הרב יצחק אלפסי": {
+    "122": {
       "name": "Rabbi Isaac Alfasi",
       "file": "Yitshak_ben_Yaakov_Alfasi_(cropped).jpg"
     },
-    "מרדכי אלקחי": {
+    "123": {
       "name": "Mordechai Elkachi",
       "file": "Elkachi.jpg"
     },
-    "יהודה אלקלעי": {
+    "124": {
       "name": "Yehuda Alkalai",
       "file": "Judah_Alkalai.jpg"
     },
-    "משה אלשיך": {
+    "126": {
       "name": "Moshe Alsheich",
       "file": "ציון_האלשיך_הקדוש.JPG"
     },
-    "נתן אַלתֶּרמַן": {
+    "127": {
       "name": "Nathan Alterman",
       "file": "Natan_Alterman.jpg"
     },
-    "אֱמוּנים": {
+    "128": {
       "name": "Emunim",
       "file": "Emunim.JPG"
     },
-    "חיים אמזלג": {
+    "129": {
       "name": "Haim Amzalak",
       "file": "Chaim_Amzaleg.jpg"
     },
-    "אֲמירים": {
+    "130": {
       "name": "Amirim",
       "file": "View_from_Amirim.jpg"
     },
-    "אַמסטֶרדָם": {
+    "132": {
       "name": "Amsterdam",
       "file": "Amsterdam_Photo_2020_Copernicus_Sentinel-2.jpg"
     },
-    "יואל אנגל": {
+    "134": {
       "name": "Joel Engel",
       "file": "Joel_Engel.jpg"
     },
-    "לואיס אַנדרוּס": {
+    "136": {
       "name": "Lewis Andrews",
       "file": "Lewis_Yelland_Andrews.jpg",
       "part": [
@@ -374,31 +374,31 @@
         0.46
       ]
     },
-    "הנס כריסטיאן אַנדֶרסֶן": {
+    "137": {
       "name": "Hans Christian Andersen",
       "file": "Hans_Christian_Andersen_by_Thora_Hallager_1869.jpg"
     },
-    "מרק אַנטוֹקוֹלסקי": {
+    "138": {
       "name": "Mark Antokolsky",
       "file": "Портрет_скульптора_Марка_Матвеевича_Антокольского.jpg"
     },
-    "אַנטיגוֹנוֹס ה־II": {
+    "139": {
       "name": "Antigonus II",
       "file": "Antigonus_II_Mattathias_medal.svg"
     },
-    "מרדכי אנילֶביץ": {
+    "141": {
       "name": "Mordechai Anielewicz",
       "file": "Mordechai_Anielewicz.jpg"
     },
-    "זלמן יצחק אנֹכי": {
+    "142": {
       "name": "Zalman Yitzhak Anochi",
       "file": "Zalman_Anochi.jpg"
     },
-    "שלמה אנסקי": {
+    "143": {
       "name": "S. Ansky",
       "file": "An-ski_1910.jpg"
     },
-    "אסתר המלכה": {
+    "146": {
       "name": "Queen Esther",
       "file": "Lilien_Esther_2.jpg",
       "part": [
@@ -408,119 +408,119 @@
         1
       ]
     },
-    "אפלטון": {
+    "148": {
       "name": "Plato",
       "file": "Plato_Silanion_Musei_Capitolini_MC1377.jpg"
     },
-    "אפ\"ק": {
+    "149": {
       "name": "Apak",
       "file": "Jerusalem_(997008136562705171).jpg"
     },
-    "יצחק אפשטיין": {
+    "150": {
       "name": "Yitzhak Epstein",
       "file": "Yitzhak_Epstein.jpeg"
     },
-    "נתן אקסלרוד": {
+    "153": {
       "name": "Nathan Axelrod",
       "file": "Natanaxelrod.jpg"
     },
-    "מנחם ארבר": {
+    "155": {
       "name": "Menachem Arber",
       "file": "מנחם_ארבר.TIF"
     },
-    "אלקסנדר ארגוב": {
+    "156": {
       "name": "Alexander Argov",
       "file": "Sasha_Argov_(997009452281505171).jpg"
     },
-    "יהודה ארזי": {
+    "157": {
       "name": "Yehuda Arazi",
       "file": "Yehuda_Arazi.jpg"
     },
-    "ד\"ר יצחק ארטר": {
+    "158": {
       "name": "Dr. Isaac Erter",
       "file": "Isaac_Erter.jpg"
     },
-    "אֲריאֵל": {
+    "159": {
       "name": "Ariel",
       "file": "Dome_of_the_Rock_seen_from_the_Mount_of_Olives_(12395649153)_(cropped).jpg"
     },
-    "יוסף אֲריכָא": {
+    "160": {
       "name": "Yosef Aricha",
       "file": "YOSEF_ARICHA.jpg"
     },
-    "אָריסטו": {
+    "161": {
       "name": "Aristotle",
       "file": "Aristotle_Altemps_Inv8575.jpg"
     },
-    "אריסטובולוס": {
+    "162": {
       "name": "Aristobulus",
       "file": "Aristobulus_I_medal.svg"
     },
-    "ד\"ר חיים אַרלוֹזוֹרוֹב": {
+    "163": {
       "name": "Dr. Haim Arlosoroff",
       "file": "Haim_Arlozorov_enface.jpg"
     },
-    "דר פָּאוּל אֶרליך": {
+    "164": {
       "name": "Dr. Paul Ehrlich",
       "file": "Paul_Ehrlich_3.jpg"
     },
-    "מיכאל ארלנג'ר": {
+    "165": {
       "name": "Michael Erlanger",
       "file": "Erlanger2.png"
     },
-    "משה אֶרֶם": {
+    "166": {
       "name": "Moshe Aram",
       "file": "Moshe_erem.jpeg"
     },
-    "ד\"ר אוסוולדו ארניה": {
+    "168": {
       "name": "Dr. Osvaldo Aranha",
       "file": "Oswaldo_Aranha.jpg"
     },
-    "שלום אַש": {
+    "169": {
       "name": "Sholem Asch",
       "file": "Sholem_Asch.jpg"
     },
-    "אשדוד": {
+    "170": {
       "name": "Ashdod",
       "file": "כיכר_המפרשים_באשדוד,_דצמבר_2023_03.jpg"
     },
-    "לוי אֶשכּוֹל": {
+    "171": {
       "name": "Levi Eshkol",
       "file": "Portrait_of_prime_minister_Levy_Eshkol._August_1963._D699-070.jpg"
     },
-    "אַָשׁקְלוֹן": {
+    "173": {
       "name": "Ashkelon",
       "file": "המכללה_האקדמית_אשקלון.jpg"
     },
-    "באכר בנימין זאב דר": {
+    "176": {
       "name": "Dr. Wilhelm Bacher",
       "file": "BACHER,_WILHELM_-Jewish_Encyclopedia.jpg"
     },
-    "בְּאֵר טוֹבִיָּה": {
+    "178": {
       "name": "Be'er Tuvia",
       "file": "Be'er_Tuvia_(before_1899).jpg"
     },
-    "בְּאֵר יעקב": {
+    "180": {
       "name": "Be'er Ya'akov",
       "file": "PikiWiki_Israel_34440_Geography_of_Israel.JPG"
     },
-    "בְּאֵר שֶׁבַע": {
+    "181": {
       "name": "Beersheba",
       "file": "Aerial_photo_of_Beersheba.JPG"
     },
-    "באר שבע": {
+    "182": {
       "name": "Beersheba",
       "file": "Aerial_photo_of_Beersheba.JPG"
     },
-    "בגין מנחם": {
+    "186": {
       "name": "Menachem Begin",
       "file": "Menachem_Begin,_Andrews_AFB,_1978.JPG"
     },
-    "בודנהיימר יצחק": {
+    "191": {
       "name": "Max Bodenheimer",
       "file": "Max_Isidore_Bodenheimer.jpeg"
     },
-    "בועז לפנהס": {
+    "196": {
       "name": "Boaz",
       "file": "RUTH_AND_BOAZ.PNG",
       "part": [
@@ -530,19 +530,19 @@
         1
       ]
     },
-    "בּוּקי בן יָגלי": {
+    "197": {
       "name": "Buki Ben Yagli",
       "file": "Buki_ben_yogli.jpg"
     },
-    "בורוכוב דב בר": {
+    "200": {
       "name": "Ber Borochov",
       "file": "Ber_Borochov.jpg"
     },
-    "בורלא יהודה": {
+    "201": {
       "name": "Yehuda Burla",
       "file": "Yehuda_Burla.jpg"
     },
-    "בורמה": {
+    "202": {
       "name": "Burma",
       "file": "@HaNgryBam.jpg",
       "part": [
@@ -552,171 +552,171 @@
         1
       ]
     },
-    "בושם": {
+    "203": {
       "name": "Bosem",
       "file": "Glass_perfume_bottle_MET_DP108896.jpg"
     },
-    "בזל": {
+    "204": {
       "name": "Basel",
       "file": "Rhine_Rhein_Basel_2006_871.JPG"
     },
-    "בית ביאליק": {
+    "206": {
       "name": "Bialik House",
       "file": "Bialik_House.jpg"
     },
-    "ביאליק חיים נחמן": {
+    "207": {
       "name": "Hayim Nahman Bialik",
       "file": "Hayyim_Nahman_Bialik_1923.jpg"
     },
-    "בילינסון משה דר": {
+    "211": {
       "name": "Dr. Moshe Beilinson",
       "file": "Moshe_Beilinson.jpg"
     },
-    "ביריה": {
+    "213": {
       "name": "Birya",
       "file": "Moshavbirya.jpg"
     },
-    "בירנבוים נתן": {
+    "214": {
       "name": "Nathan Birnbaum",
       "file": "Birnbaum_Nathan.jpg"
     },
-    "בית אורן": {
+    "216": {
       "name": "Beit Oren",
       "file": "Bet_Oren_Pan1s.JPG"
     },
-    "בית אלפא": {
+    "218": {
       "name": "Beit Alfa",
       "file": "GilboaView_-_Beth_Alpha.jpg"
     },
-    "בית אשל": {
+    "219": {
       "name": "Beit Eshel",
       "file": "Beteshel.jpg"
     },
-    "בית גוּבְרין": {
+    "220": {
       "name": "Beit Guvrin",
       "file": "Beit_Guvrin.JPG"
     },
-    "בית החיים": {
+    "222": {
       "name": "Beit HaHayim",
       "file": "Jewish_cemetery_in_Ternopil09.jpg"
     },
-    "בית חורון": {
+    "227": {
       "name": "Beit Horon",
       "file": "Bethoron_Elyon_-_Upper_Bethoron_1880.jpg"
     },
-    "בית לחם": {
+    "231": {
       "name": "Bethlehem",
       "file": "Bethlehem_by_Mujaddara_-_panoramio_(2857).jpg"
     },
-    "בית צורי אליהו": {
+    "234": {
       "name": "Eliyahu Bet Zuri",
       "file": "Beit_zuri.jpeg"
     },
-    "בית קשת": {
+    "236": {
       "name": "Beit Keshet",
       "file": "אבישי_טייכר_078.jpg"
     },
-    "בלבן מאיר": {
+    "241": {
       "name": "Meir Balaban",
       "file": "Meir_Balaban_Jewish_historian_from_Poland_(1877-1942).jpg"
     },
-    "בלוך דוד": {
+    "242": {
       "name": "David Bloch",
       "file": "David_Bloch,_1926-1928.jpg"
     },
-    "בלום ליאון": {
+    "243": {
       "name": "Léon Blum",
       "file": "Léon_Blum_Meurisse_b_1927.jpg"
     },
-    "בלקינד ישראל": {
+    "246": {
       "name": "Israel Belkind",
       "file": "Israel_Belkind.jpg"
     },
-    "בן אביגדור": {
+    "248": {
       "name": "Ben Avigdor",
       "file": "בן_אביגדור.jpg"
     },
-    "בן גוריון דוד": {
+    "251": {
       "name": "David Ben Gurion",
       "file": "David_Ben-Gurion_(D597-087).jpg"
     },
-    "בית בן גוריון": {
+    "252": {
       "name": "Ben-Gurion House",
       "file": "Ben_gurion0007.JPG"
     },
-    "בן־גל מיכאל": {
+    "253": {
       "name": "Michael Ben-Gal",
       "file": "Michael_Ben_Gal_V03_1414.jpg"
     },
-    "בן־חיים פאול": {
+    "258": {
       "name": "Paul Ben-Haim",
       "file": "Paul-Ben-Haim_0001.jpg"
     },
-    "בן יהודה אליעזר": {
+    "262": {
       "name": "Eliezer Ben Yehuda",
       "file": "Portrait_of_Eliezer_Ben-Yehuda_(cropped).jpg"
     },
-    "בן יוסף שלמה": {
+    "263": {
       "name": "Shlomo Ben Yosef",
       "file": "Shlomo_ben_yosef.jpg"
     },
-    "בן ישי אהרן זאב": {
+    "265": {
       "name": "Aharon Ze'ev Ben Yishai",
       "file": "אהרן_זאב_בן_ישי.jpg"
     },
-    "בן עמי": {
+    "272": {
       "name": "Ben Ami",
       "file": "Ben-Ami_Mordechai.jpg"
     },
-    "בן צבי יצחק": {
+    "273": {
       "name": "Yitzhak Ben Zvi",
       "file": "Yitzhak_Ben-Zvi.jpg"
     },
-    "בן ציון ש'": {
+    "275": {
       "name": "S. Ben Zion",
       "file": "שמחה_אלטר_גוטמן_(FL12173562)_(cropped).jpg"
     },
-    "בן שמן": {
+    "276": {
       "name": "Ben Shemen",
       "file": "Ben_Shemen.jpg"
     },
-    "בני ברק": {
+    "280": {
       "name": "Bnei Brak",
       "file": "A_settlement_for_Haredi_Jews_in_Bnei_Brak._1928_(id.15610996).jpg"
     },
-    "בנימין מטוּדֶלָה": {
+    "285": {
       "name": "Benjamin of Tudela",
       "file": "Benjamín_de_Tudela_(cropped).jpg"
     },
-    "בעל הטורים": {
+    "287": {
       "name": "Ba'al HaTurim",
       "file": "Yaakov_ben_Asher.jpg"
     },
-    "בצלאל": {
+    "291": {
       "name": "Bezalel",
       "file": "Tissot_Bezalel.jpg"
     },
-    "בצרה": {
+    "292": {
       "name": "Batzra",
       "file": "מבט_על_הפרדסים_של_בצרה_ממערב.JPG"
     },
-    "בִּצָּרוֹן": {
+    "293": {
       "name": "Bitzaron",
       "file": "Ayalon2255.jpg"
     },
-    "בקר אהרן": {
+    "295": {
       "name": "Aharon Becker",
       "file": "Aharon_Becker_(00370368).jpg"
     },
-    "בר אילן מאיר הרב": {
+    "296": {
       "name": "Rabbi Meir Bar Ilan",
       "file": "Meir_Bar-Ilan_(16230829288).jpg"
     },
-    "בר־הופמן ריכרד דר": {
+    "298": {
       "name": "Dr. Richard Beer-Hofmann",
       "file": "Anton_Josef_Trčka_Richard_Beer-Hoffmann_1925.jpg"
     },
-    "בר כוכבא שמעון": {
+    "300": {
       "name": "Simon Bar Kokhba",
       "file": "Barkokhba-silver-tetradrachm.jpg",
       "part": [
@@ -726,99 +726,99 @@
         1
       ]
     },
-    "בר כוכבא משה": {
+    "301": {
       "name": "Moshe Bar-Kochva",
       "file": "Moshe_Bar_Kochva_Bril.jpg"
     },
-    "בר־לב חיים": {
+    "302": {
       "name": "Haim Bar-Lev",
       "file": "Haim_Bar-Lev,_Chief_of_General_Staff.jpg"
     },
-    "ברגנר אליזבט": {
+    "305": {
       "name": "Elisabeth Bergner",
       "file": "Elisabeth_Bergner_cropped.jpg"
     },
-    "ברגסון אנרי": {
+    "306": {
       "name": "Henri Bergson",
       "file": "Henri_Bergson_02.jpg"
     },
-    "ברדיצ'בסקי מיכה יוסף דר": {
+    "307": {
       "name": "Dr. Micha Josef Berdyczewski",
       "file": "Berdichevski._old.jpg"
     },
-    "ברוד מקס": {
+    "308": {
       "name": "Max Brod",
       "file": "Max_Brod_v_roce_1914.jpg"
     },
-    "ברודצקי זליג דר": {
+    "310": {
       "name": "Dr. Selig Brodetsky",
       "file": "Portrait_of_Selig_Brodetsky_(1888-1954),_Mathematician_(2551561542).jpg"
     },
-    "ברוידס אברהם": {
+    "311": {
       "name": "Avraham Broides",
       "file": "אברהם_ברוידס.JPG"
     },
-    "ברזאני משה": {
+    "315": {
       "name": "Moshe Barazani",
       "file": "Barazani1.jpg"
     },
-    "ברזיל": {
+    "316": {
       "name": "Brazil",
       "file": "Flag_of_Brazil.svg"
     },
-    "ברזילי יהושע": {
+    "317": {
       "name": "Yehoshua Barzilai",
       "file": "Josua_Barzilai_Eisenstadt.jpg"
     },
-    "ברטונוב יהושע": {
+    "318": {
       "name": "Yehoshua Bertonov",
       "file": "Bartonov.jpg"
     },
-    "בריינין ראובן": {
+    "319": {
       "name": "Reuven Brainin",
       "file": "Ruben_Brainin.jpg"
     },
-    "ברלין אליהו": {
+    "322": {
       "name": "Eliyahu Berligne",
       "file": "Eliyahu_Berligne_1956.jpg"
     },
-    "ברלינר אברהם": {
+    "323": {
       "name": "Abraham Berliner",
       "file": "Avraam_Berliner_Photo.jpg"
     },
-    "בְּרַנדַיְיס לואיס דמביץ": {
+    "324": {
       "name": "Louis Brandeis",
       "file": "Brandeisl_(1).jpg"
     },
-    "ברנר יוסף חיים": {
+    "327": {
       "name": "Yosef Haim Brenner",
       "file": "Y._H._Brenner.jpg"
     },
-    "ברנשטיין אדוארד": {
+    "328": {
       "name": "Eduard Bernstein",
       "file": "Eduard_Bernstein_(portrait).jpg"
     },
-    "ברנשטיין־כהן יעקב דר": {
+    "329": {
       "name": "Dr. Jacob Bernstein-Cohen",
       "file": "Portrait_of_Bernshtein-Kogan.jpg"
     },
-    "ברנשטיין לאונרד": {
+    "330": {
       "name": "Leonard Bernstein",
       "file": "Leonard_Bernstein_by_Jack_Mitchell_(high_quality).jpg"
     },
-    "ברקאי שמואל": {
+    "333": {
       "name": "Shmuel Barkai",
       "file": "Shmuel_Barkai.jpg"
     },
-    "ברש אשר": {
+    "335": {
       "name": "Asher Barash",
       "file": "Barash.jpg"
     },
-    "בת ים": {
+    "339": {
       "name": "Bat Yam",
       "file": "City_Park_Bat_Yam_05.jpg"
     },
-    "בת יפתח": {
+    "340": {
       "name": "Jephthah's Daughter",
       "file": "Jephthah’s_Daughter_by_James_Tissot.jpg",
       "part": [
@@ -828,23 +828,23 @@
         1
       ]
     },
-    "בת מרים יוכבד": {
+    "341": {
       "name": "Yocheved Bat Miriam",
       "file": "Yocheved_Bat-Miriam_(1938).jpg"
     },
-    "גבולות": {
+    "346": {
       "name": "Gvulot",
       "file": "Entrance_to_Kibbutz_Gvulot.JPG"
     },
-    "גֶּבִּירטיג מרדכי": {
+    "348": {
       "name": "Mordechai Gebirtig",
       "file": "Mordechaj_Gebirtig.jpg"
     },
-    "גבעולים": {
+    "349": {
       "name": "Givolim",
       "file": "104242_moshav_givolim_PikiWiki_Israel.jpg"
     },
-    "גבעון": {
+    "350": {
       "name": "Givon",
       "file": "Gibeon_well_03.jpg",
       "part": [
@@ -854,11 +854,11 @@
         1
       ]
     },
-    "גבעת המורה": {
+    "352": {
       "name": "Hill of Moreh",
       "file": "Givatamore.jpg"
     },
-    "גבעת התחמושת": {
+    "353": {
       "name": "Ammunition Hill",
       "file": "Ammunition_Hill_P1000930.JPG",
       "part": [
@@ -868,215 +868,215 @@
         1
       ]
     },
-    "גבעת כֹּחַ": {
+    "354": {
       "name": "Givat Koach",
       "file": "גבעת_כ\"ח.JPG"
     },
-    "גדיש": {
+    "356": {
       "name": "Gadish",
       "file": "Synagogue_in_Gadish.jpg"
     },
-    "גדרה": {
+    "360": {
       "name": "Gedera",
       "file": "View_of_Gedera_from_Tel_Qatra.jpg"
     },
-    "גובר רבקה": {
+    "362": {
       "name": "Rivka Guber",
       "file": "Rivka_Guber_1954_(facecrop).jpg"
     },
-    "גוטליב מאוריצי": {
+    "365": {
       "name": "Maurycy Gottlieb",
       "file": "Maurycy_Gottlieb_1879.jpg"
     },
-    "גוטמן נחום": {
+    "366": {
       "name": "Nahum Gutman",
       "file": "Dan_Hadani_collection_(990044439090205171).jpg"
     },
-    "גולדמן נחום דר": {
+    "369": {
       "name": "Dr. Nahum Goldmann",
       "file": "Nachum_Goldman.jpg"
     },
-    "גולד פָדֶן אברהם": {
+    "370": {
       "name": "Abraham Goldfaden",
       "file": "Abraham_Goldfaden.png"
     },
-    "גולומב אליהו": {
+    "371": {
       "name": "Eliyahu Golomb",
       "file": "Eliyahu_Golomb_Tidhar.jpg"
     },
-    "גולינקין מרדכי": {
+    "374": {
       "name": "Mordechai Golinkin",
       "file": "מרדכי_גולינקין_1928_שמעון_קורבמן.jpg"
     },
-    "גונן": {
+    "375": {
       "name": "Gonen",
       "file": "Gonen2.JPG"
     },
-    "גור יהודה": {
+    "377": {
       "name": "Yehuda Gur",
       "file": "Yehuda_Gruzovski_-_one_of_the_first_directors_at_the_Anglo-Palestina_Bank.1910.jpg"
     },
-    "גור מרדכי": {
+    "378": {
       "name": "Mordechai Gur",
       "file": "Press_conference_with_Chief_of_Staff_Motta_Gur_after_the_IDF_withdrew_its_forces_from_the_enclave_area_on_the_Golan_Heights_(FL45753703).jpg"
     },
-    "גור אריה": {
+    "379": {
       "name": "Gur Arye",
       "file": "Lion_of_Judah_Monument_(11258214883).jpg"
     },
-    "ג'ורג' החמישי המלך": {
+    "380": {
       "name": "King George V",
       "file": "King_George_1923_LCCN2014715558_(cropped).jpg"
     },
-    "גורדון אהרן דוד": {
+    "381": {
       "name": "Aharon David Gordon",
       "file": "Gordon_A.D2.jpg"
     },
-    "גורדון יל": {
+    "382": {
       "name": "Yehuda Leib Gordon",
       "file": "Yalag.jpg"
     },
-    "גורי ישראל": {
+    "385": {
       "name": "Israel Guri",
       "file": "Israel_guri.jpeg"
     },
-    "גורן שלמה הרב": {
+    "386": {
       "name": "Rabbi Shlomo Goren",
       "file": "Shlomo_Goren.jpg"
     },
-    "גורקי מקסים": {
+    "387": {
       "name": "Maxim Gorky",
       "file": "Maxim_Gorky_LOC_Restored_edit1.jpg"
     },
-    "גוש חלב": {
+    "388": {
       "name": "Gush Halav",
       "file": "Jish_Alef_02.jpg"
     },
-    "גז מטילדה": {
+    "390": {
       "name": "Matilda Gez",
       "file": "Mathilda_Gez_1965-11-16.jpg"
     },
-    "גזית": {
+    "391": {
       "name": "Gazit",
       "file": "Gazit.jpg"
     },
-    "גזר": {
+    "392": {
       "name": "Gezer",
       "file": "Gezer0809.jpg"
     },
-    "גייגר אברהם": {
+    "393": {
       "name": "Abraham Geiger",
       "file": "Geiger_a.jpg"
     },
-    "גילת": {
+    "394": {
       "name": "Gilat",
       "file": "בית_העם_מושב_גילת.jpg"
     },
-    "גלאנץ ליב": {
+    "398": {
       "name": "Leib Glantz",
       "file": "החזן_לייב_גלאנץ_בשנות_ה-30_של_המאה_ה-20.jpg"
     },
-    "גלילי ישראל": {
+    "402": {
       "name": "Israel Galili",
       "file": "Israel_Galili.jpg"
     },
-    "גליצנשטיין חנוך הנריק": {
+    "403": {
       "name": "Enrico Glicenstein",
       "file": "Glicenstein_in_1940.jpg"
     },
-    "גליקסון משה יוסף דר": {
+    "405": {
       "name": "Dr. Moshe Glikson",
       "file": "Moshe_Gluckson.jpg"
     },
-    "גלעינית": {
+    "407": {
       "name": "Galinit",
       "file": "Lithospermum_arvense_W.jpg"
     },
-    "גִּ נֵּי גָר": {
+    "411": {
       "name": "Ginegar",
       "file": "Moadon.jpg"
     },
-    "גנסין אורי ניסן": {
+    "413": {
       "name": "Uri Nissan Gnessin",
       "file": "Gnessin.jpg"
     },
-    "גִּנְּתוֹן": {
+    "414": {
       "name": "Ginaton",
       "file": "Ginaton.JPG"
     },
-    "גַּעַשׁ": {
+    "415": {
       "name": "Ga'ash",
       "file": "Oldgaash.jpg"
     },
-    "גן מאיר": {
+    "418": {
       "name": "Meir Park",
       "file": "PikiWiki_Israel_8311_nymphea_in_meir_garden_tel-aviv.jpg"
     },
-    "גרוזנברג ישראל": {
+    "419": {
       "name": "Oscar Gruzenberg",
       "file": "Oscar_Gruzenberg.jpg"
     },
-    "גרונימן סמי": {
+    "420": {
       "name": "Sammy Gronemann",
       "file": "Gronemann_schreibt_copy.jpg"
     },
-    "גרונר דב": {
+    "421": {
       "name": "Dov Gruner",
       "file": "Dov-Grunner.jpg"
     },
-    "גרוסמן מאיר": {
+    "423": {
       "name": "Meir Grossman",
       "file": "Meir_Grossman_-_1948_(cropped).jpg"
     },
-    "גרופית": {
+    "424": {
       "name": "Grofit",
       "file": "KibbutzGrofit_hill.jpg"
     },
-    "גריזים": {
+    "425": {
       "name": "Mount Gerizim",
       "file": "רכס_הר_גריזים.jpg"
     },
-    "גרינבוים יצחק": {
+    "426": {
       "name": "Yitzhak Gruenbaum",
       "file": "Yitzhak_Gruenbaum_1948.jpg"
     },
-    "גרינברג אורי צבי": {
+    "427": {
       "name": "Uri Zvi Greenberg",
       "file": "Uri_Zvi_Grinberg_1956.jpg"
     },
-    "גרץ צבי היינריך": {
+    "428": {
       "name": "Heinrich Graetz",
       "file": "Heinrich_Graetz.jpg"
     },
-    "דאנטה אליגיירי": {
+    "431": {
       "name": "Dante Alighieri",
       "file": "Portrait_de_Dante.jpg"
     },
-    "דבורה הנביאה": {
+    "434": {
       "name": "Deborah the Prophetess",
       "file": "Johanna_Unger_–_Debora.jpg"
     },
-    "דגניה": {
+    "436": {
       "name": "Deganya",
       "file": "PikiWiki_Israel_4368_delonix_regia.jpg"
     },
-    "דה האז, יעקב": {
+    "437": {
       "name": "Jacob de Haas",
       "file": "Jacob_De_Haas_Photo.jpg"
     },
-    "דה מודינה, יהודה אריה": {
+    "439": {
       "name": "Leon of Modena",
       "file": "Leon_of_Modena_2.jpg"
     },
-    "דובנוב, שמעון": {
+    "441": {
       "name": "Simon Dubnov",
       "file": "SimonDubnow.jpg"
     },
-    "דוד המלך": {
+    "442": {
       "name": "King David",
       "file": "King_David,_the_King_of_Israel.jpg"
     },
-    "דודאים": {
+    "444": {
       "name": "Mandrake",
       "file": "Tacuinum_Sanitatis_Mandrake_Dog.jpg",
       "part": [
@@ -1086,135 +1086,135 @@
         1
       ]
     },
-    "דוחן": {
+    "445": {
       "name": "Millet",
       "file": "Panicum_miliaceum0.jpg"
     },
-    "דויד'קה": {
+    "446": {
       "name": "Davidka",
       "file": "MY-Davidka-1.jpg"
     },
-    "דוליצקי, מנחם מנדל": {
+    "447": {
       "name": "Menahem Mendel Dolitzky",
       "file": "Menahem_Mendel_Dolitzky.jpeg"
     },
-    "דולצ'ין, אריה": {
+    "448": {
       "name": "Arieh Dulchin",
       "file": "Arie_Dulzin_1964.jpg"
     },
-    "דורי, יעקב": {
+    "453": {
       "name": "Ya'akov Dori",
       "file": "Yaakov_Dori2.jpg"
     },
-    "בית דיזנגוף": {
+    "454": {
       "name": "Dizengoff House",
       "file": "Israel_ind_mus.JPG"
     },
-    "דיזנגוף, מאיר": {
+    "456": {
       "name": "Meir Dizengoff",
       "file": "Meir_Dizengoff.jpg"
     },
-    "דיין, משה": {
+    "458": {
       "name": "Moshe Dayan",
       "file": "Moshe_Dayan,_Chief_of_General_Staff.jpg"
     },
-    "דימונה": {
+    "460": {
       "name": "Dimona",
       "file": "Dimona_Aerial_View.jpg"
     },
-    "דיסנצ'יק, אריה": {
+    "461": {
       "name": "Arye Dissentchik",
       "file": "Arie_Disenchik.jpg"
     },
-    "דיק, אייזיק מאיר": {
+    "463": {
       "name": "Isaac Meir Dick",
       "file": "Brockhaus_and_Efron_Jewish_Encyclopedia_e7_190-0.jpg"
     },
-    "דם המכבים": {
+    "466": {
       "name": "Dam HaMacabim",
       "file": "Helichrysum_sanguineum.jpg"
     },
-    "דן, ישעיהו": {
+    "467": {
       "name": "Yeshayahu Dan",
       "file": "Shayke_Dan.jpg"
     },
-    "דניאל": {
+    "468": {
       "name": "Daniel",
       "file": "Sir_Peter_Paul_Rubens_-_Daniel_in_the_Lions'_Den_-_Google_Art_Project.jpg"
     },
-    "דפנה": {
+    "471": {
       "name": "Dafna",
       "file": "01dafna_dining.JPG"
     },
-    "דקל": {
+    "472": {
       "name": "Palm",
       "file": "Manila_dwarf_coconut_palm.jpg"
     },
-    "דרור": {
+    "473": {
       "name": "Dror",
       "file": "Male_House_Sparrow_2_-_crop.jpg"
     },
-    "דרזנר, יחיאל": {
+    "474": {
       "name": "Yechiel Drezner",
       "file": "Drezner.jpg"
     },
-    "דרייפוס, אלפרד": {
+    "475": {
       "name": "Alfred Dreyfus",
       "file": "Alfred_Dreyfus_(1859-1935).jpg"
     },
-    "האגוז": {
+    "478": {
       "name": "Walnut",
       "file": "Walnuts_-_whole_and_open_with_halved_kernel.jpg"
     },
-    "האסיף": {
+    "489": {
       "name": "HaAsif",
       "file": "האסיף.jpg"
     },
-    "האספרגוס": {
+    "490": {
       "name": "Asparagus",
       "file": "Asparagus_plants_-_geograph.org.uk_-_552470.jpg"
     },
-    "האקליפטוס": {
+    "491": {
       "name": "Eucalyptus",
       "file": "Eucalyptus_tereticornis_flowers,_capsules,_buds_and_foliage.jpeg"
     },
-    "הארד": {
+    "494": {
       "name": "Bronze",
       "file": "Assorted_bronze_castings.JPG"
     },
-    "האר\"י": {
+    "495": {
       "name": "The Ari",
       "file": "רבי_משה.JPG"
     },
-    "האשכולית": {
+    "496": {
       "name": "Grapefruit",
       "file": "Grapefruits_-_whole-halved-segments.jpg"
     },
-    "האתרוג": {
+    "497": {
       "name": "Citron",
       "file": "Citrus_medicus_fruit.jpg"
     },
-    "הבעש\"ט": {
-      "name": "Baal Shem Tov",
-      "file": "Ohel_Baal_Shem_Tov.jpg"
-    },
-    "הברוש": {
-      "name": "Cypress",
-      "file": "Εθνικός_Δρυμός_Σαμαριάς.jpg"
-    },
-    "הבימה": {
+    "498": {
       "name": "Habima",
       "file": "Habima_Theatre_(cropped).jpg"
     },
-    "הבשן": {
+    "499": {
+      "name": "Baal Shem Tov",
+      "file": "Ohel_Baal_Shem_Tov.jpg"
+    },
+    "501": {
+      "name": "Cypress",
+      "file": "Εθνικός_Δρυμός_Σαμαριάς.jpg"
+    },
+    "504": {
       "name": "Bashan",
       "file": "الجولان-_سوريا.jpg"
     },
-    "הגדוד העברי": {
+    "507": {
       "name": "Jewish Legion",
       "file": "Jewish_legion_hakotel_1917.jpg"
     },
-    "הגולן": {
+    "508": {
       "name": "Golan Heights",
       "file": "Brechat_ram_mt_hermon.JPG",
       "part": [
@@ -1224,87 +1224,87 @@
         1
       ]
     },
-    "הגימנסיה העברית הרצליה": {
+    "513": {
       "name": "Herzliya Hebrew Gymnasium",
       "file": "Herzliya_Hebrew_Gymnasium,_Tel_Aviv.jpg"
     },
-    "הגלבוע": {
+    "515": {
       "name": "Mount Gilboa",
       "file": "הר_גלבוע_מבט_מצפון4.jpg"
     },
-    "הגליל": {
+    "516": {
       "name": "Galilee",
       "file": "Lemon_Orchard_in_the_Galilee_by_David_Shankbone.jpg"
     },
-    "הגלעד": {
+    "517": {
       "name": "Gilead",
       "file": "Landscape_of_Jordan.JPG"
     },
-    "הגפן": {
+    "518": {
       "name": "Grapevine",
       "file": "Grapes,_Rostov-on-Don,_Russia.jpg"
     },
-    "הגר\"א": {
+    "519": {
       "name": "Vilna Gaon",
       "file": "Vilna_Gaon,_Winograd_picture.jpg"
     },
-    "הדואר": {
+    "522": {
       "name": "Post Office",
       "file": "Jerusalem_boulevard_Post_office_Tel_Aviv_Jaffa.jpg"
     },
-    "הדר יוסף": {
+    "528": {
       "name": "Hadar Yosef",
       "file": "Hadar_jossef11.jpg"
     },
-    "ההגנה": {
+    "530": {
       "name": "Haganah",
       "file": "Haganah_fighters_-_1947.jpg"
     },
-    "ההדס": {
+    "531": {
       "name": "Myrtle",
       "file": "Starr_080304-3229_Myrtus_communis.jpg"
     },
-    "הוברמן, ברוניסלב": {
+    "534": {
       "name": "Bronisław Huberman",
       "file": "Bronislaw_Huberman.jpg"
     },
-    "הוּגוֹ, ויקטור־מארי": {
+    "535": {
       "name": "Victor Hugo",
       "file": "Victor_Hugo_by_Étienne_Carjat_1876_-_full.jpg"
     },
-    "הוז, דב": {
+    "537": {
       "name": "Dov Hoz",
       "file": "Dov_Hoz.jpg"
     },
-    "הופיין, אליעזר": {
+    "540": {
       "name": "Eliezer Hoofien",
       "file": "אליעזר_הופיין.jpg"
     },
-    "הורודצקי, שמואל אבא, ד\"ר": {
+    "541": {
       "name": "Dr. Shmuel Horodezky",
       "file": "Samuel_Horodezky_(1926).jpg"
     },
-    "הושע": {
+    "543": {
       "name": "Hoshea",
       "file": "Hosea_by_James_Tissot_(cropped).jpg"
     },
-    "הזוהר": {
+    "545": {
       "name": "The Zohar",
       "file": "Zohar.png"
     },
-    "הזז, חיים": {
+    "546": {
       "name": "Haim HaZaz",
       "file": "דיוקן_חיים_הזז_1942.jpg"
     },
-    "הזית": {
+    "547": {
       "name": "Olive",
       "file": "El_Perelló_-_Old_olive_tree.jpg"
     },
-    "החיטה": {
+    "554": {
       "name": "Wheat",
       "file": "Vehnäpelto_6.jpg"
     },
-    "ה חַ יִ\"ל": {
+    "555": {
       "name": "Jewish Brigade",
       "file": "Brigada.jpg",
       "part": [
@@ -1314,43 +1314,43 @@
         1
       ]
     },
-    "החצוצרה": {
+    "559": {
       "name": "Trumpet",
       "file": "Holman_Blowing_the_Trumpet_at_the_Feast_of_the_New_Moon_(crop).jpg"
     },
-    "החרוב": {
+    "560": {
       "name": "Carob",
       "file": "Garroves.JPG"
     },
-    "החרמון": {
+    "561": {
       "name": "Mount Hermon",
       "file": "Mount_Hermon_View.jpg"
     },
-    "החרמש": {
+    "563": {
       "name": "Sickle",
       "file": "20.Falz.JPG"
     },
-    "החרש": {
+    "565": {
       "name": "Craftsman",
       "file": "Bamun_artisan.jpg"
     },
-    "החשמונאים": {
+    "566": {
       "name": "Hasmoneans",
       "file": "BachiusJudaeusObverse.jpg"
     },
-    "היהודי זיס": {
+    "572": {
       "name": "HaYehudi Ziss",
       "file": "Feuchtwanger_Jud_Süß_1925.JPG"
     },
-    "היינה, היינריך": {
+    "575": {
       "name": "Heinrich Heine",
       "file": "Heinrich_Heine.PNG"
     },
-    "הילדסהיימר, עזריאל, הרב ד\"ר": {
+    "579": {
       "name": "Rabbi Dr. Azriel Hildesheimer",
       "file": "Hildesheimer_Azrial_enface.jpg"
     },
-    "היסמין": {
+    "582": {
       "name": "Jasmine",
       "file": "Jasminum_sambac_'Grand_Duke_of_Tuscany'.jpg",
       "part": [
@@ -1360,147 +1360,147 @@
         1
       ]
     },
-    "הירדן": {
+    "583": {
       "name": "Jordan River",
       "file": "20100923_mer_morte13.JPG"
     },
-    "הירקון": {
+    "584": {
       "name": "Yarkon River",
       "file": "עננים_מעל_הירקון.jpg"
     },
-    "הירש, מוריס, ברון": {
+    "585": {
       "name": "Baron Maurice de Hirsch",
       "file": "Maurice_de_Hirsch_-_Tableau.jpg"
     },
-    "הירשביין, פרץ": {
+    "586": {
       "name": "Peretz Hirschbein",
       "file": "Peretz_Hirschbein.jpg"
     },
-    "הירשנברג, שמואל": {
+    "587": {
       "name": "Samuel Hirszenberg",
       "file": "Samuel_Hirszenberg_autoportret.gif"
     },
-    "הכוזרי": {
+    "592": {
       "name": "The Kuzari",
       "file": "1880_Warsaw_Kuzari2.jpg"
     },
-    "הכינור": {
+    "593": {
       "name": "Violin",
       "file": "Stainer.jpg"
     },
-    "הכישור": {
+    "594": {
       "name": "Distaff",
       "file": "Preslice.jpg"
     },
-    "הכלנית": {
+    "595": {
       "name": "Anemone",
       "file": "Anemones5.jpg"
     },
-    "הכנסת": {
+    "596": {
       "name": "Knesset",
       "file": "New_National_Library_of_Israel_Complex_4_(cropped2).jpg"
     },
-    "הכֶּרֶם": {
+    "598": {
       "name": "Vineyard",
       "file": "Gwinllan_Llanerch_vinyard,_nr_Caerdydd_(Cardiff),_Cymru_(Wales)_July_2025_09.jpg"
     },
-    "הכרמל": {
+    "599": {
       "name": "Mount Carmel",
       "file": "MountCarmel1.JPG"
     },
-    "הלוֹטוּס": {
+    "603": {
       "name": "Lotus",
       "file": "Lotus_pedunculatus_-_one_plant_(aka).jpg"
     },
-    "הלימון": {
+    "605": {
       "name": "Lemon",
       "file": "Lemon.jpg"
     },
-    "הלל הזקן": {
+    "606": {
       "name": "Hillel the Elder",
       "file": "Knesset_Menorah_P5200009_Hilel.JPG"
     },
-    "הלסינקי": {
+    "608": {
       "name": "Helsinki",
       "file": "Helsinki_Lutheran_Cathedral_(panoraamanäköala)-2_(säätö).jpg"
     },
-    "הלענה": {
+    "609": {
       "name": "Wormwood",
       "file": "20170302Artemisia_absinthium3.jpg"
     },
-    "הלפיד": {
+    "610": {
       "name": "Torch",
       "file": "Pochodnia.jpg"
     },
-    "הלפרין, מיכאל": {
+    "611": {
       "name": "Michael Halperin",
       "file": "מיכאל_הלפרן.jpg"
     },
-    "המאירי, אביגדור": {
+    "614": {
       "name": "Avigdor HaMeiri",
       "file": "Avigdor_HaMeiri.jpg"
     },
-    "המגדלור": {
+    "616": {
       "name": "Lighthouse",
       "file": "Leuchtturm_in_Westerheversand_crop.jpg"
     },
-    "המגיד": {
+    "617": {
       "name": "HaMagid",
       "file": "Hamagid22.jpg"
     },
-    "המכבש": {
+    "625": {
       "name": "Road Roller",
       "file": "Road_roller_ride-on_articulating-swivel_small_01.jpg"
     },
-    "המלאכה": {
+    "626": {
       "name": "Crafts",
       "file": "Velden_Christkindlmarkt_Schmied_Demo_16122007_21.jpg"
     },
-    "המליץ": {
+    "628": {
       "name": "HaMelitz",
       "file": "HAMELITZ\"_(THE_ADVOCATE)_DAILY_WHICH_WAS_FIRST_ISSUED_IN_ST._PETERBURG_DURING_THE_NINETEENTH_CENTURY..jpg"
     },
-    "המנוע": {
+    "629": {
       "name": "Engine",
       "file": "Displacement.gif"
     },
-    "המפרש": {
+    "635": {
       "name": "Sail",
       "file": "Рисунки_к_статье_«Паруса»._Военная_энциклопедия_Сытина_(Санкт-Петербург,_1911-1915).jpg"
     },
-    "המצפן": {
+    "637": {
       "name": "Compass",
       "file": "Plastic-compass.jpg"
     },
-    "המקצוע": {
+    "638": {
       "name": "Trade",
       "file": "Velden_Christkindlmarkt_Schmied_Demo_16122007_21.jpg"
     },
-    "המשמר האזרחי": {
+    "646": {
       "name": "Civil Guard",
       "file": "Police_Training_School_(12).JPG"
     },
-    "המשנה": {
+    "647": {
       "name": "Mishnah",
       "file": "Siyum.jpg"
     },
-    "המתנדב": {
+    "648": {
       "name": "Volunteer",
       "file": "Political_volunteers.jpg"
     },
-    "הנגב": {
+    "650": {
       "name": "Negev",
       "file": "Negev-2005-1.JPG"
     },
-    "הנחושת": {
+    "654": {
       "name": "Copper",
       "file": "Cuivre_Michigan.jpg"
     },
-    "הנצי\"ב": {
+    "656": {
       "name": "HaNetziv",
       "file": "Naftali_Zvi_Yehuda_Berlin,_ca._5652-5653_AM_(crop).jpg"
     },
-    "הנרקיס": {
+    "657": {
       "name": "Narcissus",
       "file": "Narcissus_flowers.jpg",
       "part": [
@@ -1510,75 +1510,75 @@
         1
       ]
     },
-    "הס, משה": {
+    "660": {
       "name": "Moshe Hess",
       "file": "Moses_Hess.jpg"
     },
-    "הסבא משפולה": {
+    "661": {
       "name": "The Shpoler Zeide",
       "file": "P1180839=.jpg"
     },
-    "הסדנה": {
+    "663": {
       "name": "Workshop",
       "file": "Haltern_am_See,_Sythen,_Werkzeughalle_der_Quarzwerke_--_2015_--_4990.jpg"
     },
-    "הסוכנות היהודית לארץ־ישראל": {
+    "664": {
       "name": "Jewish Agency for Israel",
       "file": "TheJewishNationalInstitutionsHouseJerusalemMay062023_02.jpg"
     },
-    "הסוללים": {
+    "665": {
       "name": "Road Builders",
       "file": "Hasolelim9.JPG"
     },
-    "הסְּנֶה": {
+    "667": {
       "name": "The Burning Bush",
       "file": "Bouts_moses.jpg"
     },
-    "הספינה": {
+    "668": {
       "name": "Ship",
       "file": "Container_ship_Reecon_Whale_on_Black_Sea_near_Constanța_Romania.jpg"
     },
-    "העוגב": {
+    "671": {
       "name": "Harp",
       "file": "A_musical_instrument._A_harp.jpg"
     },
-    "העוגן": {
+    "672": {
       "name": "Anchor",
       "file": "Северодвинск_(пр._Ленина-ул.Первомайская).JPG"
     },
-    "העלייה": {
+    "673": {
       "name": "Aliyah",
       "file": "PikiWiki_Israel_20841_The_Palmach.jpg"
     },
-    "הערמון": {
+    "678": {
       "name": "Chestnut",
       "file": "Châtaignier_120807_1.jpg"
     },
-    "הפורצים": {
+    "679": {
       "name": "HaPortzim",
       "file": "אוניית_המעפילים_הפורצים.jpg"
     },
-    "הפטיש": {
+    "680": {
       "name": "Hammer",
       "file": "Claw-hammer.jpg"
     },
-    "הפלך": {
+    "682": {
       "name": "Spindle",
       "file": "Drop_spindles.jpg"
     },
-    "הפלמ\"ח": {
+    "683": {
       "name": "Palmach",
       "file": "Palmach.svg"
     },
-    "הפרגים": {
+    "685": {
       "name": "Poppies",
       "file": "Corolla_di_un_papavero_\"Papaver_rhoeas\".jpg"
     },
-    "הפרסה": {
+    "688": {
       "name": "Horseshoe",
       "file": "Horseshoe.jpg"
     },
-    "הצבי": {
+    "689": {
       "name": "HaTzvi",
       "file": "HATZVI\"_(RESPLENDENT_ISRAEL,_STAG),_DAILY_OF_THE_EARLY_\"20'S\"..jpg",
       "part": [
@@ -1588,79 +1588,79 @@
         1
       ]
     },
-    "הצבר": {
+    "690": {
       "name": "Prickly Pear",
       "file": "Prickly_Pear_Closeup.jpg"
     },
-    "הציונות": {
+    "693": {
       "name": "Zionism",
       "file": "Star_of_David.svg"
     },
-    "הציפורן": {
+    "694": {
       "name": "Carnation",
       "file": "Gartennelke_1.jpg"
     },
-    "הצלף": {
+    "695": {
       "name": "Caper",
       "file": "Capparis_spinosa_Ichkeul_National_Parc.jpg"
     },
-    "הצפירה": {
+    "697": {
       "name": "HaTzfira",
       "file": "Hazsfirah22.jpg"
     },
-    "הקברניט": {
+    "699": {
       "name": "Captain",
       "file": "EJ_Smith.jpg"
     },
-    "הקיקיון": {
+    "701": {
       "name": "Castor Bean",
       "file": "Casterplant_03.jpg"
     },
-    "הקישון": {
+    "702": {
       "name": "Kishon River",
       "file": "Kishon.jpg"
     },
-    "הקליר, אלעזר": {
+    "703": {
       "name": "Eleazar HaKalir",
       "file": "Eleazar_ben_Killir_(FL12174127).jpg"
     },
-    "הקנאים": {
+    "705": {
       "name": "Zealots",
       "file": "Baptisterio_Neoniano_-_Judas_Zelote.jpg"
     },
-    "הקרן": {
+    "707": {
       "name": "Horn",
       "file": "French_horn_front.png"
     },
-    "הר נְבוֹ": {
+    "709": {
       "name": "Mount Nebo",
       "file": "Mount_Nebo_BW_6.JPG"
     },
-    "הר ציון": {
+    "711": {
       "name": "Mount Zion",
       "file": "MtZion_from_Abu_Tor.jpg"
     },
-    "הרא\"ש": {
+    "716": {
       "name": "HaRosh",
       "file": "Postcard_portrait_of_Asher_ben_Jehiel_by_Meir_Kunstadt,_early_1900s.jpg"
     },
-    "הרבי מפשיסחא": {
+    "721": {
       "name": "The Rebbe of Peshischa",
       "file": "Synagoga_przysucha.jpg"
     },
-    "הרדוף": {
+    "726": {
       "name": "Oleander",
       "file": "Nerium_oleander_Ouarzazate_wild1.jpg"
     },
-    "הרודיון": {
+    "728": {
       "name": "Herodion",
       "file": "Herodium_from_above_2.jpg"
     },
-    "הרטוב": {
+    "731": {
       "name": "Hartuv",
       "file": "Achituv_and_Shimshon_cement_plant1.jpg"
     },
-    "הרימון": {
+    "732": {
       "name": "Pomegranate",
       "file": "Punica_granatum_004.JPG",
       "part": [
@@ -1670,39 +1670,39 @@
         1
       ]
     },
-    "הרכב": {
+    "733": {
       "name": "Vehicle",
       "file": "Setra_S215_HD_in_Ukraine.jpg"
     },
-    "הרכבי, אברהם אליהו, ד\"ר": {
+    "734": {
       "name": "Dr. Abraham Harkavy",
       "file": "Albert_Harkavy.jpg"
     },
-    "הרכבת": {
+    "735": {
       "name": "Railway",
       "file": "Tren_a_las_nubes_cruzando_Viaducto_la_Polvorilla.jpg"
     },
-    "הרצוג, יצחק אייזיק הלוי, הרב ד\"ר": {
+    "739": {
       "name": "Rabbi Dr. Isaac Herzog",
       "file": "Yitzhak_HaLevi_Herzog_1945_portrait.jpg"
     },
-    "הרצל, בנימין זאב, ד\"ר": {
+    "740": {
       "name": "Dr. Theodor Herzl",
       "file": "Theodor_Herzl.jpg"
     },
-    "הרצפלד, אברהם": {
+    "741": {
       "name": "Avraham Herzfeld",
       "file": "Avraham_Herzfeld.jpg"
     },
-    "הרקפת": {
+    "742": {
       "name": "Cyclamen",
       "file": "Wild_cyclamens.jpg"
     },
-    "הררי, חיים": {
+    "743": {
       "name": "Haim Harari",
       "file": "Haim_Harari_age_24.jpg"
     },
-    "השומר": {
+    "746": {
       "name": "HaShomer",
       "file": "דגל_השומר.png",
       "part": [
@@ -1712,263 +1712,263 @@
         1
       ]
     },
-    "השומרון": {
+    "747": {
       "name": "Samaria",
       "file": "Faqqua_2006.jpg"
     },
-    "השופר": {
+    "750": {
       "name": "Shofar",
       "file": "Liten_askenasisk_sjofar_5380.jpg"
     },
-    "השחר": {
+    "756": {
       "name": "HaShachar",
       "file": "Haschachar.jpg"
     },
-    "השיטה": {
+    "758": {
       "name": "Acacia",
       "file": "Acacia_dealbata.jpg"
     },
-    "השיירות": {
+    "759": {
       "name": "Convoys",
       "file": "Jerusalem_convoy.jpg"
     },
-    "הש\"ך": {
+    "762": {
       "name": "HaShach",
       "file": "Shabsai_HaKohen.jpg"
     },
-    "השלום": {
+    "766": {
       "name": "Peace",
       "file": "Peace_dove.svg"
     },
-    "השנית": {
+    "769": {
       "name": "Loosestrife",
       "file": "Lythrum_salicaria_2026_G1.jpg"
     },
-    "השעורה": {
+    "770": {
       "name": "Barley",
       "file": "Wild_barley_grains.jpg"
     },
-    "השפלה": {
+    "771": {
       "name": "Shephelah",
       "file": "Shfela.jpg"
     },
-    "השקמה": {
+    "772": {
       "name": "Sycamore Fig",
       "file": "Sycomoros_old.jpg"
     },
-    "השרון": {
+    "774": {
       "name": "Sharon",
       "file": "Sharon007.jpg"
     },
-    "התאנה": {
+    "775": {
       "name": "Fig",
       "file": "Smokve_na_grani.jpg"
     },
-    "התבור": {
+    "776": {
       "name": "Mount Tabor",
       "file": "Mount_Tabor4.jpg"
     },
-    "התלמי, יהושע": {
+    "781": {
       "name": "Yehoshua HaTalmi",
       "file": "Martin_Buber_and_Rabbi_Binyamin.jpg"
     },
-    "התמר": {
+    "782": {
       "name": "Date Palm",
       "file": "Phoenix_dactylifera_-_EJ_Burns_-_606494286.jpeg"
     },
-    "התנאים": {
+    "783": {
       "name": "Tannaim",
       "file": "Tanaite.jpg"
     },
-    "התנופה": {
+    "784": {
       "name": "Momentum",
       "file": "Newtons_Cradle.jpg"
     },
-    "התניא": {
+    "785": {
       "name": "Tanya",
       "file": "Faid1.jpg"
     },
-    "התעשייה": {
+    "788": {
       "name": "Industry",
       "file": "Valero_Three_Rivers_Refinery_Texas_2020.jpg"
     },
-    "התקוה": {
+    "789": {
       "name": "HaTikva",
       "file": "Duhl_Center.JPG"
     },
-    "יריד המזרח": {
+    "793": {
       "name": "Levant Fair",
       "file": "PikiWiki_Israel_29186_Events_in_Israel.jpg"
     },
-    "וֵוגְ'ווּד, יאשיה קְלֶמֶנט": {
+    "794": {
       "name": "Josiah Wedgwood",
       "file": "Josiah_Wedgwood,_1st_Baron_Wedgwood.jpg"
     },
-    "ווֹלְפְסוֹן, דוד": {
+    "797": {
       "name": "David Wolffsohn",
       "file": "Wolffsohn_David.jpg"
     },
-    "וושינגטון, ג'ורג'": {
+    "799": {
       "name": "George Washington",
       "file": "Gilbert_Stuart_Williamstown_Portrait_of_George_Washington.jpg"
     },
-    "וַיְזֶל, נפתליהֶרץ": {
+    "800": {
       "name": "Naphtali Herz Wessely",
       "file": "Naphtali_Herz_Wessely.JPG"
     },
-    "ויינשל, יעקב, ד\"ר": {
+    "805": {
       "name": "Dr. Jacob Weinshall",
       "file": "Weinschel_1.TIF"
     },
-    "וייס, איזיק הירש": {
+    "806": {
       "name": "Isaac Hirsch Weiss",
       "file": "Brockhaus_and_Efron_Jewish_Encyclopedia_e5_393-0.jpg"
     },
-    "וייס, יעקב": {
+    "807": {
       "name": "Ya'akov Weiss",
       "file": "יעקב_וייס.jpg"
     },
-    "וילון": {
+    "809": {
       "name": "Vilon",
       "file": "Gordijnen_aan_venster.JPG"
     },
-    "וִילנָה": {
+    "810": {
       "name": "Vilna",
       "file": "Gedimino_pilis_by_Augustas_Didzgalvis.jpg"
     },
-    "וִילֶנסקי, משה": {
+    "811": {
       "name": "Moshe Wilensky",
       "file": "Moshe_Wilensky_(cropped).jpg"
     },
-    "וִילסוֹן, ווּדרוֹ תוֹמס": {
+    "812": {
       "name": "Woodrow Wilson",
       "file": "President_Woodrow_Wilson_Harris_&_Ewing_(3x4_cropped_b).jpg"
     },
-    "וִינ גֵיְיט, אוֹרד צ'רלס": {
+    "813": {
       "name": "Orde Wingate",
       "file": "Ordecharleswingate.jpg"
     },
-    "ויסוֹצקי, קלונימוס זאב": {
+    "816": {
       "name": "Kalonymus Ze'ev Wissotzky",
       "file": "Kalonimus_Wolf_Wissotzky.jpg"
     },
-    "וַיְצְמָן, חיים": {
+    "817": {
       "name": "Chaim Weizmann",
       "file": "Flickr_-_Government_Press_Office_(GPO)_-_President_Chaim_Weizmann_(retouched).jpg"
     },
-    "ויתקין, יוסף": {
+    "819": {
       "name": "Joseph Vitkin",
       "file": "Yossef_Vitkin,_Zionist_leader.jpg"
     },
-    "וַכ טַנגוֹב, יֶבגֶני": {
+    "820": {
       "name": "Yevgeny Vakhtangov",
       "file": "Vakhtangov_Yevgeny-1.jpg"
     },
-    "וָלֶנבֶּרג, ר": {
+    "821": {
       "name": "Raoul Wallenberg",
       "file": "Raoul_Wallenberg.jpg"
     },
-    "וָלֶנס יָה": {
+    "822": {
       "name": "Valencia",
       "file": "Vue_sur_la_ville_depuis_la_Tour_du_Miguelete_(8277318710).jpg"
     },
-    "ועידת קָטוֹבִיץ": {
+    "824": {
       "name": "Katowice Conference",
       "file": "Kattowitz_Conference._P._Krause._1884_(FL38048544).crop.jpg"
     },
-    "וַרבּוּרג, אוטו, פרופ'": {
+    "826": {
       "name": "Prof. Otto Warburg",
       "file": "Otto_Warburg_1911.jpg"
     },
-    "וֶרֶד": {
+    "827": {
       "name": "Rose",
       "file": "Bouquet_de_roses_doubles_-_Rosier_buisson.jpg"
     },
-    "ורמיזה": {
+    "829": {
       "name": "Worms",
       "file": "Wormser_Türme.JPG"
     },
-    "וַר שַׁבסקי, מַרק": {
+    "830": {
       "name": "Mark Warshawsky",
       "file": "150892095_Mark_Warshawsky.jpg"
     },
-    "זֶבֶד": {
+    "834": {
       "name": "Zeved",
       "file": "Zeved_Habat_Ceremony_(1687).png"
     },
-    "זַ'בּוֹטינסקי, זאב": {
+    "835": {
       "name": "Ze'ev Jabotinsky",
       "file": "Zeev_Jabotinsky_portrait.png"
     },
-    "זוֹ לָא, אֶמיל": {
+    "837": {
       "name": "Emile Zola",
       "file": "Emile_Zola_1902.jpg"
     },
-    "זוּלצֶר, שלמה": {
+    "838": {
       "name": "Salomon Sulzer",
       "file": "Salomon_Sulzer_old_300dpi.jpg"
     },
-    "ז'וֹרֶס, ז'אן־לאון": {
+    "839": {
       "name": "Jean Jaurès",
       "file": "Jean_Jaurès,_1904,_par_Nadar.jpg"
     },
-    "זיגלבוים, שמואל מרדכי": {
+    "841": {
       "name": "Szmul Zygielbojm",
       "file": "Zygelbojm.jpg"
     },
-    "זיו, רבקה": {
+    "842": {
       "name": "Rebecca Sieff",
       "file": "REBECCA_SIEFF_SPEAKING_at_THE_WORLD_\"WIZO\"_ORGANIZATION_IN_TEL_AVIV_(sq_cropped).jpg"
     },
-    "זייד, אלכסנדר": {
+    "843": {
       "name": "Alexander Zaid",
       "file": "Zeid_Alexander.PNG"
     },
-    "זכרון יעקב": {
+    "846": {
       "name": "Zichron Ya'akov",
       "file": "Ohel_Yaakov_sinagogue_Zichron_Yaacov_from_north_east.jpg"
     },
-    "זכריה": {
+    "848": {
       "name": "Zecharya",
       "file": "Nahal_Hever2.jpg"
     },
-    "זכריני": {
+    "849": {
       "name": "Forget-Me-Not",
       "file": "Myosotis_arvensis_ois_(cropped_1x1).JPG"
     },
-    "זלוציסטי, תיאודור, ד\"ר": {
+    "850": {
       "name": "Dr. Theodor Zlocisti",
       "file": "Theodor_Zlocisti.jpg"
     },
-    "זליגמן, מקס": {
+    "854": {
       "name": "Max Seligman",
       "file": "Max_Seligman.jpg"
     },
-    "זמנהוף, אלעזר, ד\"ר": {
+    "856": {
       "name": "Dr. Ludwik Zamenhof",
       "file": "Zamenhof_portreto.jpg"
     },
-    "זנג וִיל, ישראל": {
+    "857": {
       "name": "Israel Zangwill",
       "file": "Israel_Zangwill.jpg"
     },
-    "זק\"ש, נלי": {
+    "859": {
       "name": "Nelly Sachs",
       "file": "Nelly_Sachs_1966.jpg"
     },
-    "זרובבל": {
+    "860": {
       "name": "Zerubavel",
       "file": "Zerubbabel.jpg"
     },
-    "זריצקי, יוסף": {
+    "863": {
       "name": "Yosef Zaritsky",
       "file": "Zafrir_Zarizky_001.jpg"
     },
-    "זרת": {
+    "865": {
       "name": "Zeret",
       "file": "Little_finger.jpg"
     },
-    "חב\"ד": {
+    "866": {
       "name": "Chabad",
       "file": "Schneur_Zalman_of_Liadi.jpg",
       "part": [
@@ -1978,83 +1978,83 @@
         1
       ]
     },
-    "חביב, אבשלום": {
+    "867": {
       "name": "Avshalom Chaviv",
       "file": "Avshalom_Haviv.jpg"
     },
-    "חבצלת": {
+    "868": {
       "name": "Havatzelet",
       "file": "Habatzeleth_1870001.jpg"
     },
-    "חבקוק": {
+    "869": {
       "name": "Chavakuk",
       "file": "Habakkuk_Hajdudorog.JPG"
     },
-    "ככר": {
+    "870": {
       "name": "Waldemar Haffkine",
       "file": "Waldemar_Haffkine_2.jpg"
     },
-    "חבר הלאומים": {
+    "871": {
       "name": "League of Nations",
       "file": "No-nb_bldsa_5c013.jpg"
     },
-    "חברון": {
+    "873": {
       "name": "Hebron",
       "file": "BTS_Hebron_Tour_280215_24.jpg"
     },
-    "חברת ש\"ס": {
+    "874": {
       "name": "Chevrat Shas",
       "file": "ברחוב_שס_בית_הכנסת_חברת_שס.JPG"
     },
-    "חבשוש, חיים": {
+    "875": {
       "name": "Chaim Chavshush",
       "file": "Rabbi_Hayim_Hibshush_(Yemen,_late_19th_century).jpg"
     },
-    "חגי הנביא": {
+    "876": {
       "name": "Haggai the Prophet",
       "file": "Haggai_(Menologion_of_Basil_II).jpg"
     },
-    "חדרה": {
+    "877": {
       "name": "Hadera",
       "file": "Hadera_-_Giv'at_Olga.jpg"
     },
-    "חובבי ציון": {
+    "878": {
       "name": "Chovevei Tzion",
       "file": "Second_aliyah_Pioneers_in_Migdal_1912_in_kuffiyeh.jpg"
     },
-    "חולדה": {
+    "880": {
       "name": "Hulda",
       "file": "Handasa-monument01.jpg"
     },
-    "חזן, יעקב": {
+    "884": {
       "name": "Ya'akov Hazan",
       "file": "Yaakov_hazan.jpg"
     },
-    "חזנוביץ, יוסף, ד\"ר": {
+    "885": {
       "name": "Dr. Joseph Chazanovich",
       "file": "Joseph_Chasanowitz.jpg"
     },
-    "חזקיהו המלך": {
+    "887": {
       "name": "King Chizkiyahu",
       "file": "Åhus_kyrka-10.jpg"
     },
-    "חיות, צבי פרץ": {
+    "891": {
       "name": "Zvi Peretz Chajes",
       "file": "Tzvi-Peretz_Hayot.jpg"
     },
-    "חיותמן, יצחק": {
+    "892": {
       "name": "Yitzhak Chayutman",
       "file": "105couple-pic.jpg"
     },
-    "חיל המשמר": {
+    "896": {
       "name": "Cheil HaMishmar",
       "file": "Heil_Mishmar_IDF.svg"
     },
-    "חיל השריון": {
+    "897": {
       "name": "Armored Corps",
       "file": "Flickr_-_Israel_Defense_Forces_-_Storming_Ahead.jpg"
     },
-    "חיננית": {
+    "899": {
       "name": "Daisy",
       "file": "2014-03-10_12-32-15_Bellis-perennis.jpg",
       "part": [
@@ -2064,167 +2064,167 @@
         1
       ]
     },
-    "חיסין, חיים איסר, ד\"ר": {
+    "900": {
       "name": "Dr. Haim Hissin",
       "file": "חיים_חיסין_בצעירותו.jpeg"
     },
-    "חכים, אליהו": {
+    "903": {
       "name": "Eliyahu Hakim",
       "file": "ELIAHU_HAKIM,_\"LEHI\"_UNDERGROUND_FIGHTER_EXECUTED_BY_THE_EGYPTIANS_IN_CAIRO.D193-070.jpg"
     },
-    "חכמי ישראל": {
+    "906": {
       "name": "Sages of Israel",
       "file": "Sages_of_Israel_and_Beis_Chassidim_Stolin,_233-235_East_Broadway,_NYC.jpg"
     },
-    "חכמי לובלין": {
+    "908": {
       "name": "Chachmei Lublin",
       "file": "Jeszywas_Chachmei_w_Lublinie.JPG"
     },
-    "חלמית": {
+    "910": {
       "name": "Mallow",
       "file": "Malva-sylvestris-20070430-1.jpg"
     },
-    "חנוך": {
+    "912": {
       "name": "Enoch",
       "file": "God_took_Enoch_(5752456).jpg"
     },
-    "חניתה": {
+    "915": {
       "name": "Hanita",
       "file": "Hanita1938.JPG"
     },
-    "חנקין, יהושע": {
+    "917": {
       "name": "Yehoshua Hankin",
       "file": "Joshua_and_Olga_Hankin.jpg"
     },
-    "חסידי אומות עולם": {
+    "919": {
       "name": "Righteous Among the Nations",
       "file": "Medaille_Gerechter_unter_den_Völkern_2.png"
     },
-    "חסידי האומות": {
+    "920": {
       "name": "Righteous Among the Nations",
       "file": "Medaille_Gerechter_unter_den_Völkern_2.png"
     },
-    "חָפֵץ חַיִּים": {
+    "921": {
       "name": "Chafetz Chaim",
       "file": "Portrait_of_Rabbi_Yisrael_Meir_Kagan.jpg"
     },
-    "חצרים": {
+    "924": {
       "name": "Hatzerim",
       "file": "Hatzerim.jpg"
     },
-    "חת\"ם סופר": {
+    "929": {
       "name": "Chatam Sofer",
       "file": "Moses_S._Schreiber_Litho_(cropped).jpg"
     },
-    "טאגור, רבינדרנאת": {
+    "930": {
       "name": "Rabindranath Tagore",
       "file": "Rabindranath_Tagore_in_1909.jpg"
     },
-    "טבנקין, יצחק": {
+    "931": {
       "name": "Yitzhak Tabenkin",
       "file": "Yitzhak_Tabenkin.jpg"
     },
-    "טבריה": {
+    "932": {
       "name": "Tiberias",
       "file": "TIBERIAS_-_GALILEE_(7723477802).jpg"
     },
-    "טברסקי, נחום": {
+    "933": {
       "name": "Nahum Tversky",
       "file": "Nachum_Tverski_in_1949.jpg"
     },
-    "טהון, יהושע": {
+    "935": {
       "name": "Yehoshua Thon",
       "file": "Ozjasz_Thon.jpg"
     },
-    "טוביה הרופא": {
+    "937": {
       "name": "Tobias the Physician",
       "file": "TobiasCohn.jpg"
     },
-    "טובים, עמנואל": {
+    "938": {
       "name": "Emanuel Tuvim",
       "file": "מהנדס_עמנואל_טובים-ZKlugerPhotos-000zl78.jpeg"
     },
-    "טולוז": {
+    "939": {
       "name": "Toulouse",
       "file": "Toulouse_-_View_on_Saint_Sernin.jpg"
     },
-    "טולידאנו, יעקב משה, הרב": {
+    "940": {
       "name": "Rabbi Yaakov Moshe Toledano",
       "file": "Yaacov_Toledano_1960.jpg"
     },
-    "טולקובסקי, שמואל": {
+    "941": {
       "name": "Shmuel Tolkowsky",
       "file": "שמואל_טולקובסקי.jpg"
     },
-    "טוסקניני, ארטורו": {
+    "942": {
       "name": "Arturo Toscanini",
       "file": "Arturo_Toscanini_c1930.jpg"
     },
-    "טוּרקוב, זיגמונד": {
+    "946": {
       "name": "Zygmunt Turkov",
       "file": "Zygmunt_Turkow.jpg"
     },
-    "טיומקין, זאב": {
+    "947": {
       "name": "Ze'ev Tiomkin",
       "file": "Vladimir_Temkin_1897.jpg"
     },
-    "טייגר היל": {
+    "949": {
       "name": "Tiger Hill",
       "file": "Tiger_Hill_(ship)_1939.jpg"
     },
-    "טירת צבי": {
+    "951": {
       "name": "Tirat Zvi",
       "file": "The_Synagogue_in_Kibbutz_Tirat_Tzvi.jpg"
     },
-    "טרומפלדור, יוסף": {
+    "953": {
       "name": "Joseph Trumpeldor",
       "file": "Joseph_Trumpeldor.jpg"
     },
-    "טריטש, דוד": {
+    "954": {
       "name": "Davis Trietsch",
       "file": "Davis_Trietsch_1912.jpg"
     },
-    "טשרניחובסקי, שאול, ד\"ר": {
+    "957": {
       "name": "Dr. Saul Tchernichovsky",
       "file": "Shaul_Tchernichovsky_1927.jpg"
     },
-    "יבנאל": {
+    "961": {
       "name": "Yavne'el",
       "file": "Yavneel.JPG"
     },
-    "יגור": {
+    "965": {
       "name": "Yagur",
       "file": "Jagur_080.jpg"
     },
-    "יד לבנים": {
+    "969": {
       "name": "Yad LaBanim",
       "file": "חדר_הנצחה_בית_יד_לבנים_חיפה.jpg"
     },
-    "ידין, יגאל, ד\"ר": {
+    "970": {
       "name": "Dr. Yigael Yadin",
       "file": "Yigael_Yadin,_Chief_of_General_Staff.jpg"
     },
-    "יהואש": {
+    "972": {
       "name": "Yehoash",
       "file": "Yehoash.jpg"
     },
-    "יהודה הלוי": {
+    "974": {
       "name": "Yehuda HaLevi",
       "file": "ריהל_ראלי.jpg"
     },
-    "יהודה המכבי": {
+    "976": {
       "name": "Judah Maccabee",
       "file": "Judas_Maccabeus_medal.svg"
     },
-    "יהודה מֵרָגוּזָה": {
+    "978": {
       "name": "Yehuda of Ragusa",
       "file": "RabiYehudaHaleviFromRagusa.jpg"
     },
-    "יהודית": {
+    "979": {
       "name": "Judith Montefiore",
       "file": "J._W._Lady_Montefiore,_1841_(mw272461)._B.jpg"
     },
-    "יהונתן": {
+    "980": {
       "name": "Jonathan",
       "file": "Giovanni_Battista_Cima_da_Conegliano_-_Davide_e_Gionata.jpg",
       "part": [
@@ -2234,39 +2234,39 @@
         1
       ]
     },
-    "יהושע בן נון": {
+    "981": {
       "name": "Yehoshua Bin Nun",
       "file": "Collection_Motais_de_Narbonne_-_Josué_arrète_la_course_du_soleil_-_Carlo_Maratta.jpg"
     },
-    "יהל\"ל": {
+    "983": {
       "name": "Yahalal",
       "file": "Yahalal.jpg"
     },
-    "יואב": {
+    "984": {
       "name": "Yoav",
       "file": "Joab_slays_Amasa.jpg"
     },
-    "יואל": {
+    "985": {
       "name": "Yoel",
       "file": "Joel-prophet.jpg"
     },
-    "יוֹדֶפֶת": {
+    "986": {
       "name": "Yodfat",
       "file": "TelYodfat.jpg"
     },
-    "יוחנן בן זכאי": {
+    "987": {
       "name": "Yohanan ben Zakai",
       "file": "Knesset_Menorah_Jochanan_ben_Sakkai.jpg"
     },
-    "יוחנן הורקנוס": {
+    "989": {
       "name": "John Hyrcanus",
       "file": "John_Hyrcanus_medal.svg"
     },
-    "יְוֵן מְצוּלָה": {
+    "992": {
       "name": "Yeven Metzula",
       "file": "Yeven01.png"
     },
-    "יונה הנביא": {
+    "994": {
       "name": "Jonah the Prophet",
       "file": "Jonah.jpg",
       "part": [
@@ -2276,23 +2276,23 @@
         1
       ]
     },
-    "יוניצ'מן, שמשון": {
+    "995": {
       "name": "Shimshon Yunitzman",
       "file": "Shimshon_Yunitchman.jpg"
     },
-    "יונתן הוַּפסי": {
+    "996": {
       "name": "Jonathan Apphus",
       "file": "Jonathan_Apphus_medal.svg"
     },
-    "יוֹסט, יצחק מרדכי": {
+    "997": {
       "name": "Isaak Yust",
       "file": "יצחק_מרדכי_יוסט.jpg"
     },
-    "יוסף אליהו": {
+    "999": {
       "name": "Yosef Eliyahu Chelouche",
       "file": "Yosef_Eliyahu_Chelouche.jpg"
     },
-    "יחזקאל": {
+    "1010": {
       "name": "Ezekiel",
       "file": "Ezekiel-icon.jpg",
       "part": [
@@ -2302,123 +2302,123 @@
         1
       ]
     },
-    "יחיאלי, יחיאל": {
+    "1011": {
       "name": "Yehiel Yechieli",
       "file": "PikiWiki_Israel_5735_Yehiel_Yehieli.jpg"
     },
-    "יחיעם": {
+    "1012": {
       "name": "Yehiam",
       "file": "Yehiam-fortress.JPG"
     },
-    "יטבת": {
+    "1013": {
       "name": "Yotvat",
       "file": "Yotvata006.jpg"
     },
-    "ילין, דוד": {
+    "1015": {
       "name": "David Yellin",
       "file": "David_Yellin,_Jerusalem_1912_(cropped).jpg"
     },
-    "ילין מור, נתן": {
+    "1016": {
       "name": "Nathan Yellin Mor",
       "file": "Nathan_Yellin-Mor.jpg"
     },
-    "ים סוף": {
+    "1018": {
       "name": "Red Sea",
       "file": "Red_Sea_37.95521E_21.41271N.jpg"
     },
-    "ינון": {
+    "1020": {
       "name": "Yinon",
       "file": "Yinon_street.JPG"
     },
-    "ינקו, מרסל": {
+    "1022": {
       "name": "Marcel Janco",
       "file": "Marcel_Janco.jpg"
     },
-    "יסוד המעלה": {
+    "1023": {
       "name": "Yesod HaMa'ala",
       "file": "Yesod_HaMa'ala_synagogue.jpg"
     },
-    "יסעור": {
+    "1024": {
       "name": "Cormorant",
       "file": "2021-05-05_Phalacrocorax_carbo_carbo,_Killingworth_Lake,_Northumberland_1-2.jpg"
     },
-    "יעבץ, זאב": {
+    "1025": {
       "name": "Ze'ev Jawitz",
       "file": "Zeev_yaabetz.jpg"
     },
-    "יעל": {
+    "1026": {
       "name": "Yael",
       "file": "Tissot_Jael_Smote_Sisera,_and_Slew_Him.jpg"
     },
-    "יערי, מאיר": {
+    "1030": {
       "name": "Meir Ya'ari",
       "file": "Yaari.jpg"
     },
-    "יפה, בצלאל": {
+    "1031": {
       "name": "Bezalel Yafe",
       "file": "Bezalel_Yaffe.JPG"
     },
-    "יפו": {
+    "1033": {
       "name": "Jaffa",
       "file": "Israel-2013-Jaffa_01.jpg"
     },
-    "יפעת": {
+    "1034": {
       "name": "Yifat",
       "file": "Yifat01.jpg"
     },
-    "יֶפֶת": {
+    "1037": {
       "name": "Japheth",
       "file": "Shem,_Ham_and_Japheth_(cropped)3.jpg"
     },
-    "יפתח": {
+    "1038": {
       "name": "Yiftach",
       "file": "KibuzYiftah.jpg"
     },
-    "יצחק אלחנן": {
+    "1039": {
       "name": "Rabbi Yitzhak Elchanan Spektor",
       "file": "Yitzchak_Elchanan_Spektor.jpg"
     },
-    "יציאת אירופה": {
+    "1041": {
       "name": "Yetziat Europa",
       "file": "ExodusSh2.jpg"
     },
-    "יָציץ": {
+    "1042": {
       "name": "Yatzitz",
       "file": "Yatzitz_2.JPG"
     },
-    "יקינתון": {
+    "1044": {
       "name": "Hyacinth",
       "file": "Hyacinth_-_Anglesey_Abbey.jpg"
     },
-    "יקנעם": {
+    "1045": {
       "name": "Yokneam",
       "file": "Yokneam_(Moshava).JPG"
     },
-    "ירבלום, מרק": {
+    "1046": {
       "name": "Marc Jarblum",
       "file": "Marc_Jarblum.png"
     },
-    "ירושלים": {
+    "1047": {
       "name": "Jerusalem",
       "file": "Dome_of_the_Rock_seen_from_the_Mount_of_Olives_(12395649153)_(cropped).jpg"
     },
-    "ירושלמי": {
+    "1048": {
       "name": "Jerusalem Talmud",
       "file": "Talmud_yerushalmi-brakhot.GIF"
     },
-    "יריחו": {
+    "1049": {
       "name": "Jericho",
       "file": "Jerycho-panorama.jpg"
     },
-    "ירמיהו הנביא": {
+    "1050": {
       "name": "Jeremiah the Prophet",
       "file": "SA_160-Jeremia_op_de_puinhopen_van_Jeruzalem.jpg"
     },
-    "ישיבת וולוז'ין": {
+    "1052": {
       "name": "Volozhin Yeshiva",
       "file": "Валожынскі_ешыбот_у_канцы_рэканструкцыі_(03).jpg"
     },
-    "ישעיהו": {
+    "1054": {
       "name": "Yeshayahu",
       "file": "Isaiah.jpg",
       "part": [
@@ -2428,187 +2428,187 @@
         1
       ]
     },
-    "יש\"ר מקנדיאה": {
+    "1055": {
       "name": "Yashar of Candia",
       "file": "Delmedigo.jpg"
     },
-    "ישראל מִסָּלַנְט": {
+    "1056": {
       "name": "Rabbi Israel Salanter",
       "file": "Rav_Yisrael_Lipkin_Salanter_(1809-1883).jpg"
     },
-    "ישראל'ס, יוסף": {
+    "1059": {
       "name": "Jozef Israels",
       "file": "JozefIsraels.jpg"
     },
-    "ישרש": {
+    "1060": {
       "name": "Yashresh",
       "file": "Yashresh.JPG"
     },
-    "כהן, אלי": {
+    "1066": {
       "name": "Eli Cohen",
       "file": "EliCohen.jpg"
     },
-    "כהן, הרמן": {
+    "1067": {
       "name": "Hermann Cohen",
       "file": "Hermann_Cohen_(lithograph_by_Karl_Doerbecker).jpg"
     },
-    "כַּהן, יעקב, ד\"ר": {
+    "1068": {
       "name": "Dr. Yaakov Cahan",
       "file": "יעקב_כהן_(משורר).jpg"
     },
-    "כורזים": {
+    "1073": {
       "name": "Korazim",
       "file": "Korazim.jpg"
     },
-    "כורש, המלך": {
+    "1074": {
       "name": "King Cyrus",
       "file": "Great_Men_and_Famous_Women_Volume_1_-_Cyrus_the_Great.png"
     },
-    "כיסופים": {
+    "1076": {
       "name": "Kisufim",
       "file": "Kissufim.jpg"
     },
-    "כנרת": {
+    "1079": {
       "name": "Sea of Galilee",
       "file": "Lake_Tiberias_(Sea_of_Galilee),_Northern_Israel.jpg"
     },
-    "כפר גלעדי": {
+    "1081": {
       "name": "Kfar Giladi",
       "file": "'בית_ראשונים'_בכפר_גלעדי.jpg"
     },
-    "כפר יונה": {
+    "1082": {
       "name": "Kfar Yona",
       "file": "Kfaryonaentrace.jpg"
     },
-    "כפר סבא": {
+    "1083": {
       "name": "Kfar Saba",
       "file": "PikiWiki_Israel_61141_kfar_saba_-_weizman_street.jpg"
     },
-    "כרם התימנים": {
+    "1086": {
       "name": "Kerem HaTeimanim",
       "file": "Kerem_hatemanim05-bird_view.jpg"
     },
-    "כרמי, דב": {
+    "1089": {
       "name": "Dov Karmi",
       "file": "Dov_Karmi.jpg"
     },
-    "כְּרֶמְיֶה, יצחק אדולף": {
+    "1090": {
       "name": "Adolphe Crémieux",
       "file": "Adolphe_Crémieux_by_Lecomte_du_Nouy.jpg"
     },
-    "לאה המשוררת": {
+    "1093": {
       "name": "Leah Goldberg",
       "file": "0001_FL77498295.jpg"
     },
-    "לאונרדו דה וינצ'י": {
+    "1095": {
       "name": "Leonardo da Vinci",
       "file": "Francesco_Melzi_-_Portrait_of_Leonardo.png"
     },
-    "לבון, פנחס": {
+    "1099": {
       "name": "Pinhas Lavon",
       "file": "Pinhas_Lavon_Portrait_(cropped).jpg"
     },
-    "לֶבוֹנטין, זלמן דוד": {
+    "1100": {
       "name": "Zalman David Levontin",
       "file": "PikiWiki_Israel_5866_Zalman_David_Levontin.jpg"
     },
-    "לבנדה, יהודה ליב": {
+    "1102": {
       "name": "Yehuda Leib Levanda",
       "file": "Lev_Osipovich_Levanda_portrait.jpg"
     },
-    "לבנדובסקי, אליעזר": {
+    "1103": {
       "name": "Louis Lewandowski",
       "file": "Louis_Lewandowski.jpg"
     },
-    "לבנון, חיים": {
+    "1104": {
       "name": "Chaim Levanon",
       "file": "סול_יורוק_וחיים_לבנון_(cropped).jpg"
     },
-    "לבני, איתן": {
+    "1105": {
       "name": "Eitan Livni",
       "file": "Eitan_Livni_(00360647).jpg"
     },
-    "לה גווארדייה, פיורילו הנרי": {
+    "1107": {
       "name": "Fiorello La Guardia",
       "file": "Fiorello_LaGuardia.jpg"
     },
-    "לובטקין, צביה": {
+    "1111": {
       "name": "Zivia Lubetkin",
       "file": "Zivia_(Cywia)_Lubetkin_before_WWII.jpg"
     },
-    "לוי יצחק מברדיצ'ב": {
+    "1116": {
       "name": "Levi Yitzhak of Berditchev",
       "file": "Lewi_Icchak_ben_Meir.webp"
     },
-    "לויד־ג'ורג', דייוויד": {
+    "1118": {
       "name": "David Lloyd George",
       "file": "David_Lloyd_George.jpg"
     },
-    "לֶויטַן, יצחק־איסַק איליץ'": {
+    "1120": {
       "name": "Isaac Levitan",
       "file": "Isaac_Levitan_selfportrait1880.jpg"
     },
-    "לוין, שמריהו, ד\"ר": {
+    "1121": {
       "name": "Dr. Shmaryahu Levin",
       "file": "Shmar_Levin.jpg"
     },
-    "לונדון": {
+    "1123": {
       "name": "London",
       "file": "London_Skyline_(125508655).jpeg"
     },
-    "לונץ, אברהם משה": {
+    "1124": {
       "name": "Abraham Luncz",
       "file": "Abraham_Moses_Luncz.jpg"
     },
-    "לוריא, יוסף, ד\"ר": {
+    "1125": {
       "name": "Dr. Joseph Luria",
       "file": "Yossef_Luria_cropped.jpg"
     },
-    "לטריס, מאיר הלוי, ד\"ר": {
+    "1129": {
       "name": "Dr. Meir Latris",
       "file": "Max_Letteris.jpg"
     },
-    "ליבנה, אליעזר": {
+    "1132": {
       "name": "Eliezer Livneh",
       "file": "Eliezer_Livneh.jpg"
     },
-    "ליברמן, אהרן שמואל": {
+    "1133": {
       "name": "Aaron Lieberman",
       "file": "אהרון_שמואל_ליברמן.jpg"
     },
-    "לֵיוִיק, ה'": {
+    "1134": {
       "name": "H. Leivick",
       "file": "H._Leivick_1940.jpg"
     },
-    "לִילְיֶן, אפרים משה": {
+    "1135": {
       "name": "Ephraim Moses Lilien",
       "file": "Ephraim_Moses_Lilien_(FL12169799).II.jpg"
     },
-    "לִילְיֶנבְּלוּם, משה ליב": {
+    "1136": {
       "name": "Moshe Leib Lilienblum",
       "file": "Lilienblum_old.jpg"
     },
-    "לינקולן, אברהם": {
+    "1137": {
       "name": "Abraham Lincoln",
       "file": "Abraham_Lincoln_O-77_matte_collodion_print.jpg"
     },
-    "לְיֶסִין, אברהם": {
+    "1138": {
       "name": "Abraham Liessin",
       "file": "Abraham_Wald._The_spirit_of_the_Ghetto.1902.jpg"
     },
-    "ליש": {
+    "1140": {
       "name": "Laish",
       "file": "Tel_Dan_-_Israelite_Gate.jpg"
     },
-    "לכיש": {
+    "1141": {
       "name": "Lachish",
       "file": "LachishFrontGate.jpg"
     },
-    "למדן, יצחק": {
+    "1142": {
       "name": "Yitzhak Lamdan",
       "file": "Yitzhak_Lamdan.jpg"
     },
-    "לְמוּאֵל": {
+    "1143": {
       "name": "Lemuel",
       "file": "Die_Sprüchen_Salomos.jpg",
       "part": [
@@ -2618,63 +2618,63 @@
         1
       ]
     },
-    "ראינוע עדן": {
+    "1144": {
       "name": "Eden Cinema",
       "file": "Kolnoa_Eden.JPG"
     },
-    "למרטין, אלפונס דה": {
+    "1145": {
       "name": "Alphonse de Lamartine",
       "file": "Alphonse_de_Lamartine_1.jpg"
     },
-    "לנר, דן": {
+    "1147": {
       "name": "Dan Laner",
       "file": "Dan_Lanner_1948.jpg"
     },
-    "לסל, פרדיננד": {
+    "1148": {
       "name": "Ferdinand Lassalle",
       "file": "Ferdinandlasalle.jpg"
     },
-    "לסקוב, חיים": {
+    "1149": {
       "name": "Chaim Laskov",
       "file": "Chaim_Laskov.jpg"
     },
-    "לסקר, עמנואל, ד\"ר": {
+    "1150": {
       "name": "Dr. Emanuel Lasker",
       "file": "Bundesarchiv_Bild_102-00457,_Emanuel_Lasker.jpg"
     },
-    "לפידות, אלכסנדר משה": {
+    "1151": {
       "name": "Alexander Moshe Lapidot",
       "file": "Alexander_Moses_Lapidot.jpg"
     },
-    "לֶָצרוּס, משה מוריץ, ד\"ר": {
+    "1153": {
       "name": "Dr. Moritz Lazarus",
       "file": "MoritzLazarusFotoGebrSiebeLeipzigUm1870.jpg"
     },
-    "לֶקֶרט, הֶרש": {
+    "1154": {
       "name": "Hirsh Lekert",
       "file": "Hirsh_Lekert.jpg"
     },
-    "מאיר, גולדה, ומרכז גולדה": {
+    "1161": {
       "name": "Golda Meir",
       "file": "Golda_Meir_03265u-2_(cropped).jpg"
     },
-    "מאירבר, ג'קומו": {
+    "1163": {
       "name": "Giacomo Meyerbeer",
       "file": "Meyerbeer_d'après_P._Petit_b_1865.jpg"
     },
-    "מאנגר, איציק": {
+    "1164": {
       "name": "Itzik Manger",
       "file": "Czernowitz_Conference_anniversary_1928_(cropped).png"
     },
-    "מאנה, מרדכי צבי": {
+    "1165": {
       "name": "Mordechai Zvi Mane",
       "file": "Mordechai_Zvi_Mane._M._Garfein.jpg"
     },
-    "מאפו, אברהם": {
+    "1166": {
       "name": "Abraham Mapu",
       "file": "Abraham_Mapu.jpg"
     },
-    "מבטחים": {
+    "1168": {
       "name": "Mivtahim",
       "file": "Old_Security_House_(1948),_in_Mivtakhim,_Israel.jpg",
       "part": [
@@ -2684,83 +2684,83 @@
         1
       ]
     },
-    "מבקיעים": {
+    "1170": {
       "name": "Mavki'im",
       "file": "מושב_מבקיעים.jpg"
     },
-    "מגדל": {
+    "1173": {
       "name": "Migdal",
       "file": "Migdal.jpg"
     },
-    "מְגידו": {
+    "1175": {
       "name": "Megiddo",
       "file": "Megido_City_Gate1.jpg"
     },
-    "מגן אברהם": {
+    "1176": {
       "name": "Magen Avraham",
       "file": "SA-OH2b.pdf"
     },
-    "מגן דוד": {
+    "1177": {
       "name": "Magen David",
       "file": "Tel_Aviv_Magen-david-Sq_panorama.jpg"
     },
-    "מגן, קלמן": {
+    "1178": {
       "name": "Kalman Magen",
       "file": "Kalman_Magen_(5198-8320-ב1)_(cropped).jpg"
     },
-    "מגשימים": {
+    "1179": {
       "name": "Magshimim",
       "file": "Magshimim_entrance.jpg"
     },
-    "מדרש תנחומא": {
+    "1182": {
       "name": "Midrash Tanchuma",
       "file": "Midrash_Tanchuma.jpg"
     },
-    "מהר\"ל": {
+    "1183": {
       "name": "Maharal",
       "file": "Maharal.jpg"
     },
-    "מהרש\"א": {
+    "1184": {
       "name": "Maharsha",
       "file": "Samuel_Eidels._Vienna_1814.jpg"
     },
-    "מודיליאני, אמדיאו": {
+    "1185": {
       "name": "Amedeo Modigliani",
       "file": "Amedeo_Modigliani_1918_restored.jpg"
     },
-    "מודיעין": {
+    "1186": {
       "name": "Modi'in",
       "file": "פארק_ענבה_מודיעין.jpg"
     },
-    "מוהילֶבֶר, שמואל": {
+    "1188": {
       "name": "Samuel Mohilever",
       "file": "PikiWiki_Israel_201_ks-1_-117_דיוקנו_של_הרב_שמואל_מוהוליבר.jpg"
     },
-    "מויאל, אהרן שמואל": {
+    "1191": {
       "name": "Aharon Moyal",
       "file": "Aharon_Moyal.jpg"
     },
-    "מונטיפיורי, משה, סֶר": {
+    "1194": {
       "name": "Sir Moses Montefiore",
       "file": "Montefiore100.jpg"
     },
-    "מונש, ג'ון, סֶר": {
+    "1195": {
       "name": "Sir John Monash",
       "file": "6230649_Monash_group_portrait_Captains_cropped.jpg"
     },
-    "מוסינזון, יגאל": {
+    "1196": {
       "name": "Yigal Mossinsohn",
       "file": "Yigal_Mossinson.jpg"
     },
-    "מוסנזון, בן־ציון, ד\"ר": {
+    "1197": {
       "name": "Dr. Ben-Zion Mossinsohn",
       "file": "DR._BEN_ZION_MOSSINSOHN,_ONE_OF_THE_FOUNDERS_OF_TEL_AVIV._ד\"ר_בן_ציון_מוזינסון,_ממייסדי_העיר_תל_אביב.D22-107.jpg"
     },
-    "מוצא": {
+    "1198": {
       "name": "Motza",
       "file": "MotzaOct302021.jpg"
     },
-    "מור": {
+    "1200": {
       "name": "Myrrh",
       "file": "Commiphora_myrrha_-_Köhler–s_Medizinal-Pflanzen-019.jpg",
       "part": [
@@ -2770,55 +2770,55 @@
         1
       ]
     },
-    "מורה נבוכים": {
+    "1202": {
       "name": "Guide for the Perplexed",
       "file": "14c_ed_of_the_Guide_for_the_Perplexed_by_Maimonides.jpg"
     },
-    "מוריץ דניאל": {
+    "1203": {
       "name": "Moritz Daniel",
       "file": "Moritz_Daniel_Oppenheim_-_Self-Portrait_-_Google_Art_Project.jpg"
     },
-    "מורשת": {
+    "1204": {
       "name": "Moreshet",
       "file": "Geraardsbergen_-_Nieuwenhove-_Overraadstraat_2_-_Hoeve_3.jpg"
     },
-    "מושיע": {
+    "1205": {
       "name": "Moshia",
       "file": "Moshiach_is_here.jpg"
     },
-    "מזא\"ה, יעקב, הרב": {
+    "1206": {
       "name": "Rabbi Jacob Mazeh",
       "file": "Mazeh.jpg"
     },
-    "מזל אריה": {
+    "1207": {
       "name": "Leo",
       "file": "RR5110-0040R_Лев.gif"
     },
-    "מזל בתולה": {
+    "1208": {
       "name": "Virgo",
       "file": "RR5111-0115R.gif"
     },
-    "מזל גדי": {
+    "1209": {
       "name": "Capricorn",
       "file": "RR5110-0045R_Козерог.gif"
     },
-    "מזל דגים": {
+    "1210": {
       "name": "Mazal Dagim",
       "file": "RR5110-0048R_2_рубля_серебро_2003_Рыбы_реверс.gif"
     },
-    "מזל דלי": {
+    "1211": {
       "name": "Aquarius",
       "file": "RR5111-0122R.gif"
     },
-    "מזל טלה": {
+    "1212": {
       "name": "Aries",
       "file": "RR5110-0049R_2_рубля_серебро_2003_Знаки_зодиака_Овен_реверс.gif"
     },
-    "מזל מאזנים": {
+    "1213": {
       "name": "Libra",
       "file": "LibraCC.jpg"
     },
-    "מזל סרטן": {
+    "1214": {
       "name": "Cancer",
       "file": "RR5110-0052R.gif",
       "part": [
@@ -2828,83 +2828,83 @@
         1
       ]
     },
-    "מזל עקרב": {
+    "1215": {
       "name": "Scorpio",
       "file": "RR5110-0043R_Скорпион.gif"
     },
-    "מזל קשת": {
+    "1216": {
       "name": "Sagittarius",
       "file": "RR5111-0119R.gif"
     },
-    "מזל שור": {
+    "1217": {
       "name": "Taurus",
       "file": "RR5110-0050R.gif"
     },
-    "מזל תאומים": {
+    "1218": {
       "name": "Gemini",
       "file": "RR5110-0051R.gif"
     },
-    "מטולה": {
+    "1224": {
       "name": "Metula",
       "file": "Metula_and_Hermon.JPG"
     },
-    "מַטמֶן־כהן, יהודה ליב, ד\"ר": {
+    "1226": {
       "name": "Dr. Yehuda Leib Matmon-Cohen",
       "file": "Yehuda_Leib_Matmon_Cohen.jpg"
     },
-    "מיטב": {
+    "1228": {
       "name": "Meitav",
       "file": "10.11.20_10_Metav.JPG"
     },
-    "מיכאל'ס, שלמה": {
+    "1231": {
       "name": "Solomon Mikhoels",
       "file": "Solomon_Mikhoels_(1938).jpg"
     },
-    "מיכ\"ל": {
+    "1234": {
       "name": "Michal",
       "file": "Micha_Josef_Lebensohn.jpg"
     },
-    "מיכֶּלאנג'לו בואונרוטי": {
+    "1235": {
       "name": "Michelangelo",
       "file": "Michelangelo_Daniele_da_Volterra_(dettaglio).jpg"
     },
-    "מילאנו": {
+    "1236": {
       "name": "Milan",
       "file": "Milano,_Duomo_with_Milan_Cathedral_and_Galleria_Vittorio_Emanuele_II,_2016.jpg"
     },
-    "מילוא, יוסף": {
+    "1237": {
       "name": "Yosef Milo",
       "file": "Toneelintendant_Milo,_Bestanddeelnr_255-4563.jpg"
     },
-    "מימון, שלמה": {
+    "1238": {
       "name": "Salomon Maimon",
       "file": "Salomon_Maimon_portrait_(cropped).png"
     },
-    "מינץ, בנימין": {
+    "1240": {
       "name": "Binyamin Mintz",
       "file": "Binyamin_Mintz.jpg"
     },
-    "מינקובסקי, פנחס": {
+    "1241": {
       "name": "Pinchas Minkowski",
       "file": "Pinhas_Minkowsky.jpg"
     },
-    "מיצקֶביץ, אדם": {
+    "1242": {
       "name": "Adam Mickiewicz",
       "file": "Adam_Mickiewicz_według_dagerotypu_paryskiego_z_1842_roku.jpg"
     },
-    "מיקוניס, שמואל": {
+    "1243": {
       "name": "Shmuel Mikunis",
       "file": "Shmuel_Mikunis.jpeg"
     },
-    "מירון": {
+    "1244": {
       "name": "Meron",
       "file": "Northern_slope_of_Mount_Meron.jpg"
     },
-    "מלבי\"ם": {
+    "1247": {
       "name": "Malbim",
       "file": "Malbim_1.jpg"
     },
-    "מְלילות": {
+    "1249": {
       "name": "Melilot",
       "file": "PikiWiki_Israel_10722_Entertainment.jpg",
       "part": [
@@ -2914,7 +2914,7 @@
         1
       ]
     },
-    "מלכי ישראל": {
+    "1250": {
       "name": "Kings of Israel",
       "file": "Sir_Edward_John_Poynter_-_The_visit_of_the_Queen_of_Sheba_to_King_Solomon_-_Google_Art_ProjectFXD.jpg",
       "part": [
@@ -2924,363 +2924,363 @@
         0.4666
       ]
     },
-    "מלצ'ט, לורד": {
+    "1251": {
       "name": "Lord Melchett",
       "file": "Alfred_Mond.jpg"
     },
-    "מנדלי מוכר ספרים": {
+    "1254": {
       "name": "Mendele Mocher Sforim",
       "file": "Mendele_Mos_big.jpg"
     },
-    "מנדלסון, משה": {
+    "1255": {
       "name": "Moses Mendelssohn",
       "file": "Moses_Mendelson_P7160073.JPG"
     },
-    "מנדלקרן, שלמה, ד\"ר": {
+    "1256": {
       "name": "Dr. Solomon Mandelkern",
       "file": "שלמה_מנדלקרן_(retouched).jpg"
     },
-    "מנדלר, אלברט אברהם": {
+    "1257": {
       "name": "Albert Mandler",
       "file": "דוד_סגל_נוהג_עם_אלברט_מנדלר_במצעד_גבעתי_ברחובות_בספטמבר_1948.JPG"
     },
-    "מנדלשטם, עמנואל, ד\"ר": {
+    "1258": {
       "name": "Dr. Max Mandelstam",
       "file": "Max_Mandelstamm.jpg"
     },
-    "מֶנדֶס, אריסטידס דה סוזה": {
+    "1259": {
       "name": "Aristides de Sousa Mendes",
       "file": "Aristides_de_Sousa_Mendes,_1940.jpg"
     },
-    "מנדס־פרנס, פייר": {
+    "1260": {
       "name": "Pierre Mendès France",
       "file": "Pierre_Mendès-France_1932.jpg"
     },
-    "מנוחה": {
+    "1261": {
       "name": "Menucha",
       "file": "הכניסה_למושב_מנוחה.jpg"
     },
-    "מנורה": {
+    "1263": {
       "name": "Menora",
       "file": "הכניסה_ליישוב.jpg"
     },
-    "מנורת המאור": {
+    "1264": {
       "name": "Menorat HaMaor",
       "file": "מנורת_המאור.jpg"
     },
-    "מנחם, לילי": {
+    "1266": {
       "name": "Lili Menachem",
       "file": "Passport_pic.jpg"
     },
-    "מנשה בן ישראל": {
+    "1268": {
       "name": "Menashe Ben Israel",
       "file": "Menasseh_ben_Israel_1642.jpg"
     },
-    "מסילת ישרים": {
+    "1273": {
       "name": "Mesilat Yesharim",
       "file": "Mesilat_Yesharim.jpg"
     },
-    "מסלול": {
+    "1274": {
       "name": "Maslul",
       "file": "Maslul-01.jpg"
     },
-    "מסקין, אהרון": {
+    "1275": {
       "name": "Aharon Meskin",
       "file": "Dan_Hadani_collection_(990044408170205171).jpg"
     },
-    "מסריק, תומש": {
+    "1276": {
       "name": "Tomáš Masaryk",
       "file": "MasarykFotoPrvniPoselstviTGM.jpg"
     },
-    "מעוז": {
+    "1278": {
       "name": "Ma'oz",
       "file": "A_VIEW_OF_KIBBUTZ_MAOZ_HAIM_IN_THE_BEIT_SHEAN_VALLEY._מראה_כללי_של_קיבוץ_מעוז_חיים_בעמק_בית_שאן.D827-107.jpg"
     },
-    "מענית": {
+    "1280": {
       "name": "Maonit",
       "file": "Maanit01.jpg"
     },
-    "מצדה": {
+    "1284": {
       "name": "Masada",
       "file": "Israel-2013-Aerial_21-Masada.jpg"
     },
-    "מצובה": {
+    "1285": {
       "name": "Matzuva",
       "file": "Mezuba.JPG"
     },
-    "מצפה": {
+    "1287": {
       "name": "Mitzpeh",
       "file": "Mitzpa1234.jpg"
     },
-    "מקוה ישראל": {
+    "1288": {
       "name": "Mikve Israel",
       "file": "PikiWiki_Israel_32212_Mikveh_Israel.jpg"
     },
-    "מקלף, מרדכי": {
+    "1290": {
       "name": "Mordechai Maklef",
       "file": "Mordechai_Maklef_1952_(cropped).jpg"
     },
-    "מרגולין, אליעזר": {
+    "1292": {
       "name": "Eliezer Margolin",
       "file": "Eliezer_Margolin.jpg"
     },
-    "מרגלית, מאיר": {
+    "1294": {
       "name": "Meir Margalit",
       "file": "Meirmargalit.jpg"
     },
-    "מרגנית": {
+    "1295": {
       "name": "Pimpernel",
       "file": "Scarlet_Pimpernel_(Lysimachia_arvensis)_-_Pollença,_Spain_2022-04-15.jpg"
     },
-    "מרידור, יעקב": {
+    "1301": {
       "name": "Ya'akov Meridor",
       "file": "Meridor_yaakov.jpeg"
     },
-    "מרים החשמונאית": {
+    "1302": {
       "name": "Mariamne the Hasmonean",
       "file": "Mariamne_I_medal.svg"
     },
-    "מרכוס, דוד": {
+    "1304": {
       "name": "David Marcus",
       "file": "David_Marcus_1948.jpg"
     },
-    "מרכז בעלי מלאכה": {
+    "1306": {
       "name": "Merkaz Ba'alei Melacha",
       "file": "Sheinkin-yohanan.JPG"
     },
-    "מרמורק, אלכסנדר, ד\"ר": {
+    "1309": {
       "name": "Dr. Alexander Marmorek",
       "file": "Alexander_Marmorek.jpg"
     },
-    "מרק, אברהם יעקב, ד\"ר": {
+    "1311": {
       "name": "Dr. Abraham Jacob Mark",
       "file": "Abraham_Jakob_Mark.jpg"
     },
-    "מרשל, לואי": {
+    "1312": {
       "name": "Louis Marshall",
       "file": "Louis-Marshall.jpg"
     },
-    "משגב עם": {
+    "1313": {
       "name": "Misgav Am",
       "file": "משגב_עם_-_תמונת_מצפה.jpg"
     },
-    "משה": {
+    "1314": {
       "name": "Moshe Chelouche",
       "file": "Musa_Chelouche.jpg"
     },
-    "משמר הירדן": {
+    "1316": {
       "name": "Mishmar HaYarden",
       "file": "Mishmar_Hayarden_-_Moshav.jpg"
     },
-    "מתתיהו כהן גדול": {
+    "1319": {
       "name": "Mattathias the High Priest",
       "file": "Mattathias_medal.svg"
     },
-    "נבטים": {
+    "1324": {
       "name": "Nevatim",
       "file": "PikiWiki_Israel_4502_Nevatim_in_the_Negev.JPG"
     },
-    "נגבה": {
+    "1326": {
       "name": "Negba",
       "file": "Negba-water-tower-2.jpg"
     },
-    "נהלל": {
+    "1329": {
       "name": "Nahalal",
       "file": "נהלל_-_זאב_שטיין.jpg"
     },
-    "נוה צדק": {
+    "1332": {
       "name": "Neve Tzedek",
       "file": "PikiWiki_Israel_50278_neve_zedek,_tel_aviv.jpg"
     },
-    "נוה שאנן": {
+    "1334": {
       "name": "Neve Sha'anan",
       "file": "Old_central_station_tel_aviv.JPG"
     },
-    "נועם": {
+    "1336": {
       "name": "Noam",
       "file": "Noam,_Israel.JPG"
     },
-    "נורדאו, מקס, ד\"ר": {
+    "1338": {
       "name": "Dr. Max Nordau",
       "file": "Portrait_of_Max_Nordau.jpg"
     },
-    "נורית": {
+    "1341": {
       "name": "Persian Buttercup",
       "file": "Persian_Buttercup_01.jpg"
     },
-    "נח, מרדכי עמנואל": {
+    "1344": {
       "name": "Mordecai Manuel Noah",
       "file": "Mordecai-Manuel-Noah.png"
     },
-    "נחל איילון": {
+    "1347": {
       "name": "Ayalon River",
       "file": "Azrli_29.JPG"
     },
-    "נחל הבשור": {
+    "1348": {
       "name": "Besor Stream",
       "file": "IHM_גשר_המסילה_הישן_1.jpeg"
     },
-    "נחל עוז": {
+    "1349": {
       "name": "Nahal Oz",
       "file": "99577_nahal_oz_-_buildings_in_the_kibbutz_PikiWiki_Israel.jpg"
     },
-    "נחל שורק": {
+    "1350": {
       "name": "Sorek Stream",
       "file": "ValleyOfSorek.jpg"
     },
-    "נחלת בנימין": {
+    "1353": {
       "name": "Nahalat Binyamin",
       "file": "מדרחוב_נחלת_בנימין.jpg"
     },
-    "נחלת יצחק": {
+    "1354": {
       "name": "Nachalat Yitzhak",
       "file": "Nahalat_Yitzhak_Memorial_in_Tel_Aviv.JPG"
     },
-    "נחמיה": {
+    "1356": {
       "name": "Nechemya",
       "file": "Prophet_nehemiah.jpg"
     },
-    "נחמן מברסלב": {
+    "1357": {
       "name": "Rabbi Nachman of Breslov",
       "file": "Nahmantomb.JPG"
     },
-    "נחמני": {
+    "1358": {
       "name": "Nachmani",
       "file": "Nahmanides_painting.jpg"
     },
-    "נטע": {
+    "1361": {
       "name": "Neta",
       "file": "NetaMirsham9834c.JPG"
     },
-    "נטעים": {
+    "1362": {
       "name": "Netaim",
       "file": "War_Memorial_in_Neta'im,_Israel.jpg"
     },
-    "נטר, קרל־יצחק": {
+    "1363": {
       "name": "Charles Netter",
       "file": "Charles_Netter_(1826-1882).jpg"
     },
-    "ניצנה": {
+    "1367": {
       "name": "Nitzana",
       "file": "NizanaFrDo0078.JPG"
     },
-    "נירים": {
+    "1368": {
       "name": "Nirim",
       "file": "Nirim-01.jpg"
     },
-    "ניר עם": {
+    "1369": {
       "name": "Nir Am",
       "file": "PikiWiki_Israel_809_Kibuts_Nir-am_חצר_ניר-עם_1950.jpg"
     },
-    "נמיר, מרדכי": {
+    "1370": {
       "name": "Mordechai Namir",
       "file": "Mordechai_Namir_1947.jpg"
     },
-    "נמל יפו": {
+    "1373": {
       "name": "Jaffa Port",
       "file": "OLD_JAFFA_PORT.jpg"
     },
-    "נמל תל־אביב": {
+    "1374": {
       "name": "Tel Aviv Port",
       "file": "Tel_Aviv_Port_Lowshot.jpg"
     },
-    "נֵס הָרִים": {
+    "1376": {
       "name": "Nes Harim",
       "file": "NesHarim7197.JPG"
     },
-    "נֵס צִיּוֹנָה": {
+    "1378": {
       "name": "Nes Tziona",
       "file": "Ness_Ziona_pic08.jpg"
     },
-    "נעמן": {
+    "1380": {
       "name": "Na'aman",
       "file": "Foster_Bible_Pictures_0131-1.jpg"
     },
-    "נקר, מאיר": {
+    "1382": {
       "name": "Meir Nakar",
       "file": "Meir_Nakar.jpg"
     },
-    "נרקיס, עוזי": {
+    "1384": {
       "name": "Uzi Narkis",
       "file": "Uzi_Narkis_1959.jpg"
     },
-    "נשרי, צבי אריה": {
+    "1386": {
       "name": "Zvi Nishri",
       "file": "תמונתו_של_צבי_אורלוב_(נשרי)_עם_הקדשה_לידידו_אברהם_אלדמע_יפו_תרעב_1912_btm10126.jpeg"
     },
-    "נתיבות": {
+    "1388": {
       "name": "Netivot",
       "file": "BabaSaliTomb_exterior.jpg"
     },
-    "נתן החכם": {
+    "1392": {
       "name": "Nathan the Wise",
       "file": "Lessing_Nathan_der_Weise_1779.jpg"
     },
-    "סביון": {
+    "1396": {
       "name": "Groundsel",
       "file": "Illustration_Senecio_vulgaris0.jpg"
     },
-    "סגולה": {
+    "1397": {
       "name": "Segula",
       "file": "Sgula_Aerial_View.jpg"
     },
-    "סגל, שמוליק": {
+    "1398": {
       "name": "Shmulik Segal",
       "file": "Shmuel_Segal.jpg"
     },
-    "סג'רה": {
+    "1399": {
       "name": "Sejera",
       "file": "Ilania_7.JPG"
     },
-    "סהרון": {
+    "1401": {
       "name": "Saharon",
       "file": "סהרון.jpg"
     },
-    "סולד, הנרייטה": {
+    "1403": {
       "name": "Henrietta Szold",
       "file": "Henrietta_Szold.jpg"
     },
-    "סּומקן": {
+    "1405": {
       "name": "Sumkan",
       "file": "Onosma_simplicissima_flowers.jpg"
     },
-    "סוסקין, אברהם": {
+    "1407": {
       "name": "Avraham Soskin",
       "file": "אברהם_סוסקין.jpg"
     },
-    "סוקולוב, נחום": {
+    "1408": {
       "name": "Nahum Sokolov",
       "file": "Nahun_Sokolow,_1-11-22_LCCN2016845929_(cropped).jpg"
     },
-    "סוקרטס": {
+    "1409": {
       "name": "Socrates",
       "file": "Socrates_Louvre.jpg"
     },
-    "סטימצקי, אביגדור": {
+    "1411": {
       "name": "Avigdor Steimatzky",
       "file": "Avigdor_Stematsky_001.jpg"
     },
-    "סטרומה": {
+    "1412": {
       "name": "Struma",
       "file": "The_Ship_Struma.jpg"
     },
-    "סייפן": {
+    "1414": {
       "name": "Saifan",
       "file": "Gladiolus_communis_002.jpg"
     },
-    "סירקין, נחמן": {
+    "1416": {
       "name": "Nachman Syrkin",
       "file": "Nachman_Syrkin.jpg"
     },
-    "סלומון, יואל משה": {
+    "1418": {
       "name": "Yoel Moshe Salomon",
       "file": "Salomon33.jpg"
     },
-    "סלונימסקי, חיים זליג": {
+    "1419": {
       "name": "Chaim Zelig Slonimski",
       "file": "Chajim_Selig_Slonimski_polnischer_hebräischer_wissenschaftlicher_Schriftsteller.png"
     },
-    "סלסילה": {
+    "1420": {
       "name": "Salsala",
       "file": "סלסלה_מצויה_בגבעת_נשר_03.jpg",
       "part": [
@@ -3290,67 +3290,67 @@
         1
       ]
     },
-    "סמאטס, יאן": {
+    "1423": {
       "name": "Jan Smuts",
       "file": "Jan_Christiaan_Smuts.jpg"
     },
-    "סמואל, הרברט לואיס, לורד": {
+    "1426": {
       "name": "Herbert Samuel",
       "file": "Herbert_Samuel,_1st_Viscount_Samuel.jpg"
     },
-    "סמולנסקין, פרץ": {
+    "1427": {
       "name": "Peretz Smolenskin",
       "file": "Smolenskin.png"
     },
-    "סמילנסקי, דוד": {
+    "1428": {
       "name": "David Smilansky",
       "file": "Bluma_&_David_Smilanski.jpg"
     },
-    "סנה, משה, ד\"ר": {
+    "1429": {
       "name": "Dr. Moshe Sneh",
       "file": "Moshe_Sneh_1970.jpg"
     },
-    "סנפיר": {
+    "1432": {
       "name": "Snapir",
       "file": "Sanafir.png"
     },
-    "סנש, חנה": {
+    "1433": {
       "name": "Hannah Szenes",
       "file": "PikiWiki_Israel_7706_Hannah_Senesh.jpg"
     },
-    "ספיר, אליהו": {
+    "1435": {
       "name": "Eliyahu Sapir",
       "file": "Eliyahu_Sapir.jpg"
     },
-    "סרלין, יוסף": {
+    "1437": {
       "name": "Yosef Serlin",
       "file": "Yosef_Serlin.jpg"
     },
-    "סרני, אנצו חיים": {
+    "1438": {
       "name": "Enzo Sereni",
       "file": "ENZO_SIRENI_PHOTOGRAPHED_IN_POTSDAM,_GERMANY._אנצו_סירני_._צולם_בפוטסדם_בגרמניה_.D2-009.jpg"
     },
-    "ע' הלל": {
+    "1439": {
       "name": "Hillel Omer",
       "file": "Ayin_Hillel_(997009325985805171).jpg"
     },
-    "עבאס, אברהם": {
+    "1440": {
       "name": "Avraham Abas",
       "file": "Avraham_Abaas_(00340046).jpg"
     },
-    "עגור": {
+    "1445": {
       "name": "Agur",
       "file": "Grus_antigone_-_01.jpg"
     },
-    "עגנון, ש\"י": {
+    "1446": {
       "name": "S.Y. Agnon",
       "file": "פורטרט_ש\"י_עגנון_(cropped).jpg"
     },
-    "עדולם": {
+    "1447": {
       "name": "Adulam",
       "file": "Hill_of_Adullam,_Covered_in_Pines.jpg"
     },
-    "עובד": {
+    "1448": {
       "name": "Oved",
       "file": "Ruth_Naomi_Obed.jpg",
       "part": [
@@ -3360,367 +3360,367 @@
         1
       ]
     },
-    "עודד": {
+    "1451": {
       "name": "Oded Brigade",
       "file": "OdedBrigade.svg"
     },
-    "עוזיאל, בן ציון מאיר חי": {
+    "1452": {
       "name": "Rabbi Ben-Zion Meir Hai Uziel",
       "file": "Rabbi_Ben-Zion_Meir_Hai_Uziel.jpg"
     },
-    "עולש": {
+    "1456": {
       "name": "Olesh",
       "file": "Cichorium_pumilum.jpg"
     },
-    "עזה": {
+    "1458": {
       "name": "Gaza",
       "file": "WMC_Gaza_City.jpg"
     },
-    "עזרא הסופר": {
+    "1459": {
       "name": "Ezra the Scribe",
       "file": "Esdras-Ezra.jpg"
     },
-    "ֲעזריה מן האֲדּומים": {
+    "1460": {
       "name": "Azariah dei Rossi",
       "file": "Dei_Rossi_Meor_Enayim.jpg"
     },
-    "עטרות": {
+    "1461": {
       "name": "Atarot",
       "file": "Atarot.jpg"
     },
-    "עיינות": {
+    "1462": {
       "name": "Ayanot",
       "file": "PikiWiki_Israel_32875_Ayanot_School.JPG"
     },
-    "עין גב": {
+    "1463": {
       "name": "Ein Gev",
       "file": "Maats_Ein_Gev_Pier.jpg"
     },
-    "עין גדי": {
+    "1464": {
       "name": "Ein Gedi",
       "file": "Ein_Gedi_16360_(11828179976).jpg"
     },
-    "עין גנים": {
+    "1465": {
       "name": "Ein Ganim",
       "file": "'בית_פסילוב'_בשכונת_עין_גנים_בפתח_תקוה.jpg"
     },
-    "עין הקורא": {
+    "1467": {
       "name": "Ein HaKore",
       "file": "Ein_Hakore_Interchange_1.jpg"
     },
-    "עין ורד": {
+    "1468": {
       "name": "Ein Vered",
       "file": "PikiWiki_Israel_9200_Preschool_children_Ein_Vered.jpg"
     },
-    "עין חרוד": {
+    "1470": {
       "name": "Ein Harod",
       "file": "Eïn-_Harod_Kibboutz_view.jpg"
     },
-    "עין יעקב": {
+    "1471": {
       "name": "Ein Ya'akov",
       "file": "ספר_עין_יעקב_דפוס_וילנה.jpg"
     },
-    "עירית": {
+    "1473": {
       "name": "Asphodel",
       "file": "Asphodelus_albus0.jpg"
     },
-    "עכו": {
+    "1474": {
       "name": "Acre",
       "file": "Acre_-_Akko_Tower.jpg"
     },
-    "עלומים": {
+    "1476": {
       "name": "Alumim",
       "file": "Alumim.JPG"
     },
-    "עליית הנוער": {
+    "1477": {
       "name": "Youth Aliyah",
       "file": "PikiWiki_Israel_9595_Gan-Shmuel_-_a_group_of_youths_1946.jpg"
     },
-    "עמוס הנביא": {
+    "1480": {
       "name": "Amos",
       "file": "Amos-prophet.jpg"
     },
-    "עמיאל, משה אביגדור, רב": {
+    "1482": {
       "name": "Rabbi Moshe Avigdor Amiel",
       "file": "PikiWiki_Israel_27892_The_Religious_Kibbutz_Movement.jpg"
     },
-    "עמינדב": {
+    "1483": {
       "name": "Aminadav",
       "file": "Aminadab_a.jpg"
     },
-    "עמיעד": {
+    "1484": {
       "name": "Amiad",
       "file": "Ami'ad.jpg"
     },
-    "עמיקם": {
+    "1485": {
       "name": "Amikam",
       "file": "Amikam2011-4.jpg"
     },
-    "עמיר": {
+    "1486": {
       "name": "Amir",
       "file": "Kibbutz_Amir_entrance.jpg"
     },
-    "עמק אילון": {
+    "1490": {
       "name": "Ayalon Valley",
       "file": "EmekAyalon.jpg"
     },
-    "עמרי": {
+    "1493": {
       "name": "Omri",
       "file": "Omri_Rex.jpg"
     },
-    "ַעַנְתֶּבי, אברהם אלברט": {
+    "1495": {
       "name": "Albert Antebi",
       "file": "Albert_Abraham_Antebi.jpg"
     },
-    "עציון גבר": {
+    "1498": {
       "name": "Ezion-Geber",
       "file": "Exodus_Map.jpg"
     },
-    "עשהאל": {
+    "1502": {
       "name": "Asael",
       "file": "Abner_kills_Asahel_(34134030)_(cropped).jpg"
     },
-    "פאגלין, עמיחי": {
+    "1503": {
       "name": "Amichai Faglin",
       "file": "Grave_of_Amichai_and_Tsipora_Paglin.JPG"
     },
-    "פדויים": {
+    "1506": {
       "name": "Peduyim",
       "file": "Pduyim.jpg"
     },
-    "פוזננסקי, שמואל אברהם, ד\"ר": {
+    "1507": {
       "name": "Dr. Samuel Poznanski",
       "file": "Samuel_Abraham_Poznański_or_Shemuel_Avraham_Poznanski.png"
     },
-    "פוירשטיין, אמיל": {
+    "1509": {
       "name": "Emil Feuerstein",
       "file": "Emil_Feuerstein._Leksikon_toldot_ha-enoshut.jpeg"
     },
-    "פולד, ברכה": {
+    "1510": {
       "name": "Bracha Fuld",
       "file": "פלוגה_ח_א_-_מן_השורה._ברכה_פולד-156434.jpg"
     },
-    "פוריה": {
+    "1514": {
       "name": "Poriya",
       "file": "Poriya_-_Kfar_Avoda_(3).JPG"
     },
-    "פושקין, אלכסנדר": {
+    "1515": {
       "name": "Alexander Pushkin",
       "file": "Kiprensky_Pushkin.jpg"
     },
-    "פטרסון, ג'ון הנרי": {
+    "1519": {
       "name": "John Patterson",
       "file": "John_Henry_Patterson.jpg"
     },
-    "פיארברג, מרדכי זאב": {
+    "1520": {
       "name": "Mordechai Ze'ev Feierberg",
       "file": "Mordecai_Zeev_Feierberg.jpg"
     },
-    "פ ֶייבל, ברוך־ברתולד": {
+    "1521": {
       "name": "Berthold Feiwel",
       "file": "Feiwel,_Berthold.jpg"
     },
-    "פיינשטיין, מאיר": {
+    "1522": {
       "name": "Meir Feinstein",
       "file": "Fein001.jpg"
     },
-    "פיכמן, יעקב": {
+    "1523": {
       "name": "Jacob Fichman",
       "file": "Bialikfichman.jpg"
     },
-    "פילדלפיה": {
+    "1524": {
       "name": "Philadelphia",
       "file": "Philadelphia_skyline_20240528_(cropped).jpg"
     },
-    "פיליכובסקי, לאופולד": {
+    "1527": {
       "name": "Leopold Pilichowski",
       "file": "Leopold_Pilichowski_maluje_Arthura_Balfoura_(cropped).jpg"
     },
-    "ִפין, שמואל יוסף": {
+    "1528": {
       "name": "Samuel Joseph Fuenn",
       "file": "Samuel_Joseph_Fünn.jpeg"
     },
-    "ִּפ ֶינֶלס, שמואל": {
+    "1529": {
       "name": "Samuel Pineles",
       "file": "Samuel_Pineles.jpg"
     },
-    "פינסקר, יהודה לייב, ד\"ר": {
+    "1531": {
       "name": "Dr. Leon Pinsker",
       "file": "Pinsker.jpg"
     },
-    "פינקל, שמעון": {
+    "1532": {
       "name": "Shimon Finkel",
       "file": "Caesar_and_Cleopatra_Habima_1953.jpg"
     },
-    "פיקוס": {
+    "1533": {
       "name": "Fikus",
       "file": "Sycomoros_old.jpg"
     },
-    "פלג": {
+    "1535": {
       "name": "Peleg",
       "file": "WeesenerBach.JPG"
     },
-    "פלורנטין, דוד": {
+    "1540": {
       "name": "David Florentin",
       "file": "David_Florentin.jpg"
     },
-    "פן, אלכסנדר": {
+    "1544": {
       "name": "Alexander Penn",
       "file": "Alexander_Penn.jpg"
     },
-    "פנחס ספיר": {
+    "1547": {
       "name": "Pinhas Sapir",
       "file": "Pinhas_Sapir_1970.jpg"
     },
-    "פנץ, נתן": {
+    "1548": {
       "name": "Nathan Penez",
       "file": "Natan_Panz.jpg"
     },
-    "פנקס, דוד צבי": {
+    "1549": {
       "name": "David Zvi Pinkas",
       "file": "David_Zvi_Pinkas.jpg"
     },
-    "ֶּפ ָסט ֹוצי, יוהן היינריך": {
+    "1550": {
       "name": "Johann Heinrich Pestalozzi",
       "file": "Johann_Heinrich_Pestalozzi_(Real_Academia_de_Bellas_Artes_de_San_Fernando,_Madrid).jpg"
     },
-    "פסטר, לואי, ד\"ר": {
+    "1551": {
       "name": "Dr. Louis Pasteur",
       "file": "Louis_Pasteur_(1822_-_1895),_microbiologist_and_chemist_Wellcome_V0026980.jpg"
     },
-    "פסטרנק, לאוניד־אריה": {
+    "1552": {
       "name": "Leonid Pasternak",
       "file": "Leonid_Pasternak_-_self-portrait_(1908,_Pskov).jpg"
     },
-    "פעמוני, יוסף, ד\"ר": {
+    "1553": {
       "name": "Dr. Yosef Pa'amoni",
       "file": "יוסף_פעמוני.jpg"
     },
-    "פעמונית": {
+    "1554": {
       "name": "Bellflower",
       "file": "Campanula_persicifolia_Tehumardi_Saaremaa.jpg"
     },
-    "פקיעין": {
+    "1555": {
       "name": "Peki'in",
       "file": "2016_WLM_-_OVEDC_-_PEKIIN_-_ELEF_MILIM_04.jpg"
     },
-    "פראג": {
+    "1556": {
       "name": "Prague",
       "file": "Petřín_Tower_View_IMG_3020.JPG"
     },
-    "פראנצויז, קרל אמיל": {
+    "1557": {
       "name": "Karl Emil Franzos",
       "file": "Karl_Emil_Franzos_Photographie_1891_(Könnecke_1895).png"
     },
-    "פראנקל, זכריה": {
+    "1558": {
       "name": "Zecharias Frankel",
       "file": "Brockhaus_and_Efron_Jewish_Encyclopedia_e15_334-0.jpg"
     },
-    "פרוג, שמעון שמואל": {
+    "1559": {
       "name": "Simon Frug",
       "file": "Frug_Shimon.jpg"
     },
-    "פרויד, זיגמונד, ד\"ר": {
+    "1560": {
       "name": "Dr. Sigmund Freud",
       "file": "Sigmund_Freud,_by_Max_Halberstadt_(cropped).jpg"
     },
-    "פרופס, אהרן צבי": {
+    "1561": {
       "name": "Aharon Zvi Propes",
       "file": "Aaron_Zvi_Propes_1939_(cropped).jpg"
     },
-    "פרי, אליעזר": {
+    "1564": {
       "name": "Eliezer Peri",
       "file": "Eliezer_peri.jpeg"
     },
-    "פרי מְָגדים": {
+    "1565": {
       "name": "Pri Megadim",
       "file": "שער_פרי_מגדים_שנת_תקמז.jpg"
     },
-    "פרידלנד, צבי": {
+    "1567": {
       "name": "Zvi Friedland",
       "file": "Zvi_Friedland_(cropped).jpg"
     },
-    "פרידמן, דוד": {
+    "1569": {
       "name": "David Friedman",
       "file": "דוד_פרידמן.png"
     },
-    "פרידמן, שרגא": {
+    "1570": {
       "name": "Shraga Friedman",
       "file": "Shraga_Friedman_1961.jpg"
     },
-    "פרישמן, דוד": {
+    "1572": {
       "name": "David Frischmann",
       "file": "Dawid_Frischmann.png"
     },
-    "פרלשטיין, יצחק": {
+    "1574": {
       "name": "Yitzhak Perlstein",
       "file": "Yitzhaq_Perlstein,_RIBA_AMTPI_-_ARCHITECT_&_TOWN_PLANNER_(cropped).jpg"
     },
-    "פרנקל, יצחק ידידיה": {
+    "1575": {
       "name": "Rabbi Yitzhak Yedidya Frenkel",
       "file": "RABBI_YEDIDIA_FRENKEL_(cropped).jpg"
     },
-    "פרנקפורט": {
+    "1576": {
       "name": "Frankfurt",
       "file": "Blick_vom_Kaiserdom_über_Frankfurt_zur_Skyline.jpg"
     },
-    "פרסיץ, שושנה": {
+    "1577": {
       "name": "Shoshana Persitz",
       "file": "Shoshana_Parsitz.jpg"
     },
-    "פרץ, י\"ל": {
+    "1578": {
       "name": "Y.L. Peretz",
       "file": "I_L_Peretz_postcard.jpg"
     },
-    "צה\"ל": {
+    "1582": {
       "name": "Israel Defense Forces",
       "file": "Badge_of_the_Israeli_Defense_Forces_2022_version.svg"
     },
-    "צויג, סטפן": {
+    "1585": {
       "name": "Stefan Zweig",
       "file": "Zweig_Setzer_1927.jpg"
     },
-    "צויפל, אליעזר צבי הכהן": {
+    "1586": {
       "name": "Eliezer Zweifel",
       "file": "Eliezer_Zvi_Zweifel.jpg"
     },
-    "צונזר, אליקום": {
+    "1587": {
       "name": "Eliakum Zunser",
       "file": "אליקום_צונזר.png"
     },
-    "צונץ, ליפמן יום טוב, ד\"ר": {
+    "1588": {
       "name": "Dr. Leopold Zunz",
       "file": "Moritz_Daniel_Oppenheim_Portrait_Leopold_Zunz.jpeg"
     },
-    "צוִפית": {
+    "1589": {
       "name": "Tzofit",
       "file": "ZofitHashderaStr.jpg"
     },
-    "צידון": {
+    "1592": {
       "name": "Tzidon",
       "file": "SidonNewCity.jpg"
     },
-    "צייטלין, הלל": {
+    "1594": {
       "name": "Hillel Zeitlin",
       "file": "Zeitlin.jpg"
     },
-    "צינה": {
+    "1595": {
       "name": "Zina Dizengoff",
       "file": "ZinaDizenghof22.jpg"
     },
-    "צירלסון, יהודה לייב, הרב": {
+    "1596": {
       "name": "Rabbi Yehuda Leib Tzirelson",
       "file": "Tzirelson-YL.gif"
     },
-    "צ'לנוב, יחיאל, ד\"ר": {
+    "1598": {
       "name": "Dr. Yehiel Tschlenow",
       "file": "Yehiel_Chlenov.jpg"
     },
-    "ְצָלְפ ָחד": {
+    "1599": {
       "name": "Zelophehad",
       "file": "The_Daughters_of_Zelophehad.jpg"
     },
-    "צמח דוד": {
+    "1600": {
       "name": "Tzemach David",
       "file": "Tsemah_David.jpg",
       "part": [
@@ -3730,19 +3730,19 @@
         1
       ]
     },
-    "צמחי היהודים": {
+    "1601": {
       "name": "Tzimchei HaYehudim",
       "file": "Löw_Immánuel_Szeged.jpg"
     },
-    "צ'מרינסקי, ברוך": {
+    "1602": {
       "name": "Baruch Chemerinski",
       "file": "Barukh_Chemerinsky_(cropped).jpg"
     },
-    "צנובר": {
+    "1603": {
       "name": "Pine Nut",
       "file": "Pinoli.jpg"
     },
-    "צפניה": {
+    "1604": {
       "name": "Zefanya",
       "file": "Zephaniah.jpg",
       "part": [
@@ -3752,187 +3752,187 @@
         1
       ]
     },
-    "צפת": {
+    "1606": {
       "name": "Safed",
       "file": "Safed1.jpg"
     },
-    "צקלג": {
+    "1607": {
       "name": "Ziklag",
       "file": "Philistines_pentapolis.jpg"
     },
-    "צריפין": {
+    "1608": {
       "name": "Tzrifin",
       "file": "Jaffa_gate_in_Tzrifin_(Yadin)_camp.jpg"
     },
-    "צרעה": {
+    "1609": {
       "name": "Tzora",
       "file": "Mosaic_floor_at_Zorah.jpg"
     },
-    "קאפח, יחיא": {
+    "1610": {
       "name": "Yichye Kapach",
       "file": "Rabbi_Yihya_Qafih_of_Sana'a,_Yemen.jpg"
     },
-    "קדם": {
+    "1614": {
       "name": "Kedem",
       "file": "CompassRose_(mul)_16_blue_E.svg"
     },
-    "קדרון": {
+    "1617": {
       "name": "Kidron Valley",
       "file": "KidronValleyFromOldCity.JPG"
     },
-    "קובנר, אבא": {
+    "1647": {
       "name": "Abba Kovner",
       "file": "Abba_Kovner_at_Eichmann_trial1961.jpg"
     },
-    "קויפמן, יחזקאל, פרופסור": {
+    "1648": {
       "name": "Prof. Yehezkel Kaufmann",
       "file": "יחזקאל_קויפמן.jpg"
     },
-    "קול, משה": {
+    "1649": {
       "name": "Moshe Kol",
       "file": "MOSHE_KOL_1966.jpg"
     },
-    "קוממיות": {
+    "1650": {
       "name": "Komemiyut",
       "file": "Komemiyut_Aerial_View.jpg"
     },
-    "קומּפרט, לאופולד": {
+    "1651": {
       "name": "Leopold Kompert",
       "file": "Leopold_Kompert.jpg"
     },
-    "קוץ', אד": {
+    "1653": {
       "name": "Ed Koch",
       "file": "Koch_in_1978_(cropped).jpg"
     },
-    "קוק, אברהם יצחק הכהן, הרב": {
+    "1654": {
       "name": "Rabbi Abraham Isaac Kook",
       "file": "Abraham_Isaac_Kook_1924.jpg"
     },
-    "קורדובה": {
+    "1655": {
       "name": "Cordoba",
       "file": "Centro_Histórico,_16.9_--_2023_--_Córdoba,_España.jpg"
     },
-    "קורולנקו, ולדימיר": {
+    "1657": {
       "name": "Vladimir Korolenko",
       "file": "Vladimir_Korolenko_bw.jpg"
     },
-    "קורצ'אק, יאנוש": {
+    "1659": {
       "name": "Janusz Korczak",
       "file": "Janusz_Korczak_(cropped).jpg"
     },
-    "קורקידי, נסים, הרב": {
+    "1660": {
       "name": "Rabbi Nissim Korkidi",
       "file": "נסים_קורקידי.JPG"
     },
-    "קיוסו, אלברט": {
+    "1662": {
       "name": "Albert Kiosso",
       "file": "AlbertKiyosso.jpg"
     },
-    "קיסריה": {
+    "1665": {
       "name": "Caesarea",
       "file": "קיסריה_העתיקה.jpg"
     },
-    "קיפניס, לוין": {
+    "1666": {
       "name": "Levin Kipnis",
       "file": "Levin_Kipnis_and_Son.jpg"
     },
-    "קיש, פרדריק הרמן": {
+    "1668": {
       "name": "Frederick Kisch",
       "file": "Frederick_Kisch.jpg"
     },
-    "קלוזנר, יוסף גדליה, ד\"ר": {
+    "1669": {
       "name": "Dr. Joseph Klausner",
       "file": "Joseph_Klausner.jpg"
     },
-    "קלמר, משה": {
+    "1674": {
       "name": "Moshe Kelmer",
       "file": "Moshe_Kelmer,_D710-119.jpg"
     },
-    "קלצקין, יעקב": {
+    "1675": {
       "name": "Jacob Klatzkin",
       "file": "יעקב_קלצ'קין-JNF012541.jpeg"
     },
-    "קמינסקה, אסתר רחל": {
+    "1679": {
       "name": "Esther Rachel Kaminska",
       "file": "Ester_Rachel_Kamińska.jpg"
     },
-    "קנטור, יהודה ליב, ד\"ר": {
+    "1680": {
       "name": "Dr. Yehuda Leib Kantor",
       "file": "יהודה_ליב_קנטור_1915.jpg"
     },
-    "קפלן, אליעזר": {
+    "1681": {
       "name": "Eliezer Kaplan",
       "file": "Eliezer_Kaplan.jpg"
     },
-    "קפלנסקי, שלמה": {
+    "1682": {
       "name": "Shlomo Kaplansky",
       "file": "שלמה_קפלנסקי_1950_הארכיון_הציוני.jpg"
     },
-    "קפקא, פרנץ": {
+    "1683": {
       "name": "Franz Kafka",
       "file": "Kafka1906_cropped.jpg"
     },
-    "קפריסין": {
+    "1684": {
       "name": "Cyprus",
       "file": "Cyprus_lrg.jpg"
     },
-    "קצנלסון, יצחק": {
+    "1685": {
       "name": "Yitzhak Katzenelson",
       "file": "Itzhak_Katzenelson.jpg"
     },
-    "קרויס, שמואל, ד\"ר": {
+    "1688": {
       "name": "Dr. Samuel Krauss",
       "file": "Samuel_Krauss_(1912).jpg"
     },
-    "קרייתי": {
+    "1690": {
       "name": "Kiryati",
       "file": "Kiryati.svg"
     },
-    "קרית שאול": {
+    "1692": {
       "name": "Kiryat Shaul",
       "file": "Newe_Gan_015.jpg"
     },
-    "קרליבך, עזריאל, ד\"ר": {
+    "1693": {
       "name": "Dr. Azriel Carlebach",
       "file": "Azriel_Carlebach_1942.JPG"
     },
-    "קרמניצקי, יוהן־יונה": {
+    "1694": {
       "name": "Johann Kremenezky",
       "file": "Johann_Kremenezky_(crop).jpg"
     },
-    "קרני, יהודה": {
+    "1697": {
       "name": "Yehuda Karni",
       "file": "יהודה_קרני_(משורר)_9.1.1940-PHZPR-1253901.png"
     },
-    "קשאני, אליעזר": {
+    "1700": {
       "name": "Eliezer Kashani",
       "file": "Kashani1.jpg"
     },
-    "ראסין, ז'אן בטיסט": {
+    "1704": {
       "name": "Jean Racine",
       "file": "Portrait_de_Jean_Racine_d'après_Jean-Baptiste_Santerre.jpg"
     },
-    "ראש פינה": {
+    "1705": {
       "name": "Rosh Pina",
       "file": "Roshpina.jpg"
     },
-    "ראשון לציון": {
+    "1706": {
       "name": "Rishon LeZion",
       "file": "Rishon_LeZion_West_Aerial_View.jpg"
     },
-    "ראשית חכמה": {
+    "1708": {
       "name": "Reshit Chochma",
       "file": "ראשית_חוכמה_(1).jpg"
     },
-    "רבדים": {
+    "1714": {
       "name": "Revadim",
       "file": "The_reconstructed_philistine_street_a_EKRON_to_day_Kobutz_Revadim.jpg"
     },
-    "רבי יהודה נשיא ותחילת ה־3": {
+    "1719": {
       "name": "Rabbi Judah HaNasi",
       "file": "Catacomb_no._14,_The_Cave_of_Rabbi_Yehuda_HaNasi.jpg"
     },
-    "רבי עקיבא": {
+    "1724": {
       "name": "Rabbi Akiva",
       "file": "Rylands_Haggadah_(MS_Hebrew_6),_image_61.jpg",
       "part": [
@@ -3942,15 +3942,15 @@
         0.15
       ]
     },
-    "רביבים": {
+    "1727": {
       "name": "Revivim",
       "file": "Avenue_Revivim.jpg"
     },
-    "רבין, יצחק": {
+    "1728": {
       "name": "Yitzhak Rabin",
       "file": "Flickr_-_Israel_Defense_Forces_-_Life_of_Lt._Gen._Yitzhak_Rabin,_7th_IDF_Chief_of_Staff_in_photos_(11).jpg"
     },
-    "רבן גמליאל": {
+    "1732": {
       "name": "Rabban Gamliel",
       "file": "Rylands_Haggadah_(MS_Hebrew_6),_image_66.jpg",
       "part": [
@@ -3960,199 +3960,199 @@
         0.17
       ]
     },
-    "רבנו תם": {
+    "1735": {
       "name": "Rabbenu Tam",
       "file": "Rabbenu_Tam.png"
     },
-    "רבניצקי, יהושע חנא": {
+    "1736": {
       "name": "Yehoshua Hana Ravnitzky",
       "file": "Yehoshua_Ravnitzki_-_Ha'Olam_1926.jpg"
     },
-    "רובין, ראובן": {
+    "1738": {
       "name": "Reuven Rubin",
       "file": "Reuven_Rubin_in_his_studio_1946.jpg"
     },
-    "רובין, שלמה": {
+    "1739": {
       "name": "Shlomo Rubin",
       "file": "Brockhaus_and_Efron_Jewish_Encyclopedia_e13_713-0.jpg"
     },
-    "רובינא, חנה": {
+    "1740": {
       "name": "Hanna Rovina",
       "file": "HANA_ROVINA_THE_DYBBUK_1920.jpg"
     },
-    "רובינשטיין, יצחק": {
+    "1741": {
       "name": "Yitzhak Rubinstein",
       "file": "Izaak_rubinsztejn.jpg"
     },
-    "רודנסקי, שמואל": {
+    "1743": {
       "name": "Shmuel Rodenski",
       "file": "Actor_Shmuel_Rodenski_playing_in_the_movie_'Tuvia_the_milk-man_and_his_seven_daughters'._003994505_(cropped).jpg"
     },
-    "רוזן, פנחס": {
+    "1747": {
       "name": "Pinchas Rozen",
       "file": "Pinchas_Rosen.jpg"
     },
-    "רוזנבוים, שמשון": {
+    "1748": {
       "name": "Shimshon Rozenbaum",
       "file": "Rosenbaum_S_Ya_edit.tif"
     },
-    "רוזנבלום, הרצל נפתלי, ד\"ר": {
+    "1749": {
       "name": "Dr. Herzl Rosenblum",
       "file": "Herzel_Rosenblum.jpg"
     },
-    "רוזנבלום, יאיר": {
+    "1750": {
       "name": "Yair Rozenblum",
       "file": "Yair_Rosenblum_(cropped).jpg"
     },
-    "רוזנבלט, צבי": {
+    "1751": {
       "name": "Zvi Rosenblatt",
       "file": "AJI_view_270.jpg"
     },
-    "רוחמה": {
+    "1754": {
       "name": "Ruhama",
       "file": "Ruhama_dining_room_2008.jpg"
     },
-    "רוטנשטרייך, אפרים פישל": {
+    "1755": {
       "name": "Fishel Rotenstreich",
       "file": "Fiszel_Rottenstreich_(-1928).jpg"
     },
-    "רוטשילד, אדמונד ג'ימס": {
+    "1756": {
       "name": "Baron Edmond de Rothschild",
       "file": "הברון_(_אדמונד_דה_רוטשילד_ּ1934_-_1845ׂ-JNF012590.jpeg"
     },
-    "רולן, רומן, ד\"ר": {
+    "1757": {
       "name": "Dr. Romain Rolland",
       "file": "Romain_Rolland_1915.jpg"
     },
-    "רופין, ארתור שמעון, ד\"ר": {
+    "1765": {
       "name": "Dr. Arthur Ruppin",
       "file": "PikiWiki_Israel_7352_Artur_Ruppin.jpg"
     },
-    "רוקח, ישראל": {
+    "1766": {
       "name": "Israel Rokach",
       "file": "Israel_Rokach_1950.jpg"
     },
-    "רוקח, שמעון": {
+    "1767": {
       "name": "Shimon Rokach",
       "file": "Shimon_Rokach_photo1.jpg"
     },
-    "רות": {
+    "1768": {
       "name": "Ruth",
       "file": "Julius_Schnorr_von_Carolsfeld-_Ruth_im_Feld_des_Boaz.jpg"
     },
-    "רזיאל, דוד": {
+    "1770": {
       "name": "David Raziel",
       "file": "David_raziel.jpg"
     },
-    "רחל": {
+    "1771": {
       "name": "Rachel",
       "file": "RachelBluwstein.jpg"
     },
-    "רטוש, יונתן": {
+    "1773": {
       "name": "Yonatan Ratush",
       "file": "יונתן_רטוש.jpg"
     },
-    "ריב\"ל": {
+    "1774": {
       "name": "Isaac Baer Levinsohn",
       "file": "Issac_Baer_Levinsohn.png"
     },
-    "רייך, לאון, ד\"ר": {
+    "1776": {
       "name": "Dr. Leon Reich",
       "file": "Leon_Reich_(01).jpg"
     },
-    "ריינס, יצחק יעקב": {
+    "1777": {
       "name": "Rabbi Yitzhak Yaakov Reines",
       "file": "Yitzchak_Yaacov_Reines.jpg"
     },
-    "רייס, רפאל": {
+    "1778": {
       "name": "Rafael Reis",
       "file": "Rafael_Reiss_IMG_1098.jpg"
     },
-    "רייפמן, יעקב": {
+    "1779": {
       "name": "Ya'akov Reifman",
       "file": "Jacob_Reifmann.jpg"
     },
-    "רייק, חביבה": {
+    "1780": {
       "name": "Haviva Reik",
       "file": "Havivareik.jpg"
     },
-    "רילף, יצחק, ד\"ר": {
+    "1781": {
       "name": "Dr. Isaac Rilf",
       "file": "Isaac_Rülf_(FL12178043).jpg"
     },
-    "רינגלבלום, עמנואל": {
+    "1782": {
       "name": "Emanuel Ringelblum",
       "file": "EmanuelRingelblum_1900-1944.jpg"
     },
-    "רכטר זאב": {
+    "1784": {
       "name": "Ze'ev Rechter",
       "file": "Zeev_Rechter.jpg"
     },
-    "רלב\"ג": {
+    "1785": {
       "name": "Ralbag",
       "file": "Levi_ben_Gerson.jpg"
     },
-    "רמב\"ם": {
+    "1786": {
       "name": "Maimonides",
       "file": "Maimonides-2.jpg"
     },
-    "רמבה, אייזיק": {
+    "1787": {
       "name": "Isaac Remba",
       "file": "אייזיק_רמבה.jpg"
     },
-    "רמברנדט": {
+    "1788": {
       "name": "Rembrandt",
       "file": "Rembrandt_van_Rijn_-_Self-Portrait_-_Google_Art_Project.jpg"
     },
-    "רמות נפתלי": {
+    "1790": {
       "name": "Ramot Naftali",
       "file": "Nice_house_in_ramot_naftali.jpg"
     },
-    "רמז, דוד": {
+    "1791": {
       "name": "David Remez",
       "file": "David_Remez.jpg"
     },
-    "רמח\"ל": {
+    "1792": {
       "name": "Ramchal",
       "file": "Moshe_Chaim_Luzzatto_(ramhal)_-_Wall_painting_in_Acre,_Israel.jpg"
     },
-    "רקנאטי, ליאון יהודה": {
+    "1797": {
       "name": "Leon Recanati",
       "file": "Leon_Yehuda_Recanati.jpg"
     },
-    "רש\"י": {
+    "1798": {
       "name": "Rashi",
       "file": "Postcard_portrait_of_Rashi_by_Meir_Kunstadt,_early_1900s.jpg"
     },
-    "רשף": {
+    "1799": {
       "name": "Reshef",
       "file": "Resheph.svg"
     },
-    "רשפים": {
+    "1800": {
       "name": "Reshafim",
       "file": "Reshafim_aerial_view.jpg"
     },
-    "שאול המלך": {
+    "1801": {
       "name": "King Saul",
       "file": "Saul_and_David_by_Rembrandt_Mauritshuis_621.jpg"
     },
-    "שאר ישוב": {
+    "1802": {
       "name": "She'ar Yashuv",
       "file": "AVIV_SY_0098.jpg"
     },
-    "שבזי, שלום": {
+    "1804": {
       "name": "Shalom Shabazi",
       "file": "Illustration_of_Shalom_Shabazi.jpg"
     },
-    "שבטי ישראל": {
+    "1815": {
       "name": "Tribes of Israel",
       "file": "Mosaic_Tribes.jpg"
     },
-    "שביל החלב": {
+    "1817": {
       "name": "Milky Way",
       "file": "Artist’s_impression_of_the_Milky_Way.jpg"
     },
-    "שבתאי": {
+    "1819": {
       "name": "Saturn",
       "file": "Saturn,_Four_Years_On,_by_ISS.tif",
       "part": [
@@ -4162,367 +4162,367 @@
         1
       ]
     },
-    "שבתאי, יעקב": {
+    "1820": {
       "name": "Ya'akov Shabtai",
       "file": "Yaakov_Shabtai_1949.jpg"
     },
-    "שדה, יצחק": {
+    "1822": {
       "name": "Yitzhak Sadeh",
       "file": "Yitzhak_Sadeh_1950.jpg"
     },
-    "שד\"ל": {
+    "1823": {
       "name": "Shadal",
       "file": "Shadal1.jpg"
     },
-    "שדמי, נחום": {
+    "1824": {
       "name": "Nahum Shadmi",
       "file": "Nahum_shadmi.jpeg"
     },
-    "שולמן, קלמן": {
+    "1829": {
       "name": "Kalman Schulman",
       "file": "Kalman_shulman.jpg"
     },
-    "שוקן, זלמן": {
+    "1831": {
       "name": "Salman Schocken",
       "file": "זלמן_שוקן.jpg"
     },
-    "שור, משה": {
+    "1832": {
       "name": "Moses Schorr",
       "file": "Schorr.jpg"
     },
-    "שורר, חיים": {
+    "1833": {
       "name": "Chaim Shorer",
       "file": "Chaim_Shorer._1946_(id.14256685).jpg"
     },
-    "שז\"ר, זלמן": {
+    "1835": {
       "name": "Zalman Shazar",
       "file": "Portrait_of_Zalman_Shazar.jpg"
     },
-    "שטיּין, מנחם, ד\"ר": {
+    "1838": {
       "name": "Dr. Menachem Stein",
       "file": "Mark_Stein.jpg"
     },
-    "שטינּברג, יהודה": {
+    "1840": {
       "name": "Yehuda Steinberg",
       "file": "Steinberg,_Judah.gif"
     },
-    "שטינשנידר, משה": {
+    "1842": {
       "name": "Moritz Steinschneider",
       "file": "Moritz_Steinschneider.II.jpg"
     },
-    "שטנד, אדולף": {
+    "1843": {
       "name": "Adolf Stand",
       "file": "Adolf_Stand.jpeg"
     },
-    "שטראוס, נתן": {
+    "1844": {
       "name": "Nathan Straus",
       "file": "Nathan_Straus,_half-length_portrait,_facing_left_LCCN96503939.jpg"
     },
-    "שטרוק, הרמן": {
+    "1845": {
       "name": "Hermann Struck",
       "file": "Hermann_Struck1916.jpg"
     },
-    "שטריקר, רוברט": {
+    "1846": {
       "name": "Robert Stricker",
       "file": "Robert_Stricker_(1879–1944)_©_Wolko_Smeliansky_OeNB_8078952.jpg"
     },
-    "שטרית, בכור שלום": {
+    "1847": {
       "name": "Bechor-Shalom Sheetrit",
       "file": "Bechor-Shalom_Shitreet.jpg"
     },
-    "שטרן, אברהם": {
+    "1848": {
       "name": "Avraham Stern",
       "file": "Avraham_Stern.jpg"
     },
-    "שטרן, מרדכי חיים": {
+    "1849": {
       "name": "Mordechai Haim Stern",
       "file": "Mordechai-Haim_Stern_1965-11-19.jpg"
     },
-    "שיבת ציון": {
+    "1853": {
       "name": "Return to Zion",
       "file": "104.Cyrus_Restores_the_Vessels_of_the_Temple.jpg"
     },
-    "שיינקין, מנחם": {
+    "1854": {
       "name": "Menachem Shenkin",
       "file": "Menachem_Sheinkin_1924.jpg"
     },
-    "שילה": {
+    "1855": {
       "name": "Shilo",
       "file": "Flickr_-_RonAlmog_-_תל_שילה_(6).jpg"
     },
-    "שילר, שלמה": {
+    "1856": {
       "name": "Shlomo Shiller",
       "file": "Shlomo_Schiller.JPG"
     },
-    "שינדלר, אוסקר": {
+    "1857": {
       "name": "Oskar Schindler",
       "file": "Schindler,_Oskar.jpg"
     },
-    "שיפר, יצחק, ד\"ר": {
+    "1858": {
       "name": "Dr. Ignacy Schiper",
       "file": "Ignacy_Schiper.jpg"
     },
-    "שיק, ארתור": {
+    "1859": {
       "name": "Arthur Szyk",
       "file": "Arthur_Szyk_(1894-1951),_Portrait_with_pipe_(c._1946),_New_Canaan,_CT.jpg"
     },
-    "שי\"ר": {
+    "1860": {
       "name": "Shir",
       "file": "Rabbi_Rapoport-Machek.jpg"
     },
-    "שירה": {
+    "1861": {
       "name": "Shira",
       "file": "LeidenWallPoemYeats_(cropped).jpg"
     },
-    "של\"ג": {
+    "1863": {
       "name": "Sheleg",
       "file": "Shmuel_Leib_Gordon.jpg"
     },
-    "שלוחות": {
+    "1864": {
       "name": "Shluchot",
       "file": "Kibbutz_shluhot.jpg"
     },
-    "שלום עליכם": {
+    "1865": {
       "name": "Sholem Aleichem",
       "file": "SholemAleichem.jpg"
     },
-    "שלומציון המלכה": {
+    "1866": {
       "name": "Queen Salome Alexandra",
       "file": "Salome_Alexandra_medal.svg"
     },
-    "שלונסקי, אברהם": {
+    "1867": {
       "name": "Avraham Shlonsky",
       "file": "Avraham_Shlonsky_1936.jpg"
     },
-    "שלוש, אהרן": {
+    "1868": {
       "name": "Aharon Chelouche",
       "file": "Aharon_Chelouche.jpg"
     },
-    "שְׁלֹמֹה המלך": {
+    "1875": {
       "name": "King Solomon",
       "file": "Simeon_Solomon,_King_Solomon,_1872_or_1874,_NGA_76152_(cropped).jpg"
     },
-    "שַׂלְמון": {
+    "1876": {
       "name": "Shalmon",
       "file": "Michelangelo,_lunetta,_Salmon_-_Boaz_-_Obed_01.jpg"
     },
-    "שמאלי, אליעזר": {
+    "1877": {
       "name": "Eliezer Smoli",
       "file": "אליעזר_שמאלי_פורטרט_שנות_30_של_המאה_ה-20_משופר.jpg"
     },
-    "שמגר": {
+    "1879": {
       "name": "Shamgar",
       "file": "Speculum_Darmstadt_2505_31r_Sangor.jpg"
     },
-    "שמחה": {
+    "1883": {
       "name": "Simcha",
       "file": "Flickr_-_don_macauley_-_Happy_woman.jpg"
     },
-    "שמעון בן סירא": {
+    "1887": {
       "name": "Shimon ben Sira",
       "file": "Fugger_Ehrenbuch_001.jpg"
     },
-    "שמעון התרסי": {
+    "1895": {
       "name": "Simon Thassi",
       "file": "Simon_Thassi_medal.svg"
     },
-    "שמעוני, דוד": {
+    "1896": {
       "name": "David Shimoni",
       "file": "Davidshimoni.JPG"
     },
-    "שמעיה": {
+    "1897": {
       "name": "Shemaiya",
       "file": "120134_gush_halab-kabri_shemaya_and_abtalion_PikiWiki_Israel.jpg"
     },
-    "שמרלינג, חיים שמואל": {
+    "1898": {
       "name": "Haim Shmuel Shmerling",
       "file": "Haim_Shmuel_Shmerling.jpg"
     },
-    "שמשון הגיבור": {
+    "1899": {
       "name": "Shimshon",
       "file": "Lucas_Cranach_d.Ä._-_Simson_bezwingt_den_Löwen.jpg"
     },
-    "שניאור, זלמן": {
+    "1900": {
       "name": "Zalman Shneur",
       "file": "Zalman_Shneor.jpg"
     },
-    "שניצלר, ארתור": {
+    "1901": {
       "name": "Arthur Schnitzler",
       "file": "Arthur_Schnitzler_1912.jpg"
     },
-    "שניצר, שמואל": {
+    "1902": {
       "name": "Shmuel Schnitzer",
       "file": "Shemuʼel_Shnitser_(cropped).jpg"
     },
-    "שנקר, אריה": {
+    "1904": {
       "name": "Arieh Shenkar",
       "file": "הנחת_אבן_הפינה_לבית_הספר_המקצועי_על_שם_שנקר,_שנקר_נואם-ZKlugerPhotos-00132qp-907170685139954.jpg"
     },
-    "שערי תשובה": {
+    "1908": {
       "name": "Sha'arei Teshuva",
       "file": "Shaarei_Teshuvah.png"
     },
-    "שפיה": {
+    "1909": {
       "name": "Shfiya",
       "file": "PikiWiki_Israel_45088_Meir_Shfeya_youth_village.JPG"
     },
-    "שְׁפִּינוֹזָה, ברוך": {
+    "1910": {
       "name": "Baruch Spinoza",
       "file": "Spinoza.jpg"
     },
-    "שפירא, צבי הרמן": {
+    "1912": {
       "name": "Zvi Hermann Schapira",
       "file": "Hermann_Schapira_(HeidICON_28896)_(cropped).jpg"
     },
-    "שפ\"ר": {
+    "1914": {
       "name": "Shefer",
       "file": "Shaul_Rabinovich.jpg"
     },
-    "שפרינצק, יוסף": {
+    "1916": {
       "name": "Yosef Sprinzak",
       "file": "Yosef_Sprinzak.jpg"
     },
-    "ש\"ץ, בוריס": {
+    "1918": {
       "name": "Boris Schatz",
       "file": "Boris_schatz_-_001.jpg"
     },
-    "ש\"ץ, גרשון": {
+    "1919": {
       "name": "Gershon Shatz",
       "file": "Gershon_Shatz.jpg"
     },
-    "שקד": {
+    "1920": {
       "name": "Almond",
       "file": "Almonds.png"
     },
-    "שרון, אריה": {
+    "1921": {
       "name": "Arieh Sharon",
       "file": "Dan_Hadani_collection_(990044406870205171).jpg"
     },
-    "שריד": {
+    "1922": {
       "name": "Sarid",
       "file": "Sarid.jpg"
     },
-    "שרעבי, שלום מזרחי": {
+    "1925": {
       "name": "Shalom Sharabi",
       "file": "Tsiyoun_Maran_HaRaShaSh.jpg"
     },
-    "שרת, משה": {
+    "1926": {
       "name": "Moshe Sharett",
       "file": "Moshe_Sharett_Portrait_cropped.jpg"
     },
-    "ששת הימים": {
+    "1928": {
       "name": "Six-Day War",
       "file": "צנחנים_בכותל_המערבי.jpg"
     },
-    "שתולים": {
+    "1929": {
       "name": "Shetulim",
       "file": "Shtulim.JPG"
     },
-    "תבואות הארץ": {
+    "1931": {
       "name": "Tvuot HaAretz",
       "file": "Tvuaat_Haaretz.gif"
     },
-    "תג'ר, ציונה": {
+    "1933": {
       "name": "Ziona Tagger",
       "file": "Sionah_Tagger.jpg"
     },
-    "תדהר, דוד": {
+    "1934": {
       "name": "David Tidhar",
       "file": "David_Tidhar.jpg"
     },
-    "תובל": {
+    "1935": {
       "name": "Tuval",
       "file": "Relieve_de_la_vendimia.jpg"
     },
-    "תוצרת הארץ": {
+    "1937": {
       "name": "Totzeret HaAretz",
       "file": "מיצג_תוצרת_הארץ_של_דוד_טרטקובר_במרכז_סוזן_דלל_בנווה_צדק_בתל_אביב_55.jpg"
     },
-    "תות": {
+    "1939": {
       "name": "Tut",
       "file": "Wild_mulberry.jpg"
     },
-    "תל ברוך": {
+    "1943": {
       "name": "Tel Baruch",
       "file": "Mikado-TBZ.jpg"
     },
-    "תל חי": {
+    "1945": {
       "name": "Tel Hai",
       "file": "Tel_Hai_-_Courtyard_(3).jpg"
     },
-    "תמיר, שמואל": {
+    "1948": {
       "name": "Shmuel Tamir",
       "file": "Shmuel_Tamir1980.jpg"
     },
-    "תמנע": {
+    "1949": {
       "name": "Timna",
       "file": "Mushroom_in_Timna_Park_in_summer_2011_(1).JPG"
     },
-    "תמריר": {
+    "1950": {
       "name": "Tamrir",
       "file": "Reichardia_intermedia_kz1.jpg"
     },
-    "תעוז": {
+    "1951": {
       "name": "Ta'oz",
       "file": "Taoz1.jpg"
     },
-    "תפוח": {
+    "1952": {
       "name": "Apple",
       "file": "Honeycrisp.jpg"
     },
-    "תרפ\"א": {
+    "1957": {
       "name": "Tarpa",
       "file": "PikiWiki_Israel_14501_Mass_grave_of_the_jewish_victims_of_riots_of_1921.JPG"
     },
-    "תרצה": {
+    "1958": {
       "name": "Tirza",
       "file": "Tirzah_(Tell_el-Far'ah_North)_from_Mount_Kabir.jpg"
     },
-    "אבריאל אהוד": {
+    "1966": {
       "name": "Ehud Avriel",
       "file": "Ehud_Avriel.jpg"
     },
-    "אברמוביץ יהודה מאיר, רב": {
+    "1967": {
       "name": "Rabbi Yehuda Meir Abramowicz",
       "file": "Yehuda_Avramovitz.jpeg"
     },
-    "אולשן יצחק": {
+    "1972": {
       "name": "Yitzhak Olshan",
       "file": "Yitzhak_Olshan22.jpg"
     },
-    "אופיר שייקה": {
+    "1974": {
       "name": "Shaike Ophir",
       "file": "PikiWiki_Israel_56509_people_of_israel.jpg"
     },
-    "אופנבך ז'ק": {
+    "1975": {
       "name": "Jacques Offenbach",
       "file": "Jacques_Offenbach_by_Félix_Nadar_(restored).jpg"
     },
-    "אורי אביבה": {
+    "1976": {
       "name": "Aviva Uri",
       "file": "Avivauriportrait.jpg"
     },
-    "אטאטורק כמאל מוסטפא": {
+    "1977": {
       "name": "Mustafa Kemal Atatürk",
       "file": "Atatürk_Kemal.jpg"
     },
-    "אלוני ניסים": {
+    "1978": {
       "name": "Nisim Aloni",
       "file": "ניסים_וחזקי_בחזרות_החולה_המדומה_92_בקאמרי.jpg"
     },
-    "אלחנני אריה": {
+    "1979": {
       "name": "Arieh Elhanani",
       "file": "Elhanani002.jpg"
     },
-    "אליאב אריה לובה": {
+    "1980": {
       "name": "Arie Lova Eliav",
       "file": "Aryeh_Eliav_(00330422).jpg"
     },
-    "אליאש מרים": {
+    "1981": {
       "name": "Miriam Eliash",
       "file": "Miryam_eliash_02.jpg"
     },
-    "אל-רשיד הארון": {
+    "1984": {
       "name": "Harun Al-Rashid",
       "file": "Hārūn_al-Rashīd.png",
       "part": [
@@ -4532,319 +4532,319 @@
         0.48
       ]
     },
-    "אפשטיין יעקב": {
+    "1985": {
       "name": "Jacob Epstein",
       "file": "Jacob_Epstein_(1934).jpg"
     },
-    "ארדון מרדכי": {
+    "1986": {
       "name": "Mordecai Ardon",
       "file": "Mordecai_Ardon.jpg"
     },
-    "בוסקוביץ אלכסנדר אוריה": {
+    "1987": {
       "name": "Alexander Uriah Boskovich",
       "file": "Alexander_Uriah_Boskovich.jpg"
     },
-    "בור נילס": {
+    "1989": {
       "name": "Niels Bohr",
       "file": "Niels_Bohr.jpg"
     },
-    "בייליס מנדל": {
+    "1991": {
       "name": "Mendel Beilis",
       "file": "Mendel1.jpg"
     },
-    "בלוך ארנסט": {
+    "1993": {
       "name": "Ernest Bloch",
       "file": "Ernest_Bloch_in_1917_at_a_table_(retouched).jpg"
     },
-    "בלונמנפלד יהודה קורט": {
+    "1994": {
       "name": "Kurt Blumenfeld",
       "file": "THE_GERMAN_ZIONIST_LEADER_BLUMENFELD_SPEAKING_DURING_THE_DINNER_FOR_THE_FRIENDS_OF_THE_HEBREW_UNIVERSITY_IN_TEL_AVIV._ארוחת_ערב_לכבוד_ידידי_האוניברסיט.jpg"
     },
-    "בן-דוד חיים": {
+    "1996": {
       "name": "Haim Ben-David",
       "file": "Aluf_Haim_Ben-David.jpg"
     },
-    "בנטוב מרדכי": {
+    "1997": {
       "name": "Mordechai Bentov",
       "file": "Mordechai_Bentov_1966.jpg"
     },
-    "בראנדט וילי": {
+    "2000": {
       "name": "Willy Brandt",
       "file": "Bundesarchiv_B_145_Bild-F057884-0009,_Willy_Brandt.jpg"
     },
-    "ברוך אדם": {
+    "2001": {
       "name": "Adam Baruch",
       "file": "Adam_Baruch_1999_pic_by_moran_shoub.jpg"
     },
-    "בריג אמיל": {
+    "2002": {
       "name": "Emil Brig",
       "file": "Yohai_Ben_Nun,_Arieh_Atzmoni,_Emil_Brig.jpg"
     },
-    "ברלין סר ישעיה": {
+    "2003": {
       "name": "Sir Isaiah Berlin",
       "file": "IsaiahBerlin1983.jpg"
     },
-    "ברתיני גארי": {
+    "2004": {
       "name": "Gary Bertini",
       "file": "GaryBertiniPhoto.jpg"
     },
-    "ג'ובראן חליל ג'ובראן": {
+    "2005": {
       "name": "Khalil Gibran",
       "file": "Kahlil_Gibran_1913.jpg"
     },
-    "גורדון אורי": {
+    "2006": {
       "name": "Uri Gordon",
       "file": "Uri_Gordon.jpg"
     },
-    "גרשווין ג'ורג'": {
+    "2014": {
       "name": "George Gershwin",
       "file": "George_Gershwin_1937.jpg"
     },
-    "דבלין אלפרד": {
+    "2015": {
       "name": "Alfred Döblin",
       "file": "Alfred_Doeblin_1930.jpg"
     },
-    "דה פיליפ אדיס": {
+    "2016": {
       "name": "Edis de Philippe",
       "file": "Edis_De_Philippe,_1958._D492-142_(cropped).jpg"
     },
-    "דמארי שושנה": {
+    "2018": {
       "name": "Shoshana Damari",
       "file": "Shoshana_Damari_-_1973.jpg"
     },
-    "הוד מרדכי": {
+    "2021": {
       "name": "Mordechai Hod",
       "file": "ALUF_MORDECHAI_HOD.jpg"
     },
-    "הלוי ז'אק": {
+    "2023": {
       "name": "Fromental Halévy",
       "file": "Fromental_Halevy_by_Etienne_Carjat-crop.jpg"
     },
-    "הרץ יוסף צבי, רב": {
+    "2025": {
       "name": "Rabbi Joseph Hertz",
       "file": "Joseph_Hertz_(FL12337872).jpg"
     },
-    "וולך יונה": {
+    "2027": {
       "name": "Yona Wallach",
       "file": "Yona_Wallach.jpg"
     },
-    "ויל קורט": {
+    "2029": {
       "name": "Kurt Weill",
       "file": "Bundesarchiv_Bild_146-2005-0119,_Kurt_Weill.jpg"
     },
-    "זאבי רחבעם": {
+    "2032": {
       "name": "Rehavam Ze'evi",
       "file": "Rehavam_Ze'evi_(00360101).jpg"
     },
-    "זהבי דוד": {
+    "2033": {
       "name": "David Zehavi",
       "file": "דוד_זהבי.JPG"
     },
-    "זלצמן פנינה, פרופ'": {
+    "2034": {
       "name": "Prof. Pnina Salzman",
       "file": "Zalzman.jpg"
     },
-    "חביבי אמיל": {
+    "2038": {
       "name": "Emile Habibi",
       "file": "Emile_Habibi.jpg"
     },
-    "חילו נאדיה": {
+    "2039": {
       "name": "Nadia Hilu",
       "file": "Nadia_Hilou.jpg"
     },
-    "חכם שמעון": {
+    "2040": {
       "name": "Shimon Hakham",
       "file": "רבי_שמעון_חכם.jpg"
     },
-    "ח'לדון אבן": {
+    "2041": {
       "name": "Ibn Khaldun",
       "file": "Bust_of_Ibn_Khaldun_(Casbah_of_Bejaia,_Algeria).jpg"
     },
-    "טוב משה אהרון": {
+    "2045": {
       "name": "Moshe Tov",
       "file": "Moshe_Tov.jpg"
     },
-    "טל ישראל": {
+    "2047": {
       "name": "Israel Tal",
       "file": "Aluf_Israel_Tal.jpg"
     },
-    "טרומן הרי ס": {
+    "2049": {
       "name": "Harry S. Truman",
       "file": "TRUMAN_58-766-06_(cropped).jpg"
     },
-    "ידין יוסי": {
+    "2050": {
       "name": "Yossi Yadin",
       "file": "Yossi_Yadin_1957.jpg"
     },
-    "ישורון אבות": {
+    "2055": {
       "name": "Avot Yeshurun",
       "file": "Avot_Yeshurun,_Tel_Aviv_50th.jpg"
     },
-    "לוי תנאי שרה": {
+    "2058": {
       "name": "Sara Levi-Tanai",
       "file": "Sara_Levi-Tanai_(990044343010205171)_(cropped).jpg"
     },
-    "לוין אריה, רב": {
+    "2059": {
       "name": "Rabbi Aryeh Levin",
       "file": "עם_ר_אריה_לוין.jpg"
     },
-    "לוין דב, שופט": {
+    "2060": {
       "name": "Judge Dov Levin",
       "file": "Dov_Levin1988.jpg"
     },
-    "לוין שלום, ד\"ר": {
+    "2061": {
       "name": "Dr. Shalom Levin",
       "file": "Shalom_Levin,_1969._D711-014.jpg"
     },
-    "לוינסון אברהם": {
+    "2062": {
       "name": "Avraham Levinson",
       "file": "אברהם_לוינסון.jpg"
     },
-    "ליבוביץ ישעיהו, פרופ'": {
+    "2063": {
       "name": "Prof. Yeshayahu Leibowitz",
       "file": "Yeshaia_Leibowitz._Photograph_by_Grubner._Wellcome_V0026693.jpg"
     },
-    "ליפקין שחק אמנון": {
+    "2066": {
       "name": "Amnon Lipkin-Shahak",
       "file": "Amnon_Lipkin-Shahak,_Chief_of_General_Staff.jpg"
     },
-    "מחפוז נגיב": {
+    "2070": {
       "name": "Naguib Mahfouz",
       "file": "Naguib_Mahfouz_HR.jpg"
     },
-    "מילר כהן אניטה": {
+    "2072": {
       "name": "Anitta Müller-Cohen",
       "file": "Anitta_Müller-Cohen.jpg"
     },
-    "מנדלשטם אוסיפ": {
+    "2074": {
       "name": "Osip Mandelstam",
       "file": "Osip_Mandelstam_in_1935.png"
     },
-    "מרד גטו ורשה": {
+    "2076": {
       "name": "Warsaw Ghetto Uprising",
       "file": "Stroop_Report_-_Warsaw_Ghetto_Uprising_-_26556.jpg"
     },
-    "מרקיש פרץ": {
+    "2079": {
       "name": "Peretz Markish",
       "file": "Сергей_Струнников_-_П._Д._Маркиш.jpg"
     },
-    "משל ירוחם": {
+    "2080": {
       "name": "Yeruham Meshel",
       "file": "General_secretary_of_the_Histadrut,_Yerucham_Meshel,_visited_some_factories_today_in_Azur,_a_suburb_of_Tel_Aviv_(FL45809750).jpg"
     },
-    "נאמן יובל, פרופ'": {
+    "2082": {
       "name": "Prof. Yuval Ne'eman",
       "file": "Yuval_Ne'eman_(00340472).jpg"
     },
-    "ניסים יצחק, רב": {
+    "2083": {
       "name": "Rabbi Yitzhak Nissim",
       "file": "Yitzhak_Nissim1958.jpg"
     },
-    "סגל ירושלים": {
+    "2086": {
       "name": "Yerushalayim Segal",
       "file": "ירושלים_סגל.jpg"
     },
-    "סחרוב אנדרי": {
+    "2088": {
       "name": "Andrei Sakharov",
       "file": "RIAN_archive_25981_Academician_Sakharov.jpg"
     },
-    "סטוצ'בסקי יהויכין": {
+    "2089": {
       "name": "Joachim Stutschewsky",
       "file": "Joachim_Stutschewsky_and_Alexander_Schaichet.jpg"
     },
-    "סתר מרדכי": {
+    "2091": {
       "name": "Mordechai Seter",
       "file": "M_Seter.jpg"
     },
-    "עומר דבורה": {
+    "2094": {
       "name": "Dvora Omer",
       "file": "Dvora_Omer6.JPG"
     },
-    "עזר אלכסנדר": {
+    "2095": {
       "name": "Alexander Ezer",
       "file": "Adam006.jpg"
     },
-    "עמיאל סעדיה": {
+    "2096": {
       "name": "Saadia Amiel",
       "file": "Saadia_Amiel_(997009326862005171).jpg"
     },
-    "עמיחי יהודה": {
+    "2097": {
       "name": "Yehuda Amichai",
       "file": "עמיחי_קורא_בתמול.jpg"
     },
-    "עמיר-פינקרפלד אנדה": {
+    "2099": {
       "name": "Anda Amir-Pinkerfeld",
       "file": "Anda_Pinkerfeld.jpeg"
     },
-    "פופר לינקאוס יוסף": {
+    "2102": {
       "name": "Josef Popper-Lynkeus",
       "file": "Josef_Popper-Lynkeus_1917.jpg"
     },
-    "פרנק אנה": {
+    "2106": {
       "name": "Anne Frank",
       "file": "Anne_Frank_(cropped).jpg"
     },
-    "פשב דימיטר": {
+    "2108": {
       "name": "Dimitar Peshev",
       "file": "Dimitar_Peshev_2.jpg"
     },
-    "קדמן גורית": {
+    "2111": {
       "name": "Gurit Kadman",
       "file": "גורית_קדמן_עם_בנה_גדעון.jpg"
     },
-    "קיכלר-זילברמן לנה": {
+    "2112": {
       "name": "Lena Küchler-Silberman",
       "file": "לנה_קיכלר-זילברמן_1947.jpg"
     },
-    "קישון אפרים": {
+    "2113": {
       "name": "Ephraim Kishon",
       "file": "PikiWiki_Israel_50218_ephraim_kishon_.jpg"
     },
-    "קליין רלף": {
+    "2114": {
       "name": "Ralph Klein",
       "file": "Ralf104.JPG"
     },
-    "קלצ'קין רפאל": {
+    "2115": {
       "name": "Raphael Klatchkin",
       "file": "Habima_Bust.jpg"
     },
-    "קניוק יורם": {
+    "2116": {
       "name": "Yoram Kaniuk",
       "file": "Yoram_Kaniuk.JPG"
     },
-    "קראוס גרטרוד": {
+    "2119": {
       "name": "Gertrud Kraus",
       "file": "Imboden_Das_Biest_Gertrud_Kraus_1929.jpg"
     },
-    "רביקוביץ דליה": {
+    "2120": {
       "name": "Dahlia Ravikovitch",
       "file": "Dahlia_Ravikovitch_D329-013_(cropped).jpg"
     },
-    "רוזין יהושע": {
+    "2121": {
       "name": "Yehoshua Rozin",
       "file": "יהושע_רוזין.tiff"
     },
-    "רוזנפלד שלום": {
+    "2122": {
       "name": "Shalom Rosenfeld",
       "file": "Szulim_Rozenfeld_(cropped).jpg"
     },
-    "שאקי אבנר, פרופ'": {
+    "2126": {
       "name": "Prof. Avner Shaki",
       "file": "Avner_Shaki_(00320389).jpg"
     },
-    "שירן ויקי": {
+    "2128": {
       "name": "Vicki Shiran",
       "file": "Vicki_Shiran.jpg"
     },
-    "שמי יחיאל": {
+    "2129": {
       "name": "Yechiel Shemi",
       "file": "Yehiel_Shemi.jpg"
     },
-    "שנברג ארנולד": {
+    "2130": {
       "name": "Arnold Schoenberg",
       "file": "Arnold_schönberg_man_ray.jpg"
     },
-    "תמיר יוסף": {
+    "2134": {
       "name": "Yosef Tamir",
       "file": "PikiWiki_Israel_10_8890191dc2b5bb4f2597fac6e05622d2.JPG"
     }

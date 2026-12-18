@@ -1,10 +1,14 @@
 """Tests for matching the street guide's entries to the street shapes by Hebrew name."""
 
+from itertools import count
+
 from derech_agav_pipeline.street_index.guide_entries import match_streets
+
+_ids = count(1)
 
 
 def entry(name: str, text: str = "Text.", see: str | None = None, **fields: object) -> dict:
-    return {"name": name, "other_names": [], "see": see, "text": text, **fields}
+    return {"id": next(_ids), "name": name, "other_names": [], "see": see, "text": text, **fields}
 
 
 ROTHSCHILD = entry("רוטשילד, בנימין אדמונד דה, הברון")
@@ -16,9 +20,18 @@ YIGAL_MOSSINSOHN = entry("מוסינזון, יגאל")
 
 
 def matched(streets: list[str], entries: list[dict]) -> dict:
-    """What each street matched: its entry's name and how, by street."""
+    """What each street matched: its story's heading and how, by street."""
+    headings = {entry["id"]: entry["name"] for entry in entries}
     rows = match_streets(streets, entries)
-    return {row["street"]: (row["entry"], row["match"]) for row in rows}
+    return {row["street"]: (headings.get(row["story"]), row["match"]) for row in rows}
+
+
+def test_gives_the_id_of_the_entry_a_street_matches() -> None:
+    reines = entry("ריינס, יצחק יעקב")
+
+    [row] = match_streets(["יצחק יעקב ריינס"], [reines])
+
+    assert row == {"street": "יצחק יעקב ריינס", "story": reines["id"], "match": "same name"}
 
 
 def test_matches_the_same_name_with_different_spelling_marks_and_punctuation() -> None:

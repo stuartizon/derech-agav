@@ -41,7 +41,7 @@ def image_name(image: dict) -> str:
 def build_images(
     images: dict[str, dict], built_before: set[str], commons: Commons, out: Path
 ) -> tuple[dict, list[str]]:
-    """Each story's image, by the story's Hebrew name: its `key` and its `credit`.
+    """Each story's image, by the story's ID: its `key` and its `credit`.
 
     `built_before` names the images already on R2. Writes each other image into `out` as
     <key>.webp, for uploading to R2 under app/images/, and also returns their names. Raises

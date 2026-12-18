@@ -7,7 +7,7 @@ from pathlib import Path
 from derech_agav_pipeline.stories.manifest import map_entry, missing_recordings, write_manifest
 
 STORIES = {
-    "format": 2,
+    "format": 3,
     "stories": [
         {
             "id": "ביאליק, חיים נחמן",
@@ -35,7 +35,7 @@ def test_points_to_the_stories_file_by_its_hash(tmp_path: Path) -> None:
 
     write_manifest(stories, out)
 
-    assert json.loads(out.read_text()) == {"format": 2, "stories": {"sha256": sha256}}
+    assert json.loads(out.read_text()) == {"format": 3, "stories": {"sha256": sha256}}
 
 
 def test_lists_the_recordings_r2_does_not_have(tmp_path: Path) -> None:
@@ -66,7 +66,7 @@ def test_points_to_the_map_by_the_hashes_of_its_tiles_street_shapes_and_style(
 
 
 CURRENT = {
-    "format": 2,
+    "format": 3,
     "stories": {"sha256": "old"},
     "map": {
         "tiles": {"sha256": "t0"},
@@ -97,4 +97,4 @@ def test_has_no_map_until_one_has_been_built(tmp_path: Path) -> None:
     style.write_text('{"version": 8}')
 
     assert map_entry(style, tiles=None, street_shapes=None, current=None) is None
-    assert map_entry(style, tiles=None, street_shapes=None, current={"format": 2}) is None
+    assert map_entry(style, tiles=None, street_shapes=None, current={"format": 3}) is None

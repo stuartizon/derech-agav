@@ -4,17 +4,18 @@ from pathlib import Path
 from derech_agav_pipeline.street_index.build import gone_streets, report
 from derech_agav_pipeline.street_index.rows import write_rows
 
-HERZL = {"name_osm": "הרצל", "id": 461, "guide_entry": "הרצל, בנימין זאב", "name_en": "Herzl"}
+HERZL = {"id": 461, "name_osm": "הרצל", "story": 532, "name_en": "Herzl"}
 # A new street's row, with how it was matched, for the report.
 NEW = {
     "name_osm": "ההשכלה",
     "id": 100001,
-    "guide_entry": None,
+    "story": None,
     "name_en": "HaHaskala Street",
     "draft": True,
     "register_name": None,
+    "story_name": None,
     "id_matched_by": "own",
-    "guide_entry_matched_by": "none",
+    "story_matched_by": "none",
 }
 
 
@@ -39,7 +40,7 @@ def test_doesnt_list_a_street_whose_id_a_street_in_the_extract_has(
     fixture_extract: Path, tmp_path: Path
 ) -> None:
     # Respelled in OpenStreetMap, and the new spelling's row already found the same ID.
-    old = {"name_osm": "דיזנגופ", "id": 404, "guide_entry": None, "name_en": "Dizengoff"}
+    old = {"id": 404, "name_osm": "דיזנגופ", "story": None, "name_en": "Dizengoff"}
     new = {**old, "name_osm": "דיזנגוף"}
     index = tmp_path / "street-index.json"
     write_rows(index, [old, new])
@@ -66,6 +67,12 @@ def test_reports_each_new_street_and_each_gone_one_with_what_to_do() -> None:
     assert "461" in text
     assert "`draft`" in text
     assert "English names" in text
+
+
+def test_reports_a_new_street_s_story_by_its_id_and_heading() -> None:
+    text = report([{**NEW, "story": 532, "story_name": "הרצל, בנימין זאב"}], [])
+
+    assert "532 (הרצל, בנימין זאב)" in text
 
 
 def test_reports_nothing_to_do_when_no_streets_are_new_or_gone() -> None:

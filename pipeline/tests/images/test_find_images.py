@@ -71,9 +71,9 @@ def commons_file(name: str, licence: str, author: str = "Avraham Soskin") -> dic
     }
 
 
-BIALIK = {"he_name": "ביאליק, חיים נחמן", "name": "Hayim Nahman Bialik", "text": "Poet."}
-AV = {"he_name": "אב", "name": "Av", "text": "The fifth month."}
-ALFASI = {"he_name": "אלפסי, יצחק, הרב", "name": "Rabbi Isaac Alfasi", "text": "A sage."}
+BIALIK = {"id": 240, "he_name": "ביאליק, חיים נחמן", "name": "Hayim Nahman Bialik", "text": "Poet."}
+AV = {"id": 1, "he_name": "אב", "name": "Av", "text": "The fifth month."}
+ALFASI = {"id": 90, "he_name": "אלפסי, יצחק, הרב", "name": "Rabbi Isaac Alfasi", "text": "A sage."}
 
 
 def fake_wikimedia() -> FakeWikimedia:
@@ -132,7 +132,7 @@ def test_searches_without_titles() -> None:
 def test_searches_only_names_left_after_taking_out_titles() -> None:
     WIKIMEDIA.searched.clear()
 
-    candidates({"he_name": "הרב", "name": "The Rabbi", "text": "A rabbi."}, WIKIMEDIA)
+    candidates({"id": 5, "he_name": "הרב", "name": "The Rabbi", "text": "A rabbi."}, WIKIMEDIA)
 
     assert ("", "he") not in WIKIMEDIA.searched
 
@@ -162,14 +162,12 @@ def run(tmp_path: Path, guide: list[dict], picks: dict[str, str | None], **kwarg
 def test_adds_the_picked_entrys_picture_with_the_storys_name(tmp_path: Path) -> None:
     found = run(tmp_path, [BIALIK], {"Hayim Nahman Bialik": "Q359705"})
 
-    assert found["images"] == {
-        "ביאליק, חיים נחמן": {"name": "Hayim Nahman Bialik", "file": "Bialik.jpg"}
-    }
+    assert found["images"] == {"240": {"name": "Hayim Nahman Bialik", "file": "Bialik.jpg"}}
     assert found["added"] == found["images"]
 
 
 def test_writes_a_commons_file_name_with_underscores_for_spaces(tmp_path: Path) -> None:
-    rachel = {"he_name": "רחל", "name": "Rachel", "text": "Poet."}
+    rachel = {"id": 1650, "he_name": "רחל", "name": "Rachel", "text": "Poet."}
     wikimedia = fake_wikimedia()
     wikimedia.found["Rachel"] = ["Q4"]
     wikimedia.entities_by_id["Q4"] = entity("Rachel", "poet", ("Q5",), image="Rachel Bluwstein.jpg")
@@ -177,7 +175,7 @@ def test_writes_a_commons_file_name_with_underscores_for_spaces(tmp_path: Path) 
 
     found = run(tmp_path, [rachel], {"Rachel": "Q4"}, wikimedia=wikimedia)
 
-    assert found["images"]["רחל"]["file"] == "Rachel_Bluwstein.jpg"
+    assert found["images"]["1650"]["file"] == "Rachel_Bluwstein.jpg"
 
 
 def test_leaves_out_stories_with_no_entry_or_no_usable_picture(tmp_path: Path) -> None:
@@ -189,38 +187,38 @@ def test_leaves_out_stories_with_no_entry_or_no_usable_picture(tmp_path: Path) -
 
 def test_asks_only_about_stories_not_in_the_file_and_keeps_its_entries(tmp_path: Path) -> None:
     (tmp_path / "images.json").write_text(
-        json.dumps({"images": {"ביאליק, חיים נחמן": {"name": "Bialik", "file": "Bialik_1920.jpg"}}})
+        json.dumps({"images": {"240": {"name": "Bialik", "file": "Bialik_1920.jpg"}}})
     )
 
     found = run(tmp_path, [BIALIK, AV], {"Av": None})
 
-    assert found["asked"] == ["אב"]
-    assert found["images"] == {"ביאליק, חיים נחמן": {"name": "Bialik", "file": "Bialik_1920.jpg"}}
+    assert found["asked"] == ["1"]
+    assert found["images"] == {"240": {"name": "Bialik", "file": "Bialik_1920.jpg"}}
 
 
 def test_asks_again_about_a_story_with_no_image_on_the_next_run(tmp_path: Path) -> None:
     run(tmp_path, [AV], {"Av": None})
 
-    assert run(tmp_path, [AV], {"Av": None})["asked"] == ["אב"]
+    assert run(tmp_path, [AV], {"Av": None})["asked"] == ["1"]
 
 
 def test_asks_only_about_the_named_stories(tmp_path: Path) -> None:
     found = run(tmp_path, [BIALIK, AV], {"Av": None}, names=["Av"])
 
-    assert found["asked"] == ["אב"]
+    assert found["asked"] == ["1"]
 
 
 def test_leaves_a_story_wikidata_fails_on_for_the_next_run(tmp_path: Path) -> None:
-    broken = {"he_name": "שבור", "name": "Broken", "text": "A story."}
+    broken = {"id": 1777, "he_name": "שבור", "name": "Broken", "text": "A story."}
 
     found = run(tmp_path, [broken, BIALIK], {"Hayim Nahman Bialik": "Q359705"})
 
-    assert set(found["images"]) == {"ביאליק, חיים נחמן"}
+    assert set(found["images"]) == {"240"}
 
 
 def test_writes_the_images_in_the_guides_order(tmp_path: Path) -> None:
     (tmp_path / "images.json").write_text(
-        json.dumps({"images": {"ביאליק, חיים נחמן": {"name": "Bialik", "file": "Bialik.jpg"}}})
+        json.dumps({"images": {"240": {"name": "Bialik", "file": "Bialik.jpg"}}})
     )
     wikimedia = fake_wikimedia()
     wikimedia.found["Av"] = ["Q5"]
@@ -228,4 +226,4 @@ def test_writes_the_images_in_the_guides_order(tmp_path: Path) -> None:
 
     found = run(tmp_path, [AV, BIALIK], {"Av": "Q5"}, wikimedia=wikimedia)
 
-    assert list(found["images"]) == ["אב", "ביאליק, חיים נחמן"]
+    assert list(found["images"]) == ["1", "240"]

@@ -113,7 +113,8 @@ def find_images(
 ) -> dict[str, dict]:
     """Add an image for each story, or each named story, not yet in the images file.
 
-    Entries already in the file are kept as they are. Returns the entries added.
+    Images are listed by the story's ID, with its English name to read by. Entries already in
+    the file are kept as they are. Returns the entries added.
     """
     stories = json.loads(guide_path.read_text())["entries"]
     if names is not None:
@@ -127,18 +128,18 @@ def find_images(
 
     def wanted(story: dict) -> bool:
         named = names is None or story["name"] in names or story["he_name"] in names
-        return named and story["he_name"] not in images
+        return named and str(story["id"]) not in images
 
     found: dict[str, list[dict]] = {}
     for story in (s for s in stories if wanted(s)):
         try:
-            found[story["he_name"]] = candidates(story, wikimedia)
+            found[str(story["id"])] = candidates(story, wikimedia)
         except WikimediaError as error:
             print(f"Couldn't look up {story['he_name']}: {error}", file=sys.stderr)
     requests = {
-        s["he_name"]: {"story": s, "candidates": found[s["he_name"]]}
+        str(s["id"]): {"story": s, "candidates": found[str(s["id"])]}
         for s in stories
-        if found.get(s["he_name"])
+        if found.get(str(s["id"]))
     }
     picks = pick_all(requests)
     pictured = {
@@ -150,15 +151,15 @@ def find_images(
     files = wikimedia.files(sorted(set(pictured.values()))) if pictured else {}
     added = {}
     for story in stories:
-        file = pictured.get(story["he_name"])
+        file = pictured.get(str(story["id"]))
         if file and file in files and usable(files[file]["licence"]):
-            added[story["he_name"]] = {"name": story["name"], "file": file.replace(" ", "_")}
+            added[str(story["id"])] = {"name": story["name"], "file": file.replace(" ", "_")}
     write_images(images_path, images | added, stories)
     return added
 
 
 def write_images(path: Path, images: dict[str, dict], stories: list[dict]) -> None:
-    """Write the images of the stories still in the guide, in the guide's order."""
-    ordered = {s["he_name"]: images[s["he_name"]] for s in stories if s["he_name"] in images}
+    """Write the images of the stories still in the guide, by story ID, in the guide's order."""
+    ordered = {str(s["id"]): images[str(s["id"])] for s in stories if str(s["id"]) in images}
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps({"images": ordered}, ensure_ascii=False, indent=2) + "\n")

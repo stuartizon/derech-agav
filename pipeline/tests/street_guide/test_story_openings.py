@@ -9,13 +9,27 @@ import pytest
 from derech_agav_pipeline.street_guide import opening
 from derech_agav_pipeline.street_guide.opening import SHAPES, ClaudeOpener, open_stories, shape_for
 
+# Each story's ID, by its heading.
+_IDS: dict[str, int] = {}
+
+
+def story_id(heading: str) -> int:
+    return _IDS.setdefault(heading, len(_IDS) + 1)
+
 
 def english(he_name: str, name: str, text: str) -> dict:
-    return {"letter": he_name[0], "he_name": he_name, "input_hash": "h", "name": name, "text": text}
+    return {
+        "id": story_id(he_name),
+        "he_name": he_name,
+        "input_hash": "h",
+        "name": name,
+        "text": text,
+    }
 
 
-def row(street: str, name_en: str | None, guide_entry: str | None) -> dict:
-    return {"name_osm": street, "name_en": name_en, "guide_entry": guide_entry}
+def row(street: str, name_en: str | None, story: str | None) -> dict:
+    """A street's row, with its story given by its heading."""
+    return {"name_osm": street, "name_en": name_en, "story": story_id(story) if story else None}
 
 
 BIALIK = english(

@@ -14,9 +14,21 @@ from derech_agav_pipeline.street_guide.respell import (
     street_spellings,
 )
 
+# Each story's ID, by its heading.
+_IDS: dict[str, int] = {}
+
+
+def story_id(heading: str) -> int:
+    return _IDS.setdefault(heading, len(_IDS) + 1)
+
+
+def headings() -> dict[int, str]:
+    return {id: heading for heading, id in _IDS.items()}
+
 
 def hebrew(name: str, text: str, see: str | None = None) -> dict:
     return {
+        "id": story_id(name),
         "name": name,
         "other_names": [],
         "street_type": None,
@@ -30,11 +42,23 @@ def hebrew(name: str, text: str, see: str | None = None) -> dict:
 
 
 def english(he_name: str, name: str, text: str) -> dict:
-    return {"letter": he_name[0], "he_name": he_name, "input_hash": "h", "name": name, "text": text}
+    return {
+        "id": story_id(he_name),
+        "he_name": he_name,
+        "input_hash": "h",
+        "name": name,
+        "text": text,
+    }
 
 
-def row(id: int, street: str, name_en: str | None, guide_entry: str | None = None) -> dict:
-    return {"name_osm": street, "id": id, "guide_entry": guide_entry, "name_en": name_en}
+def row(id: int, street: str, name_en: str | None, story: str | None = None) -> dict:
+    """A street's row, with its story given by its heading."""
+    return {
+        "id": id,
+        "name_osm": street,
+        "story": story_id(story) if story else None,
+        "name_en": name_en,
+    }
 
 
 AVIASAF = hebrew("אביאסף", "מבני קורח, ראו גם דיזנגוף.")
@@ -54,33 +78,33 @@ REGISTER = {1: "אביאסף", 404: "דיזנגוף", 405: "כיכר דיזנג�
 
 class TestStreetSpellings:
     def test_lists_the_streets_named_after_the_entry(self) -> None:
-        spellings = street_spellings(DIZENGOFF, ROWS, REGISTER)
+        spellings = street_spellings(DIZENGOFF, ROWS, REGISTER, headings())
         assert spellings["streets"] == ["Dizengoff", "Dizengoff Square"]
 
     def test_lists_other_streets_the_hebrew_text_mentions(self) -> None:
-        spellings = street_spellings(AVIASAF, ROWS, REGISTER)
+        spellings = street_spellings(AVIASAF, ROWS, REGISTER, headings())
         assert spellings["streets"] == ["Aviasaf"]
         assert {"hebrew": "דיזנגוף", "english": "Dizengoff"} in spellings["mentioned"]
 
     def test_finds_a_mention_with_a_hebrew_prefix_letter(self) -> None:
         entry = hebrew("אביאסף", "גר ברחוב, ובדיזנגוף.")
         assert {"hebrew": "דיזנגוף", "english": "Dizengoff"} in street_spellings(
-            entry, ROWS, REGISTER
+            entry, ROWS, REGISTER, headings()
         )["mentioned"]
 
     def test_doesnt_find_a_name_inside_another_word(self) -> None:
         entry = hebrew("אביאסף", "דיזנגופים רבים.")
-        assert street_spellings(entry, ROWS, REGISTER)["mentioned"] == []
+        assert street_spellings(entry, ROWS, REGISTER, headings())["mentioned"] == []
 
     def test_finds_a_mention_by_the_streets_name_in_the_register(self) -> None:
         entry = hebrew("אביאסף", "גר בשדרות ירושלים.")
         assert {"hebrew": "שדרות ירושלים", "english": "Yerushalayim Boulevard"} in street_spellings(
-            entry, ROWS, REGISTER
+            entry, ROWS, REGISTER, headings()
         )["mentioned"]
 
     def test_leaves_out_streets_with_no_english_name(self) -> None:
         entry = hebrew("אביאסף", "ליד 1063.")
-        assert street_spellings(entry, ROWS, REGISTER)["mentioned"] == []
+        assert street_spellings(entry, ROWS, REGISTER, headings())["mentioned"] == []
 
 
 class TestApplyChanges:
@@ -159,7 +183,8 @@ class TestRespellGuide:
         respell_guide(*paths, respell)
         [(name, spellings)] = respell.asked
         assert name == "אביאסף"
-        assert spellings == street_spellings(AVIASAF, ROWS, REGISTER)
+        # Only Aviasaf is in this guide, so no other story's heading gives a surname to look for.
+        assert spellings == street_spellings(AVIASAF, ROWS, REGISTER, {AVIASAF["id"]: "אביאסף"})
 
     def test_skips_entries_already_respelled_with_the_same_spellings(self, tmp_path: Path) -> None:
         paths = write_files(tmp_path, [AVIASAF, DIZENGOFF], [AVIASAF_EN, DIZENGOFF_EN], ROWS)
@@ -221,7 +246,7 @@ class TestClaudeRespeller:
     def test_sends_both_languages_and_the_spellings_and_reads_the_changes(self) -> None:
         messages = FakeMessages('{"changes": [{"from": "Abiasaph", "to": "Aviasaf"}]}')
         respell = ClaudeRespeller(SimpleNamespace(messages=messages))
-        spellings = street_spellings(AVIASAF, ROWS, REGISTER)
+        spellings = street_spellings(AVIASAF, ROWS, REGISTER, headings())
 
         assert respell(AVIASAF, AVIASAF_EN, spellings) == [{"from": "Abiasaph", "to": "Aviasaf"}]
         [request] = messages.requests
@@ -233,7 +258,7 @@ class TestClaudeRespeller:
     def test_fails_when_claude_doesn_t_finish(self) -> None:
         respell = ClaudeRespeller(SimpleNamespace(messages=FakeMessages("{", "max_tokens")))
         with pytest.raises(RuntimeError, match="max_tokens"):
-            respell(AVIASAF, AVIASAF_EN, street_spellings(AVIASAF, ROWS, REGISTER))
+            respell(AVIASAF, AVIASAF_EN, street_spellings(AVIASAF, ROWS, REGISTER, headings()))
 
 
 def test_titles_follow_their_street_when_spelled_another_way(tmp_path: Path) -> None:

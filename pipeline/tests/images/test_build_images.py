@@ -48,7 +48,7 @@ COMMONS = {
 }
 BIALIK = {"name": "Hayim Nahman Bialik", "file": "Bialik.jpg"}
 COIN = {"name": "Alexander Jannaeus", "file": "Coin.jpg", "part": [0.5, 0, 0.5, 1]}
-IMAGES = {"ביאליק, חיים נחמן": BIALIK, "אלכסנדר ינאי": COIN}
+IMAGES = {"240": BIALIK, "70": COIN}
 
 
 def test_names_an_image_by_what_it_is_made_from() -> None:
@@ -69,7 +69,7 @@ def test_names_an_image_again_when_the_crop_changes(monkeypatch: pytest.MonkeyPa
 def test_crops_each_image_named_by_what_it_is_made_from_and_credits_it(tmp_path: Path) -> None:
     built, _ = build_images(IMAGES, set(), FakeCommons(COMMONS), tmp_path)
 
-    bialik = built["ביאליק, חיים נחמן"]
+    bialik = built["240"]
     # The app downloads it from app/images/<key>.webp.
     assert bialik["key"] == image_name(BIALIK)
     webp = (tmp_path / f"{image_name(BIALIK)}.webp").read_bytes()
@@ -96,8 +96,8 @@ def test_crops_only_the_images_not_built_before_but_credits_every_one(tmp_path: 
 
     assert commons.downloaded == ["https://upload.wikimedia.org/Coin.jpg"]
     assert not (tmp_path / f"{image_name(BIALIK)}.webp").exists()
-    assert built["ביאליק, חיים נחמן"]["key"] == image_name(BIALIK)
-    assert built["ביאליק, חיים נחמן"]["credit"]["author"] == "Avraham Soskin"
+    assert built["240"]["key"] == image_name(BIALIK)
+    assert built["240"]["credit"]["author"] == "Avraham Soskin"
     assert new == [image_name(COIN)]
     assert commons.asked == [["Bialik.jpg", "Coin.jpg"]]
 
@@ -147,8 +147,8 @@ def test_fails_when_a_files_licence_cannot_be_met(tmp_path: Path) -> None:
 def test_review_page_shows_each_image_with_its_credit(tmp_path: Path) -> None:
     built, _ = build_images(IMAGES, set(), FakeCommons(COMMONS), tmp_path)
     stories = [
-        {"he_name": "ביאליק, חיים נחמן", "name": "Hayim Nahman Bialik"},
-        {"he_name": "אב", "name": "Av"},
+        {"id": 240, "he_name": "ביאליק, חיים נחמן", "name": "Hayim Nahman Bialik"},
+        {"id": 1, "he_name": "אב", "name": "Av"},
     ]
 
     page = review_page(stories, built)

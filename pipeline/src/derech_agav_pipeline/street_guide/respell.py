@@ -114,20 +114,22 @@ class ClaudeRespeller:
         return [{"from": c["from"], "to": c["to"]} for c in json.loads(text)["changes"]]
 
 
-def street_spellings(entry: dict, rows: Iterable[dict], register: Mapping[int, str]) -> dict:
+def street_spellings(
+    entry: dict, rows: Iterable[dict], register: Mapping[int, str], headings: Mapping[int, str]
+) -> dict:
     """The English street names an entry's English should follow.
 
     `streets` are the streets named after the entry. `mentioned` are the other streets
-    whose Hebrew name, official name in the `register` (by code), or namesake's surname
-    appears in the entry's Hebrew text.
+    whose Hebrew name, official name in the `register` (by code), or namesake's surname, from
+    the heading of its story in `headings` (by ID), appears in the entry's Hebrew text.
     """
     named = [r for r in rows if r["name_en"]]
-    streets = sorted({r["name_en"] for r in named if r["guide_entry"] == entry["name"]})
+    streets = sorted({r["name_en"] for r in named if r["story"] == entry["id"]})
     mentioned = {
         (form, r["name_en"])
         for r in named
-        if r["guide_entry"] != entry["name"]
-        for form in _hebrew_forms(r, register.get(r["id"]))
+        if r["story"] != entry["id"]
+        for form in _hebrew_forms(r, register.get(r["id"]), headings.get(r["story"]))
         if _mentions(entry["text"], form)
     }
     return {
@@ -177,17 +179,18 @@ def respell_guide(
     Asks about up to `workers` entries at once, and prints each change as it's made.
     Returns each change made, with the Hebrew name of its entry.
     """
-    hebrew = {e["name"]: e for e in json.loads(guide_path.read_text())["entries"]}
+    hebrew = {e["id"]: e for e in json.loads(guide_path.read_text())["entries"]}
+    headings = {id: e["name"] for id, e in hebrew.items()}
     rows = json.loads(index_path.read_text())["streets"]
     register = official_names(register_path)
     english = json.loads(en_path.read_text())
 
     todo = []
     for i, entry in enumerate(english["entries"]):
-        he = hebrew.get(entry["he_name"])
+        he = hebrew.get(entry["id"])
         if he is None or (names is not None and he["name"] not in names):
             continue
-        spellings = street_spellings(he, rows, register)
+        spellings = street_spellings(he, rows, register, headings)
         key = spellings_hash(spellings)
         if entry.get("spellings_hash") != key:
             todo.append((i, he, spellings, key))
@@ -231,14 +234,14 @@ def follow_street_titles(index_path: Path, en_path: Path) -> list[tuple[str, dic
     """
     rows = json.loads(index_path.read_text())["streets"]
     english = json.loads(en_path.read_text())
-    streets: dict[str, set[str]] = {}
+    streets: dict[int, set[str]] = {}
     for r in rows:
-        if r["guide_entry"] and r["name_en"]:
-            streets.setdefault(r["guide_entry"], set()).add(r["name_en"])
+        if r["story"] and r["name_en"]:
+            streets.setdefault(r["story"], set()).add(r["name_en"])
 
     made = []
     for i, entry in enumerate(english["entries"]):
-        names = streets.get(entry["he_name"], set())
+        names = streets.get(entry["id"], set())
         if len(names) != 1:
             continue
         (street,) = names
@@ -302,11 +305,11 @@ def _any(spellings: dict) -> bool:
     return bool(spellings["streets"] or spellings["mentioned"])
 
 
-def _hebrew_forms(row: dict, register_name: str | None) -> set[str]:
+def _hebrew_forms(row: dict, register_name: str | None, heading: str | None) -> set[str]:
     """Ways the Hebrew text might name a street: its names, and its namesake's surname."""
     forms = {row["name_osm"], register_name}
-    if row["guide_entry"]:
-        forms.add(row["guide_entry"].split(",")[0].strip())
+    if heading:
+        forms.add(heading.split(",")[0].strip())
     # Very short forms are too often ordinary words.
     return {f for f in forms if f and len(f.replace(" ", "")) >= 4}
 

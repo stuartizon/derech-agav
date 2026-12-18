@@ -28,11 +28,10 @@ def street_index_main() -> None:
 
     for row in new:
         id_note = row["register_name"] or "an ID of our own"
-        entry_note = row["guide_entry"] or "no story"
+        story_note = f"story {row['story']}, {row['story_name']}" if row["story"] else "no story"
         print(
             f"New: {row['name_osm']}: {row['id']}, {id_note} ({row['id_matched_by']}); "
-            f"{entry_note} ({row['guide_entry_matched_by']})"
-            + (", to check" if row.get("draft") else "")
+            f"{story_note} ({row['story_matched_by']})" + (", to check" if row.get("draft") else "")
         )
     for row in gone:
         print(f"Gone: {row['name_osm']}: {row['id']}")

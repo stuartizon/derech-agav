@@ -22,6 +22,13 @@ def test_has_the_streets_named_since_2005(entries: list[dict]) -> None:
     assert entries[-150:] == since_2005[-150:]
 
 
+def test_every_entry_has_its_own_id(entries: list[dict]) -> None:
+    ids = [entry["id"] for entry in entries]
+
+    assert all(isinstance(id, int) and id > 0 for id in ids)
+    assert len(set(ids)) == len(ids)
+
+
 def test_every_entry_has_a_name(entries: list[dict]) -> None:
     assert [entry for entry in entries if not entry["name"]] == []
 

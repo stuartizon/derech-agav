@@ -7,7 +7,7 @@ def review_page(stories: list[dict], built: dict[str, dict]) -> str:
     """A page listing every story with an image, with its image, credit and Commons page."""
     cards = []
     for story in stories:
-        image = built.get(story["he_name"])
+        image = built.get(str(story["id"]))
         if image is None:
             continue
         credit = image["credit"]
