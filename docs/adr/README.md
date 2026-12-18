@@ -40,8 +40,9 @@ One file per decision, numbered in sequence. See [0001](0001-record-architecture
 | [0034](0034-point-the-app-to-the-current-stories-with-a-manifest.md) | Point the app to the current stories with a manifest on R2 |
 | [0035](0035-download-the-stories-from-the-manifest.md) | Download the stories from the manifest, not the app |
 | [0036](0036-ask-for-notifications-with-a-banner-on-the-map.md) | Ask for notifications with a banner on the map |
-| [0037](0037-real-pictures-from-wikidata-and-commons.md) | Show real pictures from Wikidata and Wikimedia Commons |
+| [0037](0037-real-pictures-from-wikidata-and-commons.md) | Show real pictures from Wikidata and Wikimedia Commons (choosing and building superseded by 0042) |
 | [0038](0038-list-open-source-licenses-with-the-aboutlibraries-plugin.md) | List the open-source licenses with the AboutLibraries Gradle plugin |
 | [0039](0039-download-pinned-files-with-gradle-download-task.md) | Download the pinned map files with gradle-download-task (pins superseded by 0041) |
 | [0040](0040-serve-r2-files-from-files-derechagav-com.md) | Serve the R2 files from files.derechagav.com |
 | [0041](0041-point-the-manifest-to-the-map.md) | Point the manifest to the map, and bundle the map it names |
+| [0042](0042-choose-images-by-hand-and-build-them-in-ci.md) | Choose the images by hand in a committed list, and build them in CI |
