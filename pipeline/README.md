@@ -50,7 +50,8 @@ The matching only drafts a row, the first time a street appears. After that the 
 ```
 └── pipeline                     
     ├── map_checks                     # Tests run on the real built map
-    ├── processed                      # Processed datasets: street index, translated street guide, pointed names, recordings, pictures
+    ├── lookup                         # Lists we keep by hand, or by asking Claude: the word pointing dictionary
+    ├── processed                      # Processed datasets: street index, translated street guide, recordings, pictures
     ├── raw                            # Raw datasets: street guide, street register, pictures not on Commons, and the pin to the OSM extract on R2
     ├── src                            
     │   └── derech_agav_pipeline       # The pipeline's code, one package per step
@@ -125,7 +126,7 @@ flowchart LR
 ```
 
 ### Recording the guide entries
-The stories (in English) are recorded with Gemini TTS's Sadaltager voice. However, these guide entries are filled with Hebrew (transliterated) words and names and places from other languages. It turns out that Gemini pronounces these best when they are written in Hebrew characters. To assist with the pronunciation, we maintain a word pointing dictionary `raw/word-pointing.json`. While this might seem like a backwards step, after we've translated these words from Hebrew to English, it's only for the purpose of making the recording - the text will appear still in English on the user's phone screen.
+The stories (in English) are recorded with Gemini TTS's Sadaltager voice. However, these guide entries are filled with Hebrew (transliterated) words and names and places from other languages. It turns out that Gemini pronounces these best when they are written in Hebrew characters. To assist with the pronunciation, we maintain a word pointing dictionary `lookup/word-pointing.json`. While this might seem like a backwards step, after we've translated these words from Hebrew to English, it's only for the purpose of making the recording - the text will appear still in English on the user's phone screen.
 
 After matching with the word pointing list, each story is recorded with gemini-3.8-flash-tts. The recording is rechecked to see if there are any words read differently to how they were intended, and can be retaken up to 4 times. As this is also a potentially expensive step to run, it is done by hand, not in the CI.
 
@@ -135,7 +136,7 @@ In the output file we keep a hash of the text, model, voice and style, so a stor
 ```mermaid
 flowchart LR
   english(processed/street-guide.en.json)
-  wordPointing(raw/word-pointing.json)
+  wordPointing(lookup/word-pointing.json)
   recordStories[[record-stories]]
   recordings(processed/recordings.json)
   audio@{ shape: st-rect, label: "app/audio/#lt;sha256#gt;.mp3" }
