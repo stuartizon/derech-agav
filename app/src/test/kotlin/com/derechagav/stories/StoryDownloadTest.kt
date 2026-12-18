@@ -16,6 +16,7 @@ import org.robolectric.annotation.Config
 import java.io.ByteArrayInputStream
 import java.io.File
 import java.io.IOException
+import java.io.InputStream
 import java.security.MessageDigest
 
 @RunWith(RobolectricTestRunner::class) // For org.json, which comes with Android.
@@ -38,9 +39,6 @@ class StoryDownloadTest {
     private val manifestUrl = "$baseUrl/app/manifest/v2.json"
 
     private fun audio(bytes: ByteArray) = "$baseUrl/app/audio/${sha256(bytes)}.mp3"
-
-    private fun md5(bytes: ByteArray) =
-        MessageDigest.getInstance("MD5").digest(bytes).joinToString("") { "%02x".format(it) }
 
     /** Where the picture with this [key] is: pictures are named by what they're made from, not their bytes. */
     private fun picture(key: String) = "$baseUrl/app/images/$key.webp"
@@ -82,17 +80,11 @@ class StoryDownloadTest {
     /** The URLs fetched, in order. */
     private val fetched = mutableListOf<String>()
 
-    /** ETags the stand-in server sends instead of the MD5 of a file's bytes, as R2 does, by URL. */
-    private val etags = mutableMapOf<String, String>()
+    private fun serve(url: String): InputStream = ByteArrayInputStream(server[url] ?: throw IOException("No connection"))
 
-    private fun fetched(url: String): Fetched {
-        val bytes = server[url] ?: throw IOException("No connection")
-        return Fetched(ByteArrayInputStream(bytes), etags[url] ?: "\"${md5(bytes)}\"")
-    }
-
-    private val fetch: (String) -> Fetched = { url ->
+    private val fetch: (String) -> InputStream = { url ->
         fetched += url
-        fetched(url)
+        serve(url)
     }
 
     private val dir by lazy { folder.newFolder("recordings") }
@@ -262,7 +254,7 @@ class StoryDownloadTest {
         val stoppingDownload = StoryDownload(dir, storiesFile) { url ->
             fetched += url
             if (url.endsWith(".mp3")) stopped = true
-            fetched(url)
+            serve(url)
         }
 
         stoppingDownload.download(baseUrl, isStopped = { stopped })
@@ -280,29 +272,6 @@ class StoryDownloadTest {
 
         assertFalse(download.fileFor(sha256(lassalle)).exists())
         assertFalse(download.isComplete)
-    }
-
-    @Test
-    fun `doesn't keep a picture whose bytes don't match the ETag the server sends`() {
-        publish(pictured)
-        server[picture(dizengoffKey)] = dizengoffPicture
-        etags[picture(dizengoffKey)] = "\"${md5("Something else".toByteArray())}\""
-
-        downloadExpectingFailure()
-
-        assertFalse(dizengoffPictureFile.exists())
-        assertFalse(download.isComplete)
-    }
-
-    @Test
-    fun `doesn't keep a picture the server sends no ETag with, since it can't be checked`() {
-        publish(pictured)
-        server[picture(dizengoffKey)] = dizengoffPicture
-        etags[picture(dizengoffKey)] = ""
-
-        downloadExpectingFailure()
-
-        assertFalse(dizengoffPictureFile.exists())
     }
 
     @Test

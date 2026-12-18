@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Uploads the images build-images wrote to the R2 bucket, as app/images/<key>.webp, named by what
-# each is made from. R2 sends the MD5 of each file's bytes as its ETag, which the app checks.
+# each is made from.
 # Needs R2_ENDPOINT and the AWS_* credentials that the Pipeline workflow sets.
 # Usage: upload-images-to-r2 <folder>
 set -euo pipefail

@@ -2,7 +2,7 @@
 
 Date: 2026-12-14
 
-Superseded in part by [0042](0042-choose-images-by-hand-and-build-them-in-ci.md) (where pictures are on R2, and how the app checks them).
+Superseded in part by [0042](0042-choose-images-by-hand-and-build-them-in-ci.md) (where pictures are on R2, and that the app checks them).
 
 ## Context
 

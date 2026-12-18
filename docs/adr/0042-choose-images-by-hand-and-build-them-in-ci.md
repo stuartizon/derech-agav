@@ -2,7 +2,7 @@
 
 Date: 2026-12-18
 
-Supersedes in part [0037](0037-real-pictures-from-wikidata-and-commons.md) (how pictures are chosen, kept and built, and pictures saved in the repo) and [0034](0034-point-the-app-to-the-current-stories-with-a-manifest.md) (where pictures are on R2, and how the app checks them).
+Supersedes in part [0037](0037-real-pictures-from-wikidata-and-commons.md) (how pictures are chosen, kept and built, and pictures saved in the repo) and [0034](0034-point-the-app-to-the-current-stories-with-a-manifest.md) (where pictures are on R2, and that the app checks them).
 
 ## Context
 
@@ -15,7 +15,7 @@ Finding the pictures wrote one committed file that mixed three things: Claude's 
 - `build-images` names each image by a hash of what it's made from, its Commons file, its part, and the crop's size and version. So every image's name, its key, is known from the file alone. It's kept on R2 as `app/images/<key>.webp`, and only the images not there yet, found by listing that folder, are downloaded and cropped. Nothing else is kept to say what was built. A face is looked for only in an image with no part, since a part frames who or what the story is about. Every image's credit is read from Commons on each build.
 - `build-images` runs in main CI, before the stories file is built, and fails if a file isn't on Commons or its licence can't be met. Nothing it builds is committed: the stories file is the only built list. Merging a choice publishes it.
 - Every image comes from Commons. A public domain picture that isn't there yet is uploaded to Commons first.
-- The stories file's `picture` gives the image's `key` and its credit. Since the key isn't a hash of the image's bytes, the app checks each image against the ETag R2 sends with it, the MD5 of its bytes, instead. Recordings are still checked against their SHA-256.
+- The stories file's `picture` gives the image's `key` and its credit. Since the key isn't a hash of the image's bytes, the app doesn't check images against it: HTTPS, and the downloader failing on a cut-off download, are enough for a picture. Recordings are still checked against their SHA-256.
 
 ## Consequences
 
@@ -23,4 +23,3 @@ Finding the pictures wrote one committed file that mixed three things: Claude's 
 - Credits follow changes made on Commons, but a file deleted or relicensed there fails the build until its entry is changed.
 - Images found by Claude for things that aren't people are cropped around a face too, if OpenCV finds one. Where that crop is worse, a `part` of the whole picture, `[0, 0, 1, 1]`, crops it as before, without a face; 32 images have one from the start.
 - Changing the crop code means bumping its version, or the new crop never reaches images already on R2.
-- The app relies on R2, and the Cloudflare domain in front of it, sending each file's MD5 as its ETag. That's true of files uploaded whole, as images are. An image that comes with no ETag isn't kept, so the download stops rather than show a picture it can't check.

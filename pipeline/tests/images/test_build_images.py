@@ -70,7 +70,7 @@ def test_crops_each_image_named_by_what_it_is_made_from_and_credits_it(tmp_path:
     built, _ = build_images(IMAGES, set(), FakeCommons(COMMONS), tmp_path)
 
     bialik = built["ביאליק, חיים נחמן"]
-    # The app downloads it from app/images/<key>.webp, and checks it against the ETag R2 sends.
+    # The app downloads it from app/images/<key>.webp.
     assert bialik["key"] == image_name(BIALIK)
     webp = (tmp_path / f"{image_name(BIALIK)}.webp").read_bytes()
     assert bialik["credit"] == {

@@ -2,9 +2,8 @@
 
 Each image is named by a hash of what it's made from (its key): its Commons file, the part of it
 used, and the crop's size and version. So the name of every image is known from the file alone,
-and only the images not on R2 yet are downloaded and cropped. The app checks each image it
-downloads against the MD5 of its bytes that R2 sends as its ETag. Every image's credit is read
-from Commons each time, so it follows any change made there.
+and only the images not on R2 yet are downloaded and cropped. Every image's credit is read from
+Commons each time, so it follows any change made there.
 """
 
 import hashlib
