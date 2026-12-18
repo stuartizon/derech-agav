@@ -19,7 +19,7 @@ def record_main() -> None:
     parser.add_argument("pointed", type=Path, help="the list of pointed Hebrew names")
     parser.add_argument("recordings", type=Path, help="JSON file of recordings to update")
     parser.add_argument("out", type=Path, help="folder to write the new MP3s to, for uploading")
-    parser.add_argument("names", nargs="+", help="the stories, by English or Hebrew name")
+    parser.add_argument("names", nargs="+", help="the stories, by English or Hebrew name or ID")
     parser.add_argument("--again", action="store_true", help="record them again, for a new take")
     parser.add_argument(
         "--batch-size",

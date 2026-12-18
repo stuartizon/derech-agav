@@ -191,7 +191,7 @@ def record_stories(
     retakes: int = RETAKES,
     now: Callable[[], datetime] = lambda: datetime.now(UTC),
 ) -> list[str]:
-    """Record the named stories, by English or Hebrew name, that have changed, or all of them again.
+    """Record the named stories, by English or Hebrew name or ID, that have changed, or all again.
 
     Writes each MP3 into out_dir, named by its SHA-256, to be uploaded under app/audio/ on R2,
     and lists it in the recordings file, with when it was recorded, saying each story
@@ -202,7 +202,11 @@ def record_stories(
     IDs of the stories recorded.
     """
     entries = json.loads(en_path.read_text())["entries"]
-    by_name = {e["he_name"]: e for e in entries} | {e["name"]: e for e in entries}
+    by_name = (
+        {e["he_name"]: e for e in entries}
+        | {e["name"]: e for e in entries}
+        | {str(e["id"]): e for e in entries}
+    )
     # Each story's Hebrew heading, by its ID, to say which it's recording.
     headings = {str(e["id"]): e["he_name"] for e in entries}
     unknown = [name for name in names if name not in by_name]
