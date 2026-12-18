@@ -10,14 +10,14 @@ PIPELINE = Path(__file__).parents[1]
 
 
 def rows() -> list[dict]:
-    return json.loads((PIPELINE / "processed/street-index.json").read_text())["streets"]
+    return json.loads((PIPELINE / "lookup/street-index.json").read_text())["streets"]
 
 
 def test_no_row_is_a_draft() -> None:
     drafts = [row["name_osm"] for row in rows() if row.get("draft")]
 
     assert drafts == [], (
-        "Check these streets' draft rows in pipeline/processed/street-index.json, fix the ID, the "
+        "Check these streets' draft rows in pipeline/lookup/street-index.json, fix the ID, the "
         'guide entry or the English name if they\'re wrong, and remove "draft"'
     )
 
@@ -64,7 +64,7 @@ def test_every_named_street_has_an_english_name() -> None:
     ]
 
     assert missing == [], (
-        "Give these streets an English name in pipeline/processed/street-index.json"
+        "Give these streets an English name in pipeline/lookup/street-index.json"
     )
 
 
@@ -120,5 +120,5 @@ def test_pieces_of_one_street_have_one_english_name() -> None:
     split = {id: sorted(n or "" for n in ids) for id, ids in names.items() if len(ids) > 1}
 
     assert split == {}, (
-        "Give each of these streets one English name in pipeline/processed/street-index.json"
+        "Give each of these streets one English name in pipeline/lookup/street-index.json"
     )
