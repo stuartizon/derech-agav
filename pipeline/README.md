@@ -47,22 +47,22 @@ Having this committed to the repo ensures that builds match and name streets the
 ## Structure
 ```
 └── pipeline                     
-    ├── map_checks                     # Directory
-    ├── processed                      # Processed datasets: street index, translated street guide
-    ├── raw                            # Raw datasets: street guide, street register and link to raw OSM dataset on R2
+    ├── map_checks                     # Tests run on the real built map
+    ├── processed                      # Processed datasets: street index, translated street guide, pointed names, recordings, pictures
+    ├── raw                            # Raw datasets: street guide, street register, pictures not on Commons, and the pin to the OSM extract on R2
     ├── src                            
-    │   └── derech_agav_pipeline       # Directory
-    │       ├── map                    # Directory
-    │       ├── pictures               # Directory
-    │       ├── recordings             # Directory
-    │       ├── stories                # Directory
-    │       ├── street_guide           # Directory
-    │       ├── street_ids             # Directory
-    │       ├── street_matches         # Directory
-    │       └── street_shapes          # Directory
-    ├── street_guide_checks            # Directory
-    ├── street_shapes_checks           # Directory
-    └── tests                          # Test files
+    │   └── derech_agav_pipeline       # The pipeline's code, one package per step
+    │       ├── map                    # build-map: sea, city edge, English street names, Planetiler
+    │       ├── pictures               # find-pictures and review-pictures
+    │       ├── recordings             # record-stories and review-recordings
+    │       ├── stories                # build-stories and build-manifest
+    │       ├── street_guide           # fetch-street-guide and translate-street-guide
+    │       ├── street_ids             # fetch-street-register, and matching streets to it
+    │       ├── street_matches         # Matching streets to guide entries
+    │       └── street_shapes          # build-street-shapes
+    ├── street_guide_checks            # Tests run on the real parsed guide
+    ├── street_shapes_checks           # Tests run on the real built street shapes
+    └── tests                          # Unit tests, on a small hand-made map
 
 ```
 
@@ -200,9 +200,11 @@ flowchart TD
 ```
 
 ## Main CI
-On commit to main, the CI joins the OSM data (from the pinned extract) to the street index, to produce the vector map and the street shapes json.
+On commit to main, the CI joins the OSM data (from the pinned extract) to the street index, to produce the vector map and the street shapes json. This only runs when the pin, the street index or the map code changes.
 
-Once the map outputs have been uploaded to R2, `build-manifest` updates the manifest file and uploads that.
+`build-stories` joins the English translation, the recordings, the pictures and the street index into the stories file. The audio and pictures are already on R2, uploaded by the workflows that made them.
+
+Once the map outputs and the stories file have been uploaded to R2, along with the map style, `build-manifest` checks every recording the stories list is on R2, then updates the manifest file to point to them and uploads that. This runs when the stories, the map or its style change.
 
 ```mermaid
 ---
@@ -219,21 +221,28 @@ flowchart TD
   buildShapes[[build-street-shapes]]
   tiles(app/map/&lt;sha256&gt;.pmtiles)
   shapes(app/street-shapes/&lt;sha256&gt;.geojson)
+  english(processed/street-guide.en.json)
+  recordings(processed/recordings.json)
+  pictures(processed/pictures.json)
+  buildStories[[build-stories]]
+  stories(app/stories/&lt;sha256&gt;.json)
+  mapStyle(map-style/style.json)
   buildManifest[[build-manifest]]
   manifest(app/manifest/v2.json)
   
   r2osm & streetIndex --> buildMap & buildShapes
   buildMap --> tiles
   buildShapes --> shapes
-  tiles & shapes --> buildManifest --> manifest
+  english & recordings & pictures & streetIndex --> buildStories --> stories
+  tiles & shapes & stories & mapStyle --> buildManifest --> manifest
 
   classDef process fill:#E8E8E8,stroke:#6B6B6B,color:#1E2A3A
   classDef file fill:#7FB8E6,stroke:#1D5FA8,color:#1E2A3A
   classDef r2 fill:#F8BBD7,stroke:#E0408A,color:#1E2A3A
 
-  class buildMap,buildShapes,buildManifest process
-  class r2osm,tiles,shapes,manifest r2
-  class streetIndex file
+  class buildMap,buildShapes,buildStories,buildManifest process
+  class r2osm,tiles,shapes,stories,manifest r2
+  class streetIndex,english,recordings,pictures,mapStyle file
 ```
 
 
@@ -279,7 +288,7 @@ flowchart TD
     streetIndex("processed/street-index.json")
     english("processed/street-guide.en.json")
     recordings("processed/recordings.json")
-    style("map-style/style.json")
+    mapStyle("map-style/style.json")
     tiles("app/map/&lt;sha256&gt;.pmtiles")
     shapes("app/street-shapes/&lt;sha256&gt;.geojson")
     audio("app/audio/&lt;sha256&gt;.mp3")
@@ -291,14 +300,14 @@ flowchart TD
     buildMap --> tiles
     buildShapes --> shapes
     english & recordings & streetIndex --> buildStories --> stories
-    stories & audio & style & tiles & shapes --> buildManifest --> manifest
+    stories & audio & mapStyle & tiles & shapes --> buildManifest --> manifest
 
     classDef step fill:#E8E8E8,stroke:#6B6B6B,color:#1E2A3A
     classDef r2 fill:#F8BBD7,stroke:#E0408A,color:#1E2A3A
     classDef repo fill:#7FB8E6,stroke:#1D5FA8,color:#1E2A3A
     class buildMap,buildShapes,buildStories,buildManifest step
     class r2osm,tiles,shapes,audio,stories,manifest r2
-    class streetIndex,english,recordings,style repo
+    class streetIndex,english,recordings,mapStyle repo
 ```
 
 ### Refreshing the OpenStreetMap data
