@@ -45,7 +45,7 @@ RECORDINGS = {
 IMAGES = {
     "images": {
         "ביאליק, חיים נחמן": {
-            "sha256": "p1",
+            "key": "p1",
             "credit": {
                 "author": "Avraham Soskin",
                 "licence": "Public domain",

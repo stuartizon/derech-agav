@@ -1,6 +1,5 @@
 """Tests for building the stories' images from the images file, and the page for checking them."""
 
-import hashlib
 import io
 from pathlib import Path
 
@@ -67,13 +66,13 @@ def test_names_an_image_again_when_the_crop_changes(monkeypatch: pytest.MonkeyPa
     assert image_name(BIALIK) != before
 
 
-def test_crops_each_image_and_credits_it_by_the_sha256_of_its_bytes(tmp_path: Path) -> None:
-    built, _ = build_images(IMAGES, {}, FakeCommons(COMMONS), tmp_path)
+def test_crops_each_image_named_by_what_it_is_made_from_and_credits_it(tmp_path: Path) -> None:
+    built, _ = build_images(IMAGES, set(), FakeCommons(COMMONS), tmp_path)
 
     bialik = built["ביאליק, חיים נחמן"]
-    webp = (tmp_path / f"{bialik['sha256']}.webp").read_bytes()
-    # The app checks each image it downloads against this.
-    assert bialik["sha256"] == hashlib.sha256(webp).hexdigest()
+    # The app downloads it from app/images/<key>.webp, and checks it against the ETag R2 sends.
+    assert bialik["key"] == image_name(BIALIK)
+    webp = (tmp_path / f"{image_name(BIALIK)}.webp").read_bytes()
     assert bialik["credit"] == {
         "author": "Avraham Soskin",
         "licence": "Public domain",
@@ -84,36 +83,35 @@ def test_crops_each_image_and_credits_it_by_the_sha256_of_its_bytes(tmp_path: Pa
         assert (image.format, image.size) == ("WEBP", (768, 768))
 
 
-def test_lists_each_new_images_name_with_the_sha256_of_its_bytes(tmp_path: Path) -> None:
-    built, new = build_images(IMAGES, {}, FakeCommons(COMMONS), tmp_path)
+def test_lists_the_names_of_the_new_images(tmp_path: Path) -> None:
+    _, new = build_images(IMAGES, set(), FakeCommons(COMMONS), tmp_path)
 
-    assert new == {
-        image_name(BIALIK): built["ביאליק, חיים נחמן"]["sha256"],
-        image_name(COIN): built["אלכסנדר ינאי"]["sha256"],
-    }
+    assert new == [image_name(BIALIK), image_name(COIN)]
 
 
 def test_crops_only_the_images_not_built_before_but_credits_every_one(tmp_path: Path) -> None:
     commons = FakeCommons(COMMONS)
 
-    built, new = build_images(IMAGES, {image_name(BIALIK): "b1"}, commons, tmp_path)
+    built, new = build_images(IMAGES, {image_name(BIALIK)}, commons, tmp_path)
 
     assert commons.downloaded == ["https://upload.wikimedia.org/Coin.jpg"]
-    assert built["ביאליק, חיים נחמן"]["sha256"] == "b1"
+    assert not (tmp_path / f"{image_name(BIALIK)}.webp").exists()
+    assert built["ביאליק, חיים נחמן"]["key"] == image_name(BIALIK)
     assert built["ביאליק, חיים נחמן"]["credit"]["author"] == "Avraham Soskin"
-    assert list(new) == [image_name(COIN)]
+    assert new == [image_name(COIN)]
     assert commons.asked == [["Bialik.jpg", "Coin.jpg"]]
 
 
 def test_crops_an_image_two_stories_share_once(tmp_path: Path) -> None:
     commons = FakeCommons(COMMONS)
 
-    built, _ = build_images(
-        {"a": BIALIK, "b": {**BIALIK, "name": "Bialik House"}}, {}, commons, tmp_path
+    built, new = build_images(
+        {"a": BIALIK, "b": {**BIALIK, "name": "Bialik House"}}, set(), commons, tmp_path
     )
 
     assert len(commons.downloaded) == 1
-    assert built["a"]["sha256"] == built["b"]["sha256"]
+    assert new == [image_name(BIALIK)]
+    assert built["a"]["key"] == built["b"]["key"]
 
 
 def test_looks_for_a_face_only_in_an_image_with_no_part(
@@ -127,7 +125,7 @@ def test_looks_for_a_face_only_in_an_image_with_no_part(
 
     monkeypatch.setattr(build, "square_picture", crop)
 
-    build_images(IMAGES, {}, FakeCommons(COMMONS), tmp_path)
+    build_images(IMAGES, set(), FakeCommons(COMMONS), tmp_path)
 
     assert looked == {True: None, False: (0.5, 0, 0.5, 1)}
 
@@ -135,17 +133,19 @@ def test_looks_for_a_face_only_in_an_image_with_no_part(
 def test_fails_when_a_file_is_not_on_commons(tmp_path: Path) -> None:
     with pytest.raises(ImageError, match="Elsewhere.jpg"):
         build_images(
-            {"x": {"name": "X", "file": "Elsewhere.jpg"}}, {}, FakeCommons(COMMONS), tmp_path
+            {"x": {"name": "X", "file": "Elsewhere.jpg"}}, set(), FakeCommons(COMMONS), tmp_path
         )
 
 
 def test_fails_when_a_files_licence_cannot_be_met(tmp_path: Path) -> None:
     with pytest.raises(ImageError, match="Alfasi.jpg"):
-        build_images({"x": {"name": "X", "file": "Alfasi.jpg"}}, {}, FakeCommons(COMMONS), tmp_path)
+        build_images(
+            {"x": {"name": "X", "file": "Alfasi.jpg"}}, set(), FakeCommons(COMMONS), tmp_path
+        )
 
 
 def test_review_page_shows_each_image_with_its_credit(tmp_path: Path) -> None:
-    built, _ = build_images(IMAGES, {}, FakeCommons(COMMONS), tmp_path)
+    built, _ = build_images(IMAGES, set(), FakeCommons(COMMONS), tmp_path)
     stories = [
         {"he_name": "ביאליק, חיים נחמן", "name": "Hayim Nahman Bialik"},
         {"he_name": "אב", "name": "Av"},
@@ -155,7 +155,7 @@ def test_review_page_shows_each_image_with_its_credit(tmp_path: Path) -> None:
 
     assert "Hayim Nahman Bialik" in page
     # The page is on R2 too, in review/, beside app/.
-    assert f'src="../app/pictures/{built["ביאליק, חיים נחמן"]["sha256"]}.webp"' in page
+    assert f'src="../app/images/{image_name(BIALIK)}.webp"' in page
     assert "Avraham Soskin" in page
     assert ">Av<" not in page
     assert "1 of 2 stories have an image" in page
