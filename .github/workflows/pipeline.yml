@@ -12,7 +12,6 @@ on:
   pull_request:
     paths: &pipeline
       - "pipeline/**"
-      - "schema/**"
       - ".github/workflows/pipeline.yml"
       - ".github/scripts/upload-to-r2"
   push:
