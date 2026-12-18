@@ -152,7 +152,7 @@ flowchart LR
 ### Finding the images
 Each story shows a picture of who or what it's about, taken from Wikimedia Commons. Every image must be on Commons, so if we want one that isn't, we upload it there first. We only allow images which are public domain, CC0, CC BY or CC BY-SA.
 
-The chosen images are listed in `processed/image-choices.json`, one entry per story that has a picture: the story's English name, the Commons file, and optionally the part of it to crop to. Stories with no picture are left out. This file is edited by hand, or by asking Claude to change it, and every entry is checked in a pull request.
+The chosen images are listed in `processed/images.json`, one entry per story that has a picture: the story's English name, the Commons file, and optionally the part of it to crop to. Stories with no picture are left out. This file is edited by hand, or by asking Claude to change it, and every entry is checked in a pull request.
 
 `find-images` adds entries for stories that aren't in the file yet. It searches Wikidata (the database behind Wikipedia) by the story's English and Hebrew names, ignoring titles, uses Claude to check it's the right entry from the story's text, and takes that entry's Commons image. Claude isn't entirely reliable here, which is why every choice is checked. It costs money, so it's run by hand. Stories it finds nothing for are asked about again on the next run.
 
@@ -162,7 +162,7 @@ The images themselves are built from this file in the main CI (see [Main CI](#ma
 flowchart LR
   english(processed/street-guide.en.json)
   findImages[[find-images]]
-  choices(processed/image-choices.json)
+  choices(processed/images.json)
 
   english --> findImages --> choices
 
@@ -206,7 +206,7 @@ flowchart TD
 ## Main CI
 On commit to main, the CI joins the OSM data (from the pinned extract) to the street index, to produce the vector map and the street shapes json. This only runs when the pin, the street index or the map code changes.
 
-`build-images` needs no Claude, since everything it needs is in `processed/image-choices.json` (see [Finding the images](#finding-the-images)). It downloads each new image from Commons, crops it square (to the chosen part, or around the face it finds), uploads it to R2 as `app/images/<sha256>.webp`, and writes `images.json`, with each image's hash and its credit from Commons, to R2. It skips images that are already built. Then `build-stories` joins the English translation, the recordings, the images and the street index into the stories file. The audio is already on R2, uploaded by the workflow that recorded it.
+`build-images` needs no Claude, since everything it needs is in `processed/images.json` (see [Finding the images](#finding-the-images)). Each image is named on R2 by a hash of what it's made from: the Commons file, the crop and a version number for the crop code, as `app/images/<sha256>.webp`. So build-images can work out every image's name from the file, and only downloads and crops the ones not yet on R2. It also fetches each image's credit from Commons for the stories file. Then `build-stories` joins the English translation, the recordings, the images and the street index into the stories file. The audio is already on R2, uploaded by the workflow that recorded it.
 
 Once the map outputs and the stories file have been uploaded to R2, along with the map style, `build-manifest` checks every recording the stories list is on R2, then updates the manifest file to point to them and uploads that. This runs when the stories, the map or its style change.
 
@@ -227,9 +227,9 @@ flowchart TD
   shapes(app/street-shapes/&lt;sha256&gt;.geojson)
   english(processed/street-guide.en.json)
   recordings(processed/recordings.json)
-  choices(processed/image-choices.json)
+  choices(processed/images.json)
   buildImages[[build-images]]
-  images(images.json)
+  images(app/images/&lt;sha256&gt;.webp)
   buildStories[[build-stories]]
   stories(app/stories/&lt;sha256&gt;.json)
   mapStyle(map-style/style.json)
