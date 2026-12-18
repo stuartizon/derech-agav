@@ -149,25 +149,36 @@ flowchart LR
   class audio r2
 ```
 
-## Transforming/uploading the images
-Each story shows a picture of who or what it's about, taken from Wikimedia Commons. First we search Wikidata by the story's English and Hebrew names (ignoring titles), and then verify this is the right entry using the text of the story. We only allow images which are public domain, CC0, CC BY or CC BY-SA. 
+## Finding and building the images
+Each story shows a picture of who or what it's about, taken from Wikimedia Commons. Every image must be on Commons, so if we want one that isn't, we upload it there first. We only allow images which are public domain, CC0, CC BY or CC BY-SA.
 
-something something
+The chosen images are listed in `processed/image-choices.json`, one entry per story that has a picture: the story's English name, the Commons file, and optionally the part of it to crop to. Stories with no picture are left out. This file is edited by hand, or by asking Claude to change it, and every entry is checked in a pull request.
 
-This list of images is committed back to the repo in `processed/pictures.json`, so we can easily override with a different picture if we prefer. In practice Claude is not entirely reliable with its choices for images. Only stories without images listed are included if this search is rerun.
+`find-images` adds entries for stories that aren't in the file yet. It searches Wikidata (the database behind Wikipedia) by the story's English and Hebrew names, ignoring titles, uses Claude to check it's the right entry from the story's text, and takes that entry's Commons image. Claude isn't entirely reliable here, which is why every choice is checked. It costs money, so it's run by hand. Stories it finds nothing for are asked about again on the next run.
 
-Then each picture is cropped to a square using Claude. Where it is a person's face we identify that for the crop. The images are uploaded to R2 as `app/pictures/<sha256>.webp`, and each one's hash, licence and credit are stored with it in `processed/pictures.json`.
+`build-images` needs no Claude, since everything it needs is in the choices file. It downloads each image from Commons, crops it square (to the chosen part, or around the face it finds), uploads it to R2 as `app/images/<sha256>.webp`, and writes `images.json`, with each image's hash and its credit from Commons, to R2. It skips images that are already built, so it runs in the main CI.
 
-Each of these steps costs money, so they are run manually only.
+```mermaid
+flowchart LR
+  english(processed/street-guide.en.json)
+  findImages[[find-images]]
+  choices(processed/image-choices.json)
+  commons[(Wikimedia Commons)]
+  buildImages[[build-images]]
+  webp(app/images/&lt;sha256&gt;.webp)
+  images(images.json)
 
-The workflow uploads the new pictures to R2 and commits processed/pictures.json back to the branch, and links a page on R2, review/pictures-<branch>.html, with every story's picture, credit and Wikidata entry, for checking before the pull request merges. ./go review-pictures builds the same page as out/pictures.html, which shows the pictures only once it's on R2, like the recordings page. To drop a wrong picture, set the story's picture to null by hand: later runs keep it so, until the story's text changes.
+  english --> findImages --> choices
+  choices & commons --> buildImages --> webp & images
 
-To choose a story's picture by hand, add it to processed/picture-choices.json, by its Hebrew name, with its English name to tell people which it is and the Commons file to use, its name without "File:", as in "Ibn_Gabirol,_Caesarea.jpg", or null for no picture. Add a part to use only part of the file: its left, top, width and height, each as a fraction of the picture's, as in [0.5, 0, 0.5, 1] for the right half of a picture of both sides of a coin. The next run crops and credits that file as above, and records it in the story's chosen, and Claude is never asked about the story. Use it when the entry is right but its picture isn't the best one, such as a painting where Commons has a photo, or when Claude picked the wrong entry.
+  classDef process fill:#E8E8E8,stroke:#6B6B6B,color:#1E2A3A
+  classDef file fill:#7FB8E6,stroke:#1D5FA8,color:#1E2A3A
+  classDef r2 fill:#F8BBD7,stroke:#E0408A,color:#1E2A3A
 
-A picture that isn't on Commons, such as a page of a public domain manuscript a library shares itself, is saved in raw/pictures/ and chosen with image, its path from pipeline/, in place of file, with a part and the credit to show, written by hand with the same fields as a Commons picture's. No face is looked for in it, so the part should frame the person. Only use it for public domain work, where the library's own licence covers its photo but not the work.
-
-
-
+  class findImages,buildImages process
+  class english,choices file
+  class webp,images r2
+```
 
 ## Monthly refresh
 On the first day of each month, we refresh the OSM data. OSM is assumed to change fairly frequently, so this process allows us to pick up the latest edits, rebuilding the map and the street shapes. This process is also how new streets get added to the street index, so it's worth running by hand to pick up new streets, for example after a street is named.
