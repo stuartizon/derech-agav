@@ -21,7 +21,7 @@ class WikimediaError(Exception):
 
 
 class Wikimedia:
-    """Searches Wikidata, reads its entries, and reads and downloads pictures from Commons."""
+    """Searches Wikidata, reads its entries, and reads and downloads files from Commons."""
 
     def search(self, text: str, language: str) -> list[str]:
         """The IDs of the Wikidata entries whose names best match the text, best first."""
@@ -49,28 +49,28 @@ class Wikimedia:
             entities.update(found["entities"])
         return entities
 
-    def picture(self, file: str) -> dict:
-        """A Commons file's address to download it from, its page, licence and author."""
-        found = self._api(
-            "commons.wikimedia.org",
-            action="query",
-            titles=f"File:{file}",
-            prop="imageinfo",
-            iiprop="url|extmetadata",
-            iiurlwidth=_WIDTH,
-        )
-        page = next(iter(found["query"]["pages"].values()))
-        if "imageinfo" not in page:
-            raise WikimediaError(f"No file {file} on Commons")
-        info = page["imageinfo"][0]
-        meta = {key: value.get("value") for key, value in info.get("extmetadata", {}).items()}
-        return {
-            "url": info.get("thumburl") or info["url"],
-            "page": info["descriptionurl"],
-            "licence": meta.get("LicenseShortName"),
-            "licence_url": meta.get("LicenseUrl"),
-            "author": _text(meta.get("Artist")) or _text(meta.get("Credit")) or "Unknown",
-        }
+    def files(self, names: list[str]) -> dict[str, dict]:
+        """These Commons files, by the names given: where to download each from, its page,
+        licence and author. A file Commons doesn't have is left out."""
+        found_files = {}
+        for start in range(0, len(names), 50):
+            batch = names[start : start + 50]
+            found = self._api(
+                "commons.wikimedia.org",
+                action="query",
+                titles="|".join(f"File:{name}" for name in batch),
+                prop="imageinfo",
+                iiprop="url|extmetadata",
+                iiurlwidth=_WIDTH,
+            )["query"]
+            # Commons answers with each title as it spells it, with spaces, not underscores.
+            spelled = {n["to"]: n["from"] for n in found.get("normalized", [])}
+            for page in found["pages"].values():
+                if "imageinfo" not in page:
+                    continue
+                title = spelled.get(page["title"], page["title"])
+                found_files[title.removeprefix("File:")] = _file(page["imageinfo"][0])
+        return found_files
 
     def download(self, url: str) -> bytes:
         """The file at this address."""
@@ -99,6 +99,17 @@ class Wikimedia:
                 print(f"Retrying {url}: {error}", file=sys.stderr)
             time.sleep(wait)
         raise RuntimeError(f"Wikimedia kept refusing {url}")
+
+
+def _file(info: dict) -> dict:
+    meta = {key: value.get("value") for key, value in info.get("extmetadata", {}).items()}
+    return {
+        "url": info.get("thumburl") or info["url"],
+        "page": info["descriptionurl"],
+        "licence": meta.get("LicenseShortName"),
+        "licence_url": meta.get("LicenseUrl"),
+        "author": _text(meta.get("Artist")) or _text(meta.get("Credit")) or "Unknown",
+    }
 
 
 def _text(markup: str | None) -> str:
