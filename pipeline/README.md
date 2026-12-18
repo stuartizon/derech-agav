@@ -44,6 +44,8 @@ This is the file `processed/street-index.json` with one row for each street, cre
 
 Having this committed to the repo ensures that builds match and name streets the same way every time, and we can easily identify when streets are added or renamed in our raw sources. This is discussed in more detail below.
 
+The matching only drafts a row, the first time a street appears. After that the row is ours: about half the rows have an ID, story or English name fixed by hand or with Claude, and nothing regenerates them. So treat the file as a curated list that a command adds draft rows to, not as an output you can rebuild.
+
 ## Structure
 ```
 └── pipeline                     
