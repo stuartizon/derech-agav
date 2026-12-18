@@ -50,11 +50,16 @@ jobs:
             echo "changed=true" >> "$GITHUB_OUTPUT"
           fi
 
-      # Rows for new streets go in the pull request, to check by hand. The map is built first
-      # with them, so new streets get labelled.
+      # Draft rows for new streets go in the pull request, to check by hand, and its description
+      # lists them, with the streets gone since the published street shapes. The map is built
+      # after, so new streets get labelled.
       - name: Add new streets to the street index
         if: steps.pin.outputs.changed
-        run: ./go build-street-index
+        run: |
+          mkdir -p pipeline/out
+          shapes=$(curl -fsSL "$R2_PUBLIC_URL/app/manifest/v2.json" | jq -r .map.street_shapes.sha256)
+          curl -fsSL -o pipeline/out/previous-streets.geojson "$R2_PUBLIC_URL/app/street-shapes/$shapes.geojson"
+          ./go build-street-index --previous out/previous-streets.geojson --report out/street-index-report.md
 
       # A pull request opened by this workflow doesn't start other workflows, so the map is
       # built and checked here, and the result goes in its description.
@@ -87,9 +92,9 @@ jobs:
             echo
             echo "[This run]($run_url) built the map from it to check it: map checks $(result "$MAP")."
             echo
-            to_check=$(jq '[.streets[] | select(.checked | not)] | length' pipeline/processed/street-index.json)
-            if [ "$to_check" != 0 ]; then
-              echo "**$to_check new streets have rows to check** in \`pipeline/processed/street-index.json\`: look for \`\"checked\": false\`. For each, fix the \`id\` and \`register_name\` or the \`guide_entry\` if they're wrong, setting that part's \`_matched_by\` to \`\"by hand\"\`, and set \`checked\` to \`true\`. Pushing to this branch runs CI, which fails until every row is checked."
+            if [ -s pipeline/out/street-index-report.md ]; then
+              cat pipeline/out/street-index-report.md
+              echo
               echo
             fi
             echo "After merging, pin the new map and street shapes in the app (see pipeline/README.md)."

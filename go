@@ -21,8 +21,11 @@ usage() {
     echo "  download-latest-osm  Download today's OpenStreetMap extract for Israel from Geofabrik instead"
     echo "  build-map            Build pipeline/out/tel-aviv.pmtiles from that extract, with the street index's"
     echo "                       English names on the streets, and check it"
-    echo "  build-street-index   Add rows for that extract's new streets to pipeline/processed/street-index.json,"
-    echo "                       from the street register and the street guide, to check by hand"
+    echo "  build-street-index [--previous SHAPES] [--report FILE]"
+    echo "                       Add draft rows for that extract's new streets to pipeline/processed/street-index.json,"
+    echo "                       from the street register and the street guide, to check by hand; with --previous,"
+    echo "                       also list the streets in those street shapes no longer in the extract; with"
+    echo "                       --report, write what to check to FILE (paths relative to pipeline/)"
     echo "  build-street-shapes  Build the street shapes, pipeline/out/streets.geojson, from that extract and the"
     echo "                       street index, and check them"
     echo "  validate-style       Check the map style against the MapLibre style spec (needs Node)"
@@ -170,7 +173,7 @@ case "$command" in
     build-street-index)
         need_osm
         pipeline uv run --locked build-street-index israel.osm.pbf raw/street-register.json raw/street-guide.json \
-            processed/street-index.json
+            processed/street-index.json "$@"
         ;;
     build-street-shapes)
         need_osm
