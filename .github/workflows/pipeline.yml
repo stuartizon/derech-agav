@@ -4,9 +4,10 @@ name: Pipeline
 # publish-map: build the real map and street shapes from the pinned OpenStreetMap extract, check
 # them and publish them to Cloudflare R2, when either build or the pin changes on main, or when
 # run by hand from the Actions tab on any branch.
-# publish-manifest: publish the stories file and the map style to R2 and point the manifest the
-# app checks to them and to the map, when any of them changes on main, or when run by hand from
-# the Actions tab on main. It's the only job that writes the manifest.
+# publish-manifest: build the stories' images, publish them, the stories file and the map style to
+# R2 and point the manifest the app checks to the stories and the map, when any of them changes on
+# main, or when run by hand from the Actions tab on main. It's the only job that writes the
+# manifest.
 
 on:
   pull_request:
@@ -14,6 +15,7 @@ on:
       - "pipeline/**"
       - ".github/workflows/pipeline.yml"
       - ".github/scripts/upload-to-r2"
+      - ".github/scripts/upload-images-to-r2"
   push:
     branches: [main]
     paths: *pipeline
@@ -155,8 +157,8 @@ jobs:
         id: changed
         run: |
           if [ "$GITHUB_EVENT_NAME" = workflow_dispatch ] || [ -n "$TILES" ] || ! git diff --quiet HEAD^ HEAD -- \
-              pipeline/data/processed/street-guide.en.json pipeline/data/processed/recordings.json pipeline/data/processed/pictures.json \
-              pipeline/data/lookup/street-index.json pipeline/src/derech_agav_pipeline/stories pipeline/src/derech_agav_pipeline/map/style.json \
+              pipeline/data/processed/street-guide.en.json pipeline/data/processed/recordings.json pipeline/data/processed/images.json \
+              pipeline/data/lookup/street-index.json pipeline/src/derech_agav_pipeline/stories pipeline/src/derech_agav_pipeline/images pipeline/src/derech_agav_pipeline/map/style.json \
               pipeline/Dockerfile pipeline/uv.lock pipeline/docker-compose.yml; then
             echo "changed=true" >> "$GITHUB_OUTPUT"
           else
@@ -164,13 +166,22 @@ jobs:
           fi
 
       # The folder is made here, by the runner, before Docker writes into it as root, so the next
-      # step can write there too. The stories file comes out the same for the same stories, so
-      # building it again when only the map changed leaves it as it is.
-      - name: Build the stories file
+      # steps can write there too. Only the images not on R2 yet are cropped, but every image's
+      # credit is read from Commons. They're uploaded before the manifest can point to them.
+      - name: Build the images and upload the new ones to R2
         if: steps.changed.outputs.changed
         run: |
           mkdir -p pipeline/out
-          pipeline/go build-stories
+          aws s3api list-objects-v2 --endpoint-url "$R2_ENDPOINT" --bucket derech-agav --prefix app/pictures/ \
+              --query 'Contents[].Key' --output text | tr '\t' '\n' | sed 's#.*/##' > pipeline/out/images-on-r2.txt
+          pipeline/go build-images out/images-on-r2.txt
+          .github/scripts/upload-images-to-r2 pipeline/out/images
+
+      # The stories file comes out the same for the same stories, so building it again when only
+      # the map changed leaves it as it is.
+      - name: Build the stories file
+        if: steps.changed.outputs.changed
+        run: pipeline/go build-stories
 
       # The recordings are uploaded when they're recorded. The manifest is written only if every
       # one the stories file lists is on R2, so the app never sees a recording it can't download.
