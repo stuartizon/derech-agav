@@ -88,15 +88,12 @@ jobs:
           git push -u origin "$branch"
 
           {
-            echo "Pins Geofabrik's OpenStreetMap extract for Israel from $today, $(numfmt --to=si --suffix=B "$(stat -c %s pipeline/israel.osm.pbf)"), kept on R2. Merging it rebuilds the map and street shapes from it on \`main\`."
+            echo "Pins Geofabrik's OpenStreetMap extract for Israel from $today, $(numfmt --to=si --suffix=B "$(stat -c %s pipeline/israel.osm.pbf)"), kept on R2. Merging it rebuilds the map and street shapes from it on \`main\` and points the manifest to them, so apps download them."
             echo
             echo "[This run]($run_url) built the map from it to check it: map checks $(result "$MAP")."
             echo
             if [ -s pipeline/out/street-index-report.md ]; then
               cat pipeline/out/street-index-report.md
-              echo
-              echo
             fi
-            echo "After merging, pin the new map and street shapes in the app (see pipeline/README.md)."
           } > body.md
           gh pr create --base main --head "$branch" --title "⬆️ Refresh the OpenStreetMap data to $today" --body-file body.md
