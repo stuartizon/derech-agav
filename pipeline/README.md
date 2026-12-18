@@ -136,7 +136,7 @@ flowchart LR
   wordPointing(lookup/word-pointing.json)
   recordStories[[record-stories]]
   recordings(processed/recordings.json)
-  audio(app/audio/&lt;sha256&gt;.mp3)
+  audio(app/audio/#lt;sha256#gt;.mp3)
 
   english & wordPointing --> recordStories --> recordings & audio
 
@@ -184,7 +184,7 @@ If there are changes, they are committed back to the repo, and this process open
 flowchart TD
   osm[(OpenStreetMap, from Geofabrik)]
   keep[[Upload to R2]]
-  r2osm(raw/osm/&lt;sha256&gt;.osm.pbf)
+  r2osm(raw/osm/#lt;sha256#gt;.osm.pbf)
   register(raw/street-register.json)
   guide(raw/street-guide.json)
   buildIndex[[build-street-index]]
@@ -219,19 +219,19 @@ config:
     lineHops: false
 ---
 flowchart TD
-  r2osm(raw/osm/&lt;sha256&gt;.osm.pbf)
+  r2osm(raw/osm/#lt;sha256#gt;.osm.pbf)
   streetIndex(processed/street-index.json)
   buildMap[[build-map]]
   buildShapes[[build-street-shapes]]
-  tiles(app/map/&lt;sha256&gt;.pmtiles)
-  shapes(app/street-shapes/&lt;sha256&gt;.geojson)
+  tiles(app/map/#lt;sha256#gt;.pmtiles)
+  shapes(app/street-shapes/#lt;sha256#gt;.geojson)
   english(processed/street-guide.en.json)
   recordings(processed/recordings.json)
   choices(processed/images.json)
   buildImages[[build-images]]
-  images(app/images/&lt;sha256&gt;.webp)
+  images(app/images/#lt;sha256#gt;.webp)
   buildStories[[build-stories]]
-  stories(app/stories/&lt;sha256&gt;.json)
+  stories(app/stories/#lt;sha256#gt;.json)
   mapStyle(map-style/style.json)
   buildManifest[[build-manifest]]
   manifest(app/manifest/v2.json)
@@ -291,15 +291,15 @@ flowchart TD
     buildStories["build-stories"]
     buildManifest["build-manifest"]
 
-    r2osm("raw/osm/&lt;sha256&gt;.osm.pbf")
+    r2osm("raw/osm/#lt;sha256#gt;.osm.pbf")
     streetIndex("processed/street-index.json")
     english("processed/street-guide.en.json")
     recordings("processed/recordings.json")
     mapStyle("map-style/style.json")
-    tiles("app/map/&lt;sha256&gt;.pmtiles")
-    shapes("app/street-shapes/&lt;sha256&gt;.geojson")
-    audio("app/audio/&lt;sha256&gt;.mp3")
-    stories("app/stories/&lt;sha256&gt;.json")
+    tiles("app/map/#lt;sha256#gt;.pmtiles")
+    shapes("app/street-shapes/#lt;sha256#gt;.geojson")
+    audio("app/audio/#lt;sha256#gt;.mp3")
+    stories("app/stories/#lt;sha256#gt;.json")
     manifest("app/manifest/v2.json")
 
     r2osm --> buildMap & buildShapes
@@ -329,7 +329,7 @@ flowchart TD
     buildMap["build-map,<br>to check it"]
     buildShapes["build-street-shapes<br>--add-new-streets"]
 
-    r2osm("raw/osm/&lt;sha256&gt;.osm.pbf")
+    r2osm("raw/osm/#lt;sha256#gt;.osm.pbf")
     register("raw/street-register.json")
     guide("raw/street-guide.json")
     streetIndex("processed/street-index.json,<br>with rows for new streets")
