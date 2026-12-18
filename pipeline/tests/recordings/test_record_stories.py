@@ -191,6 +191,11 @@ def test_finds_stories_by_hebrew_or_english_name(tmp_path: Path) -> None:
     assert record(tmp_path, FakeVoice(), ["שבזי, שלום", "Rachel"]) == ["1801", "1570"]
 
 
+def test_finds_stories_by_id(tmp_path: Path) -> None:
+    # Two stories can share a heading or an English name, but never an ID.
+    assert record(tmp_path, FakeVoice(), ["1801"]) == ["1801"]
+
+
 def test_fails_on_a_story_it_does_not_know(tmp_path: Path) -> None:
     with pytest.raises(ValueError, match="Rahel"):
         record(tmp_path, FakeVoice(), ["Rahel"])
