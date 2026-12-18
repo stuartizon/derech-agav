@@ -180,7 +180,7 @@ class ScreenshotsTest {
                     map = standInMap,
                     location = LocationPermission(granted = true) {},
                     nowPlaying = NowPlaying(
-                        story = recordedStory(id = "דיזנגוף, מאיר", name = "Meir Dizengoff", text = "The first mayor.").copy(picture = dizengoffPicture()),
+                        story = recordedStory(id = 456, name = "Meir Dizengoff", text = "The first mayor.").copy(picture = dizengoffPicture()),
                         street = "Dizengoff",
                         playing = true,
                         progress = 0.45f,
@@ -200,7 +200,7 @@ class ScreenshotsTest {
                     map = standInMap,
                     location = LocationPermission(granted = true) {},
                     nowPlaying = NowPlaying(
-                        story = recordedStory(id = "דיזנגוף, מאיר", name = "Meir Dizengoff", text = "The first mayor."),
+                        story = recordedStory(id = 456, name = "Meir Dizengoff", text = "The first mayor."),
                         street = "Dizengoff",
                         playing = false,
                         progress = 1f,
@@ -215,8 +215,8 @@ class ScreenshotsTest {
 
     @Test
     fun `full player playing a story`() {
-        val dizengoff = recordedStory(id = "דיזנגוף, מאיר", name = "Meir Dizengoff", text = DIZENGOFF_STORY).copy(picture = dizengoffPicture())
-        val lassalle = recordedStory(id = "לסל, פרדיננד", name = "Ferdinand Lassalle", text = "A German socialist.")
+        val dizengoff = recordedStory(id = 456, name = "Meir Dizengoff", text = DIZENGOFF_STORY).copy(picture = dizengoffPicture())
+        val lassalle = recordedStory(id = 1148, name = "Ferdinand Lassalle", text = "A German socialist.")
         composeRule.setContent {
             DerechAgavTheme {
                 FullPlayer(
@@ -246,7 +246,7 @@ class ScreenshotsTest {
                 FullPlayer(
                     nowPlaying = NowPlaying(
                         // A stand-in credit, as Dizengoff's picture is in the public domain and needs none.
-                        story = recordedStory(id = "דיזנגוף, מאיר", name = "Meir Dizengoff", text = DIZENGOFF_STORY)
+                        story = recordedStory(id = 456, name = "Meir Dizengoff", text = DIZENGOFF_STORY)
                             .copy(picture = dizengoffPicture().let { it.copy(credit = it.credit.copy(author = "Photographer's name", licence = "CC BY-SA 4.0")) }),
                         street = "Dizengoff",
                         playing = true,
@@ -266,7 +266,7 @@ class ScreenshotsTest {
             DerechAgavTheme {
                 FullPlayer(
                     nowPlaying = NowPlaying(
-                        story = recordedStory(id = "דיזנגוף, מאיר", name = "Meir Dizengoff", text = DIZENGOFF_STORY).copy(picture = dizengoffPicture()),
+                        story = recordedStory(id = 456, name = "Meir Dizengoff", text = DIZENGOFF_STORY).copy(picture = dizengoffPicture()),
                         street = "Dizengoff",
                         playing = true,
                         progress = 0.18f,
@@ -286,7 +286,7 @@ class ScreenshotsTest {
             DerechAgavTheme {
                 FullPlayer(
                     nowPlaying = NowPlaying(
-                        story = recordedStory(id = "דיזנגוף, מאיר", name = "Meir Dizengoff", text = DIZENGOFF_STORY),
+                        story = recordedStory(id = 456, name = "Meir Dizengoff", text = DIZENGOFF_STORY),
                         street = "Dizengoff",
                         playing = true,
                         progress = 0.18f,

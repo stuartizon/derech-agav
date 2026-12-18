@@ -18,17 +18,17 @@ import org.robolectric.annotation.Config
 class StoriesTest {
 
     private val json = """
-        {"format": 1, "stories": [
-          {"id": "דיזנגוף, מאיר", "name": "Meir Dizengoff", "text": "The first mayor of Tel Aviv.",
+        {"format": 3, "stories": [
+          {"id": 456, "name": "Meir Dizengoff", "text": "The first mayor of Tel Aviv.",
            "recording": {"url": "https://audio.example/app/audio/abc.mp3", "sha256": "abc", "seconds": 101.5},
            "picture": {"key": "fed",
                        "credit": {"author": "Unknown author", "licence": "Public domain", "licence_url": null,
                                   "source": "https://commons.wikimedia.org/wiki/File:Meir_Dizengoff.jpg"}},
            "streets": [404, 405]},
-          {"id": "לסל, פרדיננד", "name": "Ferdinand Lassalle", "text": "A German socialist.",
+          {"id": 1148, "name": "Ferdinand Lassalle", "text": "A German socialist.",
            "recording": {"url": "https://audio.example/app/audio/def.mp3", "sha256": "def", "seconds": 30},
            "streets": [538]},
-          {"id": "הרצל, בנימין זאב", "name": "Theodor Herzl", "text": "The father of Zionism.",
+          {"id": 740, "name": "Theodor Herzl", "text": "The father of Zionism.",
            "recording": {"url": "https://audio.example/app/audio/ghi.mp3", "sha256": "ghi", "seconds": 60},
            "picture": {"key": "cba",
                        "credit": {"author": "Ephraim Moses Lilien", "licence": "CC BY-SA 4.0",
@@ -64,7 +64,7 @@ class StoriesTest {
     fun `a street has the story that lists its ID`() {
         assertEquals(
             Story(
-                id = "דיזנגוף, מאיר",
+                id = 456,
                 name = "Meir Dizengoff",
                 text = "The first mayor of Tel Aviv.",
                 recording = dizengoffRecording,
