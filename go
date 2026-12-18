@@ -22,7 +22,7 @@ usage() {
     echo "  build-map            Build pipeline/out/tel-aviv.pmtiles from that extract, with the street index's"
     echo "                       English names on the streets, and check it"
     echo "  build-street-index [--previous SHAPES] [--report FILE]"
-    echo "                       Add draft rows for that extract's new streets to pipeline/processed/street-index.json,"
+    echo "                       Add draft rows for that extract's new streets to pipeline/lookup/street-index.json,"
     echo "                       from the street register and the street guide, to check by hand; with --previous,"
     echo "                       also list the streets in those street shapes no longer in the extract; with"
     echo "                       --report, write what to check to FILE (paths relative to pipeline/)"
@@ -167,17 +167,17 @@ case "$command" in
         ;;
     build-map)
         need_osm
-        build_map israel.osm.pbf processed/street-index.json out
+        build_map israel.osm.pbf lookup/street-index.json out
         pipeline uv run --locked pytest map_checks
         ;;
     build-street-index)
         need_osm
         pipeline uv run --locked build-street-index israel.osm.pbf raw/street-register.json raw/street-guide.json \
-            processed/street-index.json "$@"
+            lookup/street-index.json "$@"
         ;;
     build-street-shapes)
         need_osm
-        pipeline uv run --locked build-street-shapes israel.osm.pbf processed/street-index.json out/streets.geojson
+        pipeline uv run --locked build-street-shapes israel.osm.pbf lookup/street-index.json out/streets.geojson
         pipeline uv run --locked pytest street_shapes_checks
         ;;
     fetch-street-register)
@@ -188,12 +188,12 @@ case "$command" in
         pipeline uv run --locked pytest street_guide_checks
         ;;
     translate-street-guide)
-        pipeline uv run --locked translate-street-guide raw/street-guide.json processed/street-index.json raw/street-register.json \
+        pipeline uv run --locked translate-street-guide raw/street-guide.json lookup/street-index.json raw/street-register.json \
             processed/street-guide.en.json "$@"
         ;;
     build-stories)
         pipeline uv run --locked build-stories processed/street-guide.en.json processed/recordings.json \
-            processed/pictures.json processed/street-index.json out/stories.json
+            processed/pictures.json lookup/street-index.json out/stories.json
         ;;
     build-manifest)
         pipeline uv run --locked build-manifest out/stories.json "$1" src/derech_agav_pipeline/map/style.json out/current-manifest.json out/manifest.json "${@:2}"
