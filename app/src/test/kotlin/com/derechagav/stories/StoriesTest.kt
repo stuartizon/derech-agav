@@ -99,6 +99,16 @@ class StoriesTest {
     }
 
     @Test
+    fun `stories downloaded before pictures were named by key are told without their pictures`() {
+        val older = json.replace("\"key\": \"fed\"", "\"sha256\": \"fed\"")
+
+        val story = Stories.fromJson(older, recordingsDir).forStreet(dizengoff)
+
+        assertEquals("Meir Dizengoff", story?.name)
+        assertNull(story?.picture)
+    }
+
+    @Test
     fun `streets named after the same person share one story`() {
         assertSame(stories.forStreet(dizengoff), stories.forStreet(street("כיכר דיזנגוף", 405)))
     }
