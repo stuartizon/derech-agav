@@ -260,6 +260,16 @@
       "name": "Rafael Eliaz",
       "file": "רפאל_אליעז_ומשה_ליפשיץ.jpg"
     },
+    "רבי אליעזר בן הורקנוס": {
+      "name": "Rabbi Eliezer ben Horkanus",
+      "file": "Rylands_Haggadah_(MS_Hebrew_6),_image_62.jpg",
+      "part": [
+        0.7068,
+        0.255,
+        0.1905,
+        0.155
+      ]
+    },
     "אליפלט": {
       "name": "Elifelet",
       "file": "Elifelet_6908.jpg"
@@ -3736,6 +3746,16 @@
       "name": "Rabbi Judah HaNasi",
       "file": "Catacomb_no._14,_The_Cave_of_Rabbi_Yehuda_HaNasi.jpg"
     },
+    "רבי עקיבא": {
+      "name": "Rabbi Akiva",
+      "file": "Rylands_Haggadah_(MS_Hebrew_6),_image_61.jpg",
+      "part": [
+        0.1242,
+        0.37,
+        0.1817,
+        0.15
+      ]
+    },
     "רביבים": {
       "name": "Revivim",
       "file": "Avenue_Revivim.jpg"
@@ -3743,6 +3763,16 @@
     "רבין, יצחק": {
       "name": "Yitzhak Rabin",
       "file": "Flickr_-_Israel_Defense_Forces_-_Life_of_Lt._Gen._Yitzhak_Rabin,_7th_IDF_Chief_of_Staff_in_photos_(11).jpg"
+    },
+    "רבן גמליאל": {
+      "name": "Rabban Gamliel",
+      "file": "Rylands_Haggadah_(MS_Hebrew_6),_image_66.jpg",
+      "part": [
+        0.7353,
+        0.4,
+        0.2083,
+        0.17
+      ]
     },
     "רבנו תם": {
       "name": "Rabbenu Tam",
