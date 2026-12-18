@@ -213,7 +213,7 @@ flowchart TD
 ## Main CI
 On commit to main, the CI joins the OSM data (from the pinned extract) to the street index, to produce the vector map and the street shapes json. This only runs when the pin, the street index or the map code changes.
 
-`build-stories` joins the English translation, the recordings, the pictures and the street index into the stories file. The audio and pictures are already on R2, uploaded by the workflows that made them.
+`build-images` builds any new images (see [Finding and building the images](#finding-and-building-the-images)). Then `build-stories` joins the English translation, the recordings, the images and the street index into the stories file. The audio is already on R2, uploaded by the workflow that recorded it.
 
 Once the map outputs and the stories file have been uploaded to R2, along with the map style, `build-manifest` checks every recording the stories list is on R2, then updates the manifest file to point to them and uploads that. This runs when the stories, the map or its style change.
 
@@ -234,7 +234,9 @@ flowchart TD
   shapes(app/street-shapes/&lt;sha256&gt;.geojson)
   english(processed/street-guide.en.json)
   recordings(processed/recordings.json)
-  pictures(processed/pictures.json)
+  choices(processed/image-choices.json)
+  buildImages[[build-images]]
+  images(images.json)
   buildStories[[build-stories]]
   stories(app/stories/&lt;sha256&gt;.json)
   mapStyle(map-style/style.json)
@@ -244,16 +246,17 @@ flowchart TD
   r2osm & streetIndex --> buildMap & buildShapes
   buildMap --> tiles
   buildShapes --> shapes
-  english & recordings & pictures & streetIndex --> buildStories --> stories
+  choices --> buildImages --> images
+  english & recordings & images & streetIndex --> buildStories --> stories
   tiles & shapes & stories & mapStyle --> buildManifest --> manifest
 
   classDef process fill:#E8E8E8,stroke:#6B6B6B,color:#1E2A3A
   classDef file fill:#7FB8E6,stroke:#1D5FA8,color:#1E2A3A
   classDef r2 fill:#F8BBD7,stroke:#E0408A,color:#1E2A3A
 
-  class buildMap,buildShapes,buildStories,buildManifest process
-  class r2osm,tiles,shapes,stories,manifest r2
-  class streetIndex,english,recordings,pictures,mapStyle file
+  class buildMap,buildShapes,buildImages,buildStories,buildManifest process
+  class r2osm,tiles,shapes,images,stories,manifest r2
+  class streetIndex,english,recordings,choices,mapStyle file
 ```
 
 
