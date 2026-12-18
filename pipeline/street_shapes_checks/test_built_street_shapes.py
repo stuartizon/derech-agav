@@ -4,7 +4,7 @@ from pathlib import Path
 
 from shapely.geometry import Point, shape
 
-from derech_agav_pipeline.street_index import read_rows
+from derech_agav_pipeline.street_index.rows import read_rows
 
 # The street index, which building the street shapes adds rows to for new streets.
 STREET_INDEX = Path(__file__).parents[1] / "processed/street-index.json"

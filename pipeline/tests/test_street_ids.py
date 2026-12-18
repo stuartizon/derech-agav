@@ -6,8 +6,8 @@ from pathlib import Path
 
 from shapely.geometry import LineString, MultiLineString
 
-from derech_agav_pipeline.street_ids.assign import FIRST_OWN_ID, assign_ids
-from derech_agav_pipeline.street_ids.fetch import fetch_register
+from derech_agav_pipeline.street_index.ids import FIRST_OWN_ID, assign_ids
+from derech_agav_pipeline.street_register.fetch import fetch_register
 
 
 def register_row(code: int, name: str, official_code: int | None = None) -> dict:

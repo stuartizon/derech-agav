@@ -4,7 +4,7 @@ import json
 from collections import Counter
 from pathlib import Path
 
-from derech_agav_pipeline.street_ids.assign import FIRST_OWN_ID
+from derech_agav_pipeline.street_index.ids import FIRST_OWN_ID
 
 PIPELINE = Path(__file__).parents[1]
 

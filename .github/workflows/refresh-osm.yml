@@ -50,27 +50,30 @@ jobs:
             echo "changed=true" >> "$GITHUB_OUTPUT"
           fi
 
-      # A pull request opened by this workflow doesn't start other workflows, so the map and
-      # street shapes are built and checked here, and the result goes in its description.
-      # Building the street shapes adds rows for new streets, which go in the pull request.
+      # Draft rows for new streets go in the pull request, to check by hand, and its description
+      # lists them, with the streets gone since the published street shapes. The map is built
+      # after, so new streets get labelled.
+      - name: Add new streets to the street index
+        if: steps.pin.outputs.changed
+        run: |
+          mkdir -p pipeline/out
+          shapes=$(curl -fsSL "$R2_PUBLIC_URL/app/manifest/v2.json" | jq -r .map.street_shapes.sha256)
+          curl -fsSL -o pipeline/out/previous-streets.geojson "$R2_PUBLIC_URL/app/street-shapes/$shapes.geojson"
+          ./go build-street-index --previous out/previous-streets.geojson --report out/street-index-report.md
+
+      # A pull request opened by this workflow doesn't start other workflows, so the map is
+      # built and checked here, and the result goes in its description.
       - name: Build and check the map
         id: map
         if: steps.pin.outputs.changed
         continue-on-error: true
         run: ./go build-map
 
-      - name: Build and check the street shapes
-        id: streets
-        if: steps.pin.outputs.changed
-        continue-on-error: true
-        run: ./go build-street-shapes --add-new-streets
-
       - name: Open a pull request
         if: steps.pin.outputs.changed
         env:
           GH_TOKEN: ${{ github.token }}
           MAP: ${{ steps.map.outcome }}
-          STREETS: ${{ steps.streets.outcome }}
         run: |
           today=$(date -u +%Y-%m-%d)
           branch="refresh-osm-$today"
@@ -87,14 +90,11 @@ jobs:
           {
             echo "Pins Geofabrik's OpenStreetMap extract for Israel from $today, $(numfmt --to=si --suffix=B "$(stat -c %s pipeline/israel.osm.pbf)"), kept on R2. Merging it rebuilds the map and street shapes from it on \`main\`."
             echo
-            echo "[This run]($run_url) built them from it to check them:"
+            echo "[This run]($run_url) built the map from it to check it: map checks $(result "$MAP")."
             echo
-            echo "- Map checks $(result "$MAP")"
-            echo "- Street shapes checks $(result "$STREETS")"
-            echo
-            to_check=$(jq '[.streets[] | select(.checked | not)] | length' pipeline/processed/street-index.json)
-            if [ "$to_check" != 0 ]; then
-              echo "**$to_check new streets have rows to check** in \`pipeline/processed/street-index.json\`: look for \`\"checked\": false\`. For each, fix the \`id\` and \`register_name\` or the \`guide_entry\` if they're wrong, setting that part's \`_matched_by\` to \`\"by hand\"\`, and set \`checked\` to \`true\`. Pushing to this branch runs CI, which fails until every row is checked."
+            if [ -s pipeline/out/street-index-report.md ]; then
+              cat pipeline/out/street-index-report.md
+              echo
               echo
             fi
             echo "After merging, pin the new map and street shapes in the app (see pipeline/README.md)."

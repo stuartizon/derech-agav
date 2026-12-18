@@ -6,7 +6,7 @@ from osmium.osm import WAY
 from osmium.osm.mutable import Node, Way
 
 from derech_agav_pipeline.map.street_names import name_streets
-from derech_agav_pipeline.street_index import write_rows
+from derech_agav_pipeline.street_index.rows import write_rows
 
 
 def english_names(path: Path) -> dict[str, set[str | None]]:

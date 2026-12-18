@@ -1,6 +1,6 @@
 """Tests for matching the street guide's entries to the street shapes by Hebrew name."""
 
-from derech_agav_pipeline.street_matches.match import match_streets
+from derech_agav_pipeline.street_index.guide_entries import match_streets
 
 
 def entry(name: str, text: str = "Text.", see: str | None = None, **fields: object) -> dict:
