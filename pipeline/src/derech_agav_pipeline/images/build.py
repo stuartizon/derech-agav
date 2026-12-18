@@ -2,8 +2,10 @@
 
 Each image is named by a hash of what it's made from: its Commons file, the part of it used,
 and the crop's size and version. So the name of every image is known from the file alone, and
-only the images not yet on R2 are downloaded and cropped. Every image's credit is read from
-Commons each time, so it follows any change made there.
+only the images not built before are downloaded and cropped. The app checks each image it
+downloads against the SHA-256 of its bytes, so that's what the image is stored under on R2, and
+each name built before is listed with it. Every image's credit is read from Commons each time,
+so it follows any change made there.
 """
 
 import hashlib
@@ -38,11 +40,15 @@ def image_name(image: dict) -> str:
     return hashlib.sha256(json.dumps(inputs).encode()).hexdigest()
 
 
-def build_images(images: dict[str, dict], on_r2: set[str], commons: Commons, out: Path) -> dict:
-    """Each story's image name and credit, by the story's Hebrew name.
+def build_images(
+    images: dict[str, dict], built_before: dict[str, str], commons: Commons, out: Path
+) -> tuple[dict, dict[str, str]]:
+    """Each story's image, by the story's Hebrew name: its bytes' `sha256` and its `credit`.
 
-    Writes each image whose name isn't in `on_r2` into `out` as <name>.webp, for uploading to R2
-    under app/pictures/. Raises ImageError if a file isn't on Commons or its licence can't be met.
+    `built_before` gives the SHA-256 of the bytes of each image built before, by its name. Writes
+    each other image into `out` as <sha256>.webp, for uploading to R2 under app/pictures/, and
+    also returns their SHA-256s by name. Raises ImageError if a file isn't on Commons or its
+    licence can't be met.
     """
     files = commons.files(sorted({image["file"] for image in images.values()}))
     missing = sorted({image["file"] for image in images.values()} - set(files))
@@ -54,10 +60,12 @@ def build_images(images: dict[str, dict], on_r2: set[str], commons: Commons, out
     if unusable:
         raise ImageError(f"Licence can't be met: {', '.join(unusable)}")
     out.mkdir(parents=True, exist_ok=True)
+    sha256s = dict(built_before)
+    new: dict[str, str] = {}
     built = {}
     for key, image in images.items():
         name, file = image_name(image), files[image["file"]]
-        if name not in on_r2 and not (out / f"{name}.webp").exists():
+        if name not in sha256s:
             part = image.get("part")
             # A part is chosen to frame who or what the story is about, so no face is looked for.
             webp = square_picture(
@@ -65,9 +73,10 @@ def build_images(images: dict[str, dict], on_r2: set[str], commons: Commons, out
                 faces=part is None,
                 part=tuple(part) if part else None,
             )
-            (out / f"{name}.webp").write_bytes(webp)
+            sha256s[name] = new[name] = hashlib.sha256(webp).hexdigest()
+            (out / f"{sha256s[name]}.webp").write_bytes(webp)
         built[key] = {
-            "sha256": name,
+            "sha256": sha256s[name],
             "credit": {
                 "author": file["author"],
                 "licence": file["licence"],
@@ -75,4 +84,4 @@ def build_images(images: dict[str, dict], on_r2: set[str], commons: Commons, out
                 "source": file["page"],
             },
         }
-    return built
+    return built, new

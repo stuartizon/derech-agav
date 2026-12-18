@@ -73,9 +73,9 @@ jobs:
       - name: Build the images and upload the new ones to R2
         run: |
           mkdir -p pipeline/out
-          aws s3api list-objects-v2 --endpoint-url "$R2_ENDPOINT" --bucket derech-agav --prefix app/pictures/ \
-              --query 'Contents[].Key' --output text | tr '\t' '\n' | sed 's#.*/##' > pipeline/out/images-on-r2.txt
-          pipeline/go build-images out/images-on-r2.txt
+          aws s3api list-objects-v2 --endpoint-url "$R2_ENDPOINT" --bucket derech-agav --prefix processed/images/ \
+              --query 'Contents[].Key' --output text | tr '\t' '\n' | sed 's#.*/##' | grep -v '^None$' > pipeline/out/images-built.txt || true
+          pipeline/go build-images out/images-built.txt
           .github/scripts/upload-images-to-r2 pipeline/out/images
 
       - name: Put the review page on R2

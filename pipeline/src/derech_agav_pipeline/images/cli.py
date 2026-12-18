@@ -28,23 +28,34 @@ def find_main() -> None:
 
 def build_main() -> None:
     parser = argparse.ArgumentParser(
-        description="Crop each story's image from Commons, unless it's on R2 already, and list "
-        "every image's name and credit."
+        description="Crop each story's image from Commons, unless it was built before, and list "
+        "every image's SHA-256 and credit."
     )
     parser.add_argument("images", type=Path, help="the JSON file of images")
-    parser.add_argument("on_r2", type=Path, help="text file of the image names already on R2")
-    parser.add_argument("out", type=Path, help="folder to write the new images to, for uploading")
-    parser.add_argument("built", type=Path, help="JSON file to write each image's name and credit")
-    args = parser.parse_args()
-    on_r2 = set()
-    if args.on_r2.exists():
-        on_r2 = {line.removesuffix(".webp") for line in args.on_r2.read_text().split()}
-    built = build_images(
-        json.loads(args.images.read_text())["images"], on_r2, Wikimedia(), args.out
+    parser.add_argument(
+        "built_before",
+        type=Path,
+        help="text file of the images built before, one <name>-<sha256> to a line",
     )
+    parser.add_argument("out", type=Path, help="folder to write the new images to, for uploading")
+    parser.add_argument(
+        "built", type=Path, help="JSON file to write each image's SHA-256 and credit"
+    )
+    args = parser.parse_args()
+    before = {}
+    if args.built_before.exists():
+        before = dict(line.split("-") for line in args.built_before.read_text().split())
+    built, new = build_images(
+        json.loads(args.images.read_text())["images"], before, Wikimedia(), args.out
+    )
+    # One empty file for each new image, named by both its hashes, to put beside it on R2.
+    names = args.out / "names"
+    names.mkdir(parents=True, exist_ok=True)
+    for name, sha256 in new.items():
+        (names / f"{name}-{sha256}").touch()
     args.built.parent.mkdir(parents=True, exist_ok=True)
     args.built.write_text(json.dumps({"images": built}, ensure_ascii=False, indent=2) + "\n")
-    print(f"Built {len(list(args.out.glob('*.webp')))} new images of {len(built)}")
+    print(f"Built {len(new)} new images of {len(built)}")
 
 
 def review_main() -> None:
