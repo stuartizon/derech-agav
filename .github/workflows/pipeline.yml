@@ -12,7 +12,6 @@ on:
   pull_request:
     paths: &pipeline
       - "pipeline/**"
-      - "schema/**"
       - "docker-compose.yml"
       - "go"
       - ".github/workflows/pipeline.yml"
