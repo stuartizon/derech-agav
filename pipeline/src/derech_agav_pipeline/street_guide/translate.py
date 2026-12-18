@@ -89,8 +89,10 @@ def translate_guide(
 
     Each translation has its entry's `id` and Hebrew heading, `he_name`. Translations already
     in the file are kept while their Hebrew entry is still in the guide unchanged, and new ones
-    are added. Pointers to other entries have no text, so
-    they're left out.
+    are added. With names, a translation whose Hebrew has changed is also kept, out of date,
+    unless it's named, so a run only for some stories loses none of the others: it says which
+    it kept, for a run without names to translate again. Pointers to other entries have no
+    text, so they're left out.
     """
     guide = json.loads(guide_path.read_text())["entries"]
     hebrew = [e for e in guide if not e["see"]]
@@ -106,8 +108,11 @@ def translate_guide(
             raise ValueError("; ".join(problems))
 
     done = {}
+    by_id = {}
     if out_path.exists():
-        done = {e["input_hash"]: e for e in json.loads(out_path.read_text())["entries"]}
+        previous = json.loads(out_path.read_text())["entries"]
+        done = {e["input_hash"]: e for e in previous}
+        by_id = {e["id"]: e for e in previous}
 
     english = []
     for entry in hebrew:
@@ -118,6 +123,9 @@ def translate_guide(
             _write(out_path, english + [_story(entry, done[key])])
         if key in done:
             english.append(_story(entry, done[key]))
+        elif entry["id"] in by_id:
+            print(f"{entry['name']}: kept out of date, its Hebrew has changed", flush=True)
+            english.append(_story(entry, by_id[entry["id"]]))
 
     _write(out_path, english)
     return english
