@@ -35,11 +35,11 @@ data class StoryFile(val name: String, val sha256: String?, val path: String) {
 }
 
 /**
- * The manifest's path. Its v2 is the manifest's format version, which changes only when a change
+ * The manifest's path. Its v3 is the manifest's format version, which changes only when a change
  * would break apps that already read it. Every other file is named by its hash, so only the
  * manifest has a version.
  */
-const val MANIFEST = "app/manifest/v2.json"
+const val MANIFEST = "app/manifest/v3.json"
 
 /**
  * Downloads the stories: the stories file that a small manifest points to, and every recording

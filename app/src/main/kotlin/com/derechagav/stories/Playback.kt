@@ -101,7 +101,7 @@ class Playback(private val narrator: Narrator) {
 
     /** The walk's stories, in the order you first walked onto their streets. */
     private var walkStories: List<WalkStory> = emptyList()
-    private val played = mutableSetOf<String>()
+    private val played = mutableSetOf<Int>()
     /** Where the story in the player is in [walkStories], or -1 before the first. */
     private var playingAt = -1
     /** How far into the story's recording it is, in milliseconds. */

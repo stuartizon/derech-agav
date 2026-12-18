@@ -191,10 +191,7 @@ jobs:
         run: |
           aws s3api list-objects-v2 --endpoint-url "$R2_ENDPOINT" --bucket derech-agav --prefix app/audio/ \
               --query 'Contents[].Key' --output text | tr '\t' '\n' | sed 's#.*/##' > pipeline/out/recordings-on-r2.txt
-          # Until the first v3 manifest is published, the map it keeps is the one v2 names.
           aws s3 cp --endpoint-url "$R2_ENDPOINT" --no-progress s3://derech-agav/app/manifest/v3.json \
-              pipeline/out/current-manifest.json ||
-            aws s3 cp --endpoint-url "$R2_ENDPOINT" --no-progress s3://derech-agav/app/manifest/v2.json \
               pipeline/out/current-manifest.json || echo "There's no manifest on R2 yet."
           if [ -n "$TILES" ]; then
             pipeline/go build-manifest out/recordings-on-r2.txt --tiles "$TILES" --street-shapes "$STREET_SHAPES"
