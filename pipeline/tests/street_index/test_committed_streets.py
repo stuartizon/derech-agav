@@ -6,7 +6,7 @@ from pathlib import Path
 
 from derech_agav_pipeline.street_index.ids import FIRST_OWN_ID
 
-PIPELINE = Path(__file__).parents[1]
+PIPELINE = Path(__file__).parents[2]
 
 
 def rows() -> list[dict]:

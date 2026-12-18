@@ -164,7 +164,7 @@ case "$command" in
     build-map)
         need_osm
         build_map israel.osm.pbf lookup/street-index.json out
-        pipeline uv run --locked pytest map_checks
+        pipeline uv run --locked pytest checks/map
         ;;
     build-street-index)
         need_osm
@@ -174,14 +174,14 @@ case "$command" in
     build-street-shapes)
         need_osm
         pipeline uv run --locked build-street-shapes israel.osm.pbf lookup/street-index.json out/streets.geojson
-        pipeline uv run --locked pytest street_shapes_checks
+        pipeline uv run --locked pytest checks/street_shapes
         ;;
     fetch-street-register)
         pipeline uv run --locked fetch-street-register raw/street-register.json
         ;;
     fetch-street-guide)
         pipeline uv run --locked fetch-street-guide raw/street-guide.json "$@"
-        pipeline uv run --locked pytest street_guide_checks
+        pipeline uv run --locked pytest checks/street_guide
         ;;
     translate-street-guide)
         pipeline uv run --locked translate-street-guide raw/street-guide.json lookup/street-index.json raw/street-register.json \
