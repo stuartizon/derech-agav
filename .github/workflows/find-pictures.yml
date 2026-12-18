@@ -56,7 +56,7 @@ jobs:
           mapfile -t names < <(printf '%s\n' "$NAMES" | sed '/^[[:space:]]*$/d')
           flags=()
           if [ "$AGAIN" = true ]; then flags+=(--again); fi
-          ./go find-pictures "${flags[@]}" "${names[@]}" | tee find.log
+          pipeline/go find-pictures "${flags[@]}" "${names[@]}" | tee find.log
           grep '^Found' find.log >> "$GITHUB_STEP_SUMMARY" || true
 
       # Even after a failure, upload what the run found: it saves as it goes.
@@ -86,7 +86,7 @@ jobs:
       - name: Put the review page on R2
         if: always() && steps.upload.outcome == 'success'
         run: |
-          ./go review-pictures
+          pipeline/go review-pictures
           key="review/pictures-${GITHUB_REF_NAME//\//-}.html"
           aws s3 cp --endpoint-url "$R2_ENDPOINT" --no-progress \
             --content-type "text/html; charset=utf-8" --cache-control "no-cache" \

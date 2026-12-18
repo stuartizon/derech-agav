@@ -1,6 +1,6 @@
 name: Translate street guide
 
-# Runs ./go translate-street-guide on the branch it's started on, and commits the translation
+# Runs pipeline/go translate-street-guide on the branch it's started on, and commits the translation
 # back to that branch, so a long run doesn't need anyone's own computer to stay on. It costs
 # money, so it only runs by hand from the Actions tab. Needs the ANTHROPIC_API_KEY secret.
 
@@ -31,7 +31,7 @@ jobs:
           NAMES: ${{ inputs.names }}
         run: |
           mapfile -t names < <(printf '%s\n' "$NAMES" | sed '/^[[:space:]]*$/d')
-          ./go translate-street-guide "${names[@]}" | tee translate.log
+          pipeline/go translate-street-guide "${names[@]}" | tee translate.log
           grep -E ' → |left .* out|Respelled|Wrote .* openings' translate.log >> "$GITHUB_STEP_SUMMARY" || true
 
       # Even after a failure, keep what the run has paid for: it saves after every entry.
