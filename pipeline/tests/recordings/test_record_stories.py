@@ -99,6 +99,7 @@ def test_an_mp3_fades_in_so_a_take_that_starts_loud_does_not_burst_in() -> None:
 
 
 RACHEL = {
+    "id": 1570,
     "he_name": "רחל",
     "name": "Rachel",
     "text": "Rachel settled in Rehovot.",
@@ -106,6 +107,7 @@ RACHEL = {
     "replaces": "",
 }
 SHABAZI = {
+    "id": 1801,
     "he_name": "שבזי, שלום",
     "name": "Shalom Shabazi",
     "text": "He was born in Shabaz.",
@@ -169,24 +171,24 @@ def record(
 
 def test_records_the_spoken_text_and_lists_the_recording(tmp_path: Path) -> None:
     voice = FakeVoice()
-    assert record(tmp_path, voice, ["Rachel"]) == ["רחל"]
+    assert record(tmp_path, voice, ["Rachel"]) == ["1570"]
 
     assert voice.said == ["רָחֵל Street is named for a poet. רָחֵל settled in Rehovot."]
     mp3 = sound(2000, 49).tobytes()
     sha256 = hashlib.sha256(mp3).hexdigest()
     assert (tmp_path / "out" / f"{sha256}.mp3").read_bytes() == mp3
     listed = json.loads((tmp_path / "made.json").read_text())["recordings"]
-    assert list(listed) == ["רחל"]
+    assert list(listed) == ["1570"]
     # Where it is follows from its hash, so the stories file adds the address when published.
-    assert "url" not in listed["רחל"]
-    assert listed["רחל"]["sha256"] == sha256
-    assert listed["רחל"]["seconds"] == pytest.approx(0.5 + 49 / 50 + 0.5)
-    assert listed["רחל"]["recording_hash"]
-    assert listed["רחל"]["recorded_at"] == "2026-12-12T07:41:05Z"
+    assert "url" not in listed["1570"]
+    assert listed["1570"]["sha256"] == sha256
+    assert listed["1570"]["seconds"] == pytest.approx(0.5 + 49 / 50 + 0.5)
+    assert listed["1570"]["recording_hash"]
+    assert listed["1570"]["recorded_at"] == "2026-12-12T07:41:05Z"
 
 
 def test_finds_stories_by_hebrew_or_english_name(tmp_path: Path) -> None:
-    assert record(tmp_path, FakeVoice(), ["שבזי, שלום", "Rachel"]) == ["שבזי, שלום", "רחל"]
+    assert record(tmp_path, FakeVoice(), ["שבזי, שלום", "Rachel"]) == ["1801", "1570"]
 
 
 def test_fails_on_a_story_it_does_not_know(tmp_path: Path) -> None:
@@ -197,32 +199,32 @@ def test_fails_on_a_story_it_does_not_know(tmp_path: Path) -> None:
 def test_does_not_record_an_unchanged_story_again(tmp_path: Path) -> None:
     record(tmp_path, FakeVoice(), ["Rachel"])
     voice = FakeVoice()
-    assert record(tmp_path, voice, ["Rachel", "Shalom Shabazi"]) == ["שבזי, שלום"]
+    assert record(tmp_path, voice, ["Rachel", "Shalom Shabazi"]) == ["1801"]
     assert voice.said == ["Shabazi Street. He was born in Shabaz."]
     assert list(json.loads((tmp_path / "made.json").read_text())["recordings"]) == [
-        "רחל",
-        "שבזי, שלום",
+        "1570",
+        "1801",
     ]
 
 
 def test_records_a_story_again_when_its_text_changes(tmp_path: Path) -> None:
     record(tmp_path, FakeVoice(), ["Rachel"])
     (tmp_path / "pointed.json").write_text(json.dumps({"Rachel": "רָחֵל", "Rehovot": "רְחוֹבוֹת"}))
-    assert record(tmp_path, FakeVoice(), ["Rachel"]) == ["רחל"]
+    assert record(tmp_path, FakeVoice(), ["Rachel"]) == ["1570"]
 
 
 def test_records_a_story_again_when_asked(tmp_path: Path) -> None:
     record(tmp_path, FakeVoice(), ["Rachel"])
-    assert record(tmp_path, FakeVoice(), ["Rachel"], again=True) == ["רחל"]
+    assert record(tmp_path, FakeVoice(), ["Rachel"], again=True) == ["1570"]
 
 
 def test_records_the_stories_in_batches(tmp_path: Path) -> None:
     voice = FakeVoice()
     names = ["Rachel", "Shalom Shabazi"]
-    assert sorted(record(tmp_path, voice, names, batch_size=1)) == ["רחל", "שבזי, שלום"]
+    assert sorted(record(tmp_path, voice, names, batch_size=1)) == ["1570", "1801"]
     assert len(voice.batches) == 2
     listed = json.loads((tmp_path / "made.json").read_text())["recordings"]
-    assert list(listed) == ["רחל", "שבזי, שלום"]
+    assert list(listed) == ["1570", "1801"]
 
 
 class OneFailsVoice(FakeVoice):
@@ -233,8 +235,8 @@ class OneFailsVoice(FakeVoice):
 
 
 def test_lists_only_the_stories_that_got_a_take(tmp_path: Path) -> None:
-    assert record(tmp_path, OneFailsVoice(), ["Rachel", "Shalom Shabazi"]) == ["שבזי, שלום"]
-    assert list(json.loads((tmp_path / "made.json").read_text())["recordings"]) == ["שבזי, שלום"]
+    assert record(tmp_path, OneFailsVoice(), ["Rachel", "Shalom Shabazi"]) == ["1801"]
+    assert list(json.loads((tmp_path / "made.json").read_text())["recordings"]) == ["1801"]
 
 
 class FlagsRachel:
@@ -267,8 +269,8 @@ def test_checks_each_take_against_the_text_shown_and_recorded(tmp_path: Path) ->
 def test_takes_a_flagged_story_again(tmp_path: Path) -> None:
     voice = FakeVoice()
     assert record(tmp_path, voice, ["Rachel", "Shalom Shabazi"], check=FlagsRachel(1)) == [
-        "שבזי, שלום",
-        "רחל",
+        "1801",
+        "1570",
     ]
     assert voice.batches == [
         [
@@ -277,15 +279,15 @@ def test_takes_a_flagged_story_again(tmp_path: Path) -> None:
         ],
         ["רָחֵל Street is named for a poet. רָחֵל settled in Rehovot."],
     ]
-    assert "problems" not in json.loads((tmp_path / "made.json").read_text())["recordings"]["רחל"]
+    assert "problems" not in json.loads((tmp_path / "made.json").read_text())["recordings"]["1570"]
 
 
 def test_keeps_the_problems_of_a_story_still_flagged_after_four_more_takes(tmp_path: Path) -> None:
     voice = FakeVoice()
-    assert record(tmp_path, voice, ["Rachel"], check=FlagsRachel(6)) == ["רחל"]
+    assert record(tmp_path, voice, ["Rachel"], check=FlagsRachel(6)) == ["1570"]
     assert len(voice.said) == 5
     listed = json.loads((tmp_path / "made.json").read_text())["recordings"]
-    assert listed["רחל"]["problems"] == [{"written": "Rachel", "heard": "Rahel"}]
+    assert listed["1570"]["problems"] == [{"written": "Rachel", "heard": "Rahel"}]
 
 
 def test_says_each_story_as_it_is_recorded(
@@ -358,6 +360,6 @@ class BatchesAtOnceVoice(FakeVoice):
 def test_sends_all_the_batches_before_waiting_for_any(tmp_path: Path) -> None:
     voice = BatchesAtOnceVoice()
     recorded = record(tmp_path, voice, ["Rachel", "Shalom Shabazi"], batch_size=1)
-    assert sorted(recorded) == sorted(["רחל", "שבזי, שלום"])
+    assert sorted(recorded) == sorted(["1570", "1801"])
     listed = json.loads((tmp_path / "made.json").read_text())["recordings"]
-    assert list(listed) == ["רחל", "שבזי, שלום"]
+    assert list(listed) == ["1570", "1801"]

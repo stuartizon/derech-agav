@@ -17,13 +17,13 @@ def register_row(code: int, name: str) -> dict:
     return {"code": code, "official_code": code, "name": name}
 
 
-def entry(name: str) -> dict:
-    return {"name": name, "other_names": [], "see": None, "text": "Text."}
+def entry(id: int, name: str) -> dict:
+    return {"id": id, "name": name, "other_names": [], "see": None, "text": "Text."}
 
 
 REGISTER = [register_row(404, "דיזנגוף"), register_row(1103, "שדרות רוטשילד")]
-ENTRIES = [entry("דיזנגוף"), entry("רוטשילד, בנימין אדמונד דה, הברון")]
-DIZENGOFF = {"name_osm": "דיזנגוף", "id": 404, "guide_entry": "דיזנגוף", "name_en": "Dizengoff"}
+ENTRIES = [entry(460, "דיזנגוף"), entry(1700, "רוטשילד, בנימין אדמונד דה, הברון")]
+DIZENGOFF = {"id": 404, "name_osm": "דיזנגוף", "story": 460, "name_en": "Dizengoff"}
 
 # The streets' English names in OpenStreetMap.
 NAMES_EN = {"דיזנגוף": "Dizengoff Street", "רוטשילד": "Rothschild Boulevard"}
@@ -44,22 +44,23 @@ def test_fills_in_a_new_street_whose_names_are_the_same() -> None:
 
     # Not a draft, as there's nothing to check.
     assert rows == [
-        {"name_osm": "דיזנגוף", "id": 404, "guide_entry": "דיזנגוף", "name_en": "Dizengoff Street"}
+        {"id": 404, "name_osm": "דיזנגוף", "story": 460, "name_en": "Dizengoff Street"}
     ]
-    # How it matched is only for the report on the new streets.
+    # How it matched, and the story's heading, are only for the report on the new streets.
     assert new == [
         {
             **rows[0],
             "register_name": "דיזנגוף",
+            "story_name": "דיזנגוף",
             "id_matched_by": "same name",
-            "guide_entry_matched_by": "same name",
+            "story_matched_by": "same name",
         }
     ]
 
 
 def test_leaves_a_new_street_with_no_english_name_for_a_person_to_check() -> None:
     register = [*REGISTER, register_row(4031, "רח 1019"), register_row(1137, "ביאליק")]
-    entries = [*ENTRIES, entry("ביאליק")]
+    entries = [*ENTRIES, entry(240, "ביאליק")]
 
     rows, _ = add_rows({"ביאליק": line(0), "1019": line(0.01)}, NAMES_EN, register, entries, [])
 
@@ -81,7 +82,7 @@ def test_leaves_anything_less_sure_for_a_person_to_check() -> None:
         {
             "name_osm": "גשר יהודית",
             "id": FIRST_OWN_ID,
-            "guide_entry": None,
+            "story": None,
             "name_en": None,
             "draft": True,
         },
@@ -90,12 +91,12 @@ def test_leaves_anything_less_sure_for_a_person_to_check() -> None:
         {
             "name_osm": "רוטשילד",
             "id": 1103,
-            "guide_entry": "רוטשילד, בנימין אדמונד דה, הברון",
+            "story": 1700,
             "name_en": "Rothschild Boulevard",
             "draft": True,
         },
     ]
-    assert [(n["name_osm"], n["id_matched_by"], n["guide_entry_matched_by"]) for n in new] == [
+    assert [(n["name_osm"], n["id_matched_by"], n["story_matched_by"]) for n in new] == [
         ("גשר יהודית", "own", "none"),
         ("רוטשילד", "similar name", "similar name"),
     ]
@@ -104,14 +105,14 @@ def test_leaves_anything_less_sure_for_a_person_to_check() -> None:
 
 def test_writes_one_row_per_line_id_first_sorted_by_osm_name(tmp_path: Path) -> None:
     path = tmp_path / "street-index.json"
-    bezalel = {"name_osm": "בצלאל", "id": 1020, "guide_entry": None, "name_en": "Bezalel"}
+    bezalel = {"name_osm": "בצלאל", "id": 1020, "story": None, "name_en": "Bezalel"}
 
     write_rows(path, [DIZENGOFF, bezalel])
 
     assert path.read_text() == (
         '{\n  "streets": [\n'
-        '    {"id": 1020, "name_osm": "בצלאל", "guide_entry": null, "name_en": "Bezalel"},\n'
-        '    {"id": 404, "name_osm": "דיזנגוף", "guide_entry": "דיזנגוף", "name_en": "Dizengoff"}\n'
+        '    {"id": 1020, "name_osm": "בצלאל", "story": null, "name_en": "Bezalel"},\n'
+        '    {"id": 404, "name_osm": "דיזנגוף", "story": 460, "name_en": "Dizengoff"}\n'
         "  ]\n}\n"
     )
     assert read_rows(path) == [bezalel, DIZENGOFF]

@@ -97,7 +97,7 @@ def build_index(fixture_extract: Path, tmp_path: Path, rows: list[dict]) -> tupl
     guide = tmp_path / "street-guide.json"
     guide.write_text(
         json.dumps(
-            {"entries": [{"name": "דיזנגוף, מאיר", "other_names": [], "see": None, "text": "T."}]}
+            {"entries": [{"id": 460, "name": "דיזנגוף, מאיר", "other_names": [], "see": None, "text": "T."}]}
         )
     )
     street_index = tmp_path / "street-index.json"
@@ -137,7 +137,7 @@ def test_writes_the_streets_as_geojson(fixture_extract: Path, tmp_path: Path) ->
 
 
 def test_gives_each_street_the_id_in_its_row(fixture_extract: Path, tmp_path: Path) -> None:
-    bialik = {"name_osm": "ביאליק", "id": 1234, "guide_entry": None, "name_en": "Bialik"}
+    bialik = {"name_osm": "ביאליק", "id": 1234, "story": None, "name_en": "Bialik"}
 
     out = build(fixture_extract, tmp_path, [bialik])
 
@@ -150,7 +150,7 @@ def test_gives_each_street_the_english_name_in_its_row(
     fixture_extract: Path, tmp_path: Path
 ) -> None:
     # OpenStreetMap has no English name for Bialik, and calls Dizengoff "Dizengoff Street".
-    bialik = {"name_osm": "ביאליק", "id": 1234, "guide_entry": None, "name_en": "Bialik"}
+    bialik = {"name_osm": "ביאליק", "id": 1234, "story": None, "name_en": "Bialik"}
     dizengoff = {**bialik, "name_osm": "דיזנגוף", "id": 404, "name_en": "Dizengoff"}
 
     out = build(fixture_extract, tmp_path, [bialik, dizengoff])
@@ -169,18 +169,18 @@ def test_adds_rows_for_new_streets(fixture_extract: Path, tmp_path: Path) -> Non
     assert rows["דיזנגוף"] == {
         "name_osm": "דיזנגוף",
         "id": 404,
-        "guide_entry": "דיזנגוף, מאיר",
+        "story": 460,
         "name_en": "Dizengoff Street",
         # Only the surname is in the street's name, so the entry needs checking.
         "draft": True,
     }
     assert [n["name_osm"] for n in new] == list(rows)
     dizengoff = next(n for n in new if n["name_osm"] == "דיזנגוף")
-    assert dizengoff["guide_entry_matched_by"] == "similar name"
+    assert dizengoff["story_matched_by"] == "similar name"
 
 
 def test_keeps_the_rows_already_in_the_street_index(fixture_extract: Path, tmp_path: Path) -> None:
-    bialik = {"name_osm": "ביאליק", "id": 1234, "guide_entry": None, "name_en": "Bialik"}
+    bialik = {"name_osm": "ביאליק", "id": 1234, "story": None, "name_en": "Bialik"}
 
     street_index, new = build_index(fixture_extract, tmp_path, [bialik])
 

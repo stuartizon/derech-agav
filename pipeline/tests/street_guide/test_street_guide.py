@@ -434,6 +434,7 @@ class TestFetchGuide:
             ("ת", "נופך, יצחק"),
         ]
         assert guide["entries"][0] == {
+            "id": 1,
             "name": "שקד",
             "other_names": [],
             "street_type": None,
@@ -444,3 +445,46 @@ class TestFetchGuide:
             "letter": "ש",
             "revision": 1067759,
         }
+
+    def test_numbers_the_entries_in_order(self, tmp_path: Path) -> None:
+        out = tmp_path / "street-guide.json"
+
+        fetch_guide(out, letters=["ש"], get_json=_one_page("== שקד ==\nעץ.\n== שקמה ==\nעץ אחר."))
+
+        entries = json.loads(out.read_text())["entries"]
+        assert [(e["id"], e["name"]) for e in entries] == [(1, "שקד"), (2, "שקמה")]
+        assert next(iter(entries[0])) == "id"
+
+    def test_keeps_each_entry_s_id_and_numbers_new_ones_after_the_highest(
+        self, tmp_path: Path
+    ) -> None:
+        out = tmp_path / "street-guide.json"
+        fetch_guide(out, letters=["ש"], get_json=_one_page("== שקד ==\nעץ.\n== שקמה ==\nעץ אחר."))
+
+        fetch_guide(out, letters=["ש"], get_json=_one_page("== שועל ==\nחיה.\n== שקמה ==\nעץ אחר."))
+
+        entries = json.loads(out.read_text())["entries"]
+        # שקד is gone, and its ID is never given to another entry.
+        assert [(e["id"], e["name"]) for e in entries] == [(3, "שועל"), (2, "שקמה")]
+
+    def test_keeps_the_id_of_an_entry_whose_heading_was_fixed(self, tmp_path: Path) -> None:
+        out = tmp_path / "street-guide.json"
+        fetch_guide(out, letters=["ש"], get_json=_one_page("== שקד ==\nעץ.\n== שקמא ==\nעץ אחר."))
+
+        fetch_guide(out, letters=["ש"], get_json=_one_page("== שקד ==\nעץ.\n== שקמה ==\nעץ אחר."))
+
+        entries = json.loads(out.read_text())["entries"]
+        assert [(e["id"], e["name"]) for e in entries] == [(1, "שקד"), (2, "שקמה")]
+
+    def test_tells_entries_with_the_same_heading_apart_by_their_text(self, tmp_path: Path) -> None:
+        out = tmp_path / "street-guide.json"
+        fetch_guide(out, letters=["ש"], get_json=_one_page("== שקד ==\nעץ.\n== שקד ==\nפרי."))
+
+        fetch_guide(out, letters=["ש"], get_json=_one_page("== שקד ==\nפרי.\n== שקד ==\nעץ."))
+
+        entries = json.loads(out.read_text())["entries"]
+        assert [(e["id"], e["text"]) for e in entries] == [(2, "פרי."), (1, "עץ.")]
+
+
+def _one_page(text: str) -> FakeWikisource:
+    return FakeWikisource({"מדריך רחובות תל אביב יפו/ש": (1, text)})

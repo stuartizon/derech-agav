@@ -14,8 +14,8 @@ def stories() -> list[dict]:
     return json.loads((PIPELINE / "data/processed/street-guide.en.json").read_text())["entries"]
 
 
-def test_each_image_is_for_a_story_by_its_hebrew_and_english_names() -> None:
-    names = {story["he_name"]: story["name"] for story in stories()}
+def test_each_image_is_for_a_story_by_its_id_and_english_name() -> None:
+    names = {str(story["id"]): story["name"] for story in stories()}
 
     wrong = [key for key, image in images().items() if names.get(key) != image["name"]]
 

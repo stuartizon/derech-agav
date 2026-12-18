@@ -12,8 +12,9 @@ from derech_agav_pipeline.street_guide.translate import (
 )
 
 
-def hebrew(name: str, text: str, see: str | None = None) -> dict:
+def hebrew(id: int, name: str, text: str, see: str | None = None) -> dict:
     return {
+        "id": id,
         "name": name,
         "other_names": [],
         "street_type": None,
@@ -26,9 +27,9 @@ def hebrew(name: str, text: str, see: str | None = None) -> dict:
     }
 
 
-NORDAU = hebrew('נורדאו, מקס, ד"ר', "סופר ועיתונאי, רופא וממנהיגי הציונות.")
-LASSALLE = hebrew("לסל, פרדיננד", "הוגה דעות ומנהיג סוציאליסטי גרמני־יהודי.")
-POINTER = hebrew("נורדאו", "", see='נורדאו, מקס, ד"ר')
+NORDAU = hebrew(7, 'נורדאו, מקס, ד"ר', "סופר ועיתונאי, רופא וממנהיגי הציונות.")
+LASSALLE = hebrew(5, "לסל, פרדיננד", "הוגה דעות ומנהיג סוציאליסטי גרמני־יהודי.")
+POINTER = hebrew(8, "נורדאו", "", see='נורדאו, מקס, ד"ר')
 
 
 class FakeTranslator:
@@ -54,6 +55,8 @@ class TestTranslateGuide:
         translate_guide(guide, out, FakeTranslator(), names=["לסל, פרדיננד"])
 
         [entry] = json.loads(out.read_text())["entries"]
+        assert next(iter(entry)) == "id"
+        assert entry["id"] == 5
         assert entry["he_name"] == "לסל, פרדיננד"
         assert entry["name"] == "EN לסל, פרדיננד"
         assert entry["text"] == f"EN {LASSALLE['text']}"

@@ -1,7 +1,6 @@
 """Checks on the committed street index, which is edited by hand."""
 
 import json
-from collections import Counter
 from pathlib import Path
 
 from derech_agav_pipeline.street_index.ids import FIRST_OWN_ID
@@ -18,7 +17,7 @@ def test_no_row_is_a_draft() -> None:
 
     assert drafts == [], (
         "Check these streets' draft rows in pipeline/data/lookup/street-index.json, fix the ID, "
-        'the guide entry or the English name if they\'re wrong, and remove "draft"'
+        'the story or the English name if they\'re wrong, and remove "draft"'
     )
 
 
@@ -29,7 +28,7 @@ def test_has_one_row_per_street_with_only_what_is_used() -> None:
     wrong = [
         row
         for row in streets
-        if set(row) - {"draft"} != {"name_osm", "id", "guide_entry", "name_en"}
+        if set(row) - {"draft"} != {"name_osm", "id", "story", "name_en"}
         or row.get("draft", True) is not True
     ]
     assert wrong == []
@@ -44,13 +43,11 @@ def test_every_id_is_a_code_in_the_street_register_or_one_of_our_own() -> None:
     assert wrong == []
 
 
-def test_every_matched_entry_is_one_entry_with_text_in_the_guide() -> None:
+def test_every_story_is_an_entry_with_text_in_the_guide() -> None:
     guide = json.loads((PIPELINE / "data/raw/street-guide.json").read_text())["entries"]
-    told = Counter(entry["name"] for entry in guide if entry["text"])
+    told = {entry["id"] for entry in guide if entry["text"]}
 
-    wrong = [
-        row for row in rows() if row["guide_entry"] is not None and told[row["guide_entry"]] != 1
-    ]
+    wrong = [row for row in rows() if row["story"] is not None and row["story"] not in told]
 
     assert wrong == []
 
