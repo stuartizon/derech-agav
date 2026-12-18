@@ -173,6 +173,10 @@ def to_mp3(samples: array) -> bytes:
     ).stdout
 
 
+RETAKES = 4
+"""How many more times to take a story whose take has problems, unless told otherwise."""
+
+
 def record_stories(
     en_path: Path,
     pointed_path: Path,
@@ -184,7 +188,7 @@ def record_stories(
     encode: Encode = to_mp3,
     batch_size: int = 25,
     check: Check = lambda shown, spoken, mp3, seconds: [],
-    retakes: int = 2,
+    retakes: int = RETAKES,
     now: Callable[[], datetime] = lambda: datetime.now(UTC),
 ) -> list[str]:
     """Record the named stories, by English or Hebrew name, that have changed, or all of them again.
