@@ -30,12 +30,12 @@ def street_index_main() -> None:
         id_note = row["register_name"] or "an ID of our own"
         entry_note = row["guide_entry"] or "no story"
         print(
-            f"New: {row['street']}: {row['id']}, {id_note} ({row['id_matched_by']}); "
+            f"New: {row['name_osm']}: {row['id']}, {id_note} ({row['id_matched_by']}); "
             f"{entry_note} ({row['guide_entry_matched_by']})"
-            + ("" if row["checked"] else ", to check")
+            + (", to check" if row.get("draft") else "")
         )
     for row in gone:
-        print(f"Gone: {row['street']}: {row['id']}")
+        print(f"Gone: {row['name_osm']}: {row['id']}")
     print(f"Added {len(new)} new streets to {args.streets}; {len(gone)} streets gone")
     if args.report:
         args.report.parent.mkdir(parents=True, exist_ok=True)

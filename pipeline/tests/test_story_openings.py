@@ -15,7 +15,7 @@ def english(he_name: str, name: str, text: str) -> dict:
 
 
 def row(street: str, name_en: str | None, guide_entry: str | None) -> dict:
-    return {"street": street, "name_en": name_en, "guide_entry": guide_entry}
+    return {"name_osm": street, "name_en": name_en, "guide_entry": guide_entry}
 
 
 BIALIK = english(

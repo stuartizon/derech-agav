@@ -13,7 +13,7 @@ so a run only asks again about entries whose streets' names have changed.
 import hashlib
 import json
 import re
-from collections.abc import Callable, Iterable
+from collections.abc import Callable, Iterable, Mapping
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from difflib import SequenceMatcher
 from functools import cache
@@ -114,11 +114,12 @@ class ClaudeRespeller:
         return [{"from": c["from"], "to": c["to"]} for c in json.loads(text)["changes"]]
 
 
-def street_spellings(entry: dict, rows: Iterable[dict]) -> dict:
+def street_spellings(entry: dict, rows: Iterable[dict], register: Mapping[int, str]) -> dict:
     """The English street names an entry's English should follow.
 
     `streets` are the streets named after the entry. `mentioned` are the other streets
-    whose Hebrew name, or whose namesake's surname, appears in the entry's Hebrew text.
+    whose Hebrew name, official name in the `register` (by code), or namesake's surname
+    appears in the entry's Hebrew text.
     """
     named = [r for r in rows if r["name_en"]]
     streets = sorted({r["name_en"] for r in named if r["guide_entry"] == entry["name"]})
@@ -126,13 +127,19 @@ def street_spellings(entry: dict, rows: Iterable[dict]) -> dict:
         (form, r["name_en"])
         for r in named
         if r["guide_entry"] != entry["name"]
-        for form in _hebrew_forms(r)
+        for form in _hebrew_forms(r, register.get(r["id"]))
         if _mentions(entry["text"], form)
     }
     return {
         "streets": streets,
         "mentioned": [{"hebrew": h, "english": e} for h, e in sorted(mentioned)],
     }
+
+
+def official_names(register_path: Path) -> dict[int, str]:
+    """The street register's official name for each official code."""
+    rows = json.loads(register_path.read_text())["rows"]
+    return {row["code"]: row["name"] for row in rows if row["code"] == row["official_code"]}
 
 
 def apply_changes(english: dict, changes: list[dict]) -> tuple[dict, list[dict]]:
@@ -159,6 +166,7 @@ def apply_changes(english: dict, changes: list[dict]) -> tuple[dict, list[dict]]
 def respell_guide(
     guide_path: Path,
     index_path: Path,
+    register_path: Path,
     en_path: Path,
     respell: Respell,
     names: list[str] | None = None,
@@ -171,6 +179,7 @@ def respell_guide(
     """
     hebrew = {e["name"]: e for e in json.loads(guide_path.read_text())["entries"]}
     rows = json.loads(index_path.read_text())["streets"]
+    register = official_names(register_path)
     english = json.loads(en_path.read_text())
 
     todo = []
@@ -178,7 +187,7 @@ def respell_guide(
         he = hebrew.get(entry["he_name"])
         if he is None or (names is not None and he["name"] not in names):
             continue
-        spellings = street_spellings(he, rows)
+        spellings = street_spellings(he, rows, register)
         key = spellings_hash(spellings)
         if entry.get("spellings_hash") != key:
             todo.append((i, he, spellings, key))
@@ -293,9 +302,9 @@ def _any(spellings: dict) -> bool:
     return bool(spellings["streets"] or spellings["mentioned"])
 
 
-def _hebrew_forms(row: dict) -> set[str]:
+def _hebrew_forms(row: dict, register_name: str | None) -> set[str]:
     """Ways the Hebrew text might name a street: its names, and its namesake's surname."""
-    forms = {row["street"], row["register_name"]}
+    forms = {row["name_osm"], register_name}
     if row["guide_entry"]:
         forms.add(row["guide_entry"].split(",")[0].strip())
     # Very short forms are too often ordinary words.

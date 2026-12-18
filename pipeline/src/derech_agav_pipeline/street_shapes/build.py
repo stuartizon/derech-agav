@@ -116,7 +116,7 @@ def build_streets(osm_path: Path, streets_path: Path, out_path: Path) -> list[St
     A street with no row fails the build. Returns the streets.
     """
     streets = read_streets(osm_path, read_city(osm_path))
-    by_street = {row["street"]: row for row in read_rows(streets_path)}
+    by_street = {row["name_osm"]: row for row in read_rows(streets_path)}
     missing = [street.name for street in streets if street.name not in by_street]
     if missing:
         raise ValueError(

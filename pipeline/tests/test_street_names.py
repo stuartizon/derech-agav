@@ -24,9 +24,9 @@ def named(fixture_extract: Path, tmp_path: Path) -> Path:
     write_rows(
         index,
         [
-            {"street": "דיזנגוף", "name_en": "Dizengoff"},
-            {"street": "ביאליק", "name_en": "Bialik"},
-            {"street": "נמיר", "name_en": None},
+            {"name_osm": "דיזנגוף", "name_en": "Dizengoff"},
+            {"name_osm": "ביאליק", "name_en": "Bialik"},
+            {"name_osm": "נמיר", "name_en": None},
         ],
     )
     out = tmp_path / "named.osm.pbf"
@@ -60,7 +60,7 @@ def test_a_street_named_with_hebrew_quote_marks_takes_the_name_of_its_row(tmp_pa
     writer.add_way(Way(id=1, nodes=[1, 2], tags=tags, version=1))
     writer.close()
     index = tmp_path / "street-index.json"
-    write_rows(index, [{"street": 'הטיילת ע"ש שלמה להט', "name_en": "Shlomo Lahat Promenade"}])
+    write_rows(index, [{"name_osm": 'הטיילת ע"ש שלמה להט', "name_en": "Shlomo Lahat Promenade"}])
     out = tmp_path / "named.osm.pbf"
 
     name_streets(extract, index, out)

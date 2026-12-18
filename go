@@ -188,7 +188,8 @@ case "$command" in
         pipeline uv run --locked pytest street_guide_checks
         ;;
     translate-street-guide)
-        pipeline uv run --locked translate-street-guide raw/street-guide.json processed/street-index.json processed/street-guide.en.json "$@"
+        pipeline uv run --locked translate-street-guide raw/street-guide.json processed/street-index.json raw/street-register.json \
+            processed/street-guide.en.json "$@"
         ;;
     build-stories)
         pipeline uv run --locked build-stories processed/street-guide.en.json processed/recordings.json \

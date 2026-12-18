@@ -13,16 +13,17 @@ def build_street_index(
     """Add a row to the street index for each street in the extract that has none.
 
     A new row gets its ID from the street register and its story from the street guide, to
-    check by hand. The rows already there are kept as they are. Returns the new rows.
+    check by hand. The rows already there are kept as they are. Returns the new rows, each with
+    how it was matched and its name in the register, for the report.
     """
     streets = read_streets(osm_path, read_city(osm_path))
     old = read_rows(streets_path)
-    known = {row["street"] for row in old}
+    known = {row["name_osm"] for row in old}
     if all(street.name in known for street in streets):
         return []
     register = json.loads(register_path.read_text())["rows"]
     entries = json.loads(guide_path.read_text())["entries"]
-    rows = add_rows(
+    rows, new = add_rows(
         {s.name: s.geometry for s in streets},
         {s.name: s.name_en for s in streets},
         register,
@@ -30,7 +31,7 @@ def build_street_index(
         old,
     )
     write_rows(streets_path, rows)
-    return [row for row in rows if row["street"] not in known]
+    return new
 
 
 def gone_streets(osm_path: Path, previous_path: Path, streets_path: Path) -> list[dict]:
@@ -44,7 +45,7 @@ def gone_streets(osm_path: Path, previous_path: Path, streets_path: Path) -> lis
     features = json.loads(previous_path.read_text())["features"]
     before = {feature["properties"]["name"] for feature in features}
     gone = before - now
-    return [row for row in read_rows(streets_path) if row["street"] in gone]
+    return [row for row in read_rows(streets_path) if row["name_osm"] in gone]
 
 
 def report(new: list[dict], gone: list[dict]) -> str:
@@ -52,22 +53,30 @@ def report(new: list[dict], gone: list[dict]) -> str:
     parts = []
     if new:
         parts.append(
-            f"**{_streets(len(new))} new**, with draft rows in "
-            "`pipeline/processed/street-index.json`. Check each one, by hand or by asking Claude: "
-            "the ID and the story, and the English name, which comes from OpenStreetMap and may "
-            "not follow our rules (see English names in pipeline/README.md). Fix what's wrong, "
-            'setting that part\'s `_matched_by` or `name_en_from` to `"by hand"`, then set '
-            "`checked` to `true`. CI fails until every row is checked.\n\n"
+            f"**{_streets(len(new))} new**, with rows in `pipeline/processed/street-index.json`. "
+            "Check each row with `draft`, by hand or by asking Claude: the ID and the story, which "
+            "matched as the table says, and the English name, which comes from OpenStreetMap and "
+            "may not follow our rules (see English names in pipeline/README.md). Fix what's "
+            "wrong, then remove `draft`. CI fails while any row is a draft.\n\n"
             + _table(
-                ["Street", "ID", "ID matched by", "Story", "Story matched by", "English name"],
+                [
+                    "Street",
+                    "ID",
+                    "ID matched by",
+                    "Story",
+                    "Story matched by",
+                    "English name",
+                    "Draft",
+                ],
                 [
                     [
-                        row["street"],
+                        row["name_osm"],
                         f"{row['id']} ({row['register_name'] or 'our own'})",
                         row["id_matched_by"],
                         row["guide_entry"] or "none",
                         row["guide_entry_matched_by"],
                         row["name_en"] or "none",
+                        "yes" if row.get("draft") else "no",
                     ]
                     for row in new
                 ],
@@ -81,7 +90,7 @@ def report(new: list[dict], gone: list[dict]) -> str:
             + _table(
                 ["Street", "ID", "Story", "English name"],
                 [
-                    [row["street"], str(row["id"]), row["guide_entry"] or "none", row["name_en"]]
+                    [row["name_osm"], str(row["id"]), row["guide_entry"] or "none", row["name_en"]]
                     for row in gone
                 ],
             )
