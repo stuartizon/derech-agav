@@ -76,8 +76,8 @@ def report(new: list[dict], gone: list[dict]) -> str:
                         row["name_osm"],
                         f"{row['id']} ({row['register_name'] or 'our own'})",
                         row["id_matched_by"],
-                        row["guide_entry"] or "none",
-                        row["guide_entry_matched_by"],
+                        _story(row),
+                        row["story_matched_by"],
                         row["name_en"] or "none",
                         "yes" if row.get("draft") else "no",
                     ]
@@ -93,12 +93,19 @@ def report(new: list[dict], gone: list[dict]) -> str:
             + _table(
                 ["Street", "ID", "Story", "English name"],
                 [
-                    [row["name_osm"], str(row["id"]), row["guide_entry"] or "none", row["name_en"]]
+                    [row["name_osm"], str(row["id"]), _story(row), row["name_en"]]
                     for row in gone
                 ],
             )
         )
     return "\n\n".join(parts)
+
+
+def _story(row: dict) -> str:
+    """A row's story, by its ID and, for a new row, its heading."""
+    if row["story"] is None:
+        return "none"
+    return f"{row['story']} ({row['story_name']})" if row.get("story_name") else str(row["story"])
 
 
 def _table(header: list[str], rows: list[list[str | None]]) -> str:

@@ -1,8 +1,7 @@
 """The street index, data/lookup/street-index.json: what we know about each street, by Hebrew name.
 
 Each row is a street in the street shapes: its permanent `id`, its Hebrew name in OpenStreetMap,
-`name_osm`, the `guide_entry` that tells its story, by its Hebrew heading in the street
-guide, or null, and its English name, `name_en`, which the app and the map show. A row that
+`name_osm`, its `story`, by the ID of the street guide entry that tells it, or null, and its English name, `name_en`, which the app and the map show. A row that
 still needs a person to check it has `"draft": true`.
 
 `build-street-index` adds a row for each new street, with OpenStreetMap's English name. Where
@@ -22,7 +21,7 @@ from .guide_entries import match_streets
 from .ids import assign_ids
 
 # A row's fields, in the order they're written.
-_ROW_KEYS = ("id", "name_osm", "guide_entry", "name_en", "draft")
+_ROW_KEYS = ("id", "name_osm", "story", "name_en", "draft")
 
 # OpenStreetMap spells some names with the Hebrew geresh and gershayim (׳ ״) on some ways and
 # a plain apostrophe and quote mark on others, and they're the same street.
@@ -61,17 +60,19 @@ def add_rows(
 
     `streets` are the street shapes by Hebrew name, `names_en` their English names in
     OpenStreetMap, `register` the street register's rows and `entries` the street guide's. A new
-    row is a draft unless both its ID and its entry matched by the same name, and it has an
+    row is a draft unless both its ID and its story matched by the same name, and it has an
     English name or is a numbered street, whose number needs none.
 
-    Also returns the new rows, each with how its ID and entry were matched and its name in the
-    register, for a person checking them. Those aren't kept in the street index.
+    Also returns the new rows, each with how its ID and story were matched, its name in the
+    register and its story's heading, for a person checking them. Those aren't kept in the
+    street index.
     """
     known = {row["name_osm"] for row in rows}
     new_streets = sorted(streets.keys() - known)
     matches = {match["street"]: match for match in match_streets(new_streets, entries)}
+    headings = {entry["id"]: entry["name"] for entry in entries}
     new = [
-        _new_row(row, matches[row["street"]], names_en.get(row["street"]))
+        _new_row(row, matches[row["street"]], names_en.get(row["street"]), headings)
         for row in assign_ids(
             streets, register, [{"street": r["name_osm"], "id": r["id"]} for r in rows]
         )
@@ -81,13 +82,13 @@ def add_rows(
     return sorted([*rows, *slim], key=lambda row: row["name_osm"]), new
 
 
-def _new_row(id_row: dict, match: dict, name_en: str | None) -> dict:
+def _new_row(id_row: dict, match: dict, name_en: str | None, headings: dict[int, str]) -> dict:
     street = id_row["street"]
     sure = id_row["match"] == match["match"] == "same name"
     row = {
         "id": id_row["id"],
         "name_osm": street,
-        "guide_entry": match["entry"],
+        "story": match["story"],
         "name_en": name_en,
     }
     if not (sure and (name_en is not None or street.isdigit())):
@@ -95,6 +96,7 @@ def _new_row(id_row: dict, match: dict, name_en: str | None) -> dict:
     return {
         **row,
         "register_name": id_row["register"],
+        "story_name": headings.get(match["story"]),
         "id_matched_by": id_row["match"],
-        "guide_entry_matched_by": match["match"],
+        "story_matched_by": match["match"],
     }

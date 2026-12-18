@@ -95,49 +95,50 @@ def _plain_words(name: str) -> frozenset[str]:
 def match_streets(streets: list[str], entries: list[dict]) -> list[dict]:
     """Match each street to an entry.
 
-    Returns one row per street, in the order given: the street, its entry's name or None,
-    and how it matched: "same name", "similar name" or "none".
+    Returns one row per street, in the order given: the street, the ID of its entry, its
+    `story`, or None, and how it matched: "same name", "similar name" or "none".
     """
-    # Entries with a story, by name. A name two entries share can't say which is meant.
-    told: dict[str, int] = {}
+    # The IDs of entries with a story, by heading. A heading two entries share can't say
+    # which is meant.
+    told: dict[str, list[int]] = {}
     for entry in entries:
         if entry["text"]:
-            told[entry["name"]] = told.get(entry["name"], 0) + 1
-    unique = {name for name, count in told.items() if count == 1}
+            told.setdefault(entry["name"], []).append(entry["id"])
+    unique = {name: ids[0] for name, ids in told.items() if len(ids) == 1}
 
-    # Every name an entry goes by, with the entry it leads to. A pointer leads to the entry
+    # Every name an entry goes by, with the story it leads to. A pointer leads to the entry
     # it points to.
     names: list[_Name] = []
     for entry in entries:
-        target = entry["name"] if entry["text"] else entry["see"]
-        if target in unique:
-            names.append(_Name(words(entry["name"]), _plain_words(entry["name"]), target, True))
+        story = unique.get(entry["name"] if entry["text"] else entry["see"])
+        if story is not None:
+            names.append(_Name(words(entry["name"]), _plain_words(entry["name"]), story, True))
             # The guide's other names are less sure: some are notes, like "רחוב אלנבי".
             for name in entry["other_names"]:
                 if not name.startswith("רחוב"):
-                    names.append(_Name(words(name), _plain_words(name), target, False))
+                    names.append(_Name(words(name), _plain_words(name), story, False))
 
     rows = []
     for street in streets:
-        entry, how = _match(street, names)
-        rows.append({"street": street, "entry": entry, "match": how})
+        story, how = _match(street, names)
+        rows.append({"street": street, "story": story, "match": how})
     return rows
 
 
 class _Name(NamedTuple):
-    """A name an entry goes by, as words, and the entry it leads to."""
+    """A name an entry goes by, as words, and the ID of the story it leads to."""
 
     words: frozenset[str]
     plain_words: frozenset[str]
-    entry: str
+    story: int
     main: bool
 
 
-def _match(street: str, names: list[_Name]) -> tuple[str | None, str]:
+def _match(street: str, names: list[_Name]) -> tuple[int | None, str]:
     street_words = words(street)
     if not street_words:
         return None, "none"
-    same = {name.entry for name in names if name.main and name.words == street_words}
+    same = {name.story for name in names if name.main and name.words == street_words}
     if len(same) == 1:
         return same.pop(), "same name"
     if same:
@@ -145,7 +146,7 @@ def _match(street: str, names: list[_Name]) -> tuple[str | None, str]:
 
     plain = _plain_words(street)
     similar = {
-        name.entry
+        name.story
         for name in names
         if name.plain_words == plain
         or name.main

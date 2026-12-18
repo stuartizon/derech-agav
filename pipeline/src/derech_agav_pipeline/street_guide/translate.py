@@ -87,8 +87,9 @@ def translate_guide(
 ) -> list[dict]:
     """Translate the guide's entries, or only the named ones, and write the English.
 
-    Translations already in the file are kept while their Hebrew entry is still in the
-    guide unchanged, and new ones are added. Pointers to other entries have no text, so
+    Each translation has its entry's `id` and Hebrew heading, `he_name`. Translations already
+    in the file are kept while their Hebrew entry is still in the guide unchanged, and new ones
+    are added. Pointers to other entries have no text, so
     they're left out.
     """
     guide = json.loads(guide_path.read_text())["entries"]
@@ -112,19 +113,20 @@ def translate_guide(
     for entry in hebrew:
         key = input_hash(entry)
         if key not in done and (names is None or entry["name"] in names):
-            done[key] = {
-                "letter": entry["letter"],
-                "he_name": entry["name"],
-                "input_hash": key,
-                **translate(entry),
-            }
+            done[key] = {"input_hash": key, **translate(entry)}
             # Write after each entry, so a failed run keeps what it has paid for.
-            _write(out_path, english + [done[key]])
+            _write(out_path, english + [_story(entry, done[key])])
         if key in done:
-            english.append(done[key])
+            english.append(_story(entry, done[key]))
 
     _write(out_path, english)
     return english
+
+
+def _story(entry: dict, translation: dict) -> dict:
+    """A translation, with the ID and heading of the entry it translates first."""
+    rest = {k: v for k, v in translation.items() if k not in ("id", "he_name", "letter")}
+    return {"id": entry["id"], "he_name": entry["name"], **rest}
 
 
 def input_hash(entry: dict) -> str:
