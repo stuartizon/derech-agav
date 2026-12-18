@@ -7,7 +7,13 @@ from osmium.osm.mutable import Node, Way
 from shapely.geometry import box
 
 from derech_agav_pipeline.street_index import read_rows, write_rows
-from derech_agav_pipeline.street_shapes.build import Street, build_streets, read_city, read_streets
+from derech_agav_pipeline.street_shapes.build import (
+    Street,
+    build_street_index,
+    build_streets,
+    read_city,
+    read_streets,
+)
 
 from .osm_fixture import BIALIK_IN_THE_CITY, CITY, DIZENGOFF_WAYS, JABOTINSKY_ACROSS_THE_CITY_LINE
 
@@ -87,10 +93,8 @@ def test_keeps_a_way_across_the_city_line_whole(streets: dict[str, Street]) -> N
     assert jabotinsky.geometry.bounds[2] == pytest.approx(34.805)
 
 
-def build(
-    fixture_extract: Path, tmp_path: Path, rows: list[dict], add_new_streets: bool = True
-) -> tuple[Path, Path]:
-    """Build the fixture's street shapes with these rows, and return the two files."""
+def build_index(fixture_extract: Path, tmp_path: Path, rows: list[dict]) -> tuple[Path, list[dict]]:
+    """Build the fixture's street index from these rows, and return it and its new rows."""
     register = tmp_path / "street-register.json"
     register.write_text(
         json.dumps({"rows": [{"code": 404, "official_code": 404, "name": "דיזנגוף"}]})
@@ -103,13 +107,20 @@ def build(
     )
     street_index = tmp_path / "street-index.json"
     write_rows(street_index, rows)
+    new = build_street_index(fixture_extract, register, guide, street_index)
+    return street_index, new
+
+
+def build(fixture_extract: Path, tmp_path: Path, rows: list[dict]) -> Path:
+    """Build the fixture's street shapes with these rows, and any new streets', and return them."""
+    street_index, _ = build_index(fixture_extract, tmp_path, rows)
     out = tmp_path / "streets.geojson"
-    build_streets(fixture_extract, register, guide, street_index, out, add_new_streets)
-    return street_index, out
+    build_streets(fixture_extract, street_index, out)
+    return out
 
 
 def test_writes_the_streets_as_geojson(fixture_extract: Path, tmp_path: Path) -> None:
-    _, out = build(fixture_extract, tmp_path, [])
+    out = build(fixture_extract, tmp_path, [])
 
     collection = json.loads(out.read_text())
     assert collection["type"] == "FeatureCollection"
@@ -143,7 +154,7 @@ def test_gives_each_street_the_id_in_its_row(fixture_extract: Path, tmp_path: Pa
         "checked": True,
     }
 
-    _, out = build(fixture_extract, tmp_path, [bialik])
+    out = build(fixture_extract, tmp_path, [bialik])
 
     features = json.loads(out.read_text())["features"]
     ids = {f["properties"]["name"]: f["properties"]["id"] for f in features}
@@ -167,7 +178,7 @@ def test_gives_each_street_the_english_name_in_its_row(
     }
     dizengoff = {**bialik, "street": "דיזנגוף", "id": 404, "name_en": "Dizengoff"}
 
-    _, out = build(fixture_extract, tmp_path, [bialik, dizengoff])
+    out = build(fixture_extract, tmp_path, [bialik, dizengoff])
 
     features = json.loads(out.read_text())["features"]
     names_en = {f["properties"]["name"]: f["properties"]["name_en"] for f in features}
@@ -176,7 +187,7 @@ def test_gives_each_street_the_english_name_in_its_row(
 
 
 def test_adds_rows_for_new_streets(fixture_extract: Path, tmp_path: Path) -> None:
-    street_index, out = build(fixture_extract, tmp_path, [])
+    street_index, new = build_index(fixture_extract, tmp_path, [])
 
     rows = {row["street"]: row for row in read_rows(street_index)}
     assert set(rows) == {"דיזנגוף", "נמיר", "ביאליק", "ז'בוטינסקי", "ההשכלה"}
@@ -192,15 +203,34 @@ def test_adds_rows_for_new_streets(fixture_extract: Path, tmp_path: Path) -> Non
         # Only the surname is in the street's name, so the entry needs checking.
         "checked": False,
     }
-    features = json.loads(out.read_text())["features"]
-    assert {f["properties"]["id"] for f in features} == {row["id"] for row in rows.values()}
+    assert new == list(rows.values())
 
 
-def test_only_reads_the_street_index_unless_asked_to_add_new_streets(
-    fixture_extract: Path, tmp_path: Path
-) -> None:
-    with pytest.raises(ValueError, match="--add-new-streets") as error:
-        build(fixture_extract, tmp_path, [], add_new_streets=False)
+def test_keeps_the_rows_already_in_the_street_index(fixture_extract: Path, tmp_path: Path) -> None:
+    bialik = {
+        "street": "ביאליק",
+        "id": 1234,
+        "register_name": None,
+        "id_matched_by": "by hand",
+        "guide_entry": None,
+        "guide_entry_matched_by": "none",
+        "name_en": "Bialik",
+        "name_en_from": "by hand",
+        "checked": True,
+    }
+
+    street_index, new = build_index(fixture_extract, tmp_path, [bialik])
+
+    assert bialik in read_rows(street_index)
+    assert "ביאליק" not in {row["street"] for row in new}
+
+
+def test_street_shapes_only_read_the_street_index(fixture_extract: Path, tmp_path: Path) -> None:
+    street_index = tmp_path / "street-index.json"
+    write_rows(street_index, [])
+
+    with pytest.raises(ValueError, match="build-street-index") as error:
+        build_streets(fixture_extract, street_index, tmp_path / "streets.geojson")
 
     assert "ההשכלה" in str(error.value)
-    assert read_rows(tmp_path / "street-index.json") == []
+    assert read_rows(street_index) == []
