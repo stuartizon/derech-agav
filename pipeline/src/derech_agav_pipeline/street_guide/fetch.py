@@ -84,10 +84,44 @@ def fetch_guide(
                 entry.update(text=update.text, born=update.born, died=update.died, revision=None)
             else:
                 entries.append(asdict(update))
+    previous = json.loads(out_path.read_text())["entries"] if out_path.exists() else []
+    entries = number_entries(entries, previous)
     out_path.parent.mkdir(parents=True, exist_ok=True)
     guide = {"source": SOURCE, "since_2005": SINCE_2005, "credit": CREDIT, "entries": entries}
     out_path.write_text(json.dumps(guide, ensure_ascii=False, indent=2) + "\n")
     return entries
+
+
+def number_entries(entries: list[dict], previous: list[dict]) -> list[dict]:
+    """Give each entry its permanent `id`, first in its fields.
+
+    An entry keeps the ID it had in the `previous` guide: the entry with the same heading and
+    text, or else the same heading, or else the same text, as when a heading is fixed. Each
+    other entry gets the next number after the highest ever given, so an entry that's gone
+    never has its ID given to another.
+    """
+    unmatched = list(previous)
+    ids: list[int | None] = [None] * len(entries)
+
+    def take(i: int, same: Callable[[dict], bool]) -> None:
+        if ids[i] is None and (match := next((p for p in unmatched if same(p)), None)):
+            ids[i] = match["id"]
+            unmatched.remove(match)
+
+    for i, entry in enumerate(entries):
+        take(i, lambda p, e=entry: _name_key(p["name"]) == _name_key(e["name"]) and p["text"] == e["text"])
+    for i, entry in enumerate(entries):
+        take(i, lambda p, e=entry: _name_key(p["name"]) == _name_key(e["name"]))
+    for i, entry in enumerate(entries):
+        take(i, lambda p, e=entry: bool(e["text"]) and p["text"] == e["text"])
+    highest = max((p["id"] for p in previous), default=0)
+    numbered = []
+    for id, entry in zip(ids, entries, strict=True):
+        if id is None:
+            highest += 1
+            id = highest
+        numbered.append({"id": id, **{k: v for k, v in entry.items() if k != "id"}})
+    return numbered
 
 
 def download_since_2005() -> str:
