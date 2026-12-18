@@ -57,7 +57,7 @@ jobs:
         if: steps.pin.outputs.changed
         run: |
           mkdir -p pipeline/out
-          shapes=$(curl -fsSL "$R2_PUBLIC_URL/app/manifest/v2.json" | jq -r .map.street_shapes.sha256)
+          shapes=$(curl -fsSL "$R2_PUBLIC_URL/app/manifest/v3.json" | jq -r .map.street_shapes.sha256)
           curl -fsSL -o pipeline/out/previous-streets.geojson "$R2_PUBLIC_URL/app/street-shapes/$shapes.geojson"
           pipeline/go build-street-index --previous out/previous-streets.geojson --report out/street-index-report.md
 
