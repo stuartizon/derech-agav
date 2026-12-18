@@ -69,12 +69,12 @@ def test_leaves_out_ramps_and_car_park_entrances(features: list[dict]) -> None:
     assert [n for n in names if n.startswith(("קומה ", "כניסה לחני"))] == []
 
 
-def test_every_street_has_a_checked_row(features: list[dict]) -> None:
+def test_no_street_has_a_draft_row(features: list[dict]) -> None:
     rows = {row["street"]: row for row in read_rows(STREET_INDEX)}
     names = [f["properties"]["name"] for f in features]
-    to_check = [name for name in names if not rows[name]["checked"]]
+    drafts = [name for name in names if rows[name].get("draft")]
 
-    assert to_check == [], (
-        "Check these streets' new rows in pipeline/processed/street-index.json, fix the ID or the "
-        'guide entry if they\'re wrong (and say "by hand"), and set "checked" to true'
+    assert drafts == [], (
+        "Check these streets' draft rows in pipeline/processed/street-index.json, fix the ID, the "
+        'guide entry or the English name if they\'re wrong, and remove "draft"'
     )

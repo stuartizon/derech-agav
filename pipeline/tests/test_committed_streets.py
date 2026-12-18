@@ -13,43 +13,33 @@ def rows() -> list[dict]:
     return json.loads((PIPELINE / "processed/street-index.json").read_text())["streets"]
 
 
-def test_every_row_is_checked() -> None:
-    to_check = [row["street"] for row in rows() if not row["checked"]]
+def test_no_row_is_a_draft() -> None:
+    drafts = [row["street"] for row in rows() if row.get("draft")]
 
-    assert to_check == [], (
-        "Check these streets' rows in pipeline/processed/street-index.json, fix the ID or the "
-        'guide entry if they\'re wrong (and say "by hand"), and set "checked" to true'
+    assert drafts == [], (
+        "Check these streets' draft rows in pipeline/processed/street-index.json, fix the ID, the "
+        'guide entry or the English name if they\'re wrong, and remove "draft"'
     )
 
 
-def test_has_one_row_per_street_and_says_how_each_part_matched() -> None:
+def test_has_one_row_per_street_with_only_what_is_used() -> None:
     streets = rows()
 
     assert len({row["street"] for row in streets}) == len(streets)
-    assert {row["id_matched_by"] for row in streets} <= {
-        "same name",
-        "similar name",
-        "own",
-        "by hand",
-    }
-    assert {row["guide_entry_matched_by"] for row in streets} <= {
-        "same name",
-        "similar name",
-        "none",
-        "by hand",
-    }
+    wrong = [
+        row
+        for row in streets
+        if set(row) - {"draft"} != {"street", "id", "guide_entry", "name_en"}
+        or row.get("draft", True) is not True
+    ]
+    assert wrong == []
 
 
 def test_every_id_is_a_code_in_the_street_register_or_one_of_our_own() -> None:
     register = json.loads((PIPELINE / "raw/street-register.json").read_text())["rows"]
-    official = {row["code"]: row["name"] for row in register if row["code"] == row["official_code"]}
+    official = {row["code"] for row in register if row["code"] == row["official_code"]}
 
-    wrong = [
-        row
-        for row in rows()
-        if (row["id"] >= FIRST_OWN_ID and row["register_name"] is not None)
-        or (row["id"] < FIRST_OWN_ID and official.get(row["id"]) != row["register_name"])
-    ]
+    wrong = [row for row in rows() if row["id"] < FIRST_OWN_ID and row["id"] not in official]
 
     assert wrong == []
 
@@ -72,10 +62,8 @@ def test_every_named_street_has_an_english_name() -> None:
     ]
 
     assert missing == [], (
-        "Give these streets an English name in pipeline/processed/street-index.json, "
-        '(and say "by hand")'
+        "Give these streets an English name in pipeline/processed/street-index.json"
     )
-    assert {row["name_en_from"] for row in rows()} <= {"OpenStreetMap", "by hand", "none"}
 
 
 def test_english_names_follow_the_naming_rules() -> None:
@@ -130,6 +118,5 @@ def test_pieces_of_one_street_have_one_english_name() -> None:
     split = {id: sorted(n or "" for n in ids) for id, ids in names.items() if len(ids) > 1}
 
     assert split == {}, (
-        "Give each of these streets one English name in pipeline/processed/street-index.json "
-        '(and say "by hand")'
+        "Give each of these streets one English name in pipeline/processed/street-index.json"
     )

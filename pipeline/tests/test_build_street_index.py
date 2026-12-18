@@ -4,27 +4,17 @@ from pathlib import Path
 from derech_agav_pipeline.street_index.build import gone_streets, report
 from derech_agav_pipeline.street_index.rows import write_rows
 
-HERZL = {
-    "street": "הרצל",
-    "id": 461,
-    "register_name": "הרצל",
-    "id_matched_by": "same name",
-    "guide_entry": "הרצל, בנימין זאב",
-    "guide_entry_matched_by": "similar name",
-    "name_en": "Herzl",
-    "name_en_from": "OpenStreetMap",
-    "checked": True,
-}
+HERZL = {"street": "הרצל", "id": 461, "guide_entry": "הרצל, בנימין זאב", "name_en": "Herzl"}
+# A new street's row, with how it was matched, for the report.
 NEW = {
     "street": "ההשכלה",
     "id": 100001,
+    "guide_entry": None,
+    "name_en": "HaHaskala Street",
+    "draft": True,
     "register_name": None,
     "id_matched_by": "own",
-    "guide_entry": None,
     "guide_entry_matched_by": "none",
-    "name_en": "HaHaskala Street",
-    "name_en_from": "OpenStreetMap",
-    "checked": False,
 }
 
 
@@ -61,7 +51,7 @@ def test_reports_each_new_street_and_each_gone_one_with_what_to_do() -> None:
     assert "HaHaskala Street" in text
     assert "הרצל" in text
     assert "461" in text
-    assert "`checked`" in text
+    assert "`draft`" in text
     assert "English names" in text
 
 

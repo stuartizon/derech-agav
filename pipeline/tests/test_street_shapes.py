@@ -137,17 +137,7 @@ def test_writes_the_streets_as_geojson(fixture_extract: Path, tmp_path: Path) ->
 
 
 def test_gives_each_street_the_id_in_its_row(fixture_extract: Path, tmp_path: Path) -> None:
-    bialik = {
-        "street": "ביאליק",
-        "id": 1234,
-        "register_name": None,
-        "id_matched_by": "by hand",
-        "guide_entry": None,
-        "guide_entry_matched_by": "none",
-        "name_en": "Bialik",
-        "name_en_from": "by hand",
-        "checked": True,
-    }
+    bialik = {"street": "ביאליק", "id": 1234, "guide_entry": None, "name_en": "Bialik"}
 
     out = build(fixture_extract, tmp_path, [bialik])
 
@@ -160,17 +150,7 @@ def test_gives_each_street_the_english_name_in_its_row(
     fixture_extract: Path, tmp_path: Path
 ) -> None:
     # OpenStreetMap has no English name for Bialik, and calls Dizengoff "Dizengoff Street".
-    bialik = {
-        "street": "ביאליק",
-        "id": 1234,
-        "register_name": None,
-        "id_matched_by": "by hand",
-        "guide_entry": None,
-        "guide_entry_matched_by": "none",
-        "name_en": "Bialik",
-        "name_en_from": "by hand",
-        "checked": True,
-    }
+    bialik = {"street": "ביאליק", "id": 1234, "guide_entry": None, "name_en": "Bialik"}
     dizengoff = {**bialik, "street": "דיזנגוף", "id": 404, "name_en": "Dizengoff"}
 
     out = build(fixture_extract, tmp_path, [bialik, dizengoff])
@@ -189,30 +169,18 @@ def test_adds_rows_for_new_streets(fixture_extract: Path, tmp_path: Path) -> Non
     assert rows["דיזנגוף"] == {
         "street": "דיזנגוף",
         "id": 404,
-        "register_name": "דיזנגוף",
-        "id_matched_by": "same name",
         "guide_entry": "דיזנגוף, מאיר",
-        "guide_entry_matched_by": "similar name",
         "name_en": "Dizengoff Street",
-        "name_en_from": "OpenStreetMap",
         # Only the surname is in the street's name, so the entry needs checking.
-        "checked": False,
+        "draft": True,
     }
-    assert new == list(rows.values())
+    assert [n["street"] for n in new] == list(rows)
+    dizengoff = next(n for n in new if n["street"] == "דיזנגוף")
+    assert dizengoff["guide_entry_matched_by"] == "similar name"
 
 
 def test_keeps_the_rows_already_in_the_street_index(fixture_extract: Path, tmp_path: Path) -> None:
-    bialik = {
-        "street": "ביאליק",
-        "id": 1234,
-        "register_name": None,
-        "id_matched_by": "by hand",
-        "guide_entry": None,
-        "guide_entry_matched_by": "none",
-        "name_en": "Bialik",
-        "name_en_from": "by hand",
-        "checked": True,
-    }
+    bialik = {"street": "ביאליק", "id": 1234, "guide_entry": None, "name_en": "Bialik"}
 
     street_index, new = build_index(fixture_extract, tmp_path, [bialik])
 
