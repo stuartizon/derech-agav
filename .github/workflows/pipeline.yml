@@ -166,14 +166,14 @@ jobs:
           fi
 
       # The folder is made here, by the runner, before Docker writes into it as root, so the next
-      # steps can write there too. Only the images not built before are cropped, but every image's
+      # steps can write there too. Only the images not on R2 yet are cropped, but every image's
       # credit is read from Commons. They're uploaded before the manifest can point to them.
       - name: Build the images and upload the new ones to R2
         if: steps.changed.outputs.changed
         run: |
           mkdir -p pipeline/out
-          aws s3api list-objects-v2 --endpoint-url "$R2_ENDPOINT" --bucket derech-agav --prefix processed/images/ \
-              --query 'Contents[].Key' --output text | tr '\t' '\n' | sed 's#.*/##' | grep -v '^None$' > pipeline/out/images-built.txt || true
+          aws s3api list-objects-v2 --endpoint-url "$R2_ENDPOINT" --bucket derech-agav --prefix app/images/ \
+              --query 'Contents[].Key' --output text | tr '\t' '\n' | sed 's#.*/##; s#\.webp$##' | grep -v '^None$' > pipeline/out/images-built.txt || true
           pipeline/go build-images out/images-built.txt
           .github/scripts/upload-images-to-r2 pipeline/out/images
 

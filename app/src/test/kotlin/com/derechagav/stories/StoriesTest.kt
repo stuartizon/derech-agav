@@ -21,7 +21,7 @@ class StoriesTest {
         {"format": 1, "stories": [
           {"id": "דיזנגוף, מאיר", "name": "Meir Dizengoff", "text": "The first mayor of Tel Aviv.",
            "recording": {"url": "https://audio.example/app/audio/abc.mp3", "sha256": "abc", "seconds": 101.5},
-           "picture": {"url": "https://audio.example/app/pictures/fed.webp", "sha256": "fed",
+           "picture": {"key": "fed",
                        "credit": {"author": "Unknown author", "licence": "Public domain", "licence_url": null,
                                   "source": "https://commons.wikimedia.org/wiki/File:Meir_Dizengoff.jpg"}},
            "streets": [404, 405]},
@@ -30,7 +30,7 @@ class StoriesTest {
            "streets": [538]},
           {"id": "הרצל, בנימין זאב", "name": "Theodor Herzl", "text": "The father of Zionism.",
            "recording": {"url": "https://audio.example/app/audio/ghi.mp3", "sha256": "ghi", "seconds": 60},
-           "picture": {"url": "https://audio.example/app/pictures/cba.webp", "sha256": "cba",
+           "picture": {"key": "cba",
                        "credit": {"author": "Ephraim Moses Lilien", "licence": "CC BY-SA 4.0",
                                   "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
                                   "source": "https://commons.wikimedia.org/wiki/File:Herzl.jpg"}},

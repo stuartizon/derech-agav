@@ -37,7 +37,7 @@ One file per decision, numbered in sequence. See [0001](0001-record-architecture
 | [0031](0031-streets-named-since-2005-from-the-municipality-s-pdf.md) | Take the streets named since 2005 from the municipality's PDF |
 | [0032](0032-download-every-recording-before-the-first-walk.md) | Download every recording before the first walk (list of recordings superseded by 0033) |
 | [0033](0033-keep-stories-in-their-own-file-found-by-street-id.md) | Keep the stories in their own file, found by street ID (committing and bundling it superseded by 0035) |
-| [0034](0034-point-the-app-to-the-current-stories-with-a-manifest.md) | Point the app to the current stories with a manifest on R2 |
+| [0034](0034-point-the-app-to-the-current-stories-with-a-manifest.md) | Point the app to the current stories with a manifest on R2 (where pictures are, and that they're checked, superseded by 0042) |
 | [0035](0035-download-the-stories-from-the-manifest.md) | Download the stories from the manifest, not the app |
 | [0036](0036-ask-for-notifications-with-a-banner-on-the-map.md) | Ask for notifications with a banner on the map |
 | [0037](0037-real-pictures-from-wikidata-and-commons.md) | Show real pictures from Wikidata and Wikimedia Commons (choosing and building superseded by 0042) |

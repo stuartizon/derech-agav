@@ -2,6 +2,8 @@
 
 Date: 2026-12-14
 
+Superseded in part by [0042](0042-choose-images-by-hand-and-build-them-in-ci.md) (where pictures are on R2, and that the app checks them).
+
 ## Context
 
 Story text, which streets tell each story, and the recordings change often: re-takes, respellings, newly linked streets. Today they reach people only with a new app, because the app bundles the stories file ([0033](0033-keep-stories-in-their-own-file-found-by-street-id.md)). The recordings, map files and street shapes on R2 are each stored under their own SHA-256 and never change ([0028](0028-keep-map-files-on-r2-by-content-hash.md)), so something has to say which of them is current. The map is to update without a new app too, later ([#154](https://github.com/stuartizon/derech-agav/issues/154)).

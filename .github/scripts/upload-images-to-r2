@@ -1,8 +1,6 @@
 #!/usr/bin/env bash
-# Uploads the images build-images wrote to the R2 bucket, as app/pictures/<sha256>.webp, named by
-# the SHA-256 of their bytes, which the app checks. Then, for each, the empty file named by its
-# name and that SHA-256, as processed/images/<name>-<sha256>, so build-images knows it was built.
-# The image goes first, so a name is never listed for an image that isn't there.
+# Uploads the images build-images wrote to the R2 bucket, as app/images/<key>.webp, named by what
+# each is made from.
 # Needs R2_ENDPOINT and the AWS_* credentials that the Pipeline workflow sets.
 # Usage: upload-images-to-r2 <folder>
 set -euo pipefail
@@ -10,8 +8,5 @@ set -euo pipefail
 shopt -s nullglob
 for file in "$1"/*.webp; do
     aws s3 cp --endpoint-url "$R2_ENDPOINT" --no-progress \
-        --cache-control "public, max-age=31536000, immutable" "$file" "s3://derech-agav/app/pictures/$(basename "$file")"
-done
-for file in "$1"/names/*; do
-    aws s3 cp --endpoint-url "$R2_ENDPOINT" --no-progress "$file" "s3://derech-agav/processed/images/$(basename "$file")"
+        --cache-control "public, max-age=31536000, immutable" "$file" "s3://derech-agav/app/images/$(basename "$file")"
 done

@@ -40,7 +40,8 @@ class StoryDownloadTest {
 
     private fun audio(bytes: ByteArray) = "$baseUrl/app/audio/${sha256(bytes)}.mp3"
 
-    private fun picture(bytes: ByteArray) = "$baseUrl/app/pictures/${sha256(bytes)}.webp"
+    /** Where the picture with this [key] is: pictures are named by what they're made from, not their bytes. */
+    private fun picture(key: String) = "$baseUrl/app/images/$key.webp"
 
     /** A stories file with a story for each of these recordings. */
     private fun storiesFile(vararg recordings: ByteArray): ByteArray {
@@ -79,9 +80,11 @@ class StoryDownloadTest {
     /** The URLs fetched, in order. */
     private val fetched = mutableListOf<String>()
 
+    private fun serve(url: String): InputStream = ByteArrayInputStream(server[url] ?: throw IOException("No connection"))
+
     private val fetch: (String) -> InputStream = { url ->
         fetched += url
-        ByteArrayInputStream(server[url] ?: throw IOException("No connection"))
+        serve(url)
     }
 
     private val dir by lazy { folder.newFolder("recordings") }
@@ -108,23 +111,25 @@ class StoryDownloadTest {
 
     private val dizengoffPicture = "Dizengoff's picture".toByteArray()
 
+    private val dizengoffKey = "d1z"
+
     /** The same stories, with a picture for Dizengoff's story. */
     private val pictured by lazy {
         val json = JSONObject(String(stories))
         json.getJSONArray("stories").getJSONObject(0).put(
             "picture",
-            JSONObject().put("sha256", sha256(dizengoffPicture))
+            JSONObject().put("key", dizengoffKey)
                 .put("credit", JSONObject().put("author", "A").put("licence", "Public domain").put("source", "https://example.com")),
         )
         json.toString().toByteArray()
     }
 
-    private val dizengoffPictureFile by lazy { File(dir, "${sha256(dizengoffPicture)}.webp") }
+    private val dizengoffPictureFile by lazy { File(dir, "$dizengoffKey.webp") }
 
     @Test
-    fun `downloads each story's picture with its recording, named by its hash`() {
+    fun `downloads each story's picture with its recording, named by its key`() {
         publish(pictured)
-        server[picture(dizengoffPicture)] = dizengoffPicture
+        server[picture(dizengoffKey)] = dizengoffPicture
 
         download.download(baseUrl)
 
@@ -143,7 +148,7 @@ class StoryDownloadTest {
     @Test
     fun `counts pictures in how far it has got`() {
         publish(pictured)
-        server[picture(dizengoffPicture)] = dizengoffPicture
+        server[picture(dizengoffKey)] = dizengoffPicture
         val progress = mutableListOf<Pair<Int, Int>>()
 
         download.download(baseUrl) { done, total -> progress += done to total }
@@ -154,7 +159,7 @@ class StoryDownloadTest {
     @Test
     fun `switching deletes the pictures the newer stories don't show`() {
         publish(pictured)
-        server[picture(dizengoffPicture)] = dizengoffPicture
+        server[picture(dizengoffKey)] = dizengoffPicture
         download.download(baseUrl)
         publish(newer)
         server[audio(newTake)] = newTake
@@ -249,7 +254,7 @@ class StoryDownloadTest {
         val stoppingDownload = StoryDownload(dir, storiesFile) { url ->
             fetched += url
             if (url.endsWith(".mp3")) stopped = true
-            ByteArrayInputStream(server.getValue(url))
+            serve(url)
         }
 
         stoppingDownload.download(baseUrl, isStopped = { stopped })
@@ -388,7 +393,7 @@ class StoryDownloadTest {
             {"format": 2, "stories": [
               {"id": "דיזנגוף, מאיר", "name": "Meir Dizengoff", "text": "T.", "streets": [404],
                "recording": {"sha256": "abc", "seconds": 47.5},
-               "picture": {"sha256": "fed",
+               "picture": {"key": "fed",
                            "credit": {"author": "A", "licence": "Public domain", "source": "https://example.com"}}},
               {"id": "לסל, פרדיננד", "name": "Ferdinand Lassalle", "text": "T.", "streets": [538],
                "recording": {"sha256": "def", "seconds": 30.0}}
@@ -398,7 +403,7 @@ class StoryDownloadTest {
         assertEquals(
             listOf(
                 StoryFile("abc.mp3", "abc", "app/audio/abc.mp3"),
-                StoryFile("fed.webp", "fed", "app/pictures/fed.webp"),
+                StoryFile("fed.webp", null, "app/images/fed.webp"),
                 StoryFile("def.mp3", "def", "app/audio/def.mp3"),
             ),
             StoryFile.listFromJson(json),

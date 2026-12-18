@@ -2,7 +2,7 @@
 
 Date: 2026-12-18
 
-Supersedes in part [0037](0037-real-pictures-from-wikidata-and-commons.md) (how pictures are chosen, kept and built, and pictures saved in the repo).
+Supersedes in part [0037](0037-real-pictures-from-wikidata-and-commons.md) (how pictures are chosen, kept and built, and pictures saved in the repo) and [0034](0034-point-the-app-to-the-current-stories-with-a-manifest.md) (where pictures are on R2, and that the app checks them).
 
 ## Context
 
@@ -12,10 +12,10 @@ Finding the pictures wrote one committed file that mixed three things: Claude's 
 
 - `pipeline/data/lookup/images.json` lists every story that has an image, by the story's Hebrew name, with only its English `name`, for people reading the file, the Commons `file`, and an optional `part`, the crop as left, top, width and height fractions. A story with no image is left out. Every entry is checked by hand in review, and edited by hand or by asking Claude.
 - `find-images`, run by hand from the **Find images** workflow, asks Claude only about the stories not in the file, as [0037](0037-real-pictures-from-wikidata-and-commons.md) describes, and adds an entry for each story it finds a usable picture for. A story with no image is asked about again on each run.
-- `build-images` names each image by a hash of what it's made from, its Commons file, its part, and the crop's size and version. So every image's name is known from the file alone, and only the images not built before are downloaded and cropped. The app checks each image against the SHA-256 of its bytes, so the image is kept on R2 under that, as `app/pictures/<sha256>.webp`, with an empty file named by both hashes, `processed/images/<name>-<sha256>`, which tells later builds it was built. A face is looked for only in an image with no part, since a part frames who or what the story is about. Every image's credit is read from Commons on each build.
+- `build-images` names each image by a hash of what it's made from, its Commons file, its part, and the crop's size and version. So every image's name, its key, is known from the file alone. It's kept on R2 as `app/images/<key>.webp`, and only the images not there yet, found by listing that folder, are downloaded and cropped. Nothing else is kept to say what was built. A face is looked for only in an image with no part, since a part frames who or what the story is about. Every image's credit is read from Commons on each build.
 - `build-images` runs in main CI, before the stories file is built, and fails if a file isn't on Commons or its licence can't be met. Nothing it builds is committed: the stories file is the only built list. Merging a choice publishes it.
 - Every image comes from Commons. A public domain picture that isn't there yet is uploaded to Commons first.
-- The stories file keeps its `picture` field, with the SHA-256 of the image's bytes, so the app doesn't change.
+- The stories file's `picture` gives the image's `key` and its credit. Since the key isn't a hash of the image's bytes, the app doesn't check images against it: HTTPS, and the downloader failing on a cut-off download, are enough for a picture. Recordings are still checked against their SHA-256.
 
 ## Consequences
 

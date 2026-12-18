@@ -10,26 +10,26 @@ import java.security.MessageDigest
 fun percentOf(done: Int, total: Int) = if (total == 0) 100 else done * 100 / total
 
 /**
- * A story's recording or picture to download: the [name] it's kept under, its SHA-256 then the
- * kind of file it is, its file's [sha256], and its [path] under the manifest's base address.
+ * A story's recording or picture to download: the [name] it's kept under, the [sha256] its bytes
+ * have, and its [path] under the manifest's base address. A recording is named by its SHA-256,
+ * which it's checked against. A picture is named by a key made from what it's cropped from, so
+ * its [sha256] is null and it isn't checked, HTTPS being enough for a picture.
  */
-data class StoryFile(val name: String, val sha256: String, val path: String) {
+data class StoryFile(val name: String, val sha256: String?, val path: String) {
     companion object {
         /** The stories' recordings and pictures, from the stories file. */
         fun listFromJson(json: String): List<StoryFile> {
             val stories = JSONObject(json).getJSONArray("stories")
             return (0 until stories.length()).flatMap { i ->
                 val story = stories.getJSONObject(i)
+                val sha256 = story.getJSONObject("recording").getString("sha256")
                 listOfNotNull(
-                    file(story.getJSONObject("recording"), "audio", "mp3"),
-                    story.optJSONObject("picture")?.let { file(it, "pictures", "webp") },
+                    StoryFile("$sha256.mp3", sha256, "app/audio/$sha256.mp3"),
+                    story.optJSONObject("picture")?.getString("key")?.let { key ->
+                        StoryFile("$key.webp", null, "app/images/$key.webp")
+                    },
                 )
             }
-        }
-
-        private fun file(json: JSONObject, folder: String, extension: String): StoryFile {
-            val sha256 = json.getString("sha256")
-            return StoryFile("$sha256.$extension", sha256, "app/$folder/$sha256.$extension")
         }
     }
 }
@@ -160,11 +160,11 @@ class StoryDownload(
     }
 
     /**
-     * Downloads [url] to [target], checking it has this [sha256], through a .part file first, so a
-     * failed or stopped download never leaves a file behind. Says whether it finished, rather than
-     * being stopped.
+     * Downloads [url] to [target], checking it has this [sha256], if it's given, through a .part
+     * file first, so a failed or stopped download never leaves a file behind. Says whether it
+     * finished, rather than being stopped.
      */
-    private fun downloadOne(url: String, sha256: String, target: File, isStopped: () -> Boolean): Boolean {
+    private fun downloadOne(url: String, sha256: String?, target: File, isStopped: () -> Boolean): Boolean {
         val part = File(target.parentFile, "${target.name}.part")
         val digest = MessageDigest.getInstance("SHA-256")
         try {
@@ -181,7 +181,7 @@ class StoryDownload(
                 }
             }
             val actual = digest.hex()
-            if (actual != sha256) throw IOException("$url has SHA-256 $actual, not $sha256")
+            if (sha256 != null && actual != sha256) throw IOException("$url has SHA-256 $actual, not $sha256")
             if (!part.renameTo(target)) throw IOException("Couldn't keep $url")
             return true
         } finally {

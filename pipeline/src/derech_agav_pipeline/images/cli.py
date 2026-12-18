@@ -28,31 +28,24 @@ def find_main() -> None:
 
 def build_main() -> None:
     parser = argparse.ArgumentParser(
-        description="Crop each story's image from Commons, unless it was built before, and list "
-        "every image's SHA-256 and credit."
+        description="Crop each story's image from Commons, unless it's on R2 already, and list "
+        "every image's key and credit."
     )
     parser.add_argument("images", type=Path, help="the JSON file of images")
     parser.add_argument(
         "built_before",
         type=Path,
-        help="text file of the images built before, one <name>-<sha256> to a line",
+        help="text file of the images on R2 already, one key to a line",
     )
     parser.add_argument("out", type=Path, help="folder to write the new images to, for uploading")
-    parser.add_argument(
-        "built", type=Path, help="JSON file to write each image's SHA-256 and credit"
-    )
+    parser.add_argument("built", type=Path, help="JSON file to write each image's key and credit")
     args = parser.parse_args()
-    before = {}
+    before = set()
     if args.built_before.exists():
-        before = dict(line.split("-") for line in args.built_before.read_text().split())
+        before = set(args.built_before.read_text().split())
     built, new = build_images(
         json.loads(args.images.read_text())["images"], before, Wikimedia(), args.out
     )
-    # One empty file for each new image, named by both its hashes, to put beside it on R2.
-    names = args.out / "names"
-    names.mkdir(parents=True, exist_ok=True)
-    for name, sha256 in new.items():
-        (names / f"{name}-{sha256}").touch()
     args.built.parent.mkdir(parents=True, exist_ok=True)
     args.built.write_text(json.dumps({"images": built}, ensure_ascii=False, indent=2) + "\n")
     print(f"Built {len(new)} new images of {len(built)}")
