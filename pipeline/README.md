@@ -11,7 +11,7 @@ The pipeline works from four outside sources:
 | [OpenStreetMap](https://www.openstreetmap.org), from the [Geofabrik extract for Israel](https://download.geofabrik.de/asia/israel-and-palestine.html) | The offline map, and the street shapes the app works out your street from | The **Refresh OpenStreetMap data** workflow, monthly or by hand | Cloudflare R2, as it's too large to commit. `data/raw/osm.properties` pins the extract every build uses |
 | The Tel Aviv-Yafo Municipality's [street guide](https://he.wikisource.org/wiki/מדריך_רחובות_תל_אביב_יפו), on Hebrew Wikisource, and its [PDF of the streets named since 2005](https://www.tel-aviv.gov.il/Visitors/KnowTelAviv/Pages/streets.aspx) | The text the stories start from, one entry per street namesake | `./go fetch-street-guide`, by hand on your own computer, since the municipality's site turns away cloud machines | `data/raw/street-guide.json`, parsed |
 | The national [street register](https://data.gov.il/he/datasets/population_authority/israel-streets-synom), on data.gov.il | Official street codes, which become the permanent street IDs | `./go fetch-street-register`, by hand on your own computer, since data.gov.il turns away some cloud machines | `data/raw/street-register.json` |
-| [Wikidata](https://www.wikidata.org) and [Wikimedia Commons](https://commons.wikimedia.org) | A real picture of who or what each story is about, with its credit | `./go find-images`, from the **Find images** workflow, since Wikimedia limits shared cloud addresses, then checked by hand | Each story's Commons file in `data/processed/images.json`; the cropped images on Cloudflare R2 |
+| [Wikidata](https://www.wikidata.org) and [Wikimedia Commons](https://commons.wikimedia.org) | A real picture of who or what each story is about, with its credit | `./go find-images`, from the **Find images** workflow, since Wikimedia limits shared cloud addresses, then checked by hand | Each story's Commons file in `data/lookup/images.json`; the cropped images on Cloudflare R2 |
 
 `data/raw/` holds only copies of outside data, written by the fetch commands and the refresh workflow, or a pin to one. Don't edit them by hand; fetch them again.
 
@@ -19,12 +19,12 @@ The pipeline works from four outside sources:
 
 - `word-pointing.json`: the Hebrew names the stories are recorded with, in pointed Hebrew (see [Pointed names](#pointed-names)).
 - `street-index.json`: one row for each street, with its permanent ID (see [Street IDs](#street-ids)), the guide entry that tells its story (see [Matching it to the streets](#matching-it-to-the-streets)), and its English name (see [English names](#english-names)). The refresh workflow drafts rows for new streets, for a person to check (see [Checking new streets](#checking-new-streets)), but every other change is made by hand.
+- `images.json`: the Commons file each story's image is cropped from, found with Claude, then checked or chosen by hand (see [Finding the images](#finding-the-images)).
 
 `data/processed/` holds what our code makes from the sources, with fixes made by hand that later runs keep:
 
 - `street-guide.en.json`: the guide's English translation (see [Translating it](#translating-it)).
 - `recordings.json`: the stories recorded so far, each with its MP3's URL on R2 (see [Recording the stories](#recording-the-stories)).
-- `images.json`: the Commons file each story's image is cropped from, found with Claude and checked, or chosen, by hand (see [Finding the images](#finding-the-images)).
 
 The map, the street shapes and the stories file aren't committed. CI builds the map and street shapes from the pinned extract and uploads them to Cloudflare R2, and the manifest points the app to them (see [The map](#the-map)). CI builds the images and the stories file from the translation, the recordings, the images file and the street index, and publishes it to R2, where the app downloads it (see [The stories file](#the-stories-file)).
 
@@ -57,7 +57,7 @@ flowchart TD
     streetIndex("data/lookup/street-index.json")
     english("data/processed/street-guide.en.json")
     recordings("data/processed/recordings.json")
-    images("data/processed/images.json")
+    images("data/lookup/images.json")
     style("src/.../map/style.json")
     tiles("app/map/&lt;sha256&gt;.pmtiles")
     shapes("app/street-shapes/&lt;sha256&gt;.geojson")
@@ -330,7 +330,7 @@ To listen to them, open the link in the run's summary: a web page on R2, `review
 
 ### Finding the images
 
-Each story shows a real picture of who or what it's about, where Wikimedia Commons has one we can use ([ADR 0037](../docs/adr/0037-real-pictures-from-wikidata-and-commons.md), [ADR 0042](../docs/adr/0042-choose-images-by-hand-and-build-them-in-ci.md)). `data/processed/images.json` lists every story that has one, by the story's Hebrew name, with only:
+Each story shows a real picture of who or what it's about, where Wikimedia Commons has one we can use ([ADR 0037](../docs/adr/0037-real-pictures-from-wikidata-and-commons.md), [ADR 0042](../docs/adr/0042-choose-images-by-hand-and-build-them-in-ci.md)). `data/lookup/images.json` lists every story that has one, by the story's Hebrew name, with only:
 
 - `name`: the story's English name, to tell people which it is.
 - `file`: the Commons file, its name without "File:" and with underscores for spaces, as in `"Ibn_Gabirol,_Caesarea.jpg"`.
@@ -344,7 +344,7 @@ A story with no image is left out. Every entry is checked by hand in a pull requ
 2. Asks Claude which of the entries found the story is about, from the story's English name and text and each entry's name, description and dates, or none, and whether it's sure. People often share a name (three biblical Abimelechs, a footballer called David Elazar), so it checks the facts, and it answers none when in doubt: a missing picture is better than a wrong one. Haiku (`claude-haiku-5-5`) answers first, for very little, and Opus (`claude-opus-5-5`) answers again about only the stories Haiku is unsure of or couldn't answer, and its answer stands. Each model's stories go to Claude in one batch, through its [Batch API](https://platform.claude.com/docs/en/build-with-claude/batch-processing), at half the price; a batch usually takes minutes. The prompt is in `src/derech_agav_pipeline/images/pick.py`.
 3. Adds the entry's picture on Commons, its Wikidata `P18`, if its licence lets the app show it, cropped, with a credit: public domain, CC0, CC BY or CC BY-SA. Not GFDL, GPL, or licences that forbid changes or commercial use.
 
-A story with no image is asked about again on each run. It needs `ANTHROPIC_API_KEY`, and costs money: about half a US cent a story. So it's run from the **Find images** workflow in the Actions tab, on a branch: give it stories one per line, or none for every story with no image. The workflow commits `data/processed/images.json` back to the branch, then builds the images and links a page on R2, `review/images-<branch>.html`, with every story's image and credit, for checking before the pull request merges. Untick "find" to only build the images and the page, without asking Claude. `./go review-images` builds the same page as `out/images.html` from what `build-images` wrote, and shows the images only once it's on R2, like the recordings page.
+A story with no image is asked about again on each run. It needs `ANTHROPIC_API_KEY`, and costs money: about half a US cent a story. So it's run from the **Find images** workflow in the Actions tab, on a branch: give it stories one per line, or none for every story with no image. The workflow commits `data/lookup/images.json` back to the branch, then builds the images and links a page on R2, `review/images-<branch>.html`, with every story's image and credit, for checking before the pull request merges. Untick "find" to only build the images and the page, without asking Claude. `./go review-images` builds the same page as `out/images.html` from what `build-images` wrote, and shows the images only once it's on R2, like the recordings page.
 
 `./go build-images ON_R2` builds them. Each image is named by a hash of what it's made from: its Commons file, its part, and the crop's size and version, as `app/pictures/<sha256>.webp` on R2. So every image's name is known from the file alone, and it only downloads and crops the images whose names aren't in `ON_R2`, a list of the images on R2, into `out/images/`. It crops each square for the app's players: with a part, just that part, and otherwise around the face, with room for the whole head and the top of the shoulders, when OpenCV finds one, or else the top of a tall picture, where a portrait's head is, or the middle of a wide one. It's saved at 768 by 768 pixels, about as wide as the full player shows it on a large phone, as a WebP. It reads every image's credit from Commons, its `author`, `licence`, `licence_url` and `source`, its page there, and writes each story's image name and credit to `out/images.json`, for `build-stories`. It fails if a file isn't on Commons or its licence can't be met. When the crop changes, bump `CROP_VERSION` in `src/derech_agav_pipeline/images/build.py`, so every image is cropped again.
 

@@ -7,7 +7,7 @@ PIPELINE = Path(__file__).parents[2]
 
 
 def images() -> dict[str, dict]:
-    return json.loads((PIPELINE / "data/processed/images.json").read_text())["images"]
+    return json.loads((PIPELINE / "data/lookup/images.json").read_text())["images"]
 
 
 def stories() -> list[dict]:

@@ -1,6 +1,6 @@
 name: Find images
 
-# Adds an image to pipeline/data/processed/images.json for each story not in it yet, or each named
+# Adds an image to pipeline/data/lookup/images.json for each story not in it yet, or each named
 # story, from Wikidata and Wikimedia Commons: Claude picks the story's Wikidata entry, and its
 # picture is used. Claude's answers cost money, so it only runs by hand from the Actions tab, and
 # commits the file back to the branch it's started on, to be checked in its pull request. Then it
@@ -59,7 +59,7 @@ jobs:
       - name: Commit the images file
         if: inputs.find
         run: |
-          git add pipeline/data/processed/images.json
+          git add pipeline/data/lookup/images.json
           if git diff --cached --quiet; then
             echo "Nothing changed."
             exit 0

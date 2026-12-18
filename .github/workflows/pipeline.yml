@@ -157,7 +157,7 @@ jobs:
         id: changed
         run: |
           if [ "$GITHUB_EVENT_NAME" = workflow_dispatch ] || [ -n "$TILES" ] || ! git diff --quiet HEAD^ HEAD -- \
-              pipeline/data/processed/street-guide.en.json pipeline/data/processed/recordings.json pipeline/data/processed/images.json \
+              pipeline/data/processed/street-guide.en.json pipeline/data/processed/recordings.json pipeline/data/lookup/images.json \
               pipeline/data/lookup/street-index.json pipeline/src/derech_agav_pipeline/stories pipeline/src/derech_agav_pipeline/images pipeline/src/derech_agav_pipeline/map/style.json \
               pipeline/Dockerfile pipeline/uv.lock pipeline/docker-compose.yml; then
             echo "changed=true" >> "$GITHUB_OUTPUT"
