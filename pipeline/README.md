@@ -37,12 +37,12 @@ These outputs are all hosted on Cloudflare R2, along with the various recordings
 ## Intermediate datasets
 
 ### The street index
-This is perhaps the most confusing of the datasets in this repo. We need to join several raw sources in order to create it, but we commit it to the repo so that we can track changes on it, and it's used as an input to several other steps.
+We need to join several raw sources in order to create it, but we commit it to the repo so that we can track changes on it, and it's used as an input to several other steps.
 
 This is the file `processed/street-index.json` with one row for each street, created by matching the street names from OSM to the names in the street register, as well as the entries in the guide. Each street is listed here uniquely, with its relevant guide entry and preferred English spelling.
 
 
-Having this committed to the repo ensures that builds are repeatably consistent with matching and naming, and we can easily identify when streets are added or renamed in our raw sources. This is discussed in more detail below.
+Having this committed to the repo ensures that builds match and name streets the same way every time, and we can easily identify when streets are added or renamed in our raw sources. This is discussed in more detail below.
 
 ## Structure
 ```
@@ -102,7 +102,7 @@ The guide is a 2005 book, with a few streets named each year since then. The par
 
 Afterwards we translate the guide's entries into English using Claude, into `processed/street-guide.en.json`. This translation reads the street index for its English street names, so that the stories and streets spell the names consistently with each other. As this uses Claude under the hood and each run costs money, it's run by hand, not in the CI. The result is committed back to the repo and can be reviewed in a pull request. 
 
-In the output file we keep a hash of the Hebrew text, prompt and model, so if the data is the same or if a run interrupts halfway, a restart skips the previous entries. Only a source edit or change to the parsing logic will retranslate previous entries.
+In the output file we keep a hash of the Hebrew text, prompt and model, so if the data is the same or if a run interrupts halfway, a restart skips the previous entries. An entry is only translated again when its Hebrew text, the prompt or the model changes.
 
 ```mermaid
 flowchart LR
@@ -169,7 +169,7 @@ A picture that isn't on Commons, such as a page of a public domain manuscript a 
 
 
 ## Monthly refresh
-On the first day of each month, we refresh the OSM data. OSM is assumed to change fairly frequently, so this process allows us to pick up the latest edits, rebuilding the map and the street shapes. This process is also the primary mechanism to update the street index, so it is advisable to manually trigger it after updating the raw street register or street guide.
+On the first day of each month, we refresh the OSM data. OSM is assumed to change fairly frequently, so this process allows us to pick up the latest edits, rebuilding the map and the street shapes. This process is also how new streets get added to the street index, so it's worth running by hand to pick up new streets, for example after a street is named.
 
 Because [Geofabrik](https://download.geofabrik.de/asia/israel-and-palestine.html) only keeps the latest extract of the raw OSM data, the first thing we do in this pipeline is fetch the raw data and upload it to our R2 bucket, with a unique hash. We pin the new version in `raw/osm.properties`. Then we update the street index, using the OSM data, the street register and guide. (This process is explained in more detail [here](#the-street-index)).
 
