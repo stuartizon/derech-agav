@@ -4,6 +4,8 @@ Date: 2026-12-15
 
 Supersedes [0017](0017-ai-portraits-from-photos-where-possible.md).
 
+Superseded in part by [0042](0042-choose-images-by-hand-and-build-them-in-ci.md), for how pictures are chosen, kept and built, and pictures saved in the repo.
+
 ## Context
 
 Each story needs a picture of who or what it's about, for the players, the lock screen and the collection. ADR 0017 planned AI illustrations in a house style, based on photos where they exist. A trial on 23 varied stories, then a search over all 2,002, found that Wikidata has an entry with a picture on Wikimedia Commons for about 1,465 of them (73%): people, and also plants, places, buildings and objects. The photos themselves look good as they are, in colour or black and white, and show the real person.

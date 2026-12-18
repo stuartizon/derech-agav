@@ -3,7 +3,7 @@
 import json
 from types import SimpleNamespace
 
-from derech_agav_pipeline.pictures.pick import ClaudePicker
+from derech_agav_pipeline.images.pick import ClaudePicker
 
 
 class FakeBatches:
