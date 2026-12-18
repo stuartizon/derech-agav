@@ -5,7 +5,7 @@ import pytest
 
 # `./go build-street-shapes` builds the real street shapes here from the OpenStreetMap extract, then
 # runs these checks on them before the Pipeline workflow publishes them.
-BUILT_STREETS = Path(__file__).parents[1] / "out/streets.geojson"
+BUILT_STREETS = Path(__file__).parents[2] / "out/streets.geojson"
 
 
 @pytest.fixture(scope="session")

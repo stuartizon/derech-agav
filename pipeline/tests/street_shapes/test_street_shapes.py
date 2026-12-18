@@ -10,7 +10,7 @@ from derech_agav_pipeline.street_index.build import build_street_index
 from derech_agav_pipeline.street_index.rows import read_rows, write_rows
 from derech_agav_pipeline.street_shapes.build import Street, build_streets, read_city, read_streets
 
-from .osm_fixture import BIALIK_IN_THE_CITY, CITY, DIZENGOFF_WAYS, JABOTINSKY_ACROSS_THE_CITY_LINE
+from ..osm_fixture import BIALIK_IN_THE_CITY, CITY, DIZENGOFF_WAYS, JABOTINSKY_ACROSS_THE_CITY_LINE
 
 
 @pytest.fixture(scope="module")

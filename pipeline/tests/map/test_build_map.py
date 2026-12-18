@@ -4,7 +4,7 @@ from derech_agav_pipeline.map.area import MAP_BOUNDS, MAX_ZOOM, MIN_ZOOM
 from derech_agav_pipeline.map.build import check_map
 from derech_agav_pipeline.map.tiles import MapFile
 
-from .osm_fixture import (
+from ..osm_fixture import (
     BEACH,
     BUILDING,
     CITY,

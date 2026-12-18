@@ -7,7 +7,7 @@ from shapely.geometry import Point, shape
 from derech_agav_pipeline.street_index.rows import read_rows
 
 # The street index, which building the street shapes adds rows to for new streets.
-STREET_INDEX = Path(__file__).parents[1] / "lookup/street-index.json"
+STREET_INDEX = Path(__file__).parents[2] / "lookup/street-index.json"
 
 # The street shapes are loaded into memory on the phone, so they should stay small.
 SIZE_BUDGET = 5_000_000

@@ -98,7 +98,7 @@ def test_loads_the_list(tmp_path: Path) -> None:
 
 
 def test_the_list_is_kept_by_hand_in_lookup() -> None:
-    assert Path(__file__).parents[1] / "lookup/word-pointing.json" == WORD_POINTING
+    assert Path(__file__).parents[2] / "lookup/word-pointing.json" == WORD_POINTING
 
 
 def test_committed_list_is_sorted_english_to_pointed_hebrew() -> None:

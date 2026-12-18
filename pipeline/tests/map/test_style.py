@@ -8,7 +8,7 @@ import pytest
 
 from derech_agav_pipeline.map.build import LAYERS
 
-STYLE = Path(__file__).parents[1] / "src/derech_agav_pipeline/map/style.json"
+STYLE = Path(__file__).parents[2] / "src/derech_agav_pipeline/map/style.json"
 
 # The map's colours, from the design canvas and listed in docs/product.md.
 LAND = "#F3E4C4"

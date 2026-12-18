@@ -4,7 +4,7 @@ import pytest
 
 # `./go build-map` builds the real map here from the OpenStreetMap extract, then runs these
 # checks on it before the Map workflow publishes it.
-BUILT_MAP = Path(__file__).parents[1] / "out/tel-aviv.pmtiles"
+BUILT_MAP = Path(__file__).parents[2] / "out/tel-aviv.pmtiles"
 
 
 @pytest.fixture(scope="session")

@@ -67,8 +67,8 @@ jobs:
         id: changed
         run: |
           if [ "$GITHUB_EVENT_NAME" = workflow_dispatch ] || ! git diff --quiet HEAD^ HEAD -- \
-              pipeline/src/derech_agav_pipeline/map pipeline/map_checks \
-              pipeline/src/derech_agav_pipeline/street_shapes pipeline/street_shapes_checks \
+              pipeline/src/derech_agav_pipeline/map pipeline/checks/map \
+              pipeline/src/derech_agav_pipeline/street_shapes pipeline/checks/street_shapes \
               pipeline/src/derech_agav_pipeline/street_index pipeline/lookup/street-index.json \
               pipeline/raw/osm.properties \
               pipeline/Dockerfile pipeline/uv.lock pipeline/docker-compose.yml; then
