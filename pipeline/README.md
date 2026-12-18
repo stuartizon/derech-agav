@@ -57,8 +57,8 @@ Having this committed to the repo ensures that builds match and name streets the
     │       ├── recordings             # record-stories and review-recordings
     │       ├── stories                # build-stories and build-manifest
     │       ├── street_guide           # fetch-street-guide and translate-street-guide
-    │       ├── street_ids             # fetch-street-register, and matching streets to it
-    │       ├── street_matches         # Matching streets to guide entries
+    │       ├── street_index           # build-street-index: IDs, guide entries and English names
+    │       ├── street_register        # fetch-street-register
     │       └── street_shapes          # build-street-shapes
     ├── street_guide_checks            # Tests run on the real parsed guide
     ├── street_shapes_checks           # Tests run on the real built street shapes
