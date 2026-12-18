@@ -13,7 +13,7 @@ from collections.abc import Iterable, Mapping
 from functools import cache
 from pathlib import Path
 
-WORD_POINTING = Path(__file__).parents[3] / "lookup/word-pointing.json"
+WORD_POINTING = Path(__file__).parents[3] / "data/lookup/word-pointing.json"
 
 
 def load_pointed_names(path: Path = WORD_POINTING) -> dict[str, str | None]:

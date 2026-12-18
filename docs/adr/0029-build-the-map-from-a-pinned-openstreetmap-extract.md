@@ -10,7 +10,7 @@ Since [0028](0028-keep-map-files-on-r2-by-content-hash.md), every extract a buil
 
 ## Decision
 
-- `pipeline/raw/osm.properties` pins one extract on R2 by URL and SHA-256, in the same format as the app's pins. `./go download-osm` downloads it and checks it, in CI and locally. Every map and street shapes build uses it.
+- `pipeline/data/raw/osm.properties` pins one extract on R2 by URL and SHA-256, in the same format as the app's pins. `./go download-osm` downloads it and checks it, in CI and locally. Every map and street shapes build uses it.
 - A **Refresh OpenStreetMap data** workflow, run on the first of each month and by hand, downloads today's extract from Geofabrik, uploads it to R2 as `raw/osm/<sha256>.osm.pbf` and opens a pull request that changes the pin. It also builds and checks the map and street shapes from it, and says in the pull request whether they passed, since a pull request opened by a workflow doesn't start CI.
 - **publish-map** no longer uploads the extract, since the pinned one is already on R2. It runs again when the pin changes on `main`.
 

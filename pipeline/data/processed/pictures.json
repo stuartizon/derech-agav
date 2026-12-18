@@ -1111,7 +1111,7 @@
     "רבי אליעזר בן הורקנוס": {
       "input_hash": "70aceaf9657421a7a0cf48314e8d212f1b5c892362b68685599e0b3fdbc964da",
       "wikidata": "Q1329310",
-      "chosen": "raw/pictures/rylands-haggadah-62.jpg",
+      "chosen": "data/raw/pictures/rylands-haggadah-62.jpg",
       "part": [
         0.7068,
         0.255,
@@ -5178,7 +5178,7 @@
     "הדגה": {
       "input_hash": "56640bf0f0bb92fb496bfa447c146dc14b084fe7e171fe87089058492eaff665",
       "wikidata": "Q152",
-      "chosen": "raw/pictures/colorful-tropical-fish.jpg",
+      "chosen": "data/raw/pictures/colorful-tropical-fish.jpg",
       "part": [
         0.0573,
         0.2342,
@@ -8982,7 +8982,7 @@
     "חָפֵץ חַיִּים": {
       "input_hash": "509775449e9f7b590d3d6515378fbae970fbac9d97cce4babe584ab17ef67b3b",
       "wikidata": "Q5103831",
-      "chosen": "raw/pictures/chafetz-chaim.png",
+      "chosen": "data/raw/pictures/chafetz-chaim.png",
       "part": [
         0.0,
         0.03,
@@ -8995,7 +8995,7 @@
           "author": "Unknown artist",
           "licence": "Unknown",
           "licence_url": null,
-          "source": "https://github.com/stuartizon/derech-agav/blob/main/pipeline/raw/pictures/chafetz-chaim.png"
+          "source": "https://github.com/stuartizon/derech-agav/blob/main/pipeline/data/raw/pictures/chafetz-chaim.png"
         }
       },
       "picture_size": 768
@@ -16808,7 +16808,7 @@
     "רבי עקיבא": {
       "input_hash": "a9a5b21b972f162beeb53877b7b6693d57b1298c904bcf66a90f596f2044e6b5",
       "wikidata": "Q310821",
-      "chosen": "raw/pictures/rylands-haggadah-61.jpg",
+      "chosen": "data/raw/pictures/rylands-haggadah-61.jpg",
       "part": [
         0.1242,
         0.37,
@@ -16874,7 +16874,7 @@
     "רבן גמליאל": {
       "input_hash": "ae071f3d735dc937e195b5d0d29c68eba2d2799a3c755407cffb238123cd53c5",
       "wikidata": "Q310584",
-      "chosen": "raw/pictures/rylands-haggadah-66.jpg",
+      "chosen": "data/raw/pictures/rylands-haggadah-66.jpg",
       "part": [
         0.7353,
         0.4,

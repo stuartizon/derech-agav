@@ -1,4 +1,4 @@
-"""The street index, lookup/street-index.json: what we know about each street, by Hebrew name.
+"""The street index, data/lookup/street-index.json: what we know about each street, by Hebrew name.
 
 Each row is a street in the street shapes: its permanent `id`, its Hebrew name in OpenStreetMap,
 `name_osm`, the `guide_entry` that tells its story, by its Hebrew heading in the street

@@ -7,7 +7,7 @@ from shapely.geometry import Point, shape
 from derech_agav_pipeline.street_index.rows import read_rows
 
 # The street index, which building the street shapes adds rows to for new streets.
-STREET_INDEX = Path(__file__).parents[2] / "lookup/street-index.json"
+STREET_INDEX = Path(__file__).parents[2] / "data/lookup/street-index.json"
 
 # The street shapes are loaded into memory on the phone, so they should stay small.
 SIZE_BUDGET = 5_000_000
@@ -75,6 +75,6 @@ def test_no_street_has_a_draft_row(features: list[dict]) -> None:
     drafts = [name for name in names if rows[name].get("draft")]
 
     assert drafts == [], (
-        "Check these streets' draft rows in pipeline/lookup/street-index.json, fix the ID, the "
-        'guide entry or the English name if they\'re wrong, and remove "draft"'
+        "Check these streets' draft rows in pipeline/data/lookup/street-index.json, fix the ID, "
+        'the guide entry or the English name if they\'re wrong, and remove "draft"'
     )

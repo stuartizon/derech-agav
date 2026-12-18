@@ -38,12 +38,12 @@ jobs:
       - name: Commit the translation
         if: always()
         run: |
-          if git diff --quiet -- pipeline/processed/street-guide.en.json; then
+          if git diff --quiet -- pipeline/data/processed/street-guide.en.json; then
             echo "Nothing changed."
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add pipeline/processed/street-guide.en.json
+          git add pipeline/data/processed/street-guide.en.json
           git commit -m "🌐 Translate and respell the street guide"
           git push origin "HEAD:$GITHUB_REF_NAME"

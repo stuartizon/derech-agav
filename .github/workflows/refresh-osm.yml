@@ -1,8 +1,8 @@
 name: Refresh OpenStreetMap data
 
 # Downloads today's OpenStreetMap extract for Israel from Geofabrik, keeps it on Cloudflare R2
-# and opens a pull request that pins it in pipeline/raw/osm.properties, with rows for any new
-# streets in pipeline/lookup/street-index.json to check. Every map and street shapes build uses
+# and opens a pull request that pins it in pipeline/data/raw/osm.properties, with rows for any new
+# streets in pipeline/data/lookup/street-index.json to check. Every map and street shapes build uses
 # the pinned extract, so new OpenStreetMap data only comes in this way.
 # Runs on the first of each month, and by hand from the Actions tab.
 
@@ -43,7 +43,7 @@ jobs:
           echo "$pin"
           url=$(sed -n 's/^url=//p' <<< "$pin")
           sha256=$(sed -n 's/^sha256=//p' <<< "$pin")
-          sed -i -e "s|^url=.*|url=$url|" -e "s|^sha256=.*|sha256=$sha256|" pipeline/raw/osm.properties
+          sed -i -e "s|^url=.*|url=$url|" -e "s|^sha256=.*|sha256=$sha256|" pipeline/data/raw/osm.properties
           if git diff --quiet; then
             echo "Geofabrik's extract hasn't changed since the pinned one, so there's nothing to refresh." | tee -a "$GITHUB_STEP_SUMMARY"
           else
@@ -83,7 +83,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git switch -c "$branch"
-          git add pipeline/raw/osm.properties pipeline/lookup/street-index.json
+          git add pipeline/data/raw/osm.properties pipeline/data/lookup/street-index.json
           git commit -m "⬆️ Refresh the OpenStreetMap data to $today"
           git push -u origin "$branch"
 
