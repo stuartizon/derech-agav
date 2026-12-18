@@ -334,7 +334,7 @@ Each story shows a real picture of who or what it's about, where Wikimedia Commo
 
 - `name`: the story's English name, to tell people which it is.
 - `file`: the Commons file, its name without "File:" and with underscores for spaces, as in `"Ibn_Gabirol,_Caesarea.jpg"`.
-- `part`, if only part of the file is used: its left, top, width and height, each as a fraction of the picture's, as in `[0.5, 0, 0.5, 1]` for the right half of a picture of both sides of a coin.
+- `part`, if only part of the file is used: its left, top, width and height, each as a fraction of the picture's, as in `[0.5, 0, 0.5, 1]` for the right half of a picture of both sides of a coin. With a part, no face is looked for, so `[0, 0, 1, 1]`, the whole picture, keeps a picture of something that isn't a person from being cropped around a face OpenCV thinks it sees.
 
 A story with no image is left out. Every entry is checked by hand in a pull request, and to change a story's image, edit its entry by hand, or ask Claude to. Every image comes from Commons: a public domain picture that isn't there yet, such as a page of a manuscript a library shares itself, is uploaded to Commons first. The tests in `tests/images/test_committed_images.py` check each entry is for a story and has only these fields.
 

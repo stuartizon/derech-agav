@@ -21,5 +21,5 @@ Finding the pictures wrote one committed file that mixed three things: Claude's 
 
 - Changing a story's image is a one-line edit, reviewed like any other, with no workflow to run. The Find images workflow can build the images and the review page without asking Claude, for free.
 - Credits follow changes made on Commons, but a file deleted or relicensed there fails the build until its entry is changed.
-- Images found by Claude for things that aren't people are now cropped around a face too, if OpenCV finds one. A wrong face is fixed with a `part`.
+- Images found by Claude for things that aren't people are cropped around a face too, if OpenCV finds one. Where that crop is worse, a `part` of the whole picture, `[0, 0, 1, 1]`, crops it as before, without a face; 32 images have one from the start.
 - Changing the crop code means bumping its version, or the new crop never reaches images already on R2.

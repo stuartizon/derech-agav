@@ -78,7 +78,13 @@
     },
     "אהוד בן גרא": {
       "name": "Ehud ben Gera",
-      "file": "Speculum_Darmstadt_2505_55r_cropped.jpg"
+      "file": "Speculum_Darmstadt_2505_55r_cropped.jpg",
+      "part": [
+        0,
+        0,
+        1,
+        1
+      ]
     },
     "יוסף אהרונוביץ'": {
       "name": "Yosef Aharonovitch",
@@ -170,7 +176,13 @@
     },
     "אחילוף": {
       "name": "Biarum",
-      "file": "Biarum_tenuifolium.jpg"
+      "file": "Biarum_tenuifolium.jpg",
+      "part": [
+        0,
+        0,
+        1,
+        1
+      ]
     },
     "אבא אחימאיר": {
       "name": "Abba Ahimeir",
@@ -388,7 +400,13 @@
     },
     "אסתר המלכה": {
       "name": "Queen Esther",
-      "file": "Lilien_Esther_2.jpg"
+      "file": "Lilien_Esther_2.jpg",
+      "part": [
+        0,
+        0,
+        1,
+        1
+      ]
     },
     "אפלטון": {
       "name": "Plato",
@@ -504,7 +522,13 @@
     },
     "בועז לפנהס": {
       "name": "Boaz",
-      "file": "RUTH_AND_BOAZ.PNG"
+      "file": "RUTH_AND_BOAZ.PNG",
+      "part": [
+        0,
+        0,
+        1,
+        1
+      ]
     },
     "בּוּקי בן יָגלי": {
       "name": "Buki Ben Yagli",
@@ -520,7 +544,13 @@
     },
     "בורמה": {
       "name": "Burma",
-      "file": "@HaNgryBam.jpg"
+      "file": "@HaNgryBam.jpg",
+      "part": [
+        0,
+        0,
+        1,
+        1
+      ]
     },
     "בושם": {
       "name": "Bosem",
@@ -790,7 +820,13 @@
     },
     "בת יפתח": {
       "name": "Jephthah's Daughter",
-      "file": "Jephthah’s_Daughter_by_James_Tissot.jpg"
+      "file": "Jephthah’s_Daughter_by_James_Tissot.jpg",
+      "part": [
+        0,
+        0,
+        1,
+        1
+      ]
     },
     "בת מרים יוכבד": {
       "name": "Yocheved Bat Miriam",
@@ -810,7 +846,13 @@
     },
     "גבעון": {
       "name": "Givon",
-      "file": "Gibeon_well_03.jpg"
+      "file": "Gibeon_well_03.jpg",
+      "part": [
+        0,
+        0,
+        1,
+        1
+      ]
     },
     "גבעת המורה": {
       "name": "Hill of Moreh",
@@ -818,7 +860,13 @@
     },
     "גבעת התחמושת": {
       "name": "Ammunition Hill",
-      "file": "Ammunition_Hill_P1000930.JPG"
+      "file": "Ammunition_Hill_P1000930.JPG",
+      "part": [
+        0,
+        0,
+        1,
+        1
+      ]
     },
     "גבעת כֹּחַ": {
       "name": "Givat Koach",
@@ -1030,7 +1078,13 @@
     },
     "דודאים": {
       "name": "Mandrake",
-      "file": "Tacuinum_Sanitatis_Mandrake_Dog.jpg"
+      "file": "Tacuinum_Sanitatis_Mandrake_Dog.jpg",
+      "part": [
+        0,
+        0,
+        1,
+        1
+      ]
     },
     "דוחן": {
       "name": "Millet",
@@ -1162,7 +1216,13 @@
     },
     "הגולן": {
       "name": "Golan Heights",
-      "file": "Brechat_ram_mt_hermon.JPG"
+      "file": "Brechat_ram_mt_hermon.JPG",
+      "part": [
+        0,
+        0,
+        1,
+        1
+      ]
     },
     "הגימנסיה העברית הרצליה": {
       "name": "Herzliya Hebrew Gymnasium",
@@ -1246,7 +1306,13 @@
     },
     "ה חַ יִ\"ל": {
       "name": "Jewish Brigade",
-      "file": "Brigada.jpg"
+      "file": "Brigada.jpg",
+      "part": [
+        0,
+        0,
+        1,
+        1
+      ]
     },
     "החצוצרה": {
       "name": "Trumpet",
@@ -1286,7 +1352,13 @@
     },
     "היסמין": {
       "name": "Jasmine",
-      "file": "Jasminum_sambac_'Grand_Duke_of_Tuscany'.jpg"
+      "file": "Jasminum_sambac_'Grand_Duke_of_Tuscany'.jpg",
+      "part": [
+        0,
+        0,
+        1,
+        1
+      ]
     },
     "הירדן": {
       "name": "Jordan River",
@@ -1430,7 +1502,13 @@
     },
     "הנרקיס": {
       "name": "Narcissus",
-      "file": "Narcissus_flowers.jpg"
+      "file": "Narcissus_flowers.jpg",
+      "part": [
+        0,
+        0,
+        1,
+        1
+      ]
     },
     "הס, משה": {
       "name": "Moshe Hess",
@@ -1502,7 +1580,13 @@
     },
     "הצבי": {
       "name": "HaTzvi",
-      "file": "HATZVI\"_(RESPLENDENT_ISRAEL,_STAG),_DAILY_OF_THE_EARLY_\"20'S\"..jpg"
+      "file": "HATZVI\"_(RESPLENDENT_ISRAEL,_STAG),_DAILY_OF_THE_EARLY_\"20'S\"..jpg",
+      "part": [
+        0,
+        0,
+        1,
+        1
+      ]
     },
     "הצבר": {
       "name": "Prickly Pear",
@@ -1578,7 +1662,13 @@
     },
     "הרימון": {
       "name": "Pomegranate",
-      "file": "Punica_granatum_004.JPG"
+      "file": "Punica_granatum_004.JPG",
+      "part": [
+        0,
+        0,
+        1,
+        1
+      ]
     },
     "הרכב": {
       "name": "Vehicle",
@@ -1614,7 +1704,13 @@
     },
     "השומר": {
       "name": "HaShomer",
-      "file": "דגל_השומר.png"
+      "file": "דגל_השומר.png",
+      "part": [
+        0,
+        0,
+        1,
+        1
+      ]
     },
     "השומרון": {
       "name": "Samaria",
@@ -1874,7 +1970,13 @@
     },
     "חב\"ד": {
       "name": "Chabad",
-      "file": "Schneur_Zalman_of_Liadi.jpg"
+      "file": "Schneur_Zalman_of_Liadi.jpg",
+      "part": [
+        0,
+        0,
+        1,
+        1
+      ]
     },
     "חביב, אבשלום": {
       "name": "Avshalom Chaviv",
@@ -1954,7 +2056,13 @@
     },
     "חיננית": {
       "name": "Daisy",
-      "file": "2014-03-10_12-32-15_Bellis-perennis.jpg"
+      "file": "2014-03-10_12-32-15_Bellis-perennis.jpg",
+      "part": [
+        0,
+        0,
+        1,
+        1
+      ]
     },
     "חיסין, חיים איסר, ד\"ר": {
       "name": "Dr. Haim Hissin",
@@ -2118,7 +2226,13 @@
     },
     "יהונתן": {
       "name": "Jonathan",
-      "file": "Giovanni_Battista_Cima_da_Conegliano_-_Davide_e_Gionata.jpg"
+      "file": "Giovanni_Battista_Cima_da_Conegliano_-_Davide_e_Gionata.jpg",
+      "part": [
+        0,
+        0,
+        1,
+        1
+      ]
     },
     "יהושע בן נון": {
       "name": "Yehoshua Bin Nun",
@@ -2154,7 +2268,13 @@
     },
     "יונה הנביא": {
       "name": "Jonah the Prophet",
-      "file": "Jonah.jpg"
+      "file": "Jonah.jpg",
+      "part": [
+        0,
+        0,
+        1,
+        1
+      ]
     },
     "יוניצ'מן, שמשון": {
       "name": "Shimshon Yunitzman",
@@ -2174,7 +2294,13 @@
     },
     "יחזקאל": {
       "name": "Ezekiel",
-      "file": "Ezekiel-icon.jpg"
+      "file": "Ezekiel-icon.jpg",
+      "part": [
+        0,
+        0,
+        1,
+        1
+      ]
     },
     "יחיאלי, יחיאל": {
       "name": "Yehiel Yechieli",
@@ -2294,7 +2420,13 @@
     },
     "ישעיהו": {
       "name": "Yeshayahu",
-      "file": "Isaiah.jpg"
+      "file": "Isaiah.jpg",
+      "part": [
+        0,
+        0,
+        1,
+        1
+      ]
     },
     "יש\"ר מקנדיאה": {
       "name": "Yashar of Candia",
@@ -2478,7 +2610,13 @@
     },
     "לְמוּאֵל": {
       "name": "Lemuel",
-      "file": "Die_Sprüchen_Salomos.jpg"
+      "file": "Die_Sprüchen_Salomos.jpg",
+      "part": [
+        0,
+        0,
+        1,
+        1
+      ]
     },
     "ראינוע עדן": {
       "name": "Eden Cinema",
@@ -2538,7 +2676,13 @@
     },
     "מבטחים": {
       "name": "Mivtahim",
-      "file": "Old_Security_House_(1948),_in_Mivtakhim,_Israel.jpg"
+      "file": "Old_Security_House_(1948),_in_Mivtakhim,_Israel.jpg",
+      "part": [
+        0,
+        0,
+        1,
+        1
+      ]
     },
     "מבקיעים": {
       "name": "Mavki'im",
@@ -2618,7 +2762,13 @@
     },
     "מור": {
       "name": "Myrrh",
-      "file": "Commiphora_myrrha_-_Köhler–s_Medizinal-Pflanzen-019.jpg"
+      "file": "Commiphora_myrrha_-_Köhler–s_Medizinal-Pflanzen-019.jpg",
+      "part": [
+        0,
+        0,
+        1,
+        1
+      ]
     },
     "מורה נבוכים": {
       "name": "Guide for the Perplexed",
@@ -2670,7 +2820,13 @@
     },
     "מזל סרטן": {
       "name": "Cancer",
-      "file": "RR5110-0052R.gif"
+      "file": "RR5110-0052R.gif",
+      "part": [
+        0,
+        0,
+        1,
+        1
+      ]
     },
     "מזל עקרב": {
       "name": "Scorpio",
@@ -2750,7 +2906,13 @@
     },
     "מְלילות": {
       "name": "Melilot",
-      "file": "PikiWiki_Israel_10722_Entertainment.jpg"
+      "file": "PikiWiki_Israel_10722_Entertainment.jpg",
+      "part": [
+        0,
+        0,
+        1,
+        1
+      ]
     },
     "מלכי ישראל": {
       "name": "Kings of Israel",
@@ -3120,7 +3282,13 @@
     },
     "סלסילה": {
       "name": "Salsala",
-      "file": "סלסלה_מצויה_בגבעת_נשר_03.jpg"
+      "file": "סלסלה_מצויה_בגבעת_נשר_03.jpg",
+      "part": [
+        0,
+        0,
+        1,
+        1
+      ]
     },
     "סמאטס, יאן": {
       "name": "Jan Smuts",
@@ -3184,7 +3352,13 @@
     },
     "עובד": {
       "name": "Oved",
-      "file": "Ruth_Naomi_Obed.jpg"
+      "file": "Ruth_Naomi_Obed.jpg",
+      "part": [
+        0,
+        0,
+        1,
+        1
+      ]
     },
     "עודד": {
       "name": "Oded Brigade",
@@ -3548,7 +3722,13 @@
     },
     "צמח דוד": {
       "name": "Tzemach David",
-      "file": "Tsemah_David.jpg"
+      "file": "Tsemah_David.jpg",
+      "part": [
+        0,
+        0,
+        1,
+        1
+      ]
     },
     "צמחי היהודים": {
       "name": "Tzimchei HaYehudim",
@@ -3564,7 +3744,13 @@
     },
     "צפניה": {
       "name": "Zefanya",
-      "file": "Zephaniah.jpg"
+      "file": "Zephaniah.jpg",
+      "part": [
+        0,
+        0,
+        1,
+        1
+      ]
     },
     "צפת": {
       "name": "Safed",
@@ -3968,7 +4154,13 @@
     },
     "שבתאי": {
       "name": "Saturn",
-      "file": "Saturn,_Four_Years_On,_by_ISS.tif"
+      "file": "Saturn,_Four_Years_On,_by_ISS.tif",
+      "part": [
+        0,
+        0,
+        1,
+        1
+      ]
     },
     "שבתאי, יעקב": {
       "name": "Ya'akov Shabtai",
