@@ -16,7 +16,7 @@ import osmium
 import osmium.filter
 from osmium.osm import WAY, Way
 
-from ..street_index import read_rows, street_name
+from ..street_index.rows import read_rows, street_name
 
 
 def name_streets(osm_path: Path, index_path: Path, out_path: Path) -> int:

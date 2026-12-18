@@ -20,7 +20,7 @@ from shapely.geometry import LineString, MultiLineString, mapping
 from shapely.geometry.base import BaseGeometry
 from shapely.ops import linemerge, unary_union
 
-from ..street_index import add_rows, read_rows, street_name, write_rows
+from ..street_index.rows import read_rows, street_name
 
 # Tel Aviv-Yafo's Wikidata ID, which picks out its municipal boundary in OpenStreetMap.
 TEL_AVIV_YAFO_WIKIDATA = "Q33935"
@@ -107,32 +107,6 @@ def read_streets(osm_path: Path, city: BaseGeometry) -> list[Street]:
             ways[street_name(name)].append((obj.id, obj.tags.get("name:en"), line))
 
     return [_street(name, ways[name]) for name in sorted(ways)]
-
-
-def build_street_index(
-    osm_path: Path, register_path: Path, guide_path: Path, streets_path: Path
-) -> list[dict]:
-    """Add a row to the street index for each street in the extract that has none.
-
-    A new row gets its ID from the street register and its story from the street guide, to
-    check by hand. The rows already there are kept as they are. Returns the new rows.
-    """
-    streets = read_streets(osm_path, read_city(osm_path))
-    old = read_rows(streets_path)
-    known = {row["street"] for row in old}
-    if all(street.name in known for street in streets):
-        return []
-    register = json.loads(register_path.read_text())["rows"]
-    entries = json.loads(guide_path.read_text())["entries"]
-    rows = add_rows(
-        {s.name: s.geometry for s in streets},
-        {s.name: s.name_en for s in streets},
-        register,
-        entries,
-        old,
-    )
-    write_rows(streets_path, rows)
-    return [row for row in rows if row["street"] not in known]
 
 
 def build_streets(osm_path: Path, streets_path: Path, out_path: Path) -> list[Street]:

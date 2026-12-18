@@ -9,7 +9,7 @@ Then comes the street's English name, `name_en`, which the app and the map show,
 came from (`name_en_from`): "OpenStreetMap", "by hand", or "none" for no name. Last, `checked`
 says whether a person has checked the row.
 
-Building the street shapes adds a row for each new street, with OpenStreetMap's English name.
+`build-street-index` adds a row for each new street, with OpenStreetMap's English name.
 Where both names are the same and it has an English name, it's checked already, and anything
 else is left for a person to check. Rows already in the file are
 kept as they are, so an ID never changes and hand fixes stick.
@@ -21,8 +21,8 @@ from pathlib import Path
 
 from shapely.geometry.base import BaseGeometry
 
-from .street_ids.assign import assign_ids
-from .street_matches.match import match_streets
+from .guide_entries import match_streets
+from .ids import assign_ids
 
 # OpenStreetMap spells some names with the Hebrew geresh and gershayim (׳ ״) on some ways and
 # a plain apostrophe and quote mark on others, and they're the same street.

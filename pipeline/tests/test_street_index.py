@@ -4,8 +4,8 @@ from pathlib import Path
 
 from shapely.geometry import LineString, MultiLineString
 
-from derech_agav_pipeline.street_ids.assign import FIRST_OWN_ID
-from derech_agav_pipeline.street_index import add_rows, read_rows, write_rows
+from derech_agav_pipeline.street_index.ids import FIRST_OWN_ID
+from derech_agav_pipeline.street_index.rows import add_rows, read_rows, write_rows
 
 
 def line(x: float) -> MultiLineString:

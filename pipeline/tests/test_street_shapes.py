@@ -6,14 +6,9 @@ import pytest
 from osmium.osm.mutable import Node, Way
 from shapely.geometry import box
 
-from derech_agav_pipeline.street_index import read_rows, write_rows
-from derech_agav_pipeline.street_shapes.build import (
-    Street,
-    build_street_index,
-    build_streets,
-    read_city,
-    read_streets,
-)
+from derech_agav_pipeline.street_index.build import build_street_index
+from derech_agav_pipeline.street_index.rows import read_rows, write_rows
+from derech_agav_pipeline.street_shapes.build import Street, build_streets, read_city, read_streets
 
 from .osm_fixture import BIALIK_IN_THE_CITY, CITY, DIZENGOFF_WAYS, JABOTINSKY_ACROSS_THE_CITY_LINE
 
