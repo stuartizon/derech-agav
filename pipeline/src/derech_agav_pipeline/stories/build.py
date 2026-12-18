@@ -3,10 +3,10 @@
 Each story is a street guide entry, with its `id` (the entry's Hebrew heading, which is unique
 and rarely changes), the English name of who or what it's about (`name`), its English text
 starting with its opening (`text`), its recording (`recording`: `sha256` and `seconds`), its
-image if it has one (`picture`: its name on R2 in `sha256`, and its `credit`), and the permanent
+image if it has one (`picture`: its name on R2 in `key`, and its `credit`), and the permanent
 IDs of the streets that tell it (`streets`). The app finds the story for the street you're on by the
-street's ID. Recordings and images are on R2 under a SHA-256, so the file gives no
-addresses: the app makes them from the base address in the manifest.
+street's ID. Recordings are on R2 under their SHA-256 and images under their key, so the file
+gives no addresses: the app makes them from the base address in the manifest.
 
 Only stories the app can play go in: those with a recording and at least one street. `format`
 says which shape the file has, so an app never reads a shape it doesn't understand.

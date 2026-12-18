@@ -62,7 +62,7 @@ flowchart TD
     tiles("app/map/&lt;sha256&gt;.pmtiles")
     shapes("app/street-shapes/&lt;sha256&gt;.geojson")
     audio("app/audio/&lt;sha256&gt;.mp3")
-    pictures("app/pictures/&lt;sha256&gt;.webp")
+    pictures("app/images/&lt;key&gt;.webp")
     stories("app/stories/&lt;sha256&gt;.json")
     manifest("app/manifest/v2.json")
 
@@ -346,7 +346,7 @@ A story with no image is left out. Every entry is checked by hand in a pull requ
 
 A story with no image is asked about again on each run. It needs `ANTHROPIC_API_KEY`, and costs money: about half a US cent a story. So it's run from the **Find images** workflow in the Actions tab, on a branch: give it stories one per line, or none for every story with no image. The workflow commits `data/lookup/images.json` back to the branch, then builds the images and links a page on R2, `review/images-<branch>.html`, with every story's image and credit, for checking before the pull request merges. Untick "find" to only build the images and the page, without asking Claude. `./go review-images` builds the same page as `out/images.html` from what `build-images` wrote, and shows the images only once it's on R2, like the recordings page.
 
-`./go build-images BUILT` builds them. Each image is named by a hash of what it's made from: its Commons file, its part, and the crop's size and version. So every image's name is known from the file alone, and it only downloads and crops the images whose names aren't in `BUILT`, a list of the images built before, into `out/images/`. The app checks every image it downloads against the SHA-256 of its bytes, so that's what the image is stored under, as `app/pictures/<sha256>.webp` on R2. Beside it, CI puts an empty file named by both hashes, `processed/images/<name>-<sha256>`, after the image, and lists them for `BUILT`. It crops each square for the app's players: with a part, just that part, and otherwise around the face, with room for the whole head and the top of the shoulders, when OpenCV finds one, or else the top of a tall picture, where a portrait's head is, or the middle of a wide one. It's saved at 768 by 768 pixels, about as wide as the full player shows it on a large phone, as a WebP. It reads every image's credit from Commons, its `author`, `licence`, `licence_url` and `source`, its page there, and writes each story's image SHA-256 and credit to `out/images.json`, for `build-stories`. It fails if a file isn't on Commons or its licence can't be met. When the crop changes, bump `CROP_VERSION` in `src/derech_agav_pipeline/images/build.py`, so every image is cropped again.
+`./go build-images BUILT` builds them. Each image is named by a hash of what it's made from: its Commons file, its part, and the crop's size and version. So every image's name is known from the file alone, and it only downloads and crops the images whose names aren't in `BUILT`, into `out/images/`. CI makes `BUILT` by listing the images already on R2, where each is `app/images/<key>.webp`, its key being that name. The app checks every image it downloads against the MD5 of its bytes that R2 sends as its ETag, so nothing else needs keeping. It crops each square for the app's players: with a part, just that part, and otherwise around the face, with room for the whole head and the top of the shoulders, when OpenCV finds one, or else the top of a tall picture, where a portrait's head is, or the middle of a wide one. It's saved at 768 by 768 pixels, about as wide as the full player shows it on a large phone, as a WebP. It reads every image's credit from Commons, its `author`, `licence`, `licence_url` and `source`, its page there, and writes each story's image key and credit to `out/images.json`, for `build-stories`. It fails if a file isn't on Commons or its licence can't be met. When the crop changes, bump `CROP_VERSION` in `src/derech_agav_pipeline/images/build.py`, so every image is cropped again.
 
 ### Matching it to the streets
 
@@ -369,9 +369,9 @@ Most streets with no entry are numbered streets, bridges, parks and squares. Mos
 - `name`: the English name of who or what it's about, from the translation.
 - `text`: the English text, starting with its opening in place of the words it replaces (see [Translating it](#translating-it)).
 - `recording`: the recording's `sha256` and length in `seconds`, from `data/processed/recordings.json`.
-- `picture`, if it has one: the image's `sha256` and its `credit` (`author`, `licence`, `licence_url` and `source`), from `out/images.json`, which `build-images` writes. A story without one has no `picture`.
+- `picture`, if it has one: the image's `key` and its `credit` (`author`, `licence`, `licence_url` and `source`), from `out/images.json`, which `build-images` writes. A story without one has no `picture`.
 
-The file gives no addresses. The app finds each recording at `app/audio/<sha256>.mp3` and each image at `app/pictures/<sha256>.webp`, under the one address built into it, `https://files.derechagav.com`.
+The file gives no addresses. The app finds each recording at `app/audio/<sha256>.mp3` and each image at `app/images/<key>.webp`, under the one address built into it, `https://files.derechagav.com`. It checks each recording against its SHA-256, and each image against the ETag R2 sends with it, the MD5 of its bytes.
 - `streets`: the permanent IDs of the streets whose row in the street index names this entry.
 
 Only stories with a recording and at least one street go in. The app finds the story for the street you're on by its ID, so the street shapes don't say which story a street has. The code is in `src/derech_agav_pipeline/stories/`.

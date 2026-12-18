@@ -60,9 +60,9 @@ usage() {
     echo "                       Add an image to data/lookup/images.json for every story not in it yet, or"
     echo "                       the named ones; Claude picks each story's Wikidata entry, whose picture is used"
     echo "                       (needs ANTHROPIC_API_KEY; costs money)"
-    echo "  build-images BUILT   Crop every image in data/lookup/images.json not in BUILT, a list of the images"
-    echo "                       built before, as <name>-<sha256>, into out/images/, and list every image's"
-    echo "                       SHA-256 and credit in out/images.json (CI runs it on main)"
+    echo "  build-images BUILT   Crop every image in data/lookup/images.json not in BUILT, a list of the keys of"
+    echo "                       the images on R2 already, into out/images/, and list every image's key and"
+    echo "                       credit in out/images.json (CI runs it on main)"
     echo "  review-images        Build out/images.html, a page for checking the images and their credits,"
     echo "                       from out/images.json"
     echo

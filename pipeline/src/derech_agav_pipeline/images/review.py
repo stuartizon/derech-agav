@@ -11,7 +11,7 @@ def review_page(stories: list[dict], built: dict[str, dict]) -> str:
         if image is None:
             continue
         credit = image["credit"]
-        src = f"../app/pictures/{_e(image['sha256'])}.webp"
+        src = f"../app/images/{_e(image['key'])}.webp"
         about = (
             f"{_e(credit['author'])}, {_e(credit['licence'])}. "
             f'<a href="{_e(credit["source"])}">On Commons</a>'
