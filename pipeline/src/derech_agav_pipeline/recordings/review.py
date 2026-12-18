@@ -39,31 +39,29 @@ def review_page(
     recordings: Mapping[str, dict],
     before: Mapping[str, dict],
 ) -> str:
-    """The page, for the recordings, marking those that are new or re-taken since before."""
-    by_he_name = {entry["he_name"]: entry for entry in entries}
+    """The page, for the recordings, by story ID, marking those new or re-taken since before."""
+    by_id = {str(entry["id"]): entry for entry in entries}
 
-    def mark(he_name: str) -> str:
-        if he_name not in before:
+    def mark(story: str) -> str:
+        if story not in before:
             return "New"
-        if before[he_name]["sha256"] != recordings[he_name]["sha256"]:
+        if before[story]["sha256"] != recordings[story]["sha256"]:
             return "Re-taken"
         return ""
 
     order = {"New": 0, "Re-taken": 1, "": 2}
 
     def newest_first(entry: dict) -> tuple:
-        recorded_at = recordings[entry["he_name"]].get("recorded_at")
+        story = str(entry["id"])
+        recorded_at = recordings[story].get("recorded_at")
         ago = -datetime.fromisoformat(recorded_at).timestamp() if recorded_at else 0.0
-        flagged = bool(recordings[entry["he_name"]].get("problems"))
-        return (not flagged, recorded_at is None, ago, order[mark(entry["he_name"])], entry["name"])
+        flagged = bool(recordings[story].get("problems"))
+        return (not flagged, recorded_at is None, ago, order[mark(story)], entry["name"])
 
-    stories = sorted(
-        (by_he_name[he_name] for he_name in recordings if he_name in by_he_name),
-        key=newest_first,
-    )
-    changed = sum(1 for entry in stories if mark(entry["he_name"]))
+    stories = sorted((by_id[story] for story in recordings if story in by_id), key=newest_first)
+    changed = sum(1 for entry in stories if mark(str(entry["id"])))
     articles = "\n".join(
-        _article(entry, pointed, recordings[entry["he_name"]], mark(entry["he_name"]))
+        _article(entry, pointed, recordings[str(entry["id"])], mark(str(entry["id"])))
         for entry in stories
     )
     return f"""<!DOCTYPE html>

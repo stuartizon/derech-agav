@@ -198,10 +198,13 @@ def record_stories(
     as it's done. It asks for the takes in batches of batch_size stories, all at once. Each take
     is checked against its text, as shown and as recorded, and a story whose take has problems is
     taken again, up to retakes more times. Of its takes, it keeps the one with the fewest
-    problems, and lists any it still has. Returns the Hebrew names recorded.
+    problems, and lists any it still has. Recordings are listed by the story's ID. Returns the
+    IDs of the stories recorded.
     """
     entries = json.loads(en_path.read_text())["entries"]
     by_name = {e["he_name"]: e for e in entries} | {e["name"]: e for e in entries}
+    # Each story's Hebrew heading, by its ID, to say which it's recording.
+    headings = {str(e["id"]): e["he_name"] for e in entries}
     unknown = [name for name in names if name not in by_name]
     if unknown:
         raise ValueError(f"No story called {', '.join(unknown)}")
@@ -216,22 +219,22 @@ def record_stories(
         entry = by_name[name]
         text = spoken_text(entry, pointed)
         key = recording_hash(text)
-        if again or recordings.get(entry["he_name"], {}).get("recording_hash") != key:
-            todo.append((entry["he_name"], text, key, opened_text(entry)))
+        if again or recordings.get(str(entry["id"]), {}).get("recording_hash") != key:
+            todo.append((str(entry["id"]), text, key, opened_text(entry)))
 
     recorded = []
 
     writing = threading.Lock()
 
-    def keep(he_name: str, take: array, mp3: bytes, key: str, problems: list[Problem]) -> None:
+    def keep(story: str, take: array, mp3: bytes, key: str, problems: list[Problem]) -> None:
         with writing:
-            _keep(he_name, take, mp3, key, problems)
+            _keep(story, take, mp3, key, problems)
 
-    def _keep(he_name: str, take: array, mp3: bytes, key: str, problems: list[Problem]) -> None:
+    def _keep(story: str, take: array, mp3: bytes, key: str, problems: list[Problem]) -> None:
         nonlocal recordings
         sha256 = hashlib.sha256(mp3).hexdigest()
         (out_dir / f"{sha256}.mp3").write_bytes(mp3)
-        recordings[he_name] = {
+        recordings[story] = {
             "sha256": sha256,
             "seconds": round(LEAD_SECONDS + len(take) / RATE + PAD_SECONDS, 2),
             "recording_hash": key,
@@ -242,8 +245,8 @@ def record_stories(
         recordings_path.write_text(
             json.dumps({"recordings": recordings}, ensure_ascii=False, indent=2) + "\n"
         )
-        print(f"Recorded {he_name}" + (f": {_said(problems)}" if problems else ""), flush=True)
-        recorded.append(he_name)
+        print(f"Recorded {headings[story]}" + (f": {_said(problems)}" if problems else ""), flush=True)
+        recorded.append(story)
 
     def record_batch(waiting: list[tuple[str, str, str, str]]) -> None:
         best: dict[str, tuple[list[Problem], array, bytes, str]] = {}
@@ -264,17 +267,17 @@ def record_stories(
                     )
                 )
             flagged = []
-            for (he_name, text, key, shown), (take, mp3), problems in zip(
+            for (story, text, key, shown), (take, mp3), problems in zip(
                 waiting, made, heard, strict=True
             ):
-                if mp3 and (he_name not in best or len(problems) <= len(best[he_name][0])):
-                    best[he_name] = (problems, take, mp3, key)
-                if he_name in best and best[he_name][0] and attempt < retakes:
-                    print(f"Taking {he_name} again: {_said(best[he_name][0])}", flush=True)
-                    flagged.append((he_name, text, key, shown))
-                elif he_name in best:
-                    problems, take, mp3, key = best.pop(he_name)
-                    keep(he_name, take, mp3, key, problems)
+                if mp3 and (story not in best or len(problems) <= len(best[story][0])):
+                    best[story] = (problems, take, mp3, key)
+                if story in best and best[story][0] and attempt < retakes:
+                    print(f"Taking {headings[story]} again: {_said(best[story][0])}", flush=True)
+                    flagged.append((story, text, key, shown))
+                elif story in best:
+                    problems, take, mp3, key = best.pop(story)
+                    keep(story, take, mp3, key, problems)
             waiting = flagged
             if not waiting:
                 break

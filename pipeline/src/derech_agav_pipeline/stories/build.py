@@ -1,10 +1,9 @@
 """Build the stories file the app reads.
 
-Each story is a street guide entry, with its `id` (the entry's Hebrew heading, which is unique
-and rarely changes), the English name of who or what it's about (`name`), its English text
-starting with its opening (`text`), its recording (`recording`: `sha256` and `seconds`), its
-image if it has one (`picture`: its name on R2 in `key`, and its `credit`), and the permanent
-IDs of the streets that tell it (`streets`). The app finds the story for the street you're on by the
+Each story is a street guide entry, with its permanent `id`, the entry's number, the English name
+of who or what it's about (`name`), its English text starting with its opening (`text`), its
+recording (`recording`: `sha256` and `seconds`), its image if it has one (`picture`: its name on R2
+in `key`, and its `credit`), and the permanent IDs of the streets that tell it (`streets`). The app finds the story for the street you're on by the
 street's ID. Recordings are on R2 under their SHA-256 and images under their key, so the file
 gives no addresses: the app makes them from the base address in the manifest.
 
@@ -15,31 +14,32 @@ says which shape the file has, so an app never reads a shape it doesn't understa
 import json
 from pathlib import Path
 
-FORMAT = 2
+FORMAT = 3
 
 
 def build_stories(guide: dict, recordings: dict, images: dict, rows: list[dict]) -> dict:
     """The stories, from the translated guide, its recordings, images and the street index."""
     recorded = recordings["recordings"]
     pictured = images["images"]
-    streets: dict[str, set[int]] = {}
+    streets: dict[int, set[int]] = {}
     for row in rows:
-        if row["guide_entry"]:
-            streets.setdefault(row["guide_entry"], set()).add(row["id"])
+        if row["story"]:
+            streets.setdefault(row["story"], set()).add(row["id"])
     stories = [
         {
-            "id": entry["he_name"],
+            "id": entry["id"],
             "name": entry["name"],
             "text": _opened_text(entry),
             "recording": {
-                "sha256": recorded[entry["he_name"]]["sha256"],
-                "seconds": recorded[entry["he_name"]]["seconds"],
+                "sha256": recorded[key]["sha256"],
+                "seconds": recorded[key]["seconds"],
             },
-            **({"picture": pictured[entry["he_name"]]} if entry["he_name"] in pictured else {}),
-            "streets": sorted(streets[entry["he_name"]]),
+            **({"picture": pictured[key]} if key in pictured else {}),
+            "streets": sorted(streets[entry["id"]]),
         }
         for entry in guide["entries"]
-        if entry["he_name"] in recorded and entry["he_name"] in streets
+        for key in [str(entry["id"])]
+        if key in recorded and entry["id"] in streets
     ]
     return {"format": FORMAT, "stories": sorted(stories, key=lambda story: story["id"])}
 
