@@ -6,7 +6,7 @@ from pathlib import Path
 
 from ..street_guide.spoken import load_pointed_names
 from .check import GeminiListener, both, pace
-from .record import GeminiBatch, record_stories
+from .record import RETAKES, GeminiBatch, record_stories
 from .review import review_page
 
 
@@ -30,8 +30,8 @@ def record_main() -> None:
     parser.add_argument(
         "--retakes",
         type=int,
-        default=4,
-        help="how many more times to take a story whose take has problems (default 4)",
+        default=RETAKES,
+        help=f"how many more times to take a story whose take has problems (default {RETAKES})",
     )
     args = parser.parse_args()
     recorded = record_stories(

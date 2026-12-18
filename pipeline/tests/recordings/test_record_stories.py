@@ -280,10 +280,10 @@ def test_takes_a_flagged_story_again(tmp_path: Path) -> None:
     assert "problems" not in json.loads((tmp_path / "made.json").read_text())["recordings"]["רחל"]
 
 
-def test_keeps_the_problems_of_a_story_still_flagged_after_two_more_takes(tmp_path: Path) -> None:
+def test_keeps_the_problems_of_a_story_still_flagged_after_four_more_takes(tmp_path: Path) -> None:
     voice = FakeVoice()
-    assert record(tmp_path, voice, ["Rachel"], check=FlagsRachel(5)) == ["רחל"]
-    assert len(voice.said) == 3
+    assert record(tmp_path, voice, ["Rachel"], check=FlagsRachel(6)) == ["רחל"]
+    assert len(voice.said) == 5
     listed = json.loads((tmp_path / "made.json").read_text())["recordings"]
     assert listed["רחל"]["problems"] == [{"written": "Rachel", "heard": "Rahel"}]
 
