@@ -13,7 +13,7 @@ on:
   workflow_dispatch:
     inputs:
       names:
-        description: "Stories to record, by English or Hebrew name, one per line (none to only make the review page)"
+        description: "Stories to record, by English or Hebrew name or ID, one per line (none to only make the review page)"
         required: false
       again:
         description: "Record them again, for a new take"
