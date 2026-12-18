@@ -43,9 +43,7 @@ def test_fills_in_a_new_street_whose_names_are_the_same() -> None:
     rows, new = add_rows({"דיזנגוף": line(0)}, NAMES_EN, REGISTER, ENTRIES, [])
 
     # Not a draft, as there's nothing to check.
-    assert rows == [
-        {"id": 404, "name_osm": "דיזנגוף", "story": 460, "name_en": "Dizengoff Street"}
-    ]
+    assert rows == [{"id": 404, "name_osm": "דיזנגוף", "story": 460, "name_en": "Dizengoff Street"}]
     # How it matched, and the story's heading, are only for the report on the new streets.
     assert new == [
         {

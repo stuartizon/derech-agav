@@ -119,7 +119,12 @@ def number_entries(
             unmatched.remove(match)
 
     for i, entry in enumerate(entries):
-        take(i, lambda p, e=entry: _name_key(p["name"]) == _name_key(e["name"]) and p["text"] == e["text"])
+        take(
+            i,
+            lambda p, e=entry: (
+                _name_key(p["name"]) == _name_key(e["name"]) and p["text"] == e["text"]
+            ),
+        )
     for i, entry in enumerate(entries):
         take(i, lambda p, e=entry: _name_key(p["name"]) == _name_key(e["name"]))
     for i, entry in enumerate(entries):

@@ -1,8 +1,9 @@
 """The street index, data/lookup/street-index.json: what we know about each street, by Hebrew name.
 
 Each row is a street in the street shapes: its permanent `id`, its Hebrew name in OpenStreetMap,
-`name_osm`, its `story`, by the ID of the street guide entry that tells it, or null, and its English name, `name_en`, which the app and the map show. A row that
-still needs a person to check it has `"draft": true`.
+`name_osm`, its `story`, by the ID of the street guide entry that tells it, or null, and its
+English name, `name_en`, which the app and the map show. A row that still needs a person to check
+it has `"draft": true`.
 
 `build-street-index` adds a row for each new street, with OpenStreetMap's English name. Where
 both its ID and its story matched by the same name and it has an English name, there's nothing

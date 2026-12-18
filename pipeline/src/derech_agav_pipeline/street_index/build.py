@@ -92,10 +92,7 @@ def report(new: list[dict], gone: list[dict]) -> str:
             "removed, so an ID is never reused.\n\n"
             + _table(
                 ["Street", "ID", "Story", "English name"],
-                [
-                    [row["name_osm"], str(row["id"]), _story(row), row["name_en"]]
-                    for row in gone
-                ],
+                [[row["name_osm"], str(row["id"]), _story(row), row["name_en"]] for row in gone],
             )
         )
     return "\n\n".join(parts)

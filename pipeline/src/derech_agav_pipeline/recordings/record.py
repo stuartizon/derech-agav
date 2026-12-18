@@ -241,11 +241,13 @@ def record_stories(
             "recorded_at": now().strftime("%Y-%m-%dT%H:%M:%SZ"),
         } | ({"problems": problems} if problems else {})
         # Write after each story, so a failed run keeps what it has paid for.
-        recordings = dict(sorted(recordings.items()))
+        recordings = dict(sorted(recordings.items(), key=lambda item: int(item[0])))
         recordings_path.write_text(
             json.dumps({"recordings": recordings}, ensure_ascii=False, indent=2) + "\n"
         )
-        print(f"Recorded {headings[story]}" + (f": {_said(problems)}" if problems else ""), flush=True)
+        print(
+            f"Recorded {headings[story]}" + (f": {_said(problems)}" if problems else ""), flush=True
+        )
         recorded.append(story)
 
     def record_batch(waiting: list[tuple[str, str, str, str]]) -> None:

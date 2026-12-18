@@ -31,8 +31,7 @@ def street_index_main() -> None:
         story_note = f"story {row['story']}, {row['story_name']}" if row["story"] else "no story"
         print(
             f"New: {row['name_osm']}: {row['id']}, {id_note} ({row['id_matched_by']}); "
-            f"{story_note} ({row['story_matched_by']})"
-            + (", to check" if row.get("draft") else "")
+            f"{story_note} ({row['story_matched_by']})" + (", to check" if row.get("draft") else "")
         )
     for row in gone:
         print(f"Gone: {row['name_osm']}: {row['id']}")

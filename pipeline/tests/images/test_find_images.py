@@ -162,9 +162,7 @@ def run(tmp_path: Path, guide: list[dict], picks: dict[str, str | None], **kwarg
 def test_adds_the_picked_entrys_picture_with_the_storys_name(tmp_path: Path) -> None:
     found = run(tmp_path, [BIALIK], {"Hayim Nahman Bialik": "Q359705"})
 
-    assert found["images"] == {
-        "240": {"name": "Hayim Nahman Bialik", "file": "Bialik.jpg"}
-    }
+    assert found["images"] == {"240": {"name": "Hayim Nahman Bialik", "file": "Bialik.jpg"}}
     assert found["added"] == found["images"]
 
 

@@ -9,7 +9,6 @@ import pytest
 from derech_agav_pipeline.street_guide import opening
 from derech_agav_pipeline.street_guide.opening import SHAPES, ClaudeOpener, open_stories, shape_for
 
-
 # Each story's ID, by its heading.
 _IDS: dict[str, int] = {}
 
@@ -19,7 +18,13 @@ def story_id(heading: str) -> int:
 
 
 def english(he_name: str, name: str, text: str) -> dict:
-    return {"id": story_id(he_name), "he_name": he_name, "input_hash": "h", "name": name, "text": text}
+    return {
+        "id": story_id(he_name),
+        "he_name": he_name,
+        "input_hash": "h",
+        "name": name,
+        "text": text,
+    }
 
 
 def row(street: str, name_en: str | None, story: str | None) -> dict:

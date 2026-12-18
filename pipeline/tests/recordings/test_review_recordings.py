@@ -82,7 +82,10 @@ class Page(HTMLParser):
 def test_lists_every_recorded_story_with_its_audio_and_both_texts() -> None:
     page = Page(
         review_page(
-            [RACHEL, SHABAZI, HERZL], POINTED, {"1570": recording("aaa")}, {"1570": recording("aaa")}
+            [RACHEL, SHABAZI, HERZL],
+            POINTED,
+            {"1570": recording("aaa")},
+            {"1570": recording("aaa")},
         )
     )
     [rachel] = page.stories

@@ -14,7 +14,6 @@ from derech_agav_pipeline.street_guide.respell import (
     street_spellings,
 )
 
-
 # Each story's ID, by its heading.
 _IDS: dict[str, int] = {}
 
@@ -43,12 +42,23 @@ def hebrew(name: str, text: str, see: str | None = None) -> dict:
 
 
 def english(he_name: str, name: str, text: str) -> dict:
-    return {"id": story_id(he_name), "he_name": he_name, "input_hash": "h", "name": name, "text": text}
+    return {
+        "id": story_id(he_name),
+        "he_name": he_name,
+        "input_hash": "h",
+        "name": name,
+        "text": text,
+    }
 
 
 def row(id: int, street: str, name_en: str | None, story: str | None = None) -> dict:
     """A street's row, with its story given by its heading."""
-    return {"id": id, "name_osm": street, "story": story_id(story) if story else None, "name_en": name_en}
+    return {
+        "id": id,
+        "name_osm": street,
+        "story": story_id(story) if story else None,
+        "name_en": name_en,
+    }
 
 
 AVIASAF = hebrew("אביאסף", "מבני קורח, ראו גם דיזנגוף.")

@@ -97,7 +97,17 @@ def build_index(fixture_extract: Path, tmp_path: Path, rows: list[dict]) -> tupl
     guide = tmp_path / "street-guide.json"
     guide.write_text(
         json.dumps(
-            {"entries": [{"id": 460, "name": "דיזנגוף, מאיר", "other_names": [], "see": None, "text": "T."}]}
+            {
+                "entries": [
+                    {
+                        "id": 460,
+                        "name": "דיזנגוף, מאיר",
+                        "other_names": [],
+                        "see": None,
+                        "text": "T.",
+                    }
+                ]
+            }
         )
     )
     street_index = tmp_path / "street-index.json"
