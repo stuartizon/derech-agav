@@ -50,27 +50,25 @@ jobs:
             echo "changed=true" >> "$GITHUB_OUTPUT"
           fi
 
-      # A pull request opened by this workflow doesn't start other workflows, so the map and
-      # street shapes are built and checked here, and the result goes in its description.
-      # Building the street shapes adds rows for new streets, which go in the pull request.
+      # Rows for new streets go in the pull request, to check by hand. The map is built first
+      # with them, so new streets get labelled.
+      - name: Add new streets to the street index
+        if: steps.pin.outputs.changed
+        run: ./go build-street-index
+
+      # A pull request opened by this workflow doesn't start other workflows, so the map is
+      # built and checked here, and the result goes in its description.
       - name: Build and check the map
         id: map
         if: steps.pin.outputs.changed
         continue-on-error: true
         run: ./go build-map
 
-      - name: Build and check the street shapes
-        id: streets
-        if: steps.pin.outputs.changed
-        continue-on-error: true
-        run: ./go build-street-shapes --add-new-streets
-
       - name: Open a pull request
         if: steps.pin.outputs.changed
         env:
           GH_TOKEN: ${{ github.token }}
           MAP: ${{ steps.map.outcome }}
-          STREETS: ${{ steps.streets.outcome }}
         run: |
           today=$(date -u +%Y-%m-%d)
           branch="refresh-osm-$today"
@@ -87,10 +85,7 @@ jobs:
           {
             echo "Pins Geofabrik's OpenStreetMap extract for Israel from $today, $(numfmt --to=si --suffix=B "$(stat -c %s pipeline/israel.osm.pbf)"), kept on R2. Merging it rebuilds the map and street shapes from it on \`main\`."
             echo
-            echo "[This run]($run_url) built them from it to check them:"
-            echo
-            echo "- Map checks $(result "$MAP")"
-            echo "- Street shapes checks $(result "$STREETS")"
+            echo "[This run]($run_url) built the map from it to check it: map checks $(result "$MAP")."
             echo
             to_check=$(jq '[.streets[] | select(.checked | not)] | length' pipeline/processed/street-index.json)
             if [ "$to_check" != 0 ]; then

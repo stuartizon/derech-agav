@@ -21,10 +21,10 @@ usage() {
     echo "  download-latest-osm  Download today's OpenStreetMap extract for Israel from Geofabrik instead"
     echo "  build-map            Build pipeline/out/tel-aviv.pmtiles from that extract, with the street index's"
     echo "                       English names on the streets, and check it"
-    echo "  build-street-shapes [--add-new-streets]"
-    echo "                       Build the street shapes, pipeline/out/streets.geojson, from that extract, and check"
-    echo "                       them; with --add-new-streets, first add rows for new streets to"
-    echo "                       pipeline/processed/street-index.json, to check by hand"
+    echo "  build-street-index   Add rows for that extract's new streets to pipeline/processed/street-index.json,"
+    echo "                       from the street register and the street guide, to check by hand"
+    echo "  build-street-shapes  Build the street shapes, pipeline/out/streets.geojson, from that extract and the"
+    echo "                       street index, and check them"
     echo "  validate-style       Check the map style against the MapLibre style spec (needs Node)"
     echo
     echo "Street register, from data.gov.il, in Docker:"
@@ -167,10 +167,14 @@ case "$command" in
         build_map israel.osm.pbf processed/street-index.json out
         pipeline uv run --locked pytest map_checks
         ;;
+    build-street-index)
+        need_osm
+        pipeline uv run --locked build-street-index israel.osm.pbf raw/street-register.json raw/street-guide.json \
+            processed/street-index.json
+        ;;
     build-street-shapes)
         need_osm
-        pipeline uv run --locked build-street-shapes israel.osm.pbf raw/street-register.json raw/street-guide.json \
-            processed/street-index.json out/streets.geojson "$@"
+        pipeline uv run --locked build-street-shapes israel.osm.pbf processed/street-index.json out/streets.geojson
         pipeline uv run --locked pytest street_shapes_checks
         ;;
     fetch-street-register)
