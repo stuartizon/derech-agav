@@ -35,6 +35,19 @@ def test_lists_the_rows_of_streets_no_longer_in_the_extract(
     assert gone_streets(fixture_extract, previous, index) == [HERZL]
 
 
+def test_doesnt_list_a_street_whose_id_a_street_in_the_extract_has(
+    fixture_extract: Path, tmp_path: Path
+) -> None:
+    # Respelled in OpenStreetMap, and the new spelling's row already found the same ID.
+    old = {"name_osm": "דיזנגופ", "id": 404, "guide_entry": None, "name_en": "Dizengoff"}
+    new = {**old, "name_osm": "דיזנגוף"}
+    index = tmp_path / "street-index.json"
+    write_rows(index, [old, new])
+    previous = shapes(tmp_path / "previous.geojson", ["דיזנגופ"])
+
+    assert gone_streets(fixture_extract, previous, index) == []
+
+
 def test_doesnt_list_streets_that_were_already_gone(fixture_extract: Path, tmp_path: Path) -> None:
     index = tmp_path / "street-index.json"
     write_rows(index, [HERZL])
