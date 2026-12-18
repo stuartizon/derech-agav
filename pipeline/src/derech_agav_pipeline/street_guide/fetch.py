@@ -84,21 +84,31 @@ def fetch_guide(
                 entry.update(text=update.text, born=update.born, died=update.died, revision=None)
             else:
                 entries.append(asdict(update))
-    previous = json.loads(out_path.read_text())["entries"] if out_path.exists() else []
-    entries = number_entries(entries, previous)
+    previous = json.loads(out_path.read_text()) if out_path.exists() else {}
+    entries, last_id = number_entries(
+        entries, previous.get("entries", []), previous.get("last_id", 0)
+    )
     out_path.parent.mkdir(parents=True, exist_ok=True)
-    guide = {"source": SOURCE, "since_2005": SINCE_2005, "credit": CREDIT, "entries": entries}
+    guide = {
+        "source": SOURCE,
+        "since_2005": SINCE_2005,
+        "credit": CREDIT,
+        "last_id": last_id,
+        "entries": entries,
+    }
     out_path.write_text(json.dumps(guide, ensure_ascii=False, indent=2) + "\n")
     return entries
 
 
-def number_entries(entries: list[dict], previous: list[dict]) -> list[dict]:
-    """Give each entry its permanent `id`, first in its fields.
+def number_entries(
+    entries: list[dict], previous: list[dict], last_id: int
+) -> tuple[list[dict], int]:
+    """Give each entry its permanent `id`, first in its fields, and return the highest given.
 
     An entry keeps the ID it had in the `previous` guide: the entry with the same heading and
     text, or else the same heading, or else the same text, as when a heading is fixed. Each
-    other entry gets the next number after the highest ever given, so an entry that's gone
-    never has its ID given to another.
+    other entry gets the next number after `last_id`, the highest ever given, so an entry
+    that's gone never has its ID given to another.
     """
     unmatched = list(previous)
     ids: list[int | None] = [None] * len(entries)
@@ -114,14 +124,14 @@ def number_entries(entries: list[dict], previous: list[dict]) -> list[dict]:
         take(i, lambda p, e=entry: _name_key(p["name"]) == _name_key(e["name"]))
     for i, entry in enumerate(entries):
         take(i, lambda p, e=entry: bool(e["text"]) and p["text"] == e["text"])
-    highest = max((p["id"] for p in previous), default=0)
+    highest = max([last_id, *(p["id"] for p in previous)])
     numbered = []
     for id, entry in zip(ids, entries, strict=True):
         if id is None:
             highest += 1
             id = highest
         numbered.append({"id": id, **{k: v for k, v in entry.items() if k != "id"}})
-    return numbered
+    return numbered, highest
 
 
 def download_since_2005() -> str:
