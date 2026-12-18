@@ -433,7 +433,7 @@ class AppScreensTest {
     }
 
     /** A second story, for a street the walk passes after Dizengoff. */
-    private val lassalle = recordedStory("לסל, פרדיננד", "Ferdinand Lassalle", "A German socialist.")
+    private val lassalle = recordedStory(1148, "Ferdinand Lassalle", "A German socialist.")
 
     /** Hears Dizengoff's story on a walk, minimizes it, then walks onto Lassalle while it plays. */
     private fun hearDizengoffThenWalkOntoLassalle() {

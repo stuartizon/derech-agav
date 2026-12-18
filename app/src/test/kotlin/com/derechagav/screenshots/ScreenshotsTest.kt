@@ -358,8 +358,8 @@ class ScreenshotsTest {
                         minutes = 0,
                         storiesHeard = 0,
                         choices = listOf(
-                            choice("דיזנגוף", "Dizengoff", "Meir Dizengoff"),
-                            choice("פרישמן", "Frishman", "David Frishman"),
+                            choice(456, "דיזנגוף", "Dizengoff", "Meir Dizengoff"),
+                            choice(593, "פרישמן", "Frishman", "David Frishman"),
                         ),
                     ),
                 )
@@ -368,9 +368,9 @@ class ScreenshotsTest {
         capture("full-player-walk-pick")
     }
 
-    private fun choice(name: String, nameEn: String, person: String) = StreetChoice(
+    private fun choice(id: Int, name: String, nameEn: String, person: String) = StreetChoice(
         street = Street(name = name, nameEn = nameEn, lines = emptyList()),
-        story = recordedStory(id = name, name = person, text = ""),
+        story = recordedStory(id = id, name = person, text = ""),
     )
 
     @Test
