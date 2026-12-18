@@ -467,6 +467,19 @@ class TestFetchGuide:
         # שקד is gone, and its ID is never given to another entry.
         assert [(e["id"], e["name"]) for e in entries] == [(3, "שועל"), (2, "שקמה")]
 
+    def test_never_gives_an_id_again_even_after_the_entry_with_the_highest_is_gone(
+        self, tmp_path: Path
+    ) -> None:
+        out = tmp_path / "street-guide.json"
+        fetch_guide(out, letters=["ש"], get_json=_one_page("== שקד ==\nעץ.\n== שקמה ==\nעץ אחר."))
+        fetch_guide(out, letters=["ש"], get_json=_one_page("== שקד ==\nעץ."))
+
+        fetch_guide(out, letters=["ש"], get_json=_one_page("== שקד ==\nעץ.\n== שועל ==\nחיה."))
+
+        guide = json.loads(out.read_text())
+        assert [(e["id"], e["name"]) for e in guide["entries"]] == [(1, "שקד"), (3, "שועל")]
+        assert guide["last_id"] == 3
+
     def test_keeps_the_id_of_an_entry_whose_heading_was_fixed(self, tmp_path: Path) -> None:
         out = tmp_path / "street-guide.json"
         fetch_guide(out, letters=["ש"], get_json=_one_page("== שקד ==\nעץ.\n== שקמא ==\nעץ אחר."))
