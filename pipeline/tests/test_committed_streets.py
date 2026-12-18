@@ -63,9 +63,7 @@ def test_every_named_street_has_an_english_name() -> None:
         if row["name_en"] is None and not row["name_osm"].isdigit()
     ]
 
-    assert missing == [], (
-        "Give these streets an English name in pipeline/lookup/street-index.json"
-    )
+    assert missing == [], "Give these streets an English name in pipeline/lookup/street-index.json"
 
 
 def test_english_names_follow_the_naming_rules() -> None:
