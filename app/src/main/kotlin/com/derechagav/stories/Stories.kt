@@ -79,7 +79,7 @@ class Stories(private val byStreetId: Map<Int, Story>) {
 
         /** The [picture] a story lists, if it's downloaded to [dir]. */
         private fun picture(picture: JSONObject, dir: File): Picture? {
-            val file = File(dir, "${picture.getString("sha256")}.webp")
+            val file = File(dir, "${picture.getString("key")}.webp")
             if (!file.exists()) return null
             val credit = picture.getJSONObject("credit")
             return Picture(

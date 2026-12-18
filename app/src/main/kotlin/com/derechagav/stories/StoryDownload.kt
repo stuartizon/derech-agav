@@ -1,6 +1,7 @@
 package com.derechagav.stories
 
 import org.json.JSONObject
+import java.io.Closeable
 import java.io.File
 import java.io.IOException
 import java.io.InputStream
@@ -9,27 +10,32 @@ import java.security.MessageDigest
 /** [done] of [total] as a percentage: 100 when there's nothing to download. */
 fun percentOf(done: Int, total: Int) = if (total == 0) 100 else done * 100 / total
 
+/** A file as it downloads: its [body], and the [etag] the server sent with it, if any. */
+class Fetched(val body: InputStream, val etag: String?) : Closeable {
+    override fun close() = body.close()
+}
+
 /**
- * A story's recording or picture to download: the [name] it's kept under, its SHA-256 then the
- * kind of file it is, its file's [sha256], and its [path] under the manifest's base address.
+ * A story's recording or picture to download: the [name] it's kept under, the [sha256] its bytes
+ * have, and its [path] under the manifest's base address. A recording is named by its SHA-256. A
+ * picture is named by a key made from what it's cropped from, so its [sha256] is null and it's
+ * checked against the MD5 of its bytes that the server sends as its ETag instead.
  */
-data class StoryFile(val name: String, val sha256: String, val path: String) {
+data class StoryFile(val name: String, val sha256: String?, val path: String) {
     companion object {
         /** The stories' recordings and pictures, from the stories file. */
         fun listFromJson(json: String): List<StoryFile> {
             val stories = JSONObject(json).getJSONArray("stories")
             return (0 until stories.length()).flatMap { i ->
                 val story = stories.getJSONObject(i)
+                val sha256 = story.getJSONObject("recording").getString("sha256")
                 listOfNotNull(
-                    file(story.getJSONObject("recording"), "audio", "mp3"),
-                    story.optJSONObject("picture")?.let { file(it, "pictures", "webp") },
+                    StoryFile("$sha256.mp3", sha256, "app/audio/$sha256.mp3"),
+                    story.optJSONObject("picture")?.getString("key")?.let { key ->
+                        StoryFile("$key.webp", null, "app/images/$key.webp")
+                    },
                 )
             }
-        }
-
-        private fun file(json: JSONObject, folder: String, extension: String): StoryFile {
-            val sha256 = json.getString("sha256")
-            return StoryFile("$sha256.$extension", sha256, "app/$folder/$sha256.$extension")
         }
     }
 }
@@ -54,7 +60,7 @@ const val MANIFEST = "app/manifest/v2.json"
 class StoryDownload(
     private val dir: File,
     private val storiesFile: File,
-    private val fetch: (url: String) -> InputStream,
+    private val fetch: (url: String) -> Fetched,
 ) {
 
     /** Where the recording with this [sha256] is, once it has downloaded. */
@@ -130,7 +136,7 @@ class StoryDownload(
         onProgress: (done: Int, total: Int) -> Unit = { _, _ -> },
     ) {
         dir.mkdirs()
-        val manifest = fetch("$baseUrl/$MANIFEST").use { JSONObject(it.reader().readText()) }
+        val manifest = fetch("$baseUrl/$MANIFEST").use { JSONObject(it.body.reader().readText()) }
         val sha256 = manifest.getJSONObject("stories").getString("sha256")
         if (listOf(storiesFile, newerFile).any { it.exists() && sha256Of(it) == sha256 }) return
 
@@ -160,28 +166,29 @@ class StoryDownload(
     }
 
     /**
-     * Downloads [url] to [target], checking it has this [sha256], through a .part file first, so a
-     * failed or stopped download never leaves a file behind. Says whether it finished, rather than
-     * being stopped.
+     * Downloads [url] to [target], checking it has this [sha256], or, if that's null, the MD5 the
+     * server sends as its ETag, through a .part file first, so a failed or stopped download never
+     * leaves a file behind. Says whether it finished, rather than being stopped.
      */
-    private fun downloadOne(url: String, sha256: String, target: File, isStopped: () -> Boolean): Boolean {
+    private fun downloadOne(url: String, sha256: String?, target: File, isStopped: () -> Boolean): Boolean {
         val part = File(target.parentFile, "${target.name}.part")
-        val digest = MessageDigest.getInstance("SHA-256")
+        val digest = MessageDigest.getInstance(if (sha256 != null) "SHA-256" else "MD5")
         try {
-            fetch(url).use { input ->
+            val expected = fetch(url).use { fetched ->
                 part.outputStream().use { output ->
                     val buffer = ByteArray(64 * 1024)
                     while (true) {
                         if (isStopped()) return false
-                        val read = input.read(buffer)
+                        val read = fetched.body.read(buffer)
                         if (read < 0) break
                         digest.update(buffer, 0, read)
                         output.write(buffer, 0, read)
                     }
                 }
+                sha256 ?: fetched.etag?.trim('"')?.ifEmpty { null } ?: throw IOException("$url came with no ETag to check")
             }
             val actual = digest.hex()
-            if (actual != sha256) throw IOException("$url has SHA-256 $actual, not $sha256")
+            if (actual != expected) throw IOException("$url has hash $actual, not $expected")
             if (!part.renameTo(target)) throw IOException("Couldn't keep $url")
             return true
         } finally {

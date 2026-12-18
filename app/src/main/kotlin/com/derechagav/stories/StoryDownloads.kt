@@ -38,7 +38,6 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import java.io.File
 import java.io.IOException
-import java.io.InputStream
 import java.net.URL
 import java.util.concurrent.TimeUnit
 
@@ -89,10 +88,13 @@ fun storiesFile(context: Context) = File(context.filesDir, "stories.json")
 /** The download of the stories into the app's own files, from their addresses on the internet. */
 fun storyDownload(context: Context) = StoryDownload(recordingsDir(context), storiesFile(context), ::open)
 
-private fun open(url: String): InputStream = URL(url).openConnection().apply {
-    connectTimeout = 30_000
-    readTimeout = 30_000
-}.getInputStream()
+private fun open(url: String): Fetched {
+    val connection = URL(url).openConnection().apply {
+        connectTimeout = 30_000
+        readTimeout = 30_000
+    }
+    return Fetched(connection.getInputStream(), connection.getHeaderField("ETag"))
+}
 
 /**
  * Downloads the stories' recordings and pictures in the background with Android's WorkManager, so it carries
