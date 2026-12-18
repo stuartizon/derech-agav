@@ -5,7 +5,7 @@ from pathlib import Path
 import osmium
 from osmium.osm.mutable import Node, Relation, Way
 
-from derech_agav_pipeline.street_index import write_rows
+from derech_agav_pipeline.street_index.rows import write_rows
 from derech_agav_pipeline.street_shapes.build import TEL_AVIV_YAFO_WIKIDATA
 
 # The coastline runs north to south along this longitude, so the land (on the
@@ -29,10 +29,10 @@ CITY = (34.760, 32.050, 34.800, 32.110)
 # The fixture's street index: our English name for each street, which the map labels it with.
 # Only the columns the map reads.
 STREET_INDEX = [
-    {"street": "דיזנגוף", "name_en": "Dizengoff"},
-    {"street": "ביאליק", "name_en": "Bialik"},
-    {"street": "ז'בוטינסקי", "name_en": "Ze'ev Jabotinsky"},
-    {"street": "נמיר", "name_en": None},
+    {"name_osm": "דיזנגוף", "name_en": "Dizengoff"},
+    {"name_osm": "ביאליק", "name_en": "Bialik"},
+    {"name_osm": "ז'בוטינסקי", "name_en": "Ze'ev Jabotinsky"},
+    {"name_osm": "נמיר", "name_en": None},
 ]
 
 # Way IDs used by the street tests.

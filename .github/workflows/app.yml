@@ -4,15 +4,11 @@ on:
   pull_request:
     paths:
       - "app/**"
-      - "schema/**"
-      - "go"
       - ".github/workflows/app.yml"
   push:
     branches: [main]
     paths:
       - "app/**"
-      - "schema/**"
-      - "go"
       - ".github/workflows/app.yml"
 
 concurrency:
@@ -34,7 +30,8 @@ jobs:
       - uses: gradle/actions/setup-gradle@v6
 
       - name: Build, lint and run unit tests
-        run: ./go app-check
+        working-directory: app
+        run: ./gradlew assembleDebug lintDebug verifyRoborazziDebug
 
       - name: Upload debug APK
         if: success()

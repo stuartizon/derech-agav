@@ -16,7 +16,6 @@ local.properties
 
 # Content pipeline output (published to R2, never committed)
 pipeline/out/
-pipeline/data/
 
 # Python
 __pycache__/

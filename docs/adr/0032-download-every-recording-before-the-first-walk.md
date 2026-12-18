@@ -13,7 +13,7 @@ Every story is recorded in advance ([0024](0024-narrate-with-gemini-tts-names-in
 ## Decision
 
 - **Download every recording, once, after onboarding.** Get started starts it. It downloads only on Wi-Fi (or another connection that isn't metered) and waits for one otherwise. It runs in the background with Android's WorkManager, so it carries on when the app closes, and it keeps what it has when interrupted, carrying on from there next time.
-- **What to download** is the list of recordings that comes with the app (`pipeline/processed/recordings.json`), each with its URL on R2 and SHA-256. Each file is checked against its hash and named by it.
+- **What to download** is the list of recordings that comes with the app (`pipeline/data/processed/recordings.json`), each with its URL on R2 and SHA-256. Each file is checked against its hash and named by it.
 - **No walks until it's done.** Until every recording has downloaded once, a card where Start a walk will be says how it's getting on: downloading with a percentage, waiting for Wi-Fi, or offline. There's no streaming and no starting a walk with text to speech instead.
 - **Later additions download quietly.** Once the first download is complete it stays complete: recordings a newer app adds download in the background without the card, and a story whose recording hasn't arrived yet doesn't play until it has: its street is treated as one with no story. Stories only ever play from their recordings, never with the phone's own text to speech.
 - The recordings can't be deleted from inside the app, since it needs them. If Android's Clear storage removes them, the download starts again.

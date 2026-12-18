@@ -1,0 +1,124 @@
+"""Checks on the committed street index, which is edited by hand."""
+
+import json
+from collections import Counter
+from pathlib import Path
+
+from derech_agav_pipeline.street_index.ids import FIRST_OWN_ID
+
+PIPELINE = Path(__file__).parents[2]
+
+
+def rows() -> list[dict]:
+    return json.loads((PIPELINE / "data/lookup/street-index.json").read_text())["streets"]
+
+
+def test_no_row_is_a_draft() -> None:
+    drafts = [row["name_osm"] for row in rows() if row.get("draft")]
+
+    assert drafts == [], (
+        "Check these streets' draft rows in pipeline/data/lookup/street-index.json, fix the ID, "
+        'the guide entry or the English name if they\'re wrong, and remove "draft"'
+    )
+
+
+def test_has_one_row_per_street_with_only_what_is_used() -> None:
+    streets = rows()
+
+    assert len({row["name_osm"] for row in streets}) == len(streets)
+    wrong = [
+        row
+        for row in streets
+        if set(row) - {"draft"} != {"name_osm", "id", "guide_entry", "name_en"}
+        or row.get("draft", True) is not True
+    ]
+    assert wrong == []
+
+
+def test_every_id_is_a_code_in_the_street_register_or_one_of_our_own() -> None:
+    register = json.loads((PIPELINE / "data/raw/street-register.json").read_text())["rows"]
+    official = {row["code"] for row in register if row["code"] == row["official_code"]}
+
+    wrong = [row for row in rows() if row["id"] < FIRST_OWN_ID and row["id"] not in official]
+
+    assert wrong == []
+
+
+def test_every_matched_entry_is_one_entry_with_text_in_the_guide() -> None:
+    guide = json.loads((PIPELINE / "data/raw/street-guide.json").read_text())["entries"]
+    told = Counter(entry["name"] for entry in guide if entry["text"])
+
+    wrong = [
+        row for row in rows() if row["guide_entry"] is not None and told[row["guide_entry"]] != 1
+    ]
+
+    assert wrong == []
+
+
+def test_every_named_street_has_an_english_name() -> None:
+    # A numbered street, like 1019, is the same number in English.
+    missing = [
+        row["name_osm"]
+        for row in rows()
+        if row["name_en"] is None and not row["name_osm"].isdigit()
+    ]
+
+    assert missing == [], (
+        "Give these streets an English name in pipeline/data/lookup/street-index.json"
+    )
+
+
+def test_english_names_follow_the_naming_rules() -> None:
+    # The rules are in pipeline/README.md, under "English names".
+    wrong = [
+        row["name_en"]
+        for row in rows()
+        if row["name_en"]
+        and (
+            # Written in capitals, like the city's own list. Initials, like Y.L. Peretz, are fine.
+            any(
+                len(letters) > 3 and letters.isupper()
+                for letters in (
+                    "".join(filter(str.isalpha, word)) for word in row["name_en"].split()
+                )
+            )
+            # The kind of street goes unsaid, as on the map's signs: Dizengoff, not Dizengoff
+            # Street.
+            or any(word in {"Street", "St.", "Rehov"} for word in row["name_en"].split())
+            or row["name_en"] != row["name_en"].strip()
+            or "  " in row["name_en"]
+        )
+    ]
+
+    assert wrong == []
+
+
+def test_pieces_of_one_street_have_one_english_name() -> None:
+    # Rows with one ID are one street in pieces, often spelled two ways in OpenStreetMap, so
+    # they take one English name. A piece of another kind, like Ussishkin Bridge or Nordau
+    # Alley, says so after the name.
+    kinds = {
+        "Alley",
+        "Boulevard",
+        "Bridge",
+        "Path",
+        "Plaza",
+        "Promenade",
+        "Road",
+        "Square",
+        "Tunnel",
+    }
+
+    def name(row: dict) -> str | None:
+        words = (row["name_en"] or "").split()
+        return " ".join(words[:-1] if words and words[-1] in kinds else words) or None
+
+    names: dict[int, set[str | None]] = {}
+    for row in rows():
+        names.setdefault(row["id"], set()).add(name(row))
+
+    split = {id: sorted(n or "" for n in ids) for id, ids in names.items() if len(ids) > 1}
+
+    assert split == {}, (
+        "Give each of these streets one English name in pipeline/data/lookup/street-index.json"
+    )

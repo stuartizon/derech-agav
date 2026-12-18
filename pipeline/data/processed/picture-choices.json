@@ -1,0 +1,362 @@
+{
+  "choices": {
+    "שלמה אִבְּן גַּבִּירוֹל": {
+      "name": "Solomon ibn Gabirol",
+      "file": "Ibn_Gabirol,_Caesarea.jpg"
+    },
+    "אלחוסיין אִבְּן סינא": {
+      "name": "Avicenna",
+      "file": "Avicenna_Bust,_left_profile_(cropped).jpg"
+    },
+    "מוחמד אִבְּן רוּשד": {
+      "name": "Ibn Rushd",
+      "file": "AverroesColor.jpg"
+    },
+    "אגריפס": {
+      "name": "Agripas",
+      "file": "Piece_Agrippa_I.jpg"
+    },
+    "אוּגָרית": {
+      "name": "Ugarit",
+      "file": "RasSchamraUgarit2.jpg"
+    },
+    "פרנץ אוֹפֶּנהַיימֶר": {
+      "name": "Franz Oppenheimer",
+      "file": "Franz_oppenheimer_1_(cropped).jpg"
+    },
+    "אוריאל אקוסטה": {
+      "name": "Uriel da Costa",
+      "file": "Uriel_da_Costa.jpg"
+    },
+    "גימנסיה הרצליה": {
+      "name": "Herzliya Gymnasium",
+      "file": "Herzliya_Hebrew_Gymnasium,_Tel_Aviv.jpg"
+    },
+    "הגימנסיה העברית הרצליה": {
+      "name": "Herzliya Hebrew Gymnasium",
+      "file": "Herzliya_Hebrew_Gymnasium,_Tel_Aviv.jpg"
+    },
+    "אלכסנדר ינאי": {
+      "name": "Alexander Jannaeus",
+      "file": "Alexander_Jannaeus_coin.JPG",
+      "part": [
+        0.47,
+        0,
+        0.53,
+        1
+      ]
+    },
+    "בושם": {
+      "name": "Bosem",
+      "file": "Glass_perfume_bottle_MET_DP108896.jpg"
+    },
+    "לואיס אַנדרוּס": {
+      "name": "Lewis Andrews",
+      "file": "Lewis_Yelland_Andrews.jpg",
+      "part": [
+        0.12,
+        0,
+        0.7,
+        0.46
+      ]
+    },
+    "אַנטיגוֹנוֹס ה־II": {
+      "name": "Antigonus II",
+      "file": "Antigonus_II_Mattathias_medal.svg"
+    },
+    "בועז לפנהס": {
+      "name": "Boaz",
+      "file": "RUTH_AND_BOAZ.PNG"
+    },
+    "בנימין מטוּדֶלָה": {
+      "name": "Benjamin of Tudela",
+      "file": "Benjamín_de_Tudela_(cropped).jpg"
+    },
+    "בר כוכבא שמעון": {
+      "name": "Simon Bar Kokhba",
+      "file": "Barkokhba-silver-tetradrachm.jpg",
+      "part": [
+        0,
+        0,
+        0.5,
+        1
+      ]
+    },
+    "ברזיל": {
+      "name": "Brazil",
+      "file": "Flag_of_Brazil.svg"
+    },
+    "גוטמן נחום": {
+      "name": "Nahum Gutman",
+      "file": "Dan_Hadani_collection_(990044439090205171).jpg"
+    },
+    "מרד גטו ורשה": {
+      "name": "Warsaw Ghetto Uprising",
+      "file": "Stroop_Report_-_Warsaw_Ghetto_Uprising_-_26556.jpg"
+    },
+    "בייליס מנדל": {
+      "name": "Mendel Beilis",
+      "file": "Mendel1.jpg"
+    },
+    "אל-רשיד הארון": {
+      "name": "Harun Al-Rashid",
+      "file": "Hārūn_al-Rashīd.png",
+      "part": [
+        0.2,
+        0.12,
+        0.6,
+        0.48
+      ]
+    },
+    "תות": {
+      "name": "Tut",
+      "file": "Wild_mulberry.jpg"
+    },
+    "ששת הימים": {
+      "name": "Six-Day War",
+      "file": "צנחנים_בכותל_המערבי.jpg"
+    },
+    "שקד": {
+      "name": "Almond",
+      "file": "Almonds.png"
+    },
+    "שְׁלֹמֹה המלך": {
+      "name": "King Solomon",
+      "file": "Simeon_Solomon,_King_Solomon,_1872_or_1874,_NGA_76152_(cropped).jpg"
+    },
+    "רש\"י": {
+      "name": "Rashi",
+      "file": "Postcard_portrait_of_Rashi_by_Meir_Kunstadt,_early_1900s.jpg"
+    },
+    "רבן גמליאל": {
+      "name": "Rabban Gamliel",
+      "image": "data/raw/pictures/rylands-haggadah-66.jpg",
+      "part": [
+        0.7353,
+        0.4,
+        0.2083,
+        0.17
+      ],
+      "credit": {
+        "author": "Rylands Haggadah",
+        "licence": "Public domain",
+        "licence_url": null,
+        "source": "https://www.digitalcollections.manchester.ac.uk/view/MS-HEBREW-00006/66"
+      }
+    },
+    "רבי אליעזר בן הורקנוס": {
+      "name": "Rabbi Eliezer ben Horkanus",
+      "image": "data/raw/pictures/rylands-haggadah-62.jpg",
+      "part": [
+        0.7068,
+        0.255,
+        0.1905,
+        0.155
+      ],
+      "credit": {
+        "author": "Rylands Haggadah",
+        "licence": "Public domain",
+        "licence_url": null,
+        "source": "https://www.digitalcollections.manchester.ac.uk/view/MS-HEBREW-00006/62"
+      }
+    },
+    "רבי עקיבא": {
+      "name": "Rabbi Akiva",
+      "image": "data/raw/pictures/rylands-haggadah-61.jpg",
+      "part": [
+        0.1242,
+        0.37,
+        0.1817,
+        0.15
+      ],
+      "credit": {
+        "author": "Rylands Haggadah",
+        "licence": "Public domain",
+        "licence_url": null,
+        "source": "https://www.digitalcollections.manchester.ac.uk/view/MS-HEBREW-00006/61"
+      }
+    },
+    "צה\"ל": {
+      "name": "Israel Defense Forces",
+      "file": "Badge_of_the_Israeli_Defense_Forces_2022_version.svg"
+    },
+    "אירוּס": {
+      "name": "Iris",
+      "file": "Iris_sanguinea_cultivar,_Wakehurst_Place,_UK_-_Diliff.jpg"
+    },
+    "בית הכנסת הגדול": {
+      "name": "Great Synagogue",
+      "file": "108013_tel_aviv_-_the_great_synagogue_PikiWiki_Israel.jpg"
+    },
+    "אדמונד היינמן הנרי אלנבי": {
+      "name": "Edmund Allenby",
+      "file": "Edmund_Allenby.jpg"
+    },
+    "אשדוד": {
+      "name": "Ashdod",
+      "file": "כיכר_המפרשים_באשדוד,_דצמבר_2023_03.jpg"
+    },
+    "אַָשׁקְלוֹן": {
+      "name": "Ashkelon",
+      "file": "המכללה_האקדמית_אשקלון.jpg"
+    },
+    "בית לחם": {
+      "name": "Bethlehem",
+      "file": "Bethlehem_by_Mujaddara_-_panoramio_(2857).jpg"
+    },
+    "בני ברק": {
+      "name": "Bnei Brak",
+      "file": "A_settlement_for_Haredi_Jews_in_Bnei_Brak._1928_(id.15610996).jpg"
+    },
+    "דבורה הנביאה": {
+      "name": "Deborah the Prophetess",
+      "file": "Johanna_Unger_–_Debora.jpg"
+    },
+    "דגניה": {
+      "name": "Deganya",
+      "file": "PikiWiki_Israel_4368_delonix_regia.jpg"
+    },
+    "דודאים": {
+      "name": "Mandrake",
+      "file": "Tacuinum_Sanitatis_Mandrake_Dog.jpg"
+    },
+    "דניאל": {
+      "name": "Daniel",
+      "file": "Sir_Peter_Paul_Rubens_-_Daniel_in_the_Lions'_Den_-_Google_Art_Project.jpg"
+    },
+    "האגוז": {
+      "name": "Walnut",
+      "file": "Walnuts_-_whole_and_open_with_halved_kernel.jpg"
+    },
+    "האשכולית": {
+      "name": "Grapefruit",
+      "file": "Grapefruits_-_whole-halved-segments.jpg"
+    },
+    "הברוש": {
+      "name": "Cypress",
+      "file": "Εθνικός_Δρυμός_Σαμαριάς.jpg"
+    },
+    "הגפן": {
+      "name": "Grapevine",
+      "file": "Grapes,_Rostov-on-Don,_Russia.jpg"
+    },
+    "הדואר": {
+      "name": "Post Office",
+      "file": "Jerusalem_boulevard_Post_office_Tel_Aviv_Jaffa.jpg"
+    },
+    "הדגה": {
+      "name": "Fish",
+      "image": "data/raw/pictures/colorful-tropical-fish.jpg",
+      "part": [
+        0.0573,
+        0.2342,
+        0.5104,
+        0.765
+      ],
+      "credit": {
+        "author": "Public Domain Pictures",
+        "licence": "CC0",
+        "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "source": "https://www.publicdomainpictures.net/en/view-image.php?image=767698&picture=colorful-tropical-fish"
+      }
+    },
+    "ההדס": {
+      "name": "Myrtle",
+      "file": "Starr_080304-3229_Myrtus_communis.jpg"
+    },
+    "הושע": {
+      "name": "Hoshea",
+      "file": "Hosea_by_James_Tissot_(cropped).jpg"
+    },
+    "החיטה": {
+      "name": "Wheat",
+      "file": "Vehnäpelto_6.jpg"
+    },
+    "החצוצרה": {
+      "name": "Trumpet",
+      "file": "Holman_Blowing_the_Trumpet_at_the_Feast_of_the_New_Moon_(crop).jpg"
+    },
+    "החרוב": {
+      "name": "Carob",
+      "file": "Garroves.JPG"
+    },
+    "החרמון": {
+      "name": "Mount Hermon",
+      "file": "Mount_Hermon_View.jpg"
+    },
+    "היסמין": {
+      "name": "Jasmine",
+      "file": "Jasminum_sambac_'Grand_Duke_of_Tuscany'.jpg"
+    },
+    "הירדן": {
+      "name": "Jordan River",
+      "file": "20100923_mer_morte13.JPG"
+    },
+    "הכינור": {
+      "name": "Violin",
+      "file": "Stainer.jpg"
+    },
+    "הצבר": {
+      "name": "Prickly Pear",
+      "file": "Prickly_Pear_Closeup.jpg"
+    },
+    "הציונות": {
+      "name": "Zionism",
+      "file": "Star_of_David.svg"
+    },
+    "התנופה": {
+      "name": "Momentum",
+      "file": "Newtons_Cradle.jpg"
+    },
+    "חבר הלאומים": {
+      "name": "League of Nations",
+      "file": "No-nb_bldsa_5c013.jpg"
+    },
+    "חבקוק": {
+      "name": "Chavakuk",
+      "file": "Habakkuk_Hajdudorog.JPG"
+    },
+    "חגי הנביא": {
+      "name": "Haggai the Prophet",
+      "file": "Haggai_(Menologion_of_Basil_II).jpg"
+    },
+    "חזקיהו המלך": {
+      "name": "King Chizkiyahu",
+      "file": "Åhus_kyrka-10.jpg"
+    },
+    "חָפֵץ חַיִּים": {
+      "name": "Chafetz Chaim",
+      "image": "data/raw/pictures/chafetz-chaim.png",
+      "part": [
+        0.0,
+        0.03,
+        1.0,
+        0.756
+      ],
+      "credit": {
+        "author": "Unknown artist",
+        "licence": "Unknown",
+        "licence_url": null,
+        "source": "https://github.com/stuartizon/derech-agav/blob/main/pipeline/data/raw/pictures/chafetz-chaim.png"
+      }
+    },
+    "מלכי ישראל": {
+      "name": "Kings of Israel",
+      "file": "Sir_Edward_John_Poynter_-_The_visit_of_the_Queen_of_Sheba_to_King_Solomon_-_Google_Art_ProjectFXD.jpg",
+      "part": [
+        0.5104,
+        0.2955,
+        0.3125,
+        0.4666
+      ]
+    },
+    "נוה צדק": {
+      "name": "Neve Tzedek",
+      "file": "PikiWiki_Israel_50278_neve_zedek,_tel_aviv.jpg"
+    },
+    "אלטנוילנד – תל־אביב": {
+      "name": "Altneuland – Tel Aviv",
+      "file": "Altneuland.png"
+    }
+  }
+}

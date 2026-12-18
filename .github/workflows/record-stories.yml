@@ -1,7 +1,7 @@
 name: Record stories
 
 # Records the named stories with Gemini's text to speech, through its Batch API, uploads each new recording to R2 under
-# app/audio/, and commits pipeline/processed/recordings.json, which lists them, back to the branch
+# app/audio/, and commits pipeline/data/processed/recordings.json, which lists them, back to the branch
 # it's started on. It costs money, so it only runs by hand from the Actions tab. A story already
 # recorded from the same text, voice and style isn't recorded again, unless "again" is ticked.
 # Then it puts a page for listening to the branch's recordings on R2, at review/<branch>.html,
@@ -61,7 +61,7 @@ jobs:
           fi
           flags=()
           if [ "$AGAIN" = true ]; then flags+=(--again); fi
-          ./go record-stories "${flags[@]}" "${names[@]}" | tee record.log
+          pipeline/go record-stories "${flags[@]}" "${names[@]}" | tee record.log
           grep '^Recorded' record.log >> "$GITHUB_STEP_SUMMARY" || true
 
       # Even after a failure, upload and keep what the run has paid for: it saves after every story.
@@ -78,7 +78,7 @@ jobs:
       - name: Commit the list of recordings
         if: always() && steps.upload.outcome == 'success'
         run: |
-          git add pipeline/processed/recordings.json 2> /dev/null || true
+          git add pipeline/data/processed/recordings.json 2> /dev/null || true
           if git diff --cached --quiet; then
             echo "Nothing changed."
             exit 0
@@ -94,8 +94,8 @@ jobs:
         run: |
           git fetch --depth=1 origin main
           # Not in pipeline/out/, which the pipeline's container may have made, owned by root.
-          git show FETCH_HEAD:pipeline/processed/recordings.json > pipeline/recordings-on-main.json
-          ./go review-recordings recordings-on-main.json
+          git show FETCH_HEAD:pipeline/data/processed/recordings.json > pipeline/recordings-on-main.json
+          pipeline/go review-recordings recordings-on-main.json
           key="review/$GITHUB_REF_NAME.html"
           aws s3 cp --endpoint-url "$R2_ENDPOINT" --no-progress \
             --content-type "text/html; charset=utf-8" --cache-control "no-cache" \
