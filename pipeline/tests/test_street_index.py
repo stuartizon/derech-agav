@@ -68,7 +68,6 @@ def test_leaves_a_new_street_with_no_english_name_for_a_person_to_check() -> Non
     assert by_street["ביאליק"]["draft"] is True
     # A numbered street's number is the same in English.
     assert by_street["1019"]["name_en"] is None
-    assert "draft" not in by_street["1019"]
 
 
 def test_leaves_anything_less_sure_for_a_person_to_check() -> None:

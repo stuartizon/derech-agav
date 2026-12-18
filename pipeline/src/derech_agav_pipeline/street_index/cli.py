@@ -32,7 +32,7 @@ def street_index_main() -> None:
         print(
             f"New: {row['street']}: {row['id']}, {id_note} ({row['id_matched_by']}); "
             f"{entry_note} ({row['guide_entry_matched_by']})"
-            + ("" if row["checked"] else ", to check")
+            + (", to check" if row.get("draft") else "")
         )
     for row in gone:
         print(f"Gone: {row['street']}: {row['id']}")

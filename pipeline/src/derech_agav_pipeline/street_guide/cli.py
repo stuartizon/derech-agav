@@ -45,13 +45,16 @@ def translate_main() -> None:
     )
     parser.add_argument("guide", type=Path, help="the parsed Hebrew guide")
     parser.add_argument("index", type=Path, help="the street index, with English street names")
+    parser.add_argument("register", type=Path, help="the street register, from data.gov.il")
     parser.add_argument("out", type=Path, help="JSON file of translations to update")
     parser.add_argument("names", nargs="*", help="only these entries, by Hebrew name")
     args = parser.parse_args()
     names = args.names or None
     entries = translate_guide(args.guide, args.out, ClaudeTranslator(), names)
     print(f"Wrote {args.out}: {len(entries)} entries in English")
-    changes = respell_guide(args.guide, args.index, args.out, ClaudeRespeller(), names, workers=8)
+    changes = respell_guide(
+        args.guide, args.index, args.register, args.out, ClaudeRespeller(), names, workers=8
+    )
     print(f"Respelled {len(changes)} names to follow the streets")
     for he_name, change in follow_street_titles(args.index, args.out):
         print(f"{he_name}: title {change['from']} → {change['to']}")

@@ -13,7 +13,8 @@ def build_street_index(
     """Add a row to the street index for each street in the extract that has none.
 
     A new row gets its ID from the street register and its story from the street guide, to
-    check by hand. The rows already there are kept as they are. Returns the new rows.
+    check by hand. The rows already there are kept as they are. Returns the new rows, each with
+    how it was matched and its name in the register, for the report.
     """
     streets = read_streets(osm_path, read_city(osm_path))
     old = read_rows(streets_path)
@@ -22,7 +23,7 @@ def build_street_index(
         return []
     register = json.loads(register_path.read_text())["rows"]
     entries = json.loads(guide_path.read_text())["entries"]
-    rows = add_rows(
+    rows, new = add_rows(
         {s.name: s.geometry for s in streets},
         {s.name: s.name_en for s in streets},
         register,
@@ -30,7 +31,7 @@ def build_street_index(
         old,
     )
     write_rows(streets_path, rows)
-    return [row for row in rows if row["street"] not in known]
+    return new
 
 
 def gone_streets(osm_path: Path, previous_path: Path, streets_path: Path) -> list[dict]:
@@ -52,14 +53,21 @@ def report(new: list[dict], gone: list[dict]) -> str:
     parts = []
     if new:
         parts.append(
-            f"**{_streets(len(new))} new**, with draft rows in "
-            "`pipeline/processed/street-index.json`. Check each one, by hand or by asking Claude: "
-            "the ID and the story, and the English name, which comes from OpenStreetMap and may "
-            "not follow our rules (see English names in pipeline/README.md). Fix what's wrong, "
-            'setting that part\'s `_matched_by` or `name_en_from` to `"by hand"`, then set '
-            "`checked` to `true`. CI fails until every row is checked.\n\n"
+            f"**{_streets(len(new))} new**, with rows in `pipeline/processed/street-index.json`. "
+            "Check each row with `draft`, by hand or by asking Claude: the ID and the story, which "
+            "matched as the table says, and the English name, which comes from OpenStreetMap and "
+            "may not follow our rules (see English names in pipeline/README.md). Fix what's "
+            "wrong, then remove `draft`. CI fails while any row is a draft.\n\n"
             + _table(
-                ["Street", "ID", "ID matched by", "Story", "Story matched by", "English name"],
+                [
+                    "Street",
+                    "ID",
+                    "ID matched by",
+                    "Story",
+                    "Story matched by",
+                    "English name",
+                    "Draft",
+                ],
                 [
                     [
                         row["street"],
@@ -68,6 +76,7 @@ def report(new: list[dict], gone: list[dict]) -> str:
                         row["guide_entry"] or "none",
                         row["guide_entry_matched_by"],
                         row["name_en"] or "none",
+                        "yes" if row.get("draft") else "no",
                     ]
                     for row in new
                 ],
