@@ -77,9 +77,14 @@ class Stories(private val byStreetId: Map<Int, Story>) {
             return Stories(byStreetId)
         }
 
-        /** The [picture] a story lists, if it's downloaded to [dir]. */
+        /**
+         * The [picture] a story lists, if it's downloaded to [dir]. Stories downloaded by an
+         * earlier version of the app name their pictures differently, with no key, so until newer
+         * stories replace them, they're told without their pictures.
+         */
         private fun picture(picture: JSONObject, dir: File): Picture? {
-            val file = File(dir, "${picture.getString("key")}.webp")
+            val key = picture.optStringOrNull("key") ?: return null
+            val file = File(dir, "$key.webp")
             if (!file.exists()) return null
             val credit = picture.getJSONObject("credit")
             return Picture(
