@@ -4,10 +4,10 @@ from pathlib import Path
 from derech_agav_pipeline.street_index.build import gone_streets, report
 from derech_agav_pipeline.street_index.rows import write_rows
 
-HERZL = {"street": "הרצל", "id": 461, "guide_entry": "הרצל, בנימין זאב", "name_en": "Herzl"}
+HERZL = {"name_osm": "הרצל", "id": 461, "guide_entry": "הרצל, בנימין זאב", "name_en": "Herzl"}
 # A new street's row, with how it was matched, for the report.
 NEW = {
-    "street": "ההשכלה",
+    "name_osm": "ההשכלה",
     "id": 100001,
     "guide_entry": None,
     "name_en": "HaHaskala Street",

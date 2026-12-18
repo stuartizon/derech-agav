@@ -34,7 +34,7 @@ def english(he_name: str, name: str, text: str) -> dict:
 
 
 def row(id: int, street: str, name_en: str | None, guide_entry: str | None = None) -> dict:
-    return {"street": street, "id": id, "guide_entry": guide_entry, "name_en": name_en}
+    return {"name_osm": street, "id": id, "guide_entry": guide_entry, "name_en": name_en}
 
 
 AVIASAF = hebrew("אביאסף", "מבני קורח, ראו גם דיזנגוף.")

@@ -29,10 +29,10 @@ CITY = (34.760, 32.050, 34.800, 32.110)
 # The fixture's street index: our English name for each street, which the map labels it with.
 # Only the columns the map reads.
 STREET_INDEX = [
-    {"street": "דיזנגוף", "name_en": "Dizengoff"},
-    {"street": "ביאליק", "name_en": "Bialik"},
-    {"street": "ז'בוטינסקי", "name_en": "Ze'ev Jabotinsky"},
-    {"street": "נמיר", "name_en": None},
+    {"name_osm": "דיזנגוף", "name_en": "Dizengoff"},
+    {"name_osm": "ביאליק", "name_en": "Bialik"},
+    {"name_osm": "ז'בוטינסקי", "name_en": "Ze'ev Jabotinsky"},
+    {"name_osm": "נמיר", "name_en": None},
 ]
 
 # Way IDs used by the street tests.

@@ -14,7 +14,7 @@ def rows() -> list[dict]:
 
 
 def test_no_row_is_a_draft() -> None:
-    drafts = [row["street"] for row in rows() if row.get("draft")]
+    drafts = [row["name_osm"] for row in rows() if row.get("draft")]
 
     assert drafts == [], (
         "Check these streets' draft rows in pipeline/processed/street-index.json, fix the ID, the "
@@ -25,11 +25,11 @@ def test_no_row_is_a_draft() -> None:
 def test_has_one_row_per_street_with_only_what_is_used() -> None:
     streets = rows()
 
-    assert len({row["street"] for row in streets}) == len(streets)
+    assert len({row["name_osm"] for row in streets}) == len(streets)
     wrong = [
         row
         for row in streets
-        if set(row) - {"draft"} != {"street", "id", "guide_entry", "name_en"}
+        if set(row) - {"draft"} != {"name_osm", "id", "guide_entry", "name_en"}
         or row.get("draft", True) is not True
     ]
     assert wrong == []
@@ -58,7 +58,9 @@ def test_every_matched_entry_is_one_entry_with_text_in_the_guide() -> None:
 def test_every_named_street_has_an_english_name() -> None:
     # A numbered street, like 1019, is the same number in English.
     missing = [
-        row["street"] for row in rows() if row["name_en"] is None and not row["street"].isdigit()
+        row["name_osm"]
+        for row in rows()
+        if row["name_en"] is None and not row["name_osm"].isdigit()
     ]
 
     assert missing == [], (

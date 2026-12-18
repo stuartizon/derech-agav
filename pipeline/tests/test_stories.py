@@ -20,7 +20,7 @@ def recording(sha256: str, seconds: float) -> dict:
 
 
 def row(street: str, id: int, guide_entry: str | None) -> dict:
-    return {"street": street, "id": id, "guide_entry": guide_entry}
+    return {"name_osm": street, "id": id, "guide_entry": guide_entry}
 
 
 BIALIK = english(

@@ -70,7 +70,7 @@ def test_leaves_out_ramps_and_car_park_entrances(features: list[dict]) -> None:
 
 
 def test_no_street_has_a_draft_row(features: list[dict]) -> None:
-    rows = {row["street"]: row for row in read_rows(STREET_INDEX)}
+    rows = {row["name_osm"]: row for row in read_rows(STREET_INDEX)}
     names = [f["properties"]["name"] for f in features]
     drafts = [name for name in names if rows[name].get("draft")]
 
