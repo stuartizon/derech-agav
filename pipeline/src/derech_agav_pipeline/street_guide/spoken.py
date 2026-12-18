@@ -3,8 +3,8 @@
 An English voice reads "Rachel" as the English name and guesses at "Shabazi". Written in
 Hebrew letters with vowel points, inside the English sentence, the voice says them as an
 Israeli would, and the points stop it guessing between sounds such as b and v. Each name is
-pointed once, in one committed list, so it's said the same way in every story and reviewed
-in one place. The text shown in the app keeps the English names.
+pointed once, in one list kept by hand (or by asking Claude), so it's said the same way in
+every story and reviewed in one place. The text shown in the app keeps the English names.
 """
 
 import json
@@ -13,14 +13,14 @@ from collections.abc import Iterable, Mapping
 from functools import cache
 from pathlib import Path
 
-POINTED_NAMES = Path(__file__).parents[3] / "processed/pointed-names.json"
+WORD_POINTING = Path(__file__).parents[3] / "lookup/word-pointing.json"
 
 
-def load_pointed_names(path: Path = POINTED_NAMES) -> dict[str, str | None]:
+def load_pointed_names(path: Path = WORD_POINTING) -> dict[str, str | None]:
     """The list of names, from the English form in the stories to its pointed Hebrew.
 
-    A name with no Hebrew (null) is said in English. It stays on the list so it isn't drafted
-    again.
+    A name with no Hebrew (null) is said in English, and so are the names inside it, as "Said"
+    is inside "Port Said".
     """
     return json.loads(path.read_text())
 

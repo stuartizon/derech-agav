@@ -40,7 +40,7 @@ usage() {
     echo "  translate-street-guide [NAME...]"
     echo "                       Translate the guide's entries, or only the named ones, into pipeline/processed/street-guide.en.json"
     echo "                       with Claude, respell their names to follow the street index's English names, and"
-    echo "                       write the sentence each story opens with, then draft pointed Hebrew for its names"
+    echo "                       write the sentence each story opens with"
     echo "                       (needs ANTHROPIC_API_KEY; costs money, and skips entries already done)"
     echo
     echo "Recordings, in Docker:"
@@ -199,10 +199,10 @@ case "$command" in
         pipeline uv run --locked build-manifest out/stories.json "$1" src/derech_agav_pipeline/map/style.json out/current-manifest.json out/manifest.json "${@:2}"
         ;;
     record-stories)
-        pipeline uv run --locked record-stories processed/street-guide.en.json processed/pointed-names.json processed/recordings.json out/recordings "$@"
+        pipeline uv run --locked record-stories processed/street-guide.en.json lookup/word-pointing.json processed/recordings.json out/recordings "$@"
         ;;
     review-recordings)
-        pipeline uv run --locked review-recordings processed/street-guide.en.json processed/pointed-names.json processed/recordings.json "$1" out/review.html
+        pipeline uv run --locked review-recordings processed/street-guide.en.json lookup/word-pointing.json processed/recordings.json "$1" out/review.html
         ;;
     find-pictures)
         pipeline uv run --locked find-pictures processed/street-guide.en.json processed/pictures.json out/pictures \
