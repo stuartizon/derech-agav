@@ -4,7 +4,7 @@ import json
 from pathlib import Path
 
 from derech_agav_pipeline.street_guide.spoken import (
-    POINTED_NAMES,
+    WORD_POINTING,
     is_name,
     is_pointed,
     is_respelt,
@@ -97,11 +97,15 @@ def test_loads_the_list(tmp_path: Path) -> None:
     assert load_pointed_names(path) == POINTED
 
 
+def test_the_list_is_kept_by_hand_in_lookup() -> None:
+    assert WORD_POINTING == Path(__file__).parents[1] / "lookup/word-pointing.json"
+
+
 def test_committed_list_is_sorted_english_to_pointed_hebrew() -> None:
-    pointed = load_pointed_names(POINTED_NAMES)
+    pointed = load_pointed_names(WORD_POINTING)
     assert list(pointed) == sorted(pointed, key=str.casefold)
     assert [english for english in pointed if not is_name(english)] == []
-    # A name with no Hebrew is said in English, and stays on the list so it isn't drafted again.
+    # A name with no Hebrew (null) is said in English.
     unpointed = [
         e
         for e, he in pointed.items()
