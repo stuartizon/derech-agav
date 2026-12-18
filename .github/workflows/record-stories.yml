@@ -61,7 +61,7 @@ jobs:
           fi
           flags=()
           if [ "$AGAIN" = true ]; then flags+=(--again); fi
-          ./go record-stories "${flags[@]}" "${names[@]}" | tee record.log
+          pipeline/go record-stories "${flags[@]}" "${names[@]}" | tee record.log
           grep '^Recorded' record.log >> "$GITHUB_STEP_SUMMARY" || true
 
       # Even after a failure, upload and keep what the run has paid for: it saves after every story.
@@ -95,7 +95,7 @@ jobs:
           git fetch --depth=1 origin main
           # Not in pipeline/out/, which the pipeline's container may have made, owned by root.
           git show FETCH_HEAD:pipeline/processed/recordings.json > pipeline/recordings-on-main.json
-          ./go review-recordings recordings-on-main.json
+          pipeline/go review-recordings recordings-on-main.json
           key="review/$GITHUB_REF_NAME.html"
           aws s3 cp --endpoint-url "$R2_ENDPOINT" --no-progress \
             --content-type "text/html; charset=utf-8" --cache-control "no-cache" \

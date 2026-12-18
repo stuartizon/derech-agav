@@ -20,18 +20,16 @@ To try a pull request before it merges, open it in the GitHub app or your phone'
 
 **Without a phone at all:** screenshots of each screen are committed in `app/src/test/screenshots/`, so a pull request that changes a screen shows the old and new screenshots under **Files changed** ([ADR 0022](docs/adr/0022-commit-screenshots-of-the-screens.md)). The screens are drawn by Robolectric, so the map is a plain stand-in.
 
-**With the Android SDK** (Android Studio, or the command-line tools and JDK 17), from the root of the repo:
+**With the Android SDK** (Android Studio, or the command-line tools and JDK 17), from `app/`:
 
 ```sh
-./go app-build       # build the debug APK
-./go app-check       # build, run Android lint and the unit tests (Robolectric, no device needed), checking the screenshots, as CI does
-./go app-install     # install on a phone connected with USB debugging
-./go app-screenshots # record screenshots of the screens into app/src/test/screenshots/
+./gradlew assembleDebug                                 # build the debug APK
+./gradlew assembleDebug lintDebug verifyRoborazziDebug  # build, run Android lint and the unit tests (Robolectric, no device needed), checking the screenshots, as CI does
+./gradlew installDebug                                  # install on a phone connected with USB debugging
+./gradlew recordRoborazziDebug                          # record screenshots of the screens into app/src/test/screenshots/
 ```
 
-These run Gradle in `app/`, so `./gradlew` works there too.
-
-When you change a screen, run `./go app-screenshots` and commit the new images. `./go app-check` fails if a screen no longer matches its screenshot, and writes before, difference and after images to `app/build/outputs/roborazzi/`.
+When you change a screen, run `./gradlew recordRoborazziDebug` and commit the new images. `verifyRoborazziDebug` fails if a screen no longer matches its screenshot, and writes before, difference and after images to `app/build/outputs/roborazzi/`.
 
 ### Recording a test walk
 
@@ -44,16 +42,12 @@ Debug builds have a second launcher icon, **Walk recorder**, for recording real 
 
 Walks stay in the app's private storage until shared, and go if the app is uninstalled or its storage cleared.
 
-## Developer commands
-
-`./go` at the root of the repo is a small bash script of shortcuts for everything: run it with no arguments to list them. The pipeline runs in Docker, so it needs [Docker](https://docs.docker.com/get-docker/); see [pipeline/README.md](pipeline/README.md). CI runs the same commands.
-
 ## Repo layout
 
 | Folder | What |
 | --- | --- |
 | `app/` | Android app (Kotlin, Jetpack Compose) |
-| `pipeline/` | Offline content pipeline (Python) |
+| `pipeline/` | Offline content pipeline (Python), run in Docker; see [pipeline/README.md](pipeline/README.md) |
 | `schema/` | Shared contract: content JSON Schema and manifest format |
 | `docs/product.md` | Product and design: screens, look, gamification, copy rules |
 | `docs/adr/` | Architecture decision records |

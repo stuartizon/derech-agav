@@ -34,7 +34,7 @@ jobs:
       - uses: actions/checkout@v7
 
       - name: Download today's extract
-        run: ./go download-latest-osm
+        run: pipeline/go download-latest-osm
 
       - name: Keep it on R2 and pin it
         id: pin
@@ -59,7 +59,7 @@ jobs:
           mkdir -p pipeline/out
           shapes=$(curl -fsSL "$R2_PUBLIC_URL/app/manifest/v2.json" | jq -r .map.street_shapes.sha256)
           curl -fsSL -o pipeline/out/previous-streets.geojson "$R2_PUBLIC_URL/app/street-shapes/$shapes.geojson"
-          ./go build-street-index --previous out/previous-streets.geojson --report out/street-index-report.md
+          pipeline/go build-street-index --previous out/previous-streets.geojson --report out/street-index-report.md
 
       # A pull request opened by this workflow doesn't start other workflows, so the map is
       # built and checked here, and the result goes in its description.
@@ -67,7 +67,7 @@ jobs:
         id: map
         if: steps.pin.outputs.changed
         continue-on-error: true
-        run: ./go build-map
+        run: pipeline/go build-map
 
       - name: Open a pull request
         if: steps.pin.outputs.changed

@@ -14,7 +14,7 @@ Work is test-first by default, using red, green, refactor:
 2. **Green**: write the simplest implementation that makes it pass. Commit.
 3. **Refactor**: tidy the code and tests with everything green. Commit.
 
-Changes with no testable behaviour, such as pure visual styling, docs and ADRs, or reviewed story text, may skip the test. Say why in the pull request. Visual changes still update the screenshots in `app/src/test/screenshots/` with `./go app-screenshots`, so the pull request shows them before and after. Add a test to `ScreenshotsTest` for each new screen.
+Changes with no testable behaviour, such as pure visual styling, docs and ADRs, or reviewed story text, may skip the test. Say why in the pull request. Visual changes still update the screenshots in `app/src/test/screenshots/` with `./gradlew recordRoborazziDebug` (from `app/`), so the pull request shows them before and after. Add a test to `ScreenshotsTest` for each new screen.
 
 Location-dependent behaviour, such as street detection and unlocking, should be testable without walking: for example, by replaying recorded GPS tracks.
 
@@ -32,7 +32,7 @@ Location-dependent behaviour, such as street detection and unlocking, should be 
 
 ## CI
 
-GitHub Actions runs two workflows, each only when its own files change, a monthly one to refresh the OpenStreetMap data, three run by hand to translate the street guide, record the stories and find their pictures, and a small one to tidy up after pull requests. They call the same `./go` commands you run locally.
+GitHub Actions runs two workflows, each only when its own files change, a monthly one to refresh the OpenStreetMap data, three run by hand to translate the street guide, record the stories and find their pictures, and a small one to tidy up after pull requests. They call the same commands you run locally: Gradle for the app, and the pipeline's `./go` (see [pipeline/README.md](pipeline/README.md#running-it)).
 
 - **App** (`app/`, `schema/`): builds the debug APK, bundling the map, street shapes and style the manifest names, runs Android lint and the unit tests. On `main` it also replaces the APK on the [Latest debug build](https://github.com/stuartizon/derech-agav/releases/tag/latest) pre-release. On a pull request it puts the APK on a `pr-<number>` pre-release and posts, then keeps updating, one comment on the pull request linking to it. The unit tests check each screen against its committed screenshot ([ADR 0022](docs/adr/0022-commit-screenshots-of-the-screens.md)). If a check fails, the run's `reports` artifact shows before, difference and after.
 - **Pipeline** (`pipeline/`, `schema/`): the **check** job lints, type checks and tests the pipeline on a small hand-made map, and validates the map style. Then, on `main` when the map or street shapes build changed, or when run by hand from the Actions tab, the **publish-map** job builds the real Tel Aviv map and street shapes from the pinned OpenStreetMap extract, checks them and uploads them to Cloudflare R2 (see [pipeline/README.md](pipeline/README.md#the-map)). Then, on `main` when the stories, the map or its style change, or when run by hand on `main`, the **publish-manifest** job uploads the stories file and the style to R2 and points the manifest the app checks to them and to the map (see [pipeline/README.md](pipeline/README.md#publishing-the-stories-and-the-map)).

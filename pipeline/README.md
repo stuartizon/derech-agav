@@ -167,7 +167,7 @@ Rows are never changed or removed once they're there, so a street keeps its ID a
 
 ## Running it
 
-It runs in Docker, so the only thing to install is [Docker](https://docs.docker.com/get-docker/). `Dockerfile` pins the Python environment: Python, [uv](https://docs.astral.sh/uv/) and the locked dependencies. Planetiler runs in its own container, from its official image pinned in `docker-compose.yml` at the root of the repo. Both mount the repo, and `./go` at the root of the repo wraps the commands. CI runs the same commands. From the root of the repo:
+It runs in Docker, so the only thing to install is [Docker](https://docs.docker.com/get-docker/). `Dockerfile` pins the Python environment: Python, [uv](https://docs.astral.sh/uv/) and the locked dependencies. Planetiler runs in its own container, from its official image pinned in `docker-compose.yml`. Both mount the repo. `./go`, beside them in `pipeline/`, is a small bash script of shortcuts for every pipeline command: run it with no arguments to list them. It works from any folder, with paths relative to `pipeline/`, and CI runs the same commands as `pipeline/go`. From `pipeline/`:
 
 ```sh
 ./go check               # lint, check formatting, type check and test, as CI does
@@ -177,7 +177,7 @@ It runs in Docker, so the only thing to install is [Docker](https://docs.docker.
 
 `./go test` first builds a small test map from the hand-made extract in `tests/osm_fixture.py`, through the same four steps, and the tests check it. Running pytest on its own needs that map, so use `./go test`. Each command rebuilds the Python image first if its Dockerfile or dependencies changed.
 
-For anything else, `docker compose run --rm pipeline <command>` runs it in the image. They run in `pipeline/`, so paths are relative to it.
+For anything else, `docker compose run --rm pipeline <command>`, from `pipeline/`, runs it in the image, with paths relative to `pipeline/`.
 
 ## The map
 
