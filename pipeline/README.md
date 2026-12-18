@@ -135,17 +135,18 @@ flowchart LR
   english(processed/street-guide.en.json)
   wordPointing(lookup/word-pointing.json)
   recordStories[[record-stories]]
-  recordings(recordings.json)
+  recordings(processed/recordings.json)
+  audio(app/audio/&lt;sha256&gt;.mp3)
 
-  english & wordPointing --> recordStories --> recordings
+  english & wordPointing --> recordStories --> recordings & audio
 
   classDef process fill:#E8E8E8,stroke:#6B6B6B,color:#1E2A3A
   classDef file fill:#7FB8E6,stroke:#1D5FA8,color:#1E2A3A
   classDef r2 fill:#F8BBD7,stroke:#E0408A,color:#1E2A3A
 
   class recordStories process
-  class english,wordPointing file
-  class recordings r2
+  class english,wordPointing,recordings file
+  class audio r2
 ```
 
 ## Transforming/uploading the images
@@ -153,9 +154,9 @@ Each story shows a picture of who or what it's about, taken from Wikimedia Commo
 
 something something
 
-This list of images is committed back the repo under `/processed/images.json`, so we can easily override with a different picture if we prefer. In practice Claude is not entirely reliable with its choices for images. Only stories without images listed are included if this search is rerun.
+This list of images is committed back to the repo in `processed/pictures.json`, so we can easily override with a different picture if we prefer. In practice Claude is not entirely reliable with its choices for images. Only stories without images listed are included if this search is rerun.
 
-Then each picture is cropped to a square using Claude. Where it is a person's face we identify that for the crop. The images are uploaded to `/app/images/<sha256>.webp` on R2 and we store each hash along with the licence and credits in `images<sha256>.json` on R2.
+Then each picture is cropped to a square using Claude. Where it is a person's face we identify that for the crop. The images are uploaded to R2 as `app/pictures/<sha256>.webp`, and each one's hash, licence and credit are stored with it in `processed/pictures.json`.
 
 Each of these steps costs money, so they are run manually only.
 
