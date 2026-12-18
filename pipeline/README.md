@@ -221,7 +221,7 @@ The app saves the streets you've walked by ID, so each street has an ID that nev
 ./go fetch-street-register  # rewrites pipeline/raw/street-register.json
 ```
 
-`build-street-index` gives every street that has no row in `processed/street-index.json` an ID, in a new row, keeping the rows already there. Each row is a `street` (the Hebrew name in OpenStreetMap), its `id`, its story in `guide_entry` (see [Matching it to the streets](#matching-it-to-the-streets)) and its English name in `name_en` (see [English names](#english-names)), and `"draft": true` if a person still needs to check it. The ID is matched like this:
+`build-street-index` gives every street that has no row in `processed/street-index.json` an ID, in a new row, keeping the rows already there. Each row is the street's `id`, its Hebrew name in OpenStreetMap in `name_osm`, its story in `guide_entry` (see [Matching it to the streets](#matching-it-to-the-streets)) and its English name in `name_en` (see [English names](#english-names)), and `"draft": true` if a person still needs to check it. The ID is matched like this:
 
 1. `"same name"`: the street's name is an official or other name in the register.
 2. `"similar name"`: the names are the same once Hebrew points, punctuation, word order, titles like "הרב", and ו and י are set aside, and then street types like "סמטת" too, as long as only one code fits.

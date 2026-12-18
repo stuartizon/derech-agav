@@ -24,7 +24,7 @@ def name_streets(osm_path: Path, index_path: Path, out_path: Path) -> int:
 
     Returns how many ways were given our name.
     """
-    names = {row["street"]: row["name_en"] for row in read_rows(index_path)}
+    names = {row["name_osm"]: row["name_en"] for row in read_rows(index_path)}
     named = 0
     with osmium.SimpleWriter(str(out_path), overwrite=True) as writer:
         # Only highways come through to Python; everything else goes straight to the writer.

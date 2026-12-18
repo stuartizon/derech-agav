@@ -304,7 +304,7 @@ def _any(spellings: dict) -> bool:
 
 def _hebrew_forms(row: dict, register_name: str | None) -> set[str]:
     """Ways the Hebrew text might name a street: its names, and its namesake's surname."""
-    forms = {row["street"], register_name}
+    forms = {row["name_osm"], register_name}
     if row["guide_entry"]:
         forms.add(row["guide_entry"].split(",")[0].strip())
     # Very short forms are too often ordinary words.

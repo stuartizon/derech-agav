@@ -18,7 +18,7 @@ def build_street_index(
     """
     streets = read_streets(osm_path, read_city(osm_path))
     old = read_rows(streets_path)
-    known = {row["street"] for row in old}
+    known = {row["name_osm"] for row in old}
     if all(street.name in known for street in streets):
         return []
     register = json.loads(register_path.read_text())["rows"]
@@ -45,7 +45,7 @@ def gone_streets(osm_path: Path, previous_path: Path, streets_path: Path) -> lis
     features = json.loads(previous_path.read_text())["features"]
     before = {feature["properties"]["name"] for feature in features}
     gone = before - now
-    return [row for row in read_rows(streets_path) if row["street"] in gone]
+    return [row for row in read_rows(streets_path) if row["name_osm"] in gone]
 
 
 def report(new: list[dict], gone: list[dict]) -> str:
@@ -70,7 +70,7 @@ def report(new: list[dict], gone: list[dict]) -> str:
                 ],
                 [
                     [
-                        row["street"],
+                        row["name_osm"],
                         f"{row['id']} ({row['register_name'] or 'our own'})",
                         row["id_matched_by"],
                         row["guide_entry"] or "none",
@@ -90,7 +90,7 @@ def report(new: list[dict], gone: list[dict]) -> str:
             + _table(
                 ["Street", "ID", "Story", "English name"],
                 [
-                    [row["street"], str(row["id"]), row["guide_entry"] or "none", row["name_en"]]
+                    [row["name_osm"], str(row["id"]), row["guide_entry"] or "none", row["name_en"]]
                     for row in gone
                 ],
             )
