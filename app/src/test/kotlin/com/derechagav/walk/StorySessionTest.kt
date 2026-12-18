@@ -27,7 +27,7 @@ import java.time.Duration
 @Config(sdk = [34])
 class StorySessionTest {
 
-    private val dizengoff = recordedStory(id = "דיזנגוף, מאיר", name = "Meir Dizengoff", text = "The first mayor of Tel Aviv, ".repeat(20))
+    private val dizengoff = recordedStory(id = 456, name = "Meir Dizengoff", text = "The first mayor of Tel Aviv, ".repeat(20))
 
     private var stopped = false
     private var onPosition: (Long) -> Unit = {}
@@ -58,7 +58,7 @@ class StorySessionTest {
     }
 
     /** A long story for a street walked onto after Dizengoff. */
-    private val lassalle = recordedStory(id = "לסל, פרדיננד", name = "Ferdinand Lassalle", text = "A German socialist, ".repeat(20))
+    private val lassalle = recordedStory(id = 1148, name = "Ferdinand Lassalle", text = "A German socialist, ".repeat(20))
 
     /** Walks onto Lassalle, adding its story to the walk's. */
     private fun walkOntoLassalle() {

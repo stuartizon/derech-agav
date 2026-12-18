@@ -119,7 +119,7 @@ class AppScreensTest {
 
     /** The stories, from a small stand-in for the guide. */
     private val standInStories = recordedStories(
-        """{"stories": [{"id": "דיזנגוף, מאיר", "name": "Meir Dizengoff", "text": "The first mayor.", "streets": [404]}]}""",
+        """{"stories": [{"id": 456, "name": "Meir Dizengoff", "text": "The first mayor.", "streets": [404]}]}""",
     )
 
     /** How long Dizengoff's fake recording is: its text, read at 15 characters a second. */
@@ -433,7 +433,7 @@ class AppScreensTest {
     }
 
     /** A second story, for a street the walk passes after Dizengoff. */
-    private val lassalle = recordedStory("לסל, פרדיננד", "Ferdinand Lassalle", "A German socialist.")
+    private val lassalle = recordedStory(1148, "Ferdinand Lassalle", "A German socialist.")
 
     /** Hears Dizengoff's story on a walk, minimizes it, then walks onto Lassalle while it plays. */
     private fun hearDizengoffThenWalkOntoLassalle() {

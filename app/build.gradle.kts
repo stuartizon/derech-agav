@@ -77,9 +77,9 @@ val filesUrl = "https://files.derechagav.com"
 val mapAssets = layout.buildDirectory.dir("generated/map-assets")
 android.sourceSets.getByName("main").assets.directories.add(mapAssets.get().asFile.path)
 
-val manifestFile = layout.buildDirectory.file("manifest/v2.json").get().asFile
+val manifestFile = layout.buildDirectory.file("manifest/v3.json").get().asFile
 val downloadManifest = tasks.register<Download>("downloadManifest") {
-    src("$filesUrl/app/manifest/v2.json")
+    src("$filesUrl/app/manifest/v3.json")
     dest(manifestFile)
     // The manifest changes, so every build fetches it again.
     outputs.upToDateWhen { false }

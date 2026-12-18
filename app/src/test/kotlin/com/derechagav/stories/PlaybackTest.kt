@@ -8,12 +8,12 @@ import org.junit.Test
 
 class PlaybackTest {
 
-    private val dizengoff = recordedStory("דיזנגוף, מאיר", "Meir Dizengoff", "The first mayor of Tel Aviv.", seconds = 2f)
-    private val lassalle = recordedStory("לסל, פרדיננד", "Ferdinand Lassalle", "A German socialist.", seconds = 2f)
-    private val benYehuda = recordedStory("בן יהודה אליעזר", "Eliezer Ben-Yehuda", "He revived Hebrew.", seconds = 2f)
+    private val dizengoff = recordedStory(456, "Meir Dizengoff", "The first mayor of Tel Aviv.", seconds = 2f)
+    private val lassalle = recordedStory(1148, "Ferdinand Lassalle", "A German socialist.", seconds = 2f)
+    private val benYehuda = recordedStory(262, "Eliezer Ben-Yehuda", "He revived Hebrew.", seconds = 2f)
 
     /** A story whose recording is 30 seconds long. */
-    private val longStory = recordedStory("בוגרשוב", "Zvi Bograshov", "Zvi Bograshov built the street.", seconds = 30f)
+    private val longStory = recordedStory(220, "Zvi Bograshov", "Zvi Bograshov built the street.", seconds = 30f)
 
     private val narrator = FakeNarrator()
     private val playback = Playback(narrator)

@@ -36,7 +36,7 @@ class StoryDownloadTest {
     /** Where the app's files are: the manifest, and every other file under its hash. */
     private val baseUrl = "https://files.example.com"
 
-    private val manifestUrl = "$baseUrl/app/manifest/v2.json"
+    private val manifestUrl = "$baseUrl/app/manifest/v3.json"
 
     private fun audio(bytes: ByteArray) = "$baseUrl/app/audio/${sha256(bytes)}.mp3"
 
@@ -48,12 +48,12 @@ class StoryDownloadTest {
         val stories = JSONArray()
         recordings.forEachIndexed { i, bytes ->
             stories.put(
-                JSONObject().put("id", "$i").put("name", "Story $i").put("text", "T.")
+                JSONObject().put("id", i).put("name", "Story $i").put("text", "T.")
                     .put("streets", JSONArray().put(i))
                     .put("recording", JSONObject().put("sha256", sha256(bytes)).put("seconds", 10.0)),
             )
         }
-        return JSONObject().put("format", 2).put("stories", stories).toString().toByteArray()
+        return JSONObject().put("format", 3).put("stories", stories).toString().toByteArray()
     }
 
     private val stories = storiesFile(dizengoff, lassalle, herzl)
@@ -68,7 +68,7 @@ class StoryDownloadTest {
     /** Puts these [stories] on the stand-in server, hash-named, and points the manifest to them. */
     private fun publish(stories: ByteArray) {
         server["$baseUrl/app/stories/${sha256(stories)}.json"] = stories
-        server[manifestUrl] = JSONObject().put("format", 2)
+        server[manifestUrl] = JSONObject().put("format", 3)
             .put("stories", JSONObject().put("sha256", sha256(stories)))
             .toString().toByteArray()
     }
@@ -390,12 +390,12 @@ class StoryDownloadTest {
     @Test
     fun `reads the recordings and pictures from the stories file, as paths under the manifest's base address`() {
         val json = """
-            {"format": 2, "stories": [
-              {"id": "דיזנגוף, מאיר", "name": "Meir Dizengoff", "text": "T.", "streets": [404],
+            {"format": 3, "stories": [
+              {"id": 456, "name": "Meir Dizengoff", "text": "T.", "streets": [404],
                "recording": {"sha256": "abc", "seconds": 47.5},
                "picture": {"key": "fed",
                            "credit": {"author": "A", "licence": "Public domain", "source": "https://example.com"}}},
-              {"id": "לסל, פרדיננד", "name": "Ferdinand Lassalle", "text": "T.", "streets": [538],
+              {"id": 1148, "name": "Ferdinand Lassalle", "text": "T.", "streets": [538],
                "recording": {"sha256": "def", "seconds": 30.0}}
             ]}
         """.trimIndent()
