@@ -69,14 +69,6 @@ jobs:
           git commit -m "🖼️ Find images for the stories"
           git push origin "HEAD:$GITHUB_REF_NAME"
 
-      # TEMPORARY, removed before merge: copies the images already on R2 under their keys from
-      # app/pictures/ to app/images/, so nothing is cropped again, and removes the built markers.
-      - name: Copy the images to app/images
-        run: |
-          xargs -P 16 -I{} aws s3 cp --endpoint-url "$R2_ENDPOINT" --no-progress --only-show-errors \
-              "s3://derech-agav/app/pictures/{}.webp" "s3://derech-agav/app/images/{}.webp" < .github/tmp-image-keys.txt
-          aws s3 rm --endpoint-url "$R2_ENDPOINT" --recursive --only-show-errors s3://derech-agav/processed/images/
-
       # The folder is made here, by the runner, before Docker writes into it as root.
       - name: Build the images and upload the new ones to R2
         run: |
