@@ -39,13 +39,16 @@ def gone_streets(osm_path: Path, previous_path: Path, streets_path: Path) -> lis
 
     These are usually streets renamed in OpenStreetMap: the new name gets a new row, and a
     person decides whether it should keep the old row's ID, so people's walked streets stay
-    walked. Streets already gone before the previous shapes aren't listed again.
+    walked. Streets already gone before the previous shapes aren't listed again, and nor are
+    streets whose ID a street in the extract has, such as a respelling that matched the same ID.
     """
     now = {street.name for street in read_streets(osm_path, read_city(osm_path))}
     features = json.loads(previous_path.read_text())["features"]
     before = {feature["properties"]["name"] for feature in features}
     gone = before - now
-    return [row for row in read_rows(streets_path) if row["name_osm"] in gone]
+    rows = read_rows(streets_path)
+    ids_now = {row["id"] for row in rows if row["name_osm"] in now}
+    return [row for row in rows if row["name_osm"] in gone and row["id"] not in ids_now]
 
 
 def report(new: list[dict], gone: list[dict]) -> str:
