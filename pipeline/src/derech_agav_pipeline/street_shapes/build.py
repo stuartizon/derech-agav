@@ -152,7 +152,6 @@ def _feature(street: Street, row: dict) -> dict[str, object]:
             # Our own English name for the street, not OpenStreetMap's, which is only where a new
             # row's name starts from.
             "name_en": row["name_en"],
-            "osm_way_ids": street.osm_way_ids,
         },
         "geometry": mapping(geometry),
     }
