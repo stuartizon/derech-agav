@@ -28,6 +28,7 @@ import com.derechagav.stories.rememberStoryDownloads
 import com.derechagav.ui.theme.DerechAgavTheme
 import com.derechagav.walk.Walk
 import com.derechagav.walk.WalkService
+import com.derechagav.walk.WalkSummarySheet
 import com.derechagav.walk.rememberStartWalk
 import com.derechagav.walk.rememberWalkProgress
 import com.derechagav.walk.rememberWalk
@@ -120,6 +121,16 @@ fun AppScreens(
                 onUseMobileData = storyDownloads::useMobileData,
                 notifications = notifications,
             )
+            theWalk.summary?.let { summary ->
+                WalkSummarySheet(
+                    summary,
+                    onMyTelAviv = {
+                        theWalk.dismissSummary()
+                        showMyTelAviv = true
+                    },
+                    onDone = theWalk::dismissSummary,
+                )
+            }
             if (showMyTelAviv) {
                 MyTelAvivScreen(
                     onBack = { showMyTelAviv = false },

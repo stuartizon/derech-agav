@@ -43,6 +43,9 @@ class Stories(private val byStreetId: Map<Int, Story>) {
     /** The story for this [street], or null if it has none. */
     fun forStreet(street: Street): Story? = street.id?.let(byStreetId::get)
 
+    /** The IDs of the streets that tell this [story]. */
+    fun streetsOf(story: Story): Set<Int> = byStreetId.filterValues { it.id == story.id }.keys
+
     companion object {
         /**
          * Reads the stories from the downloaded [storiesFile] whose recording is downloaded to

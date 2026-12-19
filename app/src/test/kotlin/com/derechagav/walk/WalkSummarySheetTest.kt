@@ -55,7 +55,7 @@ class WalkSummarySheetTest {
     fun `names each of up to four new stories`() {
         show(WalkSummary(minutes = 25, streets = 4, newStreets = 4, newStories = stories("Meir Dizengoff", "Moses ibn Ezra", "Ahad Ha'am", "Edmund Allenby")))
 
-        composeRule.onNodeWithText("New stories").assertIsDisplayed()
+        composeRule.onNodeWithText("NEW STORIES").assertIsDisplayed()
         composeRule.onNodeWithText("Meir Dizengoff").assertIsDisplayed()
         composeRule.onNodeWithText("Edmund Allenby").assertIsDisplayed()
     }
@@ -73,7 +73,7 @@ class WalkSummarySheetTest {
 
         composeRule.onNodeWithText("No new streets this time.").assertIsDisplayed()
         composeRule.onNodeWithText("0").assertIsDisplayed()
-        composeRule.onNodeWithText("New stories").assertDoesNotExist()
+        composeRule.onNodeWithText("NEW STORIES").assertDoesNotExist()
     }
 
     @Test

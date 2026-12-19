@@ -216,7 +216,7 @@ class WalkTest {
     }
 
     @Test
-    fun `ending a walk sums it up: minutes since the first story, streets walked, new streets and new stories`() {
+    fun `ending a walk sums it up, with the minutes since the first story, streets walked, new streets and new stories`() {
         runBlocking { walk.start() }
         fixes.take(60).forEach(walk::onFix)
         walk.playback.play(stories.forStreet(street(510))!!, "Ben Yehuda", 510)
