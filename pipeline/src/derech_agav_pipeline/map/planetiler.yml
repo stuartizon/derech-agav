@@ -141,6 +141,10 @@ layers:
           # OpenStreetMap's before Planetiler runs.
           - key: name_en
             tag_value: name:en
+          # The street's ID, on streets in the city only, which `name-streets` also writes,
+          # as the app colors in the streets you've walked by ID.
+          - key: street_id
+            type: integer
 
   - id: buildings
     features:

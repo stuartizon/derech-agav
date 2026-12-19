@@ -39,6 +39,13 @@ def test_streets_have_hebrew_names_and_our_english_names(fixture_map: Path) -> N
     assert dizengoff["class"] == "residential"
 
 
+def test_streets_in_the_city_have_their_ids(fixture_map: Path) -> None:
+    roads = MapFile(fixture_map).features_at(*DIZENGOFF, zoom=15)["roads"]
+
+    dizengoff = next(road for road in roads if road.get("name") == "דיזנגוף")
+    assert dizengoff["street_id"] == 404
+
+
 def test_main_roads_show_from_the_lowest_zoom(fixture_map: Path) -> None:
     roads = MapFile(fixture_map).features_at(34.785, 32.100, zoom=MIN_ZOOM)["roads"]
 
