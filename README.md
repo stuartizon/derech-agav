@@ -1,10 +1,8 @@
 # Derech Agav
 
-An Android app that works out which street you're walking down and tells you about the person it's named after, as audio and text, with a picture of who or what it's about. Walk a street to unlock its full story, colour it in on the map and add its namesake to your collection.
+An Android app for walking Tel Aviv. It works out which street you're on and tells you about the person it's named after, as audio and text, with a picture of who or what it's about. Walk a street to unlock its full story, colour it in on the map and add its namesake to your collection.
 
-It covers Tel Aviv only, and is likely to stay that way.
-
-The stories start from the Tel Aviv-Yafo Municipality's street guide, translated into English and recorded, with a picture of each namesake from Wikimedia Commons. The map comes from OpenStreetMap. A content pipeline builds all of these and publishes them to Cloudflare R2, and the app downloads them, so stories and the map can change without a new app.
+The stories start from the municipality's street guide, translated into English and recorded, with a picture of each namesake from Wikimedia Commons. The map comes from OpenStreetMap. A content pipeline builds all of these and publishes them to Cloudflare R2, and the app downloads them, so stories and the map can change without a new app.
 
 ## Repo layout
 
