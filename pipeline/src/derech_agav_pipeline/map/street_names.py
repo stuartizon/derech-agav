@@ -10,7 +10,8 @@ motorways, keep OpenStreetMap's.
 
 The ways of each street in the street shapes also get the street's ID, in a `street_id` tag,
 as the app colors in the streets you've walked by ID. Only those ways, so a street of the same
-name in the next town isn't colored in with the one in the city.
+name in the next town isn't colored in with the one in the city, and each place with the same
+name in the city gets its own row's ID.
 """
 
 from pathlib import Path
@@ -19,7 +20,7 @@ import osmium
 import osmium.filter
 from osmium.osm import WAY, Way
 
-from ..street_index.rows import read_rows, street_name
+from ..street_index.rows import place_rows, read_rows, street_name
 from ..street_shapes.build import read_city, read_streets
 
 
@@ -30,11 +31,11 @@ def name_streets(osm_path: Path, index_path: Path, out_path: Path) -> int:
     """
     rows = read_rows(index_path)
     names = {row["name_osm"]: row["name_en"] for row in rows}
-    ids = {row["name_osm"]: row["id"] for row in rows}
+    ids = place_rows(rows)
     street_ids = {
-        way_id: ids[street.name]
+        way_id: ids[street.name, street.place]["id"]
         for street in read_streets(osm_path, read_city(osm_path))
-        if street.name in ids
+        if (street.name, street.place) in ids
         for way_id in street.osm_way_ids
     }
     named = 0

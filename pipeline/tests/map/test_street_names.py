@@ -11,9 +11,12 @@ from derech_agav_pipeline.street_shapes.build import TEL_AVIV_YAFO_WIKIDATA
 
 from ..osm_fixture import (
     BIALIK_IN_THE_CITY,
+    BILU,
+    BILU_WAYS,
     CITY,
     DIZENGOFF_WAYS,
     JABOTINSKY_ACROSS_THE_CITY_LINE,
+    write_small_extract,
 )
 
 
@@ -83,6 +86,24 @@ def test_a_street_of_the_same_name_outside_the_city_gets_no_id(named: Path) -> N
 
 def test_a_street_not_in_the_index_gets_no_id(named: Path) -> None:
     assert street_ids(named)[JABOTINSKY_ACROSS_THE_CITY_LINE] is None
+
+
+def test_each_place_with_the_same_name_gets_the_id_of_its_own_row(tmp_path: Path) -> None:
+    extract = tmp_path / "bilu.osm.pbf"
+    write_small_extract(extract, BILU_WAYS, BILU)
+    index = tmp_path / "street-index.json"
+    write_rows(
+        index,
+        [
+            {"name_osm": BILU, "id": 754, "name_en": "Bilu"},
+            {"name_osm": BILU, "id": 100200, "name_en": "Bilu"},
+        ],
+    )
+    out = tmp_path / "named.osm.pbf"
+
+    name_streets(extract, index, out)
+
+    assert street_ids(out) == {1: "754", 2: "754", 3: "100200"}
 
 
 def test_a_street_named_with_hebrew_quote_marks_takes_the_name_of_its_row(tmp_path: Path) -> None:

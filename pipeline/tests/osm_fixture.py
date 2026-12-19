@@ -145,6 +145,50 @@ def write_fixture(path: Path) -> None:
     writer.close()
 
 
+# Bilu Street, as in the small extract below: two ways near each other, which make one place,
+# and a short way 2.5 km away, another place with the same name.
+BILU = 'ביל"ו'
+BILU_WAYS = {
+    1: [(34.770, 32.060), (34.770, 32.065)],
+    2: [(34.772, 32.0655), (34.772, 32.068)],
+    3: [(34.780, 32.090), (34.780, 32.091)],
+}
+
+
+def write_small_extract(path: Path, ways: dict[int, list[tuple[float, float]]], name: str) -> None:
+    """Write an extract of only these residential ways, all with this name, by way ID, and the
+    city's boundary around them."""
+    writer = osmium.SimpleWriter(str(path))
+    node_id = 0
+    way_nodes = {}
+    for way_id, points in ways.items():
+        way_nodes[way_id] = []
+        for point in points:
+            node_id += 1
+            writer.add_node(Node(id=node_id, location=point, version=1))
+            way_nodes[way_id].append(node_id)
+    west, south, east, north = CITY
+    corners = []
+    for corner in [(west, south), (east, south), (east, north), (west, north)]:
+        node_id += 1
+        writer.add_node(Node(id=node_id, location=corner, version=1))
+        corners.append(node_id)
+    for way_id, nodes in way_nodes.items():
+        tags = {"highway": "residential", "name": name}
+        writer.add_way(Way(id=way_id, nodes=nodes, tags=tags, version=1))
+    city_line = max(ways) + 1
+    writer.add_way(Way(id=city_line, nodes=[*corners, corners[0]], version=1))
+    boundary = {
+        "type": "boundary",
+        "boundary": "administrative",
+        "wikidata": TEL_AVIV_YAFO_WIKIDATA,
+    }
+    writer.add_relation(
+        Relation(id=1, members=[("w", city_line, "outer")], tags=boundary, version=1)
+    )
+    writer.close()
+
+
 def write_fixture_index(path: Path) -> None:
     """Write the fixture's street index to `path`."""
     write_rows(path, STREET_INDEX)
