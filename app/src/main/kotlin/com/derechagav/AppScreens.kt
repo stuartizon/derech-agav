@@ -56,7 +56,7 @@ import kotlinx.coroutines.launch
  */
 @Composable
 fun AppScreens(
-    map: @Composable (Modifier, showMyLocation: Boolean, centreOnMe: CentreOnMe, visited: Set<String>) -> Unit =
+    map: @Composable (Modifier, showMyLocation: Boolean, centreOnMe: CentreOnMe, visited: Set<Int>) -> Unit =
         { modifier, showMyLocation, centreOnMe, visited ->
             TelAvivMap(modifier, showMyLocation, centreOnMe, visited)
         },

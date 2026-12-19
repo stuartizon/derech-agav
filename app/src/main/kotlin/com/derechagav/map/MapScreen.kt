@@ -71,7 +71,7 @@ import kotlinx.coroutines.flow.first
  * story [nowPlaying], a mini player floats near the bottom of the map. Tapping it slides the full player up over
  * everything, and swiping that down, its arrow or Back slides it away again, following the
  * finger while it's dragged. Swiping the mini player moves through the walk's stories. The
- * [visited] streets, by Hebrew name, are drawn in pink.
+ * [visited] streets, by ID, are drawn in pink.
  *
  * Until every story has downloaded, a card at the bottom says how the [storyDownload] is getting
  * on, in place of Start a walk, whether or not location is allowed. Waiting for Wi-Fi, it
@@ -85,7 +85,7 @@ import kotlinx.coroutines.flow.first
  */
 @Composable
 fun MapScreen(
-    map: @Composable (Modifier, showMyLocation: Boolean, centreOnMe: CentreOnMe, visited: Set<String>) -> Unit,
+    map: @Composable (Modifier, showMyLocation: Boolean, centreOnMe: CentreOnMe, visited: Set<Int>) -> Unit,
     location: LocationPermission,
     modifier: Modifier = Modifier,
     nowPlaying: NowPlaying? = null,
@@ -94,7 +94,7 @@ fun MapScreen(
     onStartWalk: () -> Unit = {},
     onEndWalk: () -> Unit = {},
     onChooseStreet: (StreetChoice) -> Unit = {},
-    visited: Set<String> = emptySet(),
+    visited: Set<Int> = emptySet(),
     onMyTelAviv: () -> Unit = {},
     storyDownload: StoryDownloadStatus = StoryDownloadStatus.Done,
     onUseMobileData: () -> Unit = {},

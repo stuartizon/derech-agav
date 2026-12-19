@@ -43,14 +43,14 @@ import kotlin.math.tan
  * The offline map of Tel Aviv, drawn by MapLibre from the bundled map file and style. With
  * [showMyLocation], a pink dot shows where the user is. MapLibre stops following location when
  * the map stops, so it's used only while the app is on screen. Each request
- * from [centreOnMe] moves the map to where the user is. The [visited] streets, by Hebrew name, are drawn in pink.
+ * from [centreOnMe] moves the map to where the user is. The [visited] streets, by ID, are drawn in pink.
  */
 @Composable
 fun TelAvivMap(
     modifier: Modifier = Modifier,
     showMyLocation: Boolean = false,
     centreOnMe: CentreOnMe = CentreOnMe(),
-    visited: Set<String> = emptySet(),
+    visited: Set<Int> = emptySet(),
 ) {
     val context = LocalContext.current
     val mapView = remember { createMapView(context) }
@@ -94,15 +94,17 @@ fun TelAvivMap(
  * because within one layer a white street can be drawn over a pink one where they cross, cutting
  * the walked street at junctions. A layer of its own keeps the pink on top.
  */
-private fun MapView.colorIn(visited: Set<String>) {
+private fun MapView.colorIn(visited: Set<Int>) {
     getMapAsync { map ->
         map.getStyle { style ->
             val streets = style.getLayerAs<LineLayer>("streets")?.filter ?: return@getStyle
-            val named = Expression.all(
+            // By ID, which only the streets in the city have, as a street in the next town or
+            // another place in the city can have the same name.
+            val walked = Expression.all(
                 streets,
-                Expression.`in`(Expression.get("name"), Expression.literal(visited.toTypedArray<Any>())),
+                Expression.`in`(Expression.get("street_id"), Expression.literal(visited.toTypedArray<Any>())),
             )
-            style.getLayerAs<LineLayer>("visited-streets")?.setFilter(named)
+            style.getLayerAs<LineLayer>("visited-streets")?.setFilter(walked)
         }
     }
 }
