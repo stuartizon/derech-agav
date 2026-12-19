@@ -1,8 +1,10 @@
 """The street index, data/lookup/street-index.json: what we know about each street, by Hebrew name.
 
-Each row is a street in the street shapes: its permanent `id`, its Hebrew name in OpenStreetMap,
-`name_osm`, its `story`, by the ID of the street guide entry that tells it, or null, and its
-English name, `name_en`, which the app and the map show. A row that still needs a person to check
+Each row is a street in the street shapes, in one place: a name on separate streets in different
+parts of the city has a row for each, the longest with the lowest ID (see the street shapes).
+A row is the street's permanent `id`, its Hebrew name in OpenStreetMap, `name_osm`, its `story`,
+by the ID of the street guide entry that tells it, or null, and its English name, `name_en`,
+which the app and the map show. A row that still needs a person to check
 it has `"draft": true`.
 
 `build-street-index` adds a row for each new street, with OpenStreetMap's English name. Where
@@ -19,7 +21,7 @@ from pathlib import Path
 from shapely.geometry.base import BaseGeometry
 
 from .guide_entries import match_streets
-from .ids import assign_ids
+from .ids import FIRST_OWN_ID, assign_ids
 
 # A row's fields, in the order they're written.
 _ROW_KEYS = ("id", "name_osm", "story", "name_en", "draft")
@@ -32,6 +34,46 @@ _PLAIN_QUOTE_MARKS = str.maketrans({"׳": "'", "״": '"'})
 def street_name(osm_name: str) -> str:
     """The Hebrew name a street is known by here, for a way's name in OpenStreetMap."""
     return osm_name.translate(_PLAIN_QUOTE_MARKS)
+
+
+def place_rows(rows: list[dict]) -> dict[tuple[str, int], dict]:
+    """The rows by Hebrew name and place: each name's rows in order of ID, so its longest place
+    takes the lowest."""
+    by_name: dict[str, list[dict]] = {}
+    for row in sorted(rows, key=lambda row: row["id"]):
+        by_name.setdefault(row["name_osm"], []).append(row)
+    return {
+        (name, place): row for name, named in by_name.items() for place, row in enumerate(named)
+    }
+
+
+def add_place_rows(
+    places: list[tuple[str, int]], rows: list[dict], headings: Mapping[int, str]
+) -> tuple[list[dict], list[dict]]:
+    """Add a row for each place with a name that already has a row, but not one for this place.
+
+    The place gets an ID of our own and the name's story and English name, as it's named after
+    the same person or thing. Returns every row, sorted by street, and the new rows with how
+    they were matched, as `add_rows` does.
+    """
+    by_place = place_rows(rows)
+    next_id = max([FIRST_OWN_ID, *(row["id"] + 1 for row in rows if row["id"] >= FIRST_OWN_ID)])
+    new = []
+    for name, _ in sorted(set(places) - by_place.keys()):
+        first = by_place[name, 0]
+        row = {**first, "id": next_id}
+        next_id += 1
+        new.append(
+            {
+                **row,
+                "register_name": None,
+                "story_name": headings.get(row["story"]),
+                "id_matched_by": "another place with the same name",
+                "story_matched_by": "another place with the same name",
+            }
+        )
+    slim = [{k: v for k, v in row.items() if k in _ROW_KEYS} for row in new]
+    return sorted([*rows, *slim], key=lambda row: row["name_osm"]), new
 
 
 def read_rows(path: Path) -> list[dict]:

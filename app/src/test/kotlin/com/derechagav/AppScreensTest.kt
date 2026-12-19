@@ -94,10 +94,10 @@ class AppScreensTest {
     private var mapCentreRequests = 0
 
     /** The visited streets the map was last asked to color in. */
-    private var mapVisited = emptySet<String>()
+    private var mapVisited = emptySet<Int>()
 
     // MapLibre draws with OpenGL, which Robolectric can't run, so tests use a stand-in.
-    private val standInMap = @Composable { modifier: Modifier, showMyLocation: Boolean, centreOnMe: CentreOnMe, visited: Set<String> ->
+    private val standInMap = @Composable { modifier: Modifier, showMyLocation: Boolean, centreOnMe: CentreOnMe, visited: Set<Int> ->
         mapShowsLocation = showMyLocation
         mapVisited = visited
         LaunchedEffect(centreOnMe) { centreOnMe.requests.collect { mapCentreRequests++ } }
@@ -737,7 +737,7 @@ class AppScreensTest {
 
         hearDizengoff()
 
-        assertEquals(setOf(dizengoff.name), mapVisited)
+        assertEquals(setOf(dizengoff.id), mapVisited)
     }
 
     @Test
@@ -747,7 +747,7 @@ class AppScreensTest {
         openMap()
         composeRule.waitUntil { mapVisited.isNotEmpty() }
 
-        assertEquals(setOf(dizengoff.name), mapVisited)
+        assertEquals(setOf(dizengoff.id), mapVisited)
     }
 
     private fun walkServiceAction(): String? {
@@ -934,7 +934,7 @@ class AppScreensTest {
         // The map clears first, then the phone's copy, so wait for both.
         composeRule.waitUntil { mapVisited.isEmpty() && runBlocking { walked.all() }.isEmpty() }
 
-        assertEquals(emptySet<String>(), mapVisited)
+        assertEquals(emptySet<Int>(), mapVisited)
         assertTrue(runBlocking { walked.all() }.isEmpty())
         composeRule.onAllNodes(isDialog()).assertCountEquals(0)
     }
@@ -949,7 +949,7 @@ class AppScreensTest {
         dialogButton("Cancel").performClick()
         composeRule.waitForIdle()
 
-        assertEquals(setOf(dizengoff.name), mapVisited)
+        assertEquals(setOf(dizengoff.id), mapVisited)
         assertEquals(setOf(404), runBlocking { walked.all() }.keys)
         composeRule.onAllNodes(isDialog()).assertCountEquals(0)
     }

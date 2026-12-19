@@ -22,8 +22,8 @@ interface Narrator {
 
 /**
  * The story in the player: the [story], the name of the [street] it's playing for, whether it's
- * [playing], how far through it is from 0 to 1, and whether it has [finished]. [streetName] is
- * the street's Hebrew name, which tells it apart from others where its English name might not.
+ * [playing], how far through it is from 0 to 1, and whether it has [finished]. [streetId] is
+ * the street's ID, which tells it apart from others where its name might not.
  * It's at [playingAt] in [walkStories], the walk's stories in the order you first walked onto
  * their streets.
  */
@@ -33,7 +33,7 @@ data class NowPlaying(
     val playing: Boolean,
     val progress: Float,
     val finished: Boolean = false,
-    val streetName: String = street,
+    val streetId: Int? = null,
     val walkStories: List<WalkStory> = emptyList(),
     val playingAt: Int = 0,
 ) {
@@ -63,10 +63,10 @@ data class NowPlaying(
 private const val RESTART_AFTER_MILLIS = 3_000L
 
 /**
- * A story in the walk's list: the [story] and the name of the [street] it's for, with its Hebrew
- * name, [streetName].
+ * A story in the walk's list: the [story] and the name of the [street] it's for, with the
+ * street's ID, [streetId].
  */
-class WalkStory(val story: Story, val street: String, val streetName: String)
+class WalkStory(val story: Story, val street: String, val streetId: Int?)
 
 /**
  * Plays the story of each street you walk onto during a walk, through a [narrator].
@@ -90,14 +90,14 @@ class Playback(private val narrator: Narrator) {
         private set
 
     /**
-     * The Hebrew names of the streets whose stories have started since it was made, in order,
-     * once each time one starts.
+     * The stories that have started since it was made, with their streets, in order, once each
+     * time one starts.
      */
-    var started: List<String> by mutableStateOf(emptyList())
+    var started: List<WalkStory> by mutableStateOf(emptyList())
         private set
 
-    /** Called with the Hebrew name of each street as its story starts. */
-    var onStart: (streetName: String) -> Unit = {}
+    /** Called with each story, and its street, as it starts. */
+    var onStart: (WalkStory) -> Unit = {}
 
     /** The walk's stories, in the order you first walked onto their streets. */
     private var walkStories: List<WalkStory> = emptyList()
@@ -108,12 +108,12 @@ class Playback(private val narrator: Narrator) {
     private var position = 0L
 
     /**
-     * Tells the player you're on the street named [street], with the Hebrew name [streetName],
-     * whose story is [story], if any.
+     * Tells the player you're on the street named [street], with the ID [streetId], whose story
+     * is [story], if any.
      */
-    fun onStreet(story: Story?, street: String, streetName: String = street) {
+    fun onStreet(story: Story?, street: String, streetId: Int? = null) {
         if (story == null || walkStories.any { it.story.id == story.id }) return
-        walkStories = walkStories + WalkStory(story, street, streetName)
+        walkStories = walkStories + WalkStory(story, street, streetId)
         val current = nowPlaying
         if (current == null || current.finished) {
             start(walkStories.lastIndex)
@@ -123,13 +123,13 @@ class Playback(private val narrator: Narrator) {
     }
 
     /**
-     * Plays the story of the street named [street], with the Hebrew name [streetName], now, in
-     * place of whatever's playing, even if it has played before. It joins the walk's list, if it
-     * isn't there already.
+     * Plays the story of the street named [street], with the ID [streetId], now, in place of
+     * whatever's playing, even if it has played before. It joins the walk's list, if it isn't
+     * there already.
      */
-    fun play(story: Story, street: String, streetName: String = street) {
+    fun play(story: Story, street: String, streetId: Int? = null) {
         if (walkStories.none { it.story.id == story.id }) {
-            walkStories = walkStories + WalkStory(story, street, streetName)
+            walkStories = walkStories + WalkStory(story, street, streetId)
         }
         start(walkStories.indexOfFirst { it.story.id == story.id })
     }
@@ -200,15 +200,15 @@ class Playback(private val narrator: Narrator) {
         val listed = walkStories[at]
         playingAt = at
         played += listed.story.id
-        started = started + listed.streetName
-        onStart(listed.streetName)
+        started = started + listed
+        onStart(listed)
         position = 0
         nowPlaying = NowPlaying(
             listed.story,
             listed.street,
             playing = true,
             progress = 0f,
-            streetName = listed.streetName,
+            streetId = listed.streetId,
             walkStories = walkStories,
             playingAt = at,
         )

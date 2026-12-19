@@ -10,7 +10,17 @@ from derech_agav_pipeline.street_index.build import build_street_index
 from derech_agav_pipeline.street_index.rows import read_rows, write_rows
 from derech_agav_pipeline.street_shapes.build import Street, build_streets, read_city, read_streets
 
-from ..osm_fixture import BIALIK_IN_THE_CITY, CITY, DIZENGOFF_WAYS, JABOTINSKY_ACROSS_THE_CITY_LINE
+from ..osm_fixture import (
+    BIALIK_IN_THE_CITY,
+    BILU,
+    BILU_WAYS,
+    CITY,
+    DIZENGOFF_WAYS,
+    JABOTINSKY_ACROSS_THE_CITY_LINE,
+    write_small_extract,
+)
+
+BILU_ROW = {"name_osm": BILU, "id": 754, "story": 91, "name_en": "Bilu"}
 
 
 @pytest.fixture(scope="module")
@@ -63,6 +73,20 @@ def test_ways_whose_names_differ_only_in_hebrew_or_plain_quote_marks_make_one_st
     assert [(street.name, street.osm_way_ids) for street in streets] == [
         ('הטיילת ע"ש שלמה להט', [1, 2]),
         ("ז'בוטינסקי", [3]),
+    ]
+
+
+def test_ways_with_the_same_name_far_apart_make_separate_places_the_longest_first(
+    tmp_path: Path,
+) -> None:
+    path = tmp_path / "bilu.osm.pbf"
+    write_small_extract(path, BILU_WAYS, BILU)
+
+    streets = read_streets(path, read_city(path))
+
+    assert [(street.name, street.place, street.osm_way_ids) for street in streets] == [
+        (BILU, 0, [1, 2]),
+        (BILU, 1, [3]),
     ]
 
 
@@ -207,3 +231,41 @@ def test_street_shapes_only_read_the_street_index(fixture_extract: Path, tmp_pat
 
     assert "ההשכלה" in str(error.value)
     assert read_rows(street_index) == []
+
+
+def test_gives_each_place_with_the_same_name_its_own_row_in_order_of_id(tmp_path: Path) -> None:
+    extract = tmp_path / "bilu.osm.pbf"
+    write_small_extract(extract, BILU_WAYS, BILU)
+    street_index = tmp_path / "street-index.json"
+    # The longest place keeps the lower ID, from the register.
+    write_rows(street_index, [{**BILU_ROW, "id": 100200}, BILU_ROW])
+    out = tmp_path / "streets.geojson"
+
+    build_streets(extract, street_index, out)
+
+    features = json.loads(out.read_text())["features"]
+    assert [(f["properties"]["id"], f["properties"]["osm_way_ids"]) for f in features] == [
+        (754, [1, 2]),
+        (100200, [3]),
+    ]
+
+
+def test_adds_a_row_with_an_id_of_our_own_for_a_new_place_with_the_same_name(
+    tmp_path: Path,
+) -> None:
+    extract = tmp_path / "bilu.osm.pbf"
+    write_small_extract(extract, BILU_WAYS, BILU)
+    register = tmp_path / "street-register.json"
+    register.write_text(json.dumps({"rows": [{"code": 754, "official_code": 754, "name": BILU}]}))
+    guide = tmp_path / "street-guide.json"
+    guide.write_text(json.dumps({"entries": []}))
+    street_index = tmp_path / "street-index.json"
+    write_rows(street_index, [{**BILU_ROW, "id": 100005, "name_osm": "אחר"}, BILU_ROW])
+
+    new = build_street_index(extract, register, guide, street_index)
+
+    # It tells the same story, by the same name, so there's nothing to check.
+    added = {**BILU_ROW, "id": 100006}
+    assert added in read_rows(street_index)
+    assert [{k: row[k] for k in added} for row in new] == [added]
+    assert new[0]["id_matched_by"] == "another place with the same name"

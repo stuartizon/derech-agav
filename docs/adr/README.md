@@ -30,7 +30,7 @@ One file per decision, numbered in sequence. See [0001](0001-record-architecture
 | [0024](0024-narrate-with-gemini-tts-names-in-pointed-hebrew.md) | Narrate with Gemini TTS, with Hebrew names written in pointed Hebrew |
 | [0025](0025-say-plainly-what-location-is-for.md) | Say plainly what location is for, and that it never leaves the phone |
 | [0026](0026-android-media-session-for-lock-screen-controls.md) | Android's own media session for lock screen and earbud controls |
-| [0027](0027-street-ids-from-the-national-street-register.md) | Take street IDs from the national street register (stories in the street shapes superseded by 0033) |
+| [0027](0027-street-ids-from-the-national-street-register.md) | Take street IDs from the national street register (stories in the street shapes superseded by 0033, one row per name by 0044) |
 | [0028](0028-keep-map-files-on-r2-by-content-hash.md) | Keep map files and their OpenStreetMap extract on R2, by content hash (pins superseded by 0041) |
 | [0029](0029-build-the-map-from-a-pinned-openstreetmap-extract.md) | Build the map from a pinned OpenStreetMap extract |
 | [0030](0030-our-own-english-street-names.md) | Keep our own English name for each street |
@@ -47,3 +47,4 @@ One file per decision, numbered in sequence. See [0001](0001-record-architecture
 | [0041](0041-point-the-manifest-to-the-map.md) | Point the manifest to the map, and bundle the map it names |
 | [0042](0042-choose-images-by-hand-and-build-them-in-ci.md) | Choose the images by hand in a committed list, and build them in CI |
 | [0043](0043-give-each-story-a-permanent-number.md) | Give each story a permanent number |
+| [0044](0044-split-same-named-streets-far-apart-into-places.md) | Split same-named streets far apart into places, each with its own ID |

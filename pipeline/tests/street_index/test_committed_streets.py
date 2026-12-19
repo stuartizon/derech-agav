@@ -24,7 +24,8 @@ def test_no_row_is_a_draft() -> None:
 def test_has_one_row_per_street_with_only_what_is_used() -> None:
     streets = rows()
 
-    assert len({row["name_osm"] for row in streets}) == len(streets)
+    # A name has more than one row only for separate places with that name.
+    assert len({(row["name_osm"], row["id"]) for row in streets}) == len(streets)
     wrong = [
         row
         for row in streets
@@ -119,3 +120,11 @@ def test_pieces_of_one_street_have_one_english_name() -> None:
     assert split == {}, (
         "Give each of these streets one English name in pipeline/data/lookup/street-index.json"
     )
+
+
+def test_places_with_the_same_name_tell_the_same_story_by_the_same_name() -> None:
+    by_name: dict[str, set[tuple[int | None, str | None]]] = {}
+    for row in rows():
+        by_name.setdefault(row["name_osm"], set()).add((row["story"], row["name_en"]))
+
+    assert {name: told for name, told in by_name.items() if len(told) > 1} == {}

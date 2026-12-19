@@ -64,7 +64,7 @@ class ScreenshotsTest {
     val composeRule = createComposeRule()
 
     // MapLibre draws with OpenGL, which Robolectric can't run, so the map is a plain stand-in.
-    private val standInMap = @Composable { modifier: Modifier, _: Boolean, _: CentreOnMe, _: Set<String> ->
+    private val standInMap = @Composable { modifier: Modifier, _: Boolean, _: CentreOnMe, _: Set<Int> ->
         Box(modifier.background(SeaMist), contentAlignment = Alignment.Center) {
             Text("The map is drawn on a phone only", color = Ink)
         }
@@ -227,8 +227,8 @@ class ScreenshotsTest {
                         progress = 0.45f,
                         // First of two on the walk, so Next is there to press.
                         walkStories = listOf(
-                            WalkStory(dizengoff, "Dizengoff", "דיזנגוף"),
-                            WalkStory(lassalle, "Lassalle", "לסל"),
+                            WalkStory(dizengoff, "Dizengoff", 404),
+                            WalkStory(lassalle, "Lassalle", 1122),
                         ),
                     ),
                     controls = PlayerControls(),

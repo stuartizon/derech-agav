@@ -82,7 +82,7 @@ fun StoryPager(
             nowPlaying
         } else {
             val story = walkStories[page]
-            NowPlaying(story.story, story.street, playing = false, progress = 0f, streetName = story.streetName)
+            NowPlaying(story.story, story.street, playing = false, progress = 0f, streetId = story.streetId)
         }
         content(shown)
     }

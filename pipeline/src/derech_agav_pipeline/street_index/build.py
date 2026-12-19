@@ -3,8 +3,10 @@
 import json
 from pathlib import Path
 
-from ..street_shapes.build import read_city, read_streets
-from .rows import add_rows, read_rows, write_rows
+from shapely.ops import unary_union
+
+from ..street_shapes.build import Street, read_city, read_streets
+from .rows import add_place_rows, add_rows, place_rows, read_rows, write_rows
 
 
 def build_street_index(
@@ -18,20 +20,29 @@ def build_street_index(
     """
     streets = read_streets(osm_path, read_city(osm_path))
     old = read_rows(streets_path)
-    known = {row["name_osm"] for row in old}
-    if all(street.name in known for street in streets):
+    known = place_rows(old)
+    if all((street.name, street.place) in known for street in streets):
         return []
     register = json.loads(register_path.read_text())["rows"]
     entries = json.loads(guide_path.read_text())["entries"]
+    # A new name gets its row, and its longest place its ID, as one street, from all its places.
+    places_by_name: dict[str, list[Street]] = {}
+    for street in streets:
+        places_by_name.setdefault(street.name, []).append(street)
     rows, new = add_rows(
-        {s.name: s.geometry for s in streets},
-        {s.name: s.name_en for s in streets},
+        {
+            name: unary_union([p.geometry for p in places])
+            for name, places in places_by_name.items()
+        },
+        {name: places[0].name_en for name, places in places_by_name.items()},
         register,
         entries,
         old,
     )
+    headings = {entry["id"]: entry["name"] for entry in entries}
+    rows, new_places = add_place_rows([(s.name, s.place) for s in streets], rows, headings)
     write_rows(streets_path, rows)
-    return new
+    return new + new_places
 
 
 def gone_streets(osm_path: Path, previous_path: Path, streets_path: Path) -> list[dict]:

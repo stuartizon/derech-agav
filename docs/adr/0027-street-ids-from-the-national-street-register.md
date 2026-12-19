@@ -2,7 +2,7 @@
 
 Date: 2026-12-07
 
-Superseded in part by [0033](0033-keep-stories-in-their-own-file-found-by-street-id.md), for the street shapes carrying each street's story.
+Superseded in part by [0033](0033-keep-stories-in-their-own-file-found-by-street-id.md), for the street shapes carrying each street's story, and [0044](0044-split-same-named-streets-far-apart-into-places.md), for one row per street name.
 
 ## Context
 
