@@ -134,11 +134,11 @@ def test_writes_the_streets_as_geojson(fixture_extract: Path, tmp_path: Path) ->
     names = [feature["properties"]["name"] for feature in features]
     assert names == sorted(names)
     dizengoff = next(f for f in features if f["properties"]["name"] == "דיזנגוף")
+    # Only what the app reads.
     assert dizengoff["properties"] == {
         "id": 404,
         "name": "דיזנגוף",
         "name_en": "Dizengoff Street",
-        "osm_way_ids": DIZENGOFF_WAYS,
     }
     assert dizengoff["geometry"] == {
         "type": "MultiLineString",

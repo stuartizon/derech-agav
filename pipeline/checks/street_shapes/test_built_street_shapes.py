@@ -56,10 +56,10 @@ def test_leaves_out_the_neighbouring_towns(features: list[dict]) -> None:
         assert near == [], f"Streets in {town}: {near}"
 
 
-def test_every_street_has_its_ways_and_a_shape(features: list[dict]) -> None:
+def test_every_street_has_a_shape(features: list[dict]) -> None:
     for feature in features:
-        assert feature["properties"]["osm_way_ids"], feature["properties"]["name"]
-        assert feature["geometry"]["type"] == "MultiLineString"
+        assert feature["geometry"]["type"] == "MultiLineString", feature["properties"]["name"]
+        assert feature["geometry"]["coordinates"], feature["properties"]["name"]
 
 
 def test_leaves_out_ramps_and_car_park_entrances(features: list[dict]) -> None:
