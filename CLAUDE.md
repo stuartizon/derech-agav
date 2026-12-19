@@ -1,8 +1,10 @@
 # CLAUDE.md
 
-Guidance for Claude working in this repository. The README and CONTRIBUTING.md, imported below, cover the project, structure and how we work. Follow them as written. This file adds what they don't say.
+Guidance for Claude working in this repository. The README, the app's README and CONTRIBUTING.md, imported below, cover the project, structure, how to build the app and how we work. Read [pipeline/README.md](pipeline/README.md) before working on the pipeline. Follow them as written. This file adds what they don't say.
 
 @README.md
+
+@app/README.md
 
 @CONTRIBUTING.md
 
@@ -21,5 +23,5 @@ Guidance for Claude working in this repository. The README and CONTRIBUTING.md, 
 
 ## Other guidance
 
-- Keep this file in step with the README, CONTRIBUTING.md and the ADRs. Anything a human developer needs goes in those, not here; nobody should have to read this file to work on the repo.
+- Keep this file in step with the READMEs, CONTRIBUTING.md and the ADRs. Anything a human developer needs goes in those, not here; nobody should have to read this file to work on the repo.
 - When writing an ADR, record where the decision landed, not the conversation that led to it. Only list alternatives that were actually considered.
