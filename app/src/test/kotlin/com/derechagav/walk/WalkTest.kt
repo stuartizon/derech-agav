@@ -1,6 +1,8 @@
 package com.derechagav.walk
 
+import com.derechagav.stories.Credit
 import com.derechagav.stories.Narrator
+import com.derechagav.stories.Picture
 import com.derechagav.stories.Playback
 import com.derechagav.stories.Stories
 import com.derechagav.stories.Story
@@ -9,6 +11,7 @@ import com.derechagav.streets.LatLon
 import com.derechagav.streets.Street
 import com.derechagav.streets.TestWalks
 import com.derechagav.stories.recordedStories
+import com.derechagav.stories.recordedStory
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -18,12 +21,14 @@ import kotlinx.coroutines.runBlocking
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 import java.io.File
+import java.time.LocalDate
 
 // Reading the street shapes needs Robolectric's org.json.
 @RunWith(RobolectricTestRunner::class)
@@ -209,6 +214,111 @@ class WalkTest {
         assertEquals(0, walk.storiesHeard)
         assertEquals(0, walk.minutes())
     }
+
+    @Test
+    fun `ending a walk sums it up: minutes since the first story, streets walked, new streets and new stories`() {
+        runBlocking { walk.start() }
+        fixes.take(60).forEach(walk::onFix)
+        walk.playback.play(stories.forStreet(street(510))!!, "Ben Yehuda", 510)
+        now += 25 * 60_000L
+
+        walk.end()
+
+        val summary = walk.summary!!
+        assertEquals(25, summary.minutes)
+        assertEquals(2, summary.streets)
+        assertEquals(2, summary.newStreets)
+        assertEquals(listOf("Max Nordau", "Eliezer Ben-Yehuda"), summary.newStories.map { it.name })
+    }
+
+    @Test
+    fun `a street walked on an earlier walk counts as walked, but not as new`() {
+        runBlocking { walk.start() }
+        fixes.take(60).forEach(walk::onFix)
+        walk.end()
+        walk.dismissSummary()
+
+        runBlocking { walk.start() }
+        fixes.take(60).forEach(walk::onFix)
+        walk.end()
+
+        val summary = walk.summary!!
+        assertEquals(1, summary.streets)
+        assertEquals(0, summary.newStreets)
+        assertEquals(emptyList<Story>(), summary.newStories)
+    }
+
+    @Test
+    fun `a new street whose story has another street walked before colors in, but adds no new story`() {
+        runBlocking { WalkedStreets(walkedFile, CoroutineScope(Dispatchers.IO + storeJob)).add(430, LocalDate.of(2026, 12, 1)) }
+        closeApp()
+        val walk = newWalk()
+        runBlocking { walk.loadWalked() }
+
+        runBlocking { walk.start() }
+        fixes.take(60).forEach(walk::onFix)
+        walk.end()
+
+        val summary = walk.summary!!
+        assertEquals(1, summary.newStreets)
+        assertEquals(emptyList<Story>(), summary.newStories)
+    }
+
+    @Test
+    fun `ending a walk before its first story sums up nothing`() {
+        runBlocking { walk.start() }
+
+        walk.end()
+
+        assertNull(walk.summary)
+    }
+
+    @Test
+    fun `the summary goes once dismissed`() {
+        runBlocking { walk.start() }
+        fixes.take(60).forEach(walk::onFix)
+        walk.end()
+
+        walk.dismissSummary()
+
+        assertNull(walk.summary)
+    }
+
+    @Test
+    fun `starting a walk takes away the last one's summary`() {
+        runBlocking { walk.start() }
+        fixes.take(60).forEach(walk::onFix)
+        walk.end()
+
+        runBlocking { walk.start() }
+
+        assertNull(walk.summary)
+    }
+
+    @Test
+    fun `resetting progress during a walk ends it without a summary`() {
+        runBlocking { walk.start() }
+        fixes.take(60).forEach(walk::onFix)
+
+        runBlocking { walk.resetProgress() }
+
+        assertNull(walk.summary)
+    }
+
+    @Test
+    fun `the summary's faces put the stories with pictures first`() {
+        val credit = Credit(author = null, licence = "Public domain", licenceUrl = null, source = "https://commons.wikimedia.org/")
+        val noPicture = recordedStory(id = 1, name = "Moses ibn Ezra", text = "A poet.")
+        val dizengoff = recordedStory(id = 2, name = "Meir Dizengoff", text = "The first mayor.").copy(picture = Picture("file:///2.webp", credit))
+        val bialik = recordedStory(id = 3, name = "Hayim Nahman Bialik", text = "A poet.").copy(picture = Picture("file:///3.webp", credit))
+
+        val summary = WalkSummary(minutes = 30, streets = 3, newStreets = 3, newStories = listOf(noPicture, dizengoff, bialik))
+
+        assertEquals(listOf(dizengoff, bialik, noPicture), summary.faces)
+    }
+
+    /** The street of the first walk with this [id]. */
+    private fun street(id: Int) = TestWalks.streetsAroundFirstWalk().first { it.id == id }
 
     /** Feeds the walk the first walk's fixes from [from] up to [to], a second apart. */
     private fun walkFixes(from: Int, to: Int) = (from..to).forEach { i ->
