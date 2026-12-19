@@ -375,7 +375,7 @@ class PlaybackTest {
         playback.onStreet(benYehuda, "Ben Yehuda")
         narrator.finish()
 
-        assertEquals(listOf("Dizengoff", "Ben Yehuda"), playback.started)
+        assertEquals(listOf("Dizengoff", "Ben Yehuda"), playback.started.map { it.street })
     }
 
     @Test

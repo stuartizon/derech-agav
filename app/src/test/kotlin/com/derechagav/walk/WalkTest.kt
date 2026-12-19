@@ -5,6 +5,8 @@ import com.derechagav.stories.Playback
 import com.derechagav.stories.Stories
 import com.derechagav.stories.Story
 import com.derechagav.streets.Fix
+import com.derechagav.streets.LatLon
+import com.derechagav.streets.Street
 import com.derechagav.streets.TestWalks
 import com.derechagav.stories.recordedStories
 import kotlinx.coroutines.CoroutineScope
@@ -339,7 +341,7 @@ class WalkTest {
 
         fixes.take(60).forEach(walk::onFix)
 
-        assertEquals(setOf("שדרות נורדאו"), walk.visitedStreets)
+        assertEquals(setOf(425), walk.visitedStreets)
     }
 
     @Test
@@ -349,7 +351,7 @@ class WalkTest {
 
         walk.choose(walk.choices.first { it.street.nameEn == "Ben Yehuda" })
 
-        assertEquals(setOf("בן יהודה"), walk.visitedStreets)
+        assertEquals(setOf(510), walk.visitedStreets)
     }
 
     @Test
@@ -359,7 +361,7 @@ class WalkTest {
 
         walk.end()
 
-        assertEquals(setOf("שדרות נורדאו"), walk.visitedStreets)
+        assertEquals(setOf(425), walk.visitedStreets)
     }
 
     @Test
@@ -371,7 +373,7 @@ class WalkTest {
         val reopened = newWalk()
         runBlocking { reopened.loadWalked() }
 
-        assertEquals(setOf("שדרות נורדאו"), reopened.visitedStreets)
+        assertEquals(setOf(425), reopened.visitedStreets)
     }
 
     @Test
@@ -384,7 +386,7 @@ class WalkTest {
         val reopened = newWalk()
         runBlocking { reopened.loadWalked() }
 
-        assertEquals(setOf("בן יהודה"), reopened.visitedStreets)
+        assertEquals(setOf(510), reopened.visitedStreets)
     }
 
     @Test
@@ -395,7 +397,7 @@ class WalkTest {
 
         runBlocking { walk.resetProgress() }
 
-        assertEquals(emptySet<String>(), walk.visitedStreets)
+        assertEquals(emptySet<Int>(), walk.visitedStreets)
     }
 
     @Test
@@ -411,8 +413,8 @@ class WalkTest {
         val reopenedAgain = newWalk()
         runBlocking { reopenedAgain.loadWalked() }
 
-        assertEquals(emptySet<String>(), reopened.visitedStreets)
-        assertEquals(emptySet<String>(), reopenedAgain.visitedStreets)
+        assertEquals(emptySet<Int>(), reopened.visitedStreets)
+        assertEquals(emptySet<Int>(), reopenedAgain.visitedStreets)
     }
 
     @Test
@@ -423,7 +425,7 @@ class WalkTest {
         runBlocking { walk.resetProgress() }
 
         assertFalse(walk.inProgress)
-        assertEquals(emptySet<String>(), walk.visitedStreets)
+        assertEquals(emptySet<Int>(), walk.visitedStreets)
     }
 
     @Test
@@ -437,6 +439,34 @@ class WalkTest {
         walkFixes(1000, 1000)
         walk.choose(walk.choices.first { it.street.nameEn == "Ben Yehuda" })
 
-        assertEquals(setOf("בן יהודה"), walk.visitedStreets)
+        assertEquals(setOf(510), walk.visitedStreets)
+    }
+
+    @Test
+    fun `walking one of two places with the same name colors in only that one, and it stays so`() {
+        val bialik = Street("ביאליק", "Bialik", listOf(listOf(LatLon(32.0720, 34.7705), LatLon(32.0730, 34.7710))), id = 1137)
+        val otherBialik = bialik.copy(lines = listOf(listOf(LatLon(32.0890, 34.8015), LatLon(32.0895, 34.8020))), id = 100500)
+        val bialikStories = recordedStories(
+            """{"stories": [{"id": 1, "name": "Chaim Nachman Bialik", "text": "A poet.", "streets": [1137, 100500]}]}""",
+        )
+        fun bialikWalk() = Walk(
+            playback = Playback(narrator),
+            loadStreets = { listOf(bialik, otherBialik) },
+            loadStories = { bialikStories },
+            walked = WalkedStreets(walkedFile, CoroutineScope(Dispatchers.IO + storeJob)),
+            scope = CoroutineScope(Dispatchers.IO + saves),
+            clock = { now },
+        )
+        val walk = bialikWalk()
+        runBlocking { walk.start() }
+
+        walk.choose(StreetChoice(bialik, bialikStories.forStreet(bialik)!!))
+        walk.end()
+        closeApp()
+        val reopened = bialikWalk()
+        runBlocking { reopened.loadWalked() }
+
+        assertEquals(setOf(1137), walk.visitedStreets)
+        assertEquals(setOf(1137), reopened.visitedStreets)
     }
 }
