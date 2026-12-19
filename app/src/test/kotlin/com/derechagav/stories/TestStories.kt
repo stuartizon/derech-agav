@@ -60,3 +60,18 @@ fun dizengoffPicture(): Picture {
         ),
     )
 }
+
+/**
+ * A public-domain picture from Wikimedia Commons, [name].webp in the test pictures, small and
+ * cropped as the pipeline crops pictures, as if downloaded.
+ */
+fun testPicture(name: String): Picture {
+    val file = Files.createTempFile(name, ".webp").toFile().apply { deleteOnExit() }
+    Picture::class.java.getResourceAsStream("/pictures/$name.webp")!!.use { input ->
+        file.outputStream().use { input.copyTo(it) }
+    }
+    return Picture(
+        uri = Uri.fromFile(file).toString(),
+        credit = Credit(author = null, licence = "Public domain", licenceUrl = null, source = "https://commons.wikimedia.org/"),
+    )
+}
