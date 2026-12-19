@@ -3,12 +3,18 @@ from pathlib import Path
 import osmium
 import pytest
 from osmium.osm import WAY
-from osmium.osm.mutable import Node, Way
+from osmium.osm.mutable import Node, Relation, Way
 
 from derech_agav_pipeline.map.street_names import name_streets
 from derech_agav_pipeline.street_index.rows import write_rows
+from derech_agav_pipeline.street_shapes.build import TEL_AVIV_YAFO_WIKIDATA
 
-from ..osm_fixture import BIALIK_IN_THE_CITY, DIZENGOFF_WAYS, JABOTINSKY_ACROSS_THE_CITY_LINE
+from ..osm_fixture import (
+    BIALIK_IN_THE_CITY,
+    CITY,
+    DIZENGOFF_WAYS,
+    JABOTINSKY_ACROSS_THE_CITY_LINE,
+)
 
 
 def english_names(path: Path) -> dict[str, set[str | None]]:
@@ -84,8 +90,21 @@ def test_a_street_named_with_hebrew_quote_marks_takes_the_name_of_its_row(tmp_pa
     writer = osmium.SimpleWriter(str(extract))
     writer.add_node(Node(id=1, location=(34.770, 32.07), version=1))
     writer.add_node(Node(id=2, location=(34.771, 32.07), version=1))
+    # The city's boundary, around it.
+    west, south, east, north = CITY
+    for node_id, corner in enumerate(
+        [(west, south), (east, south), (east, north), (west, north)], 3
+    ):
+        writer.add_node(Node(id=node_id, location=corner, version=1))
     tags = {"highway": "footway", "name": "הטיילת ע״ש שלמה להט"}
     writer.add_way(Way(id=1, nodes=[1, 2], tags=tags, version=1))
+    writer.add_way(Way(id=2, nodes=[3, 4, 5, 6, 3], version=1))
+    boundary = {
+        "type": "boundary",
+        "boundary": "administrative",
+        "wikidata": TEL_AVIV_YAFO_WIKIDATA,
+    }
+    writer.add_relation(Relation(id=1, members=[("w", 2, "outer")], tags=boundary, version=1))
     writer.close()
     index = tmp_path / "street-index.json"
     write_rows(
