@@ -4,7 +4,7 @@ from pathlib import Path
 import osmium
 import pytest
 from osmium.osm.mutable import Node, Way
-from shapely.geometry import box
+from shapely.geometry import box, shape
 
 from derech_agav_pipeline.street_index.build import build_street_index
 from derech_agav_pipeline.street_index.rows import read_rows, write_rows
@@ -158,11 +158,11 @@ def test_writes_the_streets_as_geojson(fixture_extract: Path, tmp_path: Path) ->
     names = [feature["properties"]["name"] for feature in features]
     assert names == sorted(names)
     dizengoff = next(f for f in features if f["properties"]["name"] == "דיזנגוף")
+    # Only what the app reads.
     assert dizengoff["properties"] == {
         "id": 404,
         "name": "דיזנגוף",
         "name_en": "Dizengoff Street",
-        "osm_way_ids": DIZENGOFF_WAYS,
     }
     assert dizengoff["geometry"] == {
         "type": "MultiLineString",
@@ -244,10 +244,10 @@ def test_gives_each_place_with_the_same_name_its_own_row_in_order_of_id(tmp_path
     build_streets(extract, street_index, out)
 
     features = json.loads(out.read_text())["features"]
-    assert [(f["properties"]["id"], f["properties"]["osm_way_ids"]) for f in features] == [
-        (754, [1, 2]),
-        (100200, [3]),
-    ]
+    assert [f["properties"]["id"] for f in features] == [754, 100200]
+    # Ways 1 and 2 make the longer place, way 3 the shorter one.
+    lengths = [shape(f["geometry"]).length for f in features]
+    assert lengths[0] > lengths[1]
 
 
 def test_adds_a_row_with_an_id_of_our_own_for_a_new_place_with_the_same_name(
