@@ -26,13 +26,13 @@ INLAND = (34.840, 32.120)
 # area but smaller than it, as the real one is.
 CITY = (34.760, 32.050, 34.800, 32.110)
 
-# The fixture's street index: our English name for each street, which the map labels it with.
-# Only the columns the map reads.
+# The fixture's street index: each street's ID, which the app colors walked streets in by, and
+# our English name for it, which the map labels it with. Only the columns the map reads.
 STREET_INDEX = [
-    {"name_osm": "דיזנגוף", "name_en": "Dizengoff"},
-    {"name_osm": "ביאליק", "name_en": "Bialik"},
-    {"name_osm": "ז'בוטינסקי", "name_en": "Ze'ev Jabotinsky"},
-    {"name_osm": "נמיר", "name_en": None},
+    {"name_osm": "דיזנגוף", "id": 404, "name_en": "Dizengoff"},
+    {"name_osm": "ביאליק", "id": 1137, "name_en": "Bialik"},
+    {"name_osm": "ז'בוטינסקי", "id": 456, "name_en": "Ze'ev Jabotinsky"},
+    {"name_osm": "נמיר", "id": 1063, "name_en": None},
 ]
 
 # Way IDs used by the street tests.

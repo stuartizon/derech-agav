@@ -8,6 +8,8 @@ from osmium.osm.mutable import Node, Way
 from derech_agav_pipeline.map.street_names import name_streets
 from derech_agav_pipeline.street_index.rows import write_rows
 
+from ..osm_fixture import BIALIK_IN_THE_CITY, DIZENGOFF_WAYS, JABOTINSKY_ACROSS_THE_CITY_LINE
+
 
 def english_names(path: Path) -> dict[str, set[str | None]]:
     """The `name:en` tags of an extract's named ways, by Hebrew name."""
@@ -18,15 +20,24 @@ def english_names(path: Path) -> dict[str, set[str | None]]:
     return names
 
 
+def street_ids(path: Path) -> dict[int, str | None]:
+    """The `street_id` tags of an extract's named ways, by way ID."""
+    return {
+        way.id: way.tags.get("street_id")
+        for way in osmium.FileProcessor(str(path), WAY)
+        if "name" in way.tags
+    }
+
+
 @pytest.fixture
 def named(fixture_extract: Path, tmp_path: Path) -> Path:
     index = tmp_path / "street-index.json"
     write_rows(
         index,
         [
-            {"name_osm": "דיזנגוף", "name_en": "Dizengoff"},
-            {"name_osm": "ביאליק", "name_en": "Bialik"},
-            {"name_osm": "נמיר", "name_en": None},
+            {"name_osm": "דיזנגוף", "id": 404, "name_en": "Dizengoff"},
+            {"name_osm": "ביאליק", "id": 1137, "name_en": "Bialik"},
+            {"name_osm": "נמיר", "id": 1063, "name_en": None},
         ],
     )
     out = tmp_path / "named.osm.pbf"
@@ -51,6 +62,23 @@ def test_a_street_not_in_the_index_keeps_openstreetmaps_name(named: Path) -> Non
     assert english_names(named)["ז'בוטינסקי"] == {"Jabotinsky Street"}
 
 
+def test_the_ways_of_a_street_in_the_city_get_its_id(named: Path) -> None:
+    ids = street_ids(named)
+
+    assert [ids[way] for way in DIZENGOFF_WAYS] == ["404", "404"]
+    assert ids[BIALIK_IN_THE_CITY] == "1137"
+
+
+def test_a_street_of_the_same_name_outside_the_city_gets_no_id(named: Path) -> None:
+    bialik_in_the_next_town = BIALIK_IN_THE_CITY + 1
+
+    assert street_ids(named)[bialik_in_the_next_town] is None
+
+
+def test_a_street_not_in_the_index_gets_no_id(named: Path) -> None:
+    assert street_ids(named)[JABOTINSKY_ACROSS_THE_CITY_LINE] is None
+
+
 def test_a_street_named_with_hebrew_quote_marks_takes_the_name_of_its_row(tmp_path: Path) -> None:
     extract = tmp_path / "quote-marks.osm.pbf"
     writer = osmium.SimpleWriter(str(extract))
@@ -60,7 +88,10 @@ def test_a_street_named_with_hebrew_quote_marks_takes_the_name_of_its_row(tmp_pa
     writer.add_way(Way(id=1, nodes=[1, 2], tags=tags, version=1))
     writer.close()
     index = tmp_path / "street-index.json"
-    write_rows(index, [{"name_osm": 'הטיילת ע"ש שלמה להט', "name_en": "Shlomo Lahat Promenade"}])
+    write_rows(
+        index,
+        [{"name_osm": 'הטיילת ע"ש שלמה להט', "id": 100001, "name_en": "Shlomo Lahat Promenade"}],
+    )
     out = tmp_path / "named.osm.pbf"
 
     name_streets(extract, index, out)
@@ -72,7 +103,11 @@ def test_a_street_named_with_hebrew_quote_marks_takes_the_name_of_its_row(tmp_pa
 def test_leaves_everything_else_as_it_was(fixture_extract: Path, named: Path) -> None:
     def everything_but_english_names(path: Path) -> list[tuple[str, int, dict[str, str]]]:
         return [
-            (obj.type_str(), obj.id, {t.k: t.v for t in obj.tags if t.k != "name:en"})
+            (
+                obj.type_str(),
+                obj.id,
+                {t.k: t.v for t in obj.tags if t.k not in ("name:en", "street_id")},
+            )
             for obj in osmium.FileProcessor(str(path))
         ]
 
