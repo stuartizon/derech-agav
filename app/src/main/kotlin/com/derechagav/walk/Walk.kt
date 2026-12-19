@@ -9,6 +9,7 @@ import androidx.compose.ui.platform.LocalContext
 import com.derechagav.DerechAgavApplication
 import com.derechagav.stories.Playback
 import com.derechagav.stories.Stories
+import com.derechagav.stories.WalkStory
 import com.derechagav.streets.Fix
 import com.derechagav.streets.Street
 import com.derechagav.streets.StreetDetector
@@ -57,7 +58,7 @@ class Walk(
      * How many streets' stories have started on this walk, or on the last one once it's ended.
      * Playing a street's story again doesn't count it twice.
      */
-    val storiesHeard: Int get() = playback.started.drop(startedBefore).distinct().size
+    val storiesHeard: Int get() = playback.started.drop(startedBefore).map { it.story.id }.distinct().size
 
     /**
      * How many whole minutes it's been since this walk's first story started, as the walk only
@@ -88,16 +89,17 @@ class Walk(
     private var detector: StreetDetector? = null
     private var street: Street? = null
 
-    /** The Hebrew names of the streets walked before the app opened, once [loadWalked] has read them. */
-    private var walkedBefore: Set<String> by mutableStateOf(emptySet())
+    /** The IDs of the streets walked before the app opened, once [loadWalked] has read them. */
+    private var walkedBefore: Set<Int> by mutableStateOf(emptySet())
 
     /**
-     * The streets you've walked, by Hebrew name: those whose stories have started on walks since
+     * The streets you've walked, by ID: those whose stories have started on walks since
      * the app opened, and those walked before it, once [loadWalked] has read them. Playing a
      * street's story counts as walking it, so these are colored in on the map, the one you're on
      * included.
      */
-    val visitedStreets: Set<String> get() = walkedBefore + playback.started.drop(startedBeforeReset)
+    val visitedStreets: Set<Int>
+        get() = walkedBefore + playback.started.drop(startedBeforeReset).mapNotNull { it.streetId }
 
     /** How many stories had started when progress was last reset, as those streets no longer count. */
     private var startedBeforeReset by mutableIntStateOf(0)
@@ -113,19 +115,14 @@ class Walk(
         walked.clear()
     }
 
-    /**
-     * Reads the streets walked before the app opened, by ID, and finds their names in the street
-     * shapes, as the map colors streets in by name.
-     */
+    /** Reads the streets walked before the app opened, by ID. */
     suspend fun loadWalked() {
-        val ids = walked.all().keys
-        if (ids.isEmpty()) return
-        walkedBefore = streets().filter { it.id in ids }.map { it.name }.toSet()
+        walkedBefore = walked.all().keys
     }
 
-    /** Saves the street named [streetName], whose story has just started, as walked today. */
-    private fun saveWalked(streetName: String) {
-        val id = streets?.firstOrNull { it.name == streetName }?.id ?: return
+    /** Saves the street of [story], which has just started, as walked today. */
+    private fun saveWalked(story: WalkStory) {
+        val id = story.streetId ?: return
         val today = Instant.ofEpochMilli(clock()).atZone(ZoneId.systemDefault()).toLocalDate()
         scope.launch { walked.add(id, today) }
     }
@@ -154,9 +151,9 @@ class Walk(
         choices = choicesFrom(detector)
         if (fix.accuracy == null || fix.accuracy <= StreetDetector.MAX_ACCURACY) finding = false
         offStreet = !finding && detector.current == null && detector.nearby.isEmpty()
-        if (found == null || found.name == street?.name) return
+        if (found == null || found == street) return
         street = found
-        playback.onStreet(stories?.forStreet(found), found.nameEn ?: found.name, found.name)
+        playback.onStreet(stories?.forStreet(found), found.nameEn ?: found.name, found.id)
         noteFirstStory()
     }
 
@@ -171,7 +168,7 @@ class Walk(
     fun choose(choice: StreetChoice) {
         choices = emptyList()
         street = choice.street
-        playback.play(choice.story, choice.street.nameEn ?: choice.street.name, choice.street.name)
+        playback.play(choice.story, choice.street.nameEn ?: choice.street.name, choice.street.id)
         noteFirstStory()
     }
 

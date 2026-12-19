@@ -227,8 +227,8 @@ class ScreenshotsTest {
                         progress = 0.45f,
                         // First of two on the walk, so Next is there to press.
                         walkStories = listOf(
-                            WalkStory(dizengoff, "Dizengoff", "דיזנגוף"),
-                            WalkStory(lassalle, "Lassalle", "לסל"),
+                            WalkStory(dizengoff, "Dizengoff", 404),
+                            WalkStory(lassalle, "Lassalle", 1122),
                         ),
                     ),
                     controls = PlayerControls(),
