@@ -40,6 +40,9 @@ jobs:
           name: derech-agav-debug-apk
           path: app/build/outputs/apk/debug/*.apk
           if-no-files-found: error
+          # A re-run builds the APK again. Replace the earlier attempt's, or the publish job
+          # can pick that one up instead.
+          overwrite: true
 
       - name: Upload test and lint reports
         if: failure()
