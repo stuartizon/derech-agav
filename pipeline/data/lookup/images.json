@@ -38,7 +38,13 @@
     },
     "17": {
       "name": "Solomon ibn Gabirol",
-      "file": "Ibn_Gabirol,_Caesarea.jpg"
+      "file": "Ibn_Gabirol,_Caesarea.jpg",
+      "part": [
+        0,
+        0,
+        1,
+        0.47
+      ]
     },
     "19": {
       "name": "Avicenna",
