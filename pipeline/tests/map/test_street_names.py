@@ -115,8 +115,8 @@ def test_a_street_named_with_hebrew_quote_marks_takes_the_name_of_its_row(tmp_pa
 
     name_streets(extract, index, out)
 
-    # Its Hebrew name too, so the app can color it in by the name in the street shapes.
-    assert english_names(out) == {'הטיילת ע"ש שלמה להט': {"Shlomo Lahat Promenade"}}
+    # Its Hebrew name stays as OpenStreetMap writes it.
+    assert english_names(out) == {"הטיילת ע״ש שלמה להט": {"Shlomo Lahat Promenade"}}
 
 
 def test_leaves_everything_else_as_it_was(fixture_extract: Path, named: Path) -> None:

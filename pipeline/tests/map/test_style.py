@@ -123,7 +123,7 @@ def test_fades_everything_outside_the_city_then_draws_its_limit_on_top(
     assert order[-4:] == ["street-labels", "outside-city", "city-limit-halo", "city-limit"]
 
 
-def test_colors_in_streets_the_app_names_over_the_streets_under_their_names(
+def test_colors_in_streets_the_app_names_by_id_over_the_streets_under_them(
     style: dict[str, Any],
 ) -> None:
     order = [item["id"] for item in style["layers"]]
@@ -134,8 +134,8 @@ def test_colors_in_streets_the_app_names_over_the_streets_under_their_names(
     # One color for every visited street, the one you're on included.
     assert "current-street" not in order
     assert order.index("streets") + 1 == order.index("visited-streets")
-    # The app fills in the names; until then they match no street.
-    assert colored["filter"] == [*streets["filter"], ["in", ["get", "name"], ["literal", []]]]
+    # The app fills in the IDs of the streets you've walked; until then they match no street.
+    assert colored["filter"] == [*streets["filter"], ["in", ["get", "street_id"], ["literal", []]]]
     assert colored["paint"]["line-width"] == streets["paint"]["line-width"]
 
 
