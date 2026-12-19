@@ -1,6 +1,4 @@
-# Derech Agav · דרך אגב
-
-*By the way: the stories behind Tel Aviv's street names.*
+# Derech Agav
 
 An Android app that works out which street you're walking down and tells you about the person it's named after, as audio and text, with a picture of who or what it's about. Walk a street to unlock its full story, colour it in on the map and add its namesake to your collection.
 
@@ -18,7 +16,3 @@ The stories start from the Tel Aviv-Yafo Municipality's street guide, translated
 | [`docs/adr/`](docs/adr/README.md) | Architecture decision records: why things are built the way they are |
 
 See [CONTRIBUTING.md](CONTRIBUTING.md) for how we work, and the CI workflows.
-
-## Not in v1
-
-Search · themed walks · "on this day" · Hebrew text and narration · iOS · AR.
