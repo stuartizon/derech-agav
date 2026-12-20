@@ -929,8 +929,10 @@ class AppScreensTest {
         composeRule.onAllNodesWithText("Turn on notifications").assertCountEquals(0)
     }
 
-    /** The phone finds you at [latitude], [longitude], as its GPS would. */
+    /** The phone finds you at [latitude], [longitude], as its GPS would, a few seconds after the last time. */
     private fun findYouAt(latitude: Double, longitude: Double) {
+        // The app asks for a fix every few seconds, and Android sends none sooner.
+        SystemClock.setCurrentTimeMillis(SystemClock.uptimeMillis() + 5_000L)
         val location = Location(LocationManager.GPS_PROVIDER).apply {
             this.latitude = latitude
             this.longitude = longitude

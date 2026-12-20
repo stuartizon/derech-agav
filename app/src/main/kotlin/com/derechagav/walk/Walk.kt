@@ -10,6 +10,7 @@ import com.derechagav.DerechAgavApplication
 import com.derechagav.stories.Playback
 import com.derechagav.stories.Stories
 import com.derechagav.stories.WalkStory
+import com.derechagav.streets.CityLimit
 import com.derechagav.streets.Fix
 import com.derechagav.streets.Street
 import com.derechagav.streets.StreetDetector
@@ -31,7 +32,8 @@ import java.time.ZoneId
  * The app's screens share the same one, to show what's playing and to start and end walks. It
  * loads the street shapes with [loadStreets] the first time a walk needs them, and the stories
  * with [loadStories] as each walk starts, so stories updated since the last walk play on this
- * one. It tells the time with [clock], in milliseconds.
+ * one. It tells the time with [clock], in milliseconds. The city limit, which the map uses to
+ * tell when you're outside Tel Aviv, comes with the street shapes, from [loadCityLimit].
  *
  * Each street whose story starts is saved in [walked], in [scope], so it stays colored in once
  * the app closes, unless you [resetProgress].
@@ -46,6 +48,7 @@ class Walk(
     private val walked: WalkedStreets,
     private val scope: CoroutineScope,
     private val clock: () -> Long = System::currentTimeMillis,
+    private val loadCityLimit: suspend () -> CityLimit? = { null },
 ) {
     init {
         playback.onStart = ::saveWalked
@@ -142,6 +145,18 @@ class Walk(
     }
 
     private suspend fun streets(): List<Street> = streets ?: loadStreets().also { streets = it }
+
+    private var city: CityLimit? = null
+    private var cityLoaded = false
+
+    /** The city limit, read the first time it's needed, or null if the street shapes have none. */
+    suspend fun cityLimit(): CityLimit? {
+        if (!cityLoaded) {
+            city = loadCityLimit()
+            cityLoaded = true
+        }
+        return city
+    }
 
     /**
      * Starts a walk, which is in progress at once. It listens for streets once the street shapes

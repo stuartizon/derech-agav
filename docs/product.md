@@ -13,7 +13,7 @@ Tourists and locals walking in Tel Aviv. English first, Hebrew later.
 ## Screens
 
 1. **Onboarding:** a welcome shown until Get started, which downloads the stories; there's no account.
-2. **Map:** the home screen, with Start a walk, My location, My Tel Aviv, your walked streets in pink and one banner at a time for location or notifications.
+2. **Map:** the home screen, with Start a walk, My location, My Tel Aviv, your walked streets in pink and one banner at a time for location, notifications or being outside Tel Aviv.
 3. **Walk:** each street's story plays as you walk onto it, in the full player, the mini player over the map or on the lock screen.
 4. **Walk summary:** after End walk, a sheet with the time, the streets walked and the new stories heard.
 5. **My Tel Aviv:** your counts and every story you've heard, with search.

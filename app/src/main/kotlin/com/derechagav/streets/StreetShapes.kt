@@ -25,6 +25,20 @@ object StreetShapes {
         }
     }
 
+    /**
+     * The city limit, a Polygon or MultiPolygon next to the features, or null in street shapes
+     * from before it was added.
+     */
+    fun cityLimitFromGeoJson(json: String): CityLimit? {
+        val city = JSONObject(json).optJSONObject("city") ?: return null
+        val coordinates = city.getJSONArray("coordinates")
+        val polygons = when (city.getString("type")) {
+            "Polygon" -> listOf(coordinates)
+            else -> (0 until coordinates.length()).map { coordinates.getJSONArray(it) }
+        }
+        return CityLimit(polygons.map { rings -> (0 until rings.length()).map { rings.getJSONArray(it).toLatLons() } })
+    }
+
     private fun JSONObject.stringOrNull(key: String) = if (isNull(key)) null else getString(key)
 
     // GeoJSON positions are [longitude, latitude].
