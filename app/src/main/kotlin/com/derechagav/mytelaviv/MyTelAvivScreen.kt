@@ -15,6 +15,10 @@ import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
@@ -26,7 +30,8 @@ import com.derechagav.ui.theme.Sand
 
 /**
  * My Tel Aviv, opened from the map: what you've [collected], the stories heard and the streets
- * colored in, over every story you've heard, newest first, or, before any, how they get here.
+ * colored in, over every story you've heard, newest first, with a field to search them by name,
+ * or, before any, how they get here.
  * Until the stories have been read, [collected] is null and only the top bar shows, so it never
  * says you've heard nothing when you have. The back arrow and Android's Back go to [onBack],
  * and the ⓘ opens [onAbout].
@@ -46,6 +51,7 @@ fun MyTelAvivScreen(collected: Collected?, onBack: () -> Unit, onAbout: () -> Un
                 AboutButton(onClick = onAbout)
             }
             if (collected == null) return@Column
+            var query by rememberSaveable { mutableStateOf("") }
             LazyVerticalGrid(
                 columns = GridCells.Fixed(3),
                 horizontalArrangement = Arrangement.spacedBy(12.dp),
@@ -57,8 +63,16 @@ fun MyTelAvivScreen(collected: Collected?, onBack: () -> Unit, onAbout: () -> Un
                 }
                 if (collected.stories.isEmpty()) {
                     item(span = { GridItemSpan(maxLineSpan) }) { NoStoriesYet() }
+                    return@LazyVerticalGrid
+                }
+                item(span = { GridItemSpan(maxLineSpan) }) {
+                    StorySearchField(query, onQueryChange = { query = it })
+                }
+                val found = storiesMatching(collected.stories, query)
+                if (found.isEmpty()) {
+                    item(span = { GridItemSpan(maxLineSpan) }) { NoStoriesMatch(query) }
                 } else {
-                    items(collected.stories, key = { it.id }) { story -> StoryHeard(story) }
+                    items(found, key = { it.id }) { story -> StoryHeard(story) }
                 }
             }
         }
