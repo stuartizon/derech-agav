@@ -7,6 +7,7 @@ import {
   pictureUrl,
   recordingUrl,
   shown,
+  sorted,
   storiesUrl,
 } from "../public/stories.js";
 
@@ -80,4 +81,19 @@ test("next and previous move through the stories shown, and stop at the ends", (
 test("next from a story no longer shown starts at the first", () => {
   assert.equal(neighbour([nordau], 409, 1), nordau);
   assert.equal(neighbour([], 409, 1), undefined);
+});
+
+test("stories sort newest change first, those with no date last, by number", () => {
+  const av = { ...nordau, id: 1, name: "Av" };
+  const edited = { 409: "2026-12-01T00:00:00Z", 1027: "2026-12-20T00:00:00Z" };
+  assert.deepEqual(sorted([av, dizengoff, nordau], "edited", edited), [nordau, dizengoff, av]);
+});
+
+test("stories sort from A to Z by name", () => {
+  const av = { ...nordau, id: 1, name: "Av" };
+  assert.deepEqual(sorted([nordau, dizengoff, av], "name", {}), [av, nordau, dizengoff]);
+});
+
+test("stories sort by number", () => {
+  assert.deepEqual(sorted([nordau, dizengoff], "number", {}), [dizengoff, nordau]);
 });
