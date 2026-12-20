@@ -64,9 +64,6 @@ def commons_file(name: str, licence: str, author: str = "Avraham Soskin") -> dic
         "url": f"https://upload.wikimedia.org/{name}",
         "page": f"https://commons.wikimedia.org/wiki/File:{name}",
         "licence": licence,
-        "licence_url": "https://creativecommons.org/licenses/by-sa/3.0"
-        if "CC" in licence
-        else None,
         "author": author,
     }
 

@@ -14,7 +14,7 @@ def review_page(stories: list[dict], built: dict[str, dict]) -> str:
         src = f"../app/images/{_e(image['key'])}.webp"
         about = (
             f"{_e(credit['author'])}, {_e(credit['licence'])}. "
-            f'<a href="{_e(credit["source"])}">On Commons</a>'
+            f'<a href="{_e(image["page"])}">On Commons</a>'
         )
         cards.append(
             f'<article><img src="{src}" alt="" loading="lazy"><h2>{_e(story["name"])}</h2>'

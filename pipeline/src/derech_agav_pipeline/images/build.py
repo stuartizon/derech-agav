@@ -73,11 +73,7 @@ def build_images(
             new.append(name)
         built[key] = {
             "key": name,
-            "credit": {
-                "author": file["author"],
-                "licence": file["licence"],
-                "licence_url": file["licence_url"],
-                "source": file["page"],
-            },
+            "credit": {"author": file["author"], "licence": file["licence"]},
+            "page": file["page"],
         }
     return built, new
