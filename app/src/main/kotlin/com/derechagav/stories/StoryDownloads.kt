@@ -66,6 +66,12 @@ interface StoryDownloads {
 
     /** How many stories are on the phone. */
     suspend fun storyCount(): Int
+
+    /**
+     * The stories on the phone, read in the background. Unlike [loadStories], it doesn't switch
+     * to newer ones, so it can be read during a walk.
+     */
+    suspend fun stories(): Stories
 }
 
 /** The app's story download, which lasts as long as the app does. */
@@ -163,6 +169,10 @@ class WorkStoryDownloads(
         }.stateIn(scope, SharingStarted.Eagerly, null)
 
     override suspend fun storyCount(): Int = withContext(Dispatchers.IO) { download.storyCount() }
+
+    override suspend fun stories(): Stories = withContext(Dispatchers.IO) {
+        Stories.read(storiesFile(context), recordingsDir(context))
+    }
 
     companion object {
         const val WORK_NAME = "story-download"

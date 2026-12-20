@@ -19,9 +19,11 @@ import com.derechagav.notifications.rememberNotificationsPermission
 import com.derechagav.map.CentreOnMe
 import com.derechagav.map.MapScreen
 import com.derechagav.map.TelAvivMap
+import com.derechagav.mytelaviv.Collected
 import com.derechagav.mytelaviv.MyTelAvivScreen
 import com.derechagav.onboarding.OnboardingScreen
 import com.derechagav.stories.PlayerControls
+import com.derechagav.stories.Stories
 import com.derechagav.stories.StoryDownloadStatus
 import com.derechagav.stories.StoryDownloads
 import com.derechagav.stories.rememberStoryDownloads
@@ -96,6 +98,12 @@ fun AppScreens(
             val startWalk = rememberStartWalk()
             val scope = rememberCoroutineScope()
             val covered = showMyTelAviv || showAbout
+            val storiesStatus by storyDownloads.status.collectAsState()
+            // Read as the map opens, so My Tel Aviv has them as soon as it's opened, and again once
+            // the first download is done and as each walk starts or ends, when newer ones may be in.
+            val stories by produceState<Stories?>(null, storiesStatus, theWalk.inProgress) {
+                value = storyDownloads.stories()
+            }
             MapScreen(
                 // Out of reach while a screen covers it, for TalkBack too, but still there, so
                 // the map keeps its place and a walk carries on.
@@ -133,6 +141,7 @@ fun AppScreens(
             }
             if (showMyTelAviv) {
                 MyTelAvivScreen(
+                    collected = stories?.let { Collected.of(theWalk.visitedStreets, it) },
                     onBack = { showMyTelAviv = false },
                     onAbout = { showAbout = true },
                     modifier = if (showAbout) Modifier.clearAndSetSemantics {} else Modifier,

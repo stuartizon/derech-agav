@@ -81,9 +81,11 @@ Numbered as on the design canvas. Every screen is portrait only, since you hold 
    - **5b, walked:** "In your collection · walked [date]", with **Listen** and **Read story** buttons.
    - For now, touching a street on the map does nothing: stories play only on a walk, so the mini player and Start a walk are never on the map together. Replaying the people you've already met may come later, from My Tel Aviv, and will be designed then.
 6. **Person screen:** only for people you've unlocked, with an "In your collection" tick. The text credits the municipal street guide ([0018](adr/0018-content-sources-and-credits.md)), and the picture its author and licence ([0037](adr/0037-real-pictures-from-wikidata-and-commons.md)).
-7. **My Tel Aviv:** for now only its top bar: a back arrow, the title and an ⓘ button that opens About. A walk carries on while it's open. Its content needs a proper design first. The first sketch had totals ("people met", "streets colored in") and two tabs:
-   - **Places:** a pink progress bar for each neighborhood.
-   - **People:** an album of portrait cards. People you haven't met yet show as "?" cards labelled with their street.
+7. **My Tel Aviv:** a back arrow, the title and an ⓘ button that opens About, over what you've collected. A walk carries on while it's open.
+   - Two counts side by side, each with how many there are to collect under it: the **stories heard** ("37", "of 1,851"), on pale light sea with the number in sea blue, and the **streets colored in** ("52", "of 1,930", the streets with a story), in the walked-street pink.
+   - Under them, every story you've heard, newest first, in three columns of circles with the name under each: the story's picture, or its initials on light sea, as in the player. They're stories, not people, since many streets are named after months, words or places. A story told on several streets shows once. There are no cards for stories you haven't heard yet, so they stay a surprise, and tapping one does nothing for now; replaying stories will be designed later.
+   - Before your first walk: the counts at 0, a dashed circle with the walking figure, **Your stories collect here**, and "Go on a walk, and each street's story you hear joins your collection."
+   - Still to come: searching the stories you've heard, and a **Places** tab beside the stories with each neighborhood's streets colored in, once the streets have neighborhoods.
 8. **About:** reached only from the ⓘ on My Tel Aviv, so the map stays clear. One scrolling screen of white cards on sand:
    - A blue card with "Derech Agav" and "דרך אגב", and the version and build. No tagline.
    - **Made by Stuart:** why he made it, "free, with no ads", a pink **Support the app** button, and tonal **Send feedback** (an email to feedback@derechagav.com) and **Rate the app** buttons. Support doesn't go anywhere yet, and Rate the app stays disabled until the app is on Google Play.

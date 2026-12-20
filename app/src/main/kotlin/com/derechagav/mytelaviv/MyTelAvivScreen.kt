@@ -1,12 +1,18 @@
 package com.derechagav.mytelaviv
 
 import androidx.activity.compose.BackHandler
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.statusBarsPadding
+import androidx.compose.foundation.lazy.grid.GridCells
+import androidx.compose.foundation.lazy.grid.GridItemSpan
+import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
+import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -19,12 +25,14 @@ import com.derechagav.ui.ScreenTitle
 import com.derechagav.ui.theme.Sand
 
 /**
- * My Tel Aviv, opened from the map. For now it's only its top bar: the back arrow, the title and
- * the ⓘ that opens [onAbout]. What you've walked and who you've met will go below it once
- * they're designed. The back arrow and Android's Back go to [onBack].
+ * My Tel Aviv, opened from the map: what you've [collected], the stories heard and the streets
+ * colored in, over every story you've heard, newest first, or, before any, how they get here.
+ * Until the stories have been read, [collected] is null and only the top bar shows, so it never
+ * says you've heard nothing when you have. The back arrow and Android's Back go to [onBack],
+ * and the ⓘ opens [onAbout].
  */
 @Composable
-fun MyTelAvivScreen(onBack: () -> Unit, onAbout: () -> Unit, modifier: Modifier = Modifier) {
+fun MyTelAvivScreen(collected: Collected?, onBack: () -> Unit, onAbout: () -> Unit, modifier: Modifier = Modifier) {
     BackHandler(onBack = onBack)
     // A Surface takes the touches, so the map underneath can't be moved through it.
     Surface(color = Sand, modifier = modifier.fillMaxSize()) {
@@ -36,6 +44,22 @@ fun MyTelAvivScreen(onBack: () -> Unit, onAbout: () -> Unit, modifier: Modifier 
                 BackButton(onClick = onBack)
                 ScreenTitle(stringResource(R.string.my_tel_aviv), Modifier.weight(1f).padding(start = 4.dp))
                 AboutButton(onClick = onAbout)
+            }
+            if (collected == null) return@Column
+            LazyVerticalGrid(
+                columns = GridCells.Fixed(3),
+                horizontalArrangement = Arrangement.spacedBy(12.dp),
+                verticalArrangement = Arrangement.spacedBy(16.dp),
+                contentPadding = PaddingValues(start = 20.dp, end = 20.dp, top = 8.dp, bottom = 32.dp),
+            ) {
+                item(span = { GridItemSpan(maxLineSpan) }) {
+                    CollectedCounts(collected, Modifier.padding(bottom = 8.dp))
+                }
+                if (collected.stories.isEmpty()) {
+                    item(span = { GridItemSpan(maxLineSpan) }) { NoStoriesYet() }
+                } else {
+                    items(collected.stories, key = { it.id }) { story -> StoryHeard(story) }
+                }
             }
         }
     }
