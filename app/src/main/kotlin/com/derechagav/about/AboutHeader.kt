@@ -20,13 +20,14 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.derechagav.R
 import com.derechagav.ui.BackButton
-import com.derechagav.ui.ScreenTitle
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
 import com.derechagav.ui.theme.Ink
 
 /**
  * The top of About: onboarding's beach picture across the whole width, from under the status bar,
- * with the back arrow going to [onBack], the title, and the app's name in English and Hebrew and its
- * [version] on the sky. The picture's sand fades into the page below it.
+ * with the back arrow going to [onBack] and, as the screen's title, the app's name in English and
+ * Hebrew and its [version], on the sky. The picture's sand fades into the page below it.
  */
 @Composable
 fun AboutHeader(version: String, onBack: () -> Unit, modifier: Modifier = Modifier) {
@@ -38,17 +39,17 @@ fun AboutHeader(version: String, onBack: () -> Unit, modifier: Modifier = Modifi
             contentScale = ContentScale.FillWidth,
             modifier = Modifier.fillMaxWidth().testTag("about picture"),
         )
-        Column(Modifier.statusBarsPadding()) {
-            Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(4.dp)) {
-                BackButton(onClick = onBack)
-                ScreenTitle(stringResource(R.string.about), Modifier.padding(start = 4.dp))
-            }
-            Column(Modifier.padding(start = 24.dp, end = 24.dp, top = 14.dp)) {
+        // The app's name stands in for an About title, beside the back arrow, with the Hebrew
+        // name and version under it.
+        Row(verticalAlignment = Alignment.Top, modifier = Modifier.statusBarsPadding().padding(4.dp)) {
+            BackButton(onClick = onBack)
+            Column(Modifier.padding(start = 4.dp, top = 6.dp)) {
                 Text(
                     text = stringResource(R.string.app_name),
                     style = MaterialTheme.typography.headlineSmall,
                     fontWeight = FontWeight.ExtraBold,
                     color = Ink,
+                    modifier = Modifier.semantics { heading() },
                 )
                 Text(
                     text = stringResource(R.string.app_name_hebrew),
