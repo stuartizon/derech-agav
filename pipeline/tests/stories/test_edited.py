@@ -45,7 +45,9 @@ def test_a_story_that_has_not_changed_keeps_its_date() -> None:
 
 def test_a_new_text_recording_or_picture_changes_the_date_to_now() -> None:
     before = stories(story(1), story(2), story(3))
-    after = stories(story(1, text="Poet and writer."), story(2, recording="r2"), story(3, picture="p1"))
+    after = stories(
+        story(1, text="Poet and writer."), story(2, recording="r2"), story(3, picture="p1")
+    )
     old = {"1": "2026-12-01T00:00:00Z", "2": "2026-12-01T00:00:00Z", "3": "2026-12-01T00:00:00Z"}
 
     assert edited_dates(after, RECORDINGS, before, old, NOW) == {"1": NOW, "2": NOW, "3": NOW}

@@ -223,3 +223,19 @@ jobs:
             cat pipeline/out/manifest.json
             echo '```'
           } | tee -a "$GITHUB_STEP_SUMMARY"
+
+      # The review site lists the stories by when they last changed, which the stories file doesn't
+      # say, so it gets a file of its own, from the stories file and dates published until now.
+      - name: Publish when each story last changed, for the review site
+        if: steps.changed.outputs.changed
+        run: |
+          before=$(jq -r '.stories.sha256 // empty' pipeline/out/current-manifest.json 2>/dev/null || true)
+          if [ -n "$before" ]; then
+            aws s3 cp --endpoint-url "$R2_ENDPOINT" --no-progress "s3://derech-agav/app/stories/$before.json" \
+                pipeline/out/current-stories.json
+          fi
+          aws s3 cp --endpoint-url "$R2_ENDPOINT" --no-progress s3://derech-agav/review/edited.json \
+              pipeline/out/current-edited.json || echo "There are no dates on R2 yet."
+          pipeline/go build-edited-dates
+          aws s3 cp --endpoint-url "$R2_ENDPOINT" --no-progress --content-type application/json \
+              --cache-control "no-cache" pipeline/out/edited.json s3://derech-agav/review/edited.json

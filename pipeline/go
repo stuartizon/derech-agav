@@ -75,6 +75,9 @@ usage() {
     echo "                       files on R2. The map is the one just built if its hashes are"
     echo "                       given, else the one in out/current-manifest.json, with the map style"
     echo "                       (CI runs it on main)"
+    echo "  build-edited-dates   Write out/edited.json, when each story in out/stories.json was last changed, for"
+    echo "                       the review site, from out/current-stories.json and out/current-edited.json, the"
+    echo "                       stories file and dates published until now, if they're there (CI runs it on main)"
 }
 
 # Runs a command in the pipeline's Python container, in pipeline/.
@@ -195,6 +198,10 @@ case "$command" in
         ;;
     build-manifest)
         pipeline uv run --locked build-manifest out/stories.json "$1" src/derech_agav_pipeline/map/style.json out/current-manifest.json out/manifest.json "${@:2}"
+        ;;
+    build-edited-dates)
+        pipeline uv run --locked build-edited-dates out/stories.json data/processed/recordings.json \
+            out/current-stories.json out/current-edited.json out/edited.json
         ;;
     record-stories)
         pipeline uv run --locked record-stories data/processed/street-guide.en.json data/lookup/word-pointing.json data/processed/recordings.json out/recordings "$@"
