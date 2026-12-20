@@ -18,7 +18,7 @@ import com.derechagav.ui.theme.InkMuted
 const val NAMED_STORIES = 4
 
 /**
- * The new stories met on a walk, under "NEW STORIES": up to [NAMED_STORIES] faces, each with its
+ * The new stories met on a walk, under "NEW STORIES HEARD": up to [NAMED_STORIES] faces, each with its
  * name, or, for more, a row of faces with the first two names and how many others.
  */
 @Composable
