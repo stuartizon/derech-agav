@@ -110,7 +110,6 @@ def _file(info: dict) -> dict:
         "url": info.get("thumburl") or info["url"],
         "page": info["descriptionurl"],
         "licence": meta.get("LicenseShortName"),
-        "licence_url": meta.get("LicenseUrl"),
         "author": _text(meta.get("Artist")) or _text(meta.get("Credit")) or "Unknown",
     }
 

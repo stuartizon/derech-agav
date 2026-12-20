@@ -17,7 +17,6 @@ def commons_file(name: str, licence: str = "Public domain", author: str = "Avrah
         "url": f"https://upload.wikimedia.org/{name}",
         "page": f"https://commons.wikimedia.org/wiki/File:{name}",
         "licence": licence,
-        "licence_url": None,
         "author": author,
     }
 

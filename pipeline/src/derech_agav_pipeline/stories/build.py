@@ -35,7 +35,7 @@ def build_stories(guide: dict, recordings: dict, images: dict, rows: list[dict])
                 "sha256": recorded[key]["sha256"],
                 "seconds": recorded[key]["seconds"],
             },
-            **({"picture": pictured[key]} if key in pictured else {}),
+            **({"picture": _picture(pictured[key])} if key in pictured else {}),
             "streets": sorted(streets[entry["id"]]),
         }
         for entry in guide["entries"]
@@ -75,3 +75,8 @@ def _opened_text(entry: dict) -> str:
         return text
     rest = text.removeprefix(entry.get("replaces", "")).lstrip()
     return f"{opening} {rest}" if rest else opening
+
+
+def _picture(image: dict) -> dict:
+    """The image's key and credit, which is all the app needs."""
+    return {"key": image["key"], "credit": image["credit"]}

@@ -76,7 +76,10 @@ def test_gives_each_story_its_text_recording_picture_and_street_ids() -> None:
         # Only hashes: the app finds the files from the manifest's base address.
         "recording": {"sha256": "b1", "seconds": 40.5},
         # Only what the app shows, not the Commons page.
-        "picture": {"key": "p1", "credit": {"author": "Avraham Soskin", "licence": "Public domain"}},
+        "picture": {
+            "key": "p1",
+            "credit": {"author": "Avraham Soskin", "licence": "Public domain"},
+        },
         "streets": [300],
     }
 
