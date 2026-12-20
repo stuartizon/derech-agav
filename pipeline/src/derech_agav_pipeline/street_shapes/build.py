@@ -62,6 +62,9 @@ _NOT_STREET_NAMES = ("קומה ", "כניסה ", "יציאה ", "דרך שירו
 # Ways with one name this far apart, in degrees (about 800 m), are separate places.
 _SAME_PLACE = 0.008
 
+# How far, in degrees (about 10 m), the city limit may stray when simplified.
+_CITY_TOLERANCE = 0.0001
+
 # Coordinates are written to 6 decimal places, about 10 cm, which is plenty for GPS.
 _PRECISION = 6
 
@@ -134,7 +137,8 @@ def build_streets(osm_path: Path, streets_path: Path, out_path: Path) -> list[St
     Each street gets its permanent ID and its English name from its row in the street index.
     A street with no row fails the build. Returns the streets.
     """
-    streets = read_streets(osm_path, read_city(osm_path))
+    city = read_city(osm_path)
+    streets = read_streets(osm_path, city)
     by_street = place_rows(read_rows(streets_path))
     missing = [street.name for street in streets if (street.name, street.place) not in by_street]
     if missing:
@@ -144,9 +148,18 @@ def build_streets(osm_path: Path, streets_path: Path, out_path: Path) -> list[St
         )
     out_path.parent.mkdir(parents=True, exist_ok=True)
     features = [_feature(street, by_street[street.name, street.place]) for street in streets]
-    collection = {"type": "FeatureCollection", "features": features}
+    # The city limit rides along as a member of its own, which apps that only read the features
+    # pass over, so the app can tell when you're outside the city.
+    collection = {"type": "FeatureCollection", "features": features, "city": _city_limit(city)}
     out_path.write_text(json.dumps(collection, ensure_ascii=False, separators=(",", ":")))
     return streets
+
+
+def _city_limit(city: BaseGeometry) -> dict[str, object]:
+    """The city's boundary as a GeoJSON geometry, simplified to within about 10 m, which is all
+    telling whether you're in the city needs, and keeps it small."""
+    simple = city.simplify(_CITY_TOLERANCE)
+    return mapping(shapely.transform(simple, lambda xy: xy.round(_PRECISION)))
 
 
 def _places(
