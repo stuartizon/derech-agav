@@ -25,6 +25,9 @@ interface Narrator {
 
     /** Stops playing. */
     fun stop()
+
+    /** Whether another app, such as a music app, is playing sound now. */
+    val anotherAppPlaying: Boolean get() = false
 }
 
 /**
