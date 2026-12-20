@@ -83,6 +83,9 @@ class Walk(
     /** The streets walked before this walk, so the summary can tell which are new. */
     private var walkedBeforeWalk: Set<Int> = emptySet()
 
+    /** The streets this walk has found you on, by ID, whether or not their stories have started. */
+    private var streetsOnWalk: Set<Int> = emptySet()
+
     /** Whether the walk is still finding where you are: it has had no fix accurate enough to use. */
     var finding by mutableStateOf(false)
         private set
@@ -149,6 +152,7 @@ class Walk(
         firstStoryAt = null
         summary = null
         walkedBeforeWalk = visitedStreets
+        streetsOnWalk = emptySet()
         startedBefore = playback.started.size
         inProgress = true
         finding = true
@@ -166,6 +170,7 @@ class Walk(
         offStreet = !finding && detector.current == null && detector.nearby.isEmpty()
         if (found == null || found == street) return
         street = found
+        streetsOnWalk = streetsOnWalk + listOfNotNull(found.id)
         playback.onStreet(stories?.forStreet(found), found.nameEn ?: found.name, found.id)
         noteFirstStory()
     }
@@ -181,6 +186,7 @@ class Walk(
     fun choose(choice: StreetChoice) {
         choices = emptyList()
         street = choice.street
+        streetsOnWalk = streetsOnWalk + listOfNotNull(choice.street.id)
         playback.play(choice.story, choice.street.nameEn ?: choice.street.name, choice.street.id)
         noteFirstStory()
     }
@@ -218,17 +224,17 @@ class Walk(
     }
 
     /**
-     * Sums up this walk: its streets, those walked for the first time, and the stories met for
-     * the first time. A story is new only if none of its streets was walked before, so walking a
+     * Sums up this walk: every street it found you on, even those whose stories it skipped, those
+     * colored in for the first time, and the stories met for the first time. A story is new only if none of its streets was walked before, so walking a
      * second street named after someone already met colors it in without meeting them again.
      */
     private fun summarize(): WalkSummary {
         val heard = playback.started.drop(startedBefore)
-        val streets = heard.mapNotNull { it.streetId }.distinct()
-        val newStreets = streets.filter { it !in walkedBeforeWalk }.toSet()
+        val heardStreets = heard.mapNotNull { it.streetId }.toSet()
+        val newStreets = heardStreets.filter { it !in walkedBeforeWalk }.toSet()
         val newStories = heard.filter { it.streetId in newStreets }.map { it.story }.distinctBy { it.id }
             .filter { story -> stories?.streetsOf(story).orEmpty().none { it in walkedBeforeWalk } }
-        return WalkSummary(minutes(), streets.size, newStreets.size, newStories)
+        return WalkSummary(minutes(), (streetsOnWalk + heardStreets).size, newStreets.size, newStories)
     }
 }
 
