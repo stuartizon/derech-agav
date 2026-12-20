@@ -10,11 +10,18 @@ import kotlin.math.roundToLong
 interface Narrator {
     /**
      * Stops anything it's playing and plays the [story]'s recording from [fromMillis]. It calls
-     * [onPosition] with how far in it is, in milliseconds, as it goes, and [onDone] when it
-     * reaches the end or can't play, but neither once it's been stopped or asked to play
+     * [onPosition] with how far in it is, in milliseconds, as it goes, [onPaused] when it pauses
+     * because another app, such as a music app, has started playing, and [onDone] when it
+     * reaches the end or can't play, but none of them once it's been stopped or asked to play
      * something else.
      */
-    fun speak(story: Story, fromMillis: Long, onPosition: (Long) -> Unit, onDone: () -> Unit)
+    fun speak(
+        story: Story,
+        fromMillis: Long,
+        onPosition: (Long) -> Unit,
+        onPaused: () -> Unit,
+        onDone: () -> Unit,
+    )
 
     /** Stops playing. */
     fun stop()
@@ -223,6 +230,7 @@ class Playback(private val narrator: Narrator) {
                 position = millis
                 nowPlaying = nowPlaying?.copy(progress = millis.toFloat() / story.recording.millis)
             },
+            onPaused = {},
             onDone = ::onDone,
         )
     }

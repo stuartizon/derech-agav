@@ -488,17 +488,51 @@ class PlaybackTest {
         assertEquals(dizengoff.text to 400L, narrator.spoken.last())
     }
 
+    @Test
+    fun `another app starting to play pauses the story where it was`() {
+        playback.onStreet(lassalle, "Lassalle")
+        narrator.reach(900)
+
+        narrator.pauseForAnotherApp()
+
+        val nowPlaying = playback.nowPlaying!!
+        assertFalse(nowPlaying.playing)
+        assertFalse(nowPlaying.finished)
+        playback.playPause()
+        assertEquals(lassalle.text to 900L, narrator.spoken.last())
+    }
+
+    @Test
+    fun `a new street after another app paused the story waits for you to press play`() {
+        playback.onStreet(lassalle, "Lassalle")
+        narrator.pauseForAnotherApp()
+
+        playback.onStreet(dizengoff, "Dizengoff")
+
+        assertEquals(1, narrator.spoken.size)
+        assertFalse(playback.nowPlaying!!.playing)
+        assertEquals(lassalle, playback.nowPlaying!!.story)
+    }
+
     /** Records which story it was asked to play from where, and lets a test move it along. */
     private class FakeNarrator : Narrator {
         val spoken = mutableListOf<Pair<String, Long>>()
         var stopped = false
         private var onPosition: (Long) -> Unit = {}
+        private var onPaused: () -> Unit = {}
         private var onDone: () -> Unit = {}
 
-        override fun speak(story: Story, fromMillis: Long, onPosition: (Long) -> Unit, onDone: () -> Unit) {
+        override fun speak(
+            story: Story,
+            fromMillis: Long,
+            onPosition: (Long) -> Unit,
+            onPaused: () -> Unit,
+            onDone: () -> Unit,
+        ) {
             spoken += story.text to fromMillis
             stopped = false
             this.onPosition = onPosition
+            this.onPaused = onPaused
             this.onDone = onDone
         }
 
@@ -509,5 +543,8 @@ class PlaybackTest {
         fun reach(millis: Long) = onPosition(millis)
 
         fun finish() = onDone()
+
+        /** Pauses as it would when another app starts playing. */
+        fun pauseForAnotherApp() = onPaused()
     }
 }

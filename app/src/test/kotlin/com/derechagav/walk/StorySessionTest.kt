@@ -33,7 +33,13 @@ class StorySessionTest {
     private var onPosition: (Long) -> Unit = {}
 
     private val narrator = object : Narrator {
-        override fun speak(story: Story, fromMillis: Long, onPosition: (Long) -> Unit, onDone: () -> Unit) {
+        override fun speak(
+            story: Story,
+            fromMillis: Long,
+            onPosition: (Long) -> Unit,
+            onPaused: () -> Unit,
+            onDone: () -> Unit,
+        ) {
             stopped = false
             this@StorySessionTest.onPosition = onPosition
         }

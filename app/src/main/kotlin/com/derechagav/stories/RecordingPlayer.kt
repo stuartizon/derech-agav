@@ -56,7 +56,13 @@ class RecordingPlayer(context: Context) : Narrator {
         }
     }
 
-    override fun speak(story: Story, fromMillis: Long, onPosition: (Long) -> Unit, onDone: () -> Unit) {
+    override fun speak(
+        story: Story,
+        fromMillis: Long,
+        onPosition: (Long) -> Unit,
+        onPaused: () -> Unit,
+        onDone: () -> Unit,
+    ) {
         generation++
         this.onPosition = onPosition
         this.onDone = onDone
