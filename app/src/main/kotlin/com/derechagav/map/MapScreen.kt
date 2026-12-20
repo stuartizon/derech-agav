@@ -5,6 +5,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
@@ -207,11 +208,14 @@ fun MapScreen(
                     .floatAbove(gap = 8.dp),
             )
             if (storyDownload != StoryDownloadStatus.Done) {
-                // The same 16 dp margins as Start a walk, which takes its place once it's done.
+                // In the mini player's place, at least its size, so the bottom of the map always
+                // holds one block of the same size, whatever it's showing.
                 StoryDownloadCard(
                     status = storyDownload,
                     onUseMobileData = onUseMobileData,
-                    modifier = Modifier.padding(start = 16.dp, end = 16.dp, bottom = 16.dp),
+                    modifier = Modifier
+                        .padding(start = 10.dp, end = 10.dp, bottom = MINI_PLAYER_BOTTOM)
+                        .heightIn(min = MINI_PLAYER_HEIGHT),
                 )
             } else if (!walking && canFindYou) {
                 // As wide as the mini player, which takes its place, and centered on where it sits.
