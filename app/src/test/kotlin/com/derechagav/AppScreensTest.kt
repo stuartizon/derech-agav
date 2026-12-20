@@ -1521,6 +1521,10 @@ private class StandInDownloads(status: StoryDownloadStatus) : StoryDownloads {
 
     override suspend fun storyCount() = storyCount
 
+    var stories = Stories(emptyMap())
+
+    override suspend fun stories() = stories
+
     override fun setUseMobileData(use: Boolean) {
         usesMobileData.value = use
     }

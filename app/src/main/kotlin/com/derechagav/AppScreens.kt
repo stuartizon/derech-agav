@@ -19,9 +19,11 @@ import com.derechagav.notifications.rememberNotificationsPermission
 import com.derechagav.map.CentreOnMe
 import com.derechagav.map.MapScreen
 import com.derechagav.map.TelAvivMap
+import com.derechagav.mytelaviv.Collected
 import com.derechagav.mytelaviv.MyTelAvivScreen
 import com.derechagav.onboarding.OnboardingScreen
 import com.derechagav.stories.PlayerControls
+import com.derechagav.stories.Stories
 import com.derechagav.stories.StoryDownloadStatus
 import com.derechagav.stories.StoryDownloads
 import com.derechagav.stories.rememberStoryDownloads
@@ -132,7 +134,11 @@ fun AppScreens(
                 )
             }
             if (showMyTelAviv) {
+                val download by storyDownloads.status.collectAsState()
+                // Read each time My Tel Aviv opens, and again once the first download is done.
+                val stories by produceState(Stories(emptyMap()), download) { value = storyDownloads.stories() }
                 MyTelAvivScreen(
+                    collected = Collected.of(theWalk.visitedStreets, stories),
                     onBack = { showMyTelAviv = false },
                     onAbout = { showAbout = true },
                     modifier = if (showAbout) Modifier.clearAndSetSemantics {} else Modifier,

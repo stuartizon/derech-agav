@@ -41,7 +41,16 @@ data class Credit(val author: String?, val licence: String, val licenceUrl: Stri
 class Stories(private val byStreetId: Map<Int, Story>) {
 
     /** The story for this [street], or null if it has none. */
-    fun forStreet(street: Street): Story? = street.id?.let(byStreetId::get)
+    fun forStreet(street: Street): Story? = street.id?.let(::forStreetId)
+
+    /** The story for the street with this permanent [id], or null if it has none. */
+    fun forStreetId(id: Int): Story? = byStreetId[id]
+
+    /** How many stories there are. */
+    val storyCount: Int get() = byStreetId.values.distinctBy { it.id }.size
+
+    /** How many streets have a story. */
+    val streetCount: Int get() = byStreetId.size
 
     /** The IDs of the streets that tell this [story]. */
     fun streetsOf(story: Story): Set<Int> = byStreetId.filterValues { it.id == story.id }.keys
