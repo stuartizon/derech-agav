@@ -8,7 +8,7 @@ Tourists and locals walking in Tel Aviv. English first, Hebrew later.
 
 ## Name
 
-**Derech Agav** (דרך אגב, "by the way"), a pun in both languages, since דרך means "road" or "way". Spelled "Derech", not "Derekh". The store tagline is "The stories behind the street names".
+**Derech Agav** (דרך אגב, "by the way"), a pun in both languages, since דרך means "road" or "way". The store tagline is "The stories behind the street names".
 
 ## Screens
 
