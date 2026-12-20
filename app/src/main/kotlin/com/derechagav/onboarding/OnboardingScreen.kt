@@ -81,7 +81,7 @@ fun OnboardingScreen(onGetStarted: () -> Unit, modifier: Modifier = Modifier) {
                 ) {
                     // Decorative: the name says what the screen is. Its bottom edge fades into Sand.
                     Image(
-                        painter = painterResource(R.drawable.onboarding_hero),
+                        painter = painterResource(R.drawable.beach),
                         contentDescription = null,
                         contentScale = ContentScale.FillWidth,
                         alignment = Alignment.BottomCenter,

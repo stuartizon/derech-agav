@@ -11,6 +11,7 @@ import androidx.compose.ui.test.hasScrollToNodeAction
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
 import androidx.compose.ui.test.onNodeWithContentDescription
+import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
@@ -48,6 +49,17 @@ class AboutScreenTest {
     @Test
     fun `shows the app's version and build`() {
         composeRule.onNodeWithText("Version 0.1.0 (build 1)").assertIsDisplayed()
+    }
+
+    @Test
+    fun `opens with the beach picture from onboarding`() {
+        composeRule.onNodeWithTag("about picture").assertIsDisplayed()
+    }
+
+    @Test
+    fun `Made by Stuart goes straight to the app being free, with no bio before it`() {
+        composeRule.onNodeWithText("Living in Tel Aviv", substring = true).assertDoesNotExist()
+        composeRule.onNodeWithText("Derech Agav is free, with no ads.", substring = true).performScrollTo().assertIsDisplayed()
     }
 
     @Test

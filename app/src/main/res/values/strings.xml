@@ -101,7 +101,6 @@
     <!-- The app's version and build number: "Version 0.1.0 (build 1)". -->
     <string name="about_version">Version %1$s (build %2$d)</string>
     <string name="about_made_by">Made by Stuart</string>
-    <string name="about_made_by_body">Living in Tel Aviv, I kept wondering who the names on the street signs belonged to. Each of these people has a story. I made Derech Agav so you can hear about them as you walk.</string>
     <string name="about_free">Derech Agav is free, with no ads. If you enjoy it, you can help keep it going.</string>
     <string name="about_support">Support the app</string>
     <string name="about_feedback">Send feedback</string>

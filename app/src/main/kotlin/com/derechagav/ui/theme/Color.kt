@@ -16,7 +16,7 @@ val SeaDark = Color(0xFF14457C)
 val SeaLight = Color(0xFF7FB8E6)
 val SeaMist = Color(0xFFCDE3F5)
 
-/** The top of the onboarding illustration's sky, which carries on above it on tall screens. */
+/** The top of the beach picture's sky, which carries on above it on tall onboarding screens. */
 val SkyTop = Color(0xFF71B2DE)
 
 val Bougainvillea = Color(0xFFE0408A)
