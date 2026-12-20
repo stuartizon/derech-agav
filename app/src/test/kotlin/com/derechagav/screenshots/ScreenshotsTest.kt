@@ -121,6 +121,16 @@ class ScreenshotsTest {
     }
 
     @Test
+    fun `map outside Tel Aviv`() {
+        composeRule.setContent {
+            DerechAgavTheme {
+                MapScreen(map = standInMap, location = LocationPermission(granted = true) {}, outside = true)
+            }
+        }
+        capture("map-outside-tel-aviv")
+    }
+
+    @Test
     fun `map asking for notifications once location is allowed`() {
         composeRule.setContent {
             DerechAgavTheme {
