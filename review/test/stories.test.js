@@ -3,6 +3,7 @@ import { test } from "node:test";
 
 import {
   duration,
+  neighbour,
   pictureUrl,
   recordingUrl,
   shown,
@@ -66,4 +67,17 @@ test("stories whose name has the query in it come before those whose text has", 
     dizengoff,
     almonit,
   ]);
+});
+
+test("next and previous move through the stories shown, and stop at the ends", () => {
+  const stories = [dizengoff, nordau];
+  assert.equal(neighbour(stories, 409, 1), nordau);
+  assert.equal(neighbour(stories, 1027, -1), dizengoff);
+  assert.equal(neighbour(stories, 1027, 1), nordau);
+  assert.equal(neighbour(stories, 409, -1), dizengoff);
+});
+
+test("next from a story no longer shown starts at the first", () => {
+  assert.equal(neighbour([nordau], 409, 1), nordau);
+  assert.equal(neighbour([], 409, 1), undefined);
 });
