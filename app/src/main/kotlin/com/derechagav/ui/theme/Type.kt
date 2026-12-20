@@ -23,7 +23,7 @@ val DerechAgavTypography = Typography(
         fontSize = 28.sp,
         lineHeight = 32.sp,
     ),
-    // Dialog titles, and the app's name on onboarding and About, which sets its own weight.
+    // Dialog titles, and the app's name on onboarding, which sets its own weight.
     headlineSmall = TextStyle(
         fontFamily = BrandFontFamily,
         fontWeight = FontWeight.Normal,

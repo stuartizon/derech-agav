@@ -20,8 +20,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.derechagav.R
 import com.derechagav.ui.BackButton
-import androidx.compose.ui.semantics.heading
-import androidx.compose.ui.semantics.semantics
+import com.derechagav.ui.ScreenTitle
 import com.derechagav.ui.theme.Ink
 
 /**
@@ -39,18 +38,12 @@ fun AboutHeader(version: String, onBack: () -> Unit, modifier: Modifier = Modifi
             contentScale = ContentScale.FillWidth,
             modifier = Modifier.fillMaxWidth().testTag("about picture"),
         )
-        // The app's name stands in for an About title, beside the back arrow, with the Hebrew
+        // The app's name stands in for an About title, in the same style as other screens' titles, beside the back arrow, with the Hebrew
         // name and version under it.
         Row(verticalAlignment = Alignment.Top, modifier = Modifier.statusBarsPadding().padding(4.dp)) {
             BackButton(onClick = onBack)
-            Column(Modifier.padding(start = 4.dp, top = 6.dp)) {
-                Text(
-                    text = stringResource(R.string.app_name),
-                    style = MaterialTheme.typography.headlineSmall,
-                    fontWeight = FontWeight.ExtraBold,
-                    color = Ink,
-                    modifier = Modifier.semantics { heading() },
-                )
+            Column(Modifier.padding(start = 4.dp, top = 9.dp)) {
+                ScreenTitle(stringResource(R.string.app_name))
                 Text(
                     text = stringResource(R.string.app_name_hebrew),
                     style = MaterialTheme.typography.bodyMedium,
