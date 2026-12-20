@@ -232,6 +232,19 @@ class WalkTest {
     }
 
     @Test
+    fun `the summary counts every street walked, even those whose story never started`() {
+        runBlocking { walk.start() }
+        fixes.forEach(walk::onFix)
+
+        walk.end()
+
+        val summary = walk.summary!!
+        assertEquals(5, summary.streets)
+        assertEquals(1, summary.newStreets)
+        assertEquals(listOf("Max Nordau"), summary.newStories.map { it.name })
+    }
+
+    @Test
     fun `a street walked on an earlier walk counts as walked, but not as new`() {
         runBlocking { walk.start() }
         fixes.take(60).forEach(walk::onFix)
