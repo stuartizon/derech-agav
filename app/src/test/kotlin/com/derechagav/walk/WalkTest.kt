@@ -320,7 +320,7 @@ class WalkTest {
 
     @Test
     fun `the summary's faces put the stories with pictures first`() {
-        val credit = Credit(author = null, licence = "Public domain", licenceUrl = null, source = "https://commons.wikimedia.org/")
+        val credit = Credit(author = null, licence = "Public domain")
         val noPicture = recordedStory(id = 1, name = "Moses ibn Ezra", text = "A poet.")
         val dizengoff = recordedStory(id = 2, name = "Meir Dizengoff", text = "The first mayor.").copy(picture = Picture("file:///2.webp", credit))
         val bialik = recordedStory(id = 3, name = "Hayim Nahman Bialik", text = "A poet.").copy(picture = Picture("file:///3.webp", credit))
