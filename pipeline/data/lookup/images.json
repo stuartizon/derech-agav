@@ -1,5 +1,15 @@
 {
   "images": {
+    "1": {
+      "name": "Av",
+      "file": "(Venice)_La_distruzione_del_tempio_di_Gerusalemme_-Francesco_Hayez_-_gallerie_Accademia_Venice.jpg",
+      "part": [
+        0,
+        0,
+        1,
+        1
+      ]
+    },
     "3": {
       "name": "David Abudarham",
       "file": "שער_הספר_אבודרהם.jpg"
@@ -81,6 +91,16 @@
     "35": {
       "name": "Adam HaCohen",
       "file": "Avraham_Dov_Ber_Lebensohn.jpg"
+    },
+    "36": {
+      "name": "Adar",
+      "file": "Purim_by_Arthur_Szyk.jpg",
+      "part": [
+        0,
+        0,
+        1,
+        1
+      ]
     },
     "38": {
       "name": "Ehud ben Gera",
@@ -222,6 +242,16 @@
       "name": "Altneuland – Tel Aviv",
       "file": "Altneuland.png"
     },
+    "78": {
+      "name": "Iyar",
+      "file": "Lag_baomer.tif",
+      "part": [
+        0,
+        0,
+        1,
+        1
+      ]
+    },
     "79": {
       "name": "Ilan",
       "file": "Isaac_and_Michal_Herzog_hosting_the_opening_ceremony_of_the_ILAN_Association's_working_year,_March_2022_(GPOABG_6513).jpg"
@@ -261,6 +291,16 @@
     "92": {
       "name": "King Albert",
       "file": "Albert_I_Koning_der_Belgen.jpg"
+    },
+    "95": {
+      "name": "Elul",
+      "file": "Shofar_for_the_Sabbath_from_the_Matson_Collection,_ca._1934-39_(LOC).jpg",
+      "part": [
+        0,
+        0,
+        1,
+        1
+      ]
     },
     "96": {
       "name": "Yigal Allon",
@@ -2152,6 +2192,16 @@
         1
       ]
     },
+    "928": {
+      "name": "Cheshvan",
+      "file": "Französischer_Meister_um_1675_001.jpg",
+      "part": [
+        0,
+        0,
+        1,
+        1
+      ]
+    },
     "929": {
       "name": "Chatam Sofer",
       "file": "Moses_S._Schreiber_Litho_(cropped).jpg"
@@ -2171,6 +2221,16 @@
     "933": {
       "name": "Nahum Tversky",
       "file": "Nachum_Tverski_in_1949.jpg"
+    },
+    "934": {
+      "name": "Tevet",
+      "file": "The_art_Bible,_comprising_the_Old_and_new_Testaments_-_with_numerous_illustrations_(1896)_(14783032815).jpg",
+      "part": [
+        0,
+        0,
+        1,
+        1
+      ]
     },
     "935": {
       "name": "Yehoshua Thon",
@@ -2517,6 +2577,16 @@
     "1079": {
       "name": "Sea of Galilee",
       "file": "Lake_Tiberias_(Sea_of_Galilee),_Northern_Israel.jpg"
+    },
+    "1080": {
+      "name": "Kislev",
+      "file": "Israeli_soldiers_welcoming_Hanukkah.jpg",
+      "part": [
+        0,
+        0,
+        1,
+        1
+      ]
     },
     "1081": {
       "name": "Kfar Giladi",
@@ -3319,6 +3389,16 @@
     "1412": {
       "name": "Struma",
       "file": "The_Ship_Struma.jpg"
+    },
+    "1413": {
+      "name": "Sivan",
+      "file": "POSTER_FROM_THE_LATE_1940'S_DEPICTING_THE_SHAVUOT_(FEAST_OF_PENTECOST)_HOLIDAY._כרזה_מסוף_שנות_ה-40_של_חג_השבועות.D247-023.jpg",
+      "part": [
+        0,
+        0,
+        1,
+        1
+      ]
     },
     "1414": {
       "name": "Saifan",
@@ -4200,6 +4280,16 @@
       "name": "Shalom Shabazi",
       "file": "Illustration_of_Shalom_Shabazi.jpg"
     },
+    "1807": {
+      "name": "Shvat",
+      "file": "Urueña_almendro1_lou.jpg",
+      "part": [
+        0,
+        0,
+        1,
+        1
+      ]
+    },
     "1815": {
       "name": "Tribes of Israel",
       "file": "Mosaic_Tribes.jpg"
@@ -4506,6 +4596,16 @@
       "name": "Tel Hai",
       "file": "Tel_Hai_-_Courtyard_(3).jpg"
     },
+    "1947": {
+      "name": "Tamuz",
+      "file": "Biblia_zlota_klasykow_T._1_1899_(97035525).jpg",
+      "part": [
+        0,
+        0,
+        1,
+        1
+      ]
+    },
     "1948": {
       "name": "Shmuel Tamir",
       "file": "Shmuel_Tamir1980.jpg"
@@ -4533,6 +4633,16 @@
     "1958": {
       "name": "Tirza",
       "file": "Tirzah_(Tell_el-Far'ah_North)_from_Mount_Kabir.jpg"
+    },
+    "1962": {
+      "name": "Tishrei",
+      "file": "Simchat_Torah_was_celebrated_at_the_Tel_Aviv_Municipality_Plaza_(FL45806689).jpg",
+      "part": [
+        0,
+        0,
+        1,
+        1
+      ]
     },
     "1966": {
       "name": "Ehud Avriel",
