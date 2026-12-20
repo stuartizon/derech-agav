@@ -61,3 +61,11 @@ test("the no picture filter shows only stories with no picture", () => {
   assert.deepEqual(shown([dizengoff, nordau], { query: "", noPicture: true }), [nordau]);
   assert.deepEqual(shown([dizengoff, nordau], { query: "dizengoff", noPicture: true }), []);
 });
+
+test("stories whose name has the query in it come before those whose text has", () => {
+  const almonit = { ...nordau, id: 113, name: "Almonit", text: "Dizengoff refused the name." };
+  assert.deepEqual(shown([almonit, dizengoff], { query: "dizengoff", noPicture: false }), [
+    dizengoff,
+    almonit,
+  ]);
+});
