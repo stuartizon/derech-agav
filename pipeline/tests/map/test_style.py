@@ -10,7 +10,7 @@ from derech_agav_pipeline.map.build import LAYERS
 
 STYLE = Path(__file__).parents[2] / "src/derech_agav_pipeline/map/style.json"
 
-# The map's colours, from the design canvas and listed in docs/product.md.
+# The map's colours, from the design canvas and listed in docs/design.md.
 LAND = "#F3E4C4"
 LIGHT_SEA = "#7FB8E6"
 BEACH = "#F9D98A"

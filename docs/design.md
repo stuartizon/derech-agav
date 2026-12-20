@@ -1,0 +1,76 @@
+# Design
+
+How the app looks and sounds. The colours and type are in code in `app/src/main/kotlin/com/derechagav/ui/theme/`, and the map's in the pipeline's `map/style.json`; this file says how to use them.
+
+## Principles
+
+- **Bright and playful, drawn from Tel Aviv:** an illustrated travel map in the colours of the city's sea, sand and bougainvillea.
+- **Bold accents on neutrals:** pink, blue and yellow, as in the Bauhaus art of the White City's era (Kandinsky taught there), on sand, white and ink.
+- **One pink thing to press per screen:** its main action. Everything else stays neutral.
+- **Native on Android:** Compose's own Material 3 components in our colours, with no custom edges or ledges.
+- **Made for walking:** portrait only, held in one hand, and nothing needs looking at during a walk.
+
+## Colour
+
+| Colour | Hex | Use |
+| --- | --- | --- |
+| Sand | `#F7EEDC` | Screen background |
+| Sea blue | `#1D5FA8` | Banners, the About header |
+| Light sea | `#7FB8E6` | Water, initials behind a missing picture |
+| Bougainvillea pink | `#E0408A` | The main action, the location dot, the city limit |
+| Sunshine | `#F5C242` | Accent |
+| Ink | `#1E2A3A` | Text |
+| Walked pink | `#F8BBD7` | Walked streets, and what stands for them elsewhere. Never buttons |
+
+Each colour has darker and lighter shades in `Color.kt`, such as a deeper sand for tonal buttons and muted inks for secondary text.
+
+### The map
+
+| Map | Hex |
+| --- | --- |
+| Land | `#F3E4C4` |
+| Sea and water | `#7FB8E6` |
+| Beaches | `#F9D98A` |
+| Parks | `#A9D59A`, with trees in `#6FAE5E` |
+| Streets | `#FFFFFF`, cased in `#E2CC9F` |
+| Walked streets | `#F8BBD7`, the same width as other streets |
+| Outside Tel Aviv-Yafo | Sand at 55% over everything, labels included |
+| City limit | Dashed pink `#E0408A` on a white halo |
+
+Street labels are plain white, and streets with only a municipal number have none. The pink dot is the only location marker.
+
+## Type and icons
+
+- [Rubik](https://fonts.google.com/specimen/Rubik) (Regular, Medium, Bold and ExtraBold), which also covers Hebrew.
+- [Material Symbols](https://fonts.google.com/icons) Rounded, filled, copied in as vector drawables.
+
+## Buttons and surfaces
+
+- **Main action:** a filled pink pill, such as Get started. White on a coloured background, like the blue banner.
+- **Secondary:** a tonal pill in deeper sand, such as Send feedback.
+- **Start a walk:** a pink floating action button stretched into a bar, as wide as the mini player that replaces it.
+- **End walk:** an elevated white pill with ink words and no icon, floating over the full player's text.
+- **Previous and Next:** bare icons in muted ink, never greyed out.
+- **Play/pause in the full player:** a large filled pink circle.
+- **Icon-only buttons:** flat circles, such as the minimize arrow and the banner's ×.
+- **Map buttons:** My location is a white floating action button; My Tel Aviv is a round avatar.
+- **Dialogs:** text buttons on the right.
+- **Disabled:** solid grey with white words, so it still shows over the map.
+- **Floating cards** (banners, mini player, End walk) share one soft shadow.
+
+## Pictures
+
+- Real pictures of each story's subject from Wikimedia Commons, as they are, cropped square around the face.
+- A rounded square in the players, a circle in collections.
+- A small caption credits the author and licence where the licence asks for it.
+- No picture: initials on light sea.
+
+## App icon
+
+A corner of Tel Aviv, straightened, with Frishman and Dizengoff walked in pink to form ד (dalet), the first letter of דרך, on a deeper sand. The themed icon is the dalet alone, and the notification icon is a circle with the dalet cut out.
+
+## Copy
+
+- American English for all copy and content, including stories ("color in the map").
+- Plain and matter of fact, especially about location: say what allowing it does.
+- No interpuncts (·) or em dashes; use commas or separate lines.

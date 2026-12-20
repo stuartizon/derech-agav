@@ -1,6 +1,6 @@
 # App
 
-The Android app, in Kotlin with Jetpack Compose. It needs Android 10 or later. What it does and how it looks is in [docs/product.md](../docs/product.md).
+The Android app, in Kotlin with Jetpack Compose. It needs Android 10 or later. What it does is in [docs/product.md](../docs/product.md), and how it looks in [docs/design.md](../docs/design.md).
 
 The app doesn't bundle the stories, recordings or pictures. It follows a small manifest on Cloudflare R2, which the [pipeline](../pipeline/README.md) publishes, and downloads them from there.
 
