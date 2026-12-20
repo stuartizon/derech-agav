@@ -1,10 +1,24 @@
 package com.derechagav.stories
 
+import androidx.compose.ui.semantics.SemanticsProperties
+import androidx.compose.ui.test.SemanticsMatcher
+import androidx.compose.ui.test.assert
+import androidx.compose.ui.test.junit4.v2.createComposeRule
+import androidx.compose.ui.test.onNodeWithText
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
+import org.junit.Rule
 import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.RobolectricTestRunner
+import org.robolectric.annotation.Config
 
+@RunWith(RobolectricTestRunner::class)
+@Config(sdk = [34])
 class PictureCreditTest {
+
+    @get:Rule
+    val composeRule = createComposeRule()
 
     private val herzl = Credit(
         author = "Ephraim Moses Lilien",
@@ -31,5 +45,16 @@ class PictureCreditTest {
         assertNull(creditText(herzl.copy(licence = "PD-old-70")))
         assertNull(creditText(herzl.copy(licence = "CC0")))
         assertNull(creditText(herzl.copy(licence = "No restrictions")))
+    }
+
+    @Test
+    fun `the credit is plain text, not a link`() {
+        composeRule.setContent { PictureCredit(herzl) }
+
+        composeRule.onNodeWithText("Ephraim Moses Lilien, CC BY-SA 4.0").assert(
+            SemanticsMatcher("has no links") { node ->
+                node.config.getOrElse(SemanticsProperties.Text) { emptyList() }.all { it.getLinkAnnotations(0, it.length).isEmpty() }
+            },
+        )
     }
 }
