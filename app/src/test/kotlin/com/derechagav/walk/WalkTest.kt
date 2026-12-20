@@ -85,6 +85,7 @@ class WalkTest {
         walked = WalkedStreets(walkedFile, CoroutineScope(Dispatchers.IO + storeJob)),
         scope = CoroutineScope(Dispatchers.IO + saves),
         clock = { now },
+        loadCityLimit = { TestWalks.cityAroundFirstWalk },
     )
 
     private val walk = newWalk()
@@ -138,6 +139,68 @@ class WalkTest {
 
         assertEquals("A Zionist leader.", spoken.first())
         assertEquals("Max Nordau", walk.playback.nowPlaying?.story?.name)
+    }
+
+    @Test
+    fun `knows when you've walked out of the city, and when you're back`() {
+        runBlocking { walk.start() }
+        fixes.take(60).forEach(walk::onFix)
+        assertFalse(walk.outside)
+
+        TestWalks.inRamatGan(seconds = 5).forEach(walk::onFix)
+        assertTrue(walk.outside)
+
+        fixes.drop(60).forEach(walk::onFix)
+        assertFalse(walk.outside)
+    }
+
+    @Test
+    fun `outside the city, the story you're hearing carries on and no new one starts`() {
+        runBlocking { walk.start() }
+        fixes.take(60).forEach(walk::onFix)
+
+        TestWalks.inRamatGan(seconds = 30).forEach(walk::onFix)
+
+        assertEquals(listOf("A Zionist leader."), spoken)
+        assertFalse(stopped)
+        assertEquals("Max Nordau", walk.playback.nowPlaying?.story?.name)
+    }
+
+    @Test
+    fun `back in the city, stories play again as you walk onto streets`() {
+        runBlocking { walk.start() }
+        fixes.take(60).forEach(walk::onFix)
+        TestWalks.inRamatGan(seconds = 30).forEach(walk::onFix)
+
+        fixes.drop(60).forEach(walk::onFix)
+
+        assertEquals("The first mayor.", spoken[1])
+    }
+
+    @Test
+    fun `a sudden jump to another city counts as being outside, and doesn't move you there`() {
+        runBlocking { walk.start() }
+        fixes.take(60).forEach(walk::onFix)
+
+        // A wild fix in Haifa, between ones on Nordau.
+        walk.onFix(Fix(32.7940, 34.9896, accuracy = 8f, speed = 1.2f, bearing = 90f))
+        assertTrue(walk.outside)
+        fixes.drop(60).forEach(walk::onFix)
+
+        assertFalse(walk.outside)
+        assertEquals("The first mayor.", spoken[1])
+    }
+
+    @Test
+    fun `isn't outside the city before it starts or once it's ended`() {
+        TestWalks.inRamatGan(seconds = 5).forEach(walk::onFix)
+        assertFalse(walk.outside)
+
+        runBlocking { walk.start() }
+        TestWalks.inRamatGan(seconds = 5).forEach(walk::onFix)
+        walk.end()
+
+        assertFalse(walk.outside)
     }
 
     @Test

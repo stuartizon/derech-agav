@@ -17,6 +17,7 @@ import android.os.Looper
 import android.provider.Settings
 import android.os.SystemClock
 import com.derechagav.DerechAgavApplication
+import com.derechagav.MainActivity
 import com.derechagav.R
 import com.derechagav.stories.Narrator
 import com.derechagav.stories.Playback
@@ -86,6 +87,7 @@ class WalkServiceTest {
             CoroutineScope(Dispatchers.IO + storeJob),
         ),
         scope = CoroutineScope(Dispatchers.IO + Job()),
+        loadCityLimit = { TestWalks.cityAroundFirstWalk },
     )
 
     /** The start of the first walk, along Nordau. */
@@ -334,6 +336,80 @@ class WalkServiceTest {
         shadowOf(Looper.getMainLooper()).idle()
 
         assertNull(locationOffNotification())
+    }
+
+    /** The notification that says you're outside Tel Aviv, if it's showing. */
+    private fun outsideNotification(): Notification? =
+        shadowOf(app.getSystemService(NotificationManager::class.java)).allNotifications
+            .singleOrNull { shadowOf(it).contentTitle == "You're outside Tel Aviv" }
+
+    @Test
+    fun `walking out of Tel Aviv mid-walk says so in a notification of its own, and the story carries on`() {
+        startWalk()
+        walkAlong(alongNordau)
+
+        walkAlong(TestWalks.inRamatGan(seconds = 3))
+
+        val notification = outsideNotification()
+        assertNotNull(notification)
+        assertEquals("Stories continue when you're back", shadowOf(notification).contentText)
+        assertTrue(walk.inProgress)
+        assertTrue(walk.playback.nowPlaying?.playing == true)
+    }
+
+    @Test
+    fun `the outside Tel Aviv notification buzzes, since the phone is likely in a pocket`() {
+        startWalk()
+        walkAlong(alongNordau)
+
+        walkAlong(TestWalks.inRamatGan(seconds = 3))
+
+        val channelId = outsideNotification()!!.channelId
+        val channel = app.getSystemService(NotificationManager::class.java).getNotificationChannel(channelId)
+        assertEquals(NotificationManager.IMPORTANCE_DEFAULT, channel.importance)
+    }
+
+    @Test
+    fun `tapping the outside Tel Aviv notification opens the app`() {
+        startWalk()
+        walkAlong(TestWalks.inRamatGan(seconds = 3))
+
+        val opens = shadowOf(outsideNotification()!!.contentIntent).savedIntent
+
+        assertEquals(MainActivity::class.java.name, opens.component?.className)
+    }
+
+    @Test
+    fun `the outside Tel Aviv notification shows once, not with every fix`() {
+        startWalk()
+        walkAlong(TestWalks.inRamatGan(seconds = 3))
+        val first = outsideNotification()!!.`when`
+
+        walkAlong(TestWalks.inRamatGan(seconds = 3))
+
+        assertEquals(first, outsideNotification()!!.`when`)
+    }
+
+    @Test
+    fun `coming back into Tel Aviv takes the outside notification away`() {
+        startWalk()
+        walkAlong(alongNordau)
+        walkAlong(TestWalks.inRamatGan(seconds = 3))
+
+        walkAlong(TestWalks.firstWalk().drop(60).take(5))
+
+        assertNull(outsideNotification())
+    }
+
+    @Test
+    fun `ending the walk takes the outside Tel Aviv notification away`() {
+        startWalk()
+        walkAlong(TestWalks.inRamatGan(seconds = 3))
+
+        service.withIntent(WalkService.endIntent(app)).startCommand(0, 2)
+        shadowOf(Looper.getMainLooper()).idle()
+
+        assertNull(outsideNotification())
     }
 
     @Test

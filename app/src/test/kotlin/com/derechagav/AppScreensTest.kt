@@ -1004,6 +1004,19 @@ class AppScreensTest {
     }
 
     @Test
+    fun `walking out of Tel Aviv mid-walk, the map's banner says stories continue when you're back`() {
+        shadowOf(app).grantPermissions(ACCESS_FINE_LOCATION, ACCESS_COARSE_LOCATION, POST_NOTIFICATIONS)
+        hearDizengoffAndMinimize()
+
+        repeat(3) { walk.onFix(Fix(32.0824, 34.8243, accuracy = 5f, speed = 1.2f, bearing = 90f)) }
+        composeRule.waitForIdle()
+
+        composeRule.onNodeWithText("You're outside Tel Aviv").assertIsDisplayed()
+        composeRule.onNodeWithText("Stories continue when you're back").assertIsDisplayed()
+        composeRule.onNodeWithText("Meir Dizengoff").assertIsDisplayed()
+    }
+
+    @Test
     fun `the map has a My Tel Aviv button, with or without location`() {
         openMap()
 
