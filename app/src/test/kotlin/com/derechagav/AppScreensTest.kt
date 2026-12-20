@@ -1079,11 +1079,11 @@ class AppScreensTest {
     }
 
     @Test
-    fun `My Tel Aviv's About button opens About, and Back goes back to My Tel Aviv`() {
+    fun `My Tel Aviv's settings button opens About, and Back goes back to My Tel Aviv`() {
         openMap()
         composeRule.onNodeWithContentDescription("My Tel Aviv").performClick()
 
-        composeRule.onNodeWithContentDescription("About").performClick()
+        composeRule.onNodeWithContentDescription("Settings and about").performClick()
         composeRule.onNodeWithText("Made by Stuart").assertIsDisplayed()
         activity.onBackPressedDispatcher.onBackPressed()
         composeRule.waitForIdle()
@@ -1110,7 +1110,7 @@ class AppScreensTest {
     private fun openAbout() {
         openMap()
         composeRule.onNodeWithContentDescription("My Tel Aviv").performClick()
-        composeRule.onNodeWithContentDescription("About").performClick()
+        composeRule.onNodeWithContentDescription("Settings and about").performClick()
     }
 
     private fun mobileDataSwitch() = composeRule.onNode(hasText("Use mobile data") and isToggleable())
