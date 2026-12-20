@@ -767,10 +767,13 @@ class AppScreensTest {
     }
 
     @Test
-    fun `without location, there's no Start a walk button, only the banner`() {
+    fun `without location, Start a walk is there but greyed out, and does nothing`() {
         openMap()
 
-        composeRule.onAllNodesWithText("Start a walk").assertCountEquals(0)
+        composeRule.onNodeWithText("Start a walk").assertIsDisplayed().assertIsNotEnabled().performClick()
+        composeRule.waitForIdle()
+
+        assertNull(walkServiceAction())
         composeRule.onNodeWithText("Allow").assertIsDisplayed()
     }
 
@@ -829,14 +832,14 @@ class AppScreensTest {
     }
 
     @Test
-    fun `with location turned off, a banner says so in place of Start a walk`() {
+    fun `with location turned off, a banner says so and Start a walk is greyed out`() {
         shadowOf(app).grantPermissions(ACCESS_FINE_LOCATION, ACCESS_COARSE_LOCATION)
         setLocationOn(false)
         openMap()
 
         composeRule.onNodeWithText("Location is turned off").assertIsDisplayed()
         composeRule.onNodeWithText("Walks need it to find your street").assertIsDisplayed()
-        composeRule.onAllNodesWithText("Start a walk").assertCountEquals(0)
+        composeRule.onNodeWithText("Start a walk").assertIsDisplayed().assertIsNotEnabled()
         assertFalse(mapShowsLocation)
     }
 
