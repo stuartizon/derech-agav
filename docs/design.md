@@ -15,7 +15,7 @@ How the app looks and sounds. The colours and type are in code in `app/src/main/
 | Colour | Hex | Use |
 | --- | --- | --- |
 | Sand | `#F7EEDC` | Screen background |
-| Sea blue | `#1D5FA8` | Banners, the About header |
+| Sea blue | `#1D5FA8` | Banners |
 | Light sea | `#7FB8E6` | Water, initials behind a missing picture |
 | Bougainvillea pink | `#E0408A` | The main action, the location dot, the city limit |
 | Sunshine | `#F5C242` | Accent |

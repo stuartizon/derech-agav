@@ -4,12 +4,10 @@ import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.MaterialTheme
@@ -21,7 +19,6 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
@@ -31,8 +28,6 @@ import androidx.compose.ui.unit.dp
 import com.derechagav.R
 import com.derechagav.stories.StoryDownloadStatus
 import com.derechagav.stories.StoryUpdate
-import com.derechagav.ui.BackButton
-import com.derechagav.ui.ScreenTitle
 import com.derechagav.ui.theme.InkSubtle
 import com.derechagav.ui.theme.Sand
 
@@ -67,22 +62,13 @@ fun AboutScreen(
         color = Sand,
         modifier = if (showLicenses) Modifier.fillMaxSize().clearAndSetSemantics {} else Modifier.fillMaxSize(),
     ) {
-        Column(Modifier.statusBarsPadding()) {
-            Row(
-                verticalAlignment = Alignment.CenterVertically,
-                modifier = Modifier.fillMaxWidth().padding(4.dp),
-            ) {
-                BackButton(onClick = onBack)
-                ScreenTitle(stringResource(R.string.about), Modifier.padding(start = 4.dp))
-            }
+        // The picture at the top scrolls away with the rest, back arrow and all.
+        Column(Modifier.verticalScroll(rememberScrollState()).navigationBarsPadding()) {
+            AboutHeader(version = version, onBack = onBack)
             Column(
                 verticalArrangement = Arrangement.spacedBy(16.dp),
-                modifier = Modifier
-                    .verticalScroll(rememberScrollState())
-                    .navigationBarsPadding()
-                    .padding(start = 20.dp, end = 20.dp, top = 8.dp, bottom = 28.dp),
+                modifier = Modifier.padding(start = 20.dp, end = 20.dp, bottom = 28.dp),
             ) {
-                AboutHeader(version = version)
                 MadeByCard(onSupport = {}, onFeedback = context::writeFeedback)
                 StoriesCard(download = download, update = update, count = storyCount)
                 SettingsCard(
