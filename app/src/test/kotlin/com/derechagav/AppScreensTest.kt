@@ -29,6 +29,7 @@ import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performTouchInput
@@ -941,6 +942,37 @@ class AppScreensTest {
         activity.onBackPressedDispatcher.onBackPressed()
         composeRule.waitForIdle()
 
+        composeRule.onAllNodesWithText("My Tel Aviv").assertCountEquals(0)
+    }
+
+    @Test
+    fun `My Tel Aviv slides in from the right as it opens`() {
+        openMap()
+        val width = composeRule.onRoot().getBoundsInRoot().right
+        composeRule.mainClock.autoAdvance = false
+
+        composeRule.onNodeWithContentDescription("My Tel Aviv").performClick()
+        composeRule.mainClock.advanceTimeBy(100)
+
+        val sliding = composeRule.onNodeWithText("My Tel Aviv").getBoundsInRoot().left
+        assertTrue(sliding > 0.dp && sliding < width)
+        composeRule.mainClock.advanceTimeBy(1_000)
+        assertTrue(composeRule.onNodeWithText("My Tel Aviv").getBoundsInRoot().left < sliding)
+    }
+
+    @Test
+    fun `My Tel Aviv slides back out to the right as it closes`() {
+        openMap()
+        composeRule.onNodeWithContentDescription("My Tel Aviv").performClick()
+        composeRule.waitForIdle()
+        val open = composeRule.onNodeWithText("My Tel Aviv").getBoundsInRoot().left
+        composeRule.mainClock.autoAdvance = false
+
+        composeRule.onNodeWithContentDescription("Back").performClick()
+        composeRule.mainClock.advanceTimeBy(100)
+
+        assertTrue(composeRule.onNodeWithText("My Tel Aviv").getBoundsInRoot().left > open)
+        composeRule.mainClock.advanceTimeBy(1_000)
         composeRule.onAllNodesWithText("My Tel Aviv").assertCountEquals(0)
     }
 
