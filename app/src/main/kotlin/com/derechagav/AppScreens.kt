@@ -98,6 +98,12 @@ fun AppScreens(
             val startWalk = rememberStartWalk()
             val scope = rememberCoroutineScope()
             val covered = showMyTelAviv || showAbout
+            val storiesStatus by storyDownloads.status.collectAsState()
+            // Read as the map opens, so My Tel Aviv has them as soon as it's opened, and again once
+            // the first download is done and as each walk starts or ends, when newer ones may be in.
+            val stories by produceState<Stories?>(null, storiesStatus, theWalk.inProgress) {
+                value = storyDownloads.stories()
+            }
             MapScreen(
                 // Out of reach while a screen covers it, for TalkBack too, but still there, so
                 // the map keeps its place and a walk carries on.
@@ -134,11 +140,8 @@ fun AppScreens(
                 )
             }
             if (showMyTelAviv) {
-                val download by storyDownloads.status.collectAsState()
-                // Read each time My Tel Aviv opens, and again once the first download is done.
-                val stories by produceState(Stories(emptyMap()), download) { value = storyDownloads.stories() }
                 MyTelAvivScreen(
-                    collected = Collected.of(theWalk.visitedStreets, stories),
+                    collected = stories?.let { Collected.of(theWalk.visitedStreets, it) },
                     onBack = { showMyTelAviv = false },
                     onAbout = { showAbout = true },
                     modifier = if (showAbout) Modifier.clearAndSetSemantics {} else Modifier,

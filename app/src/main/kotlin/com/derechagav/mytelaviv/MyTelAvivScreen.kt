@@ -27,10 +27,12 @@ import com.derechagav.ui.theme.Sand
 /**
  * My Tel Aviv, opened from the map: what you've [collected], the stories heard and the streets
  * colored in, over every story you've heard, newest first, or, before any, how they get here.
- * The back arrow and Android's Back go to [onBack], and the ⓘ opens [onAbout].
+ * Until the stories have been read, [collected] is null and only the top bar shows, so it never
+ * says you've heard nothing when you have. The back arrow and Android's Back go to [onBack],
+ * and the ⓘ opens [onAbout].
  */
 @Composable
-fun MyTelAvivScreen(collected: Collected, onBack: () -> Unit, onAbout: () -> Unit, modifier: Modifier = Modifier) {
+fun MyTelAvivScreen(collected: Collected?, onBack: () -> Unit, onAbout: () -> Unit, modifier: Modifier = Modifier) {
     BackHandler(onBack = onBack)
     // A Surface takes the touches, so the map underneath can't be moved through it.
     Surface(color = Sand, modifier = modifier.fillMaxSize()) {
@@ -43,6 +45,7 @@ fun MyTelAvivScreen(collected: Collected, onBack: () -> Unit, onAbout: () -> Uni
                 ScreenTitle(stringResource(R.string.my_tel_aviv), Modifier.weight(1f).padding(start = 4.dp))
                 AboutButton(onClick = onAbout)
             }
+            if (collected == null) return@Column
             LazyVerticalGrid(
                 columns = GridCells.Fixed(3),
                 horizontalArrangement = Arrangement.spacedBy(12.dp),
