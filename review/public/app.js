@@ -2,11 +2,13 @@
 
 import {
   duration,
+  EDITED,
   MANIFEST,
   neighbour,
   pictureUrl,
   recordingUrl,
   shown,
+  sorted,
   storiesUrl,
 } from "./stories.js";
 
@@ -14,9 +16,11 @@ const status = document.getElementById("status");
 const list = document.getElementById("stories");
 const search = document.getElementById("search");
 const noPicture = document.getElementById("no-picture");
+const sort = document.getElementById("sort");
 const detail = document.getElementById("story");
 
 let stories = [];
+let edited = {};
 let showing = [];
 let picked = null;
 
@@ -29,6 +33,15 @@ function element(tag, className, text) {
 
 function count(number) {
   return number.toLocaleString("en-US");
+}
+
+// When a story last changed, in Israel, such as 20 Dec 2026, 23:58.
+function changed(date) {
+  return new Date(date).toLocaleString("en-GB", {
+    timeZone: "Asia/Jerusalem",
+    dateStyle: "medium",
+    timeStyle: "short",
+  });
 }
 
 function row(story) {
@@ -71,6 +84,9 @@ function show(story) {
     const { author, licence } = story.picture.credit;
     article.append(element("p", "credit", `Picture: ${[author, licence].filter(Boolean).join(", ")}`));
   }
+  if (edited[story.id]) {
+    article.append(element("p", "credit", `Last changed ${changed(edited[story.id])}`));
+  }
   const audio = element("audio");
   audio.controls = true;
   audio.preload = "metadata";
@@ -92,7 +108,10 @@ function pick(story) {
 }
 
 function filter() {
-  showing = shown(stories, { query: search.value, noPicture: noPicture.checked });
+  const query = search.value.trim();
+  const found = shown(stories, { query, noPicture: noPicture.checked });
+  // A search lists the stories whose name matches first, so it keeps its own order.
+  showing = query ? found : sorted(found, sort.value, edited);
   const pictured = stories.filter((story) => story.picture).length;
   status.textContent =
     `${count(stories.length)} stories, ${count(pictured)} with a picture.` +
@@ -108,6 +127,7 @@ search.addEventListener("input", () => {
   typing = setTimeout(filter, 200);
 });
 noPicture.addEventListener("change", filter);
+sort.addEventListener("change", filter);
 
 list.addEventListener("click", (event) => {
   const button = event.target.closest("button");
@@ -131,6 +151,10 @@ document.addEventListener("keydown", (event) => {
 try {
   const manifest = await (await fetch(MANIFEST, { cache: "no-cache" })).json();
   stories = (await (await fetch(storiesUrl(manifest))).json()).stories;
+  // Without the dates, the stories are still shown, in the order of their numbers.
+  edited = await fetch(EDITED, { cache: "no-cache" })
+    .then((response) => (response.ok ? response.json() : {}))
+    .catch(() => ({}));
   filter();
   const fromLink = stories.find((story) => `#${story.id}` === location.hash);
   pick(fromLink ?? showing[0]);

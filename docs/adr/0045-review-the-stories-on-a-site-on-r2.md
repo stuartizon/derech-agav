@@ -13,6 +13,7 @@ The stories, recordings and pictures are already on R2 at `files.derechagav.com`
 - One review site shows every published story with its picture and credit, its recording and its text, with search and a filter for stories with no picture.
 - It's plain HTML, CSS and JavaScript in `review/`, with no framework and no build step, tested with Node's own test runner.
 - It reads the manifest the app reads, then the stories file it names, in the browser. So it shows what the app downloads, and changes when stories are published, with nothing of its own to rebuild.
+- The stories file has no dates, so the pipeline also writes `review/edited.json` when it publishes the stories, saying when each story last changed: when its text, recording or picture first differed from the stories published before, or, before there were dates, when its recording was taken. The site can sort by it.
 - It's kept on R2 under `review/`, at `files.derechagav.com/review/index.html`, on the same site as the files it reads, so the bucket needs no CORS rule. The **Review site** workflow uploads it when `review/` changes on `main`, with the R2 keys CI already has.
 
 ## Alternatives considered

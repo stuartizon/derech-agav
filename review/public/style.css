@@ -51,10 +51,17 @@ h1 {
   border-radius: 999px;
 }
 
-.filter {
-  display: block;
+.options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+  align-items: center;
   margin-top: 0.5rem;
   font-size: 0.9rem;
+}
+
+select {
+  font: inherit;
 }
 
 #stories {

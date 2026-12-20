@@ -14,7 +14,14 @@
     <h1>Derech Agav stories</h1>
     <p id="status">Loading the stories…</p>
     <input id="search" type="search" placeholder="Search by name, text or number" aria-label="Search">
-    <label class="filter"><input id="no-picture" type="checkbox"> No picture only</label>
+    <div class="options">
+      <label>Sort <select id="sort">
+        <option value="edited">Last changed</option>
+        <option value="name">A to Z</option>
+        <option value="number">Number</option>
+      </select></label>
+      <label><input id="no-picture" type="checkbox"> No picture only</label>
+    </div>
   </header>
   <ol id="stories"></ol>
 </aside>
