@@ -28,9 +28,9 @@ const nordau = {
   streets: [465],
 };
 
-test("the stories file is the one the manifest names", () => {
+test("the stories file is the one the manifest names, read through the site", () => {
   const manifest = { format: 3, stories: { sha256: "9f00" } };
-  assert.equal(storiesUrl(manifest), `${FILES}/app/stories/9f00.json`);
+  assert.equal(storiesUrl(manifest), "/files/app/stories/9f00.json");
 });
 
 test("recordings and pictures come from where the app gets them", () => {

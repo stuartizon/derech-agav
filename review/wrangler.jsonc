@@ -1,9 +1,11 @@
-// The review site, served by Cloudflare Workers as static files, with no Worker code.
+// The review site, on Cloudflare Workers: the files in public/, and a Worker for the rest.
 {
   "name": "derech-agav-review",
+  "main": "src/worker.js",
   "compatibility_date": "2026-12-20",
   "assets": {
-    "directory": "./public"
+    "directory": "./public",
+    "binding": "ASSETS"
   },
   "routes": [
     { "pattern": "review.derechagav.com", "custom_domain": true }
