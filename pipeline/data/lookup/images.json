@@ -404,6 +404,10 @@
       "name": "S. Ansky",
       "file": "An-ski_1910.jpg"
     },
+    "145": {
+      "name": "Asaf HaRofe",
+      "file": "The_Doctor_by_Luke_Fildes_(detail).jpg"
+    },
     "146": {
       "name": "Queen Esther",
       "file": "Lilien_Esther_2.jpg",
@@ -822,7 +826,7 @@
     },
     "339": {
       "name": "Bat Yam",
-      "file": "City_Park_Bat_Yam_05.jpg"
+      "file": "Siren_3244.jpg"
     },
     "340": {
       "name": "Jephthah's Daughter",
@@ -1108,6 +1112,10 @@
       "name": "Arieh Dulchin",
       "file": "Arie_Dulzin_1964.jpg"
     },
+    "449": {
+      "name": "Donnolo HaRofe",
+      "file": "Donnolo's_bas_relief.jpg"
+    },
     "453": {
       "name": "Ya'akov Dori",
       "file": "Yaakov_Dori2.jpg"
@@ -1198,7 +1206,13 @@
     },
     "497": {
       "name": "Citron",
-      "file": "Citrus_medicus_fruit.jpg"
+      "file": "Etrog_at_the_Market_of_the_4_Species_at_Bnei_Brak.jpg",
+      "part": [
+        0,
+        0,
+        1,
+        1
+      ]
     },
     "498": {
       "name": "Habima",
@@ -1934,6 +1948,16 @@
       "name": "Zichron Ya'akov",
       "file": "Ohel_Yaakov_sinagogue_Zichron_Yaacov_from_north_east.jpg"
     },
+    "847": {
+      "name": "Zichron Kedoshim",
+      "file": "Holocaust_Monument_Berlin.jpg",
+      "part": [
+        0,
+        0,
+        1,
+        1
+      ]
+    },
     "848": {
       "name": "Zecharya",
       "file": "Nahal_Hever2.jpg"
@@ -2117,6 +2141,16 @@
     "924": {
       "name": "Hatzerim",
       "file": "Hatzerim.jpg"
+    },
+    "926": {
+      "name": "Cherutenu",
+      "file": "KriatYamSoof.jpg",
+      "part": [
+        0,
+        0,
+        1,
+        1
+      ]
     },
     "929": {
       "name": "Chatam Sofer",
@@ -2318,7 +2352,13 @@
     },
     "1013": {
       "name": "Yotvat",
-      "file": "Yotvata006.jpg"
+      "file": "Tiran_Island_-_Sharm_El_Sheikh_-_South_Sinai_-_Egypt.JPG",
+      "part": [
+        0,
+        0,
+        1,
+        1
+      ]
     },
     "1015": {
       "name": "David Yellin",
@@ -2964,7 +3004,7 @@
     },
     "1261": {
       "name": "Menucha",
-      "file": "הכניסה_למושב_מנוחה.jpg"
+      "file": "Domenico_Fetti_-_Sleeping_Girl_-_WGA7863.jpg"
     },
     "1263": {
       "name": "Menora",
@@ -3029,6 +3069,16 @@
     "1292": {
       "name": "Eliezer Margolin",
       "file": "Eliezer_Margolin.jpg"
+    },
+    "1293": {
+      "name": "Margoa",
+      "file": "John-constable-the-hay-wain.jpg",
+      "part": [
+        0,
+        0,
+        1,
+        1
+      ]
     },
     "1294": {
       "name": "Meir Margalit",
