@@ -263,9 +263,13 @@ class WalkServiceTest {
         shadowOf(app.getSystemService(NotificationManager::class.java)).allNotifications
             .singleOrNull { shadowOf(it).contentTitle == "Location is turned off" }
 
-    /** Turns the phone's location on or off, as from its quick settings. */
+    /**
+     * Turns the phone's location on or off, as from its quick settings, which turns GPS on or off
+     * with it. Robolectric tells the walk's GPS listener only when GPS itself changes.
+     */
     private fun setLocationOn(on: Boolean) {
         shadowOf(locationManager).setLocationEnabled(on)
+        shadowOf(locationManager).setProviderEnabled(GPS_PROVIDER, on)
         shadowOf(Looper.getMainLooper()).idle()
     }
 
