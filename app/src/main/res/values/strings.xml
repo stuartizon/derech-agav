@@ -63,6 +63,21 @@
     <string name="walk_end_title">End this walk?</string>
     <string name="walk_end_body">Stories will stop playing as you walk.</string>
     <string name="walk_keep_walking">Keep walking</string>
+    <string name="walk_summary_title">Walk finished</string>
+    <string name="walk_summary_body">Nice walk. Here\'s how it went.</string>
+    <string name="walk_summary_nothing_new">No new streets this time.</string>
+    <!-- The time a walk took, once it's an hour or more, short so it fits on one line: "2h 10m". -->
+    <string name="walk_summary_hours">%1$dh %2$dm</string>
+    <string name="walk_summary_walking">walking</string>
+    <string name="walk_summary_streets">streets total</string>
+    <string name="walk_summary_colored_in">colored in</string>
+    <string name="walk_summary_new_stories">New stories heard</string>
+    <!-- Under the faces of more new stories than fit names: "Meir Dizengoff, Hayim Nahman Bialik and 28 others". -->
+    <plurals name="walk_summary_others">
+        <item quantity="one">%1$s, %2$s and %3$d other</item>
+        <item quantity="other">%1$s, %2$s and %3$d others</item>
+    </plurals>
+    <string name="walk_summary_done">Done</string>
     <string name="back">Back</string>
     <string name="my_tel_aviv">My Tel Aviv</string>
     <string name="about">About</string>

@@ -43,6 +43,9 @@ import com.github.takahirom.roborazzi.RobolectricDeviceQualifiers
 import com.github.takahirom.roborazzi.captureScreenRoboImage
 import com.github.takahirom.roborazzi.captureRoboImage
 import com.github.takahirom.roborazzi.roborazziSystemPropertyOutputDirectory
+import com.derechagav.walk.WalkSummary
+import com.derechagav.walk.WalkSummarySheet
+import com.derechagav.stories.testPicture
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -480,6 +483,47 @@ class ScreenshotsTest {
         }
         composeRule.onNodeWithText("Permissions").performScrollTo()
         capture("about-stories-downloading")
+    }
+
+    @Test
+    fun `summing up a walk with many new stories`() {
+        val pictured = listOf(
+            "Meir Dizengoff" to null, "Hayim Nahman Bialik" to "bialik", "Theodor Herzl" to "herzl",
+            "Ahad Ha'am" to "ahad-haam", "Edmund Allenby" to "allenby", "David Ben Gurion" to "ben-gurion",
+            "Eliezer Ben Yehuda" to "ben-yehuda", "Nathan Alterman" to "alterman",
+        ).mapIndexed { i, (name, picture) ->
+            recordedStory(id = i, name = name, text = "A story.").copy(picture = picture?.let(::testPicture) ?: dizengoffPicture())
+        }
+        val others = (1..22).map { recordedStory(id = 100 + it, name = "Person $it", text = "A story.") }
+        showWalkSummary(WalkSummary(minutes = 130, streets = 41, newStreets = 30, newStories = others.take(3) + pictured + others.drop(3)))
+        captureScreen("walk-summary")
+    }
+
+    @Test
+    fun `summing up a walk with a few new stories`() {
+        val stories = listOf(
+            recordedStory(id = 1, name = "Meir Dizengoff", text = "A story.").copy(picture = dizengoffPicture()),
+            recordedStory(id = 2, name = "Moses ibn Ezra", text = "A story."),
+            recordedStory(id = 3, name = "Ahad Ha'am", text = "A story.").copy(picture = testPicture("ahad-haam")),
+        )
+        showWalkSummary(WalkSummary(minutes = 25, streets = 5, newStreets = 3, newStories = stories))
+        captureScreen("walk-summary-few")
+    }
+
+    @Test
+    fun `summing up a walk with nothing new`() {
+        showWalkSummary(WalkSummary(minutes = 40, streets = 6, newStreets = 0, newStories = emptyList()))
+        captureScreen("walk-summary-nothing-new")
+    }
+
+    /** The map, with the [summary] of the walk just ended over it. */
+    private fun showWalkSummary(summary: WalkSummary) {
+        composeRule.setContent {
+            DerechAgavTheme {
+                MapScreen(map = standInMap, location = LocationPermission(granted = true) {})
+                WalkSummarySheet(summary, onMyTelAviv = {}, onDone = {})
+            }
+        }
     }
 
     private fun captureDrawable(drawable: android.graphics.drawable.Drawable, name: String) {

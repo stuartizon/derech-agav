@@ -35,6 +35,9 @@ import java.time.ZoneId
  *
  * Each street whose story starts is saved in [walked], in [scope], so it stays colored in once
  * the app closes, unless you [resetProgress].
+ *
+ * Ending a walk after its first story sums it up in [summary], until it's dismissed or the next
+ * walk starts. It's kept only while the app runs, so a summary never turns up later.
  */
 class Walk(
     val playback: Playback,
@@ -73,6 +76,16 @@ class Walk(
         if (firstStoryAt == null && storiesHeard > 0) firstStoryAt = clock()
     }
 
+    /** What the last walk came to, from when it ends until it's dismissed, or null. */
+    var summary: WalkSummary? by mutableStateOf(null)
+        private set
+
+    /** The streets walked before this walk, so the summary can tell which are new. */
+    private var walkedBeforeWalk: Set<Int> = emptySet()
+
+    /** The streets this walk has found you on, by ID, whether or not their stories have started. */
+    private var streetsOnWalk: Set<Int> = emptySet()
+
     /** Whether the walk is still finding where you are: it has had no fix accurate enough to use. */
     var finding by mutableStateOf(false)
         private set
@@ -110,6 +123,7 @@ class Walk(
      */
     suspend fun resetProgress() {
         if (inProgress) end()
+        summary = null
         walkedBefore = emptySet()
         startedBeforeReset = playback.started.size
         walked.clear()
@@ -136,6 +150,9 @@ class Walk(
     suspend fun start() {
         if (inProgress) return
         firstStoryAt = null
+        summary = null
+        walkedBeforeWalk = visitedStreets
+        streetsOnWalk = emptySet()
         startedBefore = playback.started.size
         inProgress = true
         finding = true
@@ -153,6 +170,7 @@ class Walk(
         offStreet = !finding && detector.current == null && detector.nearby.isEmpty()
         if (found == null || found == street) return
         street = found
+        streetsOnWalk = streetsOnWalk + listOfNotNull(found.id)
         playback.onStreet(stories?.forStreet(found), found.nameEn ?: found.name, found.id)
         noteFirstStory()
     }
@@ -168,6 +186,7 @@ class Walk(
     fun choose(choice: StreetChoice) {
         choices = emptyList()
         street = choice.street
+        streetsOnWalk = streetsOnWalk + listOfNotNull(choice.street.id)
         playback.play(choice.story, choice.street.nameEn ?: choice.street.name, choice.street.id)
         noteFirstStory()
     }
@@ -184,8 +203,12 @@ class Walk(
         return if (nearby.toSet() == choices.toSet()) choices else nearby
     }
 
-    /** Ends the walk, stopping the story and emptying the player, as the walk is over. */
+    /**
+     * Ends the walk, stopping the story and emptying the player, as the walk is over, and sums it
+     * up if any story started on it.
+     */
     fun end() {
+        if (inProgress && storiesHeard > 0) summary = summarize()
         inProgress = false
         detector = null
         street = null
@@ -193,6 +216,25 @@ class Walk(
         finding = false
         offStreet = false
         playback.stop()
+    }
+
+    /** Forgets the last walk's summary, once it's been seen. */
+    fun dismissSummary() {
+        summary = null
+    }
+
+    /**
+     * Sums up this walk: every street it found you on, even those whose stories it skipped, those
+     * colored in for the first time, and the stories met for the first time. A story is new only if none of its streets was walked before, so walking a
+     * second street named after someone already met colors it in without meeting them again.
+     */
+    private fun summarize(): WalkSummary {
+        val heard = playback.started.drop(startedBefore)
+        val heardStreets = heard.mapNotNull { it.streetId }.toSet()
+        val newStreets = heardStreets.filter { it !in walkedBeforeWalk }.toSet()
+        val newStories = heard.filter { it.streetId in newStreets }.map { it.story }.distinctBy { it.id }
+            .filter { story -> stories?.streetsOf(story).orEmpty().none { it in walkedBeforeWalk } }
+        return WalkSummary(minutes(), (streetsOnWalk + heardStreets).size, newStreets.size, newStories)
     }
 }
 

@@ -1217,7 +1217,47 @@ class AppScreensTest {
         composeRule.waitForIdle()
 
         composeRule.onAllNodesWithTag("full player").assertCountEquals(0)
-        composeRule.onAllNodesWithText("Meir Dizengoff").assertCountEquals(0)
+        composeRule.onAllNodesWithText("Walk in progress").assertCountEquals(0)
+    }
+
+    @Test
+    fun `ending a walk after a story sums it up over the map, and Done closes it`() {
+        startWalk()
+        hearDizengoff()
+
+        walk.end()
+        composeRule.waitForIdle()
+        composeRule.onNodeWithText("Walk finished").assertIsDisplayed()
+        composeRule.onNodeWithText("Meir Dizengoff").assertIsDisplayed()
+
+        composeRule.onNodeWithText("Done").performClick()
+        composeRule.waitForIdle()
+
+        composeRule.onAllNodesWithText("Walk finished").assertCountEquals(0)
+    }
+
+    @Test
+    fun `My Tel Aviv on the walk's summary opens My Tel Aviv`() {
+        startWalk()
+        hearDizengoff()
+        walk.end()
+        composeRule.waitForIdle()
+
+        composeRule.onNodeWithText("My Tel Aviv").performClick()
+        composeRule.waitForIdle()
+
+        composeRule.onAllNodesWithText("Walk finished").assertCountEquals(0)
+        composeRule.onNodeWithText("My Tel Aviv").assertIsDisplayed()
+    }
+
+    @Test
+    fun `a walk ended before any story isn't summed up`() {
+        startWalk()
+
+        walk.end()
+        composeRule.waitForIdle()
+
+        composeRule.onAllNodesWithText("Walk finished").assertCountEquals(0)
     }
 
     @Test

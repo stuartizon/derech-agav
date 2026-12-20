@@ -1,0 +1,96 @@
+package com.derechagav.walk
+
+import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.junit4.v2.createComposeRule
+import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.performClick
+import com.derechagav.stories.recordedStory
+import com.derechagav.ui.theme.DerechAgavTheme
+import org.junit.Assert.assertEquals
+import org.junit.Rule
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.RobolectricTestRunner
+import org.robolectric.annotation.Config
+
+@RunWith(RobolectricTestRunner::class)
+@Config(sdk = [34])
+class WalkSummarySheetTest {
+
+    @get:Rule
+    val composeRule = createComposeRule()
+
+    private var dones = 0
+    private var myTelAvivs = 0
+
+    private fun show(summary: WalkSummary) {
+        composeRule.setContent {
+            DerechAgavTheme {
+                WalkSummarySheet(summary, onMyTelAviv = { myTelAvivs++ }, onDone = { dones++ })
+            }
+        }
+    }
+
+    private fun stories(vararg names: String) = names.mapIndexed { i, name -> recordedStory(id = i, name = name, text = "A story.") }
+
+    @Test
+    fun `shows the time walked, the streets walked and the new streets colored in`() {
+        show(WalkSummary(minutes = 25, streets = 5, newStreets = 3, newStories = stories("Meir Dizengoff")))
+
+        composeRule.onNodeWithText("Walk finished").assertIsDisplayed()
+        composeRule.onNodeWithText("Nice walk. Here's how it went.").assertIsDisplayed()
+        composeRule.onNodeWithText("25 min").assertIsDisplayed()
+        composeRule.onNodeWithText("5").assertIsDisplayed()
+        composeRule.onNodeWithText("3").assertIsDisplayed()
+    }
+
+    @Test
+    fun `an hour or more shows as hours and minutes, to fit on one line`() {
+        show(WalkSummary(minutes = 130, streets = 41, newStreets = 30, newStories = emptyList()))
+
+        composeRule.onNodeWithText("2h 10m").assertIsDisplayed()
+    }
+
+    @Test
+    fun `names each of up to four new stories`() {
+        show(WalkSummary(minutes = 25, streets = 4, newStreets = 4, newStories = stories("Meir Dizengoff", "Moses ibn Ezra", "Ahad Ha'am", "Edmund Allenby")))
+
+        composeRule.onNodeWithText("NEW STORIES HEARD").assertIsDisplayed()
+        composeRule.onNodeWithText("Meir Dizengoff").assertIsDisplayed()
+        composeRule.onNodeWithText("Edmund Allenby").assertIsDisplayed()
+    }
+
+    @Test
+    fun `more than four new stories names the first two and counts the others`() {
+        show(WalkSummary(minutes = 130, streets = 41, newStreets = 30, newStories = stories("Meir Dizengoff", "Hayim Nahman Bialik", "Theodor Herzl", "Ahad Ha'am", "Edmund Allenby")))
+
+        composeRule.onNodeWithText("Meir Dizengoff, Hayim Nahman Bialik and 3 others").assertIsDisplayed()
+    }
+
+    @Test
+    fun `with nothing new, says so, counts no new streets and shows no new stories`() {
+        show(WalkSummary(minutes = 40, streets = 6, newStreets = 0, newStories = emptyList()))
+
+        composeRule.onNodeWithText("No new streets this time.").assertIsDisplayed()
+        composeRule.onNodeWithText("0").assertIsDisplayed()
+        composeRule.onNodeWithText("NEW STORIES HEARD").assertDoesNotExist()
+    }
+
+    @Test
+    fun `Done closes it`() {
+        show(WalkSummary(minutes = 25, streets = 1, newStreets = 1, newStories = stories("Meir Dizengoff")))
+
+        composeRule.onNodeWithText("Done").performClick()
+
+        assertEquals(1, dones)
+    }
+
+    @Test
+    fun `My Tel Aviv opens My Tel Aviv`() {
+        show(WalkSummary(minutes = 25, streets = 1, newStreets = 1, newStories = stories("Meir Dizengoff")))
+
+        composeRule.onNodeWithText("My Tel Aviv").performClick()
+
+        assertEquals(1, myTelAvivs)
+    }
+}
