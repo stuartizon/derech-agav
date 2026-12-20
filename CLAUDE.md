@@ -1,6 +1,6 @@
 # CLAUDE.md
 
-Guidance for Claude working in this repository. The README, the app's README and CONTRIBUTING.md, imported below, cover the project, structure, how to build the app and how we work. Read [pipeline/README.md](pipeline/README.md) before working on the pipeline. Follow them as written. This file adds what they don't say.
+Guidance for Claude working in this repository. The README, the app's README and CONTRIBUTING.md, imported below, cover the project, structure, how to build the app and how we work. Read [pipeline/README.md](pipeline/README.md) before working on the pipeline, and [review/README.md](review/README.md) before working on the review site. Follow them as written. This file adds what they don't say.
 
 @README.md
 
