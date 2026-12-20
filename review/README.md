@@ -1,0 +1,26 @@
+# Review site
+
+A small website, at [files.derechagav.com/review/index.html](https://files.derechagav.com/review/index.html), for checking the published stories without the app. Every story is in a list down the side, and the one picked is shown beside it, with its picture and credit, its recording and its text. ↑ and ↓ move through the list, and space plays or pauses. Search finds stories by name, text or number, and **No picture only** shows the stories still without a picture. A link to a story, such as `index.html#409`, opens it.
+
+It shows what the app downloads. It reads the manifest the app reads, then the stories file the manifest names, and plays the recordings and shows the pictures from the same place. So it changes as soon as stories are published from `main`, with nothing of its own to upload.
+
+## How it's built
+
+Plain HTML, CSS and JavaScript, with no framework and no build step, kept on R2 under `review/`, beside what the app downloads. Being on the same site as the manifest and the stories file lets the page read them.
+
+| File | What |
+| --- | --- |
+| `public/` | The page: `index.html`, `style.css`, `app.js` for the page itself, and `stories.js` for what it shows, kept apart so the tests can run it |
+| `test/` | Tests, run with Node's own test runner |
+| `vite.config.js` | Settings for Vite's dev server, which serves the page on your own computer, for trying changes. Nothing is built |
+
+## Running it
+
+With Node 22 or later, from this folder:
+
+```sh
+npm test     # run the tests
+npm start    # serve the page with Vite on http://localhost:8000/review/, with the live stories
+```
+
+The **Review site** workflow runs the tests on pull requests that change this folder, and uploads `public/` to R2 when it changes on `main`.

@@ -10,6 +10,7 @@ The stories start from the municipality's street guide, translated into English 
 | --- | --- |
 | [`app/`](app/README.md) | Android app (Kotlin, Jetpack Compose): how to install, build and test it |
 | [`pipeline/`](pipeline/README.md) | Content pipeline (Python, run in Docker): the map, street shapes, stories, recordings and pictures |
+| [`review/`](review/README.md) | Review site (HTML and JavaScript): every published story on one page, to check pictures, recordings and text without the app |
 | [`docs/product.md`](docs/product.md) | Product: audience, screens, gamification, what comes later |
 | [`docs/design.md`](docs/design.md) | Design: colours, type, buttons, pictures, copy |
 | [`docs/adr/`](docs/adr/README.md) | Architecture decision records: why things are built the way they are |
