@@ -52,7 +52,7 @@ fun StoryDetails(nowPlaying: NowPlaying, controls: PlayerControls) {
             }
         }
     }
-    StoryName(nowPlaying.story.name, Modifier.padding(start = 28.dp, top = 6.dp, end = 28.dp))
+    StoryName(nowPlaying.story.name, Modifier.padding(top = 6.dp))
     Text(
         text = nowPlaying.street,
         fontFamily = BrandFontFamily,
