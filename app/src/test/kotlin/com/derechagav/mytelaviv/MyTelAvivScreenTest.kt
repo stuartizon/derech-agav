@@ -1,11 +1,12 @@
 package com.derechagav.mytelaviv
 
+import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.junit4.v2.createComposeRule
+import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithText
 import com.derechagav.stories.recordedStory
 import com.derechagav.ui.theme.DerechAgavTheme
-import org.junit.Assert.assertEquals
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -19,7 +20,7 @@ class MyTelAvivScreenTest {
     @get:Rule
     val composeRule = createComposeRule()
 
-    private fun show(collected: Collected) {
+    private fun show(collected: Collected?) {
         composeRule.setContent {
             DerechAgavTheme { MyTelAvivScreen(collected, onBack = {}, onAbout = {}) }
         }
@@ -46,5 +47,14 @@ class MyTelAvivScreenTest {
         show(Collected(stories = emptyList(), streets = 0, allStories = 1851, allStreets = 1930))
 
         composeRule.onNodeWithText("Your stories collect here").assertIsDisplayed()
+    }
+
+    @Test
+    fun `while the stories are being read, shows neither the counts nor the empty state`() {
+        show(null)
+
+        composeRule.onNodeWithText("My Tel Aviv").assertIsDisplayed()
+        composeRule.onAllNodesWithText("stories heard").assertCountEquals(0)
+        composeRule.onAllNodesWithText("Your stories collect here").assertCountEquals(0)
     }
 }
