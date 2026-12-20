@@ -1,13 +1,24 @@
-// The review site's page: loads the published stories and shows a card for each.
+// The review site's page: a list of the published stories, and the one picked shown beside it.
 
-import { duration, MANIFEST, pictureUrl, recordingUrl, shown, storiesUrl } from "./stories.js";
+import {
+  duration,
+  MANIFEST,
+  neighbour,
+  pictureUrl,
+  recordingUrl,
+  shown,
+  storiesUrl,
+} from "./stories.js";
 
 const status = document.getElementById("status");
 const list = document.getElementById("stories");
 const search = document.getElementById("search");
 const noPicture = document.getElementById("no-picture");
+const detail = document.getElementById("story");
 
 let stories = [];
+let showing = [];
+let picked = null;
 
 function element(tag, className, text) {
   const node = document.createElement(tag);
@@ -16,66 +27,113 @@ function element(tag, className, text) {
   return node;
 }
 
-function card(story) {
+function count(number) {
+  return number.toLocaleString("en-US");
+}
+
+function row(story) {
+  const button = element("button");
+  button.dataset.id = story.id;
+  const url = pictureUrl(story);
+  if (url) {
+    const thumb = element("img", "thumb");
+    thumb.src = url;
+    thumb.alt = "";
+    thumb.loading = "lazy";
+    button.append(thumb);
+  } else {
+    button.append(element("span", "thumb"));
+  }
+  button.append(
+    element("span", "row-name", story.name),
+    element("span", "row-length", duration(story.recording.seconds)),
+  );
+  const item = element("li");
+  item.append(button);
+  return item;
+}
+
+function show(story) {
   const article = element("article");
   const url = pictureUrl(story);
   if (url) {
     const picture = element("img", "picture");
     picture.src = url;
     picture.alt = story.name;
-    picture.loading = "lazy";
     article.append(picture);
   } else {
     article.append(element("div", "picture no-picture", "No picture"));
   }
-
-  const details = element("div");
   const heading = element("h2", null, story.name);
   heading.append(element("span", "number", `#${story.id}`));
-  details.append(heading);
+  article.append(heading);
   if (story.picture) {
     const { author, licence } = story.picture.credit;
-    details.append(element("p", "credit", `Picture: ${[author, licence].filter(Boolean).join(", ")}`));
+    article.append(element("p", "credit", `Picture: ${[author, licence].filter(Boolean).join(", ")}`));
   }
   const audio = element("audio");
   audio.controls = true;
-  audio.preload = "none";
+  audio.preload = "metadata";
   audio.src = recordingUrl(story);
-  details.append(audio, element("p", "credit", duration(story.recording.seconds)));
-  article.append(details, element("p", "text", story.text));
-  return article;
+  article.append(audio, element("p", "text", story.text));
+  detail.replaceChildren(article);
+  detail.scrollTop = 0;
 }
 
-function count(number) {
-  return number.toLocaleString("en-US");
+function pick(story) {
+  if (!story) return;
+  picked = story;
+  for (const button of list.querySelectorAll("[aria-current]")) button.removeAttribute("aria-current");
+  const button = list.querySelector(`[data-id="${story.id}"]`);
+  button?.setAttribute("aria-current", "true");
+  button?.scrollIntoView({ block: "nearest" });
+  history.replaceState(null, "", `#${story.id}`);
+  show(story);
 }
 
-function render() {
-  const showing = shown(stories, { query: search.value, noPicture: noPicture.checked });
+function filter() {
+  showing = shown(stories, { query: search.value, noPicture: noPicture.checked });
   const pictured = stories.filter((story) => story.picture).length;
   status.textContent =
     `${count(stories.length)} stories, ${count(pictured)} with a picture.` +
     (showing.length === stories.length ? "" : ` Showing ${count(showing.length)}.`);
-  list.replaceChildren(...showing.map(card));
+  list.replaceChildren(...showing.map(row));
+  if (picked) list.querySelector(`[data-id="${picked.id}"]`)?.setAttribute("aria-current", "true");
 }
 
-// Only one recording plays at a time.
-list.addEventListener(
-  "play",
-  (event) => {
-    for (const audio of list.querySelectorAll("audio")) {
-      if (audio !== event.target) audio.pause();
-    }
-  },
-  true,
-);
-search.addEventListener("input", render);
-noPicture.addEventListener("change", render);
+// Searching waits for a pause in typing, so the list isn't rebuilt on every key.
+let typing;
+search.addEventListener("input", () => {
+  clearTimeout(typing);
+  typing = setTimeout(filter, 200);
+});
+noPicture.addEventListener("change", filter);
+
+list.addEventListener("click", (event) => {
+  const button = event.target.closest("button");
+  if (button) pick(stories.find((story) => story.id === Number(button.dataset.id)));
+});
+
+document.addEventListener("keydown", (event) => {
+  if (event.target === search || event.metaKey || event.ctrlKey || event.altKey) return;
+  const step = { ArrowDown: 1, j: 1, ArrowUp: -1, k: -1 }[event.key];
+  if (step) {
+    event.preventDefault();
+    pick(neighbour(showing, picked?.id, step));
+  } else if (event.key === " " && picked) {
+    event.preventDefault();
+    const audio = detail.querySelector("audio");
+    if (audio.paused) audio.play();
+    else audio.pause();
+  }
+});
 
 try {
   const manifest = await (await fetch(MANIFEST, { cache: "no-cache" })).json();
   stories = (await (await fetch(storiesUrl(manifest))).json()).stories;
-  render();
+  filter();
+  const fromLink = stories.find((story) => `#${story.id}` === location.hash);
+  pick(fromLink ?? showing[0]);
 } catch (error) {
   status.textContent = `Couldn't load the stories: ${error.message}`;
 }

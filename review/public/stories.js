@@ -41,3 +41,13 @@ export function shown(stories, { query, noPicture }) {
     ...candidates.filter((story) => !named(story) && story.text.toLowerCase().includes(words)),
   ];
 }
+
+/**
+ * The story [step] places from the one with this [id] among [stories], staying at the first or
+ * last. From a story that isn't among them, the first.
+ */
+export function neighbour(stories, id, step) {
+  const at = stories.findIndex((story) => story.id === id);
+  if (at === -1) return stories[0];
+  return stories[Math.min(Math.max(at + step, 0), stories.length - 1)];
+}

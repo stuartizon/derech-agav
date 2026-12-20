@@ -9,14 +9,17 @@
 <script type="module" src="app.js"></script>
 </head>
 <body>
-<header>
-  <h1>Derech Agav stories</h1>
-  <p id="status">Loading the stories…</p>
-  <div class="controls">
+<aside>
+  <header>
+    <h1>Derech Agav stories</h1>
+    <p id="status">Loading the stories…</p>
     <input id="search" type="search" placeholder="Search by name, text or number" aria-label="Search">
-    <label><input id="no-picture" type="checkbox"> No picture only</label>
-  </div>
-</header>
-<main id="stories"></main>
+    <label class="filter"><input id="no-picture" type="checkbox"> No picture only</label>
+  </header>
+  <ol id="stories"></ol>
+</aside>
+<main id="story">
+  <p class="empty">Pick a story. Use ↑ and ↓ or J and K to move, and space to play or pause.</p>
+</main>
 </body>
 </html>
