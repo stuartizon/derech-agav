@@ -90,7 +90,8 @@ class WalkStory(val story: Story, val street: String, val streetId: Int?)
  * latest street you've walked onto plays, if it hasn't yet, skipping those in between. They stay
  * in the list, and [previous] and [next] go back and forward through it. A paused story, whether
  * you paused it or another app did by starting to play, stays paused when you walk onto a new
- * street, which waits in the list until you press play.
+ * street, which waits in the list until you press play. So does a new street after a story has
+ * finished, while another app is playing: you started your music, so it's left playing.
  *
  * It has no screen of its own: the mini player and the full player both show its [nowPlaying]
  * and call it from their buttons.
@@ -127,7 +128,7 @@ class Playback(private val narrator: Narrator) {
         if (story == null || walkStories.any { it.story.id == story.id }) return
         walkStories = walkStories + WalkStory(story, street, streetId)
         val current = nowPlaying
-        if (current == null || current.finished) {
+        if (current == null || current.finished && !narrator.anotherAppPlaying) {
             start(walkStories.lastIndex)
         } else {
             nowPlaying = current.copy(walkStories = walkStories)
