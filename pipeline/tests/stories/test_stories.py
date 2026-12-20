@@ -47,12 +47,8 @@ IMAGES = {
     "images": {
         "240": {
             "key": "p1",
-            "credit": {
-                "author": "Avraham Soskin",
-                "licence": "Public domain",
-                "licence_url": None,
-                "source": "https://commons.wikimedia.org/wiki/File:Bialik.jpg",
-            },
+            "credit": {"author": "Avraham Soskin", "licence": "Public domain"},
+            "page": "https://commons.wikimedia.org/wiki/File:Bialik.jpg",
         },
     }
 }
@@ -79,7 +75,8 @@ def test_gives_each_story_its_text_recording_picture_and_street_ids() -> None:
         "Born in Ukraine.",
         # Only hashes: the app finds the files from the manifest's base address.
         "recording": {"sha256": "b1", "seconds": 40.5},
-        "picture": IMAGES["images"]["240"],
+        # Only what the app shows, not the Commons page.
+        "picture": {"key": "p1", "credit": {"author": "Avraham Soskin", "licence": "Public domain"}},
         "streets": [300],
     }
 

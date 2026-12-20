@@ -73,12 +73,9 @@ def test_crops_each_image_named_by_what_it_is_made_from_and_credits_it(tmp_path:
     # The app downloads it from app/images/<key>.webp.
     assert bialik["key"] == image_name(BIALIK)
     webp = (tmp_path / f"{image_name(BIALIK)}.webp").read_bytes()
-    assert bialik["credit"] == {
-        "author": "Avraham Soskin",
-        "licence": "Public domain",
-        "licence_url": None,
-        "source": "https://commons.wikimedia.org/wiki/File:Bialik.jpg",
-    }
+    # The credit the app shows, and the Commons page, for the page for checking the images.
+    assert bialik["credit"] == {"author": "Avraham Soskin", "licence": "Public domain"}
+    assert bialik["page"] == "https://commons.wikimedia.org/wiki/File:Bialik.jpg"
     with Image.open(io.BytesIO(webp)) as image:
         assert (image.format, image.size) == ("WEBP", (768, 768))
 
@@ -157,5 +154,6 @@ def test_review_page_shows_each_image_with_its_credit(tmp_path: Path) -> None:
     # The page is on R2 too, in review/, beside app/.
     assert f'src="../app/images/{image_name(BIALIK)}.webp"' in page
     assert "Avraham Soskin" in page
+    assert 'href="https://commons.wikimedia.org/wiki/File:Bialik.jpg"' in page
     assert ">Av<" not in page
     assert "1 of 2 stories have an image" in page
