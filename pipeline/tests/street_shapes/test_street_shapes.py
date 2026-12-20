@@ -170,6 +170,16 @@ def test_writes_the_streets_as_geojson(fixture_extract: Path, tmp_path: Path) ->
     }
 
 
+def test_writes_the_city_limit_for_the_app_to_tell_when_you_re_outside(
+    fixture_extract: Path, tmp_path: Path
+) -> None:
+    out = build(fixture_extract, tmp_path, [])
+
+    city = shape(json.loads(out.read_text())["city"])
+    assert city.geom_type in ("Polygon", "MultiPolygon")
+    assert city.bounds == pytest.approx(CITY)
+
+
 def test_gives_each_street_the_id_in_its_row(fixture_extract: Path, tmp_path: Path) -> None:
     bialik = {"name_osm": "ביאליק", "id": 1234, "story": None, "name_en": "Bialik"}
 

@@ -1,5 +1,6 @@
 """Checks on the real street shapes, built from the OpenStreetMap extract, before publishing."""
 
+import json
 from pathlib import Path
 
 from shapely.geometry import Point, shape
@@ -54,6 +55,19 @@ def test_leaves_out_the_neighbouring_towns(features: list[dict]) -> None:
             if shape(f["geometry"]).distance(point) < 0.003
         ]
         assert near == [], f"Streets in {town}: {near}"
+
+
+def test_has_the_city_limit_with_the_city_inside_and_the_neighbouring_towns_outside(
+    built_streets: Path,
+) -> None:
+    city = shape(json.loads(built_streets.read_text())["city"])
+
+    # Dizengoff Square, Jaffa's clock tower and the beach at Gordon.
+    for point in [(34.77428, 32.07786), (34.75240, 32.05510), (34.76705, 32.08300)]:
+        assert city.contains(Point(point)), f"{point} should be inside the city"
+    # The middle of Ramat Gan, Givatayim, Bnei Brak and Holon.
+    for point in [(34.8243, 32.0824), (34.8105, 32.0710), (34.8338, 32.0870), (34.7790, 32.0158)]:
+        assert not city.contains(Point(point)), f"{point} should be outside the city"
 
 
 def test_every_street_has_a_shape(features: list[dict]) -> None:
