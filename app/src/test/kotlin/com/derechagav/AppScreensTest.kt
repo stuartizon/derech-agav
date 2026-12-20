@@ -42,6 +42,7 @@ import androidx.compose.ui.test.swipeDown
 import androidx.compose.ui.test.swipeLeft
 import androidx.compose.ui.test.swipeRight
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.width
 import androidx.lifecycle.Lifecycle
 import com.derechagav.map.CentreOnMe
 import android.Manifest.permission.POST_NOTIFICATIONS
@@ -789,6 +790,36 @@ class AppScreensTest {
         openMap()
 
         composeRule.onAllNodesWithContentDescription("My location").assertCountEquals(0)
+    }
+
+    @Test
+    fun `My location sits at the bottom right, just above Start a walk, which spans the map`() {
+        shadowOf(app).grantPermissions(ACCESS_FINE_LOCATION, ACCESS_COARSE_LOCATION)
+        openMap()
+
+        val map = composeRule.onNodeWithTag("map").getBoundsInRoot()
+        val myLocation = composeRule.onNodeWithContentDescription("My location").getBoundsInRoot()
+        val startWalk = composeRule.onNodeWithText("Start a walk").getBoundsInRoot()
+        assertTrue(map.right - myLocation.right <= 24.dp)
+        assertTrue(myLocation.bottom < startWalk.top)
+        assertTrue(startWalk.top - myLocation.bottom <= 32.dp)
+        assertTrue(startWalk.width >= map.width - 32.dp)
+    }
+
+    @Test
+    fun `My location stays put when the mini player takes Start a walk's place`() {
+        shadowOf(app).grantPermissions(ACCESS_FINE_LOCATION, ACCESS_COARSE_LOCATION)
+        openMap()
+        val beforeTheWalk = composeRule.onNodeWithContentDescription("My location").getBoundsInRoot()
+
+        runBlocking { walk.start() }
+        composeRule.waitForIdle()
+        hearDizengoff()
+        composeRule.onNodeWithContentDescription("Minimize").performClick()
+        composeRule.waitForIdle()
+
+        composeRule.onNodeWithTag("mini player").assertIsDisplayed()
+        assertEquals(beforeTheWalk, composeRule.onNodeWithContentDescription("My location").getBoundsInRoot())
     }
 
     /** Turns the phone's location on or off, as from its quick settings. */
