@@ -4,6 +4,7 @@ import android.Manifest.permission.ACCESS_BACKGROUND_LOCATION
 import android.Manifest.permission.ACCESS_COARSE_LOCATION
 import android.Manifest.permission.ACCESS_FINE_LOCATION
 import android.content.pm.PackageManager
+import android.location.LocationManager
 import android.provider.Settings
 import androidx.activity.ComponentActivity
 import androidx.compose.foundation.layout.Box
@@ -788,6 +789,91 @@ class AppScreensTest {
         openMap()
 
         composeRule.onAllNodesWithContentDescription("My location").assertCountEquals(0)
+    }
+
+    /** Turns the phone's location on or off, as from its quick settings. */
+    private fun setLocationOn(on: Boolean) {
+        shadowOf(activity.getSystemService(LocationManager::class.java)).setLocationEnabled(on)
+        composeRule.waitForIdle()
+    }
+
+    @Test
+    fun `with location turned off, a banner says so in place of Start a walk`() {
+        shadowOf(app).grantPermissions(ACCESS_FINE_LOCATION, ACCESS_COARSE_LOCATION)
+        setLocationOn(false)
+        openMap()
+
+        composeRule.onNodeWithText("Location is turned off").assertIsDisplayed()
+        composeRule.onNodeWithText("Walks need it to find your street").assertIsDisplayed()
+        composeRule.onAllNodesWithText("Start a walk").assertCountEquals(0)
+        assertFalse(mapShowsLocation)
+    }
+
+    @Test
+    fun `with location turned off, the My location button is there but greyed out, and does nothing`() {
+        shadowOf(app).grantPermissions(ACCESS_FINE_LOCATION, ACCESS_COARSE_LOCATION)
+        setLocationOn(false)
+        openMap()
+
+        composeRule.onNodeWithContentDescription("My location").assertIsDisplayed().assertIsNotEnabled().performClick()
+        composeRule.waitForIdle()
+
+        assertEquals(0, mapCentreRequests)
+    }
+
+    @Test
+    fun `the location turned off banner's Turn on opens the phone's location setting`() {
+        shadowOf(app).grantPermissions(ACCESS_FINE_LOCATION, ACCESS_COARSE_LOCATION)
+        setLocationOn(false)
+        openMap()
+
+        composeRule.onNodeWithText("Turn on").performClick()
+
+        assertEquals(Settings.ACTION_LOCATION_SOURCE_SETTINGS, shadowOf(activity).nextStartedActivity.action)
+    }
+
+    @Test
+    fun `turning location off while the map is open shows the banner at once, and turning it on takes it away`() {
+        shadowOf(app).grantPermissions(ACCESS_FINE_LOCATION, ACCESS_COARSE_LOCATION, POST_NOTIFICATIONS)
+        openMap()
+
+        setLocationOn(false)
+        composeRule.onNodeWithText("Location is turned off").assertIsDisplayed()
+
+        setLocationOn(true)
+        composeRule.onAllNodesWithText("Location is turned off").assertCountEquals(0)
+        composeRule.onNodeWithText("Start a walk").assertIsDisplayed()
+        assertTrue(mapShowsLocation)
+    }
+
+    @Test
+    fun `location turned on in the phone's settings takes the banner away on coming back`() {
+        shadowOf(app).grantPermissions(ACCESS_FINE_LOCATION, ACCESS_COARSE_LOCATION, POST_NOTIFICATIONS)
+        setLocationOn(false)
+        openMap()
+
+        shadowOf(activity.getSystemService(LocationManager::class.java)).setLocationEnabled(true)
+        leaveAndComeBack()
+
+        composeRule.onAllNodesWithText("Location is turned off").assertCountEquals(0)
+    }
+
+    @Test
+    fun `without location allowed, only the location banner shows, even with location turned off`() {
+        setLocationOn(false)
+        openMap()
+
+        composeRule.onNodeWithText("Allow precise location").assertIsDisplayed()
+        composeRule.onAllNodesWithText("Location is turned off").assertCountEquals(0)
+    }
+
+    @Test
+    fun `with location turned off, the notifications banner waits until it's back on`() {
+        shadowOf(app).grantPermissions(ACCESS_FINE_LOCATION, ACCESS_COARSE_LOCATION)
+        setLocationOn(false)
+        openMap()
+
+        composeRule.onAllNodesWithText("Turn on notifications").assertCountEquals(0)
     }
 
     @Test
