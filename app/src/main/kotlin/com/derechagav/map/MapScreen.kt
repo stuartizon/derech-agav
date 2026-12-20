@@ -71,9 +71,10 @@ import kotlinx.coroutines.flow.first
  *
  * Until every story has downloaded, a card at the bottom says how the [storyDownload] is getting
  * on, in place of Start a walk, whether or not location is allowed. Waiting for Wi-Fi, it
- * offers to [onUseMobileData] instead. Then, once [location] is
- * allowed and on, and no walk is in progress, a wide Start a walk button at the bottom, where the mini player goes, goes to [onStartWalk];
- * until then the banner is the way to allow it. Once a [walk] starts, the full
+ * offers to [onUseMobileData] instead. Then, while no walk is in
+ * progress, a wide Start a walk button at the bottom, where the mini player goes, goes to
+ * [onStartWalk] once [location] is allowed and on. Until then it's greyed out and does nothing,
+ * and the banner is the way to allow it. Once a [walk] starts, the full
  * player opens, with the walk at its top and End walk, going to [onEndWalk], at its bottom. A
  * street chosen there, when the walk can't tell which you're on, goes to [onChooseStreet]. Until
  * the walk's first story there's nothing to minimize to, so the full player stays open, and Back
@@ -217,10 +218,12 @@ fun MapScreen(
                         .padding(start = 10.dp, end = 10.dp, bottom = MINI_PLAYER_BOTTOM)
                         .heightIn(min = MINI_PLAYER_HEIGHT),
                 )
-            } else if (!walking && canFindYou) {
+            } else if (!walking) {
                 // As wide as the mini player, which takes its place, and centered on where it sits.
+                // Greyed out until the app can find you, so the bottom of the map is never empty.
                 StartWalkButton(
                     onClick = onStartWalk,
+                    enabled = canFindYou,
                     modifier = Modifier.padding(
                         start = 10.dp,
                         end = 10.dp,
