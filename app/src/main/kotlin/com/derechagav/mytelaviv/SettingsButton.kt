@@ -9,10 +9,10 @@ import androidx.compose.ui.res.stringResource
 import com.derechagav.R
 import com.derechagav.ui.theme.Ink
 
-/** The ⓘ at the top right of My Tel Aviv, which opens About. */
+/** The cog at the top right of My Tel Aviv, which opens About with its settings. */
 @Composable
-fun AboutButton(onClick: () -> Unit, modifier: Modifier = Modifier) {
+fun SettingsButton(onClick: () -> Unit, modifier: Modifier = Modifier) {
     IconButton(onClick = onClick, modifier = modifier) {
-        Icon(painterResource(R.drawable.ic_info), contentDescription = stringResource(R.string.about), tint = Ink)
+        Icon(painterResource(R.drawable.ic_settings), contentDescription = stringResource(R.string.settings_and_about), tint = Ink)
     }
 }

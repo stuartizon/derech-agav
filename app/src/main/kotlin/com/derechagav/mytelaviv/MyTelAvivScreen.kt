@@ -34,7 +34,7 @@ import com.derechagav.ui.theme.Sand
  * or, before any, how they get here.
  * Until the stories have been read, [collected] is null and only the top bar shows, so it never
  * says you've heard nothing when you have. The back arrow and Android's Back go to [onBack],
- * and the ⓘ opens [onAbout].
+ * and the cog opens [onAbout].
  */
 @Composable
 fun MyTelAvivScreen(collected: Collected?, onBack: () -> Unit, onAbout: () -> Unit, modifier: Modifier = Modifier) {
@@ -48,7 +48,7 @@ fun MyTelAvivScreen(collected: Collected?, onBack: () -> Unit, onAbout: () -> Un
             ) {
                 BackButton(onClick = onBack)
                 ScreenTitle(stringResource(R.string.my_tel_aviv), Modifier.weight(1f).padding(start = 4.dp))
-                AboutButton(onClick = onAbout)
+                SettingsButton(onClick = onAbout)
             }
             if (collected == null) return@Column
             var query by rememberSaveable { mutableStateOf("") }
