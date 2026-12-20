@@ -1,10 +1,8 @@
 package com.derechagav.map
 
 import androidx.activity.compose.BackHandler
-import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.navigationBarsPadding
@@ -55,14 +53,15 @@ import kotlinx.coroutines.flow.first
  * OpenStreetMap's attribution guidelines allow.
  *
  * Until the user allows [location], a banner asks for it, and once it's allowed a My location
- * button in the top right corner moves the map back to where the user is. The banner has no way
+ * button in the bottom right corner, above the mini player or Start a walk, moves the map back
+ * to where the user is. The banner has no way
  * to dismiss it, since the app can't do anything without location, and it stays after the user
  * declines. With location allowed but turned off on the phone, as [locationSetting] says, a
  * banner in the same place says so, with a button that opens the phone's location setting, and
  * the map acts as if location weren't allowed until it's back on, except that the My location
  * button stays, greyed out. Once location is allowed and
  * on, a banner in the same place asks for [notifications], until
- * they're allowed or it's answered, so there's only ever one banner. A My Tel Aviv button, in the top right corner too, or under the banner, goes to
+ * they're allowed or it's answered, so there's only ever one banner. A round My Tel Aviv avatar, in the top right corner or under the banner, goes to
  * [onMyTelAviv]. While there's a
  * story [nowPlaying], a mini player floats near the bottom of the map. Tapping it slides the full player up over
  * everything, and swiping that down, its arrow or Back slides it away again, following the
@@ -72,7 +71,7 @@ import kotlinx.coroutines.flow.first
  * Until every story has downloaded, a card at the bottom says how the [storyDownload] is getting
  * on, in place of Start a walk, whether or not location is allowed. Waiting for Wi-Fi, it
  * offers to [onUseMobileData] instead. Then, once [location] is
- * allowed and on, and no walk is in progress, a Start a walk button at the bottom goes to [onStartWalk];
+ * allowed and on, and no walk is in progress, a wide Start a walk button at the bottom, where the mini player goes, goes to [onStartWalk];
  * until then the banner is the way to allow it. Once a [walk] starts, the full
  * player opens, with the walk at its top and End walk, going to [onEndWalk], at its bottom. A
  * street chosen there, when the walk can't tell which you're on, goes to [onChooseStreet]. Until
@@ -171,15 +170,25 @@ fun MapScreen(
                     modifier = Modifier.padding(12.dp),
                 )
             }
-            // Material's 16 dp margin for floating action buttons, and 8 dp between them.
-            Row(
-                horizontalArrangement = Arrangement.spacedBy(8.dp),
-                modifier = Modifier.padding(start = 16.dp, end = 16.dp, top = if (canFindYou && !askForNotifications) 16.dp else 4.dp),
-            ) {
-                // Greyed out while location is turned off, rather than gone, so it's clear what's missing.
-                if (location.granted) MyLocationButton(onClick = centreOnMe::centre, enabled = locationSetting.on)
-                MyTelAvivButton(onClick = onMyTelAviv)
-            }
+            // 12 dp, plus the 4 dp the avatar keeps around its circle for a 48 dp touch target,
+            // lines the circle up with Material's 16 dp margin.
+            MyTelAvivButton(
+                onClick = onMyTelAviv,
+                modifier = Modifier.padding(end = 12.dp, top = if (canFindYou && !askForNotifications) 12.dp else 0.dp),
+            )
+        }
+        // Greyed out while location is turned off, rather than gone, so it's clear what's missing.
+        // It stays in one place, Material's 16 dp above the mini player, whether the bottom holds
+        // the mini player or Start a walk, so it never jumps.
+        if (location.granted) {
+            MyLocationButton(
+                onClick = centreOnMe::centre,
+                enabled = locationSetting.on,
+                modifier = Modifier
+                    .align(Alignment.BottomEnd)
+                    .navigationBarsPadding()
+                    .padding(end = 16.dp, bottom = MINI_PLAYER_BOTTOM + MINI_PLAYER_HEIGHT + 16.dp),
+            )
         }
         Column(
             horizontalAlignment = Alignment.End,
@@ -205,12 +214,14 @@ fun MapScreen(
                     modifier = Modifier.padding(start = 16.dp, end = 16.dp, bottom = 16.dp),
                 )
             } else if (!walking && canFindYou) {
-                // Material's 16 dp margin for a floating action button.
+                // As wide as the mini player, which takes its place, and centered on where it sits.
                 StartWalkButton(
                     onClick = onStartWalk,
-                    modifier = Modifier
-                        .align(Alignment.CenterHorizontally)
-                        .padding(bottom = 16.dp),
+                    modifier = Modifier.padding(
+                        start = 10.dp,
+                        end = 10.dp,
+                        bottom = MINI_PLAYER_BOTTOM + (MINI_PLAYER_HEIGHT - 56.dp) / 2,
+                    ),
                 )
             }
             // Hidden once the full player covers it, so there's only one of each button.
@@ -242,6 +253,12 @@ fun MapScreen(
         }
     }
 }
+
+/** How far the mini player floats above the bottom of the screen. */
+private val MINI_PLAYER_BOTTOM = 18.dp
+
+/** The mini player's height: its 48 dp portrait, 8 dp above and below, and its progress line. */
+private val MINI_PLAYER_HEIGHT = 73.dp
 
 /** Takes no height, and draws just above where it's placed, [gap] above. */
 private fun Modifier.floatAbove(gap: Dp) = layout { measurable, constraints ->
