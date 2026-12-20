@@ -31,11 +31,8 @@ data class Recording(val uri: String, val seconds: Float) {
 /** A picture of who or what a story is about: the [uri] of its file, downloaded to the phone, and its [credit]. */
 data class Picture(val uri: String, val credit: Credit)
 
-/**
- * Who a picture is by, if that's known, its [licence], with a link to its terms if it has any,
- * and its [source], its page on Wikimedia Commons.
- */
-data class Credit(val author: String?, val licence: String, val licenceUrl: String?, val source: String)
+/** Who a picture is by, if that's known, and its [licence]. */
+data class Credit(val author: String?, val licence: String)
 
 /** The stories, by the permanent IDs of the streets that tell them. */
 class Stories(private val byStreetId: Map<Int, Story>) {
@@ -99,8 +96,6 @@ class Stories(private val byStreetId: Map<Int, Story>) {
                 credit = Credit(
                     author = credit.optStringOrNull("author"),
                     licence = credit.getString("licence"),
-                    licenceUrl = credit.optStringOrNull("licence_url"),
-                    source = credit.getString("source"),
                 ),
             )
         }

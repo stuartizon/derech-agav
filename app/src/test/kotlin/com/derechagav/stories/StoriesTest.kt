@@ -73,8 +73,6 @@ class StoriesTest {
                     credit = Credit(
                         author = "Unknown author",
                         licence = "Public domain",
-                        licenceUrl = null,
-                        source = "https://commons.wikimedia.org/wiki/File:Meir_Dizengoff.jpg",
                     ),
                 ),
             ),

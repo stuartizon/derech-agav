@@ -23,8 +23,6 @@ class PictureCreditTest {
     private val herzl = Credit(
         author = "Ephraim Moses Lilien",
         licence = "CC BY-SA 4.0",
-        licenceUrl = "https://creativecommons.org/licenses/by-sa/4.0",
-        source = "https://commons.wikimedia.org/wiki/File:Herzl.jpg",
     )
 
     @Test

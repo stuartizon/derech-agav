@@ -55,8 +55,6 @@ fun dizengoffPicture(): Picture {
         credit = Credit(
             author = "Unknown author",
             licence = "Public domain",
-            licenceUrl = null,
-            source = "https://commons.wikimedia.org/wiki/File:Meir_Dizengoff.jpg",
         ),
     )
 }
@@ -72,6 +70,6 @@ fun testPicture(name: String): Picture {
     }
     return Picture(
         uri = Uri.fromFile(file).toString(),
-        credit = Credit(author = null, licence = "Public domain", licenceUrl = null, source = "https://commons.wikimedia.org/"),
+        credit = Credit(author = null, licence = "Public domain"),
     )
 }
