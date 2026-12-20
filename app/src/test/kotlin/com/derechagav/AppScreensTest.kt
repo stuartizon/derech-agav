@@ -789,10 +789,13 @@ class AppScreensTest {
     }
 
     @Test
-    fun `without location, the map has no My location button`() {
+    fun `without location, the My location button is there but greyed out, and does nothing`() {
         openMap()
 
-        composeRule.onAllNodesWithContentDescription("My location").assertCountEquals(0)
+        composeRule.onNodeWithContentDescription("My location").assertIsDisplayed().assertIsNotEnabled().performClick()
+        composeRule.waitForIdle()
+
+        assertEquals(0, mapCentreRequests)
     }
 
     @Test

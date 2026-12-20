@@ -53,14 +53,13 @@ import kotlinx.coroutines.flow.first
  * when the map opens, and fades after a few seconds or as soon as the map is touched, which
  * OpenStreetMap's attribution guidelines allow.
  *
- * Until the user allows [location], a banner asks for it, and once it's allowed a My location
- * button in the bottom right corner, above the mini player or Start a walk, moves the map back
- * to where the user is. The banner has no way
+ * Until the user allows [location], a banner asks for it. A My location button in the bottom
+ * right corner, above the mini player or Start a walk, moves the map back to where the user is;
+ * until location is allowed and on, it's greyed out and does nothing. The banner has no way
  * to dismiss it, since the app can't do anything without location, and it stays after the user
  * declines. With location allowed but turned off on the phone, as [locationSetting] says, a
  * banner in the same place says so, with a button that opens the phone's location setting, and
- * the map acts as if location weren't allowed until it's back on, except that the My location
- * button stays, greyed out. Once location is allowed and
+ * the map acts as if location weren't allowed until it's back on. Once location is allowed and
  * on, a banner in the same place asks for [notifications], until
  * they're allowed or it's answered, so there's only ever one banner. A round My Tel Aviv avatar, in the top right corner or under the banner, goes to
  * [onMyTelAviv]. While there's a
@@ -179,19 +178,17 @@ fun MapScreen(
                 modifier = Modifier.padding(end = 24.dp, top = if (canFindYou && !askForNotifications) 16.dp else 4.dp),
             )
         }
-        // Greyed out while location is turned off, rather than gone, so it's clear what's missing.
-        // It stays in one place, Material's 16 dp above the mini player, whether the bottom holds
-        // the mini player or Start a walk, so it never jumps.
-        if (location.granted) {
-            MyLocationButton(
-                onClick = centreOnMe::centre,
-                enabled = locationSetting.on,
-                modifier = Modifier
-                    .align(Alignment.BottomEnd)
-                    .navigationBarsPadding()
-                    .padding(end = 16.dp, bottom = MINI_PLAYER_BOTTOM + MINI_PLAYER_HEIGHT + 16.dp),
-            )
-        }
+        // Greyed out until location is allowed and on, rather than gone, so it's clear what's
+        // missing. It stays in one place, Material's 16 dp above the mini player, whether the
+        // bottom holds the mini player or Start a walk, so it never jumps.
+        MyLocationButton(
+            onClick = centreOnMe::centre,
+            enabled = canFindYou,
+            modifier = Modifier
+                .align(Alignment.BottomEnd)
+                .navigationBarsPadding()
+                .padding(end = 16.dp, bottom = MINI_PLAYER_BOTTOM + MINI_PLAYER_HEIGHT + 16.dp),
+        )
         Column(
             horizontalAlignment = Alignment.End,
             modifier = Modifier
