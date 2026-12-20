@@ -24,6 +24,7 @@ class RecordingPlayer(context: Context) : Narrator {
     // Each play() starts a new generation, so callbacks for what played before are dropped.
     private var generation = 0
     private var onPosition: (Long) -> Unit = {}
+    private var onPaused: () -> Unit = {}
     private var onDone: () -> Unit = {}
 
     private val player: ExoPlayer by lazy {
@@ -32,9 +33,11 @@ class RecordingPlayer(context: Context) : Narrator {
             .setContentType(C.AUDIO_CONTENT_TYPE_SPEECH)
             .build()
         ExoPlayer.Builder(context)
-            // It doesn't pause itself for other sounds: the walk's own controls and media
-            // session pause it.
-            .setAudioAttributes(speech, false)
+            // Takes turns with other apps' sound, as music apps do: playing pauses them, and
+            // when one of them starts playing, this pauses. As the recordings are speech, it
+            // pauses rather than plays on quietly under a short sound such as a navigation
+            // prompt, and plays on after it.
+            .setAudioAttributes(speech, true)
             // Keeps the phone awake enough to play on with the screen off.
             .setWakeMode(C.WAKE_MODE_LOCAL)
             .build()
@@ -47,6 +50,12 @@ class RecordingPlayer(context: Context) : Narrator {
         }
 
         override fun onPlayerError(error: PlaybackException) = finish()
+
+        override fun onPlayWhenReadyChanged(playWhenReady: Boolean, reason: Int) {
+            if (!playWhenReady && reason == Player.PLAY_WHEN_READY_CHANGE_REASON_AUDIO_FOCUS_LOSS) {
+                pausedForAnotherApp()
+            }
+        }
     }
 
     private val tick = object : Runnable {
@@ -65,6 +74,7 @@ class RecordingPlayer(context: Context) : Narrator {
     ) {
         generation++
         this.onPosition = onPosition
+        this.onPaused = onPaused
         this.onDone = onDone
         player.setMediaItem(MediaItem.fromUri(story.recording.uri), fromMillis)
         player.prepare()
@@ -84,6 +94,13 @@ class RecordingPlayer(context: Context) : Narrator {
         val playing = generation
         main.removeCallbacks(tick)
         main.post { if (playing == generation) onDone() }
+    }
+
+    /** Stops ticking and says another app has paused it, if nothing else has played since. */
+    private fun pausedForAnotherApp() {
+        val playing = generation
+        main.removeCallbacks(tick)
+        main.post { if (playing == generation) onPaused() }
     }
 
     private companion object {

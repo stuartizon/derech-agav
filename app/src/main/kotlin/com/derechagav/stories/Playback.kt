@@ -85,7 +85,9 @@ class WalkStory(val story: Story, val street: String, val streetId: Int?)
  * the same person, neither adds it again nor plays it again. A story plays at once if nothing else
  * is playing. A new street mid-story waits for the story to finish, and then the story of the
  * latest street you've walked onto plays, if it hasn't yet, skipping those in between. They stay
- * in the list, and [previous] and [next] go back and forward through it.
+ * in the list, and [previous] and [next] go back and forward through it. A paused story, whether
+ * you paused it or another app did by starting to play, stays paused when you walk onto a new
+ * street, which waits in the list until you press play.
  *
  * It has no screen of its own: the mini player and the full player both show its [nowPlaying]
  * and call it from their buttons.
@@ -230,7 +232,7 @@ class Playback(private val narrator: Narrator) {
                 position = millis
                 nowPlaying = nowPlaying?.copy(progress = millis.toFloat() / story.recording.millis)
             },
-            onPaused = {},
+            onPaused = ::pause,
             onDone = ::onDone,
         )
     }
