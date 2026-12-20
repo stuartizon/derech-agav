@@ -1,5 +1,8 @@
 package com.derechagav
 
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.slideInHorizontally
+import androidx.compose.animation.slideOutHorizontally
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
@@ -48,7 +51,8 @@ import kotlinx.coroutines.launch
  * app closes, unless progress is reset in About, which ends any walk first.
  *
  * My Tel Aviv, opened from the map, and About, opened from My Tel Aviv, each cover the screen
- * before it, and the back arrow or Android's Back uncovers it again. When asked to [openAbout],
+ * before it, and the back arrow or Android's Back uncovers it again. My Tel Aviv slides in from
+ * the right edge as it opens and back out to the right as it closes. When asked to [openAbout],
  * such as from the notification while the stories update, About opens at once over both, without
  * onboarding, since the stories only update once they've downloaded, and [onAboutOpened] is told.
  *
@@ -142,7 +146,11 @@ fun AppScreens(
                     onDone = theWalk::dismissSummary,
                 )
             }
-            if (showMyTelAviv) {
+            AnimatedVisibility(
+                visible = showMyTelAviv,
+                enter = slideInHorizontally { it },
+                exit = slideOutHorizontally { it },
+            ) {
                 MyTelAvivScreen(
                     collected = stories?.let { Collected.of(theWalk.visitedStreets, it) },
                     onBack = { showMyTelAviv = false },
