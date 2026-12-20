@@ -5,6 +5,7 @@ import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.performTextInput
 import com.derechagav.stories.recordedStory
 import com.derechagav.ui.theme.DerechAgavTheme
 import org.junit.Rule
@@ -56,5 +57,36 @@ class MyTelAvivScreenTest {
         composeRule.onNodeWithText("My Tel Aviv").assertIsDisplayed()
         composeRule.onAllNodesWithText("stories heard").assertCountEquals(0)
         composeRule.onAllNodesWithText("Your stories collect here").assertCountEquals(0)
+    }
+
+    @Test
+    fun `searching shows only the stories heard whose name matches`() {
+        val stories = listOf(
+            recordedStory(id = 740, name = "Theodor Herzl", text = "The father of Zionism."),
+            recordedStory(id = 456, name = "Meir Dizengoff", text = "The first mayor of Tel Aviv."),
+        )
+        show(Collected(stories = stories, streets = 3, allStories = 1851, allStreets = 1930))
+
+        composeRule.onNodeWithText("Search your stories").performTextInput("dizen")
+
+        composeRule.onNodeWithText("Meir Dizengoff").assertIsDisplayed()
+        composeRule.onAllNodesWithText("Theodor Herzl").assertCountEquals(0)
+    }
+
+    @Test
+    fun `searching for a name no story heard has says so`() {
+        val stories = listOf(recordedStory(id = 740, name = "Theodor Herzl", text = "The father of Zionism."))
+        show(Collected(stories = stories, streets = 1, allStories = 1851, allStreets = 1930))
+
+        composeRule.onNodeWithText("Search your stories").performTextInput("allenby")
+
+        composeRule.onNodeWithText("No stories you've heard match \u201callenby\u201d").assertIsDisplayed()
+    }
+
+    @Test
+    fun `before the first walk, there's nothing to search`() {
+        show(Collected(stories = emptyList(), streets = 0, allStories = 1851, allStreets = 1930))
+
+        composeRule.onAllNodesWithText("Search your stories").assertCountEquals(0)
     }
 }

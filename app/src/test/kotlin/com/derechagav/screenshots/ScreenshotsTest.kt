@@ -15,6 +15,7 @@ import androidx.test.core.app.ApplicationProvider
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.test.performTextInput
 import com.derechagav.R
 import com.derechagav.about.AboutScreen
 import com.derechagav.about.LicensesScreen
@@ -398,6 +399,18 @@ class ScreenshotsTest {
         }
         showMyTelAviv(Collected(stories = stories, streets = 52, allStories = 1851, allStreets = 1930))
         capture("my-tel-aviv")
+    }
+
+    @Test
+    fun `my tel aviv, searching the stories heard`() {
+        val stories = listOf(
+            "Meir Dizengoff" to "dizengoff", "Dr. Theodor Herzl" to "herzl", "Zina Dizengoff" to null,
+        ).mapIndexed { i, (name, picture) ->
+            recordedStory(id = i, name = name, text = "A story.").copy(picture = picture?.let(::testPicture))
+        }
+        showMyTelAviv(Collected(stories = stories, streets = 4, allStories = 1851, allStreets = 1930))
+        composeRule.onNodeWithText("Search your stories").performTextInput("dizen")
+        capture("my-tel-aviv-searching")
     }
 
     @Test
