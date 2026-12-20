@@ -1,6 +1,6 @@
 # Review site
 
-A small website, at [files.derechagav.com/review/index.html](https://files.derechagav.com/review/index.html), for checking the published stories without the app. Every story is in a list down the side, and the one picked is shown beside it, with its picture and credit, its recording and its text. ↑ and ↓, or J and K, move through the list, and space plays or pauses. Search finds stories by name, text or number, and **No picture only** shows the stories still without a picture. A link to a story, such as `index.html#409`, opens it.
+A small website, at [files.derechagav.com/review/index.html](https://files.derechagav.com/review/index.html), for checking the published stories without the app. Every story is in a list down the side, and the one picked is shown beside it, with its picture and credit, its recording and its text. ↑ and ↓ move through the list, and space plays or pauses. Search finds stories by name, text or number, and **No picture only** shows the stories still without a picture. A link to a story, such as `index.html#409`, opens it.
 
 It shows what the app downloads. It reads the manifest the app reads, then the stories file the manifest names, and plays the recordings and shows the pictures from the same place. So it changes as soon as stories are published from `main`, with nothing of its own to upload.
 

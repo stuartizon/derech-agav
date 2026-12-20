@@ -116,7 +116,7 @@ list.addEventListener("click", (event) => {
 
 document.addEventListener("keydown", (event) => {
   if (event.target === search || event.metaKey || event.ctrlKey || event.altKey) return;
-  const step = { ArrowDown: 1, j: 1, ArrowUp: -1, k: -1 }[event.key];
+  const step = { ArrowDown: 1, ArrowUp: -1 }[event.key];
   if (step) {
     event.preventDefault();
     pick(neighbour(showing, picked?.id, step));
