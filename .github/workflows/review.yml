@@ -1,8 +1,9 @@
 name: Review site
 
 # test: runs the review site's tests, on every change to it.
-# deploy: puts the site on Cloudflare Workers, at review.derechagav.com, when it changes on main,
-# or when run by hand from the Actions tab on main. Needs the CLOUDFLARE_API_TOKEN secret.
+# deploy: uploads the site to R2, under review/, beside what the app downloads, when it changes on
+# main, or when run by hand from the Actions tab on main. Needs the R2 secrets and variables the
+# Pipeline workflow uses.
 
 on:
   pull_request:
@@ -26,7 +27,7 @@ jobs:
         run: npm test
 
   deploy:
-    name: Deploy to review.derechagav.com
+    name: Upload to R2
     needs: test
     if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
     runs-on: ubuntu-latest
@@ -36,12 +37,20 @@ jobs:
     permissions:
       contents: read
     env:
-      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-      # The bucket and the site are in the same Cloudflare account.
-      CLOUDFLARE_ACCOUNT_ID: ${{ vars.R2_ACCOUNT_ID }}
+      AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+      AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+      AWS_DEFAULT_REGION: auto
+      # R2 rejects the checksums newer AWS CLIs send by default.
+      AWS_REQUEST_CHECKSUM_CALCULATION: when_required
+      AWS_RESPONSE_CHECKSUM_VALIDATION: when_required
+      R2_ENDPOINT: https://${{ vars.R2_ACCOUNT_ID }}.r2.cloudflarestorage.com
+      R2_PUBLIC_URL: ${{ vars.R2_PUBLIC_URL }}
     steps:
       - uses: actions/checkout@v7
 
-      - name: Deploy
-        working-directory: review
-        run: npx --yes wrangler@4.176.0 deploy
+      # The files keep their names, so they're never cached, and a change shows on the next visit.
+      - name: Upload to R2
+        run: |
+          aws s3 sync --endpoint-url "$R2_ENDPOINT" --no-progress --cache-control "no-cache" \
+            review/public s3://derech-agav/review/
+          echo "The review site: $R2_PUBLIC_URL/review/index.html" >> "$GITHUB_STEP_SUMMARY"

@@ -48,4 +48,4 @@ One file per decision, numbered in sequence. See [0001](0001-record-architecture
 | [0042](0042-choose-images-by-hand-and-build-them-in-ci.md) | Choose the images by hand in a committed list, and build them in CI |
 | [0043](0043-give-each-story-a-permanent-number.md) | Give each story a permanent number |
 | [0044](0044-split-same-named-streets-far-apart-into-places.md) | Split same-named streets far apart into places, each with its own ID |
-| [0045](0045-review-the-stories-on-a-site-on-cloudflare-workers.md) | Review the stories on a site on Cloudflare Workers |
+| [0045](0045-review-the-stories-on-a-site-on-r2.md) | Review the stories on a small site on R2 |

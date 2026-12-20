@@ -1,27 +1,24 @@
 // What the review site shows, kept apart from the page so it can be tested in Node.
 
-// Where the app downloads everything from. The page plays the recordings and shows the pictures
-// straight from there, but reads the JSON files through the site's own /files/, which the site's
-// Worker fetches from there, as a browser only lets a page read JSON from another site if that
-// site allows it.
-export const FILES = "https://files.derechagav.com";
+// The page is on R2 beside what the app downloads, under review/, so it reads everything from its
+// own site, from the same paths the app uses.
 
 /** The manifest the app reads, which names the published stories file. */
-export const MANIFEST = "/files/app/manifest/v3.json";
+export const MANIFEST = "/app/manifest/v3.json";
 
 /** The stories file the manifest names. */
 export function storiesUrl(manifest) {
-  return `/files/app/stories/${manifest.stories.sha256}.json`;
+  return `/app/stories/${manifest.stories.sha256}.json`;
 }
 
 /** The story's recording. */
 export function recordingUrl(story) {
-  return `${FILES}/app/audio/${story.recording.sha256}.mp3`;
+  return `/app/audio/${story.recording.sha256}.mp3`;
 }
 
 /** The story's picture, or null if it has none. */
 export function pictureUrl(story) {
-  return story.picture ? `${FILES}/app/images/${story.picture.key}.webp` : null;
+  return story.picture ? `/app/images/${story.picture.key}.webp` : null;
 }
 
 /** A length in seconds as minutes and seconds, such as 1:15. */

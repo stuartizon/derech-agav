@@ -9,8 +9,6 @@ import {
   storiesUrl,
 } from "../public/stories.js";
 
-const FILES = "https://files.derechagav.com";
-
 const dizengoff = {
   id: 409,
   name: "Meir Dizengoff",
@@ -28,14 +26,14 @@ const nordau = {
   streets: [465],
 };
 
-test("the stories file is the one the manifest names, read through the site", () => {
+test("the stories file is the one the manifest names", () => {
   const manifest = { format: 3, stories: { sha256: "9f00" } };
-  assert.equal(storiesUrl(manifest), "/files/app/stories/9f00.json");
+  assert.equal(storiesUrl(manifest), "/app/stories/9f00.json");
 });
 
-test("recordings and pictures come from where the app gets them", () => {
-  assert.equal(recordingUrl(dizengoff), `${FILES}/app/audio/ab12.mp3`);
-  assert.equal(pictureUrl(dizengoff), `${FILES}/app/images/cd34.webp`);
+test("recordings and pictures come from the same paths as the app's", () => {
+  assert.equal(recordingUrl(dizengoff), "/app/audio/ab12.mp3");
+  assert.equal(pictureUrl(dizengoff), "/app/images/cd34.webp");
   assert.equal(pictureUrl(nordau), null);
 });
 
