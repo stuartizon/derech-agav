@@ -14,6 +14,7 @@ import android.location.LocationManager
 import android.location.LocationManager.GPS_PROVIDER
 import android.location.LocationManager.NETWORK_PROVIDER
 import android.os.Looper
+import android.provider.Settings
 import android.os.SystemClock
 import com.derechagav.DerechAgavApplication
 import com.derechagav.R
@@ -255,6 +256,78 @@ class WalkServiceTest {
 
         assertTrue(shadowOf(locationManager).getLocationUpdateListeners(GPS_PROVIDER).isEmpty())
         assertTrue(spoken.isEmpty())
+    }
+
+    /** The notification that says location is turned off, if it's showing. */
+    private fun locationOffNotification(): Notification? =
+        shadowOf(app.getSystemService(NotificationManager::class.java)).allNotifications
+            .singleOrNull { shadowOf(it).contentTitle == "Location is turned off" }
+
+    /**
+     * Turns the phone's location on or off, as from its quick settings, which turns GPS on or off
+     * with it. Robolectric tells the walk's GPS listener only when GPS itself changes.
+     */
+    private fun setLocationOn(on: Boolean) {
+        shadowOf(locationManager).setLocationEnabled(on)
+        shadowOf(locationManager).setProviderEnabled(GPS_PROVIDER, on)
+        shadowOf(Looper.getMainLooper()).idle()
+    }
+
+    @Test
+    fun `turning location off mid-walk says so in a notification of its own, and the story carries on`() {
+        startWalk()
+        walkAlong(alongNordau)
+
+        setLocationOn(false)
+
+        val notification = locationOffNotification()
+        assertNotNull(notification)
+        assertEquals("Turn it on to keep hearing stories on your walk", shadowOf(notification).contentText)
+        assertTrue(walk.inProgress)
+        assertTrue(walk.playback.nowPlaying?.playing == true)
+    }
+
+    @Test
+    fun `the location turned off notification buzzes, since the phone is likely in a pocket`() {
+        startWalk()
+
+        setLocationOn(false)
+
+        val channelId = locationOffNotification()!!.channelId
+        val channel = app.getSystemService(NotificationManager::class.java).getNotificationChannel(channelId)
+        assertEquals(NotificationManager.IMPORTANCE_DEFAULT, channel.importance)
+    }
+
+    @Test
+    fun `Turn on on the location turned off notification opens the phone's location setting`() {
+        startWalk()
+        setLocationOn(false)
+
+        val turnOn = locationOffNotification()!!.actions.single { it.title == "Turn on" }
+
+        assertEquals(Settings.ACTION_LOCATION_SOURCE_SETTINGS, shadowOf(turnOn.actionIntent).savedIntent.action)
+        assertEquals(Settings.ACTION_LOCATION_SOURCE_SETTINGS, shadowOf(locationOffNotification()!!.contentIntent).savedIntent.action)
+    }
+
+    @Test
+    fun `turning location back on takes the location turned off notification away`() {
+        startWalk()
+        setLocationOn(false)
+
+        setLocationOn(true)
+
+        assertNull(locationOffNotification())
+    }
+
+    @Test
+    fun `ending the walk takes the location turned off notification away`() {
+        startWalk()
+        setLocationOn(false)
+
+        service.withIntent(WalkService.endIntent(app)).startCommand(0, 2)
+        shadowOf(Looper.getMainLooper()).idle()
+
+        assertNull(locationOffNotification())
     }
 
     @Test

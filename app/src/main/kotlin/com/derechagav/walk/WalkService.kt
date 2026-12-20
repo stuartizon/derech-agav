@@ -36,7 +36,9 @@ import kotlinx.coroutines.launch
  * disconnecting earbuds pauses the story, so it doesn't carry on out loud. It keeps going with
  * the screen off
  * using only "while using the app" location: Android counts a foreground service the
- * user started from the app as the app being in use. The location never leaves the phone.
+ * user started from the app as the app being in use. The location never leaves the phone. If
+ * location is turned off during the walk, a notification of its own says so, until it's back on
+ * or the walk ends.
  */
 class WalkService : Service(), LocationListener {
 
@@ -146,6 +148,7 @@ class WalkService : Service(), LocationListener {
     private fun stopListening() {
         locationManager().removeUpdates(this)
         listening = false
+        notifications().cancel(LOCATION_OFF_NOTIFICATION_ID)
     }
 
     override fun onLocationChanged(location: Location) {
@@ -163,8 +166,18 @@ class WalkService : Service(), LocationListener {
     // Older Android versions call these, and crash if they aren't there.
     @Deprecated("Deprecated in Android")
     override fun onStatusChanged(provider: String?, status: Int, extras: Bundle?) = Unit
-    override fun onProviderEnabled(provider: String) = Unit
-    override fun onProviderDisabled(provider: String) = Unit
+
+    // The walk listens to GPS, which Android turns off and on with the phone's location.
+    override fun onProviderEnabled(provider: String) = notifications().cancel(LOCATION_OFF_NOTIFICATION_ID)
+
+    override fun onProviderDisabled(provider: String) {
+        // Without permission to notify, Android drops it, and the map's banner says so instead.
+        if (notifications().areNotificationsEnabled()) {
+            notifications().notify(LOCATION_OFF_NOTIFICATION_ID, locationOffNotification(this))
+        }
+    }
+
+    private fun notifications() = getSystemService(NotificationManager::class.java)
 
     private fun locationManager() = getSystemService(Context.LOCATION_SERVICE) as LocationManager
 
@@ -182,6 +195,7 @@ class WalkService : Service(), LocationListener {
         const val ACTION_END = "com.derechagav.walk.END"
         const val ACTION_PLAY_PAUSE = "com.derechagav.walk.PLAY_PAUSE"
         private const val NOTIFICATION_ID = 2
+        private const val LOCATION_OFF_NOTIFICATION_ID = 4
         private const val INTERVAL_MILLIS = 1_000L
         private const val LAST_FIX_MAX_AGE_MILLIS = 30_000L
 
