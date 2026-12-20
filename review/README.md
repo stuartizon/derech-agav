@@ -12,7 +12,7 @@ Plain HTML, CSS and JavaScript, with no framework and no build step, kept on R2 
 | --- | --- |
 | `public/` | The page: `index.html`, `style.css`, `app.js` for the page itself, and `stories.js` for what it shows, kept apart so the tests can run it |
 | `test/` | Tests, run with Node's own test runner |
-| `serve.js` | Serves the page on your own computer, for trying changes |
+| `vite.config.js` | Settings for Vite's dev server, which serves the page on your own computer, for trying changes. Nothing is built |
 
 ## Running it
 
@@ -20,7 +20,7 @@ With Node 22 or later, from this folder:
 
 ```sh
 npm test     # run the tests
-npm start    # serve the page on http://localhost:8000/review/index.html, with the live stories
+npm start    # serve the page with Vite on http://localhost:8000/review/, with the live stories
 ```
 
 The **Review site** workflow runs the tests on pull requests that change this folder, and uploads `public/` to R2 when it changes on `main`.

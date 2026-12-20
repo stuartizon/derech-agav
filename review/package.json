@@ -3,6 +3,6 @@
   "type": "module",
   "scripts": {
     "test": "node --test",
-    "start": "node serve.js"
+    "start": "npx --yes vite@8.4.4"
   }
 }
