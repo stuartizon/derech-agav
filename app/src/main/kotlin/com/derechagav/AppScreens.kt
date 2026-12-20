@@ -15,6 +15,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import com.derechagav.about.AboutScreen
 import com.derechagav.location.rememberLocationPermission
+import com.derechagav.location.rememberLocationSetting
 import com.derechagav.notifications.rememberNotificationsPermission
 import com.derechagav.map.CentreOnMe
 import com.derechagav.map.MapScreen
@@ -90,6 +91,7 @@ fun AppScreens(
     DerechAgavTheme {
         if (showMap || downloadStarted == true) {
             val location = rememberLocationPermission()
+            val locationSetting = rememberLocationSetting()
             val notifications = rememberNotificationsPermission()
             val theWalk = walk()
             LaunchedEffect(theWalk) { theWalk.loadWalked() }
@@ -110,6 +112,7 @@ fun AppScreens(
                 modifier = if (covered) Modifier.clearAndSetSemantics {} else Modifier,
                 map = map,
                 location = location,
+                locationSetting = locationSetting,
                 nowPlaying = playback.nowPlaying,
                 controls = remember(playback) {
                     PlayerControls(

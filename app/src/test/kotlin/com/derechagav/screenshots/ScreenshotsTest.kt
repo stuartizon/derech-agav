@@ -22,6 +22,7 @@ import com.derechagav.about.LicensesScreen
 import com.derechagav.mytelaviv.Collected
 import com.derechagav.mytelaviv.MyTelAvivScreen
 import com.derechagav.location.LocationPermission
+import com.derechagav.location.LocationSetting
 import com.derechagav.map.CentreOnMe
 import com.derechagav.map.MapScreen
 import com.derechagav.notifications.NotificationsPermission
@@ -103,6 +104,20 @@ class ScreenshotsTest {
             DerechAgavTheme { MapScreen(map = standInMap, location = LocationPermission(granted = true) {}) }
         }
         capture("map-location-allowed")
+    }
+
+    @Test
+    fun `map with location turned off`() {
+        composeRule.setContent {
+            DerechAgavTheme {
+                MapScreen(
+                    map = standInMap,
+                    location = LocationPermission(granted = true) {},
+                    locationSetting = LocationSetting(on = false) {},
+                )
+            }
+        }
+        capture("map-location-turned-off")
     }
 
     @Test

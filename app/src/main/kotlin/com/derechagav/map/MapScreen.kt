@@ -12,11 +12,6 @@ import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.Button
-import androidx.compose.material3.ButtonDefaults
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Surface
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -28,19 +23,18 @@ import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.input.pointer.PointerEventPass
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.layout
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
 import com.derechagav.R
 import com.derechagav.location.LocationPermission
+import com.derechagav.location.LocationSetting
 import com.derechagav.notifications.NotificationsPermission
 import com.derechagav.stories.FullPlayer
 import com.derechagav.stories.MiniPlayerPager
@@ -48,8 +42,6 @@ import com.derechagav.stories.NowPlaying
 import com.derechagav.stories.PlayerControls
 import com.derechagav.stories.StoryDownloadStatus
 import com.derechagav.stories.rememberPlayerSheet
-import com.derechagav.ui.theme.Sea
-import com.derechagav.ui.theme.SeaMist
 import com.derechagav.walk.StartWalkButton
 import com.derechagav.walk.StreetChoice
 import com.derechagav.walk.WalkProgress
@@ -65,7 +57,10 @@ import kotlinx.coroutines.flow.first
  * Until the user allows [location], a banner asks for it, and once it's allowed a My location
  * button in the top right corner moves the map back to where the user is. The banner has no way
  * to dismiss it, since the app can't do anything without location, and it stays after the user
- * declines. Once location is allowed, a banner in the same place asks for [notifications], until
+ * declines. With location allowed but turned off on the phone, as [locationSetting] says, a
+ * banner in the same place says so, with a button that opens the phone's location setting, and
+ * the map acts as if location weren't allowed until it's back on. Once location is allowed and
+ * on, a banner in the same place asks for [notifications], until
  * they're allowed or it's answered, so there's only ever one banner. A My Tel Aviv button, in the top right corner too, or under the banner, goes to
  * [onMyTelAviv]. While there's a
  * story [nowPlaying], a mini player floats near the bottom of the map. Tapping it slides the full player up over
@@ -76,7 +71,7 @@ import kotlinx.coroutines.flow.first
  * Until every story has downloaded, a card at the bottom says how the [storyDownload] is getting
  * on, in place of Start a walk, whether or not location is allowed. Waiting for Wi-Fi, it
  * offers to [onUseMobileData] instead. Then, once [location] is
- * allowed and no walk is in progress, a Start a walk button at the bottom goes to [onStartWalk];
+ * allowed and on, and no walk is in progress, a Start a walk button at the bottom goes to [onStartWalk];
  * until then the banner is the way to allow it. Once a [walk] starts, the full
  * player opens, with the walk at its top and End walk, going to [onEndWalk], at its bottom. A
  * street chosen there, when the walk can't tell which you're on, goes to [onChooseStreet]. Until
@@ -88,6 +83,7 @@ fun MapScreen(
     map: @Composable (Modifier, showMyLocation: Boolean, centreOnMe: CentreOnMe, visited: Set<Int>) -> Unit,
     location: LocationPermission,
     modifier: Modifier = Modifier,
+    locationSetting: LocationSetting = LocationSetting(on = true) {},
     nowPlaying: NowPlaying? = null,
     controls: PlayerControls = PlayerControls(),
     walk: WalkProgress? = null,
@@ -100,7 +96,9 @@ fun MapScreen(
     onUseMobileData: () -> Unit = {},
     notifications: NotificationsPermission = NotificationsPermission(ask = false, allow = {}, notNow = {}),
 ) {
-    val askForNotifications = location.granted && notifications.ask
+    // Location turned off on the phone is the same as not having it, until it's back on.
+    val canFindYou = location.granted && locationSetting.on
+    val askForNotifications = canFindYou && notifications.ask
     var creditShown by rememberSaveable { mutableStateOf(true) }
     val centreOnMe = remember { CentreOnMe() }
     val sheet = rememberPlayerSheet()
@@ -141,7 +139,7 @@ fun MapScreen(
             .onSizeChanged { sheet.travel = it.height.toFloat().coerceAtLeast(1f) }
             .onAnyTouch { creditShown = false },
     ) {
-        map(Modifier.fillMaxSize(), location.granted, centreOnMe, visited)
+        map(Modifier.fillMaxSize(), canFindYou, centreOnMe, visited)
         Column(
             horizontalAlignment = Alignment.End,
             modifier = Modifier
@@ -150,7 +148,21 @@ fun MapScreen(
                 .statusBarsPadding(),
         ) {
             if (!location.granted) {
-                LocationBanner(onAllow = location.request, modifier = Modifier.padding(12.dp))
+                MapBanner(
+                    title = stringResource(R.string.location_banner_title),
+                    body = stringResource(R.string.location_banner_body),
+                    button = stringResource(R.string.location_banner_allow),
+                    onClick = location.request,
+                    modifier = Modifier.padding(12.dp),
+                )
+            } else if (!locationSetting.on) {
+                MapBanner(
+                    title = stringResource(R.string.location_off_banner_title),
+                    body = stringResource(R.string.location_off_banner_body),
+                    button = stringResource(R.string.location_off_banner_turn_on),
+                    onClick = locationSetting.turnOn,
+                    modifier = Modifier.padding(12.dp),
+                )
             } else if (askForNotifications) {
                 NotificationsBanner(
                     onAllow = notifications.allow,
@@ -161,9 +173,9 @@ fun MapScreen(
             // Material's 16 dp margin for floating action buttons, and 8 dp between them.
             Row(
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
-                modifier = Modifier.padding(start = 16.dp, end = 16.dp, top = if (location.granted && !askForNotifications) 16.dp else 4.dp),
+                modifier = Modifier.padding(start = 16.dp, end = 16.dp, top = if (canFindYou && !askForNotifications) 16.dp else 4.dp),
             ) {
-                if (location.granted) MyLocationButton(onClick = centreOnMe::centre)
+                if (canFindYou) MyLocationButton(onClick = centreOnMe::centre)
                 MyTelAvivButton(onClick = onMyTelAviv)
             }
         }
@@ -190,7 +202,7 @@ fun MapScreen(
                     onUseMobileData = onUseMobileData,
                     modifier = Modifier.padding(start = 16.dp, end = 16.dp, bottom = 16.dp),
                 )
-            } else if (!walking && location.granted) {
+            } else if (!walking && canFindYou) {
                 // Material's 16 dp margin for a floating action button.
                 StartWalkButton(
                     onClick = onStartWalk,
@@ -241,44 +253,6 @@ private fun Modifier.onAnyTouch(onTouch: () -> Unit) = pointerInput(Unit) {
         while (true) {
             awaitPointerEvent(PointerEventPass.Initial)
             onTouch()
-        }
-    }
-}
-
-/** Asks for location in context, explaining why, before the system's prompt. */
-@Composable
-private fun LocationBanner(onAllow: () -> Unit, modifier: Modifier = Modifier) {
-    Surface(
-        color = Sea,
-        contentColor = Color.White,
-        shape = RoundedCornerShape(16.dp),
-        shadowElevation = 3.dp,
-        modifier = modifier.fillMaxWidth(),
-    ) {
-        Row(
-            verticalAlignment = Alignment.CenterVertically,
-            modifier = Modifier.padding(horizontal = 16.dp, vertical = 12.dp),
-        ) {
-            Column(Modifier.weight(1f)) {
-                Text(
-                    text = stringResource(R.string.location_banner_title),
-                    style = MaterialTheme.typography.titleSmall,
-                    fontWeight = FontWeight.Bold,
-                )
-                Text(
-                    text = stringResource(R.string.location_banner_body),
-                    style = MaterialTheme.typography.bodySmall,
-                    color = SeaMist,
-                )
-            }
-            // Material's filled button, in white so it shows on the blue.
-            Button(
-                onClick = onAllow,
-                colors = ButtonDefaults.buttonColors(containerColor = Color.White, contentColor = Sea),
-                modifier = Modifier.padding(start = 8.dp),
-            ) {
-                Text(stringResource(R.string.location_banner_allow))
-            }
         }
     }
 }
