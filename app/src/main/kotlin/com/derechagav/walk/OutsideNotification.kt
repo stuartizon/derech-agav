@@ -7,8 +7,8 @@ import android.content.Context
 import com.derechagav.R
 
 /**
- * Says that you've walked out of Tel Aviv during a walk, and that stories continue when you're
- * back. The phone is likely in a pocket, so it has a channel of its own that makes a sound or
+ * Says that you've walked out of Tel Aviv during a walk, and that the walk continues once you're
+ * back inside the pink line. The phone is likely in a pocket, so it has a channel of its own that makes a sound or
  * buzzes, unlike the walk's quiet one. Tapping it opens the app, where the map says the same.
  */
 fun outsideNotification(context: Context): Notification {

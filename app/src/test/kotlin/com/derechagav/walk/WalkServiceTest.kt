@@ -352,7 +352,7 @@ class WalkServiceTest {
 
         val notification = outsideNotification()
         assertNotNull(notification)
-        assertEquals("Stories continue when you're back", shadowOf(notification).contentText)
+        assertEquals("Walks continue inside the pink line", shadowOf(notification).contentText)
         assertTrue(walk.inProgress)
         assertTrue(walk.playback.nowPlaying?.playing == true)
     }

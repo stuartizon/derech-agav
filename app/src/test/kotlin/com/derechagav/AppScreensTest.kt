@@ -1012,7 +1012,7 @@ class AppScreensTest {
         composeRule.waitForIdle()
 
         composeRule.onNodeWithText("You're outside Tel Aviv").assertIsDisplayed()
-        composeRule.onNodeWithText("Stories continue when you're back").assertIsDisplayed()
+        composeRule.onNodeWithText("Walks continue inside the pink line").assertIsDisplayed()
         composeRule.onNodeWithText("Meir Dizengoff").assertIsDisplayed()
     }
 
