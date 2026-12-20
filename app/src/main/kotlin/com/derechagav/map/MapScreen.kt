@@ -59,7 +59,8 @@ import kotlinx.coroutines.flow.first
  * to dismiss it, since the app can't do anything without location, and it stays after the user
  * declines. With location allowed but turned off on the phone, as [locationSetting] says, a
  * banner in the same place says so, with a button that opens the phone's location setting, and
- * the map acts as if location weren't allowed until it's back on. Once location is allowed and
+ * the map acts as if location weren't allowed until it's back on, except that the My location
+ * button stays, greyed out. Once location is allowed and
  * on, a banner in the same place asks for [notifications], until
  * they're allowed or it's answered, so there's only ever one banner. A My Tel Aviv button, in the top right corner too, or under the banner, goes to
  * [onMyTelAviv]. While there's a
@@ -175,7 +176,8 @@ fun MapScreen(
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
                 modifier = Modifier.padding(start = 16.dp, end = 16.dp, top = if (canFindYou && !askForNotifications) 16.dp else 4.dp),
             ) {
-                if (canFindYou) MyLocationButton(onClick = centreOnMe::centre)
+                // Greyed out while location is turned off, rather than gone, so it's clear what's missing.
+                if (location.granted) MyLocationButton(onClick = centreOnMe::centre, enabled = locationSetting.on)
                 MyTelAvivButton(onClick = onMyTelAviv)
             }
         }
