@@ -1,7 +1,6 @@
 package com.derechagav.stories
 
 import android.content.Context
-import android.media.AudioManager
 import android.os.Handler
 import android.os.Looper
 import androidx.media3.common.AudioAttributes
@@ -21,7 +20,6 @@ class RecordingPlayer(context: Context) : Narrator {
 
     private val context = context.applicationContext
     private val main = Handler(Looper.getMainLooper())
-    private val audio = context.getSystemService(AudioManager::class.java)
 
     // Each play() starts a new generation, so callbacks for what played before are dropped.
     private var generation = 0
@@ -90,9 +88,6 @@ class RecordingPlayer(context: Context) : Narrator {
         main.removeCallbacks(tick)
         player.stop()
     }
-
-    /** Whether any app is playing music or speech; asked when this isn't playing, it's another. */
-    override val anotherAppPlaying: Boolean get() = audio.isMusicActive
 
     /** Stops ticking and says it's done, once, if nothing else has played since. */
     private fun finish() {

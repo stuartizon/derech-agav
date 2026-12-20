@@ -514,26 +514,10 @@ class PlaybackTest {
         assertEquals(lassalle, playback.nowPlaying!!.story)
     }
 
-    @Test
-    fun `a new street after the story finished waits while another app is playing`() {
-        playback.onStreet(lassalle, "Lassalle")
-        narrator.finish()
-        narrator.anotherAppPlaying = true
-
-        playback.onStreet(dizengoff, "Dizengoff")
-
-        assertEquals(1, narrator.spoken.size)
-        assertEquals(lassalle, playback.nowPlaying!!.story)
-        assertTrue(playback.nowPlaying!!.hasNext)
-        playback.next()
-        assertEquals(dizengoff.text to 0L, narrator.spoken.last())
-    }
-
     /** Records which story it was asked to play from where, and lets a test move it along. */
     private class FakeNarrator : Narrator {
         val spoken = mutableListOf<Pair<String, Long>>()
         var stopped = false
-        override var anotherAppPlaying = false
         private var onPosition: (Long) -> Unit = {}
         private var onPaused: () -> Unit = {}
         private var onDone: () -> Unit = {}
