@@ -172,11 +172,11 @@ fun MapScreen(
                     modifier = Modifier.padding(12.dp),
                 )
             }
-            // 12 dp, plus the 4 dp the avatar keeps around its circle for a 48 dp touch target,
-            // lines the circle up with Material's 16 dp margin.
+            // Centered on the same line as My location below it, 16 dp in from the edge for its
+            // 56 dp, and Material's 16 dp from the top.
             MyTelAvivButton(
                 onClick = onMyTelAviv,
-                modifier = Modifier.padding(end = 12.dp, top = if (canFindYou && !askForNotifications) 12.dp else 0.dp),
+                modifier = Modifier.padding(end = 24.dp, top = if (canFindYou && !askForNotifications) 16.dp else 4.dp),
             )
         }
         // Greyed out while location is turned off, rather than gone, so it's clear what's missing.
