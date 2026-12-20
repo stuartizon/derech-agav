@@ -25,7 +25,7 @@ import androidx.compose.ui.semantics.semantics
 import com.derechagav.ui.theme.Ink
 
 /**
- * The top of About: onboarding's beach picture across the whole width, from under the status bar,
+ * The top of About: the beach picture, as on onboarding, across the whole width, from under the status bar,
  * with the back arrow going to [onBack] and, as the screen's title, the app's name in English and
  * Hebrew and its [version], on the sky. The picture's sand fades into the page below it.
  */
@@ -34,7 +34,7 @@ fun AboutHeader(version: String, onBack: () -> Unit, modifier: Modifier = Modifi
     Box(modifier.fillMaxWidth()) {
         // Decorative: the name says what the screen is.
         Image(
-            painter = painterResource(R.drawable.onboarding_hero),
+            painter = painterResource(R.drawable.beach),
             contentDescription = null,
             contentScale = ContentScale.FillWidth,
             modifier = Modifier.fillMaxWidth().testTag("about picture"),
