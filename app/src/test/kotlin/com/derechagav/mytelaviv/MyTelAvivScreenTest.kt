@@ -1,0 +1,50 @@
+package com.derechagav.mytelaviv
+
+import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.junit4.v2.createComposeRule
+import androidx.compose.ui.test.onNodeWithText
+import com.derechagav.stories.recordedStory
+import com.derechagav.ui.theme.DerechAgavTheme
+import org.junit.Assert.assertEquals
+import org.junit.Rule
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.RobolectricTestRunner
+import org.robolectric.annotation.Config
+
+@RunWith(RobolectricTestRunner::class)
+@Config(sdk = [34])
+class MyTelAvivScreenTest {
+
+    @get:Rule
+    val composeRule = createComposeRule()
+
+    private fun show(collected: Collected) {
+        composeRule.setContent {
+            DerechAgavTheme { MyTelAvivScreen(collected, onBack = {}, onAbout = {}) }
+        }
+    }
+
+    @Test
+    fun `shows the stories heard and the streets colored in, each of all there are`() {
+        val stories = listOf(
+            recordedStory(id = 740, name = "Theodor Herzl", text = "The father of Zionism."),
+            recordedStory(id = 456, name = "Meir Dizengoff", text = "The first mayor of Tel Aviv."),
+        )
+        show(Collected(stories = stories, streets = 3, allStories = 1851, allStreets = 1930))
+
+        composeRule.onNodeWithText("stories heard").assertIsDisplayed()
+        composeRule.onNodeWithText("of 1,851").assertIsDisplayed()
+        composeRule.onNodeWithText("streets colored in").assertIsDisplayed()
+        composeRule.onNodeWithText("of 1,930").assertIsDisplayed()
+        composeRule.onNodeWithText("Theodor Herzl").assertIsDisplayed()
+        composeRule.onNodeWithText("Meir Dizengoff").assertIsDisplayed()
+    }
+
+    @Test
+    fun `before the first walk, says the stories collect here`() {
+        show(Collected(stories = emptyList(), streets = 0, allStories = 1851, allStreets = 1930))
+
+        composeRule.onNodeWithText("Your stories collect here").assertIsDisplayed()
+    }
+}

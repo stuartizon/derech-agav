@@ -18,6 +18,7 @@ import androidx.compose.ui.test.performScrollTo
 import com.derechagav.R
 import com.derechagav.about.AboutScreen
 import com.derechagav.about.LicensesScreen
+import com.derechagav.mytelaviv.Collected
 import com.derechagav.mytelaviv.MyTelAvivScreen
 import com.derechagav.location.LocationPermission
 import com.derechagav.map.CentreOnMe
@@ -387,8 +388,26 @@ class ScreenshotsTest {
     /** Draws a drawable at 432 px, four times the launcher icon's 108 dp layer, mask and all. */
     @Test
     fun `my tel aviv`() {
-        composeRule.setContent { DerechAgavTheme { MyTelAvivScreen(onBack = {}, onAbout = {}) } }
+        val stories = listOf(
+            "Meir Dizengoff" to "dizengoff", "Hayim Nahman Bialik" to "bialik", "Ahad Ha'am" to "ahad-haam",
+            "Av" to null, "Dr. Theodor Herzl" to "herzl", "Eliezer Ben Yehuda" to "ben-yehuda",
+            "David Ben Gurion" to "ben-gurion", "Nathan Alterman" to "alterman", "Edmund Allenby" to "allenby",
+            "Ibn Ezra (HaRa'ava)" to null, "Zina Dizengoff" to null, "Dr. Max Nordau" to null,
+        ).mapIndexed { i, (name, picture) ->
+            recordedStory(id = i, name = name, text = "A story.").copy(picture = picture?.let(::testPicture))
+        }
+        showMyTelAviv(Collected(stories = stories, streets = 52, allStories = 1851, allStreets = 1930))
         capture("my-tel-aviv")
+    }
+
+    @Test
+    fun `my tel aviv before the first walk`() {
+        showMyTelAviv(Collected(stories = emptyList(), streets = 0, allStories = 1851, allStreets = 1930))
+        capture("my-tel-aviv-before-the-first-walk")
+    }
+
+    private fun showMyTelAviv(collected: Collected) {
+        composeRule.setContent { DerechAgavTheme { MyTelAvivScreen(collected, onBack = {}, onAbout = {}) } }
     }
 
     @Test
