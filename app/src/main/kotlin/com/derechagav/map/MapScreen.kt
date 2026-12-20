@@ -60,8 +60,8 @@ import kotlinx.coroutines.flow.first
  * declines. With location allowed but turned off on the phone, as [locationSetting] says, a
  * banner in the same place says so, with a button that opens the phone's location setting, and
  * the map acts as if location weren't allowed until it's back on. When you're [outside] Tel Aviv,
- * a banner in the same place says so, with nothing to tap, and My location and Start a walk are
- * greyed out, as the map has nowhere to take you and a walk has no streets to find. The map
+ * a banner in the same place says so, with nothing to tap, saying on a walk that stories continue
+ * when you're back, and My location and Start a walk are greyed out, as the map has nowhere to take you and a walk has no streets to find. The map
  * stays on Tel Aviv. Once location is allowed and on, and you're in the city, a banner in the
  * same place asks for [notifications], until
  * they're allowed or it's answered, so there's only ever one banner. A round My Tel Aviv avatar, in the top right corner or under the banner, goes to
@@ -172,7 +172,7 @@ fun MapScreen(
             } else if (outside) {
                 MapBanner(
                     title = stringResource(R.string.outside_banner_title),
-                    body = stringResource(R.string.outside_banner_body),
+                    body = stringResource(if (walking) R.string.outside_walking_body else R.string.outside_banner_body),
                     modifier = Modifier.padding(12.dp),
                 )
             } else if (askForNotifications) {

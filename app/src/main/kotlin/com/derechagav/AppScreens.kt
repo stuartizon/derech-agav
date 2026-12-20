@@ -120,7 +120,9 @@ fun AppScreens(
                 map = map,
                 location = location,
                 locationSetting = locationSetting,
-                outside = rememberOutsideTelAviv(location.granted && locationSetting.on, city),
+                // On a walk, the walk's own GPS says, so the banner and the walk agree.
+                outside = rememberOutsideTelAviv(location.granted && locationSetting.on && !theWalk.inProgress, city) ||
+                    theWalk.outside,
                 nowPlaying = playback.nowPlaying,
                 controls = remember(playback) {
                     PlayerControls(

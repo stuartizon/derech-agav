@@ -12,6 +12,7 @@ import com.derechagav.stories.Stories
 import com.derechagav.stories.WalkStory
 import com.derechagav.streets.CityLimit
 import com.derechagav.streets.Fix
+import com.derechagav.streets.LatLon
 import com.derechagav.streets.Street
 import com.derechagav.streets.StreetDetector
 import kotlinx.coroutines.CoroutineScope
@@ -32,8 +33,12 @@ import java.time.ZoneId
  * The app's screens share the same one, to show what's playing and to start and end walks. It
  * loads the street shapes with [loadStreets] the first time a walk needs them, and the stories
  * with [loadStories] as each walk starts, so stories updated since the last walk play on this
- * one. It tells the time with [clock], in milliseconds. The city limit, which the map uses to
- * tell when you're outside Tel Aviv, comes with the street shapes, from [loadCityLimit].
+ * one. It tells the time with [clock], in milliseconds.
+ *
+ * The city limit comes with the street shapes, from [loadCityLimit]. Once a fix puts you
+ * [outside] Tel Aviv, even allowing for how far off it could be, the story you're hearing plays
+ * to the end but no new street is found, as there are none out there, until a fix puts you back
+ * inside. A wild fix in another city counts the same, so it never moves you there.
  *
  * Each street whose story starts is saved in [walked], in [scope], so it stays colored in once
  * the app closes, unless you [resetProgress].
@@ -88,6 +93,10 @@ class Walk(
 
     /** The streets this walk has found you on, by ID, whether or not their stories have started. */
     private var streetsOnWalk: Set<Int> = emptySet()
+
+    /** Whether the last fix put you outside Tel Aviv, while a walk is in progress. */
+    var outside by mutableStateOf(false)
+        private set
 
     /** Whether the walk is still finding where you are: it has had no fix accurate enough to use. */
     var finding by mutableStateOf(false)
@@ -172,6 +181,7 @@ class Walk(
         inProgress = true
         finding = true
         val streets = streets()
+        cityLimit()
         stories = loadStories()
         if (inProgress && detector == null) detector = StreetDetector(streets)
     }
@@ -179,6 +189,10 @@ class Walk(
     /** Takes the phone's next GPS fix, and plays the story of a street once you're on it. */
     fun onFix(fix: Fix) {
         val detector = detector ?: return
+        if (isOutside(fix)) {
+            choices = emptyList()
+            return
+        }
         val found = detector.update(fix)
         choices = choicesFrom(detector)
         if (fix.accuracy == null || fix.accuracy <= StreetDetector.MAX_ACCURACY) finding = false
@@ -188,6 +202,18 @@ class Walk(
         streetsOnWalk = streetsOnWalk + listOfNotNull(found.id)
         playback.onStreet(stories?.forStreet(found), found.nameEn ?: found.name, found.id)
         noteFirstStory()
+    }
+
+    /**
+     * Notes whether [fix] puts you outside the city. Only a fix that's further out than it could
+     * be off by does, and only one inside the city brings you back, so a fix near the city limit
+     * that could be either way leaves it as it was.
+     */
+    private fun isOutside(fix: Fix): Boolean {
+        val city = city ?: return false
+        val metres = city.metresOutside(LatLon(fix.latitude, fix.longitude))
+        if (metres > (fix.accuracy ?: 0f)) outside = true else if (metres == 0.0) outside = false
+        return outside
     }
 
     /**
@@ -230,6 +256,7 @@ class Walk(
         choices = emptyList()
         finding = false
         offStreet = false
+        outside = false
         playback.stop()
     }
 

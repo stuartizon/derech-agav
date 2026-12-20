@@ -1559,7 +1559,8 @@ class AppScreensTest {
     fun `far from any street, the full player says to head for one`() {
         startWalk()
 
-        walk.onFix(Fix(32.0, 34.0, accuracy = 5f, speed = 0f, bearing = null))
+        // In the city, but far from Dizengoff.
+        walk.onFix(Fix(32.065, 34.765, accuracy = 5f, speed = 0f, bearing = null))
         composeRule.waitForIdle()
 
         composeRule.onNodeWithText("Head for a street").assertIsDisplayed()

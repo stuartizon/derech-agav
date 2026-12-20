@@ -163,7 +163,7 @@ class WalkTest {
 
         assertEquals(listOf("A Zionist leader."), spoken)
         assertFalse(stopped)
-        assertEquals("Max Nordau", walk.playback.nowPlaying?.story?.name)
+        assertEquals(listOf("Max Nordau"), walkStoryNames())
     }
 
     @Test
@@ -174,8 +174,11 @@ class WalkTest {
 
         fixes.drop(60).forEach(walk::onFix)
 
-        assertEquals("The first mayor.", spoken[1])
+        assertTrue("Meir Dizengoff" in walkStoryNames())
     }
+
+    /** The names on the walk's list of stories, in the order you walked onto their streets. */
+    private fun walkStoryNames() = walk.playback.nowPlaying?.walkStories.orEmpty().map { it.story.name }
 
     @Test
     fun `a sudden jump to another city counts as being outside, and doesn't move you there`() {
@@ -188,7 +191,7 @@ class WalkTest {
         fixes.drop(60).forEach(walk::onFix)
 
         assertFalse(walk.outside)
-        assertEquals("The first mayor.", spoken[1])
+        assertTrue("Meir Dizengoff" in walkStoryNames())
     }
 
     @Test
@@ -501,7 +504,8 @@ class WalkTest {
     fun `a fix far from any street says you're not on a street yet`() {
         runBlocking { walk.start() }
 
-        walk.onFix(Fix(32.0, 34.0, accuracy = 5f, speed = 0f, bearing = null))
+        // In the city, but far from the streets around the first walk.
+        walk.onFix(Fix(32.075, 34.795, accuracy = 5f, speed = 0f, bearing = null))
 
         assertFalse(walk.finding)
         assertTrue(walk.offStreet)

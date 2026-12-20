@@ -203,6 +203,27 @@ class ScreenshotsTest {
     }
 
     @Test
+    fun `map during a walk, outside Tel Aviv`() {
+        composeRule.setContent {
+            DerechAgavTheme {
+                MapScreen(
+                    map = standInMap,
+                    location = LocationPermission(granted = true) {},
+                    outside = true,
+                    nowPlaying = NowPlaying(
+                        story = recordedStory(id = 456, name = "Meir Dizengoff", text = "The first mayor.").copy(picture = dizengoffPicture()),
+                        street = "Dizengoff",
+                        playing = true,
+                        progress = 0.7f,
+                    ),
+                    walk = WalkProgress(minutes = 18, storiesHeard = 5),
+                )
+            }
+        }
+        capture("map-walk-outside-tel-aviv")
+    }
+
+    @Test
     fun `map during a walk, playing a story`() {
         composeRule.setContent {
             DerechAgavTheme {

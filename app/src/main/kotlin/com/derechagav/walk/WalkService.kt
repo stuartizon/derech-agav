@@ -38,7 +38,7 @@ import kotlinx.coroutines.launch
  * using only "while using the app" location: Android counts a foreground service the
  * user started from the app as the app being in use. The location never leaves the phone. If
  * location is turned off during the walk, a notification of its own says so, until it's back on
- * or the walk ends.
+ * or the walk ends, and so does another when you walk out of Tel Aviv, until you're back.
  */
 class WalkService : Service(), LocationListener {
 
@@ -87,7 +87,7 @@ class WalkService : Service(), LocationListener {
         scope.launch {
             walk.start()
             if (walk.inProgress) {
-                lastFix()?.let(walk::onFix)
+                lastFix()?.let(::onFix)
                 listen()
             }
         }
@@ -149,10 +149,22 @@ class WalkService : Service(), LocationListener {
         locationManager().removeUpdates(this)
         listening = false
         notifications().cancel(LOCATION_OFF_NOTIFICATION_ID)
+        notifications().cancel(OUTSIDE_NOTIFICATION_ID)
     }
 
-    override fun onLocationChanged(location: Location) {
-        walk.onFix(location.toFix())
+    override fun onLocationChanged(location: Location) = onFix(location.toFix())
+
+    /** Gives the walk [fix], and says so once when it finds you've left Tel Aviv, until you're back. */
+    private fun onFix(fix: Fix) {
+        val wasOutside = walk.outside
+        walk.onFix(fix)
+        if (walk.outside == wasOutside) return
+        if (!walk.outside) {
+            notifications().cancel(OUTSIDE_NOTIFICATION_ID)
+        } else if (notifications().areNotificationsEnabled()) {
+            // Without permission to notify, Android drops it, and the map's banner says so instead.
+            notifications().notify(OUTSIDE_NOTIFICATION_ID, outsideNotification(this))
+        }
     }
 
     private fun updateNotification() {
@@ -196,6 +208,7 @@ class WalkService : Service(), LocationListener {
         const val ACTION_PLAY_PAUSE = "com.derechagav.walk.PLAY_PAUSE"
         private const val NOTIFICATION_ID = 2
         private const val LOCATION_OFF_NOTIFICATION_ID = 4
+        private const val OUTSIDE_NOTIFICATION_ID = 5
         private const val INTERVAL_MILLIS = 1_000L
         private const val LAST_FIX_MAX_AGE_MILLIS = 30_000L
 
