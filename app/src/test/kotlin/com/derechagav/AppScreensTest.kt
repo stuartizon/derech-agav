@@ -798,7 +798,7 @@ class AppScreensTest {
     }
 
     @Test
-    fun `with location turned off, a banner says so in place of Start a walk and My location`() {
+    fun `with location turned off, a banner says so in place of Start a walk`() {
         shadowOf(app).grantPermissions(ACCESS_FINE_LOCATION, ACCESS_COARSE_LOCATION)
         setLocationOn(false)
         openMap()
@@ -806,8 +806,19 @@ class AppScreensTest {
         composeRule.onNodeWithText("Location is turned off").assertIsDisplayed()
         composeRule.onNodeWithText("Walks need it to find your street").assertIsDisplayed()
         composeRule.onAllNodesWithText("Start a walk").assertCountEquals(0)
-        composeRule.onAllNodesWithContentDescription("My location").assertCountEquals(0)
         assertFalse(mapShowsLocation)
+    }
+
+    @Test
+    fun `with location turned off, the My location button is there but greyed out, and does nothing`() {
+        shadowOf(app).grantPermissions(ACCESS_FINE_LOCATION, ACCESS_COARSE_LOCATION)
+        setLocationOn(false)
+        openMap()
+
+        composeRule.onNodeWithContentDescription("My location").assertIsDisplayed().assertIsNotEnabled().performClick()
+        composeRule.waitForIdle()
+
+        assertEquals(0, mapCentreRequests)
     }
 
     @Test
