@@ -281,6 +281,25 @@ class ScreenshotsTest {
     }
 
     @Test
+    fun `full player with a name too long for one line`() {
+        composeRule.setContent {
+            DerechAgavTheme {
+                FullPlayer(
+                    nowPlaying = NowPlaying(
+                        story = recordedStory(id = 81, name = "Dr. Micha Josef Berdyczewski", text = "A Hebrew writer, critic and thinker."),
+                        street = "Berdyczewski",
+                        playing = true,
+                        progress = 0.45f,
+                    ),
+                    controls = PlayerControls(),
+                    onMinimize = {},
+                )
+            }
+        }
+        capture("full-player-long-name")
+    }
+
+    @Test
     fun `full player during a walk`() {
         composeRule.setContent {
             DerechAgavTheme {

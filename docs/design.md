@@ -43,6 +43,7 @@ Street labels are plain white, and streets with only a municipal number have non
 
 - [Rubik](https://fonts.google.com/specimen/Rubik) (Regular, Medium, Bold and ExtraBold), which also covers Hebrew.
 - [Material Symbols](https://fonts.google.com/icons) Rounded, filled, copied in as vector drawables.
+- **Names in the full player** stay on one line, so the controls under them never move between stories. A name too long for the line scrolls round and round, as in a music app.
 
 ## Buttons and surfaces
 

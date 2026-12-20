@@ -15,12 +15,10 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.platform.testTag
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.min
 import androidx.compose.ui.unit.sp
 import com.derechagav.ui.theme.BrandFontFamily
-import com.derechagav.ui.theme.Ink
 import com.derechagav.ui.theme.InkMuted
 
 /**
@@ -54,15 +52,7 @@ fun StoryDetails(nowPlaying: NowPlaying, controls: PlayerControls) {
             }
         }
     }
-    Text(
-        text = nowPlaying.story.name,
-        fontFamily = BrandFontFamily,
-        fontWeight = FontWeight.ExtraBold,
-        fontSize = 26.sp,
-        lineHeight = 29.sp,
-        color = Ink,
-        modifier = Modifier.padding(start = 28.dp, top = 6.dp, end = 28.dp),
-    )
+    StoryName(nowPlaying.story.name, Modifier.padding(top = 6.dp))
     Text(
         text = nowPlaying.street,
         fontFamily = BrandFontFamily,
