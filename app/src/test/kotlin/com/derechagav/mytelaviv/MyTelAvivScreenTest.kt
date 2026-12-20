@@ -1,6 +1,9 @@
 package com.derechagav.mytelaviv
 
+import androidx.activity.OnBackPressedDispatcher
+import androidx.activity.compose.LocalOnBackPressedDispatcherOwner
 import androidx.compose.ui.test.assertCountEquals
+import androidx.compose.ui.test.assertIsNotFocused
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onAllNodesWithText
@@ -8,6 +11,7 @@ import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performTextInput
 import com.derechagav.stories.recordedStory
 import com.derechagav.ui.theme.DerechAgavTheme
+import org.junit.Assert.assertEquals
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -88,5 +92,32 @@ class MyTelAvivScreenTest {
         show(Collected(stories = emptyList(), streets = 0, allStories = 1851, allStreets = 1930))
 
         composeRule.onAllNodesWithText("Search your stories").assertCountEquals(0)
+    }
+
+    @Test
+    fun `Back while typing a search leaves the field, and only the next Back leaves the screen`() {
+        val stories = listOf(recordedStory(id = 456, name = "Meir Dizengoff", text = "The first mayor of Tel Aviv."))
+        var backs = 0
+        lateinit var dispatcher: OnBackPressedDispatcher
+        composeRule.setContent {
+            dispatcher = LocalOnBackPressedDispatcherOwner.current!!.onBackPressedDispatcher
+            DerechAgavTheme {
+                MyTelAvivScreen(
+                    Collected(stories = stories, streets = 1, allStories = 1851, allStreets = 1930),
+                    onBack = { backs++ },
+                    onAbout = {},
+                )
+            }
+        }
+        composeRule.onNodeWithText("Search your stories").performTextInput("dizen")
+
+        composeRule.runOnIdle { dispatcher.onBackPressed() }
+
+        composeRule.onNodeWithText("dizen").assertIsNotFocused()
+        assertEquals(0, backs)
+
+        composeRule.runOnIdle { dispatcher.onBackPressed() }
+
+        composeRule.runOnIdle { assertEquals(1, backs) }
     }
 }
