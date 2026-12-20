@@ -30,15 +30,17 @@ export function duration(seconds) {
   return `${Math.floor(whole / 60)}:${String(whole % 60).padStart(2, "0")}`;
 }
 
-/** The stories to show: those whose number, name or text has the query in it, and with no picture if asked. */
+/**
+ * The stories to show: those whose number, name or text has the query in it, and with no picture
+ * if asked. Those whose name has it come first.
+ */
 export function shown(stories, { query, noPicture }) {
   const words = query.trim().toLowerCase();
-  return stories.filter(
-    (story) =>
-      (!noPicture || !story.picture) &&
-      (words === "" ||
-        String(story.id) === words ||
-        story.name.toLowerCase().includes(words) ||
-        story.text.toLowerCase().includes(words)),
-  );
+  const candidates = stories.filter((story) => !noPicture || !story.picture);
+  if (words === "") return candidates;
+  const named = (story) => String(story.id) === words || story.name.toLowerCase().includes(words);
+  return [
+    ...candidates.filter(named),
+    ...candidates.filter((story) => !named(story) && story.text.toLowerCase().includes(words)),
+  ];
 }
