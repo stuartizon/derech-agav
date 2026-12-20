@@ -71,7 +71,8 @@ fun StoryDownloadCard(status: StoryDownloadStatus, modifier: Modifier = Modifier
         modifier = modifier.fillMaxWidth(),
     ) {
         Column(
-            verticalArrangement = Arrangement.spacedBy(10.dp),
+            // Centered in whatever height the card is given.
+            verticalArrangement = Arrangement.spacedBy(10.dp, Alignment.CenterVertically),
             modifier = Modifier.padding(horizontal = 16.dp, vertical = 16.dp),
         ) {
             Row(verticalAlignment = Alignment.CenterVertically) {

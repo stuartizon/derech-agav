@@ -43,3 +43,9 @@ val InkSubtle = Color(0xFF5A6472)
  * sand can be and still meet the 4.5:1 contrast accessibility asks for.
  */
 val InkFaint = Color(0xFF636D7C)
+
+/**
+ * A button that can't be used yet, such as Start a walk before the app can find you: a solid grey,
+ * ink at 45% on white, so its white words still show over the map.
+ */
+val InkDisabled = Color(0xFF9A9FA6)

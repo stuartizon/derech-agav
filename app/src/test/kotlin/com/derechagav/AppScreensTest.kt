@@ -42,6 +42,7 @@ import androidx.compose.ui.test.swipeDown
 import androidx.compose.ui.test.swipeLeft
 import androidx.compose.ui.test.swipeRight
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.width
 import androidx.lifecycle.Lifecycle
 import com.derechagav.map.CentreOnMe
 import android.Manifest.permission.POST_NOTIFICATIONS
@@ -766,10 +767,13 @@ class AppScreensTest {
     }
 
     @Test
-    fun `without location, there's no Start a walk button, only the banner`() {
+    fun `without location, Start a walk is there but greyed out, and does nothing`() {
         openMap()
 
-        composeRule.onAllNodesWithText("Start a walk").assertCountEquals(0)
+        composeRule.onNodeWithText("Start a walk").assertIsDisplayed().assertIsNotEnabled().performClick()
+        composeRule.waitForIdle()
+
+        assertNull(walkServiceAction())
         composeRule.onNodeWithText("Allow").assertIsDisplayed()
     }
 
@@ -791,6 +795,36 @@ class AppScreensTest {
         composeRule.onAllNodesWithContentDescription("My location").assertCountEquals(0)
     }
 
+    @Test
+    fun `My location sits at the bottom right, just above Start a walk, which spans the map`() {
+        shadowOf(app).grantPermissions(ACCESS_FINE_LOCATION, ACCESS_COARSE_LOCATION)
+        openMap()
+
+        val map = composeRule.onNodeWithTag("map").getBoundsInRoot()
+        val myLocation = composeRule.onNodeWithContentDescription("My location").getBoundsInRoot()
+        val startWalk = composeRule.onNodeWithText("Start a walk").getBoundsInRoot()
+        assertTrue(map.right - myLocation.right <= 24.dp)
+        assertTrue(myLocation.bottom < startWalk.top)
+        assertTrue(startWalk.top - myLocation.bottom <= 32.dp)
+        assertTrue(startWalk.width >= map.width - 32.dp)
+    }
+
+    @Test
+    fun `My location stays put when the mini player takes Start a walk's place`() {
+        shadowOf(app).grantPermissions(ACCESS_FINE_LOCATION, ACCESS_COARSE_LOCATION)
+        openMap()
+        val beforeTheWalk = composeRule.onNodeWithContentDescription("My location").getBoundsInRoot()
+
+        runBlocking { walk.start() }
+        composeRule.waitForIdle()
+        hearDizengoff()
+        composeRule.onNodeWithContentDescription("Minimize").performClick()
+        composeRule.waitForIdle()
+
+        composeRule.onNodeWithTag("mini player").assertIsDisplayed()
+        assertEquals(beforeTheWalk, composeRule.onNodeWithContentDescription("My location").getBoundsInRoot())
+    }
+
     /** Turns the phone's location on or off, as from its quick settings. */
     private fun setLocationOn(on: Boolean) {
         shadowOf(activity.getSystemService(LocationManager::class.java)).setLocationEnabled(on)
@@ -798,14 +832,14 @@ class AppScreensTest {
     }
 
     @Test
-    fun `with location turned off, a banner says so in place of Start a walk`() {
+    fun `with location turned off, a banner says so and Start a walk is greyed out`() {
         shadowOf(app).grantPermissions(ACCESS_FINE_LOCATION, ACCESS_COARSE_LOCATION)
         setLocationOn(false)
         openMap()
 
         composeRule.onNodeWithText("Location is turned off").assertIsDisplayed()
         composeRule.onNodeWithText("Walks need it to find your street").assertIsDisplayed()
-        composeRule.onAllNodesWithText("Start a walk").assertCountEquals(0)
+        composeRule.onNodeWithText("Start a walk").assertIsDisplayed().assertIsNotEnabled()
         assertFalse(mapShowsLocation)
     }
 
