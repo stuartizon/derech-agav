@@ -7,6 +7,7 @@ import com.derechagav.stories.RecordingPlayer
 import com.derechagav.stories.StoryDownloads
 import com.derechagav.stories.WorkStoryDownloads
 import com.derechagav.stories.loadStories
+import com.derechagav.streets.loadCityLimit
 import com.derechagav.streets.loadStreetShapes
 import com.derechagav.walk.Walk
 import com.derechagav.walk.WalkedStreets
@@ -40,6 +41,7 @@ class DerechAgavApplication : Application() {
             loadStories = { loadStories(this) },
             walked = WalkedStreets(dataStoreFile("walked-streets.json"), scope),
             scope = scope,
+            loadCityLimit = { loadCityLimit(this) },
         ).also { currentWalk = it }
         set(value) {
             currentWalk = value

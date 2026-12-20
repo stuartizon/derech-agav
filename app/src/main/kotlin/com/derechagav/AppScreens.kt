@@ -18,6 +18,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import com.derechagav.about.AboutScreen
 import com.derechagav.location.rememberLocationPermission
+import com.derechagav.location.rememberOutsideTelAviv
 import com.derechagav.location.rememberLocationSetting
 import com.derechagav.notifications.rememberNotificationsPermission
 import com.derechagav.map.CentreOnMe
@@ -31,6 +32,7 @@ import com.derechagav.stories.Stories
 import com.derechagav.stories.StoryDownloadStatus
 import com.derechagav.stories.StoryDownloads
 import com.derechagav.stories.rememberStoryDownloads
+import com.derechagav.streets.CityLimit
 import com.derechagav.ui.theme.DerechAgavTheme
 import com.derechagav.walk.Walk
 import com.derechagav.walk.WalkService
@@ -110,6 +112,7 @@ fun AppScreens(
             val stories by produceState<Stories?>(null, storiesStatus, theWalk.inProgress) {
                 value = storyDownloads.stories()
             }
+            val city by produceState<CityLimit?>(null, theWalk) { value = theWalk.cityLimit() }
             MapScreen(
                 // Out of reach while a screen covers it, for TalkBack too, but still there, so
                 // the map keeps its place and a walk carries on.
@@ -117,6 +120,9 @@ fun AppScreens(
                 map = map,
                 location = location,
                 locationSetting = locationSetting,
+                // On a walk, the walk's own GPS says, so the banner and the walk agree.
+                outside = rememberOutsideTelAviv(location.granted && locationSetting.on && !theWalk.inProgress, city) ||
+                    theWalk.outside,
                 nowPlaying = playback.nowPlaying,
                 controls = remember(playback) {
                     PlayerControls(

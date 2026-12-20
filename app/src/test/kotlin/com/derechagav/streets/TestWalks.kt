@@ -6,6 +6,14 @@ import javax.xml.parsers.DocumentBuilderFactory
 /** Real walks recorded on a phone, and the street shapes around them, from the test resources. */
 object TestWalks {
 
+    /** A stand-in for the city limit: a box around the first walk, which is all inside it. */
+    val cityAroundFirstWalk = CityLimit(
+        listOf(listOf(listOf(LatLon(32.07, 34.76), LatLon(32.07, 34.80), LatLon(32.10, 34.80), LatLon(32.10, 34.76), LatLon(32.07, 34.76)))),
+    )
+
+    /** [seconds] of GPS fixes in Ramat Gan, just east of the city, as if you'd walked out of it. */
+    fun inRamatGan(seconds: Int): List<Fix> = List(seconds) { Fix(32.0824, 34.8243, accuracy = 5f, speed = 1.2f, bearing = 90f) }
+
     /** The first real walk, from Nordau to Lassalle. See [FirstWalkTest]. */
     fun firstWalk(): List<Fix> = readGpx(resource("first-walk.gpx"))
 

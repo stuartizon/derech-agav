@@ -17,6 +17,10 @@
     <string name="location_off_banner_title">Location is turned off</string>
     <string name="location_off_banner_body">Walks need it to find your street</string>
     <string name="location_off_banner_turn_on">Turn on</string>
+    <string name="outside_banner_title">You\'re outside Tel Aviv</string>
+    <string name="outside_banner_body">Walks start inside the pink line</string>
+    <string name="outside_walking_body">Walks continue inside the pink line</string>
+    <string name="outside_channel">Outside Tel Aviv</string>
     <string name="location_off_notification_text">Turn it on to keep hearing stories on your walk</string>
     <string name="location_off_channel">Location turned off</string>
     <string name="notifications_banner_title">Turn on notifications</string>

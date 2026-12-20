@@ -59,8 +59,11 @@ import kotlinx.coroutines.flow.first
  * to dismiss it, since the app can't do anything without location, and it stays after the user
  * declines. With location allowed but turned off on the phone, as [locationSetting] says, a
  * banner in the same place says so, with a button that opens the phone's location setting, and
- * the map acts as if location weren't allowed until it's back on. Once location is allowed and
- * on, a banner in the same place asks for [notifications], until
+ * the map acts as if location weren't allowed until it's back on. When you're [outside] Tel Aviv,
+ * a banner in the same place says so, with nothing to tap, saying on a walk that it continues
+ * inside the pink line, and My location and Start a walk are greyed out, as the map has nowhere to take you and a walk has no streets to find. The map
+ * stays on Tel Aviv. Once location is allowed and on, and you're in the city, a banner in the
+ * same place asks for [notifications], until
  * they're allowed or it's answered, so there's only ever one banner. A round My Tel Aviv avatar, in the top right corner or under the banner, goes to
  * [onMyTelAviv]. While there's a
  * story [nowPlaying], a mini player floats near the bottom of the map. Tapping it slides the full player up over
@@ -85,6 +88,7 @@ fun MapScreen(
     location: LocationPermission,
     modifier: Modifier = Modifier,
     locationSetting: LocationSetting = LocationSetting(on = true) {},
+    outside: Boolean = false,
     nowPlaying: NowPlaying? = null,
     controls: PlayerControls = PlayerControls(),
     walk: WalkProgress? = null,
@@ -99,7 +103,8 @@ fun MapScreen(
 ) {
     // Location turned off on the phone is the same as not having it, until it's back on.
     val canFindYou = location.granted && locationSetting.on
-    val askForNotifications = canFindYou && notifications.ask
+    val inTheCity = canFindYou && !outside
+    val askForNotifications = inTheCity && notifications.ask
     var creditShown by rememberSaveable { mutableStateOf(true) }
     val centreOnMe = remember { CentreOnMe() }
     val sheet = rememberPlayerSheet()
@@ -164,6 +169,12 @@ fun MapScreen(
                     onClick = locationSetting.turnOn,
                     modifier = Modifier.padding(12.dp),
                 )
+            } else if (outside) {
+                MapBanner(
+                    title = stringResource(R.string.outside_banner_title),
+                    body = stringResource(if (walking) R.string.outside_walking_body else R.string.outside_banner_body),
+                    modifier = Modifier.padding(12.dp),
+                )
             } else if (askForNotifications) {
                 NotificationsBanner(
                     onAllow = notifications.allow,
@@ -175,15 +186,15 @@ fun MapScreen(
             // 56 dp, and Material's 16 dp from the top.
             MyTelAvivButton(
                 onClick = onMyTelAviv,
-                modifier = Modifier.padding(end = 24.dp, top = if (canFindYou && !askForNotifications) 16.dp else 4.dp),
+                modifier = Modifier.padding(end = 24.dp, top = if (inTheCity && !askForNotifications) 16.dp else 4.dp),
             )
         }
-        // Greyed out until location is allowed and on, rather than gone, so it's clear what's
-        // missing. It stays in one place, Material's 16 dp above the mini player, whether the
+        // Greyed out until location is allowed and on, and outside the city, rather than gone, so
+        // it's clear what's missing. It stays in one place, Material's 16 dp above the mini player, whether the
         // bottom holds the mini player or Start a walk, so it never jumps.
         MyLocationButton(
             onClick = centreOnMe::centre,
-            enabled = canFindYou,
+            enabled = inTheCity,
             modifier = Modifier
                 .align(Alignment.BottomEnd)
                 .navigationBarsPadding()
@@ -217,10 +228,11 @@ fun MapScreen(
                 )
             } else if (!walking) {
                 // As wide as the mini player, which takes its place, and centered on where it sits.
-                // Greyed out until the app can find you, so the bottom of the map is never empty.
+                // Greyed out until the app can find you in the city, so the bottom of the map is
+                // never empty.
                 StartWalkButton(
                     onClick = onStartWalk,
-                    enabled = canFindYou,
+                    enabled = inTheCity,
                     modifier = Modifier.padding(
                         start = 10.dp,
                         end = 10.dp,

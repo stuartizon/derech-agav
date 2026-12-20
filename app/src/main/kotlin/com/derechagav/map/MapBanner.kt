@@ -20,12 +20,19 @@ import com.derechagav.ui.theme.Sea
 import com.derechagav.ui.theme.SeaMist
 
 /**
- * A blue banner at the top of the map, for something the app needs before it can find you: a
- * [title], a line of small print under it, and a white button that does something about it.
- * There's no way to dismiss it, since the app can't do anything until it's sorted.
+ * A blue banner at the top of the map, for something that stops the app finding your street: a
+ * [title], a line of small print under it, and, when there's something to do about it, a white
+ * [button] that does it. There's no way to dismiss it, since the app can't do anything until it's
+ * sorted.
  */
 @Composable
-fun MapBanner(title: String, body: String, button: String, onClick: () -> Unit, modifier: Modifier = Modifier) {
+fun MapBanner(
+    title: String,
+    body: String,
+    modifier: Modifier = Modifier,
+    button: String? = null,
+    onClick: () -> Unit = {},
+) {
     Surface(
         color = Sea,
         contentColor = Color.White,
@@ -50,12 +57,14 @@ fun MapBanner(title: String, body: String, button: String, onClick: () -> Unit, 
                 )
             }
             // Material's filled button, in white so it shows on the blue.
-            Button(
-                onClick = onClick,
-                colors = ButtonDefaults.buttonColors(containerColor = Color.White, contentColor = Sea),
-                modifier = Modifier.padding(start = 8.dp),
-            ) {
-                Text(button)
+            if (button != null) {
+                Button(
+                    onClick = onClick,
+                    colors = ButtonDefaults.buttonColors(containerColor = Color.White, contentColor = Sea),
+                    modifier = Modifier.padding(start = 8.dp),
+                ) {
+                    Text(button)
+                }
             }
         }
     }

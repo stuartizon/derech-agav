@@ -4,7 +4,9 @@ import android.Manifest.permission.ACCESS_BACKGROUND_LOCATION
 import android.Manifest.permission.ACCESS_COARSE_LOCATION
 import android.Manifest.permission.ACCESS_FINE_LOCATION
 import android.content.pm.PackageManager
+import android.location.Location
 import android.location.LocationManager
+import android.os.SystemClock
 import android.provider.Settings
 import androidx.activity.ComponentActivity
 import androidx.compose.foundation.layout.Box
@@ -54,6 +56,7 @@ import com.derechagav.stories.Stories
 import com.derechagav.stories.StoryDownloadStatus
 import com.derechagav.stories.StoryUpdate
 import com.derechagav.stories.StoryDownloads
+import com.derechagav.streets.CityLimit
 import com.derechagav.streets.Fix
 import com.derechagav.streets.LatLon
 import com.derechagav.streets.Street
@@ -120,6 +123,11 @@ class AppScreensTest {
         lines = listOf(listOf(LatLon(32.0779, 34.7745), LatLon(32.0800, 34.7745))),
     )
 
+    /** A stand-in for the city limit: a box around the middle of Tel Aviv, with Dizengoff inside. */
+    private val centralTelAviv = CityLimit(
+        listOf(listOf(listOf(LatLon(32.06, 34.76), LatLon(32.06, 34.79), LatLon(32.09, 34.79), LatLon(32.09, 34.76), LatLon(32.06, 34.76)))),
+    )
+
     /** The stories, from a small stand-in for the guide. */
     private val standInStories = recordedStories(
         """{"stories": [{"id": 456, "name": "Meir Dizengoff", "text": "The first mayor.", "streets": [404]}]}""",
@@ -170,6 +178,7 @@ class AppScreensTest {
         walked = walked,
         scope = CoroutineScope(Dispatchers.IO + Job()),
         clock = { now },
+        loadCityLimit = { centralTelAviv },
     )
 
     /** The story download, a stand-in that's already done unless a test says otherwise. */
@@ -920,6 +929,93 @@ class AppScreensTest {
         composeRule.onAllNodesWithText("Turn on notifications").assertCountEquals(0)
     }
 
+    /** The phone finds you at [latitude], [longitude], as its GPS would, a few seconds after the last time. */
+    private fun findYouAt(latitude: Double, longitude: Double) {
+        // The app asks for a fix every few seconds, and Android sends none sooner.
+        SystemClock.setCurrentTimeMillis(SystemClock.uptimeMillis() + 5_000L)
+        val location = Location(LocationManager.GPS_PROVIDER).apply {
+            this.latitude = latitude
+            this.longitude = longitude
+            accuracy = 5f
+            time = System.currentTimeMillis()
+            elapsedRealtimeNanos = SystemClock.elapsedRealtimeNanos()
+        }
+        shadowOf(activity.getSystemService(LocationManager::class.java)).simulateLocation(location)
+        composeRule.waitForIdle()
+    }
+
+    /** Ramat Gan, just east of the city. */
+    private fun findYouInRamatGan() = findYouAt(32.0824, 34.8243)
+
+    @Test
+    fun `outside Tel Aviv, a banner says so, and Start a walk and My location are greyed out`() {
+        shadowOf(app).grantPermissions(ACCESS_FINE_LOCATION, ACCESS_COARSE_LOCATION, POST_NOTIFICATIONS)
+        openMap()
+
+        findYouInRamatGan()
+
+        composeRule.onNodeWithText("You're outside Tel Aviv").assertIsDisplayed()
+        composeRule.onNodeWithText("Walks start inside the pink line").assertIsDisplayed()
+        composeRule.onNodeWithText("Start a walk").assertIsDisplayed().assertIsNotEnabled()
+        composeRule.onNodeWithContentDescription("My location").assertIsDisplayed().assertIsNotEnabled()
+    }
+
+    @Test
+    fun `outside Tel Aviv, the map still shows where you are`() {
+        shadowOf(app).grantPermissions(ACCESS_FINE_LOCATION, ACCESS_COARSE_LOCATION, POST_NOTIFICATIONS)
+        openMap()
+
+        findYouInRamatGan()
+
+        assertTrue(mapShowsLocation)
+    }
+
+    @Test
+    fun `coming back into Tel Aviv takes the banner away`() {
+        shadowOf(app).grantPermissions(ACCESS_FINE_LOCATION, ACCESS_COARSE_LOCATION, POST_NOTIFICATIONS)
+        openMap()
+        findYouInRamatGan()
+
+        findYouAt(32.0785, 34.7742)
+
+        composeRule.onAllNodesWithText("You're outside Tel Aviv").assertCountEquals(0)
+        composeRule.onNodeWithText("Start a walk").assertIsEnabled()
+    }
+
+    @Test
+    fun `in Tel Aviv, there's no outside banner`() {
+        shadowOf(app).grantPermissions(ACCESS_FINE_LOCATION, ACCESS_COARSE_LOCATION, POST_NOTIFICATIONS)
+        openMap()
+
+        findYouAt(32.0785, 34.7742)
+
+        composeRule.onAllNodesWithText("You're outside Tel Aviv").assertCountEquals(0)
+        composeRule.onNodeWithText("Start a walk").assertIsEnabled()
+    }
+
+    @Test
+    fun `outside Tel Aviv, the notifications banner waits until you're back`() {
+        shadowOf(app).grantPermissions(ACCESS_FINE_LOCATION, ACCESS_COARSE_LOCATION)
+        openMap()
+
+        findYouInRamatGan()
+
+        composeRule.onAllNodesWithText("Turn on notifications").assertCountEquals(0)
+    }
+
+    @Test
+    fun `walking out of Tel Aviv mid-walk, the map's banner says stories continue when you're back`() {
+        shadowOf(app).grantPermissions(ACCESS_FINE_LOCATION, ACCESS_COARSE_LOCATION, POST_NOTIFICATIONS)
+        hearDizengoffAndMinimize()
+
+        repeat(3) { walk.onFix(Fix(32.0824, 34.8243, accuracy = 5f, speed = 1.2f, bearing = 90f)) }
+        composeRule.waitForIdle()
+
+        composeRule.onNodeWithText("You're outside Tel Aviv").assertIsDisplayed()
+        composeRule.onNodeWithText("Walks continue inside the pink line").assertIsDisplayed()
+        composeRule.onNodeWithText("Meir Dizengoff").assertIsDisplayed()
+    }
+
     @Test
     fun `the map has a My Tel Aviv button, with or without location`() {
         openMap()
@@ -1463,7 +1559,8 @@ class AppScreensTest {
     fun `far from any street, the full player says to head for one`() {
         startWalk()
 
-        walk.onFix(Fix(32.0, 34.0, accuracy = 5f, speed = 0f, bearing = null))
+        // In the city, but far from Dizengoff.
+        walk.onFix(Fix(32.065, 34.765, accuracy = 5f, speed = 0f, bearing = null))
         composeRule.waitForIdle()
 
         composeRule.onNodeWithText("Head for a street").assertIsDisplayed()
