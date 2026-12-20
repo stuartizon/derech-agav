@@ -4,8 +4,8 @@ How the app looks and sounds. The colours and type are in code in `app/src/main/
 
 ## Principles
 
-- **Bright and playful, drawn from Tel Aviv:** an illustrated travel map, and the circles and half-circles of the White City's Bauhaus buildings.
-- **Bold accents on neutrals:** pink, blue and yellow, as in Bauhaus art, on sand, white and ink.
+- **Bright and playful, drawn from Tel Aviv:** an illustrated travel map in the colours of the city's sea, sand and bougainvillea.
+- **Bold accents on neutrals:** pink, blue and yellow, as in the Bauhaus art of the White City's era (Kandinsky taught there), on sand, white and ink.
 - **One pink thing to press per screen:** its main action. Everything else stays neutral.
 - **Native on Android:** Compose's own Material 3 components in our colours, with no custom edges or ledges.
 - **Made for walking:** portrait only, held in one hand, and nothing needs looking at during a walk.
