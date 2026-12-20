@@ -20,7 +20,7 @@ The stories, recordings and pictures are already on R2 at `files.derechagav.com`
 
 - **A static page built by the pipeline and uploaded to R2**, like the recordings and images pages. It would need building on every publish and for every branch, and couldn't search or filter without the same JavaScript.
 - **Cloudflare Pages.** Cloudflare now steers new sites to Workers static assets, which does the same for a static site and also runs the Worker.
-- **A CORS rule on the bucket**, instead of the Worker, so the page reads the JSON from `files.derechagav.com` itself. It would be a setting kept outside the repo, and every other site could then read the files too.
+- **A CORS rule on the bucket**, instead of the Worker, so the page reads the JSON from `files.derechagav.com` itself. It would be a setting made by hand in the dashboard, outside the repo, and one more to keep right when the domain changes.
 
 ## Consequences
 
