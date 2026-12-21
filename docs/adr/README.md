@@ -45,7 +45,8 @@ One file per decision, numbered in sequence. See [0001](0001-record-architecture
 | [0039](0039-download-pinned-files-with-gradle-download-task.md) | Download the pinned map files with gradle-download-task (pins superseded by 0041) |
 | [0040](0040-serve-r2-files-from-files-derechagav-com.md) | Serve the R2 files from files.derechagav.com |
 | [0041](0041-point-the-manifest-to-the-map.md) | Point the manifest to the map, and bundle the map it names |
-| [0042](0042-choose-images-by-hand-and-build-them-in-ci.md) | Choose the images by hand in a committed list, and build them in CI |
+| [0042](0042-choose-images-by-hand-and-build-them-in-ci.md) | Choose the images by hand in a committed list, and build them in CI (superseded by 0047) |
 | [0043](0043-give-each-story-a-permanent-number.md) | Give each story a permanent number |
 | [0044](0044-split-same-named-streets-far-apart-into-places.md) | Split same-named streets far apart into places, each with its own ID |
 | [0045](0045-review-the-stories-on-a-site-on-r2.md) | Review the stories on a small site on R2 |
+| [0047](0047-keep-the-finished-pictures-in-the-repo.md) | Keep the finished pictures in the repo |

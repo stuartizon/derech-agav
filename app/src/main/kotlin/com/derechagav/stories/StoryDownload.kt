@@ -12,8 +12,8 @@ fun percentOf(done: Int, total: Int) = if (total == 0) 100 else done * 100 / tot
 /**
  * A story's recording or picture to download: the [name] it's kept under, the [sha256] its bytes
  * have, and its [path] under the manifest's base address. A recording is named by its SHA-256,
- * which it's checked against. A picture is named by a key made from what it's cropped from, so
- * its [sha256] is null and it isn't checked, HTTPS being enough for a picture.
+ * which it's checked against. A picture is named by its key, and isn't checked, so its [sha256]
+ * is null: HTTPS is enough for a picture.
  */
 data class StoryFile(val name: String, val sha256: String?, val path: String) {
     companion object {

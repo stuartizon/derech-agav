@@ -2,6 +2,8 @@
 
 Date: 2026-12-18
 
+Superseded by [0047](0047-keep-the-finished-pictures-in-the-repo.md).
+
 Supersedes in part [0037](0037-real-pictures-from-wikidata-and-commons.md) (how pictures are chosen, kept and built, and pictures saved in the repo) and [0034](0034-point-the-app-to-the-current-stories-with-a-manifest.md) (where pictures are on R2, and that the app checks them).
 
 ## Context

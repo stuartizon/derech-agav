@@ -4,7 +4,7 @@ Date: 2026-12-15
 
 Supersedes [0017](0017-ai-portraits-from-photos-where-possible.md).
 
-Superseded in part by [0042](0042-choose-images-by-hand-and-build-them-in-ci.md), for how pictures are chosen, kept and built, and pictures saved in the repo.
+Superseded in part by [0042](0042-choose-images-by-hand-and-build-them-in-ci.md), for how pictures are chosen, kept and built, and pictures saved in the repo, and by [0047](0047-keep-the-finished-pictures-in-the-repo.md), for finding them with Claude in a workflow.
 
 ## Context
 
