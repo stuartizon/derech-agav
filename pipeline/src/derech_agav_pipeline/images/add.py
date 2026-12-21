@@ -17,12 +17,20 @@ class ImageError(Exception):
 
 def usable(licence: str | None) -> bool:
     """Whether a licence, as Commons names it, lets the app show a picture, cropped, with a
-    credit."""
+    credit. A portrait we made ourselves has "made with Gemini" in place of a licence."""
     name = (licence or "").lower().replace("-", " ")
     if re.search(r"\b(nc|nd)\b", name):
         return False
     return name.startswith(
-        ("public domain", "pd", "cc0", "cc by", "no restrictions", "attribution")
+        (
+            "public domain",
+            "pd",
+            "cc0",
+            "cc by",
+            "no restrictions",
+            "attribution",
+            "made with gemini",
+        )
     )
 
 
