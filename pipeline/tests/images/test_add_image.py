@@ -89,3 +89,7 @@ def test_licences_that_let_the_app_show_a_cropped_picture_with_a_credit() -> Non
         assert usable(licence)
     for licence in ("CC BY-NC 4.0", "CC BY-ND 2.0", "GFDL", "", None):
         assert not usable(licence)
+
+
+def test_a_picture_made_with_gemini_can_be_shown_since_its_credit_says_so() -> None:
+    assert usable("made with Gemini")
