@@ -1,50 +1,52 @@
 package com.derechagav.stories
 
-import android.graphics.BitmapFactory
-import android.net.Uri
-import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.Shape
-import androidx.compose.ui.graphics.asImageBitmap
+import androidx.compose.ui.graphics.painter.ColorPainter
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.TextUnit
+import coil3.compose.AsyncImage
 import com.derechagav.ui.theme.BrandFontFamily
 import com.derechagav.ui.theme.SeaLight
 
 /**
- * The picture of who or what the [story] is about, filling the [shape], or, if it has none, its
- * initials on light sea, [fontSize] high.
+ * The picture of who or what the [story] is about, filling the [shape], or, if it has none or it
+ * can't be read, its initials on light sea, [fontSize] high.
+ *
+ * Pictures are read in the background, at the size they're shown, so they don't hold up
+ * scrolling. Until one is ready its shape is plain light sea.
  */
 @Composable
 fun Portrait(story: Story, shape: Shape, fontSize: TextUnit, modifier: Modifier = Modifier) {
-    val picture = story.picture?.let { picture -> remember(picture.uri) { pictureBitmap(picture.uri) } }
-    if (picture == null) {
+    val uri = story.picture?.uri
+    var unreadable by remember(uri) { mutableStateOf(false) }
+    if (uri == null || unreadable) {
         PortraitPlaceholder(story.name, shape, fontSize, modifier)
     } else {
-        Image(
-            bitmap = picture,
+        AsyncImage(
+            model = uri,
             contentDescription = null,
+            placeholder = loading,
+            onError = { unreadable = true },
             contentScale = ContentScale.Crop,
             modifier = modifier.clip(shape),
         )
     }
 }
 
-/**
- * The downloaded picture at [uri], or null if it can't be read. Pictures are small, cropped
- * square on the way in, so reading one as it's shown doesn't hold the screen up.
- */
-fun pictureBitmap(uri: String): ImageBitmap? = BitmapFactory.decodeFile(Uri.parse(uri).path)?.asImageBitmap()
+private val loading = ColorPainter(SeaLight)
 
 /**
  * Stands in for the [person]'s portrait when there's no picture: their initials on light sea,
