@@ -25,6 +25,16 @@ def test_frames_a_face_with_room_around_it() -> None:
     assert box.left + box.width <= 600 and box.top + box.height <= 800
 
 
+def test_leaves_room_for_the_hair_when_the_face_fills_half_the_picture() -> None:
+    # A close-up: the square can be no wider than the picture, so there is little room to share.
+    box = square_around(568, 806, Box(142, 250, 284, 284))
+
+    assert box.width == 568
+    # The hair still fits above the face found, and the chin below it.
+    assert box.top <= 250 - 0.7 * 284
+    assert box.top + box.height >= 250 + 284 + 0.1 * 284
+
+
 def test_keeps_a_square_inside_the_picture_when_the_face_is_near_an_edge() -> None:
     box = square_around(600, 800, Box(0, 0, 300, 300))
 
