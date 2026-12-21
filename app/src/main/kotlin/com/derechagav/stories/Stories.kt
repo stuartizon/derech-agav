@@ -12,7 +12,8 @@ import kotlin.math.roundToLong
 /**
  * The story of who or what a street is named after, from the street guide: its [id], the
  * entry's permanent number, the English [name] of who or what
- * it's about, its English [text], its [recording] and its [picture], if it has one.
+ * it's about, its English [text], its [recording], its [picture], if it has one, and the name
+ * it's sorted by in My Tel Aviv, [sortName], such as "Dizengoff, Meir".
  */
 data class Story(
     val id: Int,
@@ -20,6 +21,7 @@ data class Story(
     val text: String,
     val recording: Recording,
     val picture: Picture? = null,
+    val sortName: String = name,
 )
 
 /** A story's recording: the [uri] of its file, downloaded to the phone, and how long it is. */
@@ -73,9 +75,12 @@ class Stories(private val byStreetId: Map<Int, Story>) {
                 val recording = story.getJSONObject("recording")
                 val file = File(recordingsDir, "${recording.getString("sha256")}.mp3")
                 if (!file.exists()) continue
+                val name = story.getString("name")
                 val told = Story(
                     id = story.getInt("id"),
-                    name = story.getString("name"),
+                    name = name,
+                    // Older stories files have no sort name.
+                    sortName = story.optString("sort_name").ifEmpty { name },
                     text = story.getString("text"),
                     recording = Recording(uri = Uri.fromFile(file).toString(), seconds = recording.getDouble("seconds").toFloat()),
                     picture = story.optJSONObject("picture")?.let { picture(it, recordingsDir) },
