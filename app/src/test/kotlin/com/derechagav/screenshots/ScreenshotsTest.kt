@@ -16,6 +16,8 @@ import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performTextInput
+import coil3.ImageLoader
+import coil3.SingletonImageLoader
 import com.derechagav.R
 import com.derechagav.about.AboutScreen
 import com.derechagav.about.LicensesScreen
@@ -49,10 +51,14 @@ import com.github.takahirom.roborazzi.roborazziSystemPropertyOutputDirectory
 import com.derechagav.walk.WalkSummary
 import com.derechagav.walk.WalkSummarySheet
 import com.derechagav.stories.testPicture
+import kotlinx.coroutines.Dispatchers
+import org.junit.After
+import org.junit.Before
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
+import org.robolectric.RuntimeEnvironment
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
 
@@ -68,6 +74,19 @@ class ScreenshotsTest {
 
     @get:Rule
     val composeRule = createComposeRule()
+
+    // Reads pictures at once instead of in the background, so they're in the screenshots.
+    @Before
+    fun readPicturesAtOnce() {
+        SingletonImageLoader.setUnsafe(
+            ImageLoader.Builder(RuntimeEnvironment.getApplication())
+                .coroutineContext(Dispatchers.Unconfined)
+                .build(),
+        )
+    }
+
+    @After
+    fun forgetImageLoader() = SingletonImageLoader.reset()
 
     // MapLibre draws with OpenGL, which Robolectric can't run, so the map is a plain stand-in.
     private val standInMap = @Composable { modifier: Modifier, _: Boolean, _: CentreOnMe, _: Set<Int> ->

@@ -64,7 +64,7 @@ Street labels are plain white, and streets with only a municipal number have non
 - Real pictures of each story's subject from Wikimedia Commons, as they are, cropped square around the face.
 - A rounded square in the players, a circle in collections.
 - A small caption credits the author and licence where the licence asks for it.
-- No picture: initials on light sea.
+- No picture: initials on light sea. While a picture loads: plain light sea.
 
 ## App icon
 

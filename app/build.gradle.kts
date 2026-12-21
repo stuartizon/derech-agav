@@ -187,6 +187,7 @@ dependencies {
     implementation(libs.androidx.work.runtime)
     implementation(libs.maplibre.android)
     implementation(libs.androidx.media3.exoplayer)
+    implementation(libs.coil.compose)
     debugImplementation(libs.androidx.compose.ui.tooling)
     debugImplementation(libs.androidx.compose.ui.test.manifest)
 
