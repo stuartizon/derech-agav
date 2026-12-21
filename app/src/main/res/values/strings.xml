@@ -137,7 +137,7 @@
     <string name="about_credit_narration">Narration</string>
     <string name="about_credit_narration_body">Read by an AI voice, made with Google Gemini text to speech.</string>
     <string name="about_credit_portraits">Pictures</string>
-    <string name="about_credit_portraits_body">From Wikimedia Commons, most in the public domain. Others show their author and licence under the picture.</string>
+    <string name="about_credit_portraits_body">From Wikimedia Commons, most in the public domain. Others show their author and licence under the picture. A few are artist\'s impressions, made with Google Gemini.</string>
     <string name="about_privacy">Privacy</string>
     <string name="about_privacy_body">Your location and the streets you\'ve walked stay on your phone.</string>
     <string name="about_reset_progress">Reset progress</string>

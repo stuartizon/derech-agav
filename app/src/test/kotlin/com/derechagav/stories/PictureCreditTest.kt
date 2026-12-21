@@ -31,6 +31,14 @@ class PictureCreditTest {
     }
 
     @Test
+    fun `says a portrait is an artist's impression made with Gemini`() {
+        assertEquals(
+            "Artist's impression, made with Gemini",
+            creditText(Credit(author = "Artist's impression", licence = "made with Gemini")),
+        )
+    }
+
+    @Test
     fun `credits only the licence when the author isn't known`() {
         assertEquals("CC BY 4.0", creditText(herzl.copy(author = null, licence = "CC BY 4.0")))
         assertEquals("CC BY 4.0", creditText(herzl.copy(author = "Unknown author", licence = "CC BY 4.0")))
