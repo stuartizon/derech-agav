@@ -58,7 +58,7 @@ usage() {
     echo "Images, in Docker:"
     echo "  add-image STORY PHOTO --source URL --author NAME --licence LICENCE [--part LEFT TOP WIDTH HEIGHT]"
     echo "                       Crop a photo square, around its face or to the part given, as the story's picture,"
-    echo "                       data/lookup/images/STORY.webp, and list its credit in data/lookup/images.json"
+    echo "                       data/images/STORY.webp, and list its credit in data/lookup/images.json"
     echo
     echo "Stories, in Docker:"
     echo "  build-stories        Build out/stories.json, the stories file the app downloads, from the guide in"
@@ -188,7 +188,7 @@ case "$command" in
         ;;
     build-stories)
         pipeline uv run --locked build-stories data/processed/street-guide.en.json data/raw/street-guide.json \
-            data/processed/recordings.json data/lookup/images.json data/lookup/images data/lookup/street-index.json data/lookup/sort-names.json \
+            data/processed/recordings.json data/lookup/images.json data/images data/lookup/street-index.json data/lookup/sort-names.json \
             out/stories.json
         ;;
     build-manifest)
@@ -205,7 +205,7 @@ case "$command" in
         pipeline uv run --locked review-recordings data/processed/street-guide.en.json data/lookup/word-pointing.json data/processed/recordings.json "$1" out/review.html
         ;;
     add-image)
-        pipeline uv run --locked add-image data/processed/street-guide.en.json data/lookup/images.json data/lookup/images "$@"
+        pipeline uv run --locked add-image data/processed/street-guide.en.json data/lookup/images.json data/images "$@"
         ;;
     validate-style)
         npx --yes --package @maplibre/maplibre-gl-style-spec@26.5.1 gl-style-validate src/derech_agav_pipeline/map/style.json

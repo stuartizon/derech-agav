@@ -157,7 +157,7 @@ jobs:
         id: changed
         run: |
           if [ "$GITHUB_EVENT_NAME" = workflow_dispatch ] || [ -n "$TILES" ] || ! git diff --quiet HEAD^ HEAD -- \
-              pipeline/data/processed/street-guide.en.json pipeline/data/processed/recordings.json pipeline/data/lookup/images.json pipeline/data/lookup/images \
+              pipeline/data/processed/street-guide.en.json pipeline/data/processed/recordings.json pipeline/data/lookup/images.json pipeline/data/images \
               pipeline/data/lookup/street-index.json pipeline/data/lookup/sort-names.json pipeline/data/raw/street-guide.json pipeline/src/derech_agav_pipeline/stories pipeline/src/derech_agav_pipeline/map/style.json \
               pipeline/Dockerfile pipeline/uv.lock pipeline/docker-compose.yml; then
             echo "changed=true" >> "$GITHUB_OUTPUT"
@@ -168,7 +168,7 @@ jobs:
       # They're uploaded before the manifest can point to them.
       - name: Upload the new pictures to R2
         if: steps.changed.outputs.changed
-        run: .github/scripts/upload-images-to-r2 pipeline/data/lookup/images
+        run: .github/scripts/upload-images-to-r2 pipeline/data/images
 
       # The folder is made here, by the runner, before Docker writes into it as root, so the next
       # steps can write there too.
