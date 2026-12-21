@@ -1,48 +1,58 @@
-"""Checks on the committed images file, which is edited by hand."""
+"""Checks on the committed pictures and their credits, which can be edited by hand."""
 
 import json
 from pathlib import Path
 
-PIPELINE = Path(__file__).parents[2]
+from PIL import Image
+
+from derech_agav_pipeline.images.add import usable
+from derech_agav_pipeline.images.crop import SIZE
+
+DATA = Path(__file__).parents[2] / "data"
 
 
 def images() -> dict[str, dict]:
-    return json.loads((PIPELINE / "data/lookup/images.json").read_text())["images"]
+    return json.loads((DATA / "lookup/images.json").read_text())["images"]
 
 
-def stories() -> list[dict]:
-    return json.loads((PIPELINE / "data/processed/street-guide.en.json").read_text())["entries"]
+def pictures() -> list[Path]:
+    return sorted((DATA / "lookup/images").iterdir())
 
 
-def test_each_image_is_for_a_story_by_its_id_and_english_name() -> None:
-    names = {str(story["id"]): story["name"] for story in stories()}
+def test_each_image_is_for_a_story() -> None:
+    guide = json.loads((DATA / "processed/street-guide.en.json").read_text())
+    stories = {str(story["id"]) for story in guide["entries"]}
 
-    wrong = [key for key, image in images().items() if names.get(key) != image["name"]]
-
-    assert wrong == []
+    assert set(images()) - stories == set()
 
 
-def test_each_image_has_only_a_name_a_commons_file_and_maybe_a_part() -> None:
+def test_each_image_has_only_a_source_an_author_and_a_licence() -> None:
     wrong = [
         key
         for key, image in images().items()
-        if set(image) - {"part"} != {"name", "file"} or not image["file"] or " " in image["file"]
+        if set(image) != {"source", "author", "licence"}
+        or not image["source"].startswith("https://")
+        or not image["author"]
     ]
 
     assert wrong == []
 
 
-def test_each_part_is_inside_its_picture() -> None:
-    def inside(part: list[float]) -> bool:
-        left, top, width, height = part
-        return (
-            min(left, top) >= 0 and min(width, height) > 0 and max(left + width, top + height) <= 1
-        )
+def test_each_licence_lets_the_app_show_the_image() -> None:
+    wrong = {key: i["licence"] for key, i in images().items() if not usable(i["licence"])}
 
-    wrong = [
-        key
-        for key, image in images().items()
-        if "part" in image and (len(image["part"]) != 4 or not inside(image["part"]))
-    ]
+    assert wrong == {}
+
+
+def test_each_image_has_its_picture_and_each_picture_its_credit() -> None:
+    assert {path.name for path in pictures()} == {f"{key}.webp" for key in images()}
+
+
+def test_each_picture_is_a_square_webp_of_the_right_size() -> None:
+    def shape(path: Path) -> tuple[str | None, tuple[int, int]]:
+        with Image.open(path) as picture:
+            return picture.format, picture.size
+
+    wrong = [path.name for path in pictures() if shape(path) != ("WEBP", (SIZE, SIZE))]
 
     assert wrong == []
