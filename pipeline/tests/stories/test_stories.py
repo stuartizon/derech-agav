@@ -1,9 +1,10 @@
 """Tests for building the stories file the app reads."""
 
+import hashlib
 import json
 from pathlib import Path
 
-from derech_agav_pipeline.stories.build import build_stories, write_stories
+from derech_agav_pipeline.stories.build import build_stories, picture_keys, write_stories
 
 
 def english(id: int, he_name: str, name: str, text: str, **opening: str) -> dict:
@@ -62,12 +63,13 @@ RECORDINGS = {
 IMAGES = {
     "images": {
         "240": {
-            "key": "p1",
-            "credit": {"author": "Avraham Soskin", "licence": "Public domain"},
-            "page": "https://commons.wikimedia.org/wiki/File:Bialik.jpg",
+            "source": "https://commons.wikimedia.org/wiki/File:Bialik.jpg",
+            "author": "Avraham Soskin",
+            "licence": "Public domain",
         },
     }
 }
+PICTURE_KEYS = {"240": "p1"}
 ROWS = [
     row("ביאליק", 300, 240),
     row("שבזי", 900, 1801),
@@ -80,7 +82,7 @@ ROWS = [
 
 
 def test_gives_each_story_its_text_recording_picture_and_street_ids() -> None:
-    stories = build_stories(GUIDE, HEBREW, RECORDINGS, IMAGES, ROWS, SORT_NAMES)
+    stories = build_stories(GUIDE, HEBREW, RECORDINGS, IMAGES, PICTURE_KEYS, ROWS, SORT_NAMES)
 
     assert stories["format"] == 3
     bialik = next(s for s in stories["stories"] if s["id"] == 240)
@@ -92,7 +94,7 @@ def test_gives_each_story_its_text_recording_picture_and_street_ids() -> None:
         "Born in Ukraine.",
         # Only hashes: the app finds the files from the manifest's base address.
         "recording": {"sha256": "b1", "seconds": 40.5},
-        # Only what the app shows, not the Commons page.
+        # Only what the app shows, not where the picture came from.
         "picture": {
             "key": "p1",
             "credit": {"author": "Avraham Soskin", "licence": "Public domain"},
@@ -102,7 +104,7 @@ def test_gives_each_story_its_text_recording_picture_and_street_ids() -> None:
 
 
 def test_lists_each_street_id_once_in_order() -> None:
-    stories = build_stories(GUIDE, HEBREW, RECORDINGS, IMAGES, ROWS, SORT_NAMES)
+    stories = build_stories(GUIDE, HEBREW, RECORDINGS, IMAGES, PICTURE_KEYS, ROWS, SORT_NAMES)
 
     shabazi = next(s for s in stories["stories"] if s["id"] == 1801)
     assert shabazi["streets"] == [900, 901]
@@ -112,14 +114,14 @@ def test_lists_each_street_id_once_in_order() -> None:
 
 
 def test_sorts_a_story_by_its_hand_written_sort_name_where_it_has_one() -> None:
-    stories = build_stories(GUIDE, HEBREW, RECORDINGS, IMAGES, ROWS, SORT_NAMES)
+    stories = build_stories(GUIDE, HEBREW, RECORDINGS, IMAGES, PICTURE_KEYS, ROWS, SORT_NAMES)
 
     shabazi = next(s for s in stories["stories"] if s["id"] == 1801)
     assert shabazi["sort_name"] == "Shabazi"
 
 
 def test_leaves_out_stories_with_no_recording_or_no_street() -> None:
-    stories = build_stories(GUIDE, HEBREW, RECORDINGS, IMAGES, ROWS, SORT_NAMES)
+    stories = build_stories(GUIDE, HEBREW, RECORDINGS, IMAGES, PICTURE_KEYS, ROWS, SORT_NAMES)
 
     # Sorted by ID, so the file only changes when the stories do.
     assert [s["id"] for s in stories["stories"]] == [240, 1801]
@@ -133,13 +135,32 @@ def test_writes_the_same_bytes_for_the_same_stories(tmp_path: Path) -> None:
     sort_names.write_text(json.dumps(SORT_NAMES))
     recordings.write_text(json.dumps(RECORDINGS))
     images.write_text(json.dumps(IMAGES))
+    pictures = tmp_path / "images"
+    pictures.mkdir()
+    (pictures / "240.webp").write_bytes(b"Bialik")
     index.write_text(json.dumps({"streets": ROWS}))
     first, second = tmp_path / "1.json", tmp_path / "2.json"
 
-    write_stories(guide, he, recordings, images, index, sort_names, first)
-    write_stories(guide, he, recordings, images, index, sort_names, second)
+    write_stories(guide, he, recordings, images, pictures, index, sort_names, first)
+    write_stories(guide, he, recordings, images, pictures, index, sort_names, second)
 
     assert first.read_bytes() == second.read_bytes()
     assert json.loads(first.read_text()) == build_stories(
-        GUIDE, HEBREW, RECORDINGS, IMAGES, ROWS, SORT_NAMES
+        GUIDE,
+        HEBREW,
+        RECORDINGS,
+        IMAGES,
+        picture_keys(IMAGES, pictures),
+        ROWS,
+        SORT_NAMES,
     )
+
+
+def test_names_each_picture_by_its_bytes_so_a_new_picture_has_a_new_name(tmp_path: Path) -> None:
+    (tmp_path / "240.webp").write_bytes(b"Bialik")
+    before = picture_keys(IMAGES, tmp_path)
+    (tmp_path / "240.webp").write_bytes(b"Bialik in 1920")
+
+    # The name it's uploaded to R2 under.
+    assert before == {"240": hashlib.sha256(b"Bialik").hexdigest()}
+    assert picture_keys(IMAGES, tmp_path) != before

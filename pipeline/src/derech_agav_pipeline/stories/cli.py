@@ -15,7 +15,8 @@ def stories_main() -> None:
     parser.add_argument("guide", type=Path, help="the street guide in English")
     parser.add_argument("hebrew", type=Path, help="the street guide in Hebrew, for who is a person")
     parser.add_argument("recordings", type=Path, help="the stories' recordings")
-    parser.add_argument("images", type=Path, help="the stories' images, as build-images wrote them")
+    parser.add_argument("images", type=Path, help="the credits of the stories' pictures")
+    parser.add_argument("pictures", type=Path, help="the folder of the stories' pictures")
     parser.add_argument("streets", type=Path, help="the street index, street-index.json")
     parser.add_argument("sort_names", type=Path, help="the sort names written by hand")
     parser.add_argument("out", type=Path, help="JSON file to write")
@@ -25,6 +26,7 @@ def stories_main() -> None:
         args.hebrew,
         args.recordings,
         args.images,
+        args.pictures,
         args.streets,
         args.sort_names,
         args.out,
