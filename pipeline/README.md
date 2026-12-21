@@ -11,7 +11,7 @@ The pipeline works from four outside sources:
 | [OpenStreetMap](https://www.openstreetmap.org), from the [Geofabrik extract for Israel](https://download.geofabrik.de/asia/israel-and-palestine.html) | The offline map, and the street shapes the app works out your street from | The **Refresh OpenStreetMap data** workflow, monthly or by hand | Cloudflare R2, as it's too large to commit. `data/raw/osm.properties` pins the extract every build uses |
 | The Tel Aviv-Yafo Municipality's [street guide](https://he.wikisource.org/wiki/מדריך_רחובות_תל_אביב_יפו), on Hebrew Wikisource, and its [PDF of the streets named since 2005](https://www.tel-aviv.gov.il/Visitors/KnowTelAviv/Pages/streets.aspx) | The text the stories start from, one entry per street namesake | `./go fetch-street-guide`, by hand on your own computer, since the municipality's site turns away cloud machines | `data/raw/street-guide.json`, parsed |
 | The national [street register](https://data.gov.il/he/datasets/population_authority/israel-streets-synom), on data.gov.il | Official street codes, which become the permanent street IDs | `./go fetch-street-register`, by hand on your own computer, since data.gov.il turns away some cloud machines | `data/raw/street-register.json` |
-| Mostly [Wikimedia Commons](https://commons.wikimedia.org) | A real picture of who or what each story is about, with its credit | Chosen by hand or by asking Claude, and cropped with `./go add-image` | `data/lookup/images/`, one finished picture for each story, with their credits in `data/lookup/images.json` |
+| Mostly [Wikimedia Commons](https://commons.wikimedia.org) | A real picture of who or what each story is about, with its credit | Chosen by hand or by asking Claude, and cropped with `./go add-image` | `data/images/`, one finished picture for each story, with their credits in `data/lookup/images.json` |
 
 `data/raw/` holds only copies of outside data, written by the fetch commands and the refresh workflow, or a pin to one. Don't edit them by hand; fetch them again.
 
@@ -19,13 +19,15 @@ The pipeline works from four outside sources:
 
 - `word-pointing.json`: the Hebrew names the stories are recorded with, in pointed Hebrew (see [Pointed names](#pointed-names)).
 - `street-index.json`: one row for each street, with its permanent ID (see [Street IDs](#street-ids)), the ID of the guide entry that tells its story (see [Matching it to the streets](#matching-it-to-the-streets)), and its English name (see [English names](#english-names)). The refresh workflow drafts rows for new streets, for a person to check (see [Checking new streets](#checking-new-streets)), but every other change is made by hand.
-- `images/`: each story's finished picture, by the story's ID, and `images.json`: where each came from and whom to credit (see [The images](#the-images)).
+- `images.json`: where each story's picture came from, and whom to credit (see [The images](#the-images)).
 - `sort-names.json`: the names My Tel Aviv sorts the stories by, for the few stories the rules get wrong (see [Sort names](#sort-names)).
 
 `data/processed/` holds what our code makes from the sources, with fixes made by hand that later runs keep:
 
 - `street-guide.en.json`: the guide's English translation (see [Translating it](#translating-it)).
 - `recordings.json`: the stories recorded so far, by story ID, each with its MP3's SHA-256 on R2 (see [Recording the stories](#recording-the-stories)).
+
+`data/images/` holds each story's finished picture, by the story's ID (see [The images](#the-images)).
 
 The map, the street shapes and the stories file aren't committed. CI builds the map and street shapes from the pinned extract and uploads them to Cloudflare R2, and the manifest points the app to them (see [The map](#the-map)). CI builds the stories file from the translation, the recordings, the images and the street index, and publishes it to R2, where the app downloads it (see [The stories file](#the-stories-file)).
 
@@ -58,7 +60,7 @@ flowchart TD
     streetIndex("data/lookup/street-index.json")
     english("data/processed/street-guide.en.json")
     recordings("data/processed/recordings.json")
-    images("data/lookup/images/<br>and images.json")
+    images("data/images/<br>and data/lookup/images.json")
     guide("data/raw/street-guide.json")
     sortNames("data/lookup/sort-names.json")
     style("src/.../map/style.json")
@@ -334,7 +336,7 @@ To listen to them, open the link in the run's summary: a web page on R2, `review
 
 ### The images
 
-Each story shows a real picture of who or what it's about, where there's one we can use ([ADR 0037](../docs/adr/0037-real-pictures-from-wikidata-and-commons.md), [ADR 0047](../docs/adr/0047-keep-the-finished-pictures-in-the-repo.md)). The finished pictures are in the repo, as `data/lookup/images/<id>.webp`, by the story's ID. `data/lookup/images.json` gives each one's credit, by the same ID, with only:
+Each story shows a real picture of who or what it's about, where there's one we can use ([ADR 0037](../docs/adr/0037-real-pictures-from-wikidata-and-commons.md), [ADR 0047](../docs/adr/0047-keep-the-finished-pictures-in-the-repo.md)). The finished pictures are in the repo, as `data/images/<id>.webp`, by the story's ID. `data/lookup/images.json` gives each one's credit, by the same ID, with only:
 
 - `source`: a link to where the photo came from, usually its page on Commons.
 - `author`: who made it.
@@ -375,7 +377,7 @@ Most streets with no entry are numbered streets, bridges, parks and squares. Mos
 - `sort_name`: the name My Tel Aviv sorts it by, such as "Dizengoff, Meir" (see [Sort names](#sort-names)).
 - `text`: the English text, starting with its opening in place of the words it replaces (see [Translating it](#translating-it)).
 - `recording`: the recording's `sha256` and length in `seconds`, from `data/processed/recordings.json`.
-- `picture`, if it has one: its `key`, the SHA-256 of the picture's file, and its `credit` (`author` and `licence`), from `data/lookup/images/` and `images.json`. A story without one has no `picture`.
+- `picture`, if it has one: its `key`, the SHA-256 of the picture's file, and its `credit` (`author` and `licence`), from `data/images/` and `data/lookup/images.json`. A story without one has no `picture`.
 
 The file gives no addresses. The app finds each recording at `app/audio/<sha256>.mp3` and each image at `app/images/<key>.webp`, under the one address built into it, `https://files.derechagav.com`. It checks each recording against its SHA-256. Images aren't checked: HTTPS is enough for a picture.
 - `streets`: the permanent IDs of the streets whose row in the street index names this entry.

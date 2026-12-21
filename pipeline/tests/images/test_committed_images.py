@@ -16,7 +16,7 @@ def images() -> dict[str, dict]:
 
 
 def pictures() -> list[Path]:
-    return sorted((DATA / "lookup/images").iterdir())
+    return sorted((DATA / "images").iterdir())
 
 
 def test_each_image_is_for_a_story() -> None:
