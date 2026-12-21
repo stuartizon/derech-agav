@@ -454,11 +454,12 @@ class ScreenshotsTest {
     /** Draws a drawable at 432 px, four times the launcher icon's 108 dp layer, mask and all. */
     @Test
     fun `my tel aviv`() {
+        // In the order of their sort names: Ahad Ha'am, Allenby, Alterman, Av, Ben Gurion...
         val stories = listOf(
-            "Meir Dizengoff" to "dizengoff", "Hayim Nahman Bialik" to "bialik", "Ahad Ha'am" to "ahad-haam",
-            "Av" to null, "Dr. Theodor Herzl" to "herzl", "Eliezer Ben Yehuda" to "ben-yehuda",
-            "David Ben Gurion" to "ben-gurion", "Nathan Alterman" to "alterman", "Edmund Allenby" to "allenby",
-            "Ibn Ezra (HaRa'ava)" to null, "Zina Dizengoff" to null, "Dr. Max Nordau" to null,
+            "Ahad Ha'am" to "ahad-haam", "Edmund Allenby" to "allenby", "Nathan Alterman" to "alterman",
+            "Av" to null, "David Ben Gurion" to "ben-gurion", "Eliezer Ben Yehuda" to "ben-yehuda",
+            "Hayim Nahman Bialik" to "bialik", "Meir Dizengoff" to "dizengoff", "Zina Dizengoff" to null,
+            "Dr. Theodor Herzl" to "herzl", "Ibn Ezra (HaRa'ava)" to null, "Dr. Max Nordau" to null,
         ).mapIndexed { i, (name, picture) ->
             recordedStory(id = i, name = name, text = "A story.").copy(picture = picture?.let(::testPicture))
         }

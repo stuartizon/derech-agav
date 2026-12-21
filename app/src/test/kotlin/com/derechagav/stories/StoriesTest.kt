@@ -19,7 +19,7 @@ class StoriesTest {
 
     private val json = """
         {"format": 3, "stories": [
-          {"id": 456, "name": "Meir Dizengoff", "text": "The first mayor of Tel Aviv.",
+          {"id": 456, "name": "Meir Dizengoff", "sort_name": "Dizengoff, Meir", "text": "The first mayor of Tel Aviv.",
            "recording": {"url": "https://audio.example/app/audio/abc.mp3", "sha256": "abc", "seconds": 101.5},
            "picture": {"key": "fed",
                        "credit": {"author": "Unknown author", "licence": "Public domain", "licence_url": null,
@@ -66,6 +66,7 @@ class StoriesTest {
             Story(
                 id = 456,
                 name = "Meir Dizengoff",
+                sortName = "Dizengoff, Meir",
                 text = "The first mayor of Tel Aviv.",
                 recording = dizengoffRecording,
                 picture = Picture(
@@ -86,6 +87,14 @@ class StoriesTest {
         File(recordingsDir, "def.mp3").writeText("file")
 
         assertNull(Stories.read(file, recordingsDir).forStreet(street("לסל", 538))!!.picture)
+    }
+
+    @Test
+    fun `a story from an older stories file, with no sort name, is sorted by its name`() {
+        val file = File(folder.root, "stories.json").apply { writeText(json) }
+        File(recordingsDir, "def.mp3").writeText("file")
+
+        assertEquals("Ferdinand Lassalle", Stories.read(file, recordingsDir).forStreet(street("לסל", 538))!!.sortName)
     }
 
     @Test

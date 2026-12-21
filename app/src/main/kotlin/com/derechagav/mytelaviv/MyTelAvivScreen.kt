@@ -30,7 +30,7 @@ import com.derechagav.ui.theme.Sand
 
 /**
  * My Tel Aviv, opened from the map: what you've [collected], the stories heard and the streets
- * colored in, over every story you've heard, newest first, with a field to search them by name,
+ * colored in, over every story you've heard, in alphabetical order, with a field to search them by name,
  * or, before any, how they get here.
  * Until the stories have been read, [collected] is null and only the top bar shows, so it never
  * says you've heard nothing when you have. The back arrow and Android's Back go to [onBack],

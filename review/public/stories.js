@@ -57,13 +57,16 @@ export const EDITED = "/review/edited.json";
 
 /**
  * The stories in the order picked: by when they last changed, newest first, with those of
- * unknown date last; by name, from A to Z; or by number.
+ * unknown date last; from A to Z, by the name My Tel Aviv sorts them by, such as "Dizengoff, Meir",
+ * whatever their case or accents, or by name in an older stories file with none; or by number.
  */
 export function sorted(stories, by, edited) {
   const byNumber = (a, b) => a.id - b.id;
   const compare = {
     number: byNumber,
-    name: (a, b) => a.name.localeCompare(b.name, "en") || byNumber(a, b),
+    name: (a, b) =>
+      (a.sort_name ?? a.name).localeCompare(b.sort_name ?? b.name, "en", { sensitivity: "base" }) ||
+      byNumber(a, b),
     edited: (a, b) =>
       (edited[b.id] ?? "").localeCompare(edited[a.id] ?? "") || byNumber(a, b),
   }[by];

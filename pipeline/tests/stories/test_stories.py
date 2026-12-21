@@ -36,6 +36,22 @@ UNRECORDED = english(6, "אבוקה", "Avuka", "An agricultural farm.")
 NO_STREET = english(410, "הבימה", "Habima", "A theater.")
 
 GUIDE = {"model": "m", "entries": [SHABAZI, BIALIK, UNRECORDED, NO_STREET]}
+
+
+def hebrew(id: int, name: str, born: str | None = None, died: str | None = None) -> dict:
+    return {"id": id, "name": name, "born": born, "died": died, "text": "..."}
+
+
+# The Hebrew guide says who is a person: an entry with dates or a surname before a comma.
+HEBREW = {
+    "entries": [
+        hebrew(240, "ביאליק, חיים נחמן"),
+        hebrew(1801, "שבזי שלום", born="1619", died="1720"),
+        hebrew(6, "אבוקה"),
+        hebrew(410, "הבימה"),
+    ]
+}
+SORT_NAMES = {"sort_names": {"1801": {"name": "Shalom Shabazi", "sort_name": "Shabazi"}}}
 RECORDINGS = {
     "recordings": {
         "240": recording("b1", 40.5),
@@ -64,13 +80,14 @@ ROWS = [
 
 
 def test_gives_each_story_its_text_recording_picture_and_street_ids() -> None:
-    stories = build_stories(GUIDE, RECORDINGS, IMAGES, ROWS)
+    stories = build_stories(GUIDE, HEBREW, RECORDINGS, IMAGES, ROWS, SORT_NAMES)
 
     assert stories["format"] == 3
     bialik = next(s for s in stories["stories"] if s["id"] == 240)
     assert bialik == {
         "id": 240,
         "name": "Hayim Nahman Bialik",
+        "sort_name": "Bialik, Hayim Nahman",
         "text": "Bialik Street is named for Hayim Nahman Bialik, poet and translator. "
         "Born in Ukraine.",
         # Only hashes: the app finds the files from the manifest's base address.
@@ -85,7 +102,7 @@ def test_gives_each_story_its_text_recording_picture_and_street_ids() -> None:
 
 
 def test_lists_each_street_id_once_in_order() -> None:
-    stories = build_stories(GUIDE, RECORDINGS, IMAGES, ROWS)
+    stories = build_stories(GUIDE, HEBREW, RECORDINGS, IMAGES, ROWS, SORT_NAMES)
 
     shabazi = next(s for s in stories["stories"] if s["id"] == 1801)
     assert shabazi["streets"] == [900, 901]
@@ -94,8 +111,15 @@ def test_lists_each_street_id_once_in_order() -> None:
     assert "picture" not in shabazi
 
 
+def test_sorts_a_story_by_its_hand_written_sort_name_where_it_has_one() -> None:
+    stories = build_stories(GUIDE, HEBREW, RECORDINGS, IMAGES, ROWS, SORT_NAMES)
+
+    shabazi = next(s for s in stories["stories"] if s["id"] == 1801)
+    assert shabazi["sort_name"] == "Shabazi"
+
+
 def test_leaves_out_stories_with_no_recording_or_no_street() -> None:
-    stories = build_stories(GUIDE, RECORDINGS, IMAGES, ROWS)
+    stories = build_stories(GUIDE, HEBREW, RECORDINGS, IMAGES, ROWS, SORT_NAMES)
 
     # Sorted by ID, so the file only changes when the stories do.
     assert [s["id"] for s in stories["stories"]] == [240, 1801]
@@ -103,15 +127,19 @@ def test_leaves_out_stories_with_no_recording_or_no_street() -> None:
 
 def test_writes_the_same_bytes_for_the_same_stories(tmp_path: Path) -> None:
     guide, recordings, index = tmp_path / "guide.json", tmp_path / "rec.json", tmp_path / "i.json"
-    images = tmp_path / "images.json"
+    images, he, sort_names = tmp_path / "images.json", tmp_path / "he.json", tmp_path / "sort.json"
     guide.write_text(json.dumps(GUIDE))
+    he.write_text(json.dumps(HEBREW))
+    sort_names.write_text(json.dumps(SORT_NAMES))
     recordings.write_text(json.dumps(RECORDINGS))
     images.write_text(json.dumps(IMAGES))
     index.write_text(json.dumps({"streets": ROWS}))
     first, second = tmp_path / "1.json", tmp_path / "2.json"
 
-    write_stories(guide, recordings, images, index, first)
-    write_stories(guide, recordings, images, index, second)
+    write_stories(guide, he, recordings, images, index, sort_names, first)
+    write_stories(guide, he, recordings, images, index, sort_names, second)
 
     assert first.read_bytes() == second.read_bytes()
-    assert json.loads(first.read_text()) == build_stories(GUIDE, RECORDINGS, IMAGES, ROWS)
+    assert json.loads(first.read_text()) == build_stories(
+        GUIDE, HEBREW, RECORDINGS, IMAGES, ROWS, SORT_NAMES
+    )

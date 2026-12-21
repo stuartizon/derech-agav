@@ -13,12 +13,22 @@ from .manifest import map_entry, missing_recordings, write_manifest
 def stories_main() -> None:
     parser = argparse.ArgumentParser(description="Build the stories file the app reads.")
     parser.add_argument("guide", type=Path, help="the street guide in English")
+    parser.add_argument("hebrew", type=Path, help="the street guide in Hebrew, for who is a person")
     parser.add_argument("recordings", type=Path, help="the stories' recordings")
     parser.add_argument("images", type=Path, help="the stories' images, as build-images wrote them")
     parser.add_argument("streets", type=Path, help="the street index, street-index.json")
+    parser.add_argument("sort_names", type=Path, help="the sort names written by hand")
     parser.add_argument("out", type=Path, help="JSON file to write")
     args = parser.parse_args()
-    stories = write_stories(args.guide, args.recordings, args.images, args.streets, args.out)
+    stories = write_stories(
+        args.guide,
+        args.hebrew,
+        args.recordings,
+        args.images,
+        args.streets,
+        args.sort_names,
+        args.out,
+    )
     size = args.out.stat().st_size / 1e6
     print(f"Wrote {args.out}: {len(stories['stories'])} stories, {size:.1f} MB")
 

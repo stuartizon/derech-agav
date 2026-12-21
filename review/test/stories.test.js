@@ -89,7 +89,16 @@ test("stories sort newest change first, those with no date last, by number", () 
   assert.deepEqual(sorted([av, dizengoff, nordau], "edited", edited), [nordau, dizengoff, av]);
 });
 
-test("stories sort from A to Z by name", () => {
+test("stories sort from A to Z by the name My Tel Aviv sorts them by", () => {
+  const av = { ...nordau, id: 1, name: "Av", sort_name: "Av" };
+  const meir = { ...dizengoff, sort_name: "Dizengoff, Meir" };
+  const max = { ...nordau, sort_name: "Nordau, Max" };
+  const zola = { ...nordau, id: 2, name: "Émile Zola", sort_name: "Zola, Émile" };
+  const emigres = { ...nordau, id: 3, name: "Émigrés", sort_name: "Émigrés" };
+  assert.deepEqual(sorted([zola, max, emigres, meir, av], "name", {}), [av, meir, emigres, max, zola]);
+});
+
+test("stories with no sort name, from an older stories file, sort by name", () => {
   const av = { ...nordau, id: 1, name: "Av" };
   assert.deepEqual(sorted([nordau, dizengoff, av], "name", {}), [av, nordau, dizengoff]);
 });

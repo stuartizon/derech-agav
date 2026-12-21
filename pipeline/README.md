@@ -20,6 +20,7 @@ The pipeline works from four outside sources:
 - `word-pointing.json`: the Hebrew names the stories are recorded with, in pointed Hebrew (see [Pointed names](#pointed-names)).
 - `street-index.json`: one row for each street, with its permanent ID (see [Street IDs](#street-ids)), the ID of the guide entry that tells its story (see [Matching it to the streets](#matching-it-to-the-streets)), and its English name (see [English names](#english-names)). The refresh workflow drafts rows for new streets, for a person to check (see [Checking new streets](#checking-new-streets)), but every other change is made by hand.
 - `images.json`: the Commons file each story's image is cropped from, found with Claude, then checked or chosen by hand (see [Finding the images](#finding-the-images)).
+- `sort-names.json`: the names My Tel Aviv sorts the stories by, for the few stories the rules get wrong (see [Sort names](#sort-names)).
 
 `data/processed/` holds what our code makes from the sources, with fixes made by hand that later runs keep:
 
@@ -58,6 +59,8 @@ flowchart TD
     english("data/processed/street-guide.en.json")
     recordings("data/processed/recordings.json")
     images("data/lookup/images.json")
+    guide("data/raw/street-guide.json")
+    sortNames("data/lookup/sort-names.json")
     style("src/.../map/style.json")
     tiles("app/map/&lt;sha256&gt;.pmtiles")
     shapes("app/street-shapes/&lt;sha256&gt;.geojson")
@@ -71,7 +74,7 @@ flowchart TD
     buildMap --> tiles
     buildShapes --> shapes
     images --> buildImages --> pictures
-    english & recordings & streetIndex & buildImages --> buildStories --> stories
+    english & guide & recordings & streetIndex & sortNames & buildImages --> buildStories --> stories
     stories & audio & style & tiles & shapes --> buildManifest --> manifest
 
     classDef step fill:#E8E8E8,stroke:#6B6B6B,color:#1E2A3A
@@ -79,7 +82,7 @@ flowchart TD
     classDef repo fill:#7FB8E6,stroke:#1D5FA8,color:#1E2A3A
     class buildMap,buildShapes,buildStories,buildManifest step
     class r2osm,tiles,shapes,audio,stories,manifest r2
-    class streetIndex,english,recordings,style repo
+    class streetIndex,english,guide,sortNames,recordings,style repo
 ```
 
 ### Refreshing the OpenStreetMap data
@@ -368,6 +371,7 @@ Most streets with no entry are numbered streets, bridges, parks and squares. Mos
 
 - `id`: the guide entry's permanent number, which identifies the story (see [The street guide](#the-street-guide)). It isn't shown: the app uses it to play each story once per walk, to list the walk's stories and as the lock screen's media ID. It's a number of our own rather than the English name or the Hebrew heading because the English names aren't unique (two stories are both "Righteous Among the Nations") and change when names are respelled (Judah Leib became Yehuda Leib), and a few headings head two entries and can change when the guide is fixed. The street index's `story` points to it too. It isn't a street ID: one story can belong to several streets, like Nordau Boulevard and Nordau Alley.
 - `name`: the English name of who or what it's about, from the translation.
+- `sort_name`: the name My Tel Aviv sorts it by, such as "Dizengoff, Meir" (see [Sort names](#sort-names)).
 - `text`: the English text, starting with its opening in place of the words it replaces (see [Translating it](#translating-it)).
 - `recording`: the recording's `sha256` and length in `seconds`, from `data/processed/recordings.json`.
 - `picture`, if it has one: the image's `key` and its `credit` (`author` and `licence`), from `out/images.json`, which `build-images` writes. A story without one has no `picture`.
@@ -378,6 +382,17 @@ The file gives no addresses. The app finds each recording at `app/audio/<sha256>
 Only stories with a recording and at least one street go in. The app finds the story for the street you're on by its ID, so the street shapes don't say which story a street has. The code is in `src/derech_agav_pipeline/stories/`.
 
 It isn't committed: CI builds it when it publishes the stories (see below), and the app downloads it ([ADR 0035](../docs/adr/0035-download-the-stories-from-the-manifest.md)). Run it yourself to look at the file.
+
+### Sort names
+
+My Tel Aviv lists the stories you've heard in alphabetical order, the way you'd look for them in an index. `build-stories` works out the name each story is sorted by, with the rules in `src/derech_agav_pipeline/stories/sort_name.py`, each time it builds the stories file, so a story that's new or respelled is sorted right without a step of its own:
+
+- Titles at the start, such as Rabbi, Rav, Dr., Lord and King, are left out, and so is "The": Rabbi Akiva is sorted as Akiva, and The Kuzari as Kuzari. A title before a small word or a Hebrew word with Ha is part of the name, so the Rabbi of Bacharach and Rav HaChovel stay as they are.
+- A person with a surname is sorted by it, then their given names: "Dizengoff, Meir". A story is about such a person if its Hebrew entry in the guide has dates, or a comma after the surname ("קפקא, פרנץ"). The surname is the last word, with the words of a surname before it, such as Ben, Bar, Even and La ("Ben Gurion, David", "La Guardia, Fiorello"). A small word such as de or von goes after the given names: "Rothschild, Edmond de".
+- A person known by their given name is sorted by it: anyone "of" a place, "ben" or "bar" someone, "the" something, a Gaon, a king with a number, or with a Hebrew name with Ha, He or Me (Immanuel of Rome, Klonimus ben Klonimus, Yehuda HaLevi), and anyone with only one name (Plato).
+- Everything else is sorted by its name: places, months, words, groups and Talmudic sages.
+
+The rules can't tell everything: some people in the guide have no dates and no comma, a surname can be two words (Lloyd George), and some people are known by their given name (Leonardo da Vinci). `data/lookup/sort-names.json` gives these by hand, by story ID, with the story's English `name`, to tell people which it is, and its `sort_name`. To change how a story is sorted, add or edit its entry. A run of `./go test` checks each entry is for a story, by ID and English name, and that each still differs from what the rules give, so the list only holds what the rules get wrong.
 
 ### Publishing the stories and the map
 
