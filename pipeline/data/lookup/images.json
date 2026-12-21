@@ -686,6 +686,16 @@
       "name": "Ben Avigdor",
       "file": "בן_אביגדור.jpg"
     },
+    "250": {
+      "name": "Aaron Ben Asher",
+      "file": "Alef_Hebrew_Letter.png",
+      "part": [
+        0,
+        0,
+        1,
+        1
+      ]
+    },
     "251": {
       "name": "David Ben Gurion",
       "file": "David_Ben-Gurion_(D597-087).jpg"
@@ -933,6 +943,10 @@
     "362": {
       "name": "Rivka Guber",
       "file": "Rivka_Guber_1954_(facecrop).jpg"
+    },
+    "364": {
+      "name": "Abraham Baer Gotlober",
+      "file": "Avrom_Ber_Gotlober.jpg"
     },
     "365": {
       "name": "Maurycy Gottlieb",
@@ -2690,7 +2704,13 @@
     },
     "1133": {
       "name": "Aaron Lieberman",
-      "file": "אהרון_שמואל_ליברמן.jpg"
+      "file": "אהרון_שמואל_ליברמן.jpg",
+      "part": [
+        0.32,
+        0.285,
+        0.595,
+        0.375
+      ]
     },
     "1134": {
       "name": "H. Leivick",
@@ -2710,7 +2730,7 @@
     },
     "1138": {
       "name": "Abraham Liessin",
-      "file": "Abraham_Wald._The_spirit_of_the_Ghetto.1902.jpg"
+      "file": "Abraham_Liessin_1897.jpg"
     },
     "1140": {
       "name": "Laish",
