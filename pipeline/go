@@ -55,20 +55,14 @@ usage() {
     echo "                       Build out/review.html, a page for listening to the recorded stories, newest"
     echo "                       first, marking those new or re-taken since BEFORE, an earlier recordings.json"
     echo
-    echo "Images, from Wikidata and Wikimedia Commons, in Docker:"
-    echo "  find-images [NAME...]"
-    echo "                       Add an image to data/lookup/images.json for every story not in it yet, or"
-    echo "                       the named ones; Claude picks each story's Wikidata entry, whose picture is used"
-    echo "                       (needs ANTHROPIC_API_KEY; costs money)"
-    echo "  build-images BUILT   Crop every image in data/lookup/images.json not in BUILT, a list of the keys of"
-    echo "                       the images on R2 already, into out/images/, and list every image's key and"
-    echo "                       credit in out/images.json (CI runs it on main)"
-    echo "  review-images        Build out/images.html, a page for checking the images and their credits,"
-    echo "                       from out/images.json"
+    echo "Images, in Docker:"
+    echo "  add-image STORY PHOTO --source URL --author NAME --licence LICENCE [--part LEFT TOP WIDTH HEIGHT]"
+    echo "                       Crop a photo square, around its face or to the part given, as the story's picture,"
+    echo "                       data/lookup/images/STORY.webp, and list its credit in data/lookup/images.json"
     echo
     echo "Stories, in Docker:"
     echo "  build-stories        Build out/stories.json, the stories file the app downloads, from the guide in"
-    echo "                       English and Hebrew, the recordings, out/images.json, the street index and the sort names (CI runs it when publishing the stories)"
+    echo "                       English and Hebrew, the recordings, the images, the street index and the sort names (CI runs it when publishing the stories)"
     echo "  build-manifest ON_R2 [--tiles SHA --street-shapes SHA]"
     echo "                       Write out/manifest.json, which points the app to the stories file and the map"
     echo "                       on R2, after checking every recording it lists is in ON_R2, a list of the recording"
@@ -194,7 +188,7 @@ case "$command" in
         ;;
     build-stories)
         pipeline uv run --locked build-stories data/processed/street-guide.en.json data/raw/street-guide.json \
-            data/processed/recordings.json out/images.json data/lookup/street-index.json data/lookup/sort-names.json \
+            data/processed/recordings.json data/lookup/images.json data/lookup/images data/lookup/street-index.json data/lookup/sort-names.json \
             out/stories.json
         ;;
     build-manifest)
@@ -210,14 +204,8 @@ case "$command" in
     review-recordings)
         pipeline uv run --locked review-recordings data/processed/street-guide.en.json data/lookup/word-pointing.json data/processed/recordings.json "$1" out/review.html
         ;;
-    find-images)
-        pipeline uv run --locked find-images data/processed/street-guide.en.json data/lookup/images.json "$@"
-        ;;
-    build-images)
-        pipeline uv run --locked build-images data/lookup/images.json "$1" out/images out/images.json
-        ;;
-    review-images)
-        pipeline uv run --locked review-images data/processed/street-guide.en.json out/images.json out/images.html
+    add-image)
+        pipeline uv run --locked add-image data/processed/street-guide.en.json data/lookup/images.json data/lookup/images "$@"
         ;;
     validate-style)
         npx --yes --package @maplibre/maplibre-gl-style-spec@26.5.1 gl-style-validate src/derech_agav_pipeline/map/style.json

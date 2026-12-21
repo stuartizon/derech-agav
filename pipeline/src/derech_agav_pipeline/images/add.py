@@ -1,0 +1,63 @@
+"""Add a photo as a story's picture: cropped square, and listed with its credit.
+
+Each finished picture is in the repo as a WebP named by its story's number, and the images file
+says where it came from and whom to credit. The photo it was cropped from isn't kept.
+"""
+
+import json
+import re
+from pathlib import Path
+
+from .crop import square_picture
+
+
+class ImageError(Exception):
+    """A photo can't be used: there's no such story or part, or its licence can't be met."""
+
+
+def usable(licence: str | None) -> bool:
+    """Whether a licence, as Commons names it, lets the app show a picture, cropped, with a
+    credit."""
+    name = (licence or "").lower().replace("-", " ")
+    if re.search(r"\b(nc|nd)\b", name):
+        return False
+    return name.startswith(
+        ("public domain", "pd", "cc0", "cc by", "no restrictions", "attribution")
+    )
+
+
+def add_image(
+    story: str,
+    photo: bytes,
+    credit: dict[str, str],
+    stories: list[dict],
+    images_path: Path,
+    pictures: Path,
+    part: tuple[float, float, float, float] | None = None,
+) -> Path:
+    """Crop the photo into `pictures` as the story's picture, in place of any it had, and list its
+    credit (`source`, `author` and `licence`) in the images file. Returns the picture's path.
+
+    It's cropped around the face, if it has one, unless a `part` is chosen (see square_picture).
+    """
+    order = [str(s["id"]) for s in stories]
+    if story not in order:
+        raise ImageError(f"There's no story {story}")
+    if not usable(credit["licence"]):
+        raise ImageError(f"Licence can't be met: {credit['licence']}")
+    if part and not _inside(part):
+        raise ImageError(f"The part isn't inside the photo: {part}")
+    # A part is chosen to frame who or what the story is about, so no face is looked for.
+    webp = square_picture(photo, faces=part is None, part=part)
+    pictures.mkdir(parents=True, exist_ok=True)
+    path = pictures / f"{story}.webp"
+    path.write_bytes(webp)
+    images = json.loads(images_path.read_text())["images"] | {story: credit}
+    ordered = {key: images[key] for key in sorted(images, key=int)}
+    images_path.write_text(json.dumps({"images": ordered}, ensure_ascii=False, indent=2) + "\n")
+    return path
+
+
+def _inside(part: tuple[float, float, float, float]) -> bool:
+    left, top, width, height = part
+    return min(left, top) >= 0 and min(width, height) > 0 and max(left + width, top + height) <= 1

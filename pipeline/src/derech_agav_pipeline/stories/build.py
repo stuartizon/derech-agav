@@ -3,15 +3,16 @@
 Each story is a street guide entry, with its permanent `id`, the entry's number, the English name
 of who or what it's about (`name`), the name My Tel Aviv sorts it by (`sort_name`), its English
 text starting with its opening (`text`), its recording (`recording`: `sha256` and `seconds`), its
-image if it has one (`picture`: its name on R2 in `key`, and its `credit`), and the permanent IDs
+picture if it has one (`picture`: its SHA-256 in `key`, and its `credit`), and the permanent IDs
 of the streets that tell it (`streets`). The app finds the story for the street you're on by the
-street's ID. Recordings are on R2 under their SHA-256 and images under their key, so the file
-gives no addresses: the app makes them from the base address in the manifest.
+street's ID. Recordings and pictures are on R2 under their SHA-256, so the file gives no
+addresses: the app makes them from the base address in the manifest.
 
 Only stories the app can play go in: those with a recording and at least one street. `format`
 says which shape the file has, so an app never reads a shape it doesn't understand.
 """
 
+import hashlib
 import json
 from pathlib import Path
 
@@ -25,11 +26,12 @@ def build_stories(
     hebrew: dict,
     recordings: dict,
     images: dict,
+    picture_keys: dict[str, str],
     rows: list[dict],
     sort_names: dict,
 ) -> dict:
-    """The stories, from the translated guide, the Hebrew guide, recordings, images, the street
-    index and the sort names written by hand."""
+    """The stories, from the translated guide, the Hebrew guide, recordings, images,
+    each picture's key, the street index and the sort names written by hand."""
     recorded = recordings["recordings"]
     pictured = images["images"]
     people = {entry["id"] for entry in hebrew["entries"] if is_person(entry)}
@@ -49,7 +51,7 @@ def build_stories(
                 "sha256": recorded[key]["sha256"],
                 "seconds": recorded[key]["seconds"],
             },
-            **({"picture": _picture(pictured[key])} if key in pictured else {}),
+            **({"picture": _picture(pictured[key], picture_keys[key])} if key in pictured else {}),
             "streets": sorted(streets[entry["id"]]),
         }
         for entry in guide["entries"]
@@ -64,22 +66,34 @@ def write_stories(
     hebrew_path: Path,
     recordings_path: Path,
     images_path: Path,
+    pictures: Path,
     index_path: Path,
     sort_names_path: Path,
     out: Path,
 ) -> dict:
     """Build the stories from these files and write them to `out`. Returns the stories."""
+    images = json.loads(images_path.read_text())
     stories = build_stories(
         json.loads(guide_path.read_text()),
         json.loads(hebrew_path.read_text()),
         json.loads(recordings_path.read_text()),
-        json.loads(images_path.read_text()),
+        images,
+        picture_keys(images, pictures),
         json.loads(index_path.read_text())["streets"],
         json.loads(sort_names_path.read_text()),
     )
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps(stories, ensure_ascii=False, separators=(",", ":")))
     return stories
+
+
+def picture_keys(images: dict, pictures: Path) -> dict[str, str]:
+    """Each picture's name on R2, without its extension, by its story's ID: its SHA-256. So a new
+    picture for a story has a new name, and the app downloads it."""
+    return {
+        key: hashlib.sha256((pictures / f"{key}.webp").read_bytes()).hexdigest()
+        for key in images["images"]
+    }
 
 
 def _opened_text(entry: dict) -> str:
@@ -95,6 +109,6 @@ def _opened_text(entry: dict) -> str:
     return f"{opening} {rest}" if rest else opening
 
 
-def _picture(image: dict) -> dict:
-    """The image's key and credit, which is all the app needs."""
-    return {"key": image["key"], "credit": image["credit"]}
+def _picture(image: dict, key: str) -> dict:
+    """The picture's key and credit, which is all the app needs."""
+    return {"key": key, "credit": {"author": image["author"], "licence": image["licence"]}}
