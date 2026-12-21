@@ -10,11 +10,14 @@ from PIL import Image, ImageOps
 
 SIZE = 768
 
-# How big the square is next to the face, and how much of the room above the face it puts above
-# it: enough for the whole head and the top of the shoulders, as in a passport photo. The face
-# OpenCV finds runs from the eyebrows to the chin, so the forehead and hair need room above it.
+# How big the square is next to the face: enough for the whole head and the top of the shoulders,
+# as in a passport photo. The face OpenCV finds runs from the eyebrows to the chin, so the
+# forehead and hair need room above it, as a share of the face's height, whatever room is left
+# below. In a close-up, where the square can be no wider than the picture, the room above comes
+# out of the shoulders, but never out of the chin.
 _ROOM = 2.8
-_ABOVE = 0.4
+_HAIR = 0.75
+_CHIN = 0.15
 
 # Of a tall picture with no face, a portrait or a standing figure, the top: the head is there.
 _TOP = 0.15
@@ -34,7 +37,7 @@ def square_around(width: int, height: int, face: Box | None) -> Box:
         return Box((width - side) // 2, int((height - side) * _TOP), side, side)
     side = min(width, height, round(max(face.width, face.height) * _ROOM))
     left = face.left + face.width // 2 - side // 2
-    top = face.top - round((side - face.height) * _ABOVE)
+    top = face.top - round(min(face.height * _HAIR, side - face.height * (1 + _CHIN)))
     return Box(_within(left, side, width), _within(top, side, height), side, side)
 
 

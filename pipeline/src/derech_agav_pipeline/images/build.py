@@ -15,7 +15,7 @@ from .crop import SIZE, square_picture
 from .find import usable
 
 # Bump when the crop changes in a way that changes the images, so every image is cropped again.
-CROP_VERSION = 1
+CROP_VERSION = 2
 
 
 class Commons(Protocol):
