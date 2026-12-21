@@ -140,4 +140,6 @@ def test_writes_the_same_bytes_for_the_same_stories(tmp_path: Path) -> None:
     write_stories(guide, he, recordings, images, index, sort_names, second)
 
     assert first.read_bytes() == second.read_bytes()
-    assert json.loads(first.read_text()) == build_stories(GUIDE, HEBREW, RECORDINGS, IMAGES, ROWS, SORT_NAMES)
+    assert json.loads(first.read_text()) == build_stories(
+        GUIDE, HEBREW, RECORDINGS, IMAGES, ROWS, SORT_NAMES
+    )

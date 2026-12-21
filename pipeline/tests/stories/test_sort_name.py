@@ -40,6 +40,10 @@ def test_puts_a_small_word_before_the_surname_after_the_given_name() -> None:
     assert sort_name("Baron Edmond de Rothschild", person=True) == "Rothschild, Edmond de"
 
 
+def test_keeps_a_capitalized_small_word_with_the_surname() -> None:
+    assert sort_name("Fiorello La Guardia", person=True) == "La Guardia, Fiorello"
+
+
 @pytest.mark.parametrize(
     ("name", "expected"),
     [
@@ -69,6 +73,7 @@ def test_sorts_people_known_by_their_given_name_by_it(name: str, expected: str) 
         ("Bnei Brak", "Bnei Brak"),
         ("Diligent", "Diligent"),
         ("The Kuzari", "Kuzari"),
+        ("The Rabbi of Bacharach", "Rabbi of Bacharach"),
         # Rav HaChovel is a ship's captain, not a rabbi.
         ("Rav HaChovel", "Rav HaChovel"),
     ],
