@@ -44,7 +44,8 @@ def add_image(
     part: tuple[float, float, float, float] | None = None,
 ) -> Path:
     """Crop the photo into `pictures` as the story's picture, in place of any it had, and list its
-    credit (`source`, `author` and `licence`) in the images file. Returns the picture's path.
+    credit (`source`, `author` and `licence`) in the images file. Returns the picture's path. Only
+    a portrait made with Gemini has no source, since it didn't come from anywhere.
 
     It's cropped around the face, if it has one, unless a `part` is chosen (see square_picture).
     """
@@ -53,6 +54,8 @@ def add_image(
         raise ImageError(f"There's no story {story}")
     if not usable(credit["licence"]):
         raise ImageError(f"Licence can't be met: {credit['licence']}")
+    if "source" not in credit and credit["licence"] != "made with Gemini":
+        raise ImageError("A photo needs a source, a link to where it came from")
     if part and not _inside(part):
         raise ImageError(f"The part isn't inside the photo: {part}")
     # A part is chosen to frame who or what the story is about, so no face is looked for.

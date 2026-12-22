@@ -16,7 +16,10 @@ def add_main() -> None:
     parser.add_argument("pictures", type=Path, help="the folder of finished pictures")
     parser.add_argument("story", help="the story's number")
     parser.add_argument("photo", type=Path, help="the photo to crop")
-    parser.add_argument("--source", required=True, help="a link to where the photo came from")
+    parser.add_argument(
+        "--source",
+        help="a link to where the photo came from, for all but portraits made with Gemini",
+    )
     parser.add_argument("--author", required=True, help="who made it")
     parser.add_argument("--licence", required=True, help='its licence, such as "CC BY-SA 4.0"')
     parser.add_argument(
@@ -28,7 +31,9 @@ def add_main() -> None:
         "look for a face",
     )
     args = parser.parse_args()
-    credit = {"source": args.source, "author": args.author, "licence": args.licence}
+    credit = {"author": args.author, "licence": args.licence}
+    if args.source:
+        credit = {"source": args.source} | credit
     try:
         path = add_image(
             args.story,

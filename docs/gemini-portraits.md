@@ -13,7 +13,6 @@ The style is a 1930s gouache illustration in muted colors: clearly a painting, n
 
    ```sh
    ./go add-image 314 out/bruriya.png --author "Artist's impression" --licence "made with Gemini" \
-       --source https://github.com/stuartizon/derech-agav/blob/main/docs/gemini-portraits.md \
        --part 0.045 0.045 0.91 0.91
    ```
 
