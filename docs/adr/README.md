@@ -51,4 +51,4 @@ One file per decision, numbered in sequence. See [0001](0001-record-architecture
 | [0045](0045-review-the-stories-on-a-site-on-r2.md) | Review the stories on a small site on R2 |
 | [0046](0046-load-story-pictures-with-coil.md) | Load story pictures with Coil |
 | [0047](0047-keep-the-finished-pictures-in-the-repo.md) | Keep the finished pictures in the repo |
-| [0048](0048-make-portraits-with-gemini-where-there-is-no-picture.md) | Make portraits with Gemini where there's no picture |
+| [0048](0048-make-portraits-with-gemini-where-there-is-no-picture.md) | Make portraits with Gemini where there's no good picture |

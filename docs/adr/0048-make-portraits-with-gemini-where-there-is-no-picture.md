@@ -1,4 +1,4 @@
-# 0048. Make portraits with Gemini where there's no picture
+# 0048. Make portraits with Gemini where there's no good picture
 
 Date: 2026-12-22
 
@@ -6,11 +6,11 @@ Supersedes in part [0037](0037-real-pictures-from-wikidata-and-commons.md) (no A
 
 ## Context
 
-The app shows real pictures, mostly from Wikimedia Commons. Some people from before photography have none, or only a stand-in, such as the letter Alef for the grammarian Aaron Ben Asher. The app showed their initials.
+The app shows real pictures, mostly from Wikimedia Commons. Some people from before photography have none, and the app showed their initials. Others have a poor one, such as a coin or a rough woodcut, or a stand-in, such as the letter Alef for the grammarian Aaron Ben Asher.
 
 ## Decision
 
-- A real picture comes first. A person from before photography who has none can have a portrait made with Google Gemini.
+- A good real picture comes first. A person from before photography who has none, or only a poor one, can have a portrait made with Google Gemini. A poor picture that shows their face, and is in the public domain, can be attached for the likeness.
 - The portraits share one style, a 1930s gouache illustration in muted colors: clearly painted, so it doesn't pass for a real likeness, not in the app's own colors, and not far from the real pictures beside it.
 - The prompt that describes the style is in the repo ([Gemini portraits](../gemini-portraits.md)). The style comes from its words alone, with no earlier portrait attached as a reference.
 - Portraits are made by hand in Gemini, one at a time, and added and reviewed like any other picture ([0047](0047-keep-the-finished-pictures-in-the-repo.md)).
