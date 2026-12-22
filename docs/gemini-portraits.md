@@ -17,7 +17,7 @@ The style is a 1930s gouache illustration in muted colors: clearly a painting, n
        --part 0.045 0.045 0.91 0.91
    ```
 
-   Gemini tends to paint a pale, ragged border, even when told not to. That `--part` cuts it off. Look at the edges, and cut more if some is left.
+   Gemini tends to paint a pale, ragged border, even when told not to. That `--part` cuts it off. Look at the edges, and cut more if some is left. If a hat nearly touches the top, take less off the top, so the whole hat stays in the picture.
 
 ## The prompt
 
@@ -28,7 +28,7 @@ Create a square 1:1 painted portrait in the style of a 1930s gouache illustratio
 
 Subject: Aaron Ben Asher, a Jewish scribe and Hebrew grammarian in 10th-century Tiberias. A man of about 55 with a full greying beard and a calm, thoughtful expression. He wears a simple wrapped off-white cloth turban and a plain deep olive robe. He holds a plain cut reed pen with no metal nib. Only the top edge of an old parchment book with worn, uneven pages shows at the bottom of the picture.
 
-Framing: head and shoulders only, turned slightly to the left, face in the center. The head fills about two thirds of the height, with a little space above it. Nothing important in the corners, because the picture is also shown as a circle.
+Framing: head and shoulders only, turned slightly to the left, face in the center. The head, including any hat, turban or other head covering, fills no more than two thirds of the height, with clear empty background above the top of it. Nothing important in the corners, because the picture is also shown as a circle.
 
 Background: muted grey-green, with faint hills and water, darker than the subject and only hinted at. The painting fills the whole square to the edges, with no ragged or pale border.
 
