@@ -14,7 +14,7 @@ The app shows real pictures, mostly from Wikimedia Commons. Some people from bef
 - The portraits share one style, a 1930s gouache illustration in muted colors: clearly painted, so it doesn't pass for a real likeness, not in the app's own colors, and not far from the real pictures beside it.
 - The prompt that describes the style is in the repo ([Gemini portraits](../gemini-portraits.md)). The style comes from its words alone, with no earlier portrait attached as a reference.
 - Portraits are made by hand in Gemini, one at a time, and added and reviewed like any other picture ([0047](0047-keep-the-finished-pictures-in-the-repo.md)).
-- The app credits each one under the picture as "Artist's impression, made with Gemini", and About says some pictures are made this way. In `images.json`, `author` is `Artist's impression`, `licence` is `made with Gemini`, and `source` links to the page about the portraits.
+- The app credits each one under the picture as "Artist's impression, made with Gemini", and About says some pictures are made this way. In `images.json`, `author` is `Artist's impression` and `licence` is `made with Gemini`. There's no `source`, since the picture didn't come from anywhere.
 
 ## Alternatives considered
 

@@ -15,6 +15,7 @@ CREDIT = {
     "author": "Classical Numismatic Group",
     "licence": "CC BY-SA 4.0",
 }
+PORTRAIT = {"author": "Artist's impression", "licence": "made with Gemini"}
 AV = {"source": "https://example.org/av", "author": "Hayez", "licence": "Public domain"}
 
 
@@ -75,6 +76,19 @@ def test_refuses_a_story_there_is_not_or_a_licence_that_cannot_be_met(images: Pa
 
     assert images.read_text() == before
     assert not (images.parent / "images").exists()
+
+
+def test_a_portrait_made_with_gemini_has_no_source(images: Path) -> None:
+    add_image("70", photo(), PORTRAIT, STORIES, images, images.parent / "images")
+
+    assert json.loads(images.read_text())["images"]["70"] == PORTRAIT
+
+
+def test_refuses_a_photo_with_no_source(images: Path) -> None:
+    credit = {"author": "Hayez", "licence": "Public domain"}
+
+    with pytest.raises(ImageError, match="source"):
+        add_image("70", photo(), credit, STORIES, images, images.parent / "images")
 
 
 def test_refuses_a_part_outside_the_photo(images: Path) -> None:

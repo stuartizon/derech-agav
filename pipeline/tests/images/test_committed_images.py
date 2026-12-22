@@ -30,9 +30,23 @@ def test_each_image_has_only_a_source_an_author_and_a_licence() -> None:
     wrong = [
         key
         for key, image in images().items()
-        if set(image) != {"source", "author", "licence"}
-        or not image["source"].startswith("https://")
-        or not image["author"]
+        if image["licence"] != "made with Gemini"
+        and (
+            set(image) != {"source", "author", "licence"}
+            or not image["source"].startswith("https://")
+            or not image["author"]
+        )
+    ]
+
+    assert wrong == []
+
+
+def test_each_portrait_made_with_gemini_has_only_its_credit() -> None:
+    credit = {"author": "Artist's impression", "licence": "made with Gemini"}
+    wrong = [
+        key
+        for key, image in images().items()
+        if image["licence"] == "made with Gemini" and image != credit
     ]
 
     assert wrong == []
