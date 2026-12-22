@@ -13,9 +13,13 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.produceState
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.compose.LocalLifecycleOwner
+import androidx.lifecycle.repeatOnLifecycle
 import com.derechagav.about.AboutScreen
 import com.derechagav.location.rememberLocationPermission
 import com.derechagav.location.rememberOutsideTelAviv
@@ -28,7 +32,6 @@ import com.derechagav.mytelaviv.Collected
 import com.derechagav.mytelaviv.MyTelAvivScreen
 import com.derechagav.onboarding.OnboardingScreen
 import com.derechagav.stories.PlayerControls
-import com.derechagav.stories.Stories
 import com.derechagav.stories.StoryDownloadStatus
 import com.derechagav.stories.StoryDownloads
 import com.derechagav.stories.rememberStoryDownloads
@@ -40,7 +43,10 @@ import com.derechagav.walk.WalkSummarySheet
 import com.derechagav.walk.rememberStartWalk
 import com.derechagav.walk.rememberWalkProgress
 import com.derechagav.walk.rememberWalk
+import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
 
 /**
@@ -60,6 +66,9 @@ import kotlinx.coroutines.launch
  *
  * Get started starts downloading the stories, and until they have all downloaded the map shows
  * how it's getting on where Start a walk will be, so walks start only once every story can play.
+ *
+ * Newer stories that have downloaded show as the app opens or comes back to the screen, or as
+ * their download finishes, unless there's a walk, when they wait until it's over.
  *
  * Onboarding shows until Get started has started the download once. After that, the app opens
  * on the map. Until it knows which, it shows neither, so onboarding doesn't flash up first.
@@ -106,11 +115,19 @@ fun AppScreens(
             val startWalk = rememberStartWalk()
             val scope = rememberCoroutineScope()
             val covered = showMyTelAviv || showAbout
-            val storiesStatus by storyDownloads.status.collectAsState()
-            // Read as the map opens, so My Tel Aviv has them as soon as it's opened, and again once
-            // the first download is done and as each walk starts or ends, when newer ones may be in.
-            val stories by produceState<Stories?>(null, storiesStatus, theWalk.inProgress) {
-                value = storyDownloads.stories()
+            val lifecycleOwner = LocalLifecycleOwner.current
+            // Loaded as the map opens, so My Tel Aviv has them as soon as it's opened, and again
+            // whenever newer ones may be in: as the app comes back to the screen, as a download
+            // finishes, and once a walk is over.
+            LaunchedEffect(theWalk, storyDownloads, lifecycleOwner) {
+                lifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) {
+                    combine(
+                        snapshotFlow { theWalk.betweenWalks },
+                        storyDownloads.status.map { it == StoryDownloadStatus.Done },
+                        storyDownloads.newerReady,
+                        ::Triple,
+                    ).distinctUntilChanged().collect { theWalk.refreshStories() }
+                }
             }
             val city by produceState<CityLimit?>(null, theWalk) { value = theWalk.cityLimit() }
             MapScreen(
@@ -158,7 +175,7 @@ fun AppScreens(
                 exit = slideOutHorizontally { it },
             ) {
                 MyTelAvivScreen(
-                    collected = stories?.let { Collected.of(theWalk.visitedStreets, it) },
+                    collected = theWalk.stories?.let { Collected.of(theWalk.visitedStreets, it) },
                     onBack = { showMyTelAviv = false },
                     onAbout = { showAbout = true },
                     modifier = if (showAbout) Modifier.clearAndSetSemantics {} else Modifier,
@@ -167,8 +184,8 @@ fun AppScreens(
             if (showAbout) {
                 val download by storyDownloads.status.collectAsState()
                 val update by storyDownloads.update.collectAsState()
-                // Counted each time About opens, and again once the first download is done.
-                val storyCount by produceState<Int?>(null, download) {
+                // Counted each time About opens, and again whenever the stories change.
+                val storyCount by produceState<Int?>(null, download, theWalk.stories) {
                     value = if (download == StoryDownloadStatus.Done) storyDownloads.storyCount() else null
                 }
                 AboutScreen(

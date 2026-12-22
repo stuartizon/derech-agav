@@ -52,7 +52,6 @@ import android.Manifest.permission.POST_NOTIFICATIONS
 import com.derechagav.stories.Narrator
 import com.derechagav.stories.Story
 import com.derechagav.stories.Playback
-import com.derechagav.stories.Stories
 import com.derechagav.stories.StoryDownloadStatus
 import com.derechagav.stories.StoryUpdate
 import com.derechagav.stories.StoryDownloads
@@ -1857,8 +1856,6 @@ private class StandInDownloads(status: StoryDownloadStatus) : StoryDownloads {
     override suspend fun storyCount() = storyCount
 
     override val newerReady = MutableStateFlow(false)
-
-    override suspend fun stories() = Stories(emptyMap())
 
     override fun setUseMobileData(use: Boolean) {
         usesMobileData.value = use

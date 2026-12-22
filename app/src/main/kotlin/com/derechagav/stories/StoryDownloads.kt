@@ -27,7 +27,6 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.channels.awaitClose
 import kotlinx.coroutines.flow.Flow
-import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.callbackFlow
@@ -68,13 +67,7 @@ interface StoryDownloads {
     /** How many stories are on the phone. */
     suspend fun storyCount(): Int
 
-    /**
-     * The stories on the phone, read in the background. Unlike [loadStories], it doesn't switch
-     * to newer ones, so it can be read during a walk.
-     */
-    suspend fun stories(): Stories
-
-    /** Whether newer stories have downloaded, ready to switch to. */
+    /** Whether newer stories have downloaded, and are waiting for the app to switch to them. */
     val newerReady: StateFlow<Boolean>
 }
 
@@ -172,13 +165,11 @@ class WorkStoryDownloads(
             )
         }.stateIn(scope, SharingStarted.Eagerly, null)
 
-    override val newerReady: StateFlow<Boolean> = MutableStateFlow(false) // To follow.
+    override val newerReady: StateFlow<Boolean> =
+        work.getWorkInfosForUniqueWorkFlow(WORK_NAME).map { download.newerReady }
+            .stateIn(scope, SharingStarted.Eagerly, false)
 
     override suspend fun storyCount(): Int = withContext(Dispatchers.IO) { download.storyCount() }
-
-    override suspend fun stories(): Stories = withContext(Dispatchers.IO) {
-        Stories.read(storiesFile(context), recordingsDir(context))
-    }
 
     companion object {
         const val WORK_NAME = "story-download"

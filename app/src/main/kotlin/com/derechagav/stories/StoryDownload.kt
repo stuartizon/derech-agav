@@ -92,8 +92,8 @@ class StoryDownload(
     /** Newer stories whose recordings have all downloaded, until the app switches to them. */
     private val newerFile = File(storiesFile.parentFile, "${storiesFile.nameWithoutExtension}.newer.json")
 
-    /** Whether newer stories have downloaded, ready to switch to. */
-    val newerReady: Boolean get() = false // To follow.
+    /** Whether newer stories have downloaded, and are waiting for the app to [switchToNewer]. */
+    val newerReady: Boolean get() = newerFile.exists()
 
     /**
      * Switches to the newer stories, if they've downloaded, and deletes the recordings they don't
@@ -154,6 +154,9 @@ class StoryDownload(
             done++
             onProgress(done, files.size)
         }
+        // Switching meanwhile to stories that were waiting deletes what those don't use, which these
+        // may, so the next try downloads that again.
+        if (files.any { !fileFor(it).exists() }) throw IOException("Some of the stories' files have gone")
         if (storiesFile.exists()) {
             if (!next.renameTo(newerFile)) throw IOException("Couldn't keep the newer stories")
         } else {

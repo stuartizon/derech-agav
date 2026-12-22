@@ -17,6 +17,8 @@ import com.derechagav.streets.Street
 import com.derechagav.streets.StreetDetector
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
 import java.time.Instant
 import java.time.ZoneId
 
@@ -32,8 +34,9 @@ import java.time.ZoneId
  * The [WalkService] runs it, feeding it the phone's GPS, so it carries on with the screen off.
  * The app's screens share the same one, to show what's playing and to start and end walks. It
  * loads the street shapes with [loadStreets] the first time a walk needs them, and the stories
- * with [loadStories] as each walk starts, so stories updated since the last walk play on this
- * one. It tells the time with [clock], in milliseconds.
+ * with [loadStories] as each walk starts, and between walks when asked to [refreshStories], so
+ * stories updated since the last walk play on this one. They never change during a walk. It tells
+ * the time with [clock], in milliseconds.
  *
  * The city limit comes with the street shapes, from [loadCityLimit]. Once a fix puts you
  * [outside] Tel Aviv, even allowing for how far off it could be, the story you're hearing plays
@@ -111,12 +114,26 @@ class Walk(
 
     private var streets: List<Street>? = null
 
-    /** The stories. */
+    /**
+     * The stories on the phone, once they've loaded: the ones this walk tells, during a walk. The
+     * app's screens show these too, as switching to newer ones deletes the files the old ones used.
+     */
     var stories: Stories? by mutableStateOf(null)
         private set
 
-    /** Switches to newer stories, if they've downloaded and there's no walk. */
-    suspend fun refreshStories() = Unit // To follow.
+    /** Held while the stories load, so a walk starting meanwhile waits, and then has the newest. */
+    private val loadingStories = Mutex()
+
+    /**
+     * Loads the stories again, newer ones if they've downloaded. During a walk, or while its
+     * [summary] still shows its stories, it does nothing, so they never change under it.
+     */
+    suspend fun refreshStories() = loadingStories.withLock {
+        if (betweenWalks) stories = loadStories()
+    }
+
+    /** Whether there's no walk in progress, and the last one's [summary] has been dismissed. */
+    val betweenWalks: Boolean get() = !inProgress && summary == null
 
     private var detector: StreetDetector? = null
     private var street: Street? = null
@@ -189,7 +206,7 @@ class Walk(
         finding = true
         val streets = streets()
         cityLimit()
-        stories = loadStories()
+        loadingStories.withLock { stories = loadStories() }
         if (inProgress && detector == null) detector = StreetDetector(streets)
     }
 
