@@ -7,7 +7,7 @@ The style is a 1930s gouache illustration in muted colors: clearly a painting, n
 ## Making one
 
 1. In Gemini, start a new chat and send the prompt below, with no other portrait attached. The words alone set the style, so keep the first paragraph and the framing, color and last paragraphs as they are.
-2. Change only the subject, which way they're turned and the background line. Give their time and place, age, expression, clothes, and one object that fits their story.
+2. Change only the subject, which way they're turned and the background line. Give their time and place, age, expression, clothes, and one object that fits their story, "held in the hand or resting naturally, not floating".
 3. Check the result: nothing from the wrong century, no writing, and a face unlike the others.
 4. Save it into `pipeline/out/` and add it, from `pipeline/`:
 
