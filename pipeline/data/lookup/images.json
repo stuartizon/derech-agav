@@ -59,6 +59,10 @@
       "author": "National Library of Medicine",
       "licence": "No restrictions"
     },
+    "21": {
+      "author": "Artist's impression",
+      "licence": "made with Gemini"
+    },
     "22": {
       "source": "https://commons.wikimedia.org/wiki/File:AverroesColor.jpg",
       "author": "Unknown",
@@ -589,6 +593,10 @@
       "source": "https://commons.wikimedia.org/wiki/File:%D7%94%D7%9E%D7%9B%D7%9C%D7%9C%D7%94_%D7%94%D7%90%D7%A7%D7%93%D7%9E%D7%99%D7%AA_%D7%90%D7%A9%D7%A7%D7%9C%D7%95%D7%9F.jpg",
       "author": "שלמהמ21",
       "licence": "CC BY-SA 4.0"
+    },
+    "175": {
+      "author": "Artist's impression",
+      "licence": "made with Gemini"
     },
     "176": {
       "source": "https://commons.wikimedia.org/wiki/File:BACHER,_WILHELM_-Jewish_Encyclopedia.jpg",
@@ -1157,6 +1165,10 @@
       "author": "The devious diesel",
       "licence": "CC BY-SA 4.0"
     },
+    "396": {
+      "author": "Artist's impression",
+      "licence": "made with Gemini"
+    },
     "398": {
       "source": "https://commons.wikimedia.org/wiki/File:%D7%94%D7%97%D7%96%D7%9F_%D7%9C%D7%99%D7%99%D7%91_%D7%92%D7%9C%D7%90%D7%A0%D7%A5_%D7%91%D7%A9%D7%A0%D7%95%D7%AA_%D7%94-30_%D7%A9%D7%9C_%D7%94%D7%9E%D7%90%D7%94_%D7%94-20.jpg",
       "author": "דוד חובב חזנות",
@@ -1326,6 +1338,10 @@
       "author": "Amit A.",
       "licence": "Public domain"
     },
+    "455": {
+      "author": "Artist's impression",
+      "licence": "made with Gemini"
+    },
     "456": {
       "source": "https://commons.wikimedia.org/wiki/File:Meir_Dizengoff.jpg",
       "author": "Unknown author",
@@ -1410,6 +1426,10 @@
       "source": "https://commons.wikimedia.org/wiki/File:Eucalyptus_tereticornis_flowers,_capsules,_buds_and_foliage.jpeg",
       "author": "Ethel Aardvark",
       "licence": "CC BY 3.0"
+    },
+    "492": {
+      "author": "Artist's impression",
+      "licence": "made with Gemini"
     },
     "494": {
       "source": "https://commons.wikimedia.org/wiki/File:Assorted_bronze_castings.JPG",
@@ -2248,6 +2268,10 @@
       "author": "Anonymous photographer of Russian Empire",
       "licence": "Public domain"
     },
+    "833": {
+      "author": "Artist's impression",
+      "licence": "made with Gemini"
+    },
     "834": {
       "source": "https://commons.wikimedia.org/wiki/File:Zeved_Habat_Ceremony_(1687).png",
       "author": "I.am.a.qwerty",
@@ -2427,6 +2451,10 @@
       "source": "https://commons.wikimedia.org/wiki/File:%C3%85hus_kyrka-10.jpg",
       "author": "This image was produced by me, David Castor ( user:dcastor ). The pictures I submit to the Wikipedia Project are released to the public domain. This gives you the right to use them in any way you like, without any kind of notification. This said, I would still appreciate to be mentioned as the originator whenever you think it complies well with your use of the picture. A message to me about how it has been used would also be welcome. You are obviously not required to respond to these wishes of mine, just in a friendly manner encouraged to. (All my photos are placed in Category:Images by David Castor or a subcategory thereof.)",
       "licence": "Public domain"
+    },
+    "890": {
+      "author": "Artist's impression",
+      "licence": "made with Gemini"
     },
     "891": {
       "source": "https://commons.wikimedia.org/wiki/File:Tzvi-Peretz_Hayot.jpg",
@@ -2648,9 +2676,8 @@
       "licence": "Public domain"
     },
     "974": {
-      "source": "https://commons.wikimedia.org/wiki/File:%D7%A8%D7%99%D7%94%D7%9C_%D7%A8%D7%90%D7%9C%D7%99.jpg",
-      "author": "Raananms at Hebrew Wikipedia",
-      "licence": "Public domain"
+      "author": "Artist's impression",
+      "licence": "made with Gemini"
     },
     "976": {
       "author": "Artist's impression",
@@ -2697,14 +2724,17 @@
       "licence": "CC BY 2.5"
     },
     "987": {
-      "source": "https://commons.wikimedia.org/wiki/File:Knesset_Menorah_Jochanan_ben_Sakkai.jpg",
-      "author": "Knesset_Menorah_P5200011.JPG : Deror avi derivative work: Rabanus Flavus",
-      "licence": "CC BY-SA 3.0"
+      "author": "Artist's impression",
+      "licence": "made with Gemini"
     },
     "989": {
       "source": "https://commons.wikimedia.org/wiki/File:John_Hyrcanus_medal.svg",
       "author": "Georges Reverdy",
       "licence": "Public domain"
+    },
+    "990": {
+      "author": "Artist's impression",
+      "licence": "made with Gemini"
     },
     "992": {
       "source": "https://commons.wikimedia.org/wiki/File:Yeven01.png",
@@ -2900,6 +2930,10 @@
       "source": "https://commons.wikimedia.org/wiki/File:Rav_Yisrael_Lipkin_Salanter_(1809-1883).jpg",
       "author": "Unknown author",
       "licence": "Public domain"
+    },
+    "1058": {
+      "author": "Artist's impression",
+      "licence": "made with Gemini"
     },
     "1059": {
       "source": "https://commons.wikimedia.org/wiki/File:JozefIsraels.jpg",
@@ -3670,6 +3704,10 @@
       "author": "יהודית גרעין-כל Yehudit Garinkol",
       "licence": "CC BY 2.5"
     },
+    "1325": {
+      "author": "Artist's impression",
+      "licence": "made with Gemini"
+    },
     "1326": {
       "source": "https://commons.wikimedia.org/wiki/File:Negba-water-tower-2.jpg",
       "author": "No machine-readable author provided. Bukvoed assumed (based on copyright claims).",
@@ -3964,6 +4002,10 @@
       "author": "Unknown author",
       "licence": "Public domain"
     },
+    "1434": {
+      "author": "Artist's impression",
+      "licence": "made with Gemini"
+    },
     "1435": {
       "source": "https://commons.wikimedia.org/wiki/File:Eliyahu_Sapir.jpg",
       "author": "unknown (uncredited in book)",
@@ -4138,6 +4180,10 @@
       "author": "Tzafrir",
       "licence": "CC BY-SA 3.0"
     },
+    "1489": {
+      "author": "Artist's impression",
+      "licence": "made with Gemini"
+    },
     "1490": {
       "source": "https://commons.wikimedia.org/wiki/File:EmekAyalon.jpg",
       "author": "Maglanist ( talk )",
@@ -4147,6 +4193,10 @@
       "source": "https://commons.wikimedia.org/wiki/File:Omri_Rex.jpg",
       "author": "Published by Guillaume Rouille(1518?-1589)",
       "licence": "Public domain"
+    },
+    "1494": {
+      "author": "Artist's impression",
+      "licence": "made with Gemini"
     },
     "1495": {
       "source": "https://commons.wikimedia.org/wiki/File:Albert_Abraham_Antebi.jpg",
@@ -4267,6 +4317,10 @@
       "source": "https://commons.wikimedia.org/wiki/File:David_Florentin.jpg",
       "author": "Unknown author",
       "licence": "Public domain"
+    },
+    "1541": {
+      "author": "Artist's impression",
+      "licence": "made with Gemini"
     },
     "1544": {
       "source": "https://commons.wikimedia.org/wiki/File:Alexander_Penn.jpg",
@@ -4402,6 +4456,10 @@
       "source": "https://commons.wikimedia.org/wiki/File:I_L_Peretz_postcard.jpg",
       "author": "Unknown author",
       "licence": "Public domain"
+    },
+    "1580": {
+      "author": "Artist's impression",
+      "licence": "made with Gemini"
     },
     "1582": {
       "source": "https://commons.wikimedia.org/wiki/File:Badge_of_the_Israeli_Defense_Forces_2022_version.svg",
@@ -4603,6 +4661,10 @@
       "author": "לא ידוע (Transferred by Matanya /Originally uploaded by תמרה )",
       "licence": "Public domain"
     },
+    "1670": {
+      "author": "Artist's impression",
+      "licence": "made with Gemini"
+    },
     "1674": {
       "source": "https://commons.wikimedia.org/wiki/File:Moshe_Kelmer,_D710-119.jpg",
       "author": "Théodore Brauner",
@@ -4678,6 +4740,10 @@
       "author": "הארכיון הציוני המרכזי",
       "licence": "Public domain"
     },
+    "1699": {
+      "author": "Artist's impression",
+      "licence": "made with Gemini"
+    },
     "1700": {
       "source": "https://commons.wikimedia.org/wiki/File:Kashani1.jpg",
       "author": "Original uploader was Yanivreg at he.wikipedia",
@@ -4707,6 +4773,10 @@
       "source": "https://commons.wikimedia.org/wiki/File:The_reconstructed_philistine_street_a_EKRON_to_day_Kobutz_Revadim.jpg",
       "author": "דניאל ונטורה Original uploader was Daniel Ventura at he.wikipedia",
       "licence": "CC BY-SA 2.5"
+    },
+    "1715": {
+      "author": "Artist's impression",
+      "licence": "made with Gemini"
     },
     "1719": {
       "source": "https://commons.wikimedia.org/wiki/File:Catacomb_no._14,_The_Cave_of_Rabbi_Yehuda_HaNasi.jpg",
@@ -5169,6 +5239,10 @@
       "source": "https://commons.wikimedia.org/wiki/File:Speculum_Darmstadt_2505_31r_Sangor.jpg",
       "author": "Anonymous Unknown author",
       "licence": "Public domain"
+    },
+    "1881": {
+      "author": "Artist's impression",
+      "licence": "made with Gemini"
     },
     "1883": {
       "source": "https://commons.wikimedia.org/wiki/File:Flickr_-_don_macauley_-_Happy_woman.jpg",
