@@ -122,6 +122,53 @@ class WalkTest {
         assertEquals(2, loads)
     }
 
+    /** A walk whose stories are whatever [current] says when it loads them, as if updated on the phone. */
+    private fun walkTelling(current: () -> Stories) = Walk(
+        playback = Playback(narrator),
+        loadStreets = { TestWalks.streetsAroundFirstWalk() },
+        loadStories = { current() },
+        walked = WalkedStreets(walkedFile, CoroutineScope(Dispatchers.IO + storeJob)),
+        scope = CoroutineScope(Dispatchers.IO + saves),
+        clock = { now },
+    )
+
+    private val newerStories = recordedStories(
+        """{"stories": [{"id": 1338, "name": "Dr. Max Nordau", "text": "A Zionist leader.", "streets": [425, 430]}]}""",
+    )
+
+    @Test
+    fun `between walks, switches to newer stories`() {
+        var current = stories
+        val walk = walkTelling { current }
+        runBlocking { walk.refreshStories() }
+        assertEquals(stories, walk.stories)
+
+        current = newerStories
+        runBlocking { walk.refreshStories() }
+
+        assertEquals(newerStories, walk.stories)
+    }
+
+    @Test
+    fun `never switches to newer stories during a walk, or while its summary shows`() {
+        var current = stories
+        val walk = walkTelling { current }
+        runBlocking { walk.start() }
+        current = newerStories
+
+        runBlocking { walk.refreshStories() }
+        assertEquals(stories, walk.stories)
+
+        fixes.take(60).forEach(walk::onFix)
+        walk.end()
+        runBlocking { walk.refreshStories() }
+        assertEquals(stories, walk.stories)
+
+        walk.dismissSummary()
+        runBlocking { walk.refreshStories() }
+        assertEquals(newerStories, walk.stories)
+    }
+
     @Test
     fun `isn't in progress until it starts`() {
         assertFalse(walk.inProgress)

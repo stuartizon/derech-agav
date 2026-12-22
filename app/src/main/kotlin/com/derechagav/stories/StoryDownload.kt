@@ -92,6 +92,9 @@ class StoryDownload(
     /** Newer stories whose recordings have all downloaded, until the app switches to them. */
     private val newerFile = File(storiesFile.parentFile, "${storiesFile.nameWithoutExtension}.newer.json")
 
+    /** Whether newer stories have downloaded, ready to switch to. */
+    val newerReady: Boolean get() = false // To follow.
+
     /**
      * Switches to the newer stories, if they've downloaded, and deletes the recordings they don't
      * tell. Call it only between walks, so a walk's stories keep playing.

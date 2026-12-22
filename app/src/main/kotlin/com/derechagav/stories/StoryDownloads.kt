@@ -27,6 +27,7 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.channels.awaitClose
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.callbackFlow
@@ -72,6 +73,9 @@ interface StoryDownloads {
      * to newer ones, so it can be read during a walk.
      */
     suspend fun stories(): Stories
+
+    /** Whether newer stories have downloaded, ready to switch to. */
+    val newerReady: StateFlow<Boolean>
 }
 
 /** The app's story download, which lasts as long as the app does. */
@@ -167,6 +171,8 @@ class WorkStoryDownloads(
                 waiting = download.waitingRecordings(),
             )
         }.stateIn(scope, SharingStarted.Eagerly, null)
+
+    override val newerReady: StateFlow<Boolean> = MutableStateFlow(false) // To follow.
 
     override suspend fun storyCount(): Int = withContext(Dispatchers.IO) { download.storyCount() }
 

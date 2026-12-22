@@ -365,6 +365,46 @@ class StoryDownloadTest {
     }
 
     @Test
+    fun `switching while still newer stories download never leaves them without a recording`() {
+        download.download(baseUrl)
+        publish(newer)
+        server[audio(newTake)] = newTake
+        download.download(baseUrl)
+        // These tell Dizengoff's first take again, which the ones waiting don't, so switching deletes it.
+        val newest = "Newest".toByteArray()
+        val newestStories = storiesFile(dizengoff, newest)
+        publish(newestStories)
+        server[audio(newest)] = newest
+        val switching = StoryDownload(dir, storiesFile) { url ->
+            if (url == audio(newest)) download.switchToNewer()
+            serve(url)
+        }
+
+        downloadExpectingFailure(switching)
+        assertArrayEquals(newer, storiesFile.readBytes())
+
+        download.download(baseUrl)
+        download.switchToNewer()
+
+        assertArrayEquals(newestStories, storiesFile.readBytes())
+        assertArrayEquals(dizengoff, download.fileFor(sha256(dizengoff)).readBytes())
+    }
+
+    @Test
+    fun `knows when newer stories are ready to switch to`() {
+        download.download(baseUrl)
+        assertFalse(download.newerReady)
+        publish(newer)
+        server[audio(newTake)] = newTake
+
+        download.download(baseUrl)
+        assertTrue(download.newerReady)
+
+        download.switchToNewer()
+        assertFalse(download.newerReady)
+    }
+
+    @Test
     fun `switching with nothing newer changes nothing`() {
         download.download(baseUrl)
 

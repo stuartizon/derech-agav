@@ -110,7 +110,14 @@ class Walk(
         private set
 
     private var streets: List<Street>? = null
-    private var stories: Stories? = null
+
+    /** The stories. */
+    var stories: Stories? by mutableStateOf(null)
+        private set
+
+    /** Switches to newer stories, if they've downloaded and there's no walk. */
+    suspend fun refreshStories() = Unit // To follow.
+
     private var detector: StreetDetector? = null
     private var street: Street? = null
 

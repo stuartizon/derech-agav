@@ -133,6 +133,14 @@ class AppScreensTest {
         """{"stories": [{"id": 456, "name": "Meir Dizengoff", "text": "The first mayor.", "streets": [404]}]}""",
     )
 
+    /** Newer stories, which name Dizengoff differently, so tests can tell which are showing. */
+    private val newerStories = recordedStories(
+        """{"stories": [{"id": 456, "name": "Mayor Dizengoff", "text": "The first mayor.", "streets": [404]}]}""",
+    )
+
+    /** The stories a walk or the app opening loads: the newest that have downloaded. */
+    private var phoneStories = standInStories
+
     /** How long Dizengoff's fake recording is: its text, read at 15 characters a second. */
     private val dizengoffRecordingMillis = "The first mayor.".length * 1000 / 15.0
 
@@ -174,7 +182,7 @@ class AppScreensTest {
     private val walk = Walk(
         playback = Playback(standInNarrator),
         loadStreets = { listOf(dizengoff, noStory) },
-        loadStories = { standInStories },
+        loadStories = { phoneStories },
         walked = walked,
         scope = CoroutineScope(Dispatchers.IO + Job()),
         clock = { now },
@@ -1047,6 +1055,75 @@ class AppScreensTest {
         composeRule.onAllNodesWithText("My Tel Aviv").assertCountEquals(0)
     }
 
+    /** Opens My Tel Aviv, with Dizengoff walked before. */
+    private fun openMyTelAvivWithDizengoff() {
+        runBlocking { walked.add(404, LocalDate.of(2026, 12, 7)) }
+        openMap()
+        composeRule.waitUntil { mapVisited.isNotEmpty() }
+        composeRule.onNodeWithContentDescription("My Tel Aviv").performClick()
+        composeRule.waitForIdle()
+    }
+
+    @Test
+    fun `newer stories that have downloaded show in My Tel Aviv once the app opens, without a walk`() {
+        phoneStories = newerStories
+
+        openMyTelAvivWithDizengoff()
+
+        composeRule.onNodeWithText("Mayor Dizengoff").assertIsDisplayed()
+    }
+
+    @Test
+    fun `newer stories that finish downloading while the app is open show in My Tel Aviv`() {
+        openMyTelAvivWithDizengoff()
+        composeRule.onNodeWithText("Meir Dizengoff").assertIsDisplayed()
+
+        phoneStories = newerStories
+        downloads.newerReady.value = true
+        composeRule.waitForIdle()
+
+        composeRule.onNodeWithText("Mayor Dizengoff").assertIsDisplayed()
+    }
+
+    @Test
+    fun `newer stories that downloaded while the app was away show in My Tel Aviv on coming back`() {
+        openMyTelAvivWithDizengoff()
+
+        phoneStories = newerStories
+        leaveAndComeBack()
+
+        composeRule.onNodeWithText("Mayor Dizengoff").assertIsDisplayed()
+    }
+
+    @Test
+    fun `newer stories that download during a walk wait until its summary is closed`() {
+        startWalk()
+        hearDizengoff()
+        phoneStories = newerStories
+        downloads.newerReady.value = true
+        composeRule.waitForIdle()
+        assertEquals(standInStories, walk.stories)
+
+        walk.end()
+        composeRule.waitForIdle()
+        assertEquals(standInStories, walk.stories)
+
+        composeRule.onNodeWithText("Done").performClick()
+        composeRule.waitForIdle()
+        assertEquals(newerStories, walk.stories)
+    }
+
+    @Test
+    fun `during the walk that switches to newer stories, My Tel Aviv shows them too`() {
+        openMyTelAvivWithDizengoff()
+        phoneStories = newerStories
+
+        runBlocking { walk.start() }
+        composeRule.waitForIdle()
+
+        composeRule.onNodeWithText("Mayor Dizengoff").assertIsDisplayed()
+    }
+
     @Test
     fun `My Tel Aviv slides in from the right as it opens`() {
         openMap()
@@ -1779,9 +1856,9 @@ private class StandInDownloads(status: StoryDownloadStatus) : StoryDownloads {
 
     override suspend fun storyCount() = storyCount
 
-    var stories = Stories(emptyMap())
+    override val newerReady = MutableStateFlow(false)
 
-    override suspend fun stories() = stories
+    override suspend fun stories() = Stories(emptyMap())
 
     override fun setUseMobileData(use: Boolean) {
         usesMobileData.value = use
