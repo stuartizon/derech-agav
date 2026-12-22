@@ -866,9 +866,9 @@
       "licence": "Public domain"
     },
     "300": {
-      "source": "https://commons.wikimedia.org/wiki/File:Barkokhba-silver-tetradrachm.jpg",
-      "author": "CNG",
-      "licence": "CC BY-SA 3.0"
+      "source": "https://github.com/stuartizon/derech-agav/blob/main/docs/gemini-portraits.md",
+      "author": "Artist's impression",
+      "licence": "made with Gemini"
     },
     "301": {
       "source": "https://commons.wikimedia.org/wiki/File:Moshe_Bar_Kochva_Bril.jpg",
