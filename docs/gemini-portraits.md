@@ -6,8 +6,8 @@ The style is a 1930s gouache illustration in muted colors: clearly a painting, n
 
 ## Making one
 
-1. In Gemini, attach the reference picture, [Aaron Ben Asher](../pipeline/data/images/250.webp), and send the prompt below. The picture matters as much as the words: it's what keeps the portraits looking like a set.
-2. Change only the subject, which way they're turned and the background. Give their time and place, age, expression, clothes, and one object that fits their story.
+1. In Gemini, start a new chat and send the prompt below, with no other portrait attached. The words alone set the style, so keep the style, framing and color paragraphs as they are.
+2. Change only the subject, which way they're turned and the background line. Give their time and place, age, expression, clothes, and one object that fits their story.
 3. Check the result: nothing from the wrong century, no writing, and a face unlike the others.
 4. Save it into `pipeline/out/` and add it, from `pipeline/`:
 
@@ -21,23 +21,7 @@ The style is a 1930s gouache illustration in muted colors: clearly a painting, n
 
 ## The prompt
 
-This made Bruriya, with the picture of Aaron Ben Asher attached:
-
-```
-Use the attached picture only as a style reference: same gouache brushwork, muted palette, paper texture, lighting and framing. Paint a different person with a clearly different face.
-
-Subject: Bruriya, a learned Jewish woman in the Galilee in the 2nd century. About 35, dark eyes, an intelligent, confident expression. She wears a dusty brick-red wool robe and an off-white head covering over dark hair. The top edge of a partly open parchment scroll shows at the bottom of the picture.
-
-Framing: square 1:1, head and shoulders only, turned slightly to the right, a little space above the head. The painting fills the whole square to the edges, with no ragged or pale border.
-
-Background: muted grey-blue, with a faint hint of a stone wall and an olive tree.
-
-No readable writing, text, signature, halo or modern objects.
-```
-
-## The prompt with no reference picture
-
-This made Aaron Ben Asher, the reference picture, with nothing attached. It describes the style in full, so use it to start the style again if the reference stops working, such as in a new version of Gemini:
+This made Aaron Ben Asher:
 
 ```
 Create a square 1:1 painted portrait in the style of a 1930s gouache illustration: visible flat brush strokes, soft two-tone shadows, no dark outlines, light paper texture. Clearly painted, not a photo and not a cartoon.
@@ -52,3 +36,5 @@ Colors: muted and natural, like an old painted print: olive green, umber brown, 
 
 No readable writing, text, signature, border, halo or modern objects.
 ```
+
+Bruriya was made with the picture of Aaron Ben Asher attached as a style reference. We've stopped doing that.

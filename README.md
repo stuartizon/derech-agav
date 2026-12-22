@@ -13,7 +13,7 @@ The stories start from the municipality's street guide, translated into English 
 | [`review/`](review/README.md) | Review site (HTML and JavaScript): every published story on one page, to check pictures, recordings and text without the app |
 | [`docs/product.md`](docs/product.md) | Product: audience, screens, gamification, what comes later |
 | [`docs/design.md`](docs/design.md) | Design: colours, type, buttons, pictures, copy |
-| [`docs/gemini-portraits.md`](docs/gemini-portraits.md) | Gemini portraits: the style, its prompts and how to make one |
+| [`docs/gemini-portraits.md`](docs/gemini-portraits.md) | Gemini portraits: the style, its prompt and how to make one |
 | [`docs/adr/`](docs/adr/README.md) | Architecture decision records: why things are built the way they are |
 
 See [CONTRIBUTING.md](CONTRIBUTING.md) for how we work, and the CI workflows.
