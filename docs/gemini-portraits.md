@@ -32,7 +32,7 @@ Framing: head and shoulders only, turned slightly to the left, face in the cente
 
 Background: muted grey-green, with faint hills and water, darker than the subject and only hinted at. The painting fills the whole square to the edges, with no ragged or pale border.
 
-Colors: muted and natural, like an old painted print: olive green, umber brown, brick red, dusty grey-blue and off-white, with natural skin tones. No bright blue, no yellow sand, no pink.
+Colors: muted and natural, like an old painted print: olive green, umber brown, brick red, dusty grey-blue and off-white, with natural skin tones.
 
 No readable writing, text, signature, border, halo, Star of David or modern objects.
 ```
