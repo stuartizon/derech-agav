@@ -7082,10 +7082,7 @@
       "input_hash": "d94e2075ec294289397adab1166219476bbfce93d2b6293ae5df08f6ca2ede50",
       "name": "Kishon River",
       "text": "A river that drains part of the Jezreel Valley into the Kfar Baruch reservoir and flows into Haifa Bay. Its sources are in the hills of Samaria near Jenin, and its eastern section is a seasonal stream that runs dry for part of the year. It is this very section that the Song of Deborah in the Bible names as the place where the Canaanites drowned in the river with their chariots, because the rain had filled the dry riverbed: \"The heavens dropped, the clouds also dropped water [...] The river Kishon swept them away, that ancient river, the river Kishon\" (Judges 5).",
-      "spellings_hash": "2999a243d2d96c4053871eef84d51af7a78184f99250aef2990e3976036937bc",
-      "opening": "HaKishon Street is named for the Kishon River.",
-      "replaces": "",
-      "opening_hash": "3eebefe28d3279406a9f16b32fa511ebddb195c629001e64d01eadf3266a5a9b"
+      "spellings_hash": "2999a243d2d96c4053871eef84d51af7a78184f99250aef2990e3976036937bc"
     },
     {
       "id": 703,
@@ -8648,7 +8645,10 @@
       "input_hash": "a6c203acd9303d9e9375671cac72f22fae0ef8dc57ad682fa396628070bc83a7",
       "name": "Israel Zangwill",
       "text": "A Jewish writer who wrote in English. Born in London, he wrote novels depicting Jewish life, among them The King of Schnorrers and Children of the Ghetto (which Shmuel Leib Gordon translated into Hebrew). He was one of the Chovevei Tzion, took part in the Zionist Congresses from the very first, and was one of Herzl's loyal supporters. After Herzl's death he founded the World Territorialist Organization, which sought to solve the Jewish problem by establishing a state, even if outside the Land of Israel. In 1917, with the Balfour Declaration, he returned to Zionism.",
-      "spellings_hash": "fae856653951f15a90097cc364bd6b557decae6263abdc2de8852fafe3d1db95"
+      "spellings_hash": "fae856653951f15a90097cc364bd6b557decae6263abdc2de8852fafe3d1db95",
+      "opening": "Zangwill Street is named for Israel Zangwill, a Jewish writer who wrote in English.",
+      "replaces": "A Jewish writer who wrote in English.",
+      "opening_hash": "ddc2b72b2240fee77f1e143f11f113df4ee53900cf7d39f6a180f41cfeda071a"
     },
     {
       "id": 858,
@@ -10677,8 +10677,11 @@
       "he_name": "יִ הָשׁכֹּ\"ן",
       "input_hash": "2aab154e4009301751620318859563f41b4192a637c7df06c0b40ef01bbf2371",
       "name": "Yishkon",
-      "text": "An acronym of the name of Yaakov Shlomo Cohen (1889-1964), one of the activists of the Yemenite Association in Tel Aviv. Born in Yemen, he immigrated to the Land of Israel in 1912 and founded the labor bureau of the Yemenite Association in Tel Aviv. He was a member of the Tel Aviv-Jaffa community council and took part in the highest institutions of the Yishuv, the Jewish community in the country: the National Council and the Assembly of Representatives.",
-      "spellings_hash": "d067d86cf684ed9f922f175c4937913a1746f2a4bf1a24a073230db4da492e2a"
+      "text": "An acronym of the name of Ya'akov Shlomo Cohen (1889-1964), one of the activists of the Yemenite Association in Tel Aviv. Born in Yemen, he immigrated to the Land of Israel in 1912 and founded the labor bureau of the Yemenite Association in Tel Aviv. He was a member of the Tel Aviv-Jaffa community council and took part in the highest institutions of the Yishuv, the Jewish community in the country: the National Council and the Assembly of Representatives.",
+      "spellings_hash": "d067d86cf684ed9f922f175c4937913a1746f2a4bf1a24a073230db4da492e2a",
+      "opening": "Yishkon Street is named with an acronym of the name of Ya'akov Shlomo Cohen (1889-1964), one of the activists of the Yemenite Association in Tel Aviv.",
+      "replaces": "An acronym of the name of Ya'akov Shlomo Cohen (1889-1964), one of the activists of the Yemenite Association in Tel Aviv.",
+      "opening_hash": "5abcac1366a5d6638a95f11245089a16a8999bf2676fd6f3f49c90d3741059c5"
     },
     {
       "id": 1054,
@@ -14694,7 +14697,10 @@
       "input_hash": "b4da6b5d1b7004bc90e8a4b8f66d9efb21bf7fb71a39c72d675e6b36f26619ce",
       "name": "Azariah dei Rossi",
       "text": "An Italian Jewish scholar. His surname, dei Rossi, means \"of the red ones\" and is rendered in Hebrew as \"min ha-Adumim.\" He was born, studied and died in Mantua, but spent many years away from the city. He studied medicine, which earned him only a meager living. He wrote, translated and did research in various fields, chiefly the development of the Bible, poetry and Jewish culture. The publication of his book Me'or Einayim in 1574 caused an uproar, and in several cities reading it was forbidden without rabbinic permission or for anyone under the age of 25. His grave is in the Valley of Jehoshaphat (the Kidron Valley), opposite Absalom's Tomb.",
-      "spellings_hash": "1bf7e12cac48e2ba7f1dad6e72cde87d32a5f72987ffbb574ed3d04b1eea0089"
+      "spellings_hash": "1bf7e12cac48e2ba7f1dad6e72cde87d32a5f72987ffbb574ed3d04b1eea0089",
+      "opening": "Azariah Street remembers Azariah dei Rossi, an Italian Jewish scholar.",
+      "replaces": "An Italian Jewish scholar.",
+      "opening_hash": "872f0131c1b39d3a4ce9ed8f909480e0315ea873b8b09bd9bdfd81400f3fa759"
     },
     {
       "id": 1461,
@@ -15556,7 +15562,10 @@
       "input_hash": "50454a96b045ad1c0be50e9a7e82479669def5a013330b677058db7c2fefeb46",
       "name": "Shem Tov Falaquera",
       "text": "Thinker and poet. He was born in Spain and was active there and in Provence, France. He wrote a commentary on Maimonides' Guide for the Perplexed titled Moreh HaMoreh, as well as other books, such as Sefer HaMa'alot, most of which were not printed until the 19th century.",
-      "spellings_hash": "f193b9ef1f6f15d72b93d1f7c83741b2a259fd86e78d1a939080b25273b2cc2c"
+      "spellings_hash": "f193b9ef1f6f15d72b93d1f7c83741b2a259fd86e78d1a939080b25273b2cc2c",
+      "opening": "Shem Tov Falaquera is the namesake of Falaquera Street. He was a thinker and poet.",
+      "replaces": "Thinker and poet.",
+      "opening_hash": "16dc55ce53d871fafcba6794377855cd0ca25f262dca8e1857c4ca741eac684f"
     },
     {
       "id": 1544,
@@ -21308,7 +21317,10 @@
       "input_hash": "5ec897190c483c339dc586b6c3893409aee45a39881c0f71bc319a23af9c9c5b",
       "name": "Haim Zadok",
       "text": "Jurist and politician. He was born in the Polish town of Rawa Ruska, in the Russian Empire. He graduated from a Polish gymnasium in his hometown and studied philosophy and Jewish studies. He joined the Gordonia movement and was active in the Hitachdut Poalei Zion party. He immigrated to the Land of Israel in 1935 and was a member of the Haganah. He studied at the Mandatory law school and was licensed as a lawyer. When the state was founded, he worked in the legislation department of the Ministry of Justice. From 1959 he served for 19 years as a member of the Knesset for Mapai and the Alignment. He served as Minister of Development, Minister of Trade and Industry, and Minister of Justice in Rabin's first government. In 1978 he retired from the Knesset and practiced law, taught law at the Hebrew University, and was active in public affairs.",
-      "spellings_hash": "da42a7e0a4bf25a53610966aee7b43bb2e4c8a506a32c06cda4eac1f3572a9bf"
+      "spellings_hash": "da42a7e0a4bf25a53610966aee7b43bb2e4c8a506a32c06cda4eac1f3572a9bf",
+      "opening": "This is Haim Zadok Alley, named for a jurist and politician.",
+      "replaces": "Jurist and politician.",
+      "opening_hash": "0aabb67385800bf7c9cd5628560a61d536dda25407173a92594d4fead43da0f0"
     },
     {
       "id": 2110,
@@ -21349,7 +21361,10 @@
       "input_hash": "70eb99eb4f0e7b784d91ecdd3ff56d5a5feb0e5858c0a89f68e2977900590743",
       "name": "Ephraim Kishon",
       "text": "Journalist, writer, screenwriter and director. He was born in Budapest to a secular family and attended a Hungarian high school. During the war he was sent to forced labor, was held in labor camps and hid from the authorities. After the Soviets liberated Hungary, he began publishing his humorous writing in newspapers and studied metal sculpture and art history at university. He immigrated to Israel in 1949. In 1951 he began publishing in newspapers and soon became one of Israel's most prominent satirists and humorists. He was renowned for his witty writing about the realities of life in Israel. He published dozens of books and plays, and directed comedies for the stage and screen. Among the films he wrote and directed are Sallah Shabati, Arvinka, The Policeman (Azoulay) and The Blaumilch Canal. His works were translated into 31 languages. In 1997 he moved to Switzerland. Among the prizes he received are the Sokolov Prize, the Jabotinsky Prize and the Bialik Prize. He was awarded the 2002 Israel Prize for Lifetime Achievement.",
-      "spellings_hash": "0e5f967fbbc45d38ab319cdc4c56ffbcba69f4d4c12f6e7798dd69920b68cadd"
+      "spellings_hash": "0e5f967fbbc45d38ab319cdc4c56ffbcba69f4d4c12f6e7798dd69920b68cadd",
+      "opening": "Ephraim Kishon Street remembers the journalist, writer, screenwriter and director Ephraim Kishon.",
+      "replaces": "Journalist, writer, screenwriter and director.",
+      "opening_hash": "ebfeb90eb4da2c4ce45c99ed6ffffce477ee975594a35cbf4e70967f10c79647"
     },
     {
       "id": 2114,
