@@ -41,6 +41,7 @@ import com.derechagav.stories.NowPlaying
 import com.derechagav.stories.PlayerControls
 import com.derechagav.stories.StoryDownloadStatus
 import com.derechagav.stories.rememberPlayerSheet
+import com.derechagav.walk.EndWalkDialog
 import com.derechagav.walk.StartWalkButton
 import com.derechagav.walk.StreetChoice
 import com.derechagav.walk.WalkProgress
@@ -68,7 +69,8 @@ import kotlinx.coroutines.flow.first
  * [onMyTelAviv]. While there's a
  * story [nowPlaying], a mini player floats near the bottom of the map. Tapping it slides the full player up over
  * everything, and swiping that down, its arrow or Back slides it away again, following the
- * finger while it's dragged. Swiping the mini player moves through the walk's stories. The
+ * finger while it's dragged. Swiping the mini player moves through the walk's stories. Its stop
+ * button, during a [walk], asks over the map before ending it, through [onEndWalk]. The
  * [visited] streets, by ID, are drawn in pink.
  *
  * Until every story has downloaded, a card at the bottom says how the [storyDownload] is getting
@@ -132,6 +134,9 @@ fun MapScreen(
             sheet.minimize()
         }
     }
+
+    // Starts over with each walk, so the question goes if the walk ends by itself.
+    var confirmingEnd by rememberSaveable(walking) { mutableStateOf(false) }
 
     BackHandler(enabled = hasPlayer && sheet.isOpen) { if (starting) onEndWalk() else sheet.minimize() }
     LaunchedEffect(Unit) {
@@ -248,6 +253,7 @@ fun MapScreen(
                     onPrevious = controls.onPrevious,
                     onPlayPause = controls.onPlayPause,
                     onOpen = sheet::open,
+                    onStop = if (walking) ({ confirmingEnd = true }) else null,
                 )
             }
         }
@@ -267,6 +273,15 @@ fun MapScreen(
                     .then(if (starting) Modifier else Modifier.nestedScroll(sheet.pullDown)),
             )
         }
+    }
+    if (confirmingEnd) {
+        EndWalkDialog(
+            onKeepWalking = { confirmingEnd = false },
+            onEnd = {
+                confirmingEnd = false
+                onEndWalk()
+            },
+        )
     }
 }
 

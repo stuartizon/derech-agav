@@ -12,6 +12,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onRoot
 import androidx.test.core.app.ApplicationProvider
+import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
@@ -261,6 +262,27 @@ class ScreenshotsTest {
             }
         }
         capture("map-walk-story-playing")
+    }
+
+    @Test
+    fun `map during a walk, ending it from the mini player`() {
+        composeRule.setContent {
+            DerechAgavTheme {
+                MapScreen(
+                    map = standInMap,
+                    location = LocationPermission(granted = true) {},
+                    nowPlaying = NowPlaying(
+                        story = recordedStory(id = 456, name = "Meir Dizengoff", text = "The first mayor.").copy(picture = dizengoffPicture()),
+                        street = "Dizengoff",
+                        playing = true,
+                        progress = 0.45f,
+                    ),
+                    walk = WalkProgress(minutes = 12, storiesHeard = 5),
+                )
+            }
+        }
+        composeRule.onNodeWithContentDescription("End walk").performClick()
+        captureScreen("map-walk-end-walk")
     }
 
     @Test

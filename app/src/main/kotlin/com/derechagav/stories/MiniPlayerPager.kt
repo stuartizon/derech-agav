@@ -11,6 +11,7 @@ import androidx.compose.ui.unit.dp
  * Swiping it left plays the next story, through [onNext], and right the previous one, through
  * [onPrevious], with the card following the finger and springing back if there's no story that
  * way. When the player moves to another story by itself, the card slides to it the same way.
+ * During a walk, its stop button goes to [onStop].
  */
 @Composable
 fun MiniPlayerPager(
@@ -20,6 +21,7 @@ fun MiniPlayerPager(
     onPlayPause: () -> Unit,
     onOpen: () -> Unit,
     modifier: Modifier = Modifier,
+    onStop: (() -> Unit)? = null,
 ) {
     StoryPager(
         nowPlaying = nowPlaying,
@@ -30,6 +32,6 @@ fun MiniPlayerPager(
         pageSpacing = 20.dp,
         modifier = modifier.testTag("mini player"),
     ) { shown ->
-        MiniPlayer(nowPlaying = shown, onPlayPause = onPlayPause, onOpen = onOpen)
+        MiniPlayer(nowPlaying = shown, onPlayPause = onPlayPause, onOpen = onOpen, onStop = onStop)
     }
 }

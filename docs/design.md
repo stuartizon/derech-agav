@@ -50,7 +50,8 @@ Street labels are plain white, and streets with only a municipal number have non
 - **Main action:** a filled pink pill, such as Get started. White on a coloured background, like the blue banner.
 - **Secondary:** a tonal pill in deeper sand, such as Send feedback.
 - **Start a walk:** a pink floating action button stretched into a bar, as wide as the mini player that replaces it.
-- **End walk:** an elevated white pill with ink words and no icon, floating over the full player's text.
+- **End walk:** an elevated white pill with a pink stop square and ink words, floating over the full player's text. The square is taller than the words, so it isn't mistaken for a bullet point. Before the first story it's Cancel, with words only.
+- **Stop in the mini player:** a bare white icon that ends the walk, not only the story, after asking. It sits inside play/pause, which keeps the corner.
 - **Previous and Next:** bare icons in muted ink, never greyed out.
 - **Play/pause in the full player:** a large filled pink circle.
 - **Icon-only buttons:** flat circles, such as the minimize arrow and the banner's ×.
