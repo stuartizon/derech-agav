@@ -678,7 +678,7 @@ class ScreenshotsTest {
             recordedStory(id = 2, name = "Moses ibn Ezra", text = "A story."),
             recordedStory(id = 3, name = "Ahad Ha'am", text = "A story.").copy(picture = testPicture("ahad-haam")),
         )
-        showWalkSummary(WalkSummary(minutes = 18, streets = 5, newStreets = 3, newStories = stories, endedByItself = true))
+        showWalkSummary(WalkSummary(minutes = 48, streets = 5, newStreets = 3, newStories = stories, endedByItself = true))
         captureScreen("walk-summary-ended-by-itself")
     }
 

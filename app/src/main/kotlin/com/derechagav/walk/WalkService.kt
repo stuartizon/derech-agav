@@ -42,9 +42,9 @@ import kotlinx.coroutines.launch
  * location is turned off during the walk, a notification of its own says so, until it's back on
  * or the walk ends, and so does another when you walk out of Tel Aviv, until you're back.
  *
- * An alarm checks whether you've stopped moving, as it goes off even while the phone sleeps, and
- * with no GPS to say so. If you have, the walk ends by itself, and a notification says so if you'd
- * heard a story.
+ * An alarm checks whether you've stopped moving and using the app, as it goes off even while the
+ * phone sleeps, and with no GPS to say so. If you have, the walk ends by itself, and a
+ * notification says so if you'd heard a story.
  */
 class WalkService : Service(), LocationListener {
 
@@ -64,7 +64,10 @@ class WalkService : Service(), LocationListener {
         when (intent?.action) {
             ACTION_START -> start()
             ACTION_END -> end()
-            ACTION_PLAY_PAUSE -> walk.playback.playPause()
+            ACTION_PLAY_PAUSE -> {
+                walk.onUsed()
+                walk.playback.playPause()
+            }
             ACTION_END_IF_STILL -> endIfStill()
         }
         // If Android kills the service, don't restart it: a walk needs the user to start it.
@@ -78,7 +81,7 @@ class WalkService : Service(), LocationListener {
             return
         }
         cancelWalkEnded(this)
-        val session = StorySession(this, walk.playback, onChange = ::updateNotification)
+        val session = StorySession(this, walk.playback, onChange = ::updateNotification, onUsed = walk::onUsed)
         this.session = session
         ContextCompat.registerReceiver(
             this,
