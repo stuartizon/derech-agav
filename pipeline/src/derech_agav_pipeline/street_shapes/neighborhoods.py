@@ -38,7 +38,7 @@ def read_neighborhoods(osm_path: Path, neighborhoods_path: Path) -> dict[str, Ba
     wanted = {osm_id for neighborhood in neighborhoods for osm_id in neighborhood["osm"]}
     areas = {}
     # Only look at the ways and relations with one of these tags, since there are millions.
-    keys = osmium.filter.KeyFilter("place", "boundary")
+    keys = osmium.filter.KeyFilter("place", "boundary", "landuse")
     for obj in osmium.FileProcessor(str(osm_path)).with_areas(keys).with_filter(keys):
         if isinstance(obj, Area):
             osm_id = f"{'way' if obj.from_way() else 'relation'}/{obj.orig_id()}"

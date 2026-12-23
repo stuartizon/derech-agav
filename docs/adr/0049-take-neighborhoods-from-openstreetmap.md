@@ -21,6 +21,6 @@ Neither source's names suit the app as they are. The municipality's are only in 
 
 ## Consequences
 
-- About a dozen of the 1,932 streets with a story are in no neighborhood, such as HaBarzel in Atidim. They still count in the city's total. Adding Atidim to OpenStreetMap would fix three of them.
+- About ten of the 1,932 streets with a story are in no neighborhood, such as those just over the city line. They still count in the city's total.
 - If an area we use is deleted or replaced in OpenStreetMap, the street shapes build fails after a monthly refresh until its ID is changed in the list. The app keeps the street shapes it has until then.
 - Renaming or merging neighborhoods changes only the counts the app shows, since the app saves the streets you've walked, not neighborhoods.
