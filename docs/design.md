@@ -51,6 +51,7 @@ Street labels are plain white, and streets with only a municipal number have non
 - **Secondary:** a tonal pill in deeper sand, such as Send feedback.
 - **Start a walk:** a pink floating action button stretched into a bar, as wide as the mini player that replaces it.
 - **End walk:** an elevated white pill with ink words and no icon, floating over the full player's text.
+- **Stop in the mini player:** a bare white icon that ends the walk, not only the story, after asking. It sits inside play/pause, which keeps the corner.
 - **Previous and Next:** bare icons in muted ink, never greyed out.
 - **Play/pause in the full player:** a large filled pink circle.
 - **Icon-only buttons:** flat circles, such as the minimize arrow and the banner's ×.

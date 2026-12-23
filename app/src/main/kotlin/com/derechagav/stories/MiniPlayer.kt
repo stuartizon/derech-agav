@@ -28,10 +28,18 @@ import com.derechagav.ui.theme.SeaMist
 /**
  * A slim player floating over the map, as in a music app: the person's portrait, their name and
  * the street, a play/pause button and a thin progress line underneath. Once the story has
- * finished, the button plays it again. Tapping anywhere else opens the full player.
+ * finished, the button plays it again. During a walk there's a stop button too, which goes to
+ * [onStop], inside play/pause so that one stays in the corner. Tapping anywhere else opens the
+ * full player.
  */
 @Composable
-fun MiniPlayer(nowPlaying: NowPlaying, onPlayPause: () -> Unit, onOpen: () -> Unit, modifier: Modifier = Modifier) {
+fun MiniPlayer(
+    nowPlaying: NowPlaying,
+    onPlayPause: () -> Unit,
+    onOpen: () -> Unit,
+    modifier: Modifier = Modifier,
+    onStop: (() -> Unit)? = null,
+) {
     Surface(
         color = Sea,
         contentColor = Color.White,
@@ -72,6 +80,7 @@ fun MiniPlayer(nowPlaying: NowPlaying, onPlayPause: () -> Unit, onOpen: () -> Un
                         overflow = TextOverflow.Ellipsis,
                     )
                 }
+                if (onStop != null) MiniStopButton(onStop)
                 MiniPlayPauseButton(nowPlaying, onPlayPause)
             }
             MiniProgressLine(nowPlaying)
