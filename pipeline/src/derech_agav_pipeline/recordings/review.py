@@ -99,7 +99,7 @@ def _article(entry: dict, pointed: Mapping[str, str | None], recording: dict, ma
 {escape(entry["he_name"])}</span>{badge}</h2>
 {when}
 {listed}
-<audio controls preload="none" src="../app/audio/{escape(recording["sha256"])}.mp3"></audio>
+<audio controls preload="none" src="/app/audio/{escape(recording["sha256"])}.mp3"></audio>
 <details><summary>Text, {minutes}:{seconds:02d}</summary>
 <p class="text">{escape(opened_text(entry))}</p>
 <p><strong>Spoken</strong></p>
