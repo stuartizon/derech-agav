@@ -115,6 +115,7 @@ class AppScreensTest {
         nameEn = "Dizengoff",
         lines = listOf(listOf(LatLon(32.0779, 34.7742), LatLon(32.0800, 34.7742))),
         id = 404,
+        neighborhoods = listOf("Lev HaIr"),
     )
     private val noStory = Street(
         name = "1063",
@@ -1070,6 +1071,16 @@ class AppScreensTest {
         openMyTelAvivWithDizengoff()
 
         composeRule.onNodeWithText("Mayor Dizengoff").assertIsDisplayed()
+    }
+
+    @Test
+    fun `Neighborhoods in My Tel Aviv shows the neighborhood of a street walked`() {
+        openMyTelAvivWithDizengoff()
+
+        composeRule.onNodeWithText("Neighborhoods").performClick()
+
+        composeRule.onNodeWithText("Lev HaIr").assertIsDisplayed()
+        composeRule.onNodeWithText("1 of 1 streets").assertIsDisplayed()
     }
 
     @Test

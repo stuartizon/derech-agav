@@ -8,6 +8,7 @@ import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performTextInput
 import com.derechagav.stories.recordedStory
 import com.derechagav.ui.theme.DerechAgavTheme
@@ -48,10 +49,12 @@ class MyTelAvivScreenTest {
     }
 
     @Test
-    fun `before the first walk, says the stories collect here`() {
+    fun `before the first walk, says the stories collect here, without tabs`() {
         show(Collected(stories = emptyList(), streets = 0, allStories = 1851, allStreets = 1930))
 
         composeRule.onNodeWithText("Your stories collect here").assertIsDisplayed()
+        composeRule.onAllNodesWithText("Stories").assertCountEquals(0)
+        composeRule.onAllNodesWithText("Neighborhoods").assertCountEquals(0)
     }
 
     @Test
@@ -119,5 +122,31 @@ class MyTelAvivScreenTest {
         composeRule.runOnIdle { dispatcher.onBackPressed() }
 
         composeRule.runOnIdle { assertEquals(1, backs) }
+    }
+
+    private val someStories = listOf(recordedStory(id = 456, name = "Meir Dizengoff", text = "The first mayor of Tel Aviv."))
+
+    @Test
+    fun `Neighborhoods shows how much of each is colored in, in place of the stories`() {
+        show(
+            Collected(
+                stories = someStories, streets = 15, allStories = 1851, allStreets = 1930,
+                neighborhoods = listOf(Neighborhood("Lev HaIr", 15, 48), Neighborhood("Florentin", 0, 30)),
+            ),
+        )
+        composeRule.onAllNodesWithText("Lev HaIr").assertCountEquals(0)
+
+        composeRule.onNodeWithText("Neighborhoods").performClick()
+
+        composeRule.onNodeWithText("Lev HaIr").assertIsDisplayed()
+        composeRule.onNodeWithText("15 of 48 streets").assertIsDisplayed()
+        composeRule.onNodeWithText("0 of 30 streets").assertIsDisplayed()
+        composeRule.onNodeWithText("streets colored in").assertIsDisplayed()
+        composeRule.onAllNodesWithText("Meir Dizengoff").assertCountEquals(0)
+
+        composeRule.onNodeWithText("Stories").performClick()
+
+        composeRule.onNodeWithText("Meir Dizengoff").assertIsDisplayed()
+        composeRule.onAllNodesWithText("Lev HaIr").assertCountEquals(0)
     }
 }

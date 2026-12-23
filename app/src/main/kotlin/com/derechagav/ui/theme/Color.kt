@@ -26,6 +26,9 @@ val BougainvilleaMist = Color(0xFFFCE3EF)
 /** Walked streets on the map, and what stands for them elsewhere, such as the streets colored in on a walk. */
 val Walked = Color(0xFFF8BBD7)
 
+/** The bars that show how much of a neighborhood is colored in: a little deeper than walked streets, so they show on white. */
+val WalkedBar = Color(0xFFF2A3C7)
+
 val Sunshine = Color(0xFFF5C242)
 val SunshineDark = Color(0xFF8A6410)
 val SunshineMist = Color(0xFFFFF1C7)

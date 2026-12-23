@@ -177,7 +177,8 @@ class Walk(
         scope.launch { walked.add(id, today) }
     }
 
-    private suspend fun streets(): List<Street> = streets ?: loadStreets().also { streets = it }
+    /** The streets, read from the street shapes the first time they're needed. */
+    suspend fun streets(): List<Street> = streets ?: loadStreets().also { streets = it }
 
     private var city: CityLimit? = null
     private var cityLoaded = false
