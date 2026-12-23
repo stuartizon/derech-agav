@@ -49,10 +49,12 @@ class MyTelAvivScreenTest {
     }
 
     @Test
-    fun `before the first walk, says the stories collect here`() {
+    fun `before the first walk, says the stories collect here, without tabs`() {
         show(Collected(stories = emptyList(), streets = 0, allStories = 1851, allStreets = 1930))
 
         composeRule.onNodeWithText("Your stories collect here").assertIsDisplayed()
+        composeRule.onAllNodesWithText("Stories").assertCountEquals(0)
+        composeRule.onAllNodesWithText("Places").assertCountEquals(0)
     }
 
     @Test
@@ -147,20 +149,5 @@ class MyTelAvivScreenTest {
 
         composeRule.onNodeWithText("Meir Dizengoff").assertIsDisplayed()
         composeRule.onAllNodesWithText("Lev HaIr").assertCountEquals(0)
-    }
-
-    @Test
-    fun `before the first walk, Places says streets count toward their neighborhoods`() {
-        show(
-            Collected(
-                stories = emptyList(), streets = 0, allStories = 1851, allStreets = 1930,
-                neighborhoods = listOf(Neighborhood("Florentin", 0, 30)),
-            ),
-        )
-
-        composeRule.onNodeWithText("Places").performClick()
-
-        composeRule.onNodeWithText("Color in Tel Aviv").assertIsDisplayed()
-        composeRule.onAllNodesWithText("Florentin").assertCountEquals(0)
     }
 }

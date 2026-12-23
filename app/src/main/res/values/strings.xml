@@ -98,8 +98,6 @@
         <item quantity="one">%1$d of %2$d street</item>
         <item quantity="other">%1$d of %2$d streets</item>
     </plurals>
-    <string name="my_tel_aviv_no_places_title">Color in Tel Aviv</string>
-    <string name="my_tel_aviv_no_places_body">Each street you walk counts toward its neighborhood.</string>
     <string name="my_tel_aviv_no_stories_title">Your stories collect here</string>
     <string name="my_tel_aviv_search">Search your stories</string>
     <string name="my_tel_aviv_search_clear">Clear search</string>

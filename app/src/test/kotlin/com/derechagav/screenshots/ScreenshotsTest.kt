@@ -520,13 +520,6 @@ class ScreenshotsTest {
         capture("my-tel-aviv-places")
     }
 
-    @Test
-    fun `my tel aviv, places before the first walk`() {
-        showMyTelAviv(Collected(stories = emptyList(), streets = 0, allStories = 1851, allStreets = 1930))
-        composeRule.onNodeWithText("Places").performClick()
-        capture("my-tel-aviv-places-before-the-first-walk")
-    }
-
     private fun showMyTelAviv(collected: Collected) {
         composeRule.setContent { DerechAgavTheme { MyTelAvivScreen(collected, onBack = {}, onAbout = {}) } }
     }
