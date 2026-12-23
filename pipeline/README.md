@@ -58,6 +58,7 @@ flowchart TD
 
     r2osm("raw/osm/&lt;sha256&gt;.osm.pbf")
     streetIndex("data/lookup/street-index.json")
+    neighborhoods("data/lookup/neighborhoods.json")
     english("data/processed/street-guide.en.json")
     recordings("data/processed/recordings.json")
     images("data/images/<br>and data/lookup/images.json")
@@ -73,6 +74,7 @@ flowchart TD
 
     r2osm --> buildMap & buildShapes
     streetIndex --> buildMap & buildShapes
+    neighborhoods --> buildShapes
     buildMap --> tiles
     buildShapes --> shapes
     images --> uploadImages --> pictures
@@ -84,7 +86,7 @@ flowchart TD
     classDef repo fill:#7FB8E6,stroke:#1D5FA8,color:#1E2A3A
     class buildMap,buildShapes,uploadImages,buildStories,buildManifest step
     class r2osm,tiles,shapes,audio,pictures,stories,manifest r2
-    class streetIndex,english,guide,sortNames,recordings,images,style repo
+    class streetIndex,neighborhoods,english,guide,sortNames,recordings,images,style repo
 ```
 
 ### Refreshing the OpenStreetMap data
@@ -219,11 +221,17 @@ The **Refresh OpenStreetMap data** workflow brings in new data. It runs on the f
 ./go build-street-index  # adds rows to data/lookup/street-index.json for new streets, to check
 ```
 
-Each feature is one street: the OpenStreetMap ways with the same Hebrew `name`, counting the Hebrew geresh and gershayim (׳ ״) as a plain apostrophe and quote mark, since OpenStreetMap spells some streets both ways, in one place, joined into a `MultiLineString`. Ways more than about 800 m from every other way with their name are a separate place, such as Bilu Street in Jaffa and in the centre, so walking one doesn't color in the other; the gaps between OpenStreetMap's pieces of one road are shorter ([ADR 0044](../docs/adr/0044-split-same-named-streets-far-apart-into-places.md)). Each feature has its permanent `id` (see [Street IDs](#street-ids)), `name`, and `name_en` (its English name from its row in the street index, or `null`; see [English names](#english-names)) properties, only what the app reads. It has only walkable highways, so no motorways or trunk roads, and no service roads with names that describe them, like the Central Bus Station's ramps ("Floor 2") and car park entrances, and only streets inside Tel Aviv-Yafo's municipal boundary from OpenStreetMap; a way that crosses the city line is kept whole. Next to the features, a `city` member holds Tel Aviv-Yafo's municipal boundary, simplified to within about 10 m, so the app can tell when you're outside the city. Apps that only read the features pass over it. The code is in `src/derech_agav_pipeline/street_shapes/`, and the checks in `checks/street_shapes/` check the real file: that well-known streets are there with English names, that the neighbouring towns aren't, that the city limit has the city inside it and its neighbours outside, that no street's row is a draft, and that it fits a 5 MB budget.
+Each feature is one street: the OpenStreetMap ways with the same Hebrew `name`, counting the Hebrew geresh and gershayim (׳ ״) as a plain apostrophe and quote mark, since OpenStreetMap spells some streets both ways, in one place, joined into a `MultiLineString`. Ways more than about 800 m from every other way with their name are a separate place, such as Bilu Street in Jaffa and in the centre, so walking one doesn't color in the other; the gaps between OpenStreetMap's pieces of one road are shorter ([ADR 0044](../docs/adr/0044-split-same-named-streets-far-apart-into-places.md)). Each feature has its permanent `id` (see [Street IDs](#street-ids)), `name`, and `name_en` (its English name from its row in the street index, or `null`; see [English names](#english-names)) and `neighborhoods` (the names of those it's in; see [Neighborhoods](#neighborhoods)) properties, only what the app reads. It has only walkable highways, so no motorways or trunk roads, and no service roads with names that describe them, like the Central Bus Station's ramps ("Floor 2") and car park entrances, and only streets inside Tel Aviv-Yafo's municipal boundary from OpenStreetMap; a way that crosses the city line is kept whole. Next to the features, a `city` member holds Tel Aviv-Yafo's municipal boundary, simplified to within about 10 m, so the app can tell when you're outside the city. Apps that only read the features pass over it. The code is in `src/derech_agav_pipeline/street_shapes/`, and the checks in `checks/street_shapes/` check the real file: that well-known streets are there with English names, that the neighbouring towns aren't, that the city limit has the city inside it and its neighbours outside, that no street's row is a draft, that well-known streets are in the right neighborhoods and nearly every street with a story is in one, and that it fits a 5 MB budget.
 
 The publish-map job uploads `streets.geojson` to R2 with the map, and the manifest's `map` entry names it with the map.
 
-The file isn't committed. The **publish-map** job builds and checks it too, and uploads it with the map. Neighbourhoods come later.
+The file isn't committed. The **publish-map** job builds and checks it too, and uploads it with the map.
+
+### Neighborhoods
+
+`data/lookup/neighborhoods.json` lists the neighborhoods the app counts your streets in. Each has our English `name` and, in `osm`, the OpenStreetMap areas that make it up, such as `way/803468682`. We choose and name them by hand, because OpenStreetMap splits some neighborhoods into parts nobody has a name for, such as the Old North, draws some areas on top of others, and includes a few parks and industrial zones ([ADR 0049](../docs/adr/0049-take-neighborhoods-from-openstreetmap.md)). To rename, merge or split one, edit the file.
+
+A street is in every neighborhood with at least 150 m of it, or a quarter of it, so a long street counts in each one it runs through. A street along the line between two is in both. `./go build-street-shapes` prints how many streets with a story are in each neighborhood, and which are in none. It fails if an area has gone from OpenStreetMap: find what replaced it on [openstreetmap.org](https://www.openstreetmap.org) and change its ID in the file.
 
 ## Street IDs
 

@@ -29,6 +29,7 @@ from shapely.geometry.base import BaseGeometry
 from shapely.ops import linemerge, unary_union
 
 from ..street_index.rows import place_rows, read_rows, street_name
+from .neighborhoods import neighborhoods_of, read_neighborhoods
 
 # Tel Aviv-Yafo's Wikidata ID, which picks out its municipal boundary in OpenStreetMap.
 TEL_AVIV_YAFO_WIKIDATA = "Q33935"
@@ -131,11 +132,14 @@ def read_streets(osm_path: Path, city: BaseGeometry) -> list[Street]:
     ]
 
 
-def build_streets(osm_path: Path, streets_path: Path, out_path: Path) -> list[Street]:
+def build_streets(
+    osm_path: Path, streets_path: Path, neighborhoods_path: Path, out_path: Path
+) -> list[dict]:
     """Build the city's streets from an extract and write them as GeoJSON.
 
-    Each street gets its permanent ID and its English name from its row in the street index.
-    A street with no row fails the build. Returns the streets.
+    Each street gets its permanent ID and its English name from its row in the street index, and
+    the names of the neighborhoods it's in. A street with no row fails the build. Returns the
+    streets, as GeoJSON features.
     """
     city = read_city(osm_path)
     streets = read_streets(osm_path, city)
@@ -147,12 +151,20 @@ def build_streets(osm_path: Path, streets_path: Path, out_path: Path) -> list[St
             "Run ./go build-street-index to add them, then check the rows."
         )
     out_path.parent.mkdir(parents=True, exist_ok=True)
-    features = [_feature(street, by_street[street.name, street.place]) for street in streets]
+    areas = read_neighborhoods(osm_path, neighborhoods_path)
+    features = [
+        _feature(
+            street,
+            by_street[street.name, street.place],
+            neighborhoods_of(street.geometry, areas),
+        )
+        for street in streets
+    ]
     # The city limit rides along as a member of its own, which apps that only read the features
     # pass over, so the app can tell when you're outside the city.
     collection = {"type": "FeatureCollection", "features": features, "city": _city_limit(city)}
     out_path.write_text(json.dumps(collection, ensure_ascii=False, separators=(",", ":")))
-    return streets
+    return features
 
 
 def _city_limit(city: BaseGeometry) -> dict[str, object]:
@@ -187,7 +199,7 @@ def _street(name: str, place: int, ways: list[tuple[int, str | None, LineString]
     )
 
 
-def _feature(street: Street, row: dict) -> dict[str, object]:
+def _feature(street: Street, row: dict, neighborhoods: list[str]) -> dict[str, object]:
     geometry = shapely.transform(street.geometry, lambda xy: xy.round(_PRECISION))
     return {
         "type": "Feature",
@@ -197,6 +209,7 @@ def _feature(street: Street, row: dict) -> dict[str, object]:
             # Our own English name for the street, not OpenStreetMap's, which is only where a new
             # row's name starts from.
             "name_en": row["name_en"],
+            "neighborhoods": neighborhoods,
         },
         "geometry": mapping(geometry),
     }
