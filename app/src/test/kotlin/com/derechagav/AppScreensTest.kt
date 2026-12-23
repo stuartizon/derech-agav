@@ -1553,6 +1553,53 @@ class AppScreensTest {
     }
 
     @Test
+    fun `stop on the mini player asks first, over the map`() {
+        hearDizengoffAndMinimize()
+
+        composeRule.onNodeWithContentDescription("End walk").performClick()
+        composeRule.waitForIdle()
+
+        composeRule.onNodeWithText("End this walk?").assertIsDisplayed()
+        composeRule.onAllNodesWithTag("full player").assertCountEquals(0)
+        assertNull(walkServiceAction())
+    }
+
+    @Test
+    fun `Keep walking after stop on the mini player carries on with the walk`() {
+        hearDizengoffAndMinimize()
+        composeRule.onNodeWithContentDescription("End walk").performClick()
+
+        dialogButton("Keep walking").performClick()
+        composeRule.waitForIdle()
+
+        composeRule.onAllNodesWithText("End this walk?").assertCountEquals(0)
+        assertNull(walkServiceAction())
+        composeRule.onNodeWithTag("mini player").assertIsDisplayed()
+    }
+
+    @Test
+    fun `ending the walk after stop on the mini player ends it`() {
+        hearDizengoffAndMinimize()
+        composeRule.onNodeWithContentDescription("End walk").performClick()
+
+        dialogButton("End walk").performClick()
+        composeRule.waitForIdle()
+
+        assertEquals(WalkService.ACTION_END, walkServiceAction())
+    }
+
+    @Test
+    fun `the question goes if the walk ends by itself`() {
+        hearDizengoffAndMinimize()
+        composeRule.onNodeWithContentDescription("End walk").performClick()
+
+        walk.end()
+        composeRule.waitForIdle()
+
+        composeRule.onAllNodesWithText("End this walk?").assertCountEquals(0)
+    }
+
+    @Test
     fun `once the walk ends, the player goes, leaving the map`() {
         startWalk()
         hearDizengoff()
