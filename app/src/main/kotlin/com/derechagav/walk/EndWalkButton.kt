@@ -13,9 +13,9 @@ import com.derechagav.R
 import com.derechagav.ui.theme.Ink
 
 /**
- * End walk, at the bottom of the full player: Material's elevated button, a white pill with words
- * and no icon, so it isn't mistaken for the player's controls. While the walk is still [starting],
- * before its first story, it's Cancel.
+ * End walk, at the bottom of the full player: Material's elevated button, a white pill with a pink
+ * stop square before the words. While the walk is still [starting], before its first story, it's
+ * Cancel, with no square because nothing is playing yet.
  */
 @Composable
 fun EndWalkButton(onClick: () -> Unit, modifier: Modifier = Modifier, starting: Boolean = false) {
@@ -25,9 +25,10 @@ fun EndWalkButton(onClick: () -> Unit, modifier: Modifier = Modifier, starting: 
         colors = ButtonDefaults.elevatedButtonColors(contentColor = Ink),
         modifier = modifier.heightIn(min = 56.dp),
     ) {
+        if (!starting) StopSquare()
         Text(
             text = stringResource(if (starting) R.string.walk_cancel else R.string.walk_end),
-            modifier = Modifier.padding(horizontal = 12.dp),
+            modifier = Modifier.padding(start = 12.dp, end = if (starting) 12.dp else 6.dp),
         )
     }
 }
