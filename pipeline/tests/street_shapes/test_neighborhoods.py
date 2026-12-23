@@ -58,10 +58,11 @@ def test_a_street_can_be_in_no_neighborhood() -> None:
 
 
 def write_areas(path: Path) -> None:
-    """Write an extract with the west neighborhood as a way, and the east one as a relation."""
+    """Write an extract with the west neighborhood as a way, the east one as a relation, and the
+    north one as an industrial zone."""
     writer = osmium.SimpleWriter(str(path))
     corners = {}
-    for i, area in enumerate([WEST, EAST]):
+    for i, area in enumerate([WEST, EAST, NORTH]):
         west, south, east, north = area.bounds
         points = [(west, south), (east, south), (east, north), (west, north)]
         corners[i] = [i * 10 + n for n in range(1, 5)]
@@ -70,6 +71,8 @@ def write_areas(path: Path) -> None:
     place = {"place": "suburb"}
     writer.add_way(Way(id=5, nodes=[*corners[0], corners[0][0]], tags=place, version=1))
     writer.add_way(Way(id=6, nodes=[*corners[1], corners[1][0]], version=1))
+    zone = {"landuse": "industrial"}
+    writer.add_way(Way(id=7, nodes=[*corners[2], corners[2][0]], tags=zone, version=1))
     tags = {"type": "multipolygon", **place}
     writer.add_relation(Relation(id=5, members=[("w", 6, "outer")], tags=tags, version=1))
     writer.close()
@@ -90,6 +93,15 @@ def test_reads_each_neighborhood_s_area_from_a_way_or_a_relation(tmp_path: Path)
         "West": WEST.bounds,
         "East": EAST.bounds,
     }
+
+
+def test_reads_a_neighborhood_mapped_as_an_industrial_zone(tmp_path: Path) -> None:
+    write_areas(tmp_path / "areas.osm.pbf")
+    names = write_list(tmp_path / "names.json", {"North": ["way/7"]})
+
+    areas = read_neighborhoods(tmp_path / "areas.osm.pbf", names)
+
+    assert areas["North"].bounds == NORTH.bounds
 
 
 def test_joins_the_areas_of_a_neighborhood_openstreetmap_has_in_parts(tmp_path: Path) -> None:
