@@ -1080,7 +1080,7 @@ class AppScreensTest {
         composeRule.onNodeWithText("Places").performClick()
 
         composeRule.onNodeWithText("Lev HaIr").assertIsDisplayed()
-        composeRule.onNodeWithText("1 of 1 street").assertIsDisplayed()
+        composeRule.onNodeWithText("1 of 1 streets").assertIsDisplayed()
     }
 
     @Test

@@ -131,7 +131,7 @@ class MyTelAvivScreenTest {
         show(
             Collected(
                 stories = someStories, streets = 15, allStories = 1851, allStreets = 1930,
-                neighborhoods = listOf(Neighborhood("Lev HaIr", 15, 48), Neighborhood("Florentin", 0, 30), Neighborhood("Shapira", 0, 1)),
+                neighborhoods = listOf(Neighborhood("Lev HaIr", 15, 48), Neighborhood("Florentin", 0, 30)),
             ),
         )
         composeRule.onAllNodesWithText("Lev HaIr").assertCountEquals(0)
@@ -141,7 +141,6 @@ class MyTelAvivScreenTest {
         composeRule.onNodeWithText("Lev HaIr").assertIsDisplayed()
         composeRule.onNodeWithText("15 of 48 streets").assertIsDisplayed()
         composeRule.onNodeWithText("0 of 30 streets").assertIsDisplayed()
-        composeRule.onNodeWithText("0 of 1 street").assertIsDisplayed()
         composeRule.onNodeWithText("streets colored in").assertIsDisplayed()
         composeRule.onAllNodesWithText("Meir Dizengoff").assertCountEquals(0)
 

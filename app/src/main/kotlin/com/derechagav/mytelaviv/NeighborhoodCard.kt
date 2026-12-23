@@ -15,7 +15,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.res.pluralStringResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -48,7 +48,7 @@ fun NeighborhoodCard(neighborhood: Neighborhood, modifier: Modifier = Modifier) 
                 modifier = Modifier.weight(1f).alignByBaseline(),
             )
             Text(
-                text = pluralStringResource(R.plurals.my_tel_aviv_streets_of, neighborhood.all, neighborhood.walked, neighborhood.all),
+                text = stringResource(R.string.my_tel_aviv_streets_of, neighborhood.walked, neighborhood.all),
                 fontFamily = BrandFontFamily,
                 fontSize = 13.sp,
                 color = InkMuted,
