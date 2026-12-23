@@ -502,6 +502,33 @@ class WalkServiceTest {
     }
 
     @Test
+    fun `touching the app's screen keeps the walk going for another 20 minutes`() {
+        startWalk()
+        walkAlong(alongNordau)
+        walk.playback.pause()
+        shadowOf(Looper.getMainLooper()).idleFor(Duration.ofMinutes(15))
+        Robolectric.buildActivity(MainActivity::class.java).get().onUserInteraction()
+
+        stayStill(minutes = 6)
+        assertTrue(walk.inProgress)
+
+        stayStill(minutes = 15)
+        assertFalse(walk.inProgress)
+    }
+
+    @Test
+    fun `Pause on the notification keeps the walk going for another 20 minutes`() {
+        startWalk()
+        walkAlong(alongNordau)
+        shadowOf(Looper.getMainLooper()).idleFor(Duration.ofMinutes(15))
+        tap("Pause")
+
+        stayStill(minutes = 6)
+
+        assertTrue(walk.inProgress)
+    }
+
+    @Test
     fun `ending the walk yourself leaves no alarm and says nothing`() {
         startWalk()
         walkAlong(alongNordau)

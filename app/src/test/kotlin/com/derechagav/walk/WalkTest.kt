@@ -473,7 +473,21 @@ class WalkTest {
     }
 
     @Test
-    fun `a walk that ended by itself counts the minutes only until you stopped`() {
+    fun `using the app starts the 20 minutes again, though you haven't moved`() {
+        walkAndPause()
+        now += 15 * MINUTE
+        walk.onUsed()
+        now += 15 * MINUTE
+
+        assertFalse(walk.endIfStill())
+        assertEquals(5 * MINUTE, walk.millisUntilStill())
+
+        now += 5 * MINUTE
+        assertTrue(walk.endIfStill())
+    }
+
+    @Test
+    fun `a walk that ended by itself counts all its minutes, those standing still too`() {
         walkAndPause()
         now += 10 * MINUTE
         walk.onFix(fixes[200])
@@ -481,7 +495,7 @@ class WalkTest {
 
         walk.endIfStill()
 
-        assertEquals(10, walk.summary!!.minutes)
+        assertEquals(30, walk.summary!!.minutes)
     }
 
     @Test
