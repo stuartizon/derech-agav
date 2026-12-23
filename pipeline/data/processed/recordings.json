@@ -4630,6 +4630,12 @@
       "seconds": 56.61,
       "recording_hash": "1955a57fd4df39d29f6b3481b5d1fb0dd625137c2fd23c94b3b47a202f4db38f"
     },
+    "857": {
+      "sha256": "c7574175966e2534c54f6622695f76dd1efa2e95e3262b1dca1a32a8612796d1",
+      "seconds": 47.86,
+      "recording_hash": "80d31244ed5009aa71c70e7f8c9227642b749c3fc614fdadb578661a60d71c72",
+      "recorded_at": "2026-12-23T14:51:34Z"
+    },
     "858": {
       "sha256": "8fdea19d0bc485885bf65c9690c6c7c41ff459ac2b68a4f3ca090feff1178804",
       "seconds": 76.55,
@@ -5710,6 +5716,18 @@
       "seconds": 46.36,
       "recording_hash": "70871eac719f6fbbf57ba910ac3aa4141c554ed0d20ba1a6b76c407e8389ace6",
       "recorded_at": "2026-12-12T20:33:39Z"
+    },
+    "1053": {
+      "sha256": "6e22ebc1cfdf6eb29f929019bb7e9ccd5a543998ee7b8ad092d12d9b25973ec6",
+      "seconds": 35.64,
+      "recording_hash": "f4188d35afb6c36b124e039021bb698175fdde3ecba59fb9f9782bde80470963",
+      "recorded_at": "2026-12-23T15:04:01Z",
+      "problems": [
+        {
+          "written": "Jaffa",
+          "heard": "Yafo"
+        }
+      ]
     },
     "1054": {
       "sha256": "1f7ae3b211ebb81ccfad58ea1a3925b316a4046e6d43cb2ce3765bd826254a94",
@@ -7820,6 +7838,12 @@
       "recording_hash": "89cdc961d7d5822b0a497597c94f322905ef8cb23b931acd80d727c0d628486f",
       "recorded_at": "2026-12-12T20:32:04Z"
     },
+    "1460": {
+      "sha256": "7860fe897733d2cfa2ef1bb907dda95051c7f4017cb07eeb9c6cc287af6b3e40",
+      "seconds": 53.2,
+      "recording_hash": "d60fbb54d3d53eef7ae246a7bdc1ec32d7f924da75e45277cec4593aca0e6649",
+      "recorded_at": "2026-12-23T14:51:34Z"
+    },
     "1461": {
       "sha256": "0c1138d291ac7bcbcd2f51c5c449aa6ca2bb19a00e2030ad102684a92fe561fc",
       "seconds": 32.36,
@@ -8283,6 +8307,12 @@
       "seconds": 15.98,
       "recording_hash": "c9daf7d97c4b44d2daad6e4cae5e40fb31ae7b035e9667092c5969864d3f79a7",
       "recorded_at": "2026-12-13T09:09:15Z"
+    },
+    "1543": {
+      "sha256": "799dfb5eb1a9601b1a73e380a6279adfcf0ad08d5a0d5b02b9032de80dc9c095",
+      "seconds": 28.05,
+      "recording_hash": "5c12053a67059aa72ecbc0070337b20ee17b2c8222a1191f9fc4c028710f2716",
+      "recorded_at": "2026-12-23T14:51:34Z"
     },
     "1544": {
       "sha256": "8277624d2126466feebaec31a5b57dd3ff43c8750caecad9fda31af7560badf8",
@@ -11236,6 +11266,12 @@
       "recording_hash": "ccab68c20b7cdea066800189aa58d95eb1088a5602e53058bd7e10c1f1d6e75b",
       "recorded_at": "2026-12-13T09:09:15Z"
     },
+    "2109": {
+      "sha256": "b05cc0d7424042ff5096811fc4db8f51858b841ec185e2eb5447cee3793b43d8",
+      "seconds": 67.17,
+      "recording_hash": "c7a8ca9d301efa6a4ff9ce9f8c18f07519556da7261b768d514a1f89ad2bd8d2",
+      "recorded_at": "2026-12-23T14:51:34Z"
+    },
     "2110": {
       "sha256": "f6a5d7247b42f68396d23cd4f818ea4818bbdee52f094187ead5e9f8851683e8",
       "seconds": 69.31,
@@ -11253,6 +11289,12 @@
       "seconds": 87.03,
       "recording_hash": "d575fffe763a26ea489cde9a1f88442c46d7daf2b1d77ff2708978f30d261fe9",
       "recorded_at": "2026-12-12T20:33:47Z"
+    },
+    "2113": {
+      "sha256": "80203826ea7f51d35ea8b5a146237cc6a57117d347e1ff70e8776d3ab770428e",
+      "seconds": 80.13,
+      "recording_hash": "79bfbe5316ec75cf42fefc7211f2f5fb6f52385db05fa018dc1a5aba5ab4f1e5",
+      "recorded_at": "2026-12-23T14:51:34Z"
     },
     "2114": {
       "sha256": "96861564a276d69d75d36b16a17d67a56ed8ef9d2dc7186fc60fca0b8efdc875",
