@@ -140,11 +140,18 @@ def build_index(fixture_extract: Path, tmp_path: Path, rows: list[dict]) -> tupl
     return street_index, new
 
 
+def no_neighborhoods(tmp_path: Path) -> Path:
+    """An empty list of neighborhoods."""
+    path = tmp_path / "neighborhoods.json"
+    path.write_text("[]")
+    return path
+
+
 def build(fixture_extract: Path, tmp_path: Path, rows: list[dict]) -> Path:
     """Build the fixture's street shapes with these rows, and any new streets', and return them."""
     street_index, _ = build_index(fixture_extract, tmp_path, rows)
     out = tmp_path / "streets.geojson"
-    build_streets(fixture_extract, street_index, out)
+    build_streets(fixture_extract, street_index, no_neighborhoods(tmp_path), out)
     return out
 
 
@@ -163,6 +170,7 @@ def test_writes_the_streets_as_geojson(fixture_extract: Path, tmp_path: Path) ->
         "id": 404,
         "name": "דיזנגוף",
         "name_en": "Dizengoff Street",
+        "neighborhoods": [],
     }
     assert dizengoff["geometry"] == {
         "type": "MultiLineString",
@@ -237,7 +245,9 @@ def test_street_shapes_only_read_the_street_index(fixture_extract: Path, tmp_pat
     write_rows(street_index, [])
 
     with pytest.raises(ValueError, match="build-street-index") as error:
-        build_streets(fixture_extract, street_index, tmp_path / "streets.geojson")
+        build_streets(
+            fixture_extract, street_index, no_neighborhoods(tmp_path), tmp_path / "streets.geojson"
+        )
 
     assert "ההשכלה" in str(error.value)
     assert read_rows(street_index) == []
@@ -251,7 +261,7 @@ def test_gives_each_place_with_the_same_name_its_own_row_in_order_of_id(tmp_path
     write_rows(street_index, [{**BILU_ROW, "id": 100200}, BILU_ROW])
     out = tmp_path / "streets.geojson"
 
-    build_streets(extract, street_index, out)
+    build_streets(extract, street_index, no_neighborhoods(tmp_path), out)
 
     features = json.loads(out.read_text())["features"]
     assert [f["properties"]["id"] for f in features] == [754, 100200]

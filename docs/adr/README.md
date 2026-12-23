@@ -52,3 +52,4 @@ One file per decision, numbered in sequence. See [0001](0001-record-architecture
 | [0046](0046-load-story-pictures-with-coil.md) | Load story pictures with Coil |
 | [0047](0047-keep-the-finished-pictures-in-the-repo.md) | Keep the finished pictures in the repo |
 | [0048](0048-make-portraits-with-gemini-where-there-is-no-picture.md) | Make portraits with Gemini where there's no good picture |
+| [0049](0049-take-neighborhoods-from-openstreetmap.md) | Take neighborhoods from OpenStreetMap, chosen and named by hand |

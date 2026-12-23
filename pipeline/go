@@ -28,8 +28,9 @@ usage() {
     echo "                       from the street register and the street guide, to check by hand; with --previous,"
     echo "                       also list the streets in those street shapes no longer in the extract; with"
     echo "                       --report, write what to check to FILE"
-    echo "  build-street-shapes  Build the street shapes, out/streets.geojson, from that extract and the"
-    echo "                       street index, and check them"
+    echo "  build-street-shapes  Build the street shapes, out/streets.geojson, from that extract, the"
+    echo "                       street index and the neighborhoods, check them, and list how many streets"
+    echo "                       with a story are in each neighborhood"
     echo "  validate-style       Check the map style against the MapLibre style spec (needs Node)"
     echo
     echo "Street register, from data.gov.il, in Docker:"
@@ -172,7 +173,8 @@ case "$command" in
         ;;
     build-street-shapes)
         need_osm
-        pipeline uv run --locked build-street-shapes israel.osm.pbf data/lookup/street-index.json out/streets.geojson
+        pipeline uv run --locked build-street-shapes israel.osm.pbf data/lookup/street-index.json \
+            data/lookup/neighborhoods.json out/streets.geojson
         pipeline uv run --locked pytest checks/street_shapes
         ;;
     fetch-street-register)

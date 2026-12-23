@@ -71,7 +71,7 @@ jobs:
               pipeline/src/derech_agav_pipeline/map pipeline/checks/map \
               pipeline/src/derech_agav_pipeline/street_shapes pipeline/checks/street_shapes \
               pipeline/src/derech_agav_pipeline/street_index pipeline/data/lookup/street-index.json \
-              pipeline/data/raw/osm.properties \
+              pipeline/data/lookup/neighborhoods.json pipeline/data/raw/osm.properties \
               pipeline/Dockerfile pipeline/uv.lock pipeline/docker-compose.yml; then
             echo "map=true" >> "$GITHUB_OUTPUT"
           else

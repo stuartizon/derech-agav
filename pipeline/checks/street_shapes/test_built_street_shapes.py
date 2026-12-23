@@ -10,6 +10,9 @@ from derech_agav_pipeline.street_index.rows import read_rows
 # The street index, which building the street shapes adds rows to for new streets.
 STREET_INDEX = Path(__file__).parents[2] / "data/lookup/street-index.json"
 
+# The neighborhoods, chosen and named by hand.
+NEIGHBORHOODS = Path(__file__).parents[2] / "data/lookup/neighborhoods.json"
+
 # The street shapes are loaded into memory on the phone, so they should stay small.
 SIZE_BUDGET = 5_000_000
 
@@ -92,3 +95,28 @@ def test_no_street_has_a_draft_row(features: list[dict]) -> None:
         "Check these streets' draft rows in pipeline/data/lookup/street-index.json, fix the ID, "
         'the guide entry or the English name if they\'re wrong, and remove "draft"'
     )
+
+
+def test_well_known_streets_are_in_their_neighborhoods(features: list[dict]) -> None:
+    neighborhoods = {f["properties"]["name"]: f["properties"]["neighborhoods"] for f in features}
+
+    assert neighborhoods["דיזנגוף"] == ["Old North"]
+    assert neighborhoods["שדרות רוטשילד"] == ["Lev Tel Aviv"]
+    assert "Old Jaffa" in neighborhoods["יפת"]
+
+
+def test_nearly_every_street_with_a_story_is_in_a_neighborhood(features: list[dict]) -> None:
+    with_story = {row["id"] for row in read_rows(STREET_INDEX) if row["story"] is not None}
+    streets = [f["properties"] for f in features if f["properties"]["id"] in with_story]
+    in_none = [street["name_en"] for street in streets if not street["neighborhoods"]]
+
+    # The few that aren't are in a park, an industrial zone or just over the city line.
+    assert len(in_none) < 20, f"In no neighborhood: {in_none}"
+
+
+def test_every_neighborhood_has_streets(features: list[dict]) -> None:
+    names = [neighborhood["name"] for neighborhood in json.loads(NEIGHBORHOODS.read_text())]
+    used = {name for f in features for name in f["properties"]["neighborhoods"]}
+
+    assert set(names) == used
+    assert len(names) == len(set(names))
