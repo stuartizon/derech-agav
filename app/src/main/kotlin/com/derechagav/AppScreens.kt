@@ -1,6 +1,7 @@
 package com.derechagav
 
 import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.EnterTransition
 import androidx.compose.animation.slideInHorizontally
 import androidx.compose.animation.slideOutHorizontally
 import androidx.compose.runtime.Composable
@@ -60,10 +61,11 @@ import kotlinx.coroutines.launch
  * app closes, unless progress is reset in About, which ends any walk first.
  *
  * My Tel Aviv, opened from the map, and About, opened from My Tel Aviv, each cover the screen
- * before it, and the back arrow or Android's Back uncovers it again. My Tel Aviv slides in from
- * the right edge as it opens and back out to the right as it closes. When asked to [openAbout],
- * such as from the notification while the stories update, About opens at once over both, without
- * onboarding, since the stories only update once they've downloaded, and [onAboutOpened] is told.
+ * before it, and the back arrow or Android's Back uncovers it again. Each slides in from the
+ * right edge as it opens and back out to the right as it closes. When asked to [openAbout], such
+ * as from the notification while the stories update, About opens at once over both, without sliding
+ * in or onboarding, since the stories only update once they've downloaded, and [onAboutOpened] is
+ * told.
  *
  * Get started starts downloading the stories, and until they have all downloaded the map shows
  * how it's getting on where Start a walk will be, so walks start only once every story can play.
@@ -88,8 +90,12 @@ fun AppScreens(
     var showMap by rememberSaveable { mutableStateOf(false) }
     var showMyTelAviv by rememberSaveable { mutableStateOf(false) }
     var showAbout by rememberSaveable { mutableStateOf(false) }
+    // Only when it's opened from My Tel Aviv. Opened from outside the app, it's there at once,
+    // which also hides My Tel Aviv sliding in underneath.
+    var slideAboutIn by remember { mutableStateOf(true) }
     LaunchedEffect(openAbout) {
         if (openAbout) {
+            slideAboutIn = false
             showMap = true
             showMyTelAviv = true
             showAbout = true
@@ -183,11 +189,18 @@ fun AppScreens(
                         streets?.let { all -> stories?.let { Collected.of(visited, it, all) } }
                     },
                     onBack = { showMyTelAviv = false },
-                    onAbout = { showAbout = true },
+                    onAbout = {
+                        slideAboutIn = true
+                        showAbout = true
+                    },
                     modifier = if (showAbout) Modifier.clearAndSetSemantics {} else Modifier,
                 )
             }
-            if (showAbout) {
+            AnimatedVisibility(
+                visible = showAbout,
+                enter = if (slideAboutIn) slideInHorizontally { it } else EnterTransition.None,
+                exit = slideOutHorizontally { it },
+            ) {
                 val download by storyDownloads.status.collectAsState()
                 val update by storyDownloads.update.collectAsState()
                 // Counted each time About opens, and again whenever the stories change.
