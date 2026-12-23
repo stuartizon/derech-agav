@@ -39,6 +39,22 @@ class StreetShapesTest {
     }
 
     @Test
+    fun `reads the neighborhoods each street is in, or none from street shapes without them`() {
+        val streets = StreetShapes.fromGeoJson(
+            """
+            {"type":"FeatureCollection","features":[
+              {"type":"Feature","properties":{"id":404,"name":"דיזנגוף","name_en":"Dizengoff","neighborhoods":["Lev HaIr","Old North"]},
+               "geometry":{"type":"MultiLineString","coordinates":[[[34.77,32.08],[34.78,32.09]]]}},
+              {"type":"Feature","properties":{"id":538,"name":"לסל","name_en":"Lassalle"},
+               "geometry":{"type":"MultiLineString","coordinates":[[[34.77,32.08],[34.78,32.09]]]}}
+            ]}
+            """,
+        )
+
+        assertEquals(listOf(listOf("Lev HaIr", "Old North"), emptyList()), streets.map { it.neighborhoods })
+    }
+
+    @Test
     fun `reads the city limit from GeoJSON`() {
         val city = StreetShapes.cityLimitFromGeoJson(
             """

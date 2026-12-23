@@ -2,6 +2,7 @@ package com.derechagav.mytelaviv
 
 import com.derechagav.stories.Stories
 import com.derechagav.stories.recordedStory
+import com.derechagav.streets.Street
 import org.junit.Assert.assertEquals
 import org.junit.Test
 
@@ -51,5 +52,48 @@ class CollectedTest {
         assertEquals(4, collected.allStreets)
         assertEquals(emptyList<Any>(), collected.stories)
         assertEquals(0, collected.streets)
+    }
+
+    private fun street(id: Int, vararg neighborhoods: String) =
+        Street(name = "$id", nameEn = null, lines = emptyList(), id = id, neighborhoods = neighborhoods.toList())
+
+    @Test
+    fun `a street counts in every neighborhood it's in`() {
+        val streets = listOf(street(404, "Lev HaIr", "Old North"), street(538, "Old North"))
+
+        val collected = Collected.of(walked = listOf(404), stories = stories, streets = streets)
+
+        assertEquals(listOf(Neighborhood("Lev HaIr", 1, 1), Neighborhood("Old North", 1, 2)), collected.neighborhoods)
+    }
+
+    @Test
+    fun `neighborhoods count only the streets with a story`() {
+        val streets = listOf(street(404, "Old North"), street(999, "Old North"), street(998, "Expo"))
+
+        val collected = Collected.of(walked = listOf(404, 999), stories = stories, streets = streets)
+
+        assertEquals(listOf(Neighborhood("Old North", 1, 1)), collected.neighborhoods)
+    }
+
+    @Test
+    fun `neighborhoods come with the largest share colored in first, not the most streets`() {
+        val streets = listOf(street(404, "Big"), street(405, "Big"), street(538, "Big"), street(100, "Small"))
+
+        val collected = Collected.of(walked = listOf(404, 405, 100), stories = stories, streets = streets)
+
+        assertEquals(listOf(Neighborhood("Small", 1, 1), Neighborhood("Big", 2, 3)), collected.neighborhoods)
+    }
+
+    @Test
+    fun `neighborhoods with the same share colored in come in alphabetical order, those not started last`() {
+        val streets = listOf(
+            street(404, "Yad Eliyahu", "Florentin", "neve Tzedek"),
+            street(405, "Yad Eliyahu", "Florentin"),
+            street(538, "Old North", "neve Tzedek", "Bitzaron"),
+        )
+
+        val collected = Collected.of(walked = listOf(404), stories = stories, streets = streets)
+
+        assertEquals(listOf("Florentin", "neve Tzedek", "Yad Eliyahu", "Bitzaron", "Old North"), collected.neighborhoods.map { it.name })
     }
 }

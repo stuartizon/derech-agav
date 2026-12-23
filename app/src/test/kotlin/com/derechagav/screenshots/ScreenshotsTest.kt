@@ -23,6 +23,7 @@ import com.derechagav.about.AboutScreen
 import com.derechagav.about.LicensesScreen
 import com.derechagav.mytelaviv.Collected
 import com.derechagav.mytelaviv.MyTelAvivScreen
+import com.derechagav.mytelaviv.Neighborhood
 import com.derechagav.location.LocationPermission
 import com.derechagav.location.LocationSetting
 import com.derechagav.map.CentreOnMe
@@ -502,6 +503,27 @@ class ScreenshotsTest {
     fun `my tel aviv before the first walk`() {
         showMyTelAviv(Collected(stories = emptyList(), streets = 0, allStories = 1851, allStreets = 1930))
         capture("my-tel-aviv-before-the-first-walk")
+    }
+
+    @Test
+    fun `my tel aviv, places`() {
+        val neighborhoods = listOf(
+            Neighborhood("Kerem HaTeimanim", 9, 18), Neighborhood("Lev HaIr", 15, 48), Neighborhood("Neve Tzedek", 6, 22),
+            Neighborhood("Old North", 20, 197), Neighborhood("Florentin", 3, 30), Neighborhood("Ajami", 0, 41),
+            Neighborhood("Bavli", 0, 14), Neighborhood("Bitzaron", 0, 17),
+        )
+        showMyTelAviv(
+            Collected(stories = emptyList(), streets = 52, allStories = 1851, allStreets = 1930, neighborhoods = neighborhoods),
+        )
+        composeRule.onNodeWithText("Places").performClick()
+        capture("my-tel-aviv-places")
+    }
+
+    @Test
+    fun `my tel aviv, places before the first walk`() {
+        showMyTelAviv(Collected(stories = emptyList(), streets = 0, allStories = 1851, allStreets = 1930))
+        composeRule.onNodeWithText("Places").performClick()
+        capture("my-tel-aviv-places-before-the-first-walk")
     }
 
     private fun showMyTelAviv(collected: Collected) {
