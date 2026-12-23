@@ -1,7 +1,9 @@
 package com.derechagav.walk
 
 import android.annotation.SuppressLint
+import android.app.AlarmManager
 import android.app.NotificationManager
+import android.app.PendingIntent
 import android.app.Service
 import android.content.BroadcastReceiver
 import android.content.Context
@@ -39,6 +41,10 @@ import kotlinx.coroutines.launch
  * user started from the app as the app being in use. The location never leaves the phone. If
  * location is turned off during the walk, a notification of its own says so, until it's back on
  * or the walk ends, and so does another when you walk out of Tel Aviv, until you're back.
+ *
+ * An alarm checks whether you've stopped moving, as it goes off even while the phone sleeps, and
+ * with no GPS to say so. If you have, the walk ends by itself, and a notification says so if you'd
+ * heard a story.
  */
 class WalkService : Service(), LocationListener {
 
@@ -59,6 +65,7 @@ class WalkService : Service(), LocationListener {
             ACTION_START -> start()
             ACTION_END -> end()
             ACTION_PLAY_PAUSE -> walk.playback.playPause()
+            ACTION_END_IF_STILL -> endIfStill()
         }
         // If Android kills the service, don't restart it: a walk needs the user to start it.
         return START_NOT_STICKY
@@ -70,6 +77,7 @@ class WalkService : Service(), LocationListener {
             stopSelf()
             return
         }
+        cancelWalkEnded(this)
         val session = StorySession(this, walk.playback, onChange = ::updateNotification)
         this.session = session
         ContextCompat.registerReceiver(
@@ -86,6 +94,7 @@ class WalkService : Service(), LocationListener {
         )
         scope.launch {
             walk.start()
+            if (walk.inProgress) checkStillLater()
             if (walk.inProgress) {
                 lastFix()?.let(::onFix)
                 listen()
@@ -94,8 +103,38 @@ class WalkService : Service(), LocationListener {
     }
 
     private fun end() {
-        stopListening()
         walk.end()
+        finish()
+    }
+
+    /** Ends the walk if you've stopped moving, or checks again later if you haven't. */
+    private fun endIfStill() {
+        if (walk.endIfStill()) {
+            finish()
+            if (walk.summary != null) notifyWalkEnded(this)
+        } else if (walk.inProgress) {
+            checkStillLater()
+        } else {
+            stopSelf()
+        }
+    }
+
+    private fun checkStillLater() = alarms().setAndAllowWhileIdle(
+        AlarmManager.ELAPSED_REALTIME_WAKEUP,
+        SystemClock.elapsedRealtime() + walk.millisUntilStill(),
+        endIfStillIntent(),
+    )
+
+    private fun endIfStillIntent() = PendingIntent.getService(
+        this,
+        0,
+        Intent(this, WalkService::class.java).setAction(ACTION_END_IF_STILL),
+        PendingIntent.FLAG_IMMUTABLE,
+    )
+
+    /** Stops the service, once the walk has ended. */
+    private fun finish() {
+        stopListening()
         release()
         ServiceCompat.stopForeground(this, ServiceCompat.STOP_FOREGROUND_REMOVE)
         stopSelf()
@@ -112,6 +151,7 @@ class WalkService : Service(), LocationListener {
     private fun release() {
         val session = session ?: return
         this.session = null
+        alarms().cancel(endIfStillIntent())
         unregisterReceiver(unplugged)
         session.release()
     }
@@ -191,6 +231,8 @@ class WalkService : Service(), LocationListener {
 
     private fun notifications() = getSystemService(NotificationManager::class.java)
 
+    private fun alarms() = getSystemService(AlarmManager::class.java)
+
     private fun locationManager() = getSystemService(Context.LOCATION_SERVICE) as LocationManager
 
     /** This location as a fix for the street detector. */
@@ -206,6 +248,7 @@ class WalkService : Service(), LocationListener {
         const val ACTION_START = "com.derechagav.walk.START"
         const val ACTION_END = "com.derechagav.walk.END"
         const val ACTION_PLAY_PAUSE = "com.derechagav.walk.PLAY_PAUSE"
+        private const val ACTION_END_IF_STILL = "com.derechagav.walk.END_IF_STILL"
         private const val NOTIFICATION_ID = 2
         private const val LOCATION_OFF_NOTIFICATION_ID = 4
         private const val OUTSIDE_NOTIFICATION_ID = 5

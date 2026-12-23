@@ -46,6 +46,9 @@ import java.time.ZoneId
  * Each street whose story starts is saved in [walked], in [scope], so it stays colored in once
  * the app closes, unless you [resetProgress].
  *
+ * A walk ends by itself, when asked to [endIfStill], once you've stayed in one place for
+ * [Stillness.LIMIT_MILLIS], so one you've forgotten doesn't run the battery down.
+ *
  * Ending a walk after its first story sums it up in [summary], until it's dismissed or the next
  * walk starts. It's kept only while the app runs, so a summary never turns up later.
  */
@@ -78,7 +81,11 @@ class Walk(
      * How many whole minutes it's been since this walk's first story started, as the walk only
      * really begins then. None before it.
      */
-    fun minutes(): Int = firstStoryAt?.let { ((clock() - it) / 60_000L).toInt() } ?: 0
+    fun minutes(): Int = minutesAt(clock())
+
+    /** The same as [minutes], but at the [time]: none if that was before the first story. */
+    private fun minutesAt(time: Long): Int =
+        firstStoryAt?.let { ((time - it) / 60_000L).toInt().coerceAtLeast(0) } ?: 0
 
     private var firstStoryAt: Long? = null
 
@@ -137,6 +144,9 @@ class Walk(
 
     private var detector: StreetDetector? = null
     private var street: Street? = null
+
+    /** How long you've stayed in one place on this walk. */
+    private var stillness = Stillness(clock())
 
     /** The IDs of the streets walked before the app opened, once [loadWalked] has read them. */
     private var walkedBefore: Set<Int> by mutableStateOf(emptySet())
@@ -203,6 +213,7 @@ class Walk(
         walkedBeforeWalk = visitedStreets
         streetsOnWalk = emptySet()
         startedBefore = playback.started.size
+        stillness = Stillness(clock())
         inProgress = true
         finding = true
         val streets = streets()
@@ -213,6 +224,7 @@ class Walk(
 
     /** Takes the phone's next GPS fix, and plays the story of a street once you're on it. */
     fun onFix(fix: Fix) {
+        stillness.onFix(fix, clock())
         val detector = detector ?: return
         if (isOutside(fix)) {
             choices = emptyList()
@@ -273,8 +285,31 @@ class Walk(
      * Ends the walk, stopping the story and emptying the player, as the walk is over, and sums it
      * up if any story started on it.
      */
-    fun end() {
-        if (inProgress && storiesHeard > 0) summary = summarize()
+    fun end() = end(at = clock(), byItself = false)
+
+    /**
+     * Ends the walk if you've stayed in one place long enough, and says whether it did. A story
+     * that's playing gets to finish first. The walk is summed up as of when you stopped moving,
+     * so the time since doesn't count as walking.
+     */
+    fun endIfStill(): Boolean {
+        if (!inProgress || millisUntilStill() > 0) return false
+        end(at = stillness.since, byItself = true)
+        return true
+    }
+
+    /**
+     * How long, in milliseconds, until it's worth asking the walk to [endIfStill], if you don't
+     * move meanwhile. Once only a playing story keeps it going, that's a minute at a time.
+     */
+    fun millisUntilStill(): Long {
+        val left = stillness.since + Stillness.LIMIT_MILLIS - clock()
+        val playing = playback.nowPlaying?.playing == true
+        return left.coerceAtLeast(if (playing) PLAYING_RECHECK_MILLIS else 0)
+    }
+
+    private fun end(at: Long, byItself: Boolean) {
+        if (inProgress && storiesHeard > 0) summary = summarize(at, byItself)
         inProgress = false
         detector = null
         street = null
@@ -291,17 +326,22 @@ class Walk(
     }
 
     /**
-     * Sums up this walk: every street it found you on, even those whose stories it skipped, those
+     * Sums up this walk, which ended at the time [at], maybe [byItself]: every street it found you on, even those whose stories it skipped, those
      * colored in for the first time, and the stories met for the first time. A story is new only if none of its streets was walked before, so walking a
      * second street named after someone already met colors it in without meeting them again.
      */
-    private fun summarize(): WalkSummary {
+    private fun summarize(at: Long, byItself: Boolean): WalkSummary {
         val heard = playback.started.drop(startedBefore)
         val heardStreets = heard.mapNotNull { it.streetId }.toSet()
         val newStreets = heardStreets.filter { it !in walkedBeforeWalk }.toSet()
         val newStories = heard.filter { it.streetId in newStreets }.map { it.story }.distinctBy { it.id }
             .filter { story -> stories?.streetsOf(story).orEmpty().none { it in walkedBeforeWalk } }
-        return WalkSummary(minutes(), (streetsOnWalk + heardStreets).size, newStreets.size, newStories)
+        return WalkSummary(minutesAt(at), (streetsOnWalk + heardStreets).size, newStreets.size, newStories, byItself)
+    }
+
+    private companion object {
+        /** How often to see if a playing story has finished, once you've stopped moving. */
+        const val PLAYING_RECHECK_MILLIS = 60_000L
     }
 }
 

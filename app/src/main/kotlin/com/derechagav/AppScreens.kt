@@ -42,6 +42,7 @@ import com.derechagav.ui.theme.DerechAgavTheme
 import com.derechagav.walk.Walk
 import com.derechagav.walk.WalkService
 import com.derechagav.walk.WalkSummarySheet
+import com.derechagav.walk.cancelWalkEnded
 import com.derechagav.walk.rememberStartWalk
 import com.derechagav.walk.rememberWalkProgress
 import com.derechagav.walk.rememberWalk
@@ -168,6 +169,8 @@ fun AppScreens(
                 notifications = notifications,
             )
             theWalk.summary?.let { summary ->
+                // Seeing the summary says all the notification does, if the walk ended by itself.
+                LaunchedEffect(summary) { cancelWalkEnded(context) }
                 WalkSummarySheet(
                     summary,
                     onMyTelAviv = {
