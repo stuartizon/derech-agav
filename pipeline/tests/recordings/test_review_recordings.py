@@ -91,7 +91,7 @@ def test_lists_every_recorded_story_with_its_audio_and_both_texts() -> None:
     [rachel] = page.stories
     assert rachel["name"] == "Rachel"
     # The page is on R2 too, in review/, beside app/.
-    assert rachel["audio"] == "../app/audio/aaa.mp3"
+    assert rachel["audio"] == "/app/audio/aaa.mp3"
     assert (
         rachel["text"]
         == "Rachel Street is named for a poet. Rachel settled in Rehovot & wrote <poems>."
