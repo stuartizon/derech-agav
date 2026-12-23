@@ -101,7 +101,7 @@ def test_well_known_streets_are_in_their_neighborhoods(features: list[dict]) -> 
     neighborhoods = {f["properties"]["name"]: f["properties"]["neighborhoods"] for f in features}
 
     assert neighborhoods["דיזנגוף"] == ["Old North"]
-    assert neighborhoods["שדרות רוטשילד"] == ["Lev Tel Aviv"]
+    assert neighborhoods["שדרות רוטשילד"] == ["Lev HaIr"]
     assert "Old Jaffa" in neighborhoods["יפת"]
 
 
