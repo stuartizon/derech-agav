@@ -229,7 +229,7 @@ The file isn't committed. The **publish-map** job builds and checks it too, and 
 
 ### Neighborhoods
 
-`data/lookup/neighborhoods.json` lists the neighborhoods the app counts your streets in. Each has our English `name` and, in `osm`, the OpenStreetMap areas that make it up, such as `way/803468682`. We choose and name them by hand, because OpenStreetMap splits some neighborhoods into parts nobody has a name for, such as the Old North, draws some areas on top of others, and includes a few parks and industrial zones ([ADR 0049](../docs/adr/0049-take-neighborhoods-from-openstreetmap.md)). To rename, merge or split one, edit the file.
+`data/lookup/neighborhoods.json` lists the neighborhoods the app counts your streets in. Each has our English `name` and, in `osm`, the OpenStreetMap areas that make it up, such as `way/803468682`. We choose and name them by hand, because OpenStreetMap splits some neighborhoods into parts nobody has a name for, such as the Old North, draws some areas on top of others, and includes a few parks and industrial zones. To rename, merge or split one, edit the file.
 
 A street is in every neighborhood with at least 150 m of it, or a quarter of it, so a long street counts in each one it runs through. A street along the line between two is in both. `./go build-street-shapes` prints how many streets with a story are in each neighborhood, and which are in none. It fails if an area has gone from OpenStreetMap: find what replaced it on [openstreetmap.org](https://www.openstreetmap.org) and change its ID in the file.
 
