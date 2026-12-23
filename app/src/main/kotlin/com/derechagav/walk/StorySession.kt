@@ -24,12 +24,14 @@ import kotlin.math.abs
  * media controls, and takes their buttons and earbud and headphone buttons. It shows what's in
  * [playback], and calls [onChange] when the story, or whether it's playing, changes. It has
  * play, pause, Previous and Next, which work as in the full player, and a progress bar to drag.
- * Ending a walk asks first, in the app, so it isn't here.
+ * Ending a walk asks first, in the app, so it isn't here. It calls [onUsed] when you press any
+ * of them.
  */
 class StorySession(
     private val context: Context,
     private val playback: Playback,
     private val onChange: () -> Unit = {},
+    private val onUsed: () -> Unit = {},
 ) {
     private val session = MediaSession(context, "walk")
     private val scope = MainScope()
@@ -55,20 +57,27 @@ class StorySession(
 
     internal val callback = object : MediaSession.Callback() {
         override fun onPlay() {
+            onUsed()
             if (playback.nowPlaying?.playing == false) playback.playPause()
         }
 
-        override fun onPause() = playback.pause()
+        override fun onPause() {
+            onUsed()
+            playback.pause()
+        }
 
         override fun onSkipToNext() {
+            onUsed()
             controls.pressNext(playback.nowPlaying ?: return)
         }
 
         override fun onSkipToPrevious() {
+            onUsed()
             controls.pressPrevious(playback.nowPlaying ?: return)
         }
 
         override fun onSeekTo(millis: Long) {
+            onUsed()
             val length = playback.nowPlaying?.story?.recording?.millis ?: return
             playback.seekTo(millis.toFloat() / length)
         }
@@ -80,7 +89,10 @@ class StorySession(
                 ?: return false
             val press = event.action == KeyEvent.ACTION_DOWN && event.repeatCount == 0
             when (event.keyCode) {
-                KeyEvent.KEYCODE_MEDIA_PLAY_PAUSE, KeyEvent.KEYCODE_HEADSETHOOK -> if (press) playback.playPause()
+                KeyEvent.KEYCODE_MEDIA_PLAY_PAUSE, KeyEvent.KEYCODE_HEADSETHOOK -> if (press) {
+                    onUsed()
+                    playback.playPause()
+                }
                 KeyEvent.KEYCODE_MEDIA_PLAY -> if (press) onPlay()
                 KeyEvent.KEYCODE_MEDIA_PAUSE -> if (press) onPause()
                 KeyEvent.KEYCODE_MEDIA_NEXT -> if (press) onSkipToNext()
