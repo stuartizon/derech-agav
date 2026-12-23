@@ -15,7 +15,6 @@ import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.graphics.PathEffect
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.res.painterResource
-import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
@@ -30,11 +29,11 @@ import com.derechagav.ui.theme.InkMuted
 import com.derechagav.ui.theme.SandEdge
 
 /**
- * My Tel Aviv before you've heard any stories: an empty dashed circle, waiting for its first
- * face, and how stories get here.
+ * One of My Tel Aviv's tabs before the first walk: an empty dashed circle, waiting to be filled,
+ * over a [title] and how walking fills it, [body].
  */
 @Composable
-fun NoStoriesYet(modifier: Modifier = Modifier) {
+fun NothingYet(title: String, body: String, modifier: Modifier = Modifier) {
     Column(
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(12.dp),
@@ -54,7 +53,7 @@ fun NoStoriesYet(modifier: Modifier = Modifier) {
             Icon(painterResource(R.drawable.ic_walk), contentDescription = null, tint = BougainvilleaDark, modifier = Modifier.size(36.dp))
         }
         Text(
-            text = stringResource(R.string.my_tel_aviv_no_stories_title),
+            text = title,
             fontFamily = BrandFontFamily,
             fontWeight = FontWeight.Bold,
             fontSize = 18.sp,
@@ -62,7 +61,7 @@ fun NoStoriesYet(modifier: Modifier = Modifier) {
             modifier = Modifier.semantics { heading() },
         )
         Text(
-            text = stringResource(R.string.my_tel_aviv_no_stories_body),
+            text = body,
             fontFamily = BrandFontFamily,
             fontSize = 14.sp,
             lineHeight = 21.sp,

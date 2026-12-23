@@ -36,6 +36,7 @@ import com.derechagav.stories.StoryDownloadStatus
 import com.derechagav.stories.StoryDownloads
 import com.derechagav.stories.rememberStoryDownloads
 import com.derechagav.streets.CityLimit
+import com.derechagav.streets.Street
 import com.derechagav.ui.theme.DerechAgavTheme
 import com.derechagav.walk.Walk
 import com.derechagav.walk.WalkService
@@ -130,6 +131,7 @@ fun AppScreens(
                 }
             }
             val city by produceState<CityLimit?>(null, theWalk) { value = theWalk.cityLimit() }
+            val streets by produceState<List<Street>?>(null, theWalk) { value = theWalk.streets() }
             MapScreen(
                 // Out of reach while a screen covers it, for TalkBack too, but still there, so
                 // the map keeps its place and a walk carries on.
@@ -174,8 +176,12 @@ fun AppScreens(
                 enter = slideInHorizontally { it },
                 exit = slideOutHorizontally { it },
             ) {
+                val visited = theWalk.visitedStreets
+                val stories = theWalk.stories
                 MyTelAvivScreen(
-                    collected = theWalk.stories?.let { Collected.of(theWalk.visitedStreets, it) },
+                    collected = remember(visited, stories, streets) {
+                        streets?.let { all -> stories?.let { Collected.of(visited, it, all) } }
+                    },
                     onBack = { showMyTelAviv = false },
                     onAbout = { showAbout = true },
                     modifier = if (showAbout) Modifier.clearAndSetSemantics {} else Modifier,

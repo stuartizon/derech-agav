@@ -7,7 +7,8 @@ import org.json.JSONObject
 object StreetShapes {
 
     /**
-     * Each feature is one street, with an `id`, `name`, an optional `name_en` and a
+     * Each feature is one street, with an `id`, `name`, an optional `name_en`, the names of
+     * its `neighborhoods`, missing from street shapes from before they were added, and a
      * MultiLineString.
      */
     fun fromGeoJson(json: String): List<Street> {
@@ -21,6 +22,7 @@ object StreetShapes {
                 nameEn = properties.stringOrNull("name_en"),
                 lines = (0 until lines.length()).map { lines.getJSONArray(it).toLatLons() },
                 id = if (properties.isNull("id")) null else properties.getInt("id"),
+                neighborhoods = properties.optJSONArray("neighborhoods")?.toStrings().orEmpty(),
             )
         }
     }
@@ -40,6 +42,8 @@ object StreetShapes {
     }
 
     private fun JSONObject.stringOrNull(key: String) = if (isNull(key)) null else getString(key)
+
+    private fun JSONArray.toStrings() = (0 until length()).map(::getString)
 
     // GeoJSON positions are [longitude, latitude].
     private fun JSONArray.toLatLons() = (0 until length()).map { i ->
