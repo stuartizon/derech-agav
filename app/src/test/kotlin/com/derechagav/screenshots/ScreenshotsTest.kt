@@ -506,7 +506,7 @@ class ScreenshotsTest {
     }
 
     @Test
-    fun `my tel aviv, places`() {
+    fun `my tel aviv, neighborhoods`() {
         val stories = List(48) { recordedStory(id = it, name = "A story", text = "A story.") }
         val neighborhoods = listOf(
             Neighborhood("Kerem HaTeimanim", 9, 18), Neighborhood("Lev HaIr", 15, 48), Neighborhood("Neve Tzedek", 6, 22),
@@ -516,8 +516,8 @@ class ScreenshotsTest {
         showMyTelAviv(
             Collected(stories = stories, streets = 52, allStories = 1851, allStreets = 1930, neighborhoods = neighborhoods),
         )
-        composeRule.onNodeWithText("Places").performClick()
-        capture("my-tel-aviv-places")
+        composeRule.onNodeWithText("Neighborhoods").performClick()
+        capture("my-tel-aviv-neighborhoods")
     }
 
     private fun showMyTelAviv(collected: Collected) {

@@ -1074,10 +1074,10 @@ class AppScreensTest {
     }
 
     @Test
-    fun `Places in My Tel Aviv shows the neighborhood of a street walked`() {
+    fun `Neighborhoods in My Tel Aviv shows the neighborhood of a street walked`() {
         openMyTelAvivWithDizengoff()
 
-        composeRule.onNodeWithText("Places").performClick()
+        composeRule.onNodeWithText("Neighborhoods").performClick()
 
         composeRule.onNodeWithText("Lev HaIr").assertIsDisplayed()
         composeRule.onNodeWithText("1 of 1 streets").assertIsDisplayed()

@@ -54,7 +54,7 @@ class MyTelAvivScreenTest {
 
         composeRule.onNodeWithText("Your stories collect here").assertIsDisplayed()
         composeRule.onAllNodesWithText("Stories").assertCountEquals(0)
-        composeRule.onAllNodesWithText("Places").assertCountEquals(0)
+        composeRule.onAllNodesWithText("Neighborhoods").assertCountEquals(0)
     }
 
     @Test
@@ -127,7 +127,7 @@ class MyTelAvivScreenTest {
     private val someStories = listOf(recordedStory(id = 456, name = "Meir Dizengoff", text = "The first mayor of Tel Aviv."))
 
     @Test
-    fun `Places shows how much of each neighborhood is colored in, in place of the stories`() {
+    fun `Neighborhoods shows how much of each is colored in, in place of the stories`() {
         show(
             Collected(
                 stories = someStories, streets = 15, allStories = 1851, allStreets = 1930,
@@ -136,7 +136,7 @@ class MyTelAvivScreenTest {
         )
         composeRule.onAllNodesWithText("Lev HaIr").assertCountEquals(0)
 
-        composeRule.onNodeWithText("Places").performClick()
+        composeRule.onNodeWithText("Neighborhoods").performClick()
 
         composeRule.onNodeWithText("Lev HaIr").assertIsDisplayed()
         composeRule.onNodeWithText("15 of 48 streets").assertIsDisplayed()
