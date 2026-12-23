@@ -671,6 +671,17 @@ class ScreenshotsTest {
         captureScreen("walk-summary-nothing-new")
     }
 
+    @Test
+    fun `summing up a walk that ended by itself`() {
+        val stories = listOf(
+            recordedStory(id = 1, name = "Meir Dizengoff", text = "A story.").copy(picture = dizengoffPicture()),
+            recordedStory(id = 2, name = "Moses ibn Ezra", text = "A story."),
+            recordedStory(id = 3, name = "Ahad Ha'am", text = "A story.").copy(picture = testPicture("ahad-haam")),
+        )
+        showWalkSummary(WalkSummary(minutes = 18, streets = 5, newStreets = 3, newStories = stories, endedByItself = true))
+        captureScreen("walk-summary-ended-by-itself")
+    }
+
     /** The map, with the [summary] of the walk just ended over it. */
     private fun showWalkSummary(summary: WalkSummary) {
         composeRule.setContent {

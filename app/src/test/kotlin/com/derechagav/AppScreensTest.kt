@@ -3,6 +3,7 @@ package com.derechagav
 import android.Manifest.permission.ACCESS_BACKGROUND_LOCATION
 import android.Manifest.permission.ACCESS_COARSE_LOCATION
 import android.Manifest.permission.ACCESS_FINE_LOCATION
+import android.app.NotificationManager
 import android.content.pm.PackageManager
 import android.location.Location
 import android.location.LocationManager
@@ -63,6 +64,7 @@ import com.derechagav.streets.CityLimit
 import com.derechagav.streets.Fix
 import com.derechagav.streets.LatLon
 import com.derechagav.streets.Street
+import com.derechagav.walk.notifyWalkEnded
 import com.derechagav.walk.Walk
 import com.derechagav.walk.WalkService
 import com.derechagav.walk.WalkedStreets
@@ -1689,6 +1691,21 @@ class AppScreensTest {
         composeRule.waitForIdle()
 
         composeRule.onAllNodesWithText("Walk finished").assertCountEquals(0)
+    }
+
+    @Test
+    fun `seeing the summary of a walk that ended by itself takes its notification away`() {
+        val notifications = composeRule.activity.getSystemService(NotificationManager::class.java)
+        startWalk()
+        hearDizengoff()
+        notifyWalkEnded(composeRule.activity)
+        composeRule.waitForIdle()
+        assertEquals(1, shadowOf(notifications).size())
+
+        walk.end()
+        composeRule.waitForIdle()
+
+        assertEquals(0, shadowOf(notifications).size())
     }
 
     @Test
