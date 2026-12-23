@@ -23,19 +23,24 @@ import androidx.compose.ui.unit.sp
 import com.derechagav.R
 import com.derechagav.ui.theme.BrandFontFamily
 import com.derechagav.ui.theme.Ink
+import com.derechagav.ui.theme.InkFaint
 import com.derechagav.ui.theme.InkMuted
 import com.derechagav.ui.theme.SandDeep
 import com.derechagav.ui.theme.WalkedBar
 
-/** A [neighborhood] in My Tel Aviv: how many of its streets you've colored in, and a bar that fills up as you do. */
+/**
+ * A [neighborhood] in My Tel Aviv: how many of its streets you've colored in, and a bar that
+ * fills up as you do. One you haven't started is faded, though its words are still dark enough to read.
+ */
 @Composable
 fun NeighborhoodCard(neighborhood: Neighborhood, modifier: Modifier = Modifier) {
+    val started = neighborhood.walked > 0
     Column(
         verticalArrangement = Arrangement.spacedBy(8.dp),
         modifier = modifier
             .semantics(mergeDescendants = true) {}
             .fillMaxWidth()
-            .background(Color.White, RoundedCornerShape(14.dp))
+            .background(if (started) Color.White else Color.White.copy(alpha = 0.4f), RoundedCornerShape(14.dp))
             .padding(horizontal = 14.dp, vertical = 12.dp),
     ) {
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -44,14 +49,14 @@ fun NeighborhoodCard(neighborhood: Neighborhood, modifier: Modifier = Modifier) 
                 fontFamily = BrandFontFamily,
                 fontWeight = FontWeight.Bold,
                 fontSize = 15.sp,
-                color = Ink,
+                color = if (started) Ink else InkFaint,
                 modifier = Modifier.weight(1f).alignByBaseline(),
             )
             Text(
                 text = stringResource(R.string.my_tel_aviv_streets_of, neighborhood.walked, neighborhood.all),
                 fontFamily = BrandFontFamily,
                 fontSize = 13.sp,
-                color = InkMuted,
+                color = if (started) InkMuted else InkFaint,
                 modifier = Modifier.alignByBaseline(),
             )
         }
