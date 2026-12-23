@@ -12,6 +12,9 @@ import androidx.activity.ComponentActivity
 import androidx.compose.foundation.layout.Box
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshots.Snapshot
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
@@ -36,6 +39,7 @@ import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.test.getBoundsInRoot
+import androidx.compose.ui.test.getUnclippedBoundsInRoot
 import androidx.compose.ui.test.hasAnyAncestor
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.isDialog
@@ -1177,6 +1181,66 @@ class AppScreensTest {
 
         composeRule.onAllNodesWithText("Made by Stuart").assertCountEquals(0)
         composeRule.onNodeWithText("My Tel Aviv").assertIsDisplayed()
+    }
+
+    /** How far from the left About is, on its way in or out, even where it's off the screen. */
+    private fun aboutLeft() = composeRule.onNodeWithText("Made by Stuart").getUnclippedBoundsInRoot().left
+
+    @Test
+    fun `About slides in from the right over My Tel Aviv as it opens`() {
+        openMap()
+        composeRule.onNodeWithContentDescription("My Tel Aviv").performClick()
+        composeRule.waitForIdle()
+        val width = composeRule.onRoot().getBoundsInRoot().right
+        composeRule.mainClock.autoAdvance = false
+
+        composeRule.onNodeWithContentDescription("Settings and about").performClick()
+        composeRule.mainClock.advanceTimeBy(100)
+
+        val sliding = aboutLeft()
+        composeRule.mainClock.advanceTimeBy(1_000)
+        assertTrue(sliding > aboutLeft() && sliding < width)
+    }
+
+    @Test
+    fun `About slides back out to the right as it closes, uncovering My Tel Aviv`() {
+        openAbout()
+        composeRule.waitForIdle()
+        val open = aboutLeft()
+        composeRule.mainClock.autoAdvance = false
+
+        composeRule.onNodeWithContentDescription("Back").performClick()
+        composeRule.mainClock.advanceTimeBy(100)
+
+        assertTrue(aboutLeft() > open)
+        composeRule.onNodeWithText("My Tel Aviv").assertIsDisplayed()
+        composeRule.mainClock.advanceTimeBy(1_000)
+        composeRule.onAllNodesWithText("Made by Stuart").assertCountEquals(0)
+    }
+
+    @Test
+    fun `asked to open About while on the map, it shows at once without sliding`() {
+        var askedToOpenAbout by mutableStateOf(false)
+        composeRule.setContent {
+            AppScreens(
+                map = standInMap,
+                walk = { walk },
+                downloads = { downloads },
+                openAbout = askedToOpenAbout,
+                onAboutOpened = { askedToOpenAbout = false },
+            )
+        }
+        composeRule.onNodeWithText("Get started").performClick()
+        composeRule.waitForIdle()
+        composeRule.mainClock.autoAdvance = false
+
+        askedToOpenAbout = true
+        Snapshot.sendApplyNotifications()
+        composeRule.mainClock.advanceTimeBy(100)
+
+        val shown = aboutLeft()
+        composeRule.mainClock.advanceTimeBy(1_000)
+        assertEquals(aboutLeft(), shown)
     }
 
     @Test
