@@ -2,14 +2,25 @@ package com.derechagav.mytelaviv
 
 import androidx.activity.OnBackPressedDispatcher
 import androidx.activity.compose.LocalOnBackPressedDispatcherOwner
+import androidx.compose.ui.test.DeviceConfigurationOverride
+import androidx.compose.ui.test.WindowInsets
 import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.assertIsNotFocused
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.getUnclippedBoundsInRoot
+import androidx.compose.ui.test.hasScrollToIndexAction
+import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollToNode
 import androidx.compose.ui.test.performTextInput
+import androidx.compose.ui.test.performTouchInput
+import androidx.compose.ui.test.swipeUp
+import androidx.compose.ui.unit.dp
+import androidx.core.graphics.Insets
+import androidx.core.view.WindowInsetsCompat
 import com.derechagav.stories.recordedStory
 import com.derechagav.ui.theme.DerechAgavTheme
 import org.junit.Assert.assertEquals
@@ -148,5 +159,37 @@ class MyTelAvivScreenTest {
 
         composeRule.onNodeWithText("Meir Dizengoff").assertIsDisplayed()
         composeRule.onAllNodesWithText("Lev HaIr").assertCountEquals(0)
+    }
+
+    @Test
+    fun `the last stories scroll clear of the phone's buttons`() {
+        val stories = (1..30).map { recordedStory(id = it, name = "Story $it", text = "A story.") }
+        val buttons = 48.dp
+        val insets = WindowInsetsCompat.Builder()
+            .setInsets(
+                WindowInsetsCompat.Type.navigationBars(),
+                Insets.of(0, 0, 0, with(composeRule.density) { buttons.roundToPx() }),
+            )
+            .build()
+        composeRule.setContent {
+            DeviceConfigurationOverride(DeviceConfigurationOverride.WindowInsets(insets)) {
+                DerechAgavTheme {
+                    MyTelAvivScreen(
+                        Collected(stories = stories, streets = 30, allStories = 1851, allStreets = 1930),
+                        onBack = {},
+                        onAbout = {},
+                    )
+                }
+            }
+        }
+
+        val list = composeRule.onNode(hasScrollToIndexAction())
+        list.performScrollToNode(hasText("Story 30"))
+        list.performTouchInput { swipeUp() }
+
+        val listBottom = list.getUnclippedBoundsInRoot().bottom
+        val nameBottom = composeRule.onNodeWithText("Story 30").getUnclippedBoundsInRoot().bottom
+        // The list's own space at the end stays, above the buttons.
+        assertEquals((buttons + 32.dp).value, (listBottom - nameBottom).value, 1f)
     }
 }
