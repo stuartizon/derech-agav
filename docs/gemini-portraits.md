@@ -1,52 +1,73 @@
-# Gemini portraits
+# Gemini pictures
 
-Some people from before photography have no picture we can use, or only a poor one, such as a coin or a rough woodcut. For them we make a portrait in Google Gemini, in one painted style, and the app says under it "Artist's impression, made with Gemini". [ADR 0048](adr/0048-make-portraits-with-gemini-where-there-is-no-picture.md) says why. A good real picture always comes first.
+We paint the stories' pictures with Google Gemini, in one style, and the app says under each "Artist's impression, made with Gemini". They began as portraits of people from before photography, and now cover everything a story can be about: people, places, things, events and words. Stories with no picture come first. The others keep their real picture until a painted one replaces it. [ADR 0050](adr/0050-paint-every-storys-picture-with-gemini.md) says why.
 
-The style is a 1930s gouache illustration in muted colors: clearly a painting, not a photo, so nobody takes it for a real likeness, and quiet enough to sit beside the old photos and paintings of the other stories. It doesn't use the app's own colors, which would blend into the screens around it.
+The style is a 1930s gouache illustration in muted colors: clearly a painting, not a photo, so nobody takes it for a real likeness. It doesn't use the app's own colors, which would blend into the screens around it.
 
-## Making one
+## Choosing the scene
 
-1. In Gemini, start a new chat and send the prompt below, with no other portrait attached. The words alone set the style, so keep the first paragraph and the framing, color and last paragraphs as they are.
-2. Change only the subject, which way they're turned and the background line. Give their time and place, age, expression, clothes, and one object that fits their story, "held in the hand or resting naturally, not floating".
-3. Check the result: nothing from the wrong century, no writing, and a face unlike the others.
-4. Save it into `pipeline/out/` and add it, from `pipeline/`:
+A generic prompt gives a generic picture, so choose the scene before writing the prompt.
 
-   ```sh
-   ./go add-image 314 out/bruriya.png --author "Artist's impression" --licence "made with Gemini" \
-       --part 0.045 0.045 0.91 0.91
-   ```
-
-   Gemini tends to paint a pale, ragged border, even when told not to. That `--part` cuts it off. Look at the edges, and cut more if some is left. If a hat nearly touches the top, take less off the top, so the whole hat stays in the picture.
+- Show one concrete moment, from the story if it has one, or else from the Bible, a legend or everyday life of the time. A joke is welcome, if it's plain to see.
+- One large subject, close to the viewer. The picture is also shown as a small circle, and far-away figures can't be read.
+- Compare it with the pictures already made, so no two look alike.
+- Give the year, the place, and each person's age, face, hair and clothes. Without them Gemini falls back on modern clothes and American scenery.
+- Someone in living memory gets a true, dignified scene. If nobody knows their face, show them from behind at their work, or show something else from the story, rather than invent one.
+- No coins or purses with Jewish people, unless the story is about them.
 
 ## The prompt
 
-With Aaron Ben Asher as the example:
+This is the prompt for Samson, for the Judges. Change only the subject and the first sentence of the background:
 
 ```
-Create a square 1:1 painted portrait in the style of a 1930s gouache illustration: visible flat brush strokes, soft two-tone shadows, no dark outlines, light paper texture. Clearly painted, not a photo and not a cartoon.
+Create a square 1:1 painted portrait in the style of a 1930s gouache illustration: opaque paint, visible flat brush strokes, soft two-tone shadows, light paper texture. Realistically drawn faces, hands and animals. Clearly painted, not a photo and not a cartoon. Every part of the picture has solid color, with no pale, faded or unfinished areas.
 
-Subject: Aaron Ben Asher, a Jewish scribe and Hebrew grammarian in 10th-century Tiberias. A man of about 55 with a full greying beard and a calm, thoughtful expression. He wears a simple wrapped off-white cloth turban and a plain deep olive robe. He holds a plain cut reed pen with no metal nib. Only the top edge of an old parchment book with worn, uneven pages shows at the bottom of the picture.
+The attached picture is only a style guide from the same series. Match its paint, brush strokes, depth of color and realistic drawing. Do not copy anything it shows: not its people, faces, clothes, objects, scene or colors of single things.
 
-Framing: head and shoulders only, turned slightly to the left, face in the center. The head, including any hat, turban or other head covering, fills no more than two thirds of the height, with clear empty background above the top of it. Nothing important in the corners, because the picture is also shown as a circle.
+Subject: Samson, the strongest of the judges, in about 1100 BCE. An enormous young man of about 25 with a friendly, broad face, a thin beard and very long black hair in seven thick braids. He wears a plain ochre tunic. He carries a huge wooden city gate on his shoulders as if it weighed nothing, one hand clearly painted on its edge.
 
-Background: muted grey-green, with faint hills and water, darker than the subject and only hinted at. The painting fills the whole square to the edges, with no ragged or pale border.
+Framing: close to the viewer and large, seen from the chest up, with the face near the center and some background above the head, so that nothing on the head is cut off. Nothing important in the corners. The picture must still be clear when it is as small as a coin.
 
-Colors: muted and natural, like an old painted print: olive green, umber brown, brick red, dusty grey-blue and off-white, with natural skin tones.
+Background: A tiny, furious gatekeeper who still hangs on to the gate and kicks his legs. A hill at dawn. It is painted a little more softly than the main subject. The paint covers the whole square right to all four edges, with no border, frame, margin or ragged edge.
 
-No readable writing, text, signature, border, halo, Star of David or modern objects.
+Colors: muted and natural, like an old painted print, with natural skin tones. Smiles show hardly any teeth.
+
+No readable writing, letters, numbers, signature, halo or Star of David. Nothing from a later time than the scene.
 ```
+
+For a place, a thing or a wider scene, write "painted picture" in place of "painted portrait", and use this framing:
+
+```
+Framing: one large, simple main subject in the center, filling about two thirds of the picture, with a strong, clear shape, seen from close by. Nothing important in the corners. The picture must still be clear when it is as small as a coin.
+```
+
+The attached picture is the portrait of Agripas, `pipeline/data/images/31.webp`. Use the same one each time, so the style holds.
+
+## Painting them
+
+Use the model `gemini-nano-banana-3`, with a 1:1 picture at 1K and `thinkingLevel` set to `minimal`. One by one, a picture costs about 4 cents. Through the Batch API it's half that. Estimate the cost before a run, and paint a few first to check the style.
+
+A single picture can also be made by hand: paste the prompt into a new chat in the Gemini app, with the same portrait attached.
+
+Look at every picture, at full size and as a small circle, beside the finished ones. Do it again if there's something from the wrong century or country, writing, a hand or tool that makes no sense, a face like another's, or a style that drifts toward watercolor or a cartoon.
+
+## Adding one
+
+Save it into `pipeline/out/` and add it, from `pipeline/`:
+
+```sh
+./go add-image 749 out/samson.png --author "Artist's impression" --licence "made with Gemini" \
+    --part 0.03 0.03 0.94 0.94
+```
+
+Gemini tends to paint a pale, ragged border, even when told not to. That `--part` cuts it off. Look at the edges, and cut more if some is left. If a hat nearly touches the top, take less off the top, so the whole hat stays in the picture.
 
 ## Keeping a likeness
 
-When the person has a poor picture that shows their face, attach it, and add this after the first paragraph:
+When a picture shows the person's face, attach it as well, and add this after the second paragraph:
 
 ```
-The attached picture is an old picture of this person. Use it only for the likeness: keep the face shape, hair, any beard, headwear and clothing. Do not copy its medium, colors, lines, frame, lettering or damage. If it shows a side view, turn the face to a three-quarter view.
+The other attached picture is an old picture of this person. Use it only for the likeness: keep the face shape, hair, any beard, headwear and clothing. Do not copy its medium, colors, lines, frame, lettering or damage. If it shows a side view, turn the face to a three-quarter view.
 ```
 
 Attach only pictures in the public domain. A CC BY-SA picture asks for a new version of it to carry the same credit and licence.
-
-## The first two
-
-
-Aaron Ben Asher was made with an earlier wording of this prompt, and Bruriya with his picture attached as a style reference, which we've stopped doing.

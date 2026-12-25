@@ -4,6 +4,8 @@ Date: 2026-12-22
 
 Supersedes in part [0037](0037-real-pictures-from-wikidata-and-commons.md) (no AI illustration).
 
+Superseded by [0050](0050-paint-every-storys-picture-with-gemini.md).
+
 ## Context
 
 The app shows real pictures, mostly from Wikimedia Commons. Some people from before photography have none, and the app showed their initials. Others have a poor one, such as a coin or a rough woodcut, or a stand-in, such as the letter Alef for the grammarian Aaron Ben Asher.
