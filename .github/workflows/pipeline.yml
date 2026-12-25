@@ -4,7 +4,7 @@ name: Pipeline
 # publish-map: build the real map and street shapes from the pinned OpenStreetMap extract, check
 # them and publish them to Cloudflare R2, when either build or the pin changes on main, or when
 # run by hand from the Actions tab on any branch.
-# publish-manifest: publish the stories' new pictures, the stories file and the map style to
+# publish-manifest: publish the stories file and the map style to
 # R2 and point the manifest the app checks to the stories and the map, when any of them changes on
 # main, or when run by hand from the Actions tab on main. It's the only job that writes the
 # manifest.
@@ -15,7 +15,6 @@ on:
       - "pipeline/**"
       - ".github/workflows/pipeline.yml"
       - ".github/scripts/upload-to-r2"
-      - ".github/scripts/upload-images-to-r2"
   push:
     branches: [main]
     paths: *pipeline
@@ -157,18 +156,13 @@ jobs:
         id: changed
         run: |
           if [ "$GITHUB_EVENT_NAME" = workflow_dispatch ] || [ -n "$TILES" ] || ! git diff --quiet HEAD^ HEAD -- \
-              pipeline/data/processed/street-guide.en.json pipeline/data/processed/recordings.json pipeline/data/lookup/images.json pipeline/data/images \
+              pipeline/data/processed/street-guide.en.json pipeline/data/processed/recordings.json pipeline/data/lookup/images.json \
               pipeline/data/lookup/street-index.json pipeline/data/lookup/sort-names.json pipeline/data/raw/street-guide.json pipeline/src/derech_agav_pipeline/stories pipeline/src/derech_agav_pipeline/map/style.json \
               pipeline/Dockerfile pipeline/uv.lock pipeline/docker-compose.yml; then
             echo "changed=true" >> "$GITHUB_OUTPUT"
           else
             echo "The stories, the map and its style didn't change, so there's nothing new to publish." >> "$GITHUB_STEP_SUMMARY"
           fi
-
-      # They're uploaded before the manifest can point to them.
-      - name: Upload the new pictures to R2
-        if: steps.changed.outputs.changed
-        run: .github/scripts/upload-images-to-r2 pipeline/data/images
 
       # The folder is made here, by the runner, before Docker writes into it as root, so the next
       # steps can write there too.
@@ -180,20 +174,23 @@ jobs:
           mkdir -p pipeline/out
           pipeline/go build-stories
 
-      # The recordings are uploaded when they're recorded. The manifest is written only if every
-      # one the stories file lists is on R2, so the app never sees a recording it can't download.
+      # The recordings are uploaded when they're recorded, and the pictures from the pull request
+      # that adds them. The manifest is written only if every one the stories file lists is on R2,
+      # so the app never sees a file it can't download.
       # Unless publish-map just built one, the map stays the one the manifest on R2 names now.
       - name: Write the manifest
         if: steps.changed.outputs.changed
         run: |
-          aws s3api list-objects-v2 --endpoint-url "$R2_ENDPOINT" --bucket derech-agav --prefix app/audio/ \
-              --query 'Contents[].Key' --output text | tr '\t' '\n' | sed 's#.*/##' > pipeline/out/recordings-on-r2.txt
+          for folder in app/audio/ app/images/; do
+            aws s3api list-objects-v2 --endpoint-url "$R2_ENDPOINT" --bucket derech-agav --prefix "$folder" \
+                --query 'Contents[].Key' --output text | tr '\t' '\n' | sed 's#.*/##'
+          done > pipeline/out/files-on-r2.txt
           aws s3 cp --endpoint-url "$R2_ENDPOINT" --no-progress s3://derech-agav/app/manifest/v3.json \
               pipeline/out/current-manifest.json || echo "There's no manifest on R2 yet."
           if [ -n "$TILES" ]; then
-            pipeline/go build-manifest out/recordings-on-r2.txt --tiles "$TILES" --street-shapes "$STREET_SHAPES"
+            pipeline/go build-manifest out/files-on-r2.txt --tiles "$TILES" --street-shapes "$STREET_SHAPES"
           else
-            pipeline/go build-manifest out/recordings-on-r2.txt
+            pipeline/go build-manifest out/files-on-r2.txt
           fi
 
       # The files first, then the manifest that points to them, so the manifest never points to a

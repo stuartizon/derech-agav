@@ -1,1 +1,1 @@
-"""The stories' images: real pictures of who or what each story is about, kept in the repo."""
+"""The stories' images: a picture of who or what each story is about, kept on R2."""
