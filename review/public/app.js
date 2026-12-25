@@ -80,6 +80,7 @@ function show(story) {
   const heading = element("h2", null, story.name);
   heading.append(element("span", "number", `#${story.id}`));
   article.append(heading);
+  if (story.picture?.caption) article.append(element("p", "credit", story.picture.caption));
   if (story.picture) {
     const { author, licence } = story.picture.credit;
     article.append(element("p", "credit", `Picture: ${[author, licence].filter(Boolean).join(", ")}`));
