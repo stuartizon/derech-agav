@@ -10,13 +10,9 @@ from pathlib import Path
 
 from .crop import square_picture
 
-# As many characters as fit on one line under the picture in the app.
-CAPTION_LENGTH = 50
-
 
 class ImageError(Exception):
-    """A photo can't be used: there's no such story or part, its licence can't be met, or
-    its caption is too long."""
+    """A photo can't be used: there's no such story or part, or its licence can't be met."""
 
 
 def usable(licence: str | None) -> bool:
@@ -64,8 +60,6 @@ def add_image(
         raise ImageError("A photo needs a source, a link to where it came from")
     if part and not _inside(part):
         raise ImageError(f"The part isn't inside the photo: {part}")
-    if caption and len(caption) > CAPTION_LENGTH:
-        raise ImageError(f"The caption has {len(caption)} characters, over {CAPTION_LENGTH}")
     # A part is chosen to frame who or what the story is about, so no face is looked for.
     webp = square_picture(photo, faces=part is None, part=part)
     pictures.mkdir(parents=True, exist_ok=True)

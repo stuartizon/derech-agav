@@ -1,10 +1,10 @@
 package com.derechagav.stories
 
-import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -22,9 +22,9 @@ import com.derechagav.ui.theme.BrandFontFamily
 import com.derechagav.ui.theme.InkMuted
 
 /**
- * The portrait, with its picture's caption and credit, and the name, street, progress, controls
- * and text of the story [nowPlaying]. The portrait slides between the walk's stories, and swipes
- * to them.
+ * The portrait, with its picture's caption or credit, and the name, street, progress, controls and text of
+ * the story [nowPlaying]. The portrait
+ * slides between the walk's stories, and swipes to them.
  */
 @Composable
 fun StoryDetails(nowPlaying: NowPlaying, controls: PlayerControls) {
@@ -45,17 +45,9 @@ fun StoryDetails(nowPlaying: NowPlaying, controls: PlayerControls) {
                         .size(side)
                         .shadow(12.dp, RoundedCornerShape(24.dp)),
                 )
-                // The same height with or without a caption or credit, so the name doesn't move
-                // between stories.
-                Column(
-                    horizontalAlignment = Alignment.CenterHorizontally,
-                    verticalArrangement = Arrangement.Center,
-                    modifier = Modifier.width(side).heightIn(min = 40.dp),
-                ) {
-                    shown.story.picture?.let { picture ->
-                        picture.caption?.let { PictureCaption(it) }
-                        PictureCredit(picture.credit)
-                    }
+                // The same height with or without a line under it, so the name doesn't move between stories.
+                Box(contentAlignment = Alignment.Center, modifier = Modifier.padding(top = 8.dp).width(side).height(24.dp)) {
+                    shown.story.picture?.let { PictureCredit(it) }
                 }
             }
         }

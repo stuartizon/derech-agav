@@ -3,6 +3,7 @@ package com.derechagav.stories
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.assert
+import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onNodeWithText
 import org.junit.Assert.assertEquals
@@ -54,8 +55,24 @@ class PictureCreditTest {
     }
 
     @Test
+    fun `a caption takes the credit's place`() {
+        composeRule.setContent {
+            PictureCredit(
+                Picture(
+                    uri = "",
+                    credit = Credit(author = "Artist's impression", licence = "made with Gemini"),
+                    caption = "Pelted with etrogs in the Temple at Sukkot",
+                ),
+            )
+        }
+
+        composeRule.onNodeWithText("Pelted with etrogs in the Temple at Sukkot").assertIsDisplayed()
+        composeRule.onNodeWithText("Artist's impression", substring = true).assertDoesNotExist()
+    }
+
+    @Test
     fun `the credit is plain text, not a link`() {
-        composeRule.setContent { PictureCredit(herzl) }
+        composeRule.setContent { PictureCredit(Picture(uri = "", credit = herzl)) }
 
         composeRule.onNodeWithText("Ephraim Moses Lilien, CC BY-SA 4.0").assert(
             SemanticsMatcher("has no links") { node ->

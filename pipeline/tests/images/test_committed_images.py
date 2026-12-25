@@ -5,10 +5,12 @@ from pathlib import Path
 
 from PIL import Image
 
-from derech_agav_pipeline.images.add import CAPTION_LENGTH, usable
+from derech_agav_pipeline.images.add import usable
 from derech_agav_pipeline.images.crop import SIZE
 
 DATA = Path(__file__).parents[2] / "data"
+# As many characters as fit on one line under the picture in the app.
+CAPTION_LENGTH = 50
 
 
 def images() -> dict[str, dict]:

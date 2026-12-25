@@ -1,10 +1,10 @@
 """When each published story was last changed, for the review site to list them newest first.
 
 The stories file holds only what the app needs, so these dates are kept in a file of their own,
-beside the review site on R2. Each time the stories are published, a story whose text, recording,
-picture or caption differs from the stories file published before it was changed then. The others
-keep the date they had, or, with none yet, the time their recording was taken. Stories with neither
-have no date.
+beside the review site on R2. Each time the stories are published, a story whose text, recording or
+picture differs from the stories file published before it was changed then. The others keep the
+date they had, or, with none yet, the time their recording was taken. Stories with neither have no
+date.
 """
 
 import json
@@ -55,14 +55,13 @@ def write_edited_dates(
 
 
 def _changed(story: dict, before: dict | None) -> bool:
-    """Whether the story is new, or its text, recording, picture or caption is different."""
+    """Whether the story is new, or its text, recording or picture is different."""
     if before is None:
         return True
-    picture = story.get("picture") or {}
-    picture_before = before.get("picture") or {}
+    picture = (story.get("picture") or {}).get("key")
+    picture_before = (before.get("picture") or {}).get("key")
     return (
         story["text"] != before["text"]
         or story["recording"]["sha256"] != before["recording"]["sha256"]
-        or picture.get("key") != picture_before.get("key")
-        or picture.get("caption") != picture_before.get("caption")
+        or picture != picture_before
     )
