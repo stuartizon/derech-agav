@@ -17,7 +17,7 @@ Gemini's API has become cheap enough to paint them all: the first 50 cost about 
 - Each picture shows the person, thing, place or event the name is about, simply and close up, with no invented side story. Someone whose face is known is painted from a real picture of them.
 - They're painted through Gemini's API in batches, which halves the price. Each prompt has a finished portrait attached as a guide to the style, never to what's in it. The prompt and settings are in [Gemini pictures](../gemini-portraits.md).
 - Someone looks at every picture before it's added, and does the bad ones again. They're then cropped, uploaded to R2 and listed like any other picture ([0051](0051-keep-the-pictures-on-r2.md)).
-- The app shows a caption under each one, a few words on what the picture shows, in place of a credit. About says the pictures are made with Gemini. In `images.json` they have a `caption`, and no `source`, `author` or `licence`.
+- Where something specific is going on that needs explaining, the app shows a caption under the picture, a few words on the scene. A plain portrait has none. About says the pictures are made with Gemini. In `images.json` they may have a `caption`, and have no `source`, `author` or `licence`.
 
 ## Alternatives considered
 
@@ -28,6 +28,6 @@ Gemini's API has become cheap enough to paint them all: the first 50 cost about 
 ## Consequences
 
 - Painting is a paid step. It's never part of a build, and gets a cost estimate first.
-- A painted scene can show something the story doesn't tell, and most painted faces are invented, so the caption says what the picture shows, and About that it's an artist's impression.
+- A painted scene can show something the story doesn't tell, and most painted faces are invented, so a caption explains a scene that needs it, and About says that it's an artist's impression.
 - Gemini never gives the same picture twice, so the finished picture is the only copy.
 - Photos keep their own credits for as long as the app shows them.

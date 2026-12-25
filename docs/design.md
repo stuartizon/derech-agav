@@ -65,7 +65,7 @@ Street labels are plain white, and streets with only a municipal number have non
 - Every story is to have a [Gemini picture](gemini-portraits.md): one painted style in muted colors, not the app's own, showing one scene that's still clear at icon size.
 - Until a story has one, it keeps its real picture from Wikimedia Commons, as it is, cropped square around the face.
 - A rounded square in the players, a circle in collections.
-- One small line under a Gemini picture says what it shows, in a few words with no full stop. Under a real picture, it credits the author and licence where the licence asks for it.
+- A Gemini picture has a small line under it only when its scene needs explaining, in a few words with no full stop. The space for it stays, so nothing moves between stories. Under a real picture, it credits the author and licence where the licence asks for it.
 - No picture: initials on light sea. While a picture loads: plain light sea.
 
 ## App icon
