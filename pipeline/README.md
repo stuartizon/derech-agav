@@ -346,7 +346,7 @@ Each story shows a real picture of who or what it's about, where there's one we 
 - `source`, for a photo: a link to where it came from, usually its page on Commons.
 - `author`, for a photo: who made it.
 - `licence`, for a photo: its licence, as Commons names it, such as `Public domain` or `CC BY-SA 4.0`.
-- `caption`, if it has one: a few words on what the picture shows, such as `Pelted with etrogs in the Temple at Sukkot`, which the app shows under it in place of the credit. The scene may not be in the story, so it says what's happening, not who it is, in at most 50 characters, to fit on one line, with no full stop. Give it to `add-image` with `--caption`.
+- `caption`, only if something in the picture needs explaining: a few words on it, such as `Pelted with etrogs in the Temple at Sukkot`, which the app shows under it in place of the credit. A plain portrait has none. It says what's happening, not who it is, in at most 50 characters, to fit on one line, with no full stop. Give it to `add-image` with `--caption`.
 
 A story with no picture is left out. To add one, or change the one a story has, download the photo into `out/`, which git ignores, and crop it:
 
@@ -357,9 +357,9 @@ A story with no picture is left out. To add one, or change the one a story has, 
 
 It crops the photo square around the face, with room for the whole head and the top of the shoulders, when OpenCV finds one, or else to the top of a tall photo, where a portrait's head is, or the middle of a wide one. It makes it 768 by 768 pixels, about as wide as the full player shows it on a large phone, uploads it to R2 under its hash, and lists its hash and credit. Look at the copy it saves as `out/images/<id>.webp`. If the crop is wrong, or OpenCV sees a face in something that isn't a person, run it again with `--part` and the left, top, width and height to use, each as a fraction of the photo's: `--part 0.5 0 0.5 1` is the right half of a photo of both sides of a coin, and `--part 0 0 1 1` the whole photo. With a part, no face is looked for.
 
-New pictures are painted with Gemini, for people, places, things and scenes. [Gemini pictures](../docs/gemini-portraits.md) has the style, its prompt and how to add one. A Gemini picture has only its `sha256` and `caption`, as About credits Gemini for all of them.
+New pictures are painted with Gemini, for people, places, things and scenes. [Gemini pictures](../docs/gemini-portraits.md) has the style, its prompt and how to add one. A Gemini picture has only its `sha256`, and a `caption` if it needs one, as About credits Gemini for all of them.
 
-The licence has to let the app show the photo, cropped, with a credit: public domain, CC0, CC BY or CC BY-SA. Not GFDL, GPL, or licences that forbid changes or commercial use. `add-image` refuses any other, and the tests in `tests/images/test_committed_images.py` check the list the same way: that each picture has a hash, and a credit or a caption, and is for a story.
+The licence has to let the app show the photo, cropped, with a credit: public domain, CC0, CC BY or CC BY-SA. Not GFDL, GPL, or licences that forbid changes or commercial use. `add-image` refuses any other, and the tests in `tests/images/test_committed_images.py` check the list the same way: that each picture has a hash and is for a story, and that a credit is whole.
 
 Uploading needs a Cloudflare API token with the **Workers R2 Storage: Edit** permission, in `CLOUDFLARE_API_TOKEN`. In Claude's cloud sessions the token is a network secret for `api.cloudflare.com`, which the session can use but not read, so there `CLOUDFLARE_API_TOKEN` can be anything.
 
