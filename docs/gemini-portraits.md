@@ -9,6 +9,7 @@ The style is a 1930s gouache illustration in muted colors: clearly a painting, n
 A generic prompt gives a generic picture, so choose what to show before writing the prompt.
 
 - Show the thing, place or event the name is about, simply: a factory for a factory, a saw for a saw, the congress itself for a congress. No invented side stories, jokes or cute animals. A Bible scene or a legend is fine when it's what the name is about.
+- For a book or a journal, paint what its title means, not a page or a newspaper, unless the title gives no picture.
 - No person when the name is a thing or a plant. A bee on a flower is fine. End the subject with "an empty scene" to keep people out, since the style guide has people in it.
 - Don't use a scene that belongs to another street's story.
 - One large subject, close to the viewer, with few people and a quiet background. The picture is also shown as a small circle, and far-away figures can't be read.
@@ -65,7 +66,7 @@ Save it into `pipeline/out/` and add it, which crops it and uploads it to R2, fr
     --caption "Joshua finds the courage to lead his people on" --part 0.03 0.03 0.94 0.94
 ```
 
-The caption is what the app shows under the picture, at most 50 characters. Write it along with the scene, as the scene may not be in the story.
+The caption is what the app shows under the picture, at most 50 characters. Write it along with the scene, as the scene may not be in the story. It must make sense on its own, to someone who hasn't seen any other street's story.
 
 Gemini tends to paint a pale, ragged border, even when told not to. That `--part` cuts it off. Look at the edges, and cut more if some is left. If a hat nearly touches the top, take less off the top, so the whole hat stays in the picture.
 
