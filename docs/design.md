@@ -65,7 +65,8 @@ Street labels are plain white, and streets with only a municipal number have non
 - Real pictures of each story's subject from Wikimedia Commons, as they are, cropped square around the face.
 - Someone from before photography with no good picture can have a [Gemini portrait](gemini-portraits.md): one painted style in muted colors, not the app's own.
 - A rounded square in the players, a circle in collections.
-- A small caption credits the author and licence where the licence asks for it, and says "Artist's impression, made with Gemini" under a Gemini portrait.
+- Under a picture whose scene the story may not mention, such as a Gemini portrait, a caption says what it shows, in a few words on one line, with no full stop.
+- A small line below it credits the author and licence where the licence asks for it, and says "Artist's impression, made with Gemini" under a Gemini portrait.
 - No picture: initials on light sea. While a picture loads: plain light sea.
 
 ## App icon
