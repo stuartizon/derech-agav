@@ -46,7 +46,7 @@ fun StoryDetails(nowPlaying: NowPlaying, controls: PlayerControls) {
                         .shadow(12.dp, RoundedCornerShape(24.dp)),
                 )
                 // The same height with or without a line under it, so the name doesn't move between stories.
-                Box(contentAlignment = Alignment.Center, modifier = Modifier.padding(top = 8.dp).width(side).height(24.dp)) {
+                Box(contentAlignment = Alignment.Center, modifier = Modifier.padding(top = 4.dp).width(side).height(24.dp)) {
                     shown.story.picture?.let { PictureCredit(it) }
                 }
             }
