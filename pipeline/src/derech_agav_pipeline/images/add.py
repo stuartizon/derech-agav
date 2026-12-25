@@ -1,9 +1,12 @@
 """Add a photo as a story's picture: cropped square, and listed with its credit.
 
-Each finished picture is in the repo as a WebP named by its story's number, and the images file
-says where it came from and whom to credit. The photo it was cropped from isn't kept.
+Each finished picture is on R2, a WebP named by its SHA-256, and the images file gives that hash by
+the story's number, with where the picture came from and whom to credit. A new picture is saved in a
+folder on its way to R2: CI uploads it from a pull request and takes it out of the branch. The photo
+it was cropped from isn't kept.
 """
 
+import hashlib
 import json
 import re
 from pathlib import Path
@@ -45,9 +48,10 @@ def add_image(
     caption: str | None = None,
 ) -> Path:
     """Crop the photo into `pictures` as the story's picture, in place of any it had, and list its
-    credit (`source`, `author` and `licence`) in the images file, with its `caption`, a few words on
-    what it shows, if given. A caption the old picture had goes with it. Returns the picture's path.
-    Only a portrait made with Gemini has no source, since it didn't come from anywhere.
+    SHA-256 and credit (`source`, `author` and `licence`) in the images file, with its `caption`, a
+    few words on what it shows, if given. A caption the old picture had goes with it.
+    Returns the picture's path. Only a portrait made with Gemini has no source, since it didn't come
+    from anywhere.
 
     It's cropped around the face, if it has one, unless a `part` is chosen (see square_picture).
     """
@@ -66,7 +70,8 @@ def add_image(
     path = pictures / f"{story}.webp"
     path.write_bytes(webp)
     images = json.loads(images_path.read_text())["images"]
-    images[story] = credit | ({"caption": caption} if caption else {})
+    sha256 = hashlib.sha256(webp).hexdigest()
+    images[story] = {"sha256": sha256} | credit | ({"caption": caption} if caption else {})
     ordered = {key: images[key] for key in sorted(images, key=int)}
     images_path.write_text(json.dumps({"images": ordered}, ensure_ascii=False, indent=2) + "\n")
     return path

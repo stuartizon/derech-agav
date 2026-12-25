@@ -1,10 +1,11 @@
 #!/usr/bin/env bash
-# Uploads the stories' pictures to the R2 bucket, each under its own SHA-256, as
-# app/images/<sha256>.webp, leaving out those already there. A key always holds the same bytes, so
-# a story's new picture is a new file, and the old one stays for apps that still show it.
-# Needs R2_ENDPOINT and the AWS_* credentials that the Pipeline workflow sets.
+# Uploads pictures to the R2 bucket, each under its own SHA-256, as app/images/<sha256>.webp,
+# leaving out those already there. A key always holds the same bytes, so a story's new picture is a
+# new file, and the old one stays for apps that still show it.
+# Needs R2_ENDPOINT and the AWS_* credentials that the Story pictures workflow sets.
 # Usage: upload-images-to-r2 <folder>
 set -euo pipefail
+shopt -s nullglob
 
 named=$(mktemp -d)
 trap 'rm -rf "$named"' EXIT
