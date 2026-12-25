@@ -10,9 +10,13 @@ from pathlib import Path
 
 from .crop import square_picture
 
+# As many characters as fit on one line under the picture in the app.
+CAPTION_LENGTH = 50
+
 
 class ImageError(Exception):
-    """A photo can't be used: there's no such story or part, or its licence can't be met."""
+    """A photo can't be used: there's no such story or part, its licence can't be met, or
+    its caption is too long."""
 
 
 def usable(licence: str | None) -> bool:
@@ -42,10 +46,12 @@ def add_image(
     images_path: Path,
     pictures: Path,
     part: tuple[float, float, float, float] | None = None,
+    caption: str | None = None,
 ) -> Path:
     """Crop the photo into `pictures` as the story's picture, in place of any it had, and list its
-    credit (`source`, `author` and `licence`) in the images file. Returns the picture's path. Only
-    a portrait made with Gemini has no source, since it didn't come from anywhere.
+    credit (`source`, `author` and `licence`) in the images file, with its `caption`, a few words on
+    what it shows, if given. A caption the old picture had goes with it. Returns the picture's path.
+    Only a portrait made with Gemini has no source, since it didn't come from anywhere.
 
     It's cropped around the face, if it has one, unless a `part` is chosen (see square_picture).
     """
@@ -58,12 +64,15 @@ def add_image(
         raise ImageError("A photo needs a source, a link to where it came from")
     if part and not _inside(part):
         raise ImageError(f"The part isn't inside the photo: {part}")
+    if caption and len(caption) > CAPTION_LENGTH:
+        raise ImageError(f"The caption has {len(caption)} characters, over {CAPTION_LENGTH}")
     # A part is chosen to frame who or what the story is about, so no face is looked for.
     webp = square_picture(photo, faces=part is None, part=part)
     pictures.mkdir(parents=True, exist_ok=True)
     path = pictures / f"{story}.webp"
     path.write_bytes(webp)
-    images = json.loads(images_path.read_text())["images"] | {story: credit}
+    images = json.loads(images_path.read_text())["images"]
+    images[story] = credit | ({"caption": caption} if caption else {})
     ordered = {key: images[key] for key in sorted(images, key=int)}
     images_path.write_text(json.dumps({"images": ordered}, ensure_ascii=False, indent=2) + "\n")
     return path

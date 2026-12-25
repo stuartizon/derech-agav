@@ -57,9 +57,10 @@ usage() {
     echo "                       first, marking those new or re-taken since BEFORE, an earlier recordings.json"
     echo
     echo "Images, in Docker:"
-    echo "  add-image STORY PHOTO --source URL --author NAME --licence LICENCE [--part LEFT TOP WIDTH HEIGHT]"
+    echo "  add-image STORY PHOTO --source URL --author NAME --licence LICENCE [--caption CAPTION]"
+    echo "                       [--part LEFT TOP WIDTH HEIGHT]"
     echo "                       Crop a photo square, around its face or to the part given, as the story's picture,"
-    echo "                       data/images/STORY.webp, and list its credit in data/lookup/images.json"
+    echo "                       data/images/STORY.webp, and list its credit and caption in data/lookup/images.json"
     echo
     echo "Stories, in Docker:"
     echo "  build-stories        Build out/stories.json, the stories file the app downloads, from the guide in"

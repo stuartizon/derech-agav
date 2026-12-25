@@ -3,10 +3,10 @@
 Each story is a street guide entry, with its permanent `id`, the entry's number, the English name
 of who or what it's about (`name`), the name My Tel Aviv sorts it by (`sort_name`), its English
 text starting with its opening (`text`), its recording (`recording`: `sha256` and `seconds`), its
-picture if it has one (`picture`: its SHA-256 in `key`, and its `credit`), and the permanent IDs
-of the streets that tell it (`streets`). The app finds the story for the street you're on by the
-street's ID. Recordings and pictures are on R2 under their SHA-256, so the file gives no
-addresses: the app makes them from the base address in the manifest.
+picture if it has one (`picture`: its SHA-256 in `key`, its `credit`, and its `caption`, if it has
+one), and the permanent IDs of the streets that tell it (`streets`). The app finds the story for
+the street you're on by the street's ID. Recordings and pictures are on R2 under their SHA-256, so
+the file gives no addresses: the app makes them from the base address in the manifest.
 
 Only stories the app can play go in: those with a recording and at least one street. `format`
 says which shape the file has, so an app never reads a shape it doesn't understand.
@@ -110,5 +110,9 @@ def _opened_text(entry: dict) -> str:
 
 
 def _picture(image: dict, key: str) -> dict:
-    """The picture's key and credit, which is all the app needs."""
-    return {"key": key, "credit": {"author": image["author"], "licence": image["licence"]}}
+    """The picture's key, caption, if it has one, and credit, which is all the app needs."""
+    return {
+        "key": key,
+        **({"caption": image["caption"]} if "caption" in image else {}),
+        "credit": {"author": image["author"], "licence": image["licence"]},
+    }

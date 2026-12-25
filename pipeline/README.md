@@ -11,7 +11,7 @@ The pipeline works from four outside sources:
 | [OpenStreetMap](https://www.openstreetmap.org), from the [Geofabrik extract for Israel](https://download.geofabrik.de/asia/israel-and-palestine.html) | The offline map, and the street shapes the app works out your street from | The **Refresh OpenStreetMap data** workflow, monthly or by hand | Cloudflare R2, as it's too large to commit. `data/raw/osm.properties` pins the extract every build uses |
 | The Tel Aviv-Yafo Municipality's [street guide](https://he.wikisource.org/wiki/מדריך_רחובות_תל_אביב_יפו), on Hebrew Wikisource, and its [PDF of the streets named since 2005](https://www.tel-aviv.gov.il/Visitors/KnowTelAviv/Pages/streets.aspx) | The text the stories start from, one entry per street namesake | `./go fetch-street-guide`, by hand on your own computer, since the municipality's site turns away cloud machines | `data/raw/street-guide.json`, parsed |
 | The national [street register](https://data.gov.il/he/datasets/population_authority/israel-streets-synom), on data.gov.il | Official street codes, which become the permanent street IDs | `./go fetch-street-register`, by hand on your own computer, since data.gov.il turns away some cloud machines | `data/raw/street-register.json` |
-| Mostly [Wikimedia Commons](https://commons.wikimedia.org), and a few [made with Gemini](../docs/gemini-portraits.md) | A picture of who or what each story is about, with its credit | Chosen by hand or by asking Claude, and cropped with `./go add-image` | `data/images/`, one finished picture for each story, with their credits in `data/lookup/images.json` |
+| Mostly [Wikimedia Commons](https://commons.wikimedia.org), and a few [made with Gemini](../docs/gemini-portraits.md) | A picture of who or what each story is about, with its credit and, for some, a caption | Chosen by hand or by asking Claude, and cropped with `./go add-image` | `data/images/`, one finished picture for each story, with their credits in `data/lookup/images.json` |
 
 `data/raw/` holds only copies of outside data, written by the fetch commands and the refresh workflow, or a pin to one. Don't edit them by hand; fetch them again.
 
@@ -19,7 +19,7 @@ The pipeline works from four outside sources:
 
 - `word-pointing.json`: the Hebrew names the stories are recorded with, in pointed Hebrew (see [Pointed names](#pointed-names)).
 - `street-index.json`: one row for each street, with its permanent ID (see [Street IDs](#street-ids)), the ID of the guide entry that tells its story (see [Matching it to the streets](#matching-it-to-the-streets)), and its English name (see [English names](#english-names)). The refresh workflow drafts rows for new streets, for a person to check (see [Checking new streets](#checking-new-streets)), but every other change is made by hand.
-- `images.json`: where each story's picture came from, and whom to credit (see [The images](#the-images)).
+- `images.json`: where each story's picture came from, whom to credit, and what it shows (see [The images](#the-images)).
 - `sort-names.json`: the names My Tel Aviv sorts the stories by, for the few stories the rules get wrong (see [Sort names](#sort-names)).
 
 `data/processed/` holds what our code makes from the sources, with fixes made by hand that later runs keep:
@@ -344,11 +344,12 @@ To listen to them, open the link in the run's summary: a web page on R2, `review
 
 ### The images
 
-Each story shows a real picture of who or what it's about, where there's one we can use ([ADR 0037](../docs/adr/0037-real-pictures-from-wikidata-and-commons.md), [ADR 0047](../docs/adr/0047-keep-the-finished-pictures-in-the-repo.md)). The finished pictures are in the repo, as `data/images/<id>.webp`, by the story's ID. `data/lookup/images.json` gives each one's credit, by the same ID, with only:
+Each story shows a real picture of who or what it's about, where there's one we can use ([ADR 0037](../docs/adr/0037-real-pictures-from-wikidata-and-commons.md), [ADR 0047](../docs/adr/0047-keep-the-finished-pictures-in-the-repo.md)). The finished pictures are in the repo, as `data/images/<id>.webp`, by the story's ID. `data/lookup/images.json` gives each one's credit and caption, by the same ID, with only:
 
 - `source`: a link to where the photo came from, usually its page on Commons.
 - `author`: who made it.
 - `licence`: its licence, as Commons names it, such as `Public domain` or `CC BY-SA 4.0`.
+- `caption`, if it has one: a few words on what the picture shows, such as `Pelted with etrogs in the Temple at Sukkot`, which the app puts under it. It's for a scene the story doesn't mention, so it says what's happening, not who it is, in at most 50 characters, to fit on one line, with no full stop. Give it to `add-image` with `--caption`.
 
 A story with no picture is left out. To add one, or change the one a story has, download the photo into `out/`, which git ignores, and crop it:
 
@@ -387,7 +388,7 @@ Most streets with no entry are numbered streets, bridges, parks and squares. Mos
 - `sort_name`: the name My Tel Aviv sorts it by, such as "Dizengoff, Meir" (see [Sort names](#sort-names)).
 - `text`: the English text, starting with its opening in place of the words it replaces (see [Translating it](#translating-it)).
 - `recording`: the recording's `sha256` and length in `seconds`, from `data/processed/recordings.json`.
-- `picture`, if it has one: its `key`, the SHA-256 of the picture's file, and its `credit` (`author` and `licence`), from `data/images/` and `data/lookup/images.json`. A story without one has no `picture`.
+- `picture`, if it has one: its `key`, the SHA-256 of the picture's file, its `credit` (`author` and `licence`), and its `caption`, if it has one, from `data/images/` and `data/lookup/images.json`. A story without one has no `picture`.
 
 The file gives no addresses. The app finds each recording at `app/audio/<sha256>.mp3` and each image at `app/images/<key>.webp`, under the one address built into it, `https://files.derechagav.com`. It checks each recording against its SHA-256. Images aren't checked: HTTPS is enough for a picture.
 - `streets`: the permanent IDs of the streets whose row in the street index names this entry.

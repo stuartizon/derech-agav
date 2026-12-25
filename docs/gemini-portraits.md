@@ -13,8 +13,10 @@ The style is a 1930s gouache illustration in muted colors: clearly a painting, n
 
    ```sh
    ./go add-image 314 out/bruriya.png --author "Artist's impression" --licence "made with Gemini" \
-       --part 0.045 0.045 0.91 0.91
+       --caption "What the picture shows" --part 0.045 0.045 0.91 0.91
    ```
+
+   The caption is a few words the app shows under the picture, at most 50 characters. Write it along with the prompt, as the scene may not be in the story.
 
    Gemini tends to paint a pale, ragged border, even when told not to. That `--part` cuts it off. Look at the edges, and cut more if some is left. If a hat nearly touches the top, take less off the top, so the whole hat stays in the picture.
 
