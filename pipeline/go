@@ -63,9 +63,6 @@ usage() {
     echo "                       data/new-images/STORY.webp, and list its hash, credit and caption in"
     echo "                       data/lookup/images.json. Commit both: CI uploads the picture to R2 from the"
     echo "                       pull request, and takes it out of the branch"
-    echo "  review-images BEFORE"
-    echo "                       Build out/review-images.html, a page of the pictures new or changed since"
-    echo "                       BEFORE, an earlier images.json"
     echo
     echo "Stories, in Docker:"
     echo "  build-stories        Build out/stories.json, the stories file the app downloads, from the guide in"
@@ -214,9 +211,6 @@ case "$command" in
         ;;
     add-image)
         pipeline uv run --locked add-image data/processed/street-guide.en.json data/lookup/images.json data/new-images "$@"
-        ;;
-    review-images)
-        pipeline uv run --locked review-images data/processed/street-guide.en.json data/lookup/images.json "$1" out/review-images.html
         ;;
     validate-style)
         npx --yes --package @maplibre/maplibre-gl-style-spec@26.5.1 gl-style-validate src/derech_agav_pipeline/map/style.json

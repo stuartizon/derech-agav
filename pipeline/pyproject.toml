@@ -28,7 +28,6 @@ fetch-street-register = "derech_agav_pipeline.street_register.cli:fetch_register
 record-stories = "derech_agav_pipeline.recordings.cli:record_main"
 review-recordings = "derech_agav_pipeline.recordings.cli:review_main"
 add-image = "derech_agav_pipeline.images.cli:add_main"
-review-images = "derech_agav_pipeline.images.cli:review_main"
 build-stories = "derech_agav_pipeline.stories.cli:stories_main"
 build-manifest = "derech_agav_pipeline.stories.cli:manifest_main"
 build-edited-dates = "derech_agav_pipeline.stories.cli:edited_main"

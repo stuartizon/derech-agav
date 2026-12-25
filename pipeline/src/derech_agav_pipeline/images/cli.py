@@ -1,11 +1,10 @@
-"""Command-line entry points for the images steps, which ./go runs."""
+"""Command-line entry point for adding a story's picture, which ./go runs."""
 
 import argparse
 import json
 from pathlib import Path
 
 from .add import ImageError, add_image
-from .review import review_page
 
 
 def add_main() -> None:
@@ -52,23 +51,3 @@ def add_main() -> None:
     except ImageError as error:
         raise SystemExit(str(error)) from error
     print(f"Wrote {path}")
-
-
-def review_main() -> None:
-    parser = argparse.ArgumentParser(
-        description="Build a web page of the pictures that are new or changed since an earlier "
-        "list of images."
-    )
-    parser.add_argument("en", type=Path, help="the translated street guide")
-    parser.add_argument("images", type=Path, help="the JSON file of images")
-    parser.add_argument("before", type=Path, help="an earlier JSON file of images, usually main's")
-    parser.add_argument("out", type=Path, help="the page to write")
-    args = parser.parse_args()
-    page = review_page(
-        json.loads(args.en.read_text())["entries"],
-        json.loads(args.images.read_text())["images"],
-        json.loads(args.before.read_text())["images"],
-    )
-    args.out.parent.mkdir(parents=True, exist_ok=True)
-    args.out.write_text(page)
-    print(f"Wrote {args.out}")
