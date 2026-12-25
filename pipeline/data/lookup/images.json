@@ -6420,29 +6420,113 @@
       "sha256": "b2303888cc8ad178deb20a66ad8ded00b156dc6b1e4e1565cccd0bfa620d4de9",
       "caption": "An oasis on the way through the desert"
     },
+    "1619": {
+      "sha256": "e1f06aacf586d28337fd5a9eab3a6201b62023b8ca03f086c359426af4293bee",
+      "caption": "Bedzin, below its old castle by the river"
+    },
     "1620": {
-      "sha256": "7aa071f5551974a3a5bd5b7698d5685f51c699a4d0deacf4ec503c8f02e71964",
-      "caption": "Saying goodbye to Odessa"
+      "sha256": "27dc49a234959aa01124d3fc9ad4f4fe238385cd4958166f873b70693790e56e",
+      "caption": "The Brodsky Synagogue in Odessa"
+    },
+    "1621": {
+      "sha256": "e40d890d8b5c6211dc95ca9edc8bfca43325ea65893a4e6cb1cd00cc748f2103",
+      "caption": "The Great Synagogue in Sydney"
+    },
+    "1622": {
+      "sha256": "92817f245fed37fe2a9beafbbd722728a07c9bfec47c2a2a646ee631273d4263",
+      "caption": "The Great Synagogue of Budapest"
+    },
+    "1623": {
+      "sha256": "a4ba29716fdfab54d8d61fcf284a48cb1a1f68b07cb4ac2b509bdb7ad3c7f6be",
+      "caption": "The Great Synagogue of Bialystok"
+    },
+    "1625": {
+      "sha256": "be8b6144ad5c5829315488d4c3249adcbe05f63f2254af1cedb3e8e3bf4128b9",
+      "caption": "The Great Synagogue of Brisk"
     },
     "1626": {
-      "sha256": "ff8f353b190abe1d7e80090b59e607fad5c8692c801229589001feea25f11d60",
-      "caption": "Books wobble in a Venice gondola"
+      "sha256": "5804a607d53ddd2afdf95810c6c9e114974ebbe24fc9039097bd2b8b8038845c",
+      "caption": "The tall houses of the Venice Ghetto"
     },
     "1627": {
-      "sha256": "15d00be3f73d3050938e4efa1f5ff5af2cee0ecf13e038562a34ffea563f7f16",
-      "caption": "Selling bagels on a busy Warsaw morning"
+      "sha256": "bf6f6d789a7b33d2898ef35c82c6d07ef9f3e37311fbdbac641a97afa537cbbe",
+      "caption": "The Great Synagogue of Warsaw"
+    },
+    "1628": {
+      "sha256": "903cd67fed487893c7543f7fd10feb1566ca309399fa07fd410372f46cf866e8",
+      "caption": "Books fresh from the presses of Zhytomyr"
+    },
+    "1629": {
+      "sha256": "30fbbc84b7e30b7ff9ce9ea2c34dbb6017dca08e11804f00de49de44184a634d",
+      "caption": "The Temple of Czernowitz"
+    },
+    "1630": {
+      "sha256": "70a07dd7b60b7d8b0d3445328cf4b208724dc97700ce9beb19f43e63636eae78",
+      "caption": "The old Great Synagogue of Iasi, in the snow"
+    },
+    "1631": {
+      "sha256": "c0d1ccbf9d736ad76ceaca586ad3f4d61ff1e7a1174b51a2d5c1abfd9dab439e",
+      "caption": "The Temple of Lvov, under its huge dome"
+    },
+    "1632": {
+      "sha256": "7297ed3b6ad3b6ef7399bc9a63e0925e63f75b7bc2652b5978240e9f1299414d",
+      "caption": "The Great Synagogue of Lodz"
+    },
+    "1633": {
+      "sha256": "5bc379fd842840001870ba69028b2bdb346f51e0b50c8141ee8ad00393756041",
+      "caption": "The historic synagogue in Mexico City"
+    },
+    "1634": {
+      "sha256": "44d150d8c4fea94586aea7a3384ab4208a76159d68e97e81c8ee234753b612ec",
+      "caption": "Sailing into New York, past the Statue of Liberty"
+    },
+    "1635": {
+      "sha256": "63136fd5d9f8340b20936411ba7d2c16ac2579877cea13d0f84bb2758ecefc37",
+      "caption": "The Great Synagogue of Sofia"
     },
     "1636": {
-      "sha256": "84baeca0b75cbcea0db5da47d190901950e5edd8b163c28c6e6625d2e40d19d4",
-      "caption": "Carrying a whole wardrobe through the port"
+      "sha256": "955b45dc51e93331c811864a5ed584c299a66bf0bd6373227c0ed5f39b9617db",
+      "caption": "The White Tower in the port of Saloniki"
     },
     "1637": {
-      "sha256": "6137a80645151968c7cb3880d6f3cba36967ca9d6713521d6efa244e4076dbfb",
-      "caption": "Tickled by ostrich feathers in the port of Aden"
+      "sha256": "2d1b6b7ca345dc02badac8072c04f66a8eec223c6956495c045450f7cfbbfc1d",
+      "caption": "The port of Aden, under its volcanic rocks"
+    },
+    "1638": {
+      "sha256": "6322243f8dfbf777aaa5091ed59b1ddb56d106e830ec3334d3a3e7291bf03745",
+      "caption": "A lane in the old Jewish quarter of Padua"
+    },
+    "1639": {
+      "sha256": "9214238c7cc9789a4b91835acbbeef55b12f93b0320eb6fd3ec412c9575b454b",
+      "caption": "Merchants' houses on the square in Poznan"
+    },
+    "1640": {
+      "sha256": "29eafb139eb84d92850ca3f1d5c05139bb716a2aee8917128459baf970422656",
+      "caption": "The Choral Synagogue of Kovno in autumn"
+    },
+    "1641": {
+      "sha256": "0367fb5aca94d284c7c273f454638c80d2a72407a66448801304ee61128e4f9d",
+      "caption": "The Brodsky Synagogue in Kiev"
+    },
+    "1642": {
+      "sha256": "87126c299206d965bbf10d59a0304d8fa77543edd97219692c10d9e019a3f7fe",
+      "caption": "A street in old Kishinev, with acacias in bloom"
+    },
+    "1643": {
+      "sha256": "2224c4cb01499d0236b444295712d0fb1a942261e416ba9b13a86aad8bc3c3f8",
+      "caption": "The Euclid Avenue Temple in Cleveland"
+    },
+    "1644": {
+      "sha256": "60c4054066d5814f2a75b1f1aace1eaa8b94b07216f555772b2a006d941831ea",
+      "caption": "A synagogue in Toronto on a snowy evening"
     },
     "1645": {
-      "sha256": "c59d2d948a9e57fa690bec3cd7059d533ea5017a7886b1936ba7e7f2848054c3",
-      "caption": "Carrying books through the snow in Krakow"
+      "sha256": "8579fca9ff8ff45cb87d07fbc73efeea10eef5ba78c211677576276eb259cfb7",
+      "caption": "The Old Synagogue of Krakow in the snow"
+    },
+    "1646": {
+      "sha256": "f01f3f9467b21b447cd51c851d8fb6b32b5d0317aeaf24f5310c32654e3fa6d1",
+      "caption": "The Great Choral Synagogue of Riga"
     },
     "1647": {
       "sha256": "b9afe55a16d33d9b18d70e0ec0f8116ca45d74df628cabc0ee181dbdd8a7d8a8",
