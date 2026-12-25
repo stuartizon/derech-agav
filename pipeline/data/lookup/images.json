@@ -932,6 +932,10 @@
       "author": "הארכיון הציוני",
       "licence": "Public domain"
     },
+    "215": {
+      "sha256": "c02c1135127ca265a70e41b056e3d42ff5a69f6c04fe981788b0d6a7f5f5bcf1",
+      "caption": "A mountain like a fortress in the Upper Galilee"
+    },
     "216": {
       "sha256": "18b323e4b444b6d2e35ea2a2eba06dd88d04e41bb0e1410cacbcbdcb1eff6eb5",
       "source": "https://commons.wikimedia.org/wiki/File:Bet_Oren_Pan1s.JPG",
@@ -1006,17 +1010,29 @@
       "sha256": "1094bd472221cc95ccf8a45503b537a4929cd1d54367b94c39083287116421f0",
       "caption": "Sparks fly in one of the street's workshops"
     },
+    "233": {
+      "sha256": "97e97ec2ea9ea69c0fde297667050f2d11b5b67d0b77080dd04c8e83f433464c",
+      "caption": "A small ancient town in the Negev"
+    },
     "234": {
       "sha256": "eafcaef9a4a6af6bf741b66968ee526e1409fe1d00001abc00144b8b30c1550c",
       "source": "https://commons.wikimedia.org/wiki/File:Beit_zuri.jpeg",
       "author": "Unknown author",
       "licence": "Public domain"
     },
+    "235": {
+      "sha256": "08a5bc57e83917a3306f2204896f76b29b5119d6dbd8ff2d978af08614951c66",
+      "caption": "A kibbutz house high above the Sea of Galilee"
+    },
     "236": {
       "sha256": "390d83b2d3fbf0f795a2061f96a7a8f0ba1a4ba24ac0a442a5934f2dc6f00a58",
       "source": "https://commons.wikimedia.org/wiki/File:%D7%90%D7%91%D7%99%D7%A9%D7%99_%D7%98%D7%99%D7%99%D7%9B%D7%A8_078.jpg",
       "author": "avishai teicher",
       "licence": "Public domain"
+    },
+    "237": {
+      "sha256": "0175f429748f29b8468526908d7f5ad929f7faf82f701c0bb9489dd8f28ab7db",
+      "caption": "A water tower and the first huts in the Negev"
     },
     "238": {
       "sha256": "41e606d002cbba4479d27e5f7d3ed81a7a98d7b790a2790474d4465a3267b81f",
@@ -1599,6 +1615,10 @@
       "source": "https://commons.wikimedia.org/wiki/File:Jish_Alef_02.jpg",
       "author": "Yael Alef",
       "licence": "CC BY-SA 3.0"
+    },
+    "389": {
+      "sha256": "fce526cccce712d24cd582518c6733d616a2fbae8333e3a9876a22ceaf134c57",
+      "caption": "The lone oak of Gush Etzion"
     },
     "390": {
       "sha256": "8ecaf62524ceba0504fff01e85019a8d609ed75d16eeaf12180644294c2da9af",
@@ -2268,6 +2288,10 @@
       "sha256": "7176e5bcb4d3f92a12f2d6d0f71f1b6767e41b8bc3d0e2447f4f2b2ec0780cef",
       "caption": "The mule refuses to plow any more"
     },
+    "557": {
+      "sha256": "67a065835e011f5f74afee0453eecfab79c8873ed22c317986fc778ae8e511d1",
+      "caption": "A moneychanger's table by Jaffa Port"
+    },
     "558": {
       "sha256": "3c65eae163c35a71406fc0d809a6fb8af3f8409657d3356e07c69176076dc077",
       "caption": "A squill in flower just before the first rain"
@@ -2315,6 +2339,10 @@
     "567": {
       "sha256": "ead810e990274f2a6778857202d37d8369cd7dbcddc538ef109cb7f0c8454387",
       "caption": "Tel Aviv's first electric lamp, in 1923"
+    },
+    "570": {
+      "sha256": "585d0413736448bb2320b4dc5bb793117b7c3678cc20fc8139eb64c8220554cf",
+      "caption": "A light plane guards the Tel Aviv shore, 1948"
     },
     "572": {
       "sha256": "2239420cb67147bd3e1e18f430904ef480d793260e3a7e79c82847c2ab6a762a",
@@ -2490,6 +2518,10 @@
       "sha256": "1c87ac5ff00e052b09e48c503238689dc30f5cbfd03f6227cbe71a54a8664572",
       "caption": "In his parable, a boy draws targets around arrows"
     },
+    "619": {
+      "sha256": "bde635f03664dc4cc5e1a4bd01e905430acad27f4d29c065f16cbe9cad1f0731",
+      "caption": "A shield that has stood up to many blows"
+    },
     "621": {
       "sha256": "6446c7a3ca0d37ece786952f59961b2bd5dfeed3ab498c2c5ba0a549b7993ef3",
       "caption": "Carrying a calf home in one of the first villages"
@@ -2584,6 +2616,10 @@
       "sha256": "be01b4d5be58f2b86dc4878b1f85fbac34cf0c8c38b60f7f69a2a43ef2e883f7",
       "caption": "A bow saw cuts through a thick beam"
     },
+    "645": {
+      "sha256": "e5b627731ae505dc6a6390ab78ebb34af9a9efac2a16bb2d0c03b32048fe4dd3",
+      "caption": "A post on the hill guards the road below"
+    },
     "646": {
       "sha256": "c2df8b6ca010c5206481b1bc6d9ce982b2fe5695848e32aa05d45219cda30893",
       "source": "https://commons.wikimedia.org/wiki/File:Police_Training_School_(12).JPG",
@@ -2615,6 +2651,10 @@
     "651": {
       "sha256": "fd778eb9329194a205450cb20b6c44464b40646e43ce676136896f07c3c72bad",
       "caption": "Curls of wood under a carpenter's plane"
+    },
+    "652": {
+      "sha256": "7e255f3bf1484e62bfa01556a9ae8cb0b4bcd1f749a2301395c5db6983fa388b",
+      "caption": "On guard in a tall fur hat, 1936"
     },
     "654": {
       "sha256": "45160351c1ced2b3aa7edb21b99709064ec9f39e113ef167fd252e1a3b215532",
@@ -2796,6 +2836,10 @@
       "author": "IssamBarhoumi",
       "licence": "CC BY-SA 4.0"
     },
+    "696": {
+      "sha256": "7e6188fe3b57e426ed97cda4b469ed0f80654ef49f5c743db28bdea780679e5b",
+      "caption": "Floating down under his parachute"
+    },
     "697": {
       "sha256": "11b3d2435f4f99f0ff885ab0b8b675ed0f9b6bd253c8933d0099fd2c1a4781e8",
       "source": "https://commons.wikimedia.org/wiki/File:Hazsfirah22.jpg",
@@ -2833,6 +2877,10 @@
       "source": "https://commons.wikimedia.org/wiki/File:Eleazar_ben_Killir_(FL12174127).jpg",
       "author": "M. Poppelauer",
       "licence": "Public domain"
+    },
+    "704": {
+      "sha256": "5a4b5283af17b1ba04b5f18da69979d0fb9706938212e3e1d8823a66017cd8f0",
+      "caption": "Sharp shooting, close to the bullseye"
     },
     "705": {
       "sha256": "e7a0cdfb3b61cb158ba420a5d91feb3d4f2609f22da0dede3b76a420adb0346f",
@@ -3820,6 +3868,10 @@
       "sha256": "91583cdfd25ec02c507a45f86606c4a6c4319c02f52f7daa9d6b8918ae0a1e4b",
       "caption": "The King's Mountain: the hills of Judea"
     },
+    "945": {
+      "sha256": "1324409500e169789e14946a62fa36a332f61c2a8f19842521760bec0aff681b",
+      "caption": "Rows of gold, as in the book's name"
+    },
     "946": {
       "sha256": "4dfd457840094a990f0b4106c6bd83d38babc519d1b00b41d590ee53def46160",
       "source": "https://commons.wikimedia.org/wiki/File:Zygmunt_Turkow.jpg",
@@ -3874,6 +3926,14 @@
       "author": "Š. Bajeris ( Laisvės Al. 58, Kaunas)",
       "licence": "Public domain"
     },
+    "958": {
+      "sha256": "0e0892bff276aa83af235e37b54fa44fedf1ae809b38b2678b86780226c9653b",
+      "caption": "Street number 11, in Hebrew letters"
+    },
+    "960": {
+      "sha256": "7b09117cf0c39ee578ea621933d3d10bad63af26a1efb8cdda3cddae2e075512",
+      "caption": "Street number 12, in Hebrew letters"
+    },
     "961": {
       "sha256": "946be40a9717634a3d8876153e0587c9501b1badf89464aa0d61e1fa8f3030df",
       "source": "https://commons.wikimedia.org/wiki/File:Yavneel.JPG",
@@ -3884,6 +3944,10 @@
       "sha256": "ee5398e26b6abd392f9240b9d8697401714f242ac87d571e1fc63d5fc6548fea",
       "caption": "Smuggled out of Jerusalem to reach Yavne"
     },
+    "963": {
+      "sha256": "97796beecd4c0d6c9eb12345aa93bb233c6f6217a5481524f84818c22514fdb8",
+      "caption": "Street number 13, in Hebrew letters"
+    },
     "965": {
       "sha256": "a045870da17d8a6e23e9424320a4ff9237bae1f2c4bc84413b9d201abe2e3356",
       "source": "https://commons.wikimedia.org/wiki/File:Jagur_080.jpg",
@@ -3893,6 +3957,10 @@
     "966": {
       "sha256": "1f6095b8ec71f2870d82858b2bb1799cf1988884b5b543ff34d78c8461b0ce07",
       "caption": "Bread earned by the work of one's hands"
+    },
+    "967": {
+      "sha256": "9fdd416583c5c64ba90efcbed76701406abb479454fdc5857f4d7ec5b86b241e",
+      "caption": "A Tel Aviv bus of about 1930"
     },
     "968": {
       "sha256": "74919ee10fe6b5c72d807087c423cc1133e70a07e639603db01303ef3cf21980",
@@ -3919,6 +3987,10 @@
       "source": "https://commons.wikimedia.org/wiki/File:Yehoash.jpg",
       "author": "Unknown author",
       "licence": "Public domain"
+    },
+    "973": {
+      "sha256": "993be3267df8cf53b9ba41d0221505aa059619bac1a484778e0561768f1afab7",
+      "caption": "Battling the Roman ships off Jaffa"
     },
     "974": {
       "sha256": "5727974739ebb89b994d1542bd8b5b3d1c7d9f6ae0ad4b772dce3290efbbb742",
@@ -4051,6 +4123,10 @@
     "1005": {
       "sha256": "cbb5239ac02b04e2aaf0d511c69e17a754d01f42b7e7df5279759a16625c139f",
       "caption": "Catching the first rain of autumn"
+    },
+    "1009": {
+      "sha256": "74d5784ecbf07fe25a5350b27bd034e1dbd75760ff4680b80612144728900baa",
+      "caption": "A precious stone shining bright"
     },
     "1010": {
       "sha256": "6b916fc41612dfa893047149f6203255a8af8f63d921950fba8d079e354e3605",
@@ -4314,6 +4390,10 @@
       "author": "Zoltan Kluger, 1946",
       "licence": "Public domain"
     },
+    "1072": {
+      "sha256": "007a6e5cc6588f085c238bc8db79ab599352cf82471568e700b4565bfdd2863e",
+      "caption": "More stars than anyone could count"
+    },
     "1073": {
       "sha256": "b7b55ab30534a18dd3bbfd6f6960bd01be55b9bd9b1dc7a157cac58656434e42",
       "source": "https://commons.wikimedia.org/wiki/File:Korazim.jpg",
@@ -4373,6 +4453,10 @@
       "source": "https://commons.wikimedia.org/wiki/File:Kerem_hatemanim05-bird_view.jpg",
       "author": "User:Sambach",
       "licence": "CC BY-SA 2.5"
+    },
+    "1087": {
+      "sha256": "d5070f27a85d12164aa8faac64786584bfcfa4476d51d0a6fced6ead1d4b3a7e",
+      "caption": "A lovely vineyard, as in the journal's name"
     },
     "1088": {
       "sha256": "fffb7438e174b7117f60521aa83601891237b8241d1d56e9bdb6e35141fcac00",
@@ -4461,6 +4545,10 @@
     "1113": {
       "sha256": "b555f542bd4676d7b60c9a8d0d9a3fd63522b79ab380f8c45d55f3a486e16f49",
       "caption": "Ripe almonds split their husks"
+    },
+    "1114": {
+      "sha256": "e4feeea0bd4b906984e54e2e9baa46be55db4dda3e8cfa7495a903ffc7729507",
+      "caption": "Bringing ammunition to the Gallipoli trenches"
     },
     "1116": {
       "sha256": "babd00c88cd4155ae9cec8eecfb6bd76c6a7be1c2a3785d3d522fb51b91339d2",
@@ -4674,6 +4762,10 @@
       "author": "Unknown author",
       "licence": "Public domain"
     },
+    "1167": {
+      "sha256": "2adff9c505001bf014a6bd2e650b0aa50af34a68989c4e96df7f7a4770083ba7",
+      "caption": "The very best peach in the crate"
+    },
     "1168": {
       "sha256": "be75a291c34634c7445c8e358ead710641405a76fd240c1432fcd4857e053092",
       "source": "https://commons.wikimedia.org/wiki/File:Old_Security_House_(1948),_in_Mivtakhim,_Israel.jpg",
@@ -4685,6 +4777,10 @@
       "source": "https://commons.wikimedia.org/wiki/File:%D7%9E%D7%95%D7%A9%D7%91_%D7%9E%D7%91%D7%A7%D7%99%D7%A2%D7%99%D7%9D.jpg",
       "author": "דיתי הורביץ- ארד",
       "licence": "CC BY-SA 4.0"
+    },
+    "1171": {
+      "sha256": "e3727174132d2b31508ca950bd6c36eaedc7d63f3532703ca69e32721461f79e",
+      "caption": "Calling out good news from the hilltop"
     },
     "1173": {
       "sha256": "2c4f8e11a6a4142813c8613b2b52deb1b312ea7e6d22685346effc13a579522f",
@@ -5106,6 +5202,10 @@
       "sha256": "1520fba51a5b2275c846167a07f30c040ee5c86a4bf87e2702ef1fb689e10ae5",
       "caption": "A camel meets the first train, in 1892"
     },
+    "1271": {
+      "sha256": "bfbcfca75b8dd44d29868aad3e436433589f3eb4f42ca96dadc22acedeada970",
+      "caption": "Suitcases at the door of the first home"
+    },
     "1273": {
       "sha256": "5b8d3eedbc8d144aa6a00b655c7c1e9ea72badaab08ea444315534aa82d81028",
       "source": "https://commons.wikimedia.org/wiki/File:Mesilat_Yesharim.jpg",
@@ -5298,11 +5398,19 @@
       "sha256": "b594e261a4e17c21c2048bd830baa523a737e0c64831b13c97b5321e7cbb3c02",
       "caption": "A spear's shadow falls on the wall of his tent"
     },
+    "1328": {
+      "sha256": "01e91e1eb39ea669e12f514a07fd7b7b9cf1739852e50a912863c73569c27d93",
+      "caption": "Street number 55, in Hebrew letters"
+    },
     "1329": {
       "sha256": "a3dbe194334f24d895288c7b4e8945d6284ef8afecf09266affb74ad0f54ae6f",
       "source": "https://commons.wikimedia.org/wiki/File:%D7%A0%D7%94%D7%9C%D7%9C_-_%D7%96%D7%90%D7%91_%D7%A9%D7%98%D7%99%D7%99%D7%9F.jpg",
       "author": "ZeevStein",
       "licence": "CC BY-SA 4.0"
+    },
+    "1330": {
+      "sha256": "07176c6353ffe99bc811c348a8df98a09fe5c9ecd575130a58976010c8a14c25",
+      "caption": "Learning at the great yeshiva of Nehardea"
     },
     "1331": {
       "sha256": "d4013cf49348cd0279f1d5ec647cca3d6c6f86a1d02d9e4e0e7ccfa8f8a55d00",
@@ -5342,6 +5450,14 @@
       "author": "SuperJew",
       "licence": "CC BY-SA 3.0"
     },
+    "1342": {
+      "sha256": "9a923a27e67da9ccfa09bac23422e9c2d85ffce8d50cceeacafbe5113cc9df28",
+      "caption": "Street number 57, in Hebrew letters"
+    },
+    "1343": {
+      "sha256": "fe3824c34c188d1be90a87312f13207b80b4e2bc2d5958f323e88cad0a8552aa",
+      "caption": "Street number 58, in Hebrew letters"
+    },
     "1344": {
       "sha256": "32b8fc74a788ebb4fa482c8bcf93e98d701ff5ac3b7518867e736d6e47697629",
       "source": "https://commons.wikimedia.org/wiki/File:Mordecai-Manuel-Noah.png",
@@ -5376,6 +5492,14 @@
       "author": "הדס",
       "licence": "CC BY-SA 3.0"
     },
+    "1351": {
+      "sha256": "c177925752d35cafaa55e239d27aec51b960efc980190276f24cd54122e689c9",
+      "caption": "A courtyard in old Jerusalem"
+    },
+    "1352": {
+      "sha256": "68645a272854bc16fd127ad76fff6526dcd65948de72eee4193afcd47bb8bec2",
+      "caption": "Eucalyptus trees at the edge of a marsh"
+    },
     "1353": {
       "sha256": "62e1e6b7dcb10632682a969a1fb6fa3f38814fd629a7d8cb632c813e33beaefe",
       "source": "https://commons.wikimedia.org/wiki/File:%D7%9E%D7%93%D7%A8%D7%97%D7%95%D7%91_%D7%A0%D7%97%D7%9C%D7%AA_%D7%91%D7%A0%D7%99%D7%9E%D7%99%D7%9F.jpg",
@@ -5387,6 +5511,10 @@
       "source": "https://commons.wikimedia.org/wiki/File:Nahalat_Yitzhak_Memorial_in_Tel_Aviv.JPG",
       "author": "Avi1111 dr. avishai teicher",
       "licence": "CC BY 3.0"
+    },
+    "1355": {
+      "sha256": "6cb4b4cb815cb7c7db1f4ae623319031dc5e5687fd393bc37f4e23b82506e9e1",
+      "caption": "A hand on the shoulder to comfort a friend"
     },
     "1356": {
       "sha256": "94db4e49fa52b020d3da79e8f99f7bc76207173face9bb89d3d28fffd058799f",
@@ -5407,6 +5535,10 @@
     "1359": {
       "sha256": "423b2aa05c49c59d51f518d432514bbc55d73b818bac9c03a6b04fd8492b241e",
       "caption": "First into the sea, before it parts, in legend"
+    },
+    "1360": {
+      "sha256": "2322de85b9039c968db7ae20f125e89d7dbc4d31681da56563b6ec3265e2847a",
+      "caption": "Street number 59, in Hebrew letters"
     },
     "1361": {
       "sha256": "1b3cc7ce8791b01cab0b1bed19f61c4b412fe117dc0e78adcad84c92ba82b92e",
@@ -5484,6 +5616,10 @@
       "author": "Unknown author",
       "licence": "Public domain"
     },
+    "1383": {
+      "sha256": "315c2db9e2c4cbae60420ca25ed8311ba8813205d6f74ac26590a83aaa78db23",
+      "caption": "A plant found only in old field guides"
+    },
     "1384": {
       "sha256": "91c544b5806e88ee4e06bd5e7ce709a056bc760698b3654fe20795ad5284f76e",
       "source": "https://commons.wikimedia.org/wiki/File:Uzi_Narkis_1959.jpg",
@@ -5531,6 +5667,10 @@
       "source": "https://commons.wikimedia.org/wiki/File:Ilania_7.JPG",
       "author": "User:Ravit",
       "licence": "Public domain"
+    },
+    "1400": {
+      "sha256": "0f904b81631e77397c9184dab9b51cfcd1d27416068a334a1c314857c8cda450",
+      "caption": "Street number 65, in Hebrew letters"
     },
     "1401": {
       "sha256": "d4da50e85a34a496b47ac66bb47534753d1ed8ff617987291385ded8e0f92b6b",
@@ -5744,6 +5884,10 @@
       "author": "לא ידוע (Transfered by מתניה /Original uploaded by עפולה )",
       "licence": "Public domain"
     },
+    "1453": {
+      "sha256": "de8967ce56698816484ba5792857790230a2289509c7362afb7d4c36f5c3857c",
+      "caption": "A helping hand up the rock"
+    },
     "1456": {
       "sha256": "9818898d9752234521b60eec221bdae556f55380d3b370d02de4a625a2a31fb2",
       "source": "https://commons.wikimedia.org/wiki/File:Cichorium_pumilum.jpg",
@@ -5808,6 +5952,10 @@
       "author": "אין מידע",
       "licence": "Public domain"
     },
+    "1469": {
+      "sha256": "adc6d0d7d63513de0e0a6cb8b6b95a88409fb781b65f4297979dbcb5359339a6",
+      "caption": "Old olive trees below Safed"
+    },
     "1470": {
       "sha256": "a564b409c5506f59ea34b5c1482f5394fe56071cdaca6388d8f841388cfbdd9b",
       "source": "https://commons.wikimedia.org/wiki/File:E%C3%AFn-_Harod_Kibboutz_view.jpg",
@@ -5819,6 +5967,10 @@
       "source": "https://commons.wikimedia.org/wiki/File:%D7%A1%D7%A4%D7%A8_%D7%A2%D7%99%D7%9F_%D7%99%D7%A2%D7%A7%D7%91_%D7%93%D7%A4%D7%95%D7%A1_%D7%95%D7%99%D7%9C%D7%A0%D7%94.jpg",
       "author": "Sije",
       "licence": "CC BY-SA 4.0"
+    },
+    "1472": {
+      "sha256": "e18327cc9ac115845e70726bbee8de6dc9851e1e2b35eb92298fdd0611197de5",
+      "caption": "Sunrise over the city of the sun"
     },
     "1473": {
       "sha256": "365db82f76dd9023d54e418ce425849f47870ce454151218a75687c7b4acf640",
@@ -5886,6 +6038,10 @@
       "author": "Tzafrir",
       "licence": "CC BY-SA 3.0"
     },
+    "1488": {
+      "sha256": "e8ec04a40d38363663ca62eee0d6ac50708a3ccc4a4a00b4aa6dc8238a7c6a4f",
+      "caption": "One family's tent in a transit camp, 1950"
+    },
     "1489": {
       "sha256": "3c5d972aeffc4bf92e04df666dbd32f33bdfdab08a9724b8a4a85490bbb3f5f9",
       "caption": "With a rose and a book of love poems"
@@ -5895,6 +6051,10 @@
       "source": "https://commons.wikimedia.org/wiki/File:EmekAyalon.jpg",
       "author": "Maglanist ( talk )",
       "licence": "CC BY-SA 3.0"
+    },
+    "1491": {
+      "sha256": "8bbae11ebe2e50580614a7dd96345dcbe23bd4281b4ecc3fc4bf7b7fa0d67edd",
+      "caption": "A green valley in the dry Judean hills"
     },
     "1493": {
       "sha256": "95b1b4702543e79b47b51540dc3d5a87e436557dd28f19e83447cd2b69468765",
@@ -5909,6 +6069,10 @@
       "source": "https://commons.wikimedia.org/wiki/File:Albert_Abraham_Antebi.jpg",
       "author": "Unknown author",
       "licence": "Public domain"
+    },
+    "1497": {
+      "sha256": "f8bb15648a0e6570d9ffe7b2d19c8cf61c04c68a03ed22933df7cbe4bb28a811",
+      "caption": "The open gate of Anatot, a city of refuge"
     },
     "1498": {
       "sha256": "33d2c12cb334b96680bb969b90067ccb43f3367ba57b3d2a38e1a1db816b6ff2",
@@ -5933,6 +6097,14 @@
       "source": "https://commons.wikimedia.org/wiki/File:Grave_of_Amichai_and_Tsipora_Paglin.JPG",
       "author": "דוד שי",
       "licence": "CC BY-SA 3.0"
+    },
+    "1504": {
+      "sha256": "b9502da4c3c1859595c9cd3d357967b9e7c71ca3addcd098641e360500435cef",
+      "caption": "A corner of the field, left for the poor"
+    },
+    "1505": {
+      "sha256": "747afa8f84e7c20df370fef2e6f66fb795496394b0761adf4001fa4c33fbd8cf",
+      "caption": "Street number 84, in Hebrew letters"
     },
     "1506": {
       "sha256": "17b1ea83489f80ea164ec474067402e69abe031a6e1ed97b0360dfb77379d9e8",
@@ -6060,6 +6232,10 @@
       "author": "Hajotthu",
       "licence": "CC BY-SA 3.0"
     },
+    "1539": {
+      "sha256": "de4dfd1888ecb42c1cdbe24d702c3022f1690ba150ffb857fc2970b157b53bd3",
+      "caption": "Nobody knows who she is"
+    },
     "1540": {
       "sha256": "9cf29813d55a1fbaa8160c9be26c5717694a19672915aee8cff5ef77be9fe993",
       "source": "https://commons.wikimedia.org/wiki/File:David_Florentin.jpg",
@@ -6174,6 +6350,10 @@
       "author": "אנשי תנועת הנוער בית\"ר ורשה 1939",
       "licence": "Public domain"
     },
+    "1562": {
+      "sha256": "866d89a93dcc84054868db5d500ac57b320108186642a46bb9e7f7b7ea2e4c7b",
+      "caption": "A cowshed in the Jezreel Valley"
+    },
     "1563": {
       "sha256": "26e76ea1a1ce3821c872932fbc4475c11e5be0fe2ab21187575d3e98053072f3",
       "caption": "Wildflowers cover the hills in spring"
@@ -6189,6 +6369,10 @@
       "source": "https://commons.wikimedia.org/wiki/File:%D7%A9%D7%A2%D7%A8_%D7%A4%D7%A8%D7%99_%D7%9E%D7%92%D7%93%D7%99%D7%9D_%D7%A9%D7%A0%D7%AA_%D7%AA%D7%A7%D7%9E%D7%96.jpg",
       "author": "https://beta.hebrewbooks.org/41250",
       "licence": "Public domain"
+    },
+    "1566": {
+      "sha256": "ec852680d31d81745cd1b487074adc85c4d88ae647c291c52ec6caa33ab8e585",
+      "caption": "Golden fruit on the tree of life"
     },
     "1567": {
       "sha256": "84dbadc64de057605e1b4482656cfde6ae1b220880b98a6da598d0df19feaa0a",
@@ -6297,6 +6481,10 @@
       "source": "https://commons.wikimedia.org/wiki/File:SidonNewCity.jpg",
       "author": "Heretiq",
       "licence": "CC BY-SA 2.5"
+    },
+    "1593": {
+      "sha256": "4fa9996aa271fd20d246cfa57a96e011fdde95ce34c3137bd1a62325f6d570e1",
+      "caption": "A lyre by the water, longing for Zion"
     },
     "1594": {
       "sha256": "3b954eff78d247e5957a069616b97f15e0d34505a59f9e39763aa5ca39137a60",
@@ -6706,6 +6894,10 @@
       "author": "Ynhockey / Haganah",
       "licence": "CC BY-SA 3.0"
     },
+    "1691": {
+      "sha256": "6bd4329c22564d779a64c4c8277ef577b736b7d2e156a4e8c62259eec9708eba",
+      "caption": "Scrolls in clay jars, for the city of the book"
+    },
     "1692": {
       "sha256": "1ad565f1206d0d61b066ffc2d1b19b9c148f5eef95dfdb50467a214c3832dcff",
       "source": "https://commons.wikimedia.org/wiki/File:Newe_Gan_015.jpg",
@@ -6723,6 +6915,14 @@
       "source": "https://commons.wikimedia.org/wiki/File:Johann_Kremenezky_(crop).jpg",
       "author": "Shmuel Joseph Schweig",
       "licence": "Public domain"
+    },
+    "1695": {
+      "sha256": "268ab152cecd7858c41e861f2c1f20ba6d4ab29141a829c76cd4aaffb2957738",
+      "caption": "A certificate for a gift that built a village"
+    },
+    "1696": {
+      "sha256": "34a6450500c41365ffda8916d403c42f7881787bda990c71a9458dd299abedb1",
+      "caption": "The blue box that stood in every home"
     },
     "1697": {
       "sha256": "f0953a04668d24ef3ec7b137b82f42585c37a4bfd7d4c645530493a0902616fb",
@@ -6970,6 +7170,10 @@
       "author": "Unknown author",
       "licence": "Public domain"
     },
+    "1758": {
+      "sha256": "28eef8614899e1548ce8ca6e51a5c3280c6e4aa923f137c37086b0db47546501",
+      "caption": "A row of houses along a long hilltop"
+    },
     "1760": {
       "sha256": "ef57b7945c003d0f24a03866063e9020b679b497521586c0fcb94807e5905da8",
       "caption": "Writing his diary as a goat eats the pages"
@@ -7001,6 +7205,10 @@
       "source": "https://commons.wikimedia.org/wiki/File:Julius_Schnorr_von_Carolsfeld-_Ruth_im_Feld_des_Boaz.jpg",
       "author": "Julius Schnorr von Carolsfeld",
       "licence": "Public domain"
+    },
+    "1769": {
+      "sha256": "d0088b69547b678e65a98dea5d8ebc0489ccbe4854af0112c1405284c0e8534a",
+      "caption": "A secret, safely locked away"
     },
     "1770": {
       "sha256": "5ea2b3fb668b7558c689576ab5fb0c6405d6912bb19db40d64c49d22da2f9c6f",
@@ -7092,6 +7300,10 @@
       "author": "Rembrandt",
       "licence": "Public domain"
     },
+    "1789": {
+      "sha256": "fa0838c2edfb7b59c7d95a3a0c2d22fcc767f873dd88f44a1f22d6a33a5b69dc",
+      "caption": "A village high on its hilltop"
+    },
     "1790": {
       "sha256": "1642cb77f83ed41754b08cc0c2fa90b767333e2f86367a94c7603bb58c866caa",
       "source": "https://commons.wikimedia.org/wiki/File:Nice_house_in_ramot_naftali.jpg",
@@ -7113,6 +7325,10 @@
     "1794": {
       "sha256": "b1ca5a8f823bcca4f14c640d7e11c195094c09aeb0ce2cb7a1f91629aa95014e",
       "caption": "Chocolate, as the first factory stood here"
+    },
+    "1795": {
+      "sha256": "6178bbde9f98945b092c63d2c56faff3e9e09c63eade5e7814541cd6808fe9c0",
+      "caption": "Tents in the desert, on the way from Egypt"
     },
     "1797": {
       "sha256": "855019028ef9ecf7bd507714586ce0ee6e83cc558768c952a1827ed21112b349",
@@ -7320,6 +7536,10 @@
       "sha256": "107c487a65a94220f14630cb54579fd8de86f7a99ca0592b33c0a813aadf71e9",
       "caption": "Writing down every word of Rabbi Nachman"
     },
+    "1851": {
+      "sha256": "a4c40075f1e6b677aef3c294396b3b751a457275dd15c376ff90ba179ac4ee6f",
+      "caption": "A secret letter under the magnifying glass"
+    },
     "1852": {
       "sha256": "25add17a3c1c9d38b9f2b992c98ce8508099ad7ef3f2a69d121c42412d10771c",
       "caption": "Three ears of barley, up close"
@@ -7416,6 +7636,14 @@
       "author": "Photograph taken by דוד סאבונג'י. Scanned by אור אלכסנדרוביץ'.",
       "licence": "Public domain"
     },
+    "1872": {
+      "sha256": "4b5e6eaa93dd61c275a61129643ebe943a4bb433460a42261303365ccecb70fc",
+      "caption": "The three arrows of the Southern Front"
+    },
+    "1874": {
+      "sha256": "143137c362bdb2ca11157b32a6b3fc2d82ff76f9b6d3f3e72c50d6aa51b932cc",
+      "caption": "A wolf and a lamb, at peace"
+    },
     "1875": {
       "sha256": "43657a5ebed41edc39af09baeb790bbcea723478a7a1d6329b84026e9c82d608",
       "source": "https://commons.wikimedia.org/wiki/File:Simeon_Solomon,_King_Solomon,_1872_or_1874,_NGA_76152_(cropped).jpg",
@@ -7455,6 +7683,10 @@
       "source": "https://commons.wikimedia.org/wiki/File:Flickr_-_don_macauley_-_Happy_woman.jpg",
       "author": "Donald Macauley",
       "licence": "CC BY-SA 2.0"
+    },
+    "1884": {
+      "sha256": "9550fe5f10448cb67af09d3e59658a77c0417155a6f2189643fc051054184314",
+      "caption": "A secret radio station on the air"
     },
     "1885": {
       "sha256": "2b2be4b020599a1431a89a82b60c5bc0db8f67040fe61fc4ed7226cc93e7060c",
@@ -7550,6 +7782,10 @@
       "sha256": "1964252392bb0cc726386b7da47d9257b09e53b59e2fe715df181497540f5265",
       "caption": "The road to Jerusalem enters the mountains"
     },
+    "1906": {
+      "sha256": "fa6400fe95f22475d6ff314280cf706576036e118c7a7a44b9c6ee0f47a10eeb",
+      "caption": "Jaffa's gate to the sea"
+    },
     "1907": {
       "sha256": "5b293e6844b370f71dc0c0e01eee1ba4ecbf175644f150d41ac8c71de059d86a",
       "caption": "The bronze gate floats to Jaffa, in legend"
@@ -7638,6 +7874,10 @@
       "author": "GPO Photographer",
       "licence": "Public domain"
     },
+    "1927": {
+      "sha256": "53681df7c78d45f4bc684a1e933f4bebfb576e31e692bc9d792156b46e2d4163",
+      "caption": "The bride and groom are lifted up in joy"
+    },
     "1928": {
       "sha256": "4ff5cc9142438b6d371d6f1623f9d1e61122030b963c113fbf762ddf54473a5a",
       "source": "https://commons.wikimedia.org/wiki/File:%D7%A6%D7%A0%D7%97%D7%A0%D7%99%D7%9D_%D7%91%D7%9B%D7%95%D7%AA%D7%9C_%D7%94%D7%9E%D7%A2%D7%A8%D7%91%D7%99.jpg",
@@ -7672,6 +7912,10 @@
       "sha256": "7524c2935bf7c9ad9e94c0b0129b1b9cd696aa2874a9abeb9e4bdd949ccc9d03",
       "caption": "Admiring the bronze bowl he has just made"
     },
+    "1936": {
+      "sha256": "3486b005debd47c13c52b5bceb45b3a8d0a7579bcd41795188131184c830e587",
+      "caption": "The teachings that weren't included in the Mishnah"
+    },
     "1937": {
       "sha256": "0aa6d4dcd36f5a44e5ee03c19a675bad1b5bab83dfa90b8e1ccf2218556fa14e",
       "source": "https://commons.wikimedia.org/wiki/File:%D7%9E%D7%99%D7%A6%D7%92_%D7%AA%D7%95%D7%A6%D7%A8%D7%AA_%D7%94%D7%90%D7%A8%D7%A5_%D7%A9%D7%9C_%D7%93%D7%95%D7%93_%D7%98%D7%A8%D7%98%D7%A7%D7%95%D7%91%D7%A8_%D7%91%D7%9E%D7%A8%D7%9B%D7%96_%D7%A1%D7%95%D7%96%D7%9F_%D7%93%D7%9C%D7%9C_%D7%91%D7%A0%D7%95%D7%95%D7%94_%D7%A6%D7%93%D7%A7_%D7%91%D7%AA%D7%9C_%D7%90%D7%91%D7%99%D7%91_55.jpg",
@@ -7683,6 +7927,10 @@
       "source": "https://commons.wikimedia.org/wiki/File:Wild_mulberry.jpg",
       "author": "Geo Lightspeed7",
       "licence": "CC BY-SA 4.0"
+    },
+    "1940": {
+      "sha256": "e1efe32bb8ec5fa17a5e2112d314fdb170f5f49fdfba41c16d8843af6cb3e381",
+      "caption": "The pen argues with the sword, a tale in the book"
     },
     "1942": {
       "sha256": "1174bf78d4bfba8ce444df3ff4583fb6a1300cb2a881caf5e39c87448d616ac4",
@@ -7735,6 +7983,10 @@
       "source": "https://commons.wikimedia.org/wiki/File:Honeycrisp.jpg",
       "author": "Jonathunder",
       "licence": "CC BY-SA 3.0"
+    },
+    "1953": {
+      "sha256": "047d5b723f4a72827668548d2e26b875f4f011d1b9fdb8656f2d7796a35d983b",
+      "caption": "A ram's horn, ready to sound the alarm in Tekoa"
     },
     "1956": {
       "sha256": "0f2687d0e80a5e40e9db98fc984829ae2eb157f3aa32de79d3db5181c2d3f218",
@@ -8045,6 +8297,10 @@
       "source": "https://commons.wikimedia.org/wiki/File:Yossi_Yadin_1957.jpg",
       "author": "Fritz Cohen",
       "licence": "Public domain"
+    },
+    "2051": {
+      "sha256": "bc211180ffc32d74c4cb9dc0e747941ac3c3f03c0fe13738434e2b5b6755cc92",
+      "caption": "Songs by the campfire at summer camp"
     },
     "2055": {
       "sha256": "5997f3b60e79b07259e385baa6b4c996e9d6a8a6861d9f94f91d847ba9b82343",
