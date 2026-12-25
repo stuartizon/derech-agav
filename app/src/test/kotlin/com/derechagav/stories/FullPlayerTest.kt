@@ -3,9 +3,11 @@ package com.derechagav.stories
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.getBoundsInRoot
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onNodeWithContentDescription
+import androidx.compose.ui.test.onNodeWithText
 import org.junit.Assert.assertEquals
 import org.junit.Rule
 import org.junit.Test
@@ -40,5 +42,25 @@ class FullPlayerTest {
         composeRule.waitForIdle()
 
         assertEquals(short, composeRule.onNodeWithContentDescription("Pause").getBoundsInRoot().top)
+    }
+
+    @Test
+    fun `a caption keeps the controls where a picture without one has them`() {
+        val picture = dizengoffPicture()
+        val plain = playing("Meir Dizengoff", "Dizengoff")
+        var nowPlaying by mutableStateOf(plain.copy(story = plain.story.copy(picture = picture)))
+        composeRule.setContent { FullPlayer(nowPlaying, PlayerControls(), onMinimize = {}) }
+        val uncaptioned = composeRule.onNodeWithContentDescription("Pause").getBoundsInRoot().top
+
+        val captioned = picture.copy(
+            caption = "On his horse, on the way to the town hall",
+            credit = Credit(author = "Artist's impression", licence = "made with Gemini"),
+        )
+        nowPlaying = plain.copy(story = plain.story.copy(picture = captioned))
+        composeRule.waitForIdle()
+
+        composeRule.onNodeWithText("On his horse, on the way to the town hall").assertIsDisplayed()
+        composeRule.onNodeWithText("Artist's impression, made with Gemini").assertIsDisplayed()
+        assertEquals(uncaptioned, composeRule.onNodeWithContentDescription("Pause").getBoundsInRoot().top)
     }
 }

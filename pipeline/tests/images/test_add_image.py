@@ -84,6 +84,34 @@ def test_a_portrait_made_with_gemini_has_no_source(images: Path) -> None:
     assert json.loads(images.read_text())["images"]["70"] == PORTRAIT
 
 
+def test_lists_the_caption_with_the_credit(images: Path) -> None:
+    add_image(
+        "70",
+        photo(),
+        PORTRAIT,
+        STORIES,
+        images,
+        images.parent / "images",
+        caption="Pelted with etrogs",
+    )
+
+    listed = json.loads(images.read_text())["images"]["70"]
+    assert listed == {**PORTRAIT, "caption": "Pelted with etrogs"}
+
+
+def test_refuses_a_caption_too_long_for_its_line(images: Path) -> None:
+    with pytest.raises(ImageError, match="51"):
+        add_image(
+            "70",
+            photo(),
+            PORTRAIT,
+            STORIES,
+            images,
+            images.parent / "images",
+            caption="x" * 51,
+        )
+
+
 def test_refuses_a_photo_with_no_source(images: Path) -> None:
     credit = {"author": "Hayez", "licence": "Public domain"}
 

@@ -53,6 +53,16 @@ def test_a_new_text_recording_or_picture_changes_the_date_to_now() -> None:
     assert edited_dates(after, RECORDINGS, before, old, NOW) == {"1": NOW, "2": NOW, "3": NOW}
 
 
+def test_a_new_caption_changes_the_date_to_now() -> None:
+    before = story(1, picture="p1")
+    after = story(1, picture="p1")
+    after["picture"]["caption"] = "At his desk"
+
+    dates = edited_dates(stories(after), RECORDINGS, stories(before), {"1": "2026-12-01"}, NOW)
+
+    assert dates == {"1": NOW}
+
+
 def test_a_story_published_for_the_first_time_was_changed_now() -> None:
     assert edited_dates(stories(story(1), story(4)), RECORDINGS, stories(story(1)), {}, NOW) == {
         "1": "2026-12-10T09:00:00Z",
