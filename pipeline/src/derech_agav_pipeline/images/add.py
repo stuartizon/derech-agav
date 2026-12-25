@@ -42,10 +42,12 @@ def add_image(
     images_path: Path,
     pictures: Path,
     part: tuple[float, float, float, float] | None = None,
+    caption: str | None = None,
 ) -> Path:
     """Crop the photo into `pictures` as the story's picture, in place of any it had, and list its
-    credit (`source`, `author` and `licence`) in the images file. Returns the picture's path. Only
-    a portrait made with Gemini has no source, since it didn't come from anywhere.
+    credit (`source`, `author` and `licence`) in the images file, with its `caption`, a few words on
+    what it shows, if given. A caption the old picture had goes with it. Returns the picture's path.
+    Only a portrait made with Gemini has no source, since it didn't come from anywhere.
 
     It's cropped around the face, if it has one, unless a `part` is chosen (see square_picture).
     """
@@ -63,7 +65,8 @@ def add_image(
     pictures.mkdir(parents=True, exist_ok=True)
     path = pictures / f"{story}.webp"
     path.write_bytes(webp)
-    images = json.loads(images_path.read_text())["images"] | {story: credit}
+    images = json.loads(images_path.read_text())["images"]
+    images[story] = credit | ({"caption": caption} if caption else {})
     ordered = {key: images[key] for key in sorted(images, key=int)}
     images_path.write_text(json.dumps({"images": ordered}, ensure_ascii=False, indent=2) + "\n")
     return path

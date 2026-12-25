@@ -103,6 +103,19 @@ def test_gives_each_story_its_text_recording_picture_and_street_ids() -> None:
     }
 
 
+def test_gives_a_picture_its_caption_where_it_has_one() -> None:
+    captioned = {"images": {"240": {**IMAGES["images"]["240"], "caption": "At his desk"}}}
+
+    stories = build_stories(GUIDE, HEBREW, RECORDINGS, captioned, PICTURE_KEYS, ROWS, SORT_NAMES)
+
+    bialik = next(s for s in stories["stories"] if s["id"] == 240)
+    assert bialik["picture"] == {
+        "key": "p1",
+        "caption": "At his desk",
+        "credit": {"author": "Avraham Soskin", "licence": "Public domain"},
+    }
+
+
 def test_lists_each_street_id_once_in_order() -> None:
     stories = build_stories(GUIDE, HEBREW, RECORDINGS, IMAGES, PICTURE_KEYS, ROWS, SORT_NAMES)
 

@@ -23,6 +23,9 @@ def add_main() -> None:
     parser.add_argument("--author", required=True, help="who made it")
     parser.add_argument("--licence", required=True, help='its licence, such as "CC BY-SA 4.0"')
     parser.add_argument(
+        "--caption", help="a few words on what the picture shows, which the app puts under it"
+    )
+    parser.add_argument(
         "--part",
         type=float,
         nargs=4,
@@ -43,6 +46,7 @@ def add_main() -> None:
             args.images,
             args.pictures,
             tuple(args.part) if args.part else None,
+            args.caption,
         )
     except ImageError as error:
         raise SystemExit(str(error)) from error

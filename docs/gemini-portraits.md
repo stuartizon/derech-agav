@@ -1,6 +1,6 @@
 # Gemini pictures
 
-We paint the stories' pictures with Google Gemini, in one style, and the app says under each "Artist's impression, made with Gemini". They began as portraits of people from before photography, and now cover everything a story can be about: people, places, things, events and words. Stories with no picture come first. The others keep their real picture until a painted one replaces it. [ADR 0050](adr/0050-paint-every-storys-picture-with-gemini.md) says why.
+We paint the stories' pictures with Google Gemini, in one style, and the app says under each, in a few words, what it shows. About says they're made with Gemini. They began as portraits of people from before photography, and now cover everything a story can be about: people, places, things, events and words. Stories with no picture come first. The others keep their real picture until a painted one replaces it. [ADR 0050](adr/0050-paint-every-storys-picture-with-gemini.md) says why.
 
 The style is a 1930s gouache illustration in muted colors: clearly a painting, not a photo, so nobody takes it for a real likeness. It doesn't use the app's own colors, which would blend into the screens around it.
 
@@ -57,8 +57,10 @@ Save it into `pipeline/out/` and add it, from `pipeline/`:
 
 ```sh
 ./go add-image 749 out/samson.png --author "Artist's impression" --licence "made with Gemini" \
-    --part 0.03 0.03 0.94 0.94
+    --caption "Samson carries off the city gate of Gaza" --part 0.03 0.03 0.94 0.94
 ```
+
+The caption is what the app shows under the picture, at most 50 characters. Write it along with the scene, as the scene may not be in the story.
 
 Gemini tends to paint a pale, ragged border, even when told not to. That `--part` cuts it off. Look at the edges, and cut more if some is left. If a hat nearly touches the top, take less off the top, so the whole hat stays in the picture.
 

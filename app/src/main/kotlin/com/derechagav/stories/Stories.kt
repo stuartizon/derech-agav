@@ -30,8 +30,11 @@ data class Recording(val uri: String, val seconds: Float) {
     val millis: Long get() = (seconds * 1000).roundToLong()
 }
 
-/** A picture of who or what a story is about: the [uri] of its file, downloaded to the phone, and its [credit]. */
-data class Picture(val uri: String, val credit: Credit)
+/**
+ * A picture of who or what a story is about: the [uri] of its file, downloaded to the phone, its
+ * [credit], and its [caption], a few words on what it shows, if it has one.
+ */
+data class Picture(val uri: String, val credit: Credit, val caption: String? = null)
 
 /** Who a picture is by, if that's known, and its [licence]. */
 data class Credit(val author: String?, val licence: String)
@@ -102,6 +105,7 @@ class Stories(private val byStreetId: Map<Int, Story>) {
                     author = credit.optStringOrNull("author"),
                     licence = credit.getString("licence"),
                 ),
+                caption = picture.optStringOrNull("caption"),
             )
         }
 
