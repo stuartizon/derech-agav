@@ -149,9 +149,11 @@ def test_a_painted_picture_has_a_caption_and_no_credit(images: Path) -> None:
     assert listed == {"sha256": sha256(path), "caption": "Pelted with etrogs"}
 
 
-def test_refuses_a_picture_with_neither_a_credit_nor_a_caption(images: Path) -> None:
-    with pytest.raises(ImageError, match="caption"):
-        add_image("70", photo(), {}, STORIES, images, images.parent / "out", upload=no_upload)
+def test_a_painted_picture_needs_no_caption(images: Path) -> None:
+    path = add_image("70", photo(), {}, STORIES, images, images.parent / "out", upload=no_upload)
+
+    listed = json.loads(images.read_text())["images"]["70"]
+    assert listed == {"sha256": sha256(path)}
 
 
 def test_refuses_a_photo_with_only_part_of_its_credit(images: Path) -> None:

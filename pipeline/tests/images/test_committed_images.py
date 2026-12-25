@@ -32,11 +32,11 @@ def test_each_image_has_the_hash_that_names_it_on_r2() -> None:
     assert wrong == []
 
 
-def test_each_photo_has_its_whole_credit_and_each_painted_picture_only_a_caption() -> None:
+def test_each_photo_has_its_whole_credit_and_each_painted_picture_at_most_a_caption() -> None:
     wrong = [
         key
         for key, image in images().items()
-        if set(image) != {"sha256", "caption"}
+        if set(image) - {"caption"} != {"sha256"}
         and (
             set(image) - {"caption"} != {"sha256", "source", "author", "licence"}
             or not image["source"].startswith("https://")
