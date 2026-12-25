@@ -7,21 +7,21 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.sp
 import com.derechagav.ui.theme.BrandFontFamily
-import com.derechagav.ui.theme.InkFaint
+import com.derechagav.ui.theme.InkMuted
 
 /**
- * The credit a picture's licence asks for, as a small caption under the portrait: who it's by
- * and its licence. A picture free of copyright has none.
+ * The small line under the portrait: the [picture]'s caption, if it has one, or else the credit its
+ * licence asks for, who it's by and its licence. A picture free of copyright needs no credit.
  */
 @Composable
-fun PictureCredit(credit: Credit, modifier: Modifier = Modifier) {
-    val text = creditText(credit) ?: return
+fun PictureCredit(picture: Picture, modifier: Modifier = Modifier) {
+    val text = picture.caption ?: creditText(picture.credit) ?: return
     Text(
         text = text,
         fontFamily = BrandFontFamily,
-        fontSize = 11.sp,
-        lineHeight = 14.sp,
-        color = InkFaint,
+        fontSize = 12.sp,
+        lineHeight = 16.sp,
+        color = InkMuted,
         textAlign = TextAlign.Center,
         maxLines = 1,
         overflow = TextOverflow.Ellipsis,

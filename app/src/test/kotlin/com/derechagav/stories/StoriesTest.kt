@@ -82,6 +82,14 @@ class StoriesTest {
     }
 
     @Test
+    fun `a picture has the caption the stories file gives it, if any`() {
+        val captioned = json.replace(""""key": "fed",""", """"key": "fed", "caption": "At the town hall",""")
+
+        assertEquals("At the town hall", Stories.fromJson(captioned, recordingsDir).forStreet(dizengoff)!!.picture!!.caption)
+        assertNull(stories.forStreet(dizengoff)!!.picture!!.caption)
+    }
+
+    @Test
     fun `a story with no picture has none`() {
         val file = File(folder.root, "stories.json").apply { writeText(json) }
         File(recordingsDir, "def.mp3").writeText("file")
