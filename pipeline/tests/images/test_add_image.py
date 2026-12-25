@@ -16,7 +16,6 @@ CREDIT = {
     "author": "Classical Numismatic Group",
     "licence": "CC BY-SA 4.0",
 }
-PORTRAIT = {"author": "Artist's impression", "licence": "made with Gemini"}
 AV = {
     "sha256": "a1",
     "source": "https://example.org/av",
@@ -134,20 +133,11 @@ def test_refuses_a_story_there_is_not_or_a_licence_that_cannot_be_met(images: Pa
     assert not (images.parent / "out").exists()
 
 
-def test_a_portrait_made_with_gemini_has_no_source(images: Path) -> None:
-    path = add_image(
-        "70", photo(), PORTRAIT, STORIES, images, images.parent / "out", upload=no_upload
-    )
-
-    listed = json.loads(images.read_text())["images"]["70"]
-    assert listed == {"sha256": sha256(path), **PORTRAIT}
-
-
-def test_lists_the_caption_with_the_credit(images: Path) -> None:
+def test_a_painted_picture_has_a_caption_and_no_credit(images: Path) -> None:
     path = add_image(
         "70",
         photo(),
-        PORTRAIT,
+        {},
         STORIES,
         images,
         images.parent / "out",
@@ -156,14 +146,21 @@ def test_lists_the_caption_with_the_credit(images: Path) -> None:
     )
 
     listed = json.loads(images.read_text())["images"]["70"]
-    assert listed == {"sha256": sha256(path), **PORTRAIT, "caption": "Pelted with etrogs"}
+    assert listed == {"sha256": sha256(path), "caption": "Pelted with etrogs"}
 
 
-def test_refuses_a_photo_with_no_source(images: Path) -> None:
-    credit = {"author": "Hayez", "licence": "Public domain"}
+def test_refuses_a_picture_with_neither_a_credit_nor_a_caption(images: Path) -> None:
+    with pytest.raises(ImageError, match="caption"):
+        add_image("70", photo(), {}, STORIES, images, images.parent / "out", upload=no_upload)
 
-    with pytest.raises(ImageError, match="source"):
-        add_image("70", photo(), credit, STORIES, images, images.parent / "out", upload=no_upload)
+
+def test_refuses_a_photo_with_only_part_of_its_credit(images: Path) -> None:
+    for missing in CREDIT:
+        credit = {name: value for name, value in CREDIT.items() if name != missing}
+        with pytest.raises(ImageError, match=missing):
+            add_image(
+                "70", photo(), credit, STORIES, images, images.parent / "out", upload=no_upload
+            )
 
 
 def test_refuses_a_part_outside_the_photo(images: Path) -> None:
@@ -185,7 +182,3 @@ def test_licences_that_let_the_app_show_a_cropped_picture_with_a_credit() -> Non
         assert usable(licence)
     for licence in ("CC BY-NC 4.0", "CC BY-ND 2.0", "GFDL", "", None):
         assert not usable(licence)
-
-
-def test_a_picture_made_with_gemini_can_be_shown_since_its_credit_says_so() -> None:
-    assert usable("made with Gemini")

@@ -115,6 +115,15 @@ def test_gives_a_picture_its_caption_where_it_has_one() -> None:
     }
 
 
+def test_a_painted_picture_has_a_caption_and_no_credit() -> None:
+    painted = {"images": {"240": {"sha256": "p1", "caption": "At his desk"}}}
+
+    stories = build_stories(GUIDE, HEBREW, RECORDINGS, painted, ROWS, SORT_NAMES)
+
+    bialik = next(s for s in stories["stories"] if s["id"] == 240)
+    assert bialik["picture"] == {"key": "p1", "caption": "At his desk"}
+
+
 def test_lists_each_street_id_once_in_order() -> None:
     stories = build_stories(GUIDE, HEBREW, RECORDINGS, IMAGES, ROWS, SORT_NAMES)
 
