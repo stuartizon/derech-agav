@@ -168,7 +168,16 @@ def test_refuses_a_photo_with_no_source(images: Path) -> None:
 
 def test_refuses_a_part_outside_the_photo(images: Path) -> None:
     with pytest.raises(ImageError, match="part"):
-        add_image("70", photo(), CREDIT, STORIES, images, images.parent / "out", (0.6, 0, 0.5, 1))
+        add_image(
+            "70",
+            photo(),
+            CREDIT,
+            STORIES,
+            images,
+            images.parent / "out",
+            (0.6, 0, 0.5, 1),
+            upload=no_upload,
+        )
 
 
 def test_licences_that_let_the_app_show_a_cropped_picture_with_a_credit() -> None:
