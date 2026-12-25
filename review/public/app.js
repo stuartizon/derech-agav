@@ -81,10 +81,10 @@ function show(story) {
   heading.append(element("span", "number", `#${story.id}`));
   article.append(heading);
   if (story.picture) {
-    // A picture painted for the app has a caption and no credit.
+    // A picture painted for the app has no credit, and a caption only if its scene needs one.
     const { caption, credit } = story.picture;
     const text = caption ?? [credit?.author, credit?.licence].filter(Boolean).join(", ");
-    article.append(element("p", "credit", text));
+    if (text) article.append(element("p", "credit", text));
   }
   if (edited[story.id]) {
     article.append(element("p", "credit", `Last changed ${changed(edited[story.id])}`));
