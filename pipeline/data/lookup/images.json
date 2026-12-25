@@ -19,6 +19,7 @@
       "caption": "Planning a new Tiberias by the Sea of Galilee"
     },
     "6": {
+      "sha256": "799d432c3b43a96080cc74b56ee85bfd915a2df69f41990c2319fc3db1e1b417",
       "author": "Artist's impression",
       "licence": "made with Gemini",
       "caption": "A burning torch, the symbol in the name"
@@ -150,6 +151,7 @@
       "licence": "Public domain"
     },
     "37": {
+      "sha256": "d17e8015fa390ce1a84052fd4344b018c49fe371958f71de8f17a7819189a3c8",
       "author": "Artist's impression",
       "licence": "made with Gemini",
       "caption": "Amnon the shepherd gives Tamar a wreath"
@@ -227,6 +229,7 @@
       "licence": "Attribution"
     },
     "53": {
+      "sha256": "ed5f7ea149f12704aa310cce85495dabae21d0b25c3c5f9889963aecc75b1f6e",
       "author": "Artist's impression",
       "licence": "made with Gemini",
       "caption": "The horizon, where the sea meets the sky"
@@ -286,6 +289,7 @@
       "licence": "Public domain"
     },
     "63": {
+      "sha256": "684bc395930e6db9908c283af4a9a0834844bd5c2c91343ac84207c36d57bc1f",
       "author": "Artist's impression",
       "licence": "made with Gemini",
       "caption": "Neighbors build a house together"
@@ -453,6 +457,7 @@
       "caption": "At the Sambation, the legendary river of stones"
     },
     "94": {
+      "sha256": "101c6741f62f01a42d1108baebc8af83cc12a0ca2412bd7a45a3a3d33c67f16b",
       "author": "Artist's impression",
       "licence": "made with Gemini",
       "caption": "Old clothes and toys at a bargain stall"
@@ -470,6 +475,7 @@
       "licence": "Public domain"
     },
     "98": {
+      "sha256": "2478d0c86cbd5fbf027fcd1d69cd927690b37e1cccdcb6ef57723ec8b15ec1e2",
       "author": "Artist's impression",
       "licence": "made with Gemini",
       "caption": "A king tastes his very first onion"
@@ -547,6 +553,7 @@
       "licence": "CC BY-SA 3.0"
     },
     "113": {
+      "sha256": "ff10fe77aacef3e7d67974531d2e5009aea5cf38808981849450d27449d42153",
       "author": "Artist's impression",
       "licence": "made with Gemini",
       "caption": "Nobody knows who she is"
@@ -642,6 +649,7 @@
       "licence": "Public domain"
     },
     "131": {
+      "sha256": "4090ca1aeea6ff63069d77321f5474e987c643cd3e076a77995f0b5a8a6304c3",
       "author": "Artist's impression",
       "licence": "made with Gemini",
       "caption": "Two pansies, called Amnon and Tamar in Hebrew"
@@ -653,6 +661,7 @@
       "licence": "Attribution"
     },
     "133": {
+      "sha256": "f08689657fdf1ff4086ddd5b655593cf73e18957425aa0e4458dfb460deee699",
       "author": "Artist's impression",
       "licence": "made with Gemini",
       "caption": "Joshua finds the courage to lead his people on"
@@ -748,6 +757,7 @@
       "licence": "Public domain"
     },
     "154": {
+      "sha256": "688b0eccc4b003d3da70646439a79149ddeb460ba0c59fffc3cf90cdecf3e04a",
       "author": "Artist's impression",
       "licence": "made with Gemini",
       "caption": "Leaders from four lands, all talking at once"
@@ -825,6 +835,7 @@
       "licence": "Public domain"
     },
     "167": {
+      "sha256": "d2c38e055679170921a973f1ce597c4aa52b29a250c9b63fa52e876ce1a043a3",
       "author": "Artist's impression",
       "licence": "made with Gemini",
       "caption": "The Arnon runs through its deep canyon"
@@ -908,6 +919,7 @@
       "licence": "CC BY-SA 3.0"
     },
     "185": {
+      "sha256": "b6fba0fa4ec3d0850de31554a90d8349bfb43ef37350951b3e2bdaf103852424",
       "author": "Artist's impression",
       "licence": "made with Gemini",
       "caption": "Sailing the Sea of the Talmud, as it is called"
@@ -919,6 +931,7 @@
       "licence": "Public domain"
     },
     "187": {
+      "sha256": "bad059981d08c5f20d4bbd468cae5356c82960bf995daf07988a25b415dc476a",
       "author": "Artist's impression",
       "licence": "made with Gemini",
       "caption": "A clear crystal splits the light into colors"
@@ -930,6 +943,7 @@
       "licence": "Public domain"
     },
     "193": {
+      "sha256": "66e46a54a77ff249c6f0f2995ce0e118d24fd7f6832a2d889f485f10be97eaa7",
       "author": "Artist's impression",
       "licence": "made with Gemini",
       "caption": "Building the first houses of Tel Aviv"
@@ -995,16 +1009,19 @@
       "licence": "Public domain"
     },
     "208": {
+      "sha256": "e5e6495c418ba0a3dfe374ca1518aff6fb819e72c4027c96afb06e26694318a1",
       "author": "Artist's impression",
       "licence": "made with Gemini",
       "caption": "In Greece, where he joined the fight for freedom"
     },
     "209": {
+      "sha256": "bf59ff12d9653b764f7b544632c61aa5a19ec753062ae648350a09b1858dba05",
       "author": "Artist's impression",
       "licence": "made with Gemini",
       "caption": "First blisters for a student turned farmer"
     },
     "210": {
+      "sha256": "178798a57b7ef8ee0fbf5b9170be8f0340a315272271a871ceecda0a156eaadc",
       "author": "Artist's impression",
       "licence": "made with Gemini",
       "caption": "Delegates arrive at the Biltmore Hotel, 1942"
@@ -1034,6 +1051,7 @@
       "licence": "CC BY-SA 3.0"
     },
     "217": {
+      "sha256": "0a63ee2c3fb75369a353d76092aec3f04ca21e313eb4c65cfa227b4411ac2659",
       "author": "Artist's impression",
       "licence": "made with Gemini",
       "caption": "Jacob dreams of a ladder with angels"
@@ -1057,6 +1075,7 @@
       "licence": "CC BY-SA 3.0"
     },
     "221": {
+      "sha256": "ef87144b0dbb2ed5d4b7720ae89ef1d1c906d73b2242917cafd4c32b67c47d99",
       "author": "Artist's impression",
       "licence": "made with Gemini",
       "caption": "A donkey turns the old olive press"
@@ -1068,16 +1087,19 @@
       "licence": "CC BY-SA 4.0"
     },
     "223": {
+      "sha256": "d043fe2cbf7f0f45d8f749229f5e998b13fafbcfcffecf0a4738ab85ac5151c4",
       "author": "Artist's impression",
       "licence": "made with Gemini",
       "caption": "Hillel sums up the Torah for a man on one foot"
     },
     "224": {
+      "sha256": "f387e4866e8e03fd60dfb661c4073b7f64286ef8022467e1b84bfd300e675ca3",
       "author": "Artist's impression",
       "licence": "made with Gemini",
       "caption": "Drawing water with joy at the pool of Siloam"
     },
     "226": {
+      "sha256": "22275df8cc914e966053ddcbaa8171d6155093096db71944122856d93e562e0f",
       "author": "Artist's impression",
       "licence": "made with Gemini",
       "caption": "A mezuzah for a new house, the name of the book"
@@ -1089,11 +1111,13 @@
       "licence": "Public domain"
     },
     "228": {
+      "sha256": "c5b41f58b16dece34ebfb3a982874f8380332a2eeefbbed6d2c4f13b24f2656b",
       "author": "Artist's impression",
       "licence": "made with Gemini",
       "caption": "Finished, after twenty years of writing"
     },
     "230": {
+      "sha256": "a5cf555212618c7599109d5730878ffeae9cac5357c429f3e2d13393d98cfc56",
       "author": "Artist's impression",
       "licence": "made with Gemini",
       "caption": "Digging through 16 layers of old cities"
@@ -1105,6 +1129,7 @@
       "licence": "CC BY-SA 3.0"
     },
     "232": {
+      "sha256": "1094bd472221cc95ccf8a45503b537a4929cd1d54367b94c39083287116421f0",
       "author": "Artist's impression",
       "licence": "made with Gemini",
       "caption": "Sparks fly in one of the street's workshops"
@@ -1122,16 +1147,19 @@
       "licence": "Public domain"
     },
     "238": {
+      "sha256": "41e606d002cbba4479d27e5f7d3ed81a7a98d7b790a2790474d4465a3267b81f",
       "author": "Artist's impression",
       "licence": "made with Gemini",
       "caption": "Shammai sends the man on one foot away"
     },
     "239": {
+      "sha256": "c2d5e1a8a3bbaa3d15a7ccfd1810904a09a25b454c2ced2732c0ab77c6727f54",
       "author": "Artist's impression",
       "licence": "made with Gemini",
       "caption": "Carpets for Martha, of the priests of Boethos"
     },
     "240": {
+      "sha256": "f3fda7894f7e006d6f8344ad42d58cf3d24a43f1b431c006f7d63e81d1698e18",
       "author": "Artist's impression",
       "licence": "made with Gemini",
       "caption": "Bringing the first fruits up to Jerusalem"
@@ -1155,6 +1183,7 @@
       "licence": "Public domain"
     },
     "245": {
+      "sha256": "5b3b01f2a2116e246e6cf59b5bf83ed884e450d0748217b08fea31ad51cae6f4",
       "author": "Artist's impression",
       "licence": "made with Gemini",
       "caption": "With the letter of 1917, the Balfour Declaration"
@@ -1268,6 +1297,7 @@
       "caption": "Hearing uneasy news in Izmir"
     },
     "279": {
+      "sha256": "3c71066083d2c26d655db40375c70c497c79f4e2b50b22a46fe840ff5bd3d380",
       "author": "Artist's impression",
       "licence": "made with Gemini",
       "caption": "Jacob crosses his hands to bless Ephraim first"
@@ -1279,16 +1309,19 @@
       "licence": "Public domain"
     },
     "281": {
+      "sha256": "f7c7e5ab55c7aa8e3db764196dcfbc0fc05072eb87b327de3c016319bb1e7b60",
       "author": "Artist's impression",
       "licence": "made with Gemini",
       "caption": "Giving up the leader's chair to Hillel"
     },
     "282": {
+      "sha256": "36de80fe02401bce6a7b17b6706a7e42cef66b3e22f37bc81f672077006cfb4d",
       "author": "Artist's impression",
       "licence": "made with Gemini",
       "caption": "Leaving the coast for a new home in the north"
     },
     "283": {
+      "sha256": "08834014458f3f86d7d26861068612fc83b79767854836ed160afa0459140916",
       "author": "Artist's impression",
       "licence": "made with Gemini",
       "caption": "A meeting of the secret society in Odessa"
@@ -1318,6 +1351,7 @@
       "caption": "Giving a fiery sermon in a Spanish courtyard"
     },
     "290": {
+      "sha256": "f6d1ddb9749510d66ed5168a1927921a41d9c89c68df2d42a6b12b8bb82046a2",
       "author": "Artist's impression",
       "licence": "made with Gemini",
       "caption": "Everyone adds notes in the margins"
@@ -1521,11 +1555,13 @@
       "licence": "Public domain"
     },
     "337": {
+      "sha256": "5657429cdf73f3d2ebea1183a6f159ee2f2045185366fb89d3b461fff822464b",
       "author": "Artist's impression",
       "licence": "made with Gemini",
       "caption": "A daughter of the waves, as the name says"
     },
     "338": {
+      "sha256": "d44278fd6ef3ca6ae63f51fdf0efd8de34f5afad7e8e8cb2f897445ba10ae0fe",
       "author": "Artist's impression",
       "licence": "made with Gemini",
       "caption": "A soldier of the Women's Corps, early 1950s"
@@ -1549,16 +1585,19 @@
       "licence": "Public domain"
     },
     "342": {
+      "sha256": "c0fbfb4d60c958afc6768f5b3e1122ed2b5f9d026293b6f878ed8d0f1da68d0a",
       "author": "Artist's impression",
       "licence": "made with Gemini",
       "caption": "The name means the pupil of the eye"
     },
     "344": {
+      "sha256": "d98db162a8f929feae59990d92048bdefc32ea477551a71ce0732fe7af7b4b4e",
       "author": "Artist's impression",
       "licence": "made with Gemini",
       "caption": "Keeping watch from a hut in the vineyard"
     },
     "345": {
+      "sha256": "1d609253b3f5b22e8a1f68167928581664c3fcfbcd5ffab2ee53b01944d1140a",
       "author": "Artist's impression",
       "licence": "made with Gemini",
       "caption": "A plot of land, bought to build a home on"
@@ -1630,6 +1669,7 @@
       "licence": "Attribution"
     },
     "361": {
+      "sha256": "8689d80984b9eb3f6c921cddabcdf34f6bd5949f671d7fda3bc2e885e665cab4",
       "author": "Artist's impression",
       "licence": "made with Gemini",
       "caption": "A sandal seals the deal: Boaz may marry Ruth"
@@ -1779,6 +1819,7 @@
       "licence": "CC BY-SA 4.0"
     },
     "395": {
+      "sha256": "773702b9f6bf137bd9ca86a2d88778cb6085b1a0c6aa366927121a93347ae75e",
       "author": "Artist's impression",
       "licence": "made with Gemini",
       "caption": "A 2,000-year-old boat comes out of the mud"
@@ -1826,6 +1867,7 @@
       "licence": "CC BY-SA 3.0"
     },
     "409": {
+      "sha256": "362b240e24f58c2f5724d18c020168b7881cc3c9a87edf3cb7f174945146da02",
       "author": "Artist's impression",
       "licence": "made with Gemini",
       "caption": "Eye to eye with a frog in the new park"
@@ -1855,11 +1897,13 @@
       "licence": "CC BY 2.0"
     },
     "416": {
+      "sha256": "0ccc40d3dfdd2c1c434fc280b6742fdd0263669670ffa9044664e857c128a456",
       "author": "Artist's impression",
       "licence": "made with Gemini",
       "caption": "The Ga'aton stream runs through Nahariya"
     },
     "417": {
+      "sha256": "bfcbbe2b3da995549db4a709ee4623934800f682ebff6f2dbae118e74829505d",
       "author": "Artist's impression",
       "licence": "made with Gemini",
       "caption": "The king of the Khazars hears about Judaism"
@@ -1925,6 +1969,7 @@
       "licence": "Public domain"
     },
     "430": {
+      "sha256": "269d3a0f83c9bb7e6c35f128dfdebfadf93e106647be7a4288e1c4602d31926a",
       "author": "Artist's impression",
       "licence": "made with Gemini",
       "caption": "The biblical name means \"pomegranate press\""
@@ -1948,6 +1993,7 @@
       "licence": "Public domain"
     },
     "435": {
+      "sha256": "f87e2ed2c57934b8b7f3fa98fbaea1f5aca0a41b80cccb5f8e15557a9c3b3621",
       "author": "Artist's impression",
       "licence": "made with Gemini",
       "caption": "A sheaf of ripe wheat at harvest time"
@@ -2079,6 +2125,7 @@
       "licence": "CC BY-SA 3.0"
     },
     "462": {
+      "sha256": "de45735a1564c82624e5c8ebb047c582a31e53d9505c74c8c0ae5df1df54eecb",
       "author": "Artist's impression",
       "licence": "made with Gemini",
       "caption": "Jumping for joy in the first big puddle"
@@ -2090,6 +2137,7 @@
       "licence": "Public domain"
     },
     "464": {
+      "sha256": "274c3d5e66b76278b63c3e0c801642c191dcb2941bc6866a615efadd7700ef1a",
       "author": "Artist's impression",
       "licence": "made with Gemini",
       "caption": "An antelope from the Bible, with a passenger"
@@ -2149,6 +2197,7 @@
       "licence": "Public domain"
     },
     "477": {
+      "sha256": "e937b1cc1f63813afe825f34e881aed272226b74fe6d3dd96e2dd802929ef2be",
       "author": "Artist's impression",
       "licence": "made with Gemini",
       "caption": "The fifth of Iyar: independence is declared"
@@ -2166,16 +2215,19 @@
       "caption": "Miriam watches over baby Moses in the Nile"
     },
     "482": {
+      "sha256": "b99dc250db3624803c1f8232cc689a2b7ad2a46faa9aa259f994ca2d036bcc9a",
       "author": "Artist's impression",
       "licence": "made with Gemini",
       "caption": "A glassblower shapes a glowing bubble"
     },
     "483": {
+      "sha256": "f53ea36d4549cf0f45d8fff52df0e4fc1264876a05d19d498e2ca8ed30bb4d11",
       "author": "Artist's impression",
       "licence": "made with Gemini",
       "caption": "One small flame lights a dark room"
     },
     "485": {
+      "sha256": "8f98a4fd1d1f128ab63e0799729936e508d7c561b2b4fd57891c44be51782236",
       "author": "Artist's impression",
       "licence": "made with Gemini",
       "caption": "The long, sharp thorns of a boxthorn bush"
@@ -2271,6 +2323,7 @@
       "licence": "CC BY-SA 3.0"
     },
     "510": {
+      "sha256": "d4ef103aa9a7a4cb1ff623c68ba181ba1847e6217073fee557b3c451483e943b",
       "author": "Artist's impression",
       "licence": "made with Gemini",
       "caption": "Two teams of diggers meet under Jerusalem"
@@ -2282,6 +2335,7 @@
       "licence": "Public domain"
     },
     "514": {
+      "sha256": "80bd2844f4ea4a62b46c8eebbc765a826f065b974c9535138d07d5a2b91121ea",
       "author": "Artist's impression",
       "licence": "made with Gemini",
       "caption": "A small green corner between the workshops"
@@ -2323,6 +2377,7 @@
       "caption": "A startled grouper with some small followers"
     },
     "521": {
+      "sha256": "286a5d637f55606afc1edef3e65e9d2ba02b44333fcbce67e31904ee4bc51c67",
       "author": "Artist's impression",
       "licence": "made with Gemini",
       "caption": "Its stripes come from the prayer shawl"
@@ -2346,16 +2401,19 @@
       "caption": "An octopus turns up in the net"
     },
     "525": {
+      "sha256": "31289896f1305047e27b81b6582a6a7d5f1d48447978b78af93929ebec7761b4",
       "author": "Artist's impression",
       "licence": "made with Gemini",
       "caption": "A beetle asleep in a pheasant's eye"
     },
     "526": {
+      "sha256": "ed467f4fab36ddf23f604e172d8ce30172313fd51e6d09194b31a22db3359792",
       "author": "Artist's impression",
       "licence": "made with Gemini",
       "caption": "The milk donkey delivers to babies"
     },
     "527": {
+      "sha256": "b4f971a48a0a705b3aec26016d1624fce36d5e926123b6298e4742ce48873e71",
       "author": "Artist's impression",
       "licence": "made with Gemini",
       "caption": "Two strangers study the same page that day"
@@ -2379,6 +2437,7 @@
       "licence": "CC BY 3.0"
     },
     "533": {
+      "sha256": "35d0951ddfe8e5f857204f7e64bf62adbb5967ebff0c990f914448c8a37dc8de",
       "author": "Artist's impression",
       "licence": "made with Gemini",
       "caption": "The new science: a model of the planets"
@@ -2396,6 +2455,7 @@
       "licence": "Public domain"
     },
     "536": {
+      "sha256": "e6626239b70976273c13a3260177e3140a49605c85400af5973852105ad9fd20",
       "author": "Artist's impression",
       "licence": "made with Gemini",
       "caption": "Giving thanks for the first vegetables"
@@ -2449,11 +2509,13 @@
       "licence": "CC BY-SA 3.0"
     },
     "548": {
+      "sha256": "6624f2e4eac4594149e659e81707cd3bdac43f55b9778960a962a2c138d95818",
       "author": "Artist's impression",
       "licence": "made with Gemini",
       "caption": "A nightingale outsings the choir"
     },
     "549": {
+      "sha256": "300c2292d115cc35509320dbddf56338c312427cffd5bb45ae49210bb65f9212",
       "author": "Artist's impression",
       "licence": "made with Gemini",
       "caption": "Water always finds its way around a stone"
@@ -2507,6 +2569,7 @@
       "licence": "CC BY-SA 3.0"
     },
     "564": {
+      "sha256": "76b223ff9ff5c4a8a15e4c38ee02a3cd6f62390e62403447fe95372c66f2f96f",
       "author": "Artist's impression",
       "licence": "made with Gemini",
       "caption": "A crown daisy, one of the wild chrysanthemums"
@@ -2554,6 +2617,7 @@
       "caption": "Playing the cymbals on the way up to Jerusalem"
     },
     "581": {
+      "sha256": "470c9ff6df1cacba4b06394adcbc051a7baec6b8727640f53cf3be5a5f5776d3",
       "author": "Artist's impression",
       "licence": "made with Gemini",
       "caption": "Everything rests on the first stone"
@@ -2595,6 +2659,7 @@
       "licence": "Public domain"
     },
     "588": {
+      "sha256": "0532af85e1cacc3a69c956128e8f6a055f9ad10c334a966d5ebace8c60a57c8c",
       "author": "Artist's impression",
       "licence": "made with Gemini",
       "caption": "One small peg holds up everything"
@@ -2630,6 +2695,7 @@
       "licence": "CC BY-SA 4.0"
     },
     "597": {
+      "sha256": "d21a24fe68eabe2b1a58f9b592b6899631dfa3bd2a462307b6a8cde373840b73",
       "author": "Artist's impression",
       "licence": "made with Gemini",
       "caption": "A long debate among the 120 elders"
@@ -2713,11 +2779,13 @@
       "caption": "In his parable, a boy draws targets around arrows"
     },
     "621": {
+      "sha256": "6446c7a3ca0d37ece786952f59961b2bd5dfeed3ab498c2c5ba0a549b7993ef3",
       "author": "Artist's impression",
       "licence": "made with Gemini",
       "caption": "Carrying a calf home in one of the first villages"
     },
     "622": {
+      "sha256": "55c2b50cab8378d1468f81ed63d28d9a2cdefd51aba2cb523b0b50abc765f0bb",
       "author": "Artist's impression",
       "licence": "made with Gemini",
       "caption": "A lion made of stars"
@@ -2729,6 +2797,7 @@
       "caption": "Drawing a perfect circle, as the cat sits in one"
     },
     "624": {
+      "sha256": "889c4847a602c5160272b4235cece1532ed77d353d7e61875623a34592e893d2",
       "author": "Artist's impression",
       "licence": "made with Gemini",
       "caption": "A Maccabi gymnast on the rings, around 1912"
@@ -2746,6 +2815,7 @@
       "licence": "CC BY-SA 3.0"
     },
     "627": {
+      "sha256": "f2240ef235063827ca060c0bd80a75e26df766c09078a82f4781ef819bc17c4b",
       "author": "Artist's impression",
       "licence": "made with Gemini",
       "caption": "Sailors haul in a rope off the coast of Jaffa"
@@ -2775,11 +2845,13 @@
       "caption": "Looking for the right key"
     },
     "632": {
+      "sha256": "43c82f8a640de2546d6e4c2d4c9bb00ffe9cb22927278cb0b20eb197a9ba7690",
       "author": "Artist's impression",
       "licence": "made with Gemini",
       "caption": "Carried ashore in the dark, home at last"
     },
     "634": {
+      "sha256": "2746001e85cfb10bcc5a285aa84d9248a20222ca7f20f7181eeee77b031b0f45",
       "author": "Artist's impression",
       "licence": "made with Gemini",
       "caption": "A factory in the city's early years"
@@ -2803,21 +2875,25 @@
       "licence": "CC BY-SA 3.0"
     },
     "640": {
+      "sha256": "9d9986532c189537871c6c67e0f7b6b583479101d5e0d6fccce9a9a76af2f4de",
       "author": "Artist's impression",
       "licence": "made with Gemini",
       "caption": "Healing herbs and a bottle of medicine"
     },
     "641": {
+      "sha256": "7ae0bb7455f1b34595291f5872be1c35d7ad0370dd63f6546f61c840ad0502ab",
       "author": "Artist's impression",
       "licence": "made with Gemini",
       "caption": "A horse at full gallop, full of energy"
     },
     "642": {
+      "sha256": "2fc939eea8e38705fa618472c372e5f55f2b32126f753e55a0d41019990d510a",
       "author": "Artist's impression",
       "licence": "made with Gemini",
       "caption": "Joseph stores up grain for the hungry years"
     },
     "644": {
+      "sha256": "be01b4d5be58f2b86dc4878b1f85fbac34cf0c8c38b60f7f69a2a43ef2e883f7",
       "author": "Artist's impression",
       "licence": "made with Gemini",
       "caption": "A bow saw cuts through a thick beam"
@@ -2841,6 +2917,7 @@
       "licence": "CC BY-SA 3.0"
     },
     "649": {
+      "sha256": "28e65cbb13325f3e55a9fbead31170e21ee2226aa1b024084884c1cf448c6ed4",
       "author": "Artist's impression",
       "licence": "made with Gemini",
       "caption": "A prophet calls out to the city below"
@@ -2852,6 +2929,7 @@
       "licence": "Public domain"
     },
     "651": {
+      "sha256": "fd778eb9329194a205450cb20b6c44464b40646e43ce676136896f07c3c72bad",
       "author": "Artist's impression",
       "licence": "made with Gemini",
       "caption": "Curls of wood under a carpenter's plane"
@@ -2863,6 +2941,7 @@
       "licence": "CC BY-SA 4.0"
     },
     "655": {
+      "sha256": "0b7466c59c707186394e7e38f3498d9785edd49a98a8ea60894045624aa8c606",
       "author": "Artist's impression",
       "licence": "made with Gemini",
       "caption": "The first almond buds open"
@@ -2922,6 +3001,7 @@
       "licence": "CC BY-SA 4.0"
     },
     "669": {
+      "sha256": "5268851d9d8d8d8e1c631e94d79758f27a5a7a4aad4d46a696badfc1dddc952f",
       "author": "Artist's impression",
       "licence": "made with Gemini",
       "caption": "Breaking stones for a new road in the Galilee"
@@ -2945,11 +3025,13 @@
       "licence": "Public domain"
     },
     "675": {
+      "sha256": "35aabd565383f6e64c5d2570b477d31b9d87a2d3edc45e79d190068ead6f407b",
       "author": "Artist's impression",
       "licence": "made with Gemini",
       "caption": "A new arrival is carried ashore at Jaffa"
     },
     "676": {
+      "sha256": "b49ddb585efe1c818b2b712b496641e9a0a9d934613242b42f0b621726ff26b2",
       "author": "Artist's impression",
       "licence": "made with Gemini",
       "caption": "An ant hauls home a whole ear of wheat"
@@ -3021,6 +3103,7 @@
       "licence": "Public domain"
     },
     "691": {
+      "sha256": "94acce1b7d2634b51f184b3bd102152cf17d33f6f516b1382fb065851aca94b5",
       "author": "Artist's impression",
       "licence": "made with Gemini",
       "caption": "Somebody is already living in this shell"
@@ -3056,6 +3139,7 @@
       "licence": "CC BY-SA 3.0"
     },
     "698": {
+      "sha256": "080e22aff9c9d0f7f110daf8d21173aefa142c60a693f63fb49b79b4301f385a",
       "author": "Artist's impression",
       "licence": "made with Gemini",
       "caption": "Golden resin drips from a balm tree"
@@ -3067,6 +3151,7 @@
       "licence": "Public domain"
     },
     "700": {
+      "sha256": "0ce6dcf93accf1369569831206a7ca62086b11e405d3e538d3e275991ea53de5",
       "author": "Artist's impression",
       "licence": "made with Gemini",
       "caption": "The first Congress meets in Basel in 1897"
@@ -3114,6 +3199,7 @@
       "licence": "CC BY 3.0"
     },
     "710": {
+      "sha256": "d1829ea0048d1598a390744c75caa049633fa59012d54ff4ee0b85e9eb5fdfc0",
       "author": "Artist's impression",
       "licence": "made with Gemini",
       "caption": "In legend, Mount Sinai burst into bloom"
@@ -3137,6 +3223,7 @@
       "licence": "Public domain"
     },
     "718": {
+      "sha256": "2957d4cb36acc7cef4e640899498070d4f033b1b99b397336021a3b8aa864870",
       "author": "Artist's impression",
       "licence": "made with Gemini",
       "caption": "Heine's rabbi and his wife flee along the Rhine"
@@ -3190,6 +3277,7 @@
       "licence": "Public domain"
     },
     "729": {
+      "sha256": "1ec87aa82c4ff0404aec48806c7ea9e7f0b39d380e5e5cad6b61c023269da2fa",
       "author": "Artist's impression",
       "licence": "made with Gemini",
       "caption": "White broom in flower in the desert"
@@ -3291,6 +3379,7 @@
       "caption": "A big sneeze in the spice market"
     },
     "753": {
+      "sha256": "7ad2ae73047faf3b3227f24acddd0aa54b871cd29f27cacab0d6a208fa6b2a33",
       "author": "Artist's impression",
       "licence": "made with Gemini",
       "caption": "A white lily growing wild on Mount Carmel"
@@ -3326,6 +3415,7 @@
       "licence": "Public domain"
     },
     "760": {
+      "sha256": "87f39b4819eecc2f9b0458fb2f370fd493d81e0a1bf2a5983bd1b54e0ed07f39",
       "author": "Artist's impression",
       "licence": "made with Gemini",
       "caption": "His first poem is in the new issue"
@@ -3409,11 +3499,13 @@
       "caption": "On lookout at the top of the mast"
     },
     "779": {
+      "sha256": "17b6cf26663649b03e819e4cb13ea4f1ee7b25a5215ca19286f8b4d02ead7e99",
       "author": "Artist's impression",
       "licence": "made with Gemini",
       "caption": "A date palm grows from a 2,000-year-old seed"
     },
     "780": {
+      "sha256": "78a24b7039345ccc0bdb9d5b41d85b3777c75ccb7895337fb3ff8eca76dc3eb2",
       "author": "Artist's impression",
       "licence": "made with Gemini",
       "caption": "A father teaches his son the family trade"
@@ -3449,6 +3541,7 @@
       "licence": "Public domain"
     },
     "786": {
+      "sha256": "a45ead6e4868d96713143ae6c87484ab9d2b24f708978b769b4f586e7f901c52",
       "author": "Artist's impression",
       "licence": "made with Gemini",
       "caption": "The red slip that new arrivals got at Jaffa"
@@ -3472,6 +3565,7 @@
       "licence": "CC BY-SA 4.0"
     },
     "790": {
+      "sha256": "f246c2390da138ef06d9765721c434053e2a8c194ea200136d429478ae1a0ffe",
       "author": "Artist's impression",
       "licence": "made with Gemini",
       "caption": "A new shoot grows from an old olive tree"
@@ -3627,6 +3721,7 @@
       "licence": "Public domain"
     },
     "831": {
+      "sha256": "32ca67aa965c6b81dcb58b068aba27c35a7a3c4d899e5184b459cf1f8ac10310",
       "author": "Artist's impression",
       "licence": "made with Gemini",
       "caption": "An old-timer who has seen it all"
@@ -3770,6 +3865,7 @@
       "licence": "CC BY-SA 3.0"
     },
     "864": {
+      "sha256": "d557b0713834662acd87ffd2b554e046f80124e766d2aeb9c77026e9a5fa9f88",
       "author": "Artist's impression",
       "licence": "made with Gemini",
       "caption": "The crows follow the sower"
@@ -3817,6 +3913,7 @@
       "licence": "Public domain"
     },
     "872": {
+      "sha256": "3d5c10b98cd7cc213519e1249d0b9072e3a8c7830f377dbe0d0221e8be9ed756",
       "author": "Artist's impression",
       "licence": "made with Gemini",
       "caption": "A city of the future, as Herzl imagined it"
@@ -3858,6 +3955,7 @@
       "licence": "Public domain"
     },
     "879": {
+      "sha256": "0de42cf1e4f81789d541183e5dc1dbe6aa4779516684b7782ba71d8056bdf034",
       "author": "Artist's impression",
       "licence": "made with Gemini",
       "caption": "Looking inward, to the duties of the heart"
@@ -3899,6 +3997,7 @@
       "licence": "Public domain"
     },
     "886": {
+      "sha256": "1ecf60e2ff839a66a3562577c521df12874e4c10cc7feb653ccee4c2d83fca02",
       "author": "Artist's impression",
       "licence": "made with Gemini",
       "caption": "A strongman on the beach, around 1930"
@@ -3976,6 +4075,7 @@
       "licence": "Public domain"
     },
     "904": {
+      "sha256": "aa613d04f70531f1440c389dafbdfef5321911a6809d7382225953bc4b502922",
       "author": "Artist's impression",
       "licence": "made with Gemini",
       "caption": "A philosopher and his students in ancient Athens"
@@ -4059,6 +4159,7 @@
       "caption": "With the five granddaughters who won their land"
     },
     "923": {
+      "sha256": "6be05a50b775bcf470ed30b32f4e30f2856f3949cf234d9288ef14d4da3d50c1",
       "author": "Artist's impression",
       "licence": "made with Gemini",
       "caption": "A stone lion wakes up after 3,000 years"
@@ -4070,6 +4171,7 @@
       "licence": "Public domain"
     },
     "925": {
+      "sha256": "3c51690914f20aa4392667a8a98f1c25c4b4208ccb5df71e4cf9d2395b7a6dab",
       "author": "Artist's impression",
       "licence": "made with Gemini",
       "caption": "A bee works overtime"
@@ -4189,6 +4291,7 @@
       "licence": "Public domain"
     },
     "950": {
+      "sha256": "31d8c1da8a0fbb083f4f90855de33d42c567e6dd64534116f43008b9e2d0ef7d",
       "author": "Artist's impression",
       "licence": "made with Gemini",
       "caption": "Evening on the Tel Aviv promenade"
@@ -4230,6 +4333,7 @@
       "licence": "CC BY-SA 3.0"
     },
     "962": {
+      "sha256": "ee5398e26b6abd392f9240b9d8697401714f242ac87d571e1fc63d5fc6548fea",
       "author": "Artist's impression",
       "licence": "made with Gemini",
       "caption": "Smuggled out of Jerusalem to reach Yavne"
@@ -6779,6 +6883,7 @@
       "licence": "Public domain"
     },
     "1620": {
+      "sha256": "7aa071f5551974a3a5bd5b7698d5685f51c699a4d0deacf4ec503c8f02e71964",
       "author": "Artist's impression",
       "licence": "made with Gemini",
       "caption": "Saying goodbye to Odessa"
