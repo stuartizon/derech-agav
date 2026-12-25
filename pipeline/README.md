@@ -27,8 +27,6 @@ The pipeline works from four outside sources:
 - `street-guide.en.json`: the guide's English translation (see [Translating it](#translating-it)).
 - `recordings.json`: the stories recorded so far, by story ID, each with its MP3's SHA-256 on R2 (see [Recording the stories](#recording-the-stories)).
 
-`data/new-images/` is only there on a branch that adds pictures, until CI uploads them to R2 and takes them out (see [The images](#the-images)).
-
 The map, the street shapes and the stories file aren't committed. CI builds the map and street shapes from the pinned extract and uploads them to Cloudflare R2, and the manifest points the app to them (see [The map](#the-map)). CI builds the stories file from the translation, the recordings, the images and the street index, and publishes it to R2, where the app downloads it (see [The stories file](#the-stories-file)).
 
 ## How the steps fit together
@@ -161,8 +159,7 @@ The app bundles the map, street shapes and style that the manifest names when it
 | `fetch-street-register` | By hand, on your own computer | data.gov.il turns away some cloud machines. The register changes only when streets are named |
 | `translate-street-guide` | By hand | Each run costs money, and the translation is reviewed in a pull request |
 | `record-stories` | By hand, from the **Record stories** workflow in the Actions tab | Each recording costs money, and is listened to before it ships |
-| `add-image` | By hand, or by Claude when asked | Someone has to choose the photo and look at the crop |
-| Uploading the pictures, `review-images` | In CI's **Story pictures** workflow, on a pull request that adds or changes pictures or their captions | The keys to R2 are only in GitHub, and the pictures are looked at before they merge |
+| `add-image` | By hand, or by Claude when asked | Someone has to choose the photo and look at the crop. It uploads the picture to R2, and the list is reviewed in a pull request |
 | `build-stories`, `build-manifest` | In CI's **publish-manifest** job, after publish-map, on a merge to `main` that changes the translation, the recordings, the images, the street index, the map, the style or their code, or when started by hand from the Actions tab on `main` | The app downloads the stories and the map, so they're published from `main` only, after review, and reach installed apps without a new release |
 
 They're all in one Python project because they share code, and the street shapes build uses the register and the guide.
@@ -358,19 +355,22 @@ A story with no picture is left out. To add one, or change the one a story has, 
     --source https://commons.wikimedia.org/wiki/File:Abraham_Liessin_1897.jpg
 ```
 
-It crops the photo square around the face, with room for the whole head and the top of the shoulders, when OpenCV finds one, or else to the top of a tall photo, where a portrait's head is, or the middle of a wide one. It saves it as `data/new-images/<id>.webp`, at 768 by 768 pixels, about as wide as the full player shows it on a large phone, and lists its hash and credit. Look at the result. If the crop is wrong, or OpenCV sees a face in something that isn't a person, run it again with `--part` and the left, top, width and height to use, each as a fraction of the photo's: `--part 0.5 0 0.5 1` is the right half of a photo of both sides of a coin, and `--part 0 0 1 1` the whole photo. With a part, no face is looked for.
+It crops the photo square around the face, with room for the whole head and the top of the shoulders, when OpenCV finds one, or else to the top of a tall photo, where a portrait's head is, or the middle of a wide one. It makes it 768 by 768 pixels, about as wide as the full player shows it on a large phone, uploads it to R2 under its hash, and lists its hash and credit. Look at the copy it saves as `out/images/<id>.webp`. If the crop is wrong, or OpenCV sees a face in something that isn't a person, run it again with `--part` and the left, top, width and height to use, each as a fraction of the photo's: `--part 0.5 0 0.5 1` is the right half of a photo of both sides of a coin, and `--part 0 0 1 1` the whole photo. With a part, no face is looked for.
 
 New pictures are painted with Gemini, for people, places, things and scenes. [Gemini pictures](../docs/gemini-portraits.md) has the style, its prompt and how to add one. A Gemini picture's `author` is `Artist's impression` and its `licence` is `made with Gemini`, which the app shows under a picture with no caption. It has no `source`.
 
 The licence has to let the app show the photo, cropped, with a credit: public domain, CC0, CC BY or CC BY-SA. Not GFDL, GPL, or licences that forbid changes or commercial use. `add-image` refuses any other, except `made with Gemini`, and the tests in `tests/images/test_committed_images.py` check the list the same way: that each picture has a hash and a credit and is for a story.
 
-Commit the new pictures and `images.json` on a branch, and open a pull request. The **Story pictures** workflow then:
+Uploading needs a Cloudflare API token with the **Workers R2 Storage: Edit** permission, in `CLOUDFLARE_API_TOKEN`. In Claude's cloud sessions the token is a network secret for `api.cloudflare.com`, which the session can use but not read, so there `CLOUDFLARE_API_TOKEN` can be anything.
 
-1. uploads each new picture to R2 under its hash, so a story's new picture has a new name and apps download it, and checks that every picture listed is there.
-2. comments on the pull request with a link to a page of the pictures that are new, replaced or have a new caption or credit, with the old one beside a replaced one. It's `review/images/<branch>.html` on R2. `./go review-images BEFORE` builds the same page as `out/review-images.html`, comparing with `BEFORE`, an earlier `images.json`.
-3. commits to the branch, to take the pictures out of it again, so they never reach `main`. Pull before you push anything more. GitHub doesn't run the checks again on that commit; they ran on the one before.
+Commit `images.json` on a branch and open a pull request. The picture goes live when it merges. Nobody sees it before that, since only the list points to it. A story's new picture has a new hash, so apps download it.
 
-The pictures go live when the pull request merges. Don't merge it before the workflow has finished, or the pictures end up in `main`'s history for good. Nothing is ever deleted from R2, so an earlier picture can be put back by putting back its entry in `images.json`.
+If you try again, the picture you didn't want can be deleted from R2, as long as its hash was never on `main`. One that was may still be on its way to someone's phone, and is worth keeping, as putting back its entry in `images.json` puts the picture back:
+
+```sh
+curl -X DELETE -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" \
+    https://api.cloudflare.com/client/v4/accounts/<account>/r2/buckets/derech-agav/objects/app/images/<sha256>.webp
+```
 
 ### Matching it to the streets
 
@@ -419,7 +419,7 @@ The rules can't tell everything: some people in the guide have no dates and no c
 On a merge to `main` that changes the stories, the map or its style, the Pipeline workflow's **publish-manifest** job, which runs after publish-map, publishes them to R2 for apps to download without a new release ([ADR 0034](../docs/adr/0034-point-the-app-to-the-current-stories-with-a-manifest.md), [ADR 0041](../docs/adr/0041-point-the-manifest-to-the-map.md)). It's the only job that writes the manifest, so publishing one can't undo the other:
 
 1. `build-stories` builds the stories file. It comes out the same for the same stories, so building it when only the map changed leaves it as it is.
-2. `build-manifest` checks that every recording and picture the stories file lists is on R2, under `app/audio/`, where Record stories uploads them, and `app/images/`, where Story pictures does, and fails if one isn't. Then it writes the manifest, with the map publish-map just built, or else the map the manifest on R2 names now, and the map style, `src/derech_agav_pipeline/map/style.json`.
+2. `build-manifest` checks that every recording and picture the stories file lists is on R2, under `app/audio/`, where Record stories uploads them, and `app/images/`, where `add-image` does, and fails if one isn't. Then it writes the manifest, with the map publish-map just built, or else the map the manifest on R2 names now, and the map style, `src/derech_agav_pipeline/map/style.json`.
 3. CI uploads the stories file under its SHA-256, `app/stories/<sha256>.json`, and the style, `app/style/<sha256>.json`, which never change, then the manifest, `app/manifest/v3.json`, last.
 
 The manifest is the only file on R2 that changes, and the only one with a version in its name. Every other file is named by its SHA-256, so a new version is a new file. The manifest is small, cached for five minutes, and says which stories file and which map are current:

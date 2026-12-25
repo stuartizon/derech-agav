@@ -1,14 +1,14 @@
 """Add a photo as a story's picture: cropped square, and listed with its credit.
 
 Each finished picture is on R2, a WebP named by its SHA-256, and the images file gives that hash by
-the story's number, with where the picture came from and whom to credit. A new picture is saved in a
-folder on its way to R2: CI uploads it from a pull request and takes it out of the branch. The photo
-it was cropped from isn't kept.
+the story's number, with where the picture came from and whom to credit. The photo it was cropped
+from isn't kept.
 """
 
 import hashlib
 import json
 import re
+from collections.abc import Callable
 from pathlib import Path
 
 from .crop import square_picture
@@ -46,8 +46,11 @@ def add_image(
     pictures: Path,
     part: tuple[float, float, float, float] | None = None,
     caption: str | None = None,
+    *,
+    upload: Callable[[str, bytes], None],
 ) -> Path:
-    """Crop the photo into `pictures` as the story's picture, in place of any it had, and list its
+    """Crop the photo as the story's picture, in place of any it had, save a copy in `pictures` to
+    look at, `upload` it under its SHA-256, such as a1b2.webp, and list the
     SHA-256 and credit (`source`, `author` and `licence`) in the images file, with its `caption`, a
     few words on what it shows, if given. A caption the old picture had goes with it.
     Returns the picture's path. Only a portrait made with Gemini has no source, since it didn't come
@@ -69,8 +72,10 @@ def add_image(
     pictures.mkdir(parents=True, exist_ok=True)
     path = pictures / f"{story}.webp"
     path.write_bytes(webp)
-    images = json.loads(images_path.read_text())["images"]
+    # Before it's listed, so the list never has a picture that isn't there.
     sha256 = hashlib.sha256(webp).hexdigest()
+    upload(f"{sha256}.webp", webp)
+    images = json.loads(images_path.read_text())["images"]
     images[story] = {"sha256": sha256} | credit | ({"caption": caption} if caption else {})
     ordered = {key: images[key] for key in sorted(images, key=int)}
     images_path.write_text(json.dumps({"images": ordered}, ensure_ascii=False, indent=2) + "\n")

@@ -60,9 +60,8 @@ usage() {
     echo "  add-image STORY PHOTO --source URL --author NAME --licence LICENCE [--caption CAPTION]"
     echo "                       [--part LEFT TOP WIDTH HEIGHT]"
     echo "                       Crop a photo square, around its face or to the part given, as the story's picture,"
-    echo "                       data/new-images/STORY.webp, and list its hash, credit and caption in"
-    echo "                       data/lookup/images.json. Commit both: CI uploads the picture to R2 from the"
-    echo "                       pull request, and takes it out of the branch"
+    echo "                       upload it to R2, and list its hash, credit and caption in data/lookup/images.json."
+    echo "                       Saves a copy to look at in out/images/STORY.webp (needs CLOUDFLARE_API_TOKEN)"
     echo
     echo "Stories, in Docker:"
     echo "  build-stories        Build out/stories.json, the stories file the app downloads, from the guide in"
@@ -210,7 +209,7 @@ case "$command" in
         pipeline uv run --locked review-recordings data/processed/street-guide.en.json data/lookup/word-pointing.json data/processed/recordings.json "$1" out/review.html
         ;;
     add-image)
-        pipeline uv run --locked add-image data/processed/street-guide.en.json data/lookup/images.json data/new-images "$@"
+        pipeline uv run --locked add-image data/processed/street-guide.en.json data/lookup/images.json out/images "$@"
         ;;
     validate-style)
         npx --yes --package @maplibre/maplibre-gl-style-spec@26.5.1 gl-style-validate src/derech_agav_pipeline/map/style.json

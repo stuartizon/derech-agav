@@ -53,7 +53,7 @@ Look at every picture, at full size and as a small circle, beside the finished o
 
 ## Adding one
 
-Save it into `pipeline/out/` and add it, from `pipeline/`:
+Save it into `pipeline/out/` and add it, which crops it and uploads it to R2, from `pipeline/`:
 
 ```sh
 ./go add-image 749 out/samson.png --author "Artist's impression" --licence "made with Gemini" \
@@ -64,7 +64,7 @@ The caption is what the app shows under the picture, at most 50 characters. Writ
 
 Gemini tends to paint a pale, ragged border, even when told not to. That `--part` cuts it off. Look at the edges, and cut more if some is left. If a hat nearly touches the top, take less off the top, so the whole hat stays in the picture.
 
-Then commit it and open a pull request, which uploads it and links a page to look at it on (see [The images](../pipeline/README.md#the-images)).
+Then commit `images.json` and open a pull request (see [The images](../pipeline/README.md#the-images)).
 
 ## Keeping a likeness
 

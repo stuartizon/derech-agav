@@ -5,15 +5,16 @@ import json
 from pathlib import Path
 
 from .add import ImageError, add_image
+from .r2 import upload
 
 
 def add_main() -> None:
     parser = argparse.ArgumentParser(
-        description="Crop a photo square as a story's picture, and list its credit."
+        description="Crop a photo square as a story's picture, upload it to R2 and list it."
     )
     parser.add_argument("en", type=Path, help="the translated street guide")
     parser.add_argument("images", type=Path, help="the JSON file of images to add it to")
-    parser.add_argument("pictures", type=Path, help="the folder of new pictures to upload to R2")
+    parser.add_argument("pictures", type=Path, help="the folder to save a copy to look at in")
     parser.add_argument("story", help="the story's number")
     parser.add_argument("photo", type=Path, help="the photo to crop")
     parser.add_argument(
@@ -47,7 +48,8 @@ def add_main() -> None:
             args.pictures,
             tuple(args.part) if args.part else None,
             args.caption,
+            upload=upload,
         )
     except ImageError as error:
         raise SystemExit(str(error)) from error
-    print(f"Wrote {path}")
+    print(f"Uploaded the picture. There's a copy to look at in {path}")
