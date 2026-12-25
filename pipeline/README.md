@@ -343,9 +343,9 @@ To listen to them, open the link in the run's summary: a web page on R2, `review
 Each story shows a real picture of who or what it's about, where there's one we can use ([ADR 0037](../docs/adr/0037-real-pictures-from-wikidata-and-commons.md), [ADR 0051](../docs/adr/0051-keep-the-pictures-on-r2.md)). The finished pictures are on R2, like the recordings, as `app/images/<sha256>.webp`. `data/lookup/images.json` lists them by the story's ID, with only:
 
 - `sha256`: the picture's SHA-256, which is its name on R2. To look at one, open `https://files.derechagav.com/app/images/<sha256>.webp`.
-- `source`: a link to where the photo came from, usually its page on Commons.
-- `author`: who made it.
-- `licence`: its licence, as Commons names it, such as `Public domain` or `CC BY-SA 4.0`.
+- `source`, for a photo: a link to where it came from, usually its page on Commons.
+- `author`, for a photo: who made it.
+- `licence`, for a photo: its licence, as Commons names it, such as `Public domain` or `CC BY-SA 4.0`.
 - `caption`, if it has one: a few words on what the picture shows, such as `Pelted with etrogs in the Temple at Sukkot`, which the app shows under it in place of the credit. The scene may not be in the story, so it says what's happening, not who it is, in at most 50 characters, to fit on one line, with no full stop. Give it to `add-image` with `--caption`.
 
 A story with no picture is left out. To add one, or change the one a story has, download the photo into `out/`, which git ignores, and crop it:
@@ -357,9 +357,9 @@ A story with no picture is left out. To add one, or change the one a story has, 
 
 It crops the photo square around the face, with room for the whole head and the top of the shoulders, when OpenCV finds one, or else to the top of a tall photo, where a portrait's head is, or the middle of a wide one. It makes it 768 by 768 pixels, about as wide as the full player shows it on a large phone, uploads it to R2 under its hash, and lists its hash and credit. Look at the copy it saves as `out/images/<id>.webp`. If the crop is wrong, or OpenCV sees a face in something that isn't a person, run it again with `--part` and the left, top, width and height to use, each as a fraction of the photo's: `--part 0.5 0 0.5 1` is the right half of a photo of both sides of a coin, and `--part 0 0 1 1` the whole photo. With a part, no face is looked for.
 
-New pictures are painted with Gemini, for people, places, things and scenes. [Gemini pictures](../docs/gemini-portraits.md) has the style, its prompt and how to add one. A Gemini picture's `author` is `Artist's impression` and its `licence` is `made with Gemini`, which the app shows under a picture with no caption. It has no `source`.
+New pictures are painted with Gemini, for people, places, things and scenes. [Gemini pictures](../docs/gemini-portraits.md) has the style, its prompt and how to add one. A Gemini picture has only its `sha256` and `caption`, as About credits Gemini for all of them.
 
-The licence has to let the app show the photo, cropped, with a credit: public domain, CC0, CC BY or CC BY-SA. Not GFDL, GPL, or licences that forbid changes or commercial use. `add-image` refuses any other, except `made with Gemini`, and the tests in `tests/images/test_committed_images.py` check the list the same way: that each picture has a hash and a credit and is for a story.
+The licence has to let the app show the photo, cropped, with a credit: public domain, CC0, CC BY or CC BY-SA. Not GFDL, GPL, or licences that forbid changes or commercial use. `add-image` refuses any other, and the tests in `tests/images/test_committed_images.py` check the list the same way: that each picture has a hash, and a credit or a caption, and is for a story.
 
 Uploading needs a Cloudflare API token with the **Workers R2 Storage: Edit** permission, in `CLOUDFLARE_API_TOKEN`. In Claude's cloud sessions the token is a network secret for `api.cloudflare.com`, which the session can use but not read, so there `CLOUDFLARE_API_TOKEN` can be anything.
 
@@ -394,7 +394,7 @@ Most streets with no entry are numbered streets, bridges, parks and squares. Mos
 - `sort_name`: the name My Tel Aviv sorts it by, such as "Dizengoff, Meir" (see [Sort names](#sort-names)).
 - `text`: the English text, starting with its opening in place of the words it replaces (see [Translating it](#translating-it)).
 - `recording`: the recording's `sha256` and length in `seconds`, from `data/processed/recordings.json`.
-- `picture`, if it has one: its `key`, the SHA-256 of the picture's file, its `credit` (`author` and `licence`), and its `caption`, if it has one, from `data/lookup/images.json`. A story without one has no `picture`.
+- `picture`, if it has one: its `key`, the SHA-256 of the picture's file, its `credit` (`author` and `licence`), if it's a photo, and its `caption`, if it has one, from `data/lookup/images.json`. A story without one has no `picture`.
 
 The file gives no addresses. The app finds each recording at `app/audio/<sha256>.mp3` and each image at `app/images/<key>.webp`, under the one address built into it, `https://files.derechagav.com`. It checks each recording against its SHA-256. Images aren't checked: HTTPS is enough for a picture.
 - `streets`: the permanent IDs of the streets whose row in the street index names this entry.

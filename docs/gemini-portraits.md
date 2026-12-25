@@ -61,7 +61,7 @@ Look at every picture, at full size and as a small circle, beside the finished o
 Save it into `pipeline/out/` and add it, which crops it and uploads it to R2, from `pipeline/`:
 
 ```sh
-./go add-image 133 out/joshua.png --author "Artist's impression" --licence "made with Gemini" \
+./go add-image 133 out/joshua.png \
     --caption "Joshua finds the courage to lead his people on" --part 0.03 0.03 0.94 0.94
 ```
 

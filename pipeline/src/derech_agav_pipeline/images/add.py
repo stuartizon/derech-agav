@@ -15,12 +15,12 @@ from .crop import square_picture
 
 
 class ImageError(Exception):
-    """A photo can't be used: there's no such story or part, or its licence can't be met."""
+    """A photo can't be used: there's no such story or part, or its credit won't do."""
 
 
 def usable(licence: str | None) -> bool:
     """Whether a licence, as Commons names it, lets the app show a picture, cropped, with a
-    credit. A portrait we made ourselves has "made with Gemini" in place of a licence."""
+    credit."""
     name = (licence or "").lower().replace("-", " ")
     if re.search(r"\b(nc|nd)\b", name):
         return False
@@ -32,7 +32,6 @@ def usable(licence: str | None) -> bool:
             "cc by",
             "no restrictions",
             "attribution",
-            "made with gemini",
         )
     )
 
@@ -53,18 +52,21 @@ def add_image(
     look at, `upload` it under its SHA-256, such as a1b2.webp, and list the
     SHA-256 and credit (`source`, `author` and `licence`) in the images file, with its `caption`, a
     few words on what it shows, if given. A caption the old picture had goes with it.
-    Returns the picture's path. Only a portrait made with Gemini has no source, since it didn't come
-    from anywhere.
+    Returns the picture's path. A picture painted for the app has a caption and an empty credit.
 
     It's cropped around the face, if it has one, unless a `part` is chosen (see square_picture).
     """
     order = [str(s["id"]) for s in stories]
     if story not in order:
         raise ImageError(f"There's no story {story}")
-    if not usable(credit["licence"]):
-        raise ImageError(f"Licence can't be met: {credit['licence']}")
-    if "source" not in credit and credit["licence"] != "made with Gemini":
-        raise ImageError("A photo needs a source, a link to where it came from")
+    if credit:
+        missing = [name for name in ("source", "author", "licence") if name not in credit]
+        if missing:
+            raise ImageError(f"A photo's credit needs its {' and '.join(missing)}")
+        if not usable(credit["licence"]):
+            raise ImageError(f"Licence can't be met: {credit['licence']}")
+    elif not caption:
+        raise ImageError("A photo needs a credit, and a painted picture a caption")
     if part and not _inside(part):
         raise ImageError(f"The part isn't inside the photo: {part}")
     # A part is chosen to frame who or what the story is about, so no face is looked for.

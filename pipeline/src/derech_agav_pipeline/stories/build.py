@@ -3,8 +3,8 @@
 Each story is a street guide entry, with its permanent `id`, the entry's number, the English name
 of who or what it's about (`name`), the name My Tel Aviv sorts it by (`sort_name`), its English
 text starting with its opening (`text`), its recording (`recording`: `sha256` and `seconds`), its
-picture if it has one (`picture`: its SHA-256 in `key`, its `credit`, and its `caption`, if it has
-one), and the permanent IDs of the streets that tell it (`streets`). The app finds the story for
+picture if it has one (`picture`: its SHA-256 in `key`, and its `credit` and `caption`, if it has
+them), and the permanent IDs of the streets that tell it (`streets`). The app finds the story for
 the street you're on by the street's ID. Recordings and pictures are on R2 under their SHA-256, so
 the file gives no addresses: the app makes them from the base address in the manifest.
 
@@ -96,11 +96,15 @@ def _opened_text(entry: dict) -> str:
 
 
 def _picture(image: dict) -> dict:
-    """The picture's key, caption, if it has one, and credit, which is all the app needs.
+    """The picture's key, and its caption and credit, if it has them, which is all the app needs.
     The key is its name on R2, its SHA-256, so a story's new picture has a new one, and the app
     downloads it."""
     return {
         "key": image["sha256"],
         **({"caption": image["caption"]} if "caption" in image else {}),
-        "credit": {"author": image["author"], "licence": image["licence"]},
+        **(
+            {"credit": {"author": image["author"], "licence": image["licence"]}}
+            if "licence" in image
+            else {}
+        ),
     }

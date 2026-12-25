@@ -17,12 +17,9 @@ def add_main() -> None:
     parser.add_argument("pictures", type=Path, help="the folder to save a copy to look at in")
     parser.add_argument("story", help="the story's number")
     parser.add_argument("photo", type=Path, help="the photo to crop")
-    parser.add_argument(
-        "--source",
-        help="a link to where the photo came from, for all but portraits made with Gemini",
-    )
-    parser.add_argument("--author", required=True, help="who made it")
-    parser.add_argument("--licence", required=True, help='its licence, such as "CC BY-SA 4.0"')
+    parser.add_argument("--source", help="for a photo, a link to where it came from")
+    parser.add_argument("--author", help="for a photo, who made it")
+    parser.add_argument("--licence", help='for a photo, its licence, such as "CC BY-SA 4.0"')
     parser.add_argument(
         "--caption", help="a few words on what the picture shows, which the app puts under it"
     )
@@ -35,14 +32,12 @@ def add_main() -> None:
         "look for a face",
     )
     args = parser.parse_args()
-    credit = {"author": args.author, "licence": args.licence}
-    if args.source:
-        credit = {"source": args.source} | credit
+    credit = {"source": args.source, "author": args.author, "licence": args.licence}
     try:
         path = add_image(
             args.story,
             args.photo.read_bytes(),
-            credit,
+            {name: value for name, value in credit.items() if value},
             json.loads(args.en.read_text())["entries"],
             args.images,
             args.pictures,
