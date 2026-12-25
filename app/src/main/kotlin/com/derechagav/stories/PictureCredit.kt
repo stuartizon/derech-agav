@@ -15,7 +15,7 @@ import com.derechagav.ui.theme.InkMuted
  */
 @Composable
 fun PictureCredit(picture: Picture, modifier: Modifier = Modifier) {
-    val text = picture.caption ?: creditText(picture.credit) ?: return
+    val text = picture.caption ?: picture.credit?.let(::creditText) ?: return
     Text(
         text = text,
         fontFamily = BrandFontFamily,

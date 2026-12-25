@@ -32,9 +32,10 @@ data class Recording(val uri: String, val seconds: Float) {
 
 /**
  * A picture of who or what a story is about: the [uri] of its file, downloaded to the phone, its
- * [credit], and its [caption], a few words on what it shows, if it has one.
+ * [credit], if it isn't one painted for the app, and its [caption], a few words on what it shows,
+ * if it has one.
  */
-data class Picture(val uri: String, val credit: Credit, val caption: String? = null)
+data class Picture(val uri: String, val credit: Credit? = null, val caption: String? = null)
 
 /** Who a picture is by, if that's known, and its [licence]. */
 data class Credit(val author: String?, val licence: String)
@@ -98,13 +99,11 @@ class Stories(private val byStreetId: Map<Int, Story>) {
         private fun picture(picture: JSONObject, dir: File): Picture? {
             val file = File(dir, "${picture.getString("key")}.webp")
             if (!file.exists()) return null
-            val credit = picture.getJSONObject("credit")
             return Picture(
                 uri = Uri.fromFile(file).toString(),
-                credit = Credit(
-                    author = credit.optStringOrNull("author"),
-                    licence = credit.getString("licence"),
-                ),
+                credit = picture.optJSONObject("credit")?.let {
+                    Credit(author = it.optStringOrNull("author"), licence = it.getString("licence"))
+                },
                 caption = picture.optStringOrNull("caption"),
             )
         }
