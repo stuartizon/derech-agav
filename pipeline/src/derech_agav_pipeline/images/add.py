@@ -52,7 +52,7 @@ def add_image(
     look at, `upload` it under its SHA-256, such as a1b2.webp, and list the
     SHA-256 and credit (`source`, `author` and `licence`) in the images file, with its `caption`, a
     few words on what it shows, if given. A caption the old picture had goes with it.
-    Returns the picture's path. A picture painted for the app has a caption and an empty credit.
+    Returns the picture's path. A picture painted for the app has an empty credit.
 
     It's cropped around the face, if it has one, unless a `part` is chosen (see square_picture).
     """
@@ -65,8 +65,6 @@ def add_image(
             raise ImageError(f"A photo's credit needs its {' and '.join(missing)}")
         if not usable(credit["licence"]):
             raise ImageError(f"Licence can't be met: {credit['licence']}")
-    elif not caption:
-        raise ImageError("A photo needs a credit, and a painted picture a caption")
     if part and not _inside(part):
         raise ImageError(f"The part isn't inside the photo: {part}")
     # A part is chosen to frame who or what the story is about, so no face is looked for.

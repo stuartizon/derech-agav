@@ -21,7 +21,8 @@ def add_main() -> None:
     parser.add_argument("--author", help="for a photo, who made it")
     parser.add_argument("--licence", help='for a photo, its licence, such as "CC BY-SA 4.0"')
     parser.add_argument(
-        "--caption", help="a few words on what the picture shows, which the app puts under it"
+        "--caption",
+        help="if the scene needs explaining, a few words on it, which the app puts under the picture",
     )
     parser.add_argument(
         "--part",
