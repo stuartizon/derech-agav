@@ -3,6 +3,7 @@ package com.derechagav.stories
 import android.net.Uri
 import com.derechagav.streets.Street
 import java.io.File
+import org.json.JSONObject
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertSame
@@ -87,6 +88,18 @@ class StoriesTest {
 
         assertEquals("At the town hall", Stories.fromJson(captioned, recordingsDir).forStreet(dizengoff)!!.picture!!.caption)
         assertNull(stories.forStreet(dizengoff)!!.picture!!.caption)
+    }
+
+    @Test
+    fun `a picture painted for the app has a caption and no credit`() {
+        val painted = JSONObject(json)
+        painted.getJSONArray("stories").getJSONObject(0)
+            .put("picture", JSONObject().put("key", "fed").put("caption", "At the town hall"))
+
+        val picture = Stories.fromJson(painted.toString(), recordingsDir).forStreet(dizengoff)!!.picture!!
+
+        assertEquals("At the town hall", picture.caption)
+        assertNull(picture.credit)
     }
 
     @Test
