@@ -4,7 +4,7 @@ import hashlib
 import json
 from pathlib import Path
 
-from derech_agav_pipeline.stories.manifest import map_entry, missing_recordings, write_manifest
+from derech_agav_pipeline.stories.manifest import map_entry, missing_files, write_manifest
 
 STORIES = {
     "format": 3,
@@ -14,6 +14,7 @@ STORIES = {
             "name": "Hayim Nahman Bialik",
             "text": "Poet.",
             "recording": {"sha256": "b1", "seconds": 4},
+            "picture": {"key": "p1", "credit": {"author": "Soskin", "licence": "CC0"}},
             "streets": [300],
         },
         {
@@ -38,13 +39,13 @@ def test_points_to_the_stories_file_by_its_hash(tmp_path: Path) -> None:
     assert json.loads(out.read_text()) == {"format": 3, "stories": {"sha256": sha256}}
 
 
-def test_lists_the_recordings_r2_does_not_have(tmp_path: Path) -> None:
+def test_lists_the_recordings_and_pictures_r2_does_not_have(tmp_path: Path) -> None:
     stories = tmp_path / "stories.json"
     stories.write_text(json.dumps(STORIES))
 
-    missing = missing_recordings(stories, exists=lambda name: name == "b1.mp3")
+    missing = missing_files(stories, exists=lambda name: name == "b1.mp3")
 
-    assert missing == ["s1.mp3"]
+    assert missing == ["p1.webp", "s1.mp3"]
 
 
 def test_points_to_the_map_by_the_hashes_of_its_tiles_street_shapes_and_style(

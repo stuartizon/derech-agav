@@ -60,15 +60,16 @@ usage() {
     echo "  add-image STORY PHOTO --source URL --author NAME --licence LICENCE [--caption CAPTION]"
     echo "                       [--part LEFT TOP WIDTH HEIGHT]"
     echo "                       Crop a photo square, around its face or to the part given, as the story's picture,"
-    echo "                       data/images/STORY.webp, and list its credit and caption in data/lookup/images.json"
+    echo "                       upload it to R2, and list its hash, credit and caption in data/lookup/images.json."
+    echo "                       Saves a copy to look at in out/images/STORY.webp (needs CLOUDFLARE_API_TOKEN)"
     echo
     echo "Stories, in Docker:"
     echo "  build-stories        Build out/stories.json, the stories file the app downloads, from the guide in"
     echo "                       English and Hebrew, the recordings, the images, the street index and the sort names (CI runs it when publishing the stories)"
     echo "  build-manifest ON_R2 [--tiles SHA --street-shapes SHA]"
     echo "                       Write out/manifest.json, which points the app to the stories file and the map"
-    echo "                       on R2, after checking every recording it lists is in ON_R2, a list of the recording"
-    echo "                       files on R2. The map is the one just built if its hashes are"
+    echo "                       on R2, after checking every recording and picture it lists is in ON_R2, a list of"
+    echo "                       the files on R2. The map is the one just built if its hashes are"
     echo "                       given, else the one in out/current-manifest.json, with the map style"
     echo "                       (CI runs it on main)"
     echo "  build-edited-dates   Write out/edited.json, when each story in out/stories.json was last changed, for"
@@ -191,7 +192,7 @@ case "$command" in
         ;;
     build-stories)
         pipeline uv run --locked build-stories data/processed/street-guide.en.json data/raw/street-guide.json \
-            data/processed/recordings.json data/lookup/images.json data/images data/lookup/street-index.json data/lookup/sort-names.json \
+            data/processed/recordings.json data/lookup/images.json data/lookup/street-index.json data/lookup/sort-names.json \
             out/stories.json
         ;;
     build-manifest)
@@ -208,7 +209,7 @@ case "$command" in
         pipeline uv run --locked review-recordings data/processed/street-guide.en.json data/lookup/word-pointing.json data/processed/recordings.json "$1" out/review.html
         ;;
     add-image)
-        pipeline uv run --locked add-image data/processed/street-guide.en.json data/lookup/images.json data/images "$@"
+        pipeline uv run --locked add-image data/processed/street-guide.en.json data/lookup/images.json out/images "$@"
         ;;
     validate-style)
         npx --yes --package @maplibre/maplibre-gl-style-spec@26.5.1 gl-style-validate src/derech_agav_pipeline/map/style.json

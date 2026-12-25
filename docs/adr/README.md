@@ -50,7 +50,8 @@ One file per decision, numbered in sequence. See [0001](0001-record-architecture
 | [0044](0044-split-same-named-streets-far-apart-into-places.md) | Split same-named streets far apart into places, each with its own ID |
 | [0045](0045-review-the-stories-on-a-site-on-r2.md) | Review the stories on a small site on R2 |
 | [0046](0046-load-story-pictures-with-coil.md) | Load story pictures with Coil |
-| [0047](0047-keep-the-finished-pictures-in-the-repo.md) | Keep the finished pictures in the repo |
+| [0047](0047-keep-the-finished-pictures-in-the-repo.md) | Keep the finished pictures in the repo (superseded by 0051) |
 | [0048](0048-make-portraits-with-gemini-where-there-is-no-picture.md) | Make portraits with Gemini where there's no good picture (superseded by 0050) |
 | [0049](0049-take-neighborhoods-from-openstreetmap.md) | Take neighborhoods from OpenStreetMap, chosen and named by hand |
 | [0050](0050-paint-every-storys-picture-with-gemini.md) | Paint every story's picture with Gemini, in one style |
+| [0051](0051-keep-the-pictures-on-r2.md) | Keep the pictures on R2, and list them in the repo |

@@ -7,11 +7,12 @@ services:
     volumes:
       - ..:/repo
     working_dir: /repo/pipeline
-    # For translating the street guide with Claude, and recording the stories with Gemini;
-    # passed through from your shell when set.
+    # For translating the street guide with Claude, recording the stories with Gemini, and
+    # uploading pictures to R2; passed through from your shell when set.
     environment:
       - ANTHROPIC_API_KEY
       - GEMINI_API_KEY
+      - CLOUDFLARE_API_TOKEN
       - R2_PUBLIC_URL
 
   # Planetiler builds the map's vector tiles. To upgrade, change the version and its digest.

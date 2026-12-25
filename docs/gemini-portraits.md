@@ -44,7 +44,7 @@ For a place, a thing or a wider scene, write "painted picture" in place of "pain
 Framing: one large, simple main subject in the center, filling about two thirds of the picture, with a strong, clear shape, seen from close by. Nothing important in the corners. The picture must still be clear when it is as small as a coin.
 ```
 
-The attached picture is the portrait of Agripas, `pipeline/data/images/31.webp`. Use the same one each time, so the style holds.
+The attached picture is [the portrait of Agripas](https://files.derechagav.com/app/images/f05f0d4e8d8e6d79f8a9a54ee9709599dd5816a0d11ae42573a047cec650945b.webp). Use the same one each time, so the style holds.
 
 ## Painting them
 
@@ -58,7 +58,7 @@ Look at every picture, at full size and as a small circle, beside the finished o
 
 ## Adding one
 
-Save it into `pipeline/out/` and add it, from `pipeline/`:
+Save it into `pipeline/out/` and add it, which crops it and uploads it to R2, from `pipeline/`:
 
 ```sh
 ./go add-image 133 out/joshua.png --author "Artist's impression" --licence "made with Gemini" \
@@ -68,6 +68,8 @@ Save it into `pipeline/out/` and add it, from `pipeline/`:
 The caption is what the app shows under the picture, at most 50 characters. Write it along with the scene, as the scene may not be in the story.
 
 Gemini tends to paint a pale, ragged border, even when told not to. That `--part` cuts it off. Look at the edges, and cut more if some is left. If a hat nearly touches the top, take less off the top, so the whole hat stays in the picture.
+
+Then commit `images.json` and open a pull request (see [The images](../pipeline/README.md#the-images)).
 
 ## Keeping a likeness
 
