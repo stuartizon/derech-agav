@@ -6,31 +6,34 @@ The style is a 1930s gouache illustration in muted colors: clearly a painting, n
 
 ## Choosing the scene
 
-A generic prompt gives a generic picture, so choose the scene before writing the prompt.
+A generic prompt gives a generic picture, so choose what to show before writing the prompt.
 
-- Show one concrete moment, from the story if it has one, or else from the Bible, a legend or everyday life of the time. A joke is welcome, if it's plain to see.
-- One large subject, close to the viewer. The picture is also shown as a small circle, and far-away figures can't be read.
+- Show the thing, place or event the name is about, simply: a factory for a factory, a saw for a saw, the congress itself for a congress. No invented side stories, jokes or cute animals. A Bible scene or a legend is fine when it's what the name is about.
+- No person when the name is a thing or a plant. A bee on a flower is fine. End the subject with "an empty scene" to keep people out, since the style guide has people in it.
+- Don't use a scene that belongs to another street's story.
+- One large subject, close to the viewer, with few people and a quiet background. The picture is also shown as a small circle, and far-away figures can't be read.
 - Compare it with the pictures already made, so no two look alike.
 - Give the year, the place, and each person's age, face, hair and clothes. Without them Gemini falls back on modern clothes and American scenery.
+- Someone whose face is known gets a plain portrait made from a real one (see [Keeping a likeness](#keeping-a-likeness)), with one hint of their story behind them.
 - Someone in living memory gets a true, dignified scene. If nobody knows their face, show them from behind at their work, or show something else from the story, rather than invent one.
 - No coins or purses with Jewish people, unless the story is about them.
 
 ## The prompt
 
-This is the prompt for Samson, for the Judges. Change only the subject and the first sentence of the background:
+This is the prompt for Joshua. Change only the subject and the first sentence of the background:
 
 ```
 Create a square 1:1 painted portrait in the style of a 1930s gouache illustration: opaque paint, visible flat brush strokes, soft two-tone shadows, light paper texture. Realistically drawn faces, hands and animals. Clearly painted, not a photo and not a cartoon. Every part of the picture has solid color, with no pale, faded or unfinished areas.
 
 The attached picture is only a style guide from the same series. Match its paint, brush strokes, depth of color and realistic drawing. Do not copy anything it shows: not its people, faces, clothes, objects, scene or colors of single things.
 
-Subject: Samson, the strongest of the judges, in about 1100 BCE. An enormous young man of about 25 with a friendly, broad face, a thin beard and very long black hair in seven thick braids. He wears a plain ochre tunic. He carries a huge wooden city gate on his shoulders as if it weighed nothing, one hand clearly painted on its edge.
+Subject: Joshua, the leader of Israel in about 1200 BCE, a man of about 55 with a strong square jaw, a short dark beard with grey in it, short dark hair and a plain dark green wool cloak over a cream tunic. He stands on the bank of a wide river, about to lead his people across, breathes in deeply and looks straight ahead, a little afraid but determined, one fist held to his chest, clearly painted.
 
 Framing: close to the viewer and large, seen from the chest up, with the face near the center and some background above the head, so that nothing on the head is cut off. Nothing important in the corners. The picture must still be clear when it is as small as a coin.
 
-Background: A tiny, furious gatekeeper who still hangs on to the gate and kicks his legs. A hill at dawn. It is painted a little more softly than the main subject. The paint covers the whole square right to all four edges, with no border, frame, margin or ragged edge.
+Background: The wide, fast, brown river Jordan in flood right behind him, with a far green bank and a long line of people with bundles who wait along the near bank. The background is quiet, simple and muted, with little in it, and painted more softly than the main subject. The paint covers the whole square right to all four edges, with no border, frame, margin or ragged edge.
 
-Colors: muted and natural, like an old painted print, with natural skin tones. Smiles show hardly any teeth.
+Colors: matte, muted and a little dark, like an old painted print, with olive, brown, brick, grey-blue and off-white, with natural skin tones. Smiles show hardly any teeth.
 
 No readable writing, letters, numbers, signature, halo or Star of David. Nothing from a later time than the scene.
 ```
@@ -49,6 +52,8 @@ Use the model `gemini-nano-banana-3`, with a 1:1 picture at 1K and `thinkingLeve
 
 A single picture can also be made by hand: paste the prompt into a new chat in the Gemini app, with the same portrait attached.
 
+To fix something small, send the picture back with "Keep this painting exactly as it is. Change only..." and the change.
+
 Look at every picture, at full size and as a small circle, beside the finished ones. Do it again if there's something from the wrong century or country, writing, a hand or tool that makes no sense, a face like another's, or a style that drifts toward watercolor or a cartoon.
 
 ## Adding one
@@ -56,7 +61,7 @@ Look at every picture, at full size and as a small circle, beside the finished o
 Save it into `pipeline/out/` and add it, from `pipeline/`:
 
 ```sh
-./go add-image 749 out/samson.png --author "Artist's impression" --licence "made with Gemini" \
+./go add-image 133 out/joshua.png --author "Artist's impression" --licence "made with Gemini" \
     --part 0.03 0.03 0.94 0.94
 ```
 
@@ -64,10 +69,10 @@ Gemini tends to paint a pale, ragged border, even when told not to. That `--part
 
 ## Keeping a likeness
 
-When a picture shows the person's face, attach it as well, and add this after the second paragraph:
+When there's a real picture of the person's face, use the one that shows their best-known look. Attach it second, start the style guide paragraph with "The first attached picture", begin the subject with "the man in the second attached picture" (or "the woman"), describe the face in words too, and end the prompt with:
 
 ```
-The other attached picture is an old picture of this person. Use it only for the likeness: keep the face shape, hair, any beard, headwear and clothing. Do not copy its medium, colors, lines, frame, lettering or damage. If it shows a side view, turn the face to a three-quarter view.
+The second attached picture shows the face of the man. Keep his likeness closely, but paint him in the style of the first picture.
 ```
 
 Attach only pictures in the public domain. A CC BY-SA picture asks for a new version of it to carry the same credit and licence.
