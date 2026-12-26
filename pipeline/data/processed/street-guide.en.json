@@ -6267,12 +6267,12 @@
       "id": 625,
       "he_name": "המכבש",
       "input_hash": "5babe911a6aee5a59d1d9d3c095da33057bf2427834b74ad358597e30db488ba",
-      "name": "Road Roller",
+      "name": "Steam Roller",
       "text": "A heavy vehicle used to compact the asphalt or another layer covering the road. One of the streets in the workshop area.",
       "spellings_hash": "81718ed8efd53e9284cc4ae13730420aacd255a05b3d07c295a8cf9c8c0ae6ce",
-      "opening": "HaMachbesh Street means the road roller, a heavy vehicle used to compact the asphalt or another layer covering the road.",
+      "opening": "HaMachbesh Street means the steam roller, a heavy vehicle used to compact the asphalt or another layer covering the road.",
       "replaces": "A heavy vehicle used to compact the asphalt or another layer covering the road.",
-      "opening_hash": "4ddad2809525faefa6ef9db14cd011375fd8b9936fabe7e56959ee6020867f09"
+      "opening_hash": "ca41712ff4da4d2a360e341a13a4bc8e2b474470df572317d71812f69561e59b"
     },
     {
       "id": 626,
