@@ -647,7 +647,7 @@
       "input_hash": "3ef4055dbd95527b7e91cac16ccf500ec9f5703b4d07ed34a2bf1e2caf26cb4b",
       "name": "Achva",
       "text": "A Hebrew neighborhood on the outskirts of Jaffa, north of Neve Tzedek. It was built in 1899 by a mutual aid association (or \"lodge\") of that name, founded in Jerusalem in 1890. Its founders were A. A. Kahana and Y. HaCohen Milner. It was called the Sha'arei Achva neighborhood. Agnon describes living there in his story \"Etzel Hemdat\" (\"At Hemdat's\"). The writer S. Ben-Zion lived there. Rabbi Kook lived nearby when he arrived in the Land of Israel in 1904.",
-      "spellings_hash": "02a2286147a554b4dc02d21bba9f6d691bba34e266f514d78aed1569f08f9d0d",
+      "spellings_hash": "399573d55db3dd851e17aeb73e466c67b18e3f95d40dc9622b87e6c1893fc73b",
       "opening": "Achva Street is named for the Achva neighborhood.",
       "replaces": "",
       "opening_hash": "b7c4c3dc2f89fc10a6f2314afb4c9e36dc53d1d99bb6c465a95c0aa55bc707fd"
@@ -3881,9 +3881,9 @@
       "name": "Yehuda Leib Gordon",
       "text": "The most important poet of the Haskalah (Jewish Enlightenment), known by the initials of his name, YaLaG. He was born in Vilna, Lithuania, drew close to the Hebrew maskilim (Enlightenment followers) in his city, and studied foreign languages. From 1853 he was a teacher in the Kovno province. He wrote a lament for his friend Michal, who had died. His works include a book of poetry, The Love of David and Michal (1856); a book of fables adapted as stories, Mishle Yehudah (1859); a poem expressing his outlook, \"Awake, My People\" (1863); and historical narrative poems, among them criticism of conservative rabbis. He translated Byron's Hebrew Melodies under the title Zemirot Yisrael (the book has been translated several more times). In 1879 he was arrested following a denunciation, apparently in revenge for his battles. After the shock of the pogroms of 1881, he advocated emigration to the United States, although he saw it as only a temporary refuge.",
       "spellings_hash": "ac8fa7dfe4252ceee6cafd9d4abbee6d4c072fb2980dc1903b157b5a9dc3bd30",
-      "opening": "Y.L. Gordon Street and Yalag Street are both named for Yehuda Leib Gordon.",
-      "replaces": "",
-      "opening_hash": "d968851c46fa8d31c25cd27be5ab0f892e48569d5c072d177a313d3e481901af"
+      "opening": "Yehuda Leib Gordon Street and Yalag Street are both named for the most important poet of the Haskalah (Jewish Enlightenment), known by the initials of his name, YaLaG.",
+      "replaces": "The most important poet of the Haskalah (Jewish Enlightenment), known by the initials of his name, YaLaG.",
+      "opening_hash": "bdba398b04ab3e9b4158f73bc1d937973ea044330c5a0e5167712516dee404e6"
     },
     {
       "id": 385,
@@ -4171,10 +4171,10 @@
       "input_hash": "f1f8bd16aa84b074847faa89e6fc8dad9687cf72583540376ae5a281b9be94e3",
       "name": "Shmuel Ganani",
       "text": "He worked to hide Jews during the Mandate period. Born in Poland, he was a member of the HeHalutz movement. He immigrated to the Land of Israel in 1924 with his wife and son and settled in Tel Aviv. He was the first resident of Emek Yizre'el Street (today Frenkel Street), where he opened a workshop. He later lived on Allenby Street, and there he helped Jews who were soldiers in the Polish army stay in the country. Such a soldier would come into Ganani's home, change out of his uniform into civilian clothes and receive an identity card. He would then be taken to Yavne Street and driven to one of the kibbutzim.",
-      "spellings_hash": "f9e007f83993cffae1cdd9776cf79010f55cdc71bed3a3fbd6209d2ad78bb8b0",
+      "spellings_hash": "98ec847b2ebdb35f0391894250ec3af468152d0fb7f2d9c4149b67bee82dade4",
       "opening": "Shmuel Ganani Street is named for a man who worked to hide Jews during the Mandate period.",
       "replaces": "He worked to hide Jews during the Mandate period.",
-      "opening_hash": "9d7a75e50099e3b1b71dd48748f4fdc6d491e5ad6baebfb8c3d890a4fbf60e5b"
+      "opening_hash": "1c431bd95895d1e9b0ba017a6adb4e7a4a57e7051716513705cf329ef01ca386"
     },
     {
       "id": 413,
@@ -8667,7 +8667,7 @@
       "input_hash": "cc2ae173be560efb7bbf837a8f9b65a6fffe6283dc060451075a7beb5a507a80",
       "name": "Nelly Sachs",
       "text": "German-Jewish poet and playwright, Nobel Prize laureate in Literature. The great Swedish writer Selma Lagerlöf helped her escape Nazi Germany, and from then on she lived in Sweden. The best known of her plays is Eli: A Mystery Play of the Sufferings of Israel, which she wrote in 1951. In 1966 she shared the Nobel Prize in Literature with S.Y. Agnon.",
-      "spellings_hash": "9e631b8168c00d34ad455de3b21461edf646993b6370349cc7369285e69b92f4",
+      "spellings_hash": "f112d316063e616ac6e131e3b9339592085e2fabb87e31b6337e94e3a7d28654",
       "opening": "Nelly Sachs Street remembers Nelly Sachs, German-Jewish poet and playwright, Nobel Prize laureate in Literature.",
       "replaces": "German-Jewish poet and playwright, Nobel Prize laureate in Literature.",
       "opening_hash": "05d2be7280887ea202195bec6993bc92ee6ccaab7077cea5ce04079da2576c34"
@@ -14542,11 +14542,11 @@
       "he_name": "עגנון, ש\"י",
       "input_hash": "8d148d16029dad67b26f8bc48408b8dadfb54371be86c8d7d180cca0e56209d2",
       "name": "Shmuel Yosef Agnon",
-      "text": "An Israeli writer who won international recognition and the Nobel Prize in Literature. He was born in Buczacz (Buczacz is \"Butshatsh\" in his stories), in eastern Galicia, and in 1904 his first poem was printed in the newspaper HaMitzpeh. He immigrated to the Land of Israel in 1908 and lived in the Achva neighborhood. Early in his time in the country he served as secretary of the Hebrew Magistrates' Court in Jaffa and, among other things, was an assistant to S. Ben-Zion. He took his Hebrew name from his first story, \"Agunot\" (1909), which was printed in the journal HaOmer, published in Neve Tzedek. In 1913 his story \"And the Crooked Shall Be Made Straight\" was translated into German. He spent about ten years in Germany, and after his home burned down in 1924 along with all the manuscripts in it, he returned to the Land of Israel. He also lived for a time in Tel Aviv, but chose Jerusalem as his permanent home. Several of his stories describe Tel Aviv in its early days, among them \"Only Yesterday,\" \"The Hill of Sand\" and \"Betrothed.\" He won the Bialik Prize twice, in 1934 and 1950, and the Israel Prize for Literature twice, in 1954 and 1958, and in 1966 he became a Nobel laureate in Literature, the only Hebrew writer to win it to this day.",
-      "spellings_hash": "076d43af88024beb5c607edf066c3a417f9d6bbec8beda77d8b72a6215070d70",
-      "opening": "S.Y. Agnon Street is named for an Israeli writer who won international recognition and the Nobel Prize in Literature.",
+      "text": "An Israeli writer who won international recognition and the Nobel Prize in Literature. He was born in Buczacz (Buczacz is \"Butshatsh\" in his stories), in eastern Galicia, and in 1904 his first poem was printed in the newspaper HaMitzpeh. He immigrated to the Land of Israel in 1908 and lived in the Achva neighborhood. Early in his time in the country he served as secretary of the Hebrew Magistrates' Court in Jaffa and, among other things, was an assistant to Simcha Ben Zion. He took his Hebrew name from his first story, \"Agunot\" (1909), which was printed in the journal HaOmer, published in Neve Tzedek. In 1913 his story \"And the Crooked Shall Be Made Straight\" was translated into German. He spent about ten years in Germany, and after his home burned down in 1924 along with all the manuscripts in it, he returned to the Land of Israel. He also lived for a time in Tel Aviv, but chose Jerusalem as his permanent home. Several of his stories describe Tel Aviv in its early days, among them \"Only Yesterday,\" \"The Hill of Sand\" and \"Betrothed.\" He won the Bialik Prize twice, in 1934 and 1950, and the Israel Prize for Literature twice, in 1954 and 1958, and in 1966 he became a Nobel laureate in Literature, the only Hebrew writer to win it to this day.",
+      "spellings_hash": "38cc48b0354a8f376556b186fa31dd4049b769cab08766f5f36d72345eb2a16a",
+      "opening": "Shmuel Yosef Agnon Street is named for an Israeli writer who won international recognition and the Nobel Prize in Literature.",
       "replaces": "An Israeli writer who won international recognition and the Nobel Prize in Literature.",
-      "opening_hash": "21a6c9a0a7a7ff1c43ee9b87df264a2b97b1928ead6e7e5d86996a5dd4d0fd46"
+      "opening_hash": "f042b1bd519158292a4c19e612be4aee4cb676d6550cf33f089b26b3f3ed0014"
     },
     {
       "id": 1447,
@@ -15922,10 +15922,10 @@
       "input_hash": "9cb58f0715736dc693eb39d5d31dd7f008029fcd27e0b90cd9c83f6c52ff2ba7",
       "name": "Yitzhak Leib Peretz",
       "text": "A writer who wrote in Hebrew and Yiddish. He was born in Poland and made his living as a lawyer. After he was suspected of being a socialist and his license to practice law was revoked, he became an official of the Jewish community in Warsaw in 1891. He edited a literary journal in Yiddish and, from 1894, one in Hebrew. He wrote several plays but mostly short stories, many of them drawn from the world of Hasidism and from Jewish folk tales, which were collected in ten volumes. He had a great influence on writers who wrote in Yiddish.",
-      "spellings_hash": "7d6b9ffbcbac9d9b141039ac7ddf044df7bb939cf7cad4ac4ed46d63ae9cec0d",
-      "opening": "Y.L. Peretz Street is named for a writer who wrote in Hebrew and Yiddish.",
+      "spellings_hash": "9a5973425de9bcd94328b5e6dd37d422fdd89ddfccc9a8e7f0dfa55564a707de",
+      "opening": "Yitzhak Leib Peretz Street is named for a writer who wrote in Hebrew and Yiddish.",
       "replaces": "A writer who wrote in Hebrew and Yiddish.",
-      "opening_hash": "d3e6081e516fef1bed50b5be338a1f30ed38285478ab918d5d66d0a9f50af327"
+      "opening_hash": "274273eded690684f21844fc6aa3f595a290f4cbf61eb39e3d119e1bf71c86ae"
     },
     {
       "id": 1580,
@@ -18005,7 +18005,7 @@
       "input_hash": "223def2bfbf272e34a09383fa3f68490c00c0cc38cf7d53dc8d495cb5ddd5b50",
       "name": "Emanuel Ringelblum",
       "text": "The historian of the Warsaw Ghetto. He was born in Buczacz, the hometown of Agnon, studied at the University of Warsaw, and taught history in the Polish capital. He wrote articles on the history of the city's Jews and edited a Yiddish historical journal. In 1938 he began documenting the suffering of the Jews – a mission he carried out until he himself was murdered – when he was sent to oversee relief work among 17,000 Jews who had been expelled from Germany back to Poland, where they had come from: while providing aid, he also collected testimony from the deportees about the antisemitic persecution in Nazi Germany. He continued this work from the Nazi invasion of Poland in September 1939: alongside rescue and relief work, he collected, recorded and documented – this time with the help of dozens of volunteers who took testimony, wrote reports and more – under the innocent name \"Oneg Shabbat\" (Sabbath Delight). All of this vast material was buried in metal containers; part of it was recovered after the war, and it is an important source on the Jews of Warsaw during the Holocaust. The archive was deposited at Yad Vashem in Jerusalem and published in the collection The Kingdom of Race and Evil. Ringelblum was moved to the \"Aryan\" side of Warsaw, but he was discovered and murdered by the Nazis.",
-      "spellings_hash": "726ce2d89c94eb22ae82b89713192e82af2993aef71fb0948b82621224e39700",
+      "spellings_hash": "d4dddffde697084795f79e22309230b6df20e9e50b8c9c318dba12d9af1cf6ff",
       "opening": "Ringelblum Street is named for Emanuel Ringelblum, the historian of the Warsaw Ghetto.",
       "replaces": "The historian of the Warsaw Ghetto.",
       "opening_hash": "51deb166c8e92d871b193830ef5e964f3fe197e01471fe709df51e01cc11de3b"
@@ -18490,7 +18490,7 @@
       "input_hash": "1688cc50a89738921535ba09ebd186e2f4c1329bebf5182c7bb2e4e69725a61d",
       "name": "Salman Schocken",
       "text": "Businessman, philanthropist and publisher. He was born in Posen, Germany, and with his brother founded a huge chain of department stores in Germany. He joined the Zionist movement in 1910 and helped purchase the land in Haifa Bay in 1928. He founded an institute for the study of Hebrew poetry, first in Berlin and later in Jerusalem. He established the Schocken publishing house, which published all the writings of Agnon, who received steady support from him throughout his life. He immigrated to the Land of Israel in 1934, after his property was confiscated by the Nazis, and until 1945 he was chairman of the Executive Committee of the Hebrew University; from 1945 he was the university's representative in the United States. In 1936 he bought the newspaper Haaretz, which had been founded by Yitzhak Leib Goldberg, and in 1939 he appointed his son Gershom (1912–1990) as its editor-in-chief. Gershom Schocken was a member of the Knesset from 1955 to 1959 and wrote poems that were published under his pen name, Robert Posen.",
-      "spellings_hash": "e878a8443b0b5d3272be4a9a81599ed0940175a3f7f08656316efc79dc945cbf",
+      "spellings_hash": "798ffb79ab184f2d604d97b59e25283ac4c5633231b0577c4862cc2b24d2fd7c",
       "opening": "Salman Schocken Street remembers the businessman, philanthropist and publisher Salman Schocken.",
       "replaces": "Businessman, philanthropist and publisher.",
       "opening_hash": "08001e14bc4b665ef668e925929d1c41dbff9bb778e4ed62e8d8d14abd0ab346"
@@ -20194,10 +20194,10 @@
       "input_hash": "bb48bff64f7784cca7086fd00cb0788f8811ea5143f0c466a53e5af6282ccfa9",
       "name": "Dr. Chaim Basok",
       "text": "Soldier, lawyer and politician. He was born in Vilna, where he studied at a yeshiva and a high school. He was a graduate of the religious Zionist youth movement HaShomer HaDati. During the Holocaust he joined the Zionist underground, was held in a Nazi prison, and took part in the Vilna Ghetto uprising. After it was crushed, he joined the partisans. After the war he worked in Poland as an emissary of the Torah VaAvodah movement and the Mizrachi. He was involved in clandestine immigration (Ha'apala) and in training immigrants. He immigrated to the Land of Israel in 1947 and joined Kvutzat Yavne. During that time he began studying law. He enlisted in the Haganah, serving as a sapper and an infantry company commander. Later he was among the founders of the Nahal. After completing his studies he joined the Military Advocate General's office, rising to the rank of lieutenant colonel and becoming president of the military courts. After his discharge he held many public positions: he was a member of the National Religious Party's leadership, an adviser to the Rabbinate, was elected to the Tel Aviv City Council, and served as deputy mayor and head of the Education Department. Meanwhile, he published articles on law. He received the Education Prize and the Yakir Tel Aviv (Distinguished Citizen of Tel Aviv) award.",
-      "spellings_hash": "505c216723af98cc1be2a48162096db2d75b0944d722f1ad6ca63ffe18b41dcf",
-      "opening": "Dr. Chaim M. Basok Street remembers Dr. Chaim Basok, soldier, lawyer and politician.",
+      "spellings_hash": "34a2a4d421217fbb1db7c501666c2dab86b934a1c2c149b7e16921398d24b640",
+      "opening": "Dr. Chaim Menachem Basok Street remembers a soldier, lawyer and politician.",
       "replaces": "Soldier, lawyer and politician.",
-      "opening_hash": "5a70d657afca06c21f07b12058c2ad229b95083f1168abb38d0bfae94c95e9d6"
+      "opening_hash": "dc959f6ecc54dffb6aff0ac5731ee434164464bfb852948d252fc6db8c473acd"
     },
     {
       "id": 2000,
@@ -21194,7 +21194,7 @@
       "input_hash": "486a897ffbdfc918e89844381f3879637bd99747d18877e147eb3b31b27f22b2",
       "name": "Yehuda Amichai",
       "text": "Poet, novelist and playwright. He was born in Würzburg, Germany, to an Orthodox Jewish family and attended a Jewish school. His family immigrated to the Land of Israel in 1935 and settled in Jerusalem, where he graduated from the Ma'aleh religious high school. He volunteered for the British Army and served in Egypt. He was involved in arms smuggling and in the clandestine immigration of Jews (Ha'apala). During the War of Independence he fought in the Palmach's Negev Brigade. After his discharge he studied literature and Bible at the Hebrew University and worked as a teacher. Meanwhile, he wrote poetry that brought about a revolutionary change in Hebrew poetry in the 1950s. He was the most translated and best-known Israeli poet in the world (translated into 40 languages). In addition to his books of poetry, he also published several novels, plays and radio plays. He won dozens of prizes, among them the Shlonsky Prize, the Bialik Prize, the Agnon Prize, the Prime Minister's Prize and the 1982 Israel Prize for Hebrew poetry.",
-      "spellings_hash": "5d81f64f76150bcdc79c0e9cf9930f3a9e2376e89e24d10f993214b836e37659",
+      "spellings_hash": "20d991e3c16bad7ecac44e2ea4b81eeb36fc58ac845da711168139d27b6d09d8",
       "opening": "Yehuda Amichai Street remembers the poet, novelist and playwright Yehuda Amichai.",
       "replaces": "Poet, novelist and playwright.",
       "opening_hash": "4555794e259d40daed65b2106f34e04ac43ed4147c8e969ef9973c3ce15f24ed"
