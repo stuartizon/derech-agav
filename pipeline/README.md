@@ -320,6 +320,7 @@ What goes on the list:
 - Names the text puts after "the" are pointed without the Hebrew article הַ, so "the Haganah" is not said "the HaHaganah": Haganah, Histadrut, Technion, the Netziv.
 - Write ג׳, ז׳ and צ׳ with the geresh mark (׳) right after the letter, before its vowel, as in סֶג׳ֶרָה: with an apostrophe the voice said Sejera as "Segera".
 - Write a שׂ that starts a word before a shva, as in Sde and Sderot, with ס instead (סְדֵה דֹּב): the voice read שְׂדֵה as "Sh'de". Likewise a name the voice says wrongly in English, such as Spinoza ("Spinotza"), gets pointed Hebrew that sounds as it should (סְפִּינוֹזָה).
+- Mark a ב said as b with a dagesh, even where the grammar leaves it out, as in Bar Kokhba (כּוֹכְבָּא): without it the voice said "Kochva".
 - A name the voice stresses wrongly whatever its pointing is respelt in Latin letters with an acute accent on the stressed vowel, as Arlosoroff is "Arlózorov": a meteg or an English spelling didn't move the stress reliably. So is a name that sounds better respelt than in Hebrew letters, as Zangwill is "Zángvil".
 - A name set to `null`, such as Allenby or Theodor, is said in English. Listing it records that it was decided. A longer English phrase set to `null` keeps the names inside it English too, as "Port Said" does for the Hebrew name Said.
 - The name alone, not its possessive: "Alterman", not "Alterman's".
