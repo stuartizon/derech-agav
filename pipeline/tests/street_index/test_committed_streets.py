@@ -73,7 +73,7 @@ def test_english_names_follow_the_naming_rules() -> None:
         for row in rows()
         if row["name_en"]
         and (
-            # Written in capitals, like the city's own list. Initials, like Y.L. Peretz, are fine.
+            # Written in capitals, like the city's own list. Short ones, like KKL, are fine.
             any(
                 len(letters) > 3 and letters.isupper()
                 for letters in (
@@ -89,6 +89,18 @@ def test_english_names_follow_the_naming_rules() -> None:
     ]
 
     assert wrong == []
+
+
+def test_people_have_their_first_names_not_initials() -> None:
+    titles = {"Dr.", "Prof."}
+
+    initials = [
+        row["name_en"]
+        for row in rows()
+        if any(word.endswith(".") and word not in titles for word in (row["name_en"] or "").split())
+    ]
+
+    assert initials == []
 
 
 def test_pieces_of_one_street_have_one_english_name() -> None:
