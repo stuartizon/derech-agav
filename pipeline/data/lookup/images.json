@@ -5396,6 +5396,9 @@
     "1409": {
       "sha256": "0a2a5af31aa74aa7d0fd09ba35ca6f308f129fd3a4a2c9c48d017aee78fd66a7"
     },
+    "1410": {
+      "sha256": "f59ad0455a7aa0260b0f8ea2fb4317e39ac76a16f784d51a1406d4013b055f7c"
+    },
     "1411": {
       "sha256": "1edad74bdad5b71369e07d085df3786cf13c1c18c69ac32d9615cde9a5db786d"
     },
@@ -6017,6 +6020,9 @@
     },
     "1572": {
       "sha256": "18e8c9f34311e71881a99a0699b2e23d8a27fbfead838d8a3b718d0fe9902df5"
+    },
+    "1573": {
+      "sha256": "dc13cb43de7756cf00e8e784de25f2e31d2b226877a3afeea5b4e64686babd87"
     },
     "1574": {
       "sha256": "fc2b6aeddf304bff2235d8c40bf340ed05eded66d1502f56946803d32b06247e"
@@ -7842,6 +7848,10 @@
     "2091": {
       "sha256": "3786040e190303ea363cbf4ac814634ea781eac0168bd148422500973e237853"
     },
+    "2092": {
+      "sha256": "a44cb42b9dafad4237d481ddd243e5e16c14f6c4265b3a4091fd2c266a9483a3",
+      "caption": "At a rally in Jaffa in 1947"
+    },
     "2093": {
       "sha256": "5f90273afb2f8a4bcff9c45e3852444d0e2087e2515fe7470bf965c905caf501"
     },
@@ -7938,6 +7948,9 @@
     },
     "2122": {
       "sha256": "4def443bbef166e3074d111ed2c56b3563c0b63add7456bb0adf0e0220dcf728"
+    },
+    "2123": {
+      "sha256": "8ff3d5afc550b303a3b85d76e2641e5ec50fc0499bf9537d2b3988cef963ebcc"
     },
     "2125": {
       "sha256": "e043a094c43f8a41b764d4013f12354e094261dfa074ea89b71d5ffd1bc0f161"
