@@ -12,6 +12,9 @@
     "3": {
       "sha256": "1c5d6c0e74d6c358fb5a6987e307c5c27b6d36ae4640c68f6ee3d7354650161a"
     },
+    "4": {
+      "sha256": "d4313bf7b4be982df6478ed641664af2e0edcb3334e674e90ddc3444f0ab6ddf"
+    },
     "5": {
       "sha256": "c9946b808c1bce2dcb39d25b303a4a67c361f1aa5b42b7c5d136ecab26cee947",
       "caption": "Planning a new Tiberias by the Sea of Galilee"
@@ -91,7 +94,8 @@
       "sha256": "4eaa2e6be9f001c88bf5d1a1bde700ab9f88c4c5a868968487387442b6d61780"
     },
     "30": {
-      "sha256": "3c296e55a0634d4dbbd2195e8c7af688d190c00f1150c309c9cf4f6d359b453f"
+      "sha256": "898e2ac034d1eef9b21e286dcf9b977f9f56aeb985e19f8667e07d2f8df69299",
+      "caption": "In costume for his dance about Arab Jaffa"
     },
     "31": {
       "sha256": "f05f0d4e8d8e6d79f8a9a54ee9709599dd5816a0d11ae42573a047cec650945b",
@@ -139,6 +143,9 @@
       "source": "https://commons.wikimedia.org/wiki/File:RasSchamraUgarit2.jpg",
       "author": "Ziegler175",
       "licence": "CC BY-SA 3.0"
+    },
+    "44": {
+      "sha256": "e42a21403141e8931a56b8280ebcfe9812b6f1a6cf7a816d26df6ac3eb63df86"
     },
     "45": {
       "sha256": "bfdedacafaea1c48c86aab896fb70b72bd2a28273e178508da5bfe4c0fd4e222"
@@ -301,6 +308,9 @@
       "sha256": "e78fd3c5e6bbe0f05f868b25ae8085d066ce62582def0e9d19c4cd28e8cbb08e",
       "caption": "Visiting Tel Aviv in 1923"
     },
+    "83": {
+      "sha256": "4373dc95f3a395545094aee6ce5b0752bf2eda5e7ed718ecbedaf0a88c09d2b3"
+    },
     "84": {
       "sha256": "12702fc728636ae15731303badf086430c7c2acd18145df47789063b1c7331b2",
       "caption": "Spreading a tablecloth over Joseph Karo's table"
@@ -327,6 +337,9 @@
     },
     "90": {
       "sha256": "36a8446e57ee808eb18f0993060889471b0a8913cabb8f8088b3d5bdbaf1d74b"
+    },
+    "91": {
+      "sha256": "2e6b0e569dae9387dbab2d802172036eb3b6a3344ffc028611ebda8ca64bff15"
     },
     "92": {
       "sha256": "1f390bdac2a1b4a927040d40b430b2b19ce7e7c68024fc3b5d5a3c6949d9c8b3"
@@ -524,6 +537,9 @@
       "sha256": "a84eaa3e9b5b672cc0697ea4ea87173611b9cb1e7c57454fec1957ca50bda4bc",
       "caption": "Herod runs away as he takes Jerusalem"
     },
+    "140": {
+      "sha256": "5449d05570c92436c43ecbd003614d11a0ee5fd82f7257a8cb17c6af21291829"
+    },
     "141": {
       "sha256": "f5444db591adcdfec320e1a3ebf0d58005840bb2d8accb65a0008137cc954048"
     },
@@ -560,6 +576,10 @@
     },
     "150": {
       "sha256": "555dbd96c9bb3a0f43e4a7cc2e6465b8ce7b90179713d2222e087c992718d006"
+    },
+    "151": {
+      "sha256": "6271ff03cfe681e69b05e234418fe3bc2f13a7f6dc0842c0e9e5b3f63771d9c1",
+      "caption": "Paste and posters for the underground"
     },
     "153": {
       "sha256": "d3c0eef59d763da2217ee67bfcd7d0fd2ab289f7f97cc8180e081c37c329822e"
@@ -733,6 +753,12 @@
       "author": "Unknown author",
       "licence": "Public domain"
     },
+    "198": {
+      "sha256": "bb174f4da7564abf2b7e75ff5c81bf8f55e354cee6bdb229e85c3a256f4ffc66"
+    },
+    "199": {
+      "sha256": "992c82e3bc742ca6f29bbadc41c47b4d38a336d0f5a135e1d5abea1771747a87"
+    },
     "200": {
       "sha256": "2453459a47629e95619d00f3cd5fc21ee6234318dbcddbae888a0faea6f28133"
     },
@@ -858,6 +884,9 @@
       "sha256": "c5b41f58b16dece34ebfb3a982874f8380332a2eeefbbed6d2c4f13b24f2656b",
       "caption": "Finished, after twenty years of writing"
     },
+    "229": {
+      "sha256": "16803d613a89e9f26fec2b33bd9a3d47d383da420164dde0b261e7a8fa63d983"
+    },
     "230": {
       "sha256": "a5cf555212618c7599109d5730878ffeae9cac5357c429f3e2d13393d98cfc56",
       "caption": "Digging through 16 layers of old cities"
@@ -968,6 +997,9 @@
     "263": {
       "sha256": "4c970c9ba59179ddb664d1960e86ff7012405d7f082cb2b8ef8becf4664d807f"
     },
+    "264": {
+      "sha256": "68ca68dabe70912ead8f246ade7687b12adb9a5d09eb5d4bdf39f15360923707"
+    },
     "265": {
       "sha256": "2a3c8e8c8b981b9c50b21446e694f7c3755bbb80859b406fdb59ec902e42aa59"
     },
@@ -1027,6 +1059,9 @@
     "285": {
       "sha256": "6d8b310cef7f62b503eb56c70cb0b0f28ac3afa2b398e8b77a5fbca7f4e58d13"
     },
+    "286": {
+      "sha256": "398d3127949d0db11861ba187209e64cf78512d143f0e8656c6cf57cf2f6c2cb"
+    },
     "287": {
       "sha256": "16fb2dc32aa805990ec7befbb42f07f963f8ac776bbff4bae7e60aa027acf849",
       "source": "https://commons.wikimedia.org/wiki/File:Yaakov_ben_Asher.jpg",
@@ -1059,6 +1094,9 @@
       "author": "Ori~",
       "licence": "Attribution"
     },
+    "294": {
+      "sha256": "4453af00d12e61b6fb0d5ffa1c4df9f2f939e49edf84e5ba0d67b863458c308f"
+    },
     "295": {
       "sha256": "928f38e9e079cdb072670b9d0a7311c4272a7ab18f29c99f5fff81488420056b"
     },
@@ -1077,6 +1115,12 @@
     },
     "302": {
       "sha256": "0d539d1ac97f2447fc14c9d2baddd2131151dfa0c053ef49e25fdab847b80fea"
+    },
+    "303": {
+      "sha256": "f468472b392f21d8f51151282597d0f1cb0c87f7f6313a7373aa17d11657a56a"
+    },
+    "304": {
+      "sha256": "5d7636323edbf3d1d56ec9f619139afd3f8703c7efa1e999f542f867039c5494"
     },
     "305": {
       "sha256": "9031864692d9e98e12b3923ffc1d711a7647653d0103ba4d1e57c53eaffedc80"
@@ -1100,6 +1144,9 @@
     "311": {
       "sha256": "78b44ea0b52282462c0a1a2bac406fb1568ab4ff76042b47bd51d6f23be2666b"
     },
+    "312": {
+      "sha256": "d8e0ac40859f8589a005b6c74662cb1ffc94d42835d8a6d19c4c4af0e1851e78"
+    },
     "313": {
       "sha256": "8bf763bf66b51cd941b3e601a23436b8cac66a87f55fb29c4a15ca76cb79b154"
     },
@@ -1116,10 +1163,7 @@
       "licence": "Public domain"
     },
     "317": {
-      "sha256": "0f5e0ed170e2a99cc3bcdb70802a0936f4b1246e178e5a9621a90b5556e83300",
-      "source": "https://commons.wikimedia.org/wiki/File:Josua_Barzilai_Eisenstadt.jpg",
-      "author": "Nizzan Zvi Cohen",
-      "licence": "CC BY 4.0"
+      "sha256": "76b7a34904bddecdb8f62a7355c5b987cee7e2fe534cf78f6ba3605327b635e9"
     },
     "318": {
       "sha256": "1d794614b3beb455981229797cf1afee3498b966f0f19f5d1b1aa5934dbb493b"
@@ -1162,6 +1206,9 @@
     "330": {
       "sha256": "76240bc73fafed16a727cda1cb299185b3619978a0d61781dc4b3cf9fa6bce49"
     },
+    "331": {
+      "sha256": "4a07c017ae2a8ed34bee1f598f80cf6bef1e64f1eddb964b3c1160e2cd0c70df"
+    },
     "332": {
       "sha256": "f4625be95c4e8b3075f65486934cc9b30c1f66326c71da33e4adec3b2ab2d14f",
       "caption": "Asking Dvora to come to war with him"
@@ -1196,10 +1243,7 @@
       "licence": "Public domain"
     },
     "341": {
-      "sha256": "5cc9bc592c322cdd5c61aaca575f73f50afd05c3ce4ca9afab4a0387519f7aae",
-      "source": "https://commons.wikimedia.org/wiki/File:Yocheved_Bat-Miriam_(1938).jpg",
-      "author": "Unknown author",
-      "licence": "Public domain"
+      "sha256": "a74cb68330d49ee16d519c5e9707b10e9e960a9507f94bee6485fe067c9d3c99"
     },
     "342": {
       "sha256": "c0fbfb4d60c958afc6768f5b3e1122ed2b5f9d026293b6f878ed8d0f1da68d0a",
@@ -1222,6 +1266,9 @@
       "author": "Avi1111 dr. avishai teicher",
       "licence": "CC BY-SA 3.0"
     },
+    "347": {
+      "sha256": "38e3cd62756a239879c44baa34f9708df78b54dd4174cb82a17c355f129add07"
+    },
     "348": {
       "sha256": "35fc7ce2eeb69b28bf3d70885a079cc3a06a5e59595c050d61d31af95754262b"
     },
@@ -1236,6 +1283,9 @@
       "source": "https://commons.wikimedia.org/wiki/File:Gibeon_well_03.jpg",
       "author": "Ar2332",
       "licence": "CC BY-SA 4.0"
+    },
+    "351": {
+      "sha256": "b130381486f64d3f6b0ea7acaa029c152cc8a925850eb58b2228c43bba9bdaef"
     },
     "352": {
       "sha256": "e207e77f4c25f73edc4caeda328ddc412467b98af6c8f2c11a7a103e709ac596",
@@ -1290,6 +1340,10 @@
     "362": {
       "sha256": "85a96d1cbe18cbdecf70480f65b170d7bc2c5991c3f8eee1cbe8608193c66e59"
     },
+    "363": {
+      "sha256": "db526c074dcc3249292895813cdefce8be8bc4d2cb2e87626328f980af2ef7ed",
+      "caption": "On the instrument he built of wood and straw"
+    },
     "364": {
       "sha256": "23676fc56789f8a983521eef88ecd7ccb29c4e59ca48a162abcae9ed135eb8e9"
     },
@@ -1331,6 +1385,9 @@
       "source": "https://commons.wikimedia.org/wiki/File:Gonen2.JPG",
       "author": "‏ עמיחי • שיחה",
       "licence": "CC BY-SA 3.0"
+    },
+    "376": {
+      "sha256": "a19671cd89904aaff0059353d12bcc35fdd74d8c98fe048684db1ef43e326465"
     },
     "377": {
       "sha256": "3efdcf000f5dc51b51dd6303e967d6674888dfa540afc75fc5670cdf74d309bb"
@@ -1487,10 +1544,7 @@
       "sha256": "a67ffd6c49485931cc6d83923a7bb1edd4be5aba4b099104ffc9dccc915065ae"
     },
     "420": {
-      "sha256": "370db54c75d616e39ecae651ff53f78ece65511927506dee741e0e950f3f4835",
-      "source": "https://commons.wikimedia.org/wiki/File:Gronemann_schreibt_copy.jpg",
-      "author": "Schlehmiehl",
-      "licence": "CC BY-SA 4.0"
+      "sha256": "5bbd5b392bde439667182643c10d3155f09b9c2ff946eb1304deed6f6c7aab52"
     },
     "421": {
       "sha256": "e0194781893417dd524cda302c4ede228584e6ff26466250780b902902928b80"
@@ -1554,6 +1608,9 @@
     },
     "439": {
       "sha256": "258a76340c61733d34503c617b2047d7a5a2ea13d09f7a0d2476ad8ac2c14657"
+    },
+    "440": {
+      "sha256": "0ac8aa1647bfac7831b74a8c4ae3cb07462982ab5acb47a53150eaeeafbfc885"
     },
     "441": {
       "sha256": "49c5fdc7d8d1ebcccfcb09e6d2748847702d829dcfa717af70998ee0e8959237"
@@ -1683,10 +1740,7 @@
       "licence": "CC BY-SA 3.0"
     },
     "474": {
-      "sha256": "1ab873f00ef3a57e3becc736317f4d3b2665f8e73ac94f7caeac0d356d6b2007",
-      "source": "https://commons.wikimedia.org/wiki/File:Drezner.jpg",
-      "author": "Original uploader was Yanivreg at he.wikipedia",
-      "licence": "Public domain"
+      "sha256": "2f8e798d613935ca1256bdd5eeda23c90ba3133379c4aaecf93b455d38317990"
     },
     "475": {
       "sha256": "50dc9fa76e90eaec2bdb75b6d216fa416da1770225e92a0d1792059da75f841a"
@@ -1708,6 +1762,9 @@
       "sha256": "fa8c1ee9eae647a22f1a11839248d0bbfe1948b249d8e9289b4abc74359d1de7",
       "caption": "Miriam watches over baby Moses in the Nile"
     },
+    "481": {
+      "sha256": "34d999f3d36352782c291b5ed2e9ad4f3c621592a39fb20a993b2ee0369793fe"
+    },
     "482": {
       "sha256": "b99dc250db3624803c1f8232cc689a2b7ad2a46faa9aa259f994ca2d036bcc9a",
       "caption": "A glassblower shapes a glowing bubble"
@@ -1715,6 +1772,9 @@
     "483": {
       "sha256": "f53ea36d4549cf0f45d8fff52df0e4fc1264876a05d19d498e2ca8ed30bb4d11",
       "caption": "One small flame lights a dark room"
+    },
+    "484": {
+      "sha256": "40250ddf24b94b8b7819ecedd3917cda5a89a1334f0aba1d40ff2d90205a5503"
     },
     "485": {
       "sha256": "8f98a4fd1d1f128ab63e0799729936e508d7c561b2b4fd57891c44be51782236",
@@ -1747,6 +1807,9 @@
     },
     "492": {
       "sha256": "2bd2270506c601318c561e14a142b61bc7ddf93e667c665fe32a9f9abb3916f3"
+    },
+    "493": {
+      "sha256": "aac73245f30c1f48c30965bf48926151fa8ee6fedb519632563e184984759c96"
     },
     "494": {
       "sha256": "1e6f471eb2e02b422fe321425edfde8558f9aa71d74178c8a247878380b5d224",
@@ -1794,6 +1857,10 @@
       "author": "Wafaa Khatib ( وفاء خطيب )",
       "licence": "CC BY-SA 4.0"
     },
+    "506": {
+      "sha256": "308fa3608a9f4e160a29859680f08ff2c11fd7302533e7cdbe7f1d2512085d6c",
+      "caption": "The lion, an old symbol of heroism"
+    },
     "507": {
       "sha256": "bb507c84429a0ae6005cc811de9402415f893ff7a8744216e29e9c9e3fd41773",
       "source": "https://commons.wikimedia.org/wiki/File:Jewish_legion_hakotel_1917.jpg",
@@ -1806,9 +1873,17 @@
       "author": "R. Ertov. Uploaded by his friend Asaf (אסף צ. העלה. ר. הרטוב יצר)",
       "licence": "CC BY-SA 3.0"
     },
+    "509": {
+      "sha256": "91fb81f0bfc45f37e70509c9771da437d793ebf8f051dc579627660a9b28d89a",
+      "caption": "Red anemones, Israel's flower of remembrance"
+    },
     "510": {
       "sha256": "d4ef103aa9a7a4cb1ff623c68ba181ba1847e6217073fee557b3c451483e943b",
       "caption": "Two teams of diggers meet under Jerusalem"
+    },
+    "511": {
+      "sha256": "fe4233ff31fc3942c4b964716b707b82200514c606f8bca212675c11791b3642",
+      "caption": "The grave of a soldier nobody could name"
     },
     "513": {
       "sha256": "e16d6a5fdd98564ab614d86ac4cd7e2422c459c40e16c1f841403303720e5343",
@@ -2041,6 +2116,10 @@
       "sha256": "ead810e990274f2a6778857202d37d8369cd7dbcddc538ef109cb7f0c8454387",
       "caption": "Tel Aviv's first electric lamp, in 1923"
     },
+    "568": {
+      "sha256": "da252b668cb414825784bc7be22aeac0b007e3adb1c804eed8a2152063de7a63",
+      "caption": "The convoy's road through the Jerusalem hills"
+    },
     "570": {
       "sha256": "585d0413736448bb2320b4dc5bb793117b7c3678cc20fc8139eb64c8220554cf",
       "caption": "A light plane guards the Tel Aviv shore, 1948"
@@ -2050,6 +2129,9 @@
       "source": "https://commons.wikimedia.org/wiki/File:Feuchtwanger_Jud_S%C3%BC%C3%9F_1925.JPG",
       "author": "H.-P.Haack",
       "licence": "CC BY 3.0"
+    },
+    "574": {
+      "sha256": "0a5d5d67ca265889187996b797c56d911efa507f3f77345b098763573c57b82a"
     },
     "575": {
       "sha256": "a690ee53332e9c214d4a9090debe9240a773c6d846d40e8479d06d892719624a"
@@ -2106,6 +2188,10 @@
     "590": {
       "sha256": "8b575e10129ab421a6bfd2474ee31d679116ccb2a18fd92ffa82a85b79eb9cc5"
     },
+    "591": {
+      "sha256": "5448e0939066bdf58a14d749e54be2c0f13157154998eccada6e105822ff0c13",
+      "caption": "Fighters on the road to Jaffa in 1948"
+    },
     "592": {
       "sha256": "c275699e77a63f4c30bf549fad809d734d58e9b191fec69fb5413b5cb576ba8b",
       "source": "https://commons.wikimedia.org/wiki/File:1880_Warsaw_Kuzari2.jpg",
@@ -2152,6 +2238,14 @@
       "author": "user:netanel_h",
       "licence": "CC BY-SA 3.0"
     },
+    "601": {
+      "sha256": "e915ccc3eed0223b8a6569acf9940ce3632d7a20323003ca4603cc209da99029",
+      "caption": "On the way to Gush Etzion at night"
+    },
+    "602": {
+      "sha256": "9bd86c72fbefbd9a07a2fb0a0b6cd16c971527c07bf870f428953c9f26554f07",
+      "caption": "Hats of the fighters of 1948"
+    },
     "603": {
       "sha256": "a5e336da10a55c3599c2bed223b88b383cab84bb62c41c3487d1222fbb83e1ef",
       "source": "https://commons.wikimedia.org/wiki/File:Lotus_pedunculatus_-_one_plant_(aka).jpg",
@@ -2192,8 +2286,15 @@
     "612": {
       "sha256": "baa501f3a2c137660641b768032ee469067cc7b65760572658cc8fc045d620bd"
     },
+    "613": {
+      "sha256": "91afceb5c16781d246291d0602146e581e99a5d9c39ccc26d0ad2b523ce044e1",
+      "caption": "Tearing up the British White Paper of 1939"
+    },
     "614": {
       "sha256": "c4784c49b03f10f71c11c2c6b3b9b3427f96aa67e82ca622373994bfeb7236fb"
+    },
+    "615": {
+      "sha256": "ebf238625e697c480f47fa0baa160d6e11444324e94c2dac80df2b2625f4491d"
     },
     "616": {
       "sha256": "9ac080e5c2b56291534e3144679b33e458061fcfb3b33c44601da0da1bf4964e",
@@ -2271,6 +2372,9 @@
       "sha256": "43c82f8a640de2546d6e4c2d4c9bb00ffe9cb22927278cb0b20eb197a9ba7690",
       "caption": "Carried ashore in the dark, home at last"
     },
+    "633": {
+      "sha256": "62f106330f190b89eb64fd85504436e0e7a2e63a7fc79f031dcad277652c1587"
+    },
     "634": {
       "sha256": "2746001e85cfb10bcc5a285aa84d9248a20222ca7f20f7181eeee77b031b0f45",
       "caption": "A factory in the city's early years"
@@ -2295,6 +2399,10 @@
       "source": "https://commons.wikimedia.org/wiki/File:Velden_Christkindlmarkt_Schmied_Demo_16122007_21.jpg",
       "author": "Johann Jaritz",
       "licence": "CC BY-SA 3.0"
+    },
+    "639": {
+      "sha256": "4f8076085015d2087f6ede44bafcc427ba78d1cc1dee9a991c5421fdbeceb660",
+      "caption": "British police headquarters in Jerusalem, 1947"
     },
     "640": {
       "sha256": "9d9986532c189537871c6c67e0f7b6b583479101d5e0d6fccce9a9a76af2f4de",
@@ -2502,6 +2610,10 @@
       "sha256": "d2cfd7d95506f981e95972f4c75dc7859d93ada9ed6d453a1b70be20790df033",
       "caption": "Picking oranges in her citrus grove"
     },
+    "687": {
+      "sha256": "592a9fe764ca10d9b1fa3abc122bb2941ba10890458ffdd6ce33d00e148c9f78",
+      "caption": "Faye Schulman, partisan and photographer"
+    },
     "688": {
       "sha256": "5cafd533539fdb5000961ec1e4709238ba58d44349a052cbab2f1e7a0b9380fa",
       "source": "https://commons.wikimedia.org/wiki/File:Horseshoe.jpg",
@@ -2675,6 +2787,10 @@
       "author": "Unknown",
       "licence": "CC BY 2.5"
     },
+    "727": {
+      "sha256": "890c494e034a5cc91bc35a28a522526790d9ec728570b3ce1c19781c3e1716e1",
+      "caption": "Ten scrolls for ten sages"
+    },
     "728": {
       "sha256": "c3e2b610a7056a0f08da99197e1fac1dc58676cba7c29af7801ea686dbb24a6c",
       "source": "https://commons.wikimedia.org/wiki/File:Herodium_from_above_2.jpg",
@@ -2715,6 +2831,10 @@
       "author": "Gavieiro Juan M",
       "licence": "CC BY-SA 3.0"
     },
+    "736": {
+      "sha256": "fb620f42627fa1ca01ab98df26496060bd9c0765588ab3922530f41186c9fea6",
+      "caption": "Rifles hidden under oranges"
+    },
     "737": {
       "sha256": "22b85cd74b6ab3b2fd05bc57c150c046d148737297f542c0ac2286c8521f8f91"
     },
@@ -2752,6 +2872,9 @@
       "source": "https://commons.wikimedia.org/wiki/File:Faqqua_2006.jpg",
       "author": "Jusmine",
       "licence": "Attribution"
+    },
+    "748": {
+      "sha256": "f54e971eeeb0de26fa6d7962d43d80cc1128f2e43ebeb3cf84367d8ec0dedc2c"
     },
     "749": {
       "sha256": "95992c898b9554e6f37a1cf3bb92eed2a06cf24f6fee97b6d8bc400c1c70feba",
@@ -2823,6 +2946,9 @@
       "source": "https://commons.wikimedia.org/wiki/File:Peace_dove.svg",
       "author": "Elembis , Sammy pompon and Mark Miller (Previouly Amadscientist )",
       "licence": "Public domain"
+    },
+    "767": {
+      "sha256": "f673bbb581a8125a26cb8829b7575e61be46573a6093edd6dbcb4fd21457c31c"
     },
     "768": {
       "sha256": "891deb386e0c048f4ffae3a7d350d0f19a2db701810cb32d656d980968216b2c",
@@ -2937,6 +3063,9 @@
       "sha256": "f246c2390da138ef06d9765721c434053e2a8c194ea200136d429478ae1a0ffe",
       "caption": "A new shoot grows from an old olive tree"
     },
+    "792": {
+      "sha256": "ff72ebfd87d31553dadb6bb8238d5d31c92c674caf6d132e8b5f9157c02ee735"
+    },
     "793": {
       "sha256": "062c4bb59dbc001e3881e22d101480c42bf5527d868f9853dec027a6c261a5aa",
       "source": "https://commons.wikimedia.org/wiki/File:PikiWiki_Israel_29186_Events_in_Israel.jpg",
@@ -2948,6 +3077,9 @@
     },
     "795": {
       "sha256": "832812dd0135bcb483e2aa8f01414e652e32268e06273a456a749f7fa2f7109c"
+    },
+    "796": {
+      "sha256": "a9e1b12edd0ee0f71bb90f5ef011145e2a49231a07f924cd517add7e788a5110"
     },
     "797": {
       "sha256": "9807a21f8f168187f6d6143b116fbce744d183a48baed9909aaec54d1f895fcb",
@@ -3000,6 +3132,12 @@
       "sha256": "98d28d773560a0e0ccd97423e977fda0fabb4205847256b23785b1e24961364f",
       "caption": "Out with his night patrols in the Galilee"
     },
+    "814": {
+      "sha256": "9c9e8d425ad5d547e72c3860765124e055b9aefc14d274bdfdc93b9df159ee99"
+    },
+    "815": {
+      "sha256": "87bf2b0a27984699f8c7b4cc4f803dec860c1d323afb1761cf08c776c30c820a"
+    },
     "816": {
       "sha256": "a765d8778fd44c6843fb2da11cee814b81f8d1d8df12fea1342f3c2f59abd3b6"
     },
@@ -3041,6 +3179,9 @@
       "source": "https://commons.wikimedia.org/wiki/File:Bouquet_de_roses_doubles_-_Rosier_buisson.jpg",
       "author": "JackyM59",
       "licence": "CC BY-SA 4.0"
+    },
+    "828": {
+      "sha256": "85106e0f85d6abc748035dfc4c32745f47e46818bb98822a285e7b842d91323b"
     },
     "829": {
       "sha256": "29a0283c5ea6194652be6019ad9e90113ee4da568f20bbe46262b4f144b410f7",
@@ -3134,6 +3275,9 @@
     },
     "851": {
       "sha256": "1bcbbfe656e5a082c37fb4626ce5137af4e48e282429ca1e9da972c625e5f14b"
+    },
+    "852": {
+      "sha256": "801ce29c0d0c0b339fa75ce3139dc864c11af673b840eae28af962412fbc5481"
     },
     "853": {
       "sha256": "b84d21b23a2cf97ceab6a5a10d6a007b6b420ff75f1f22ca03ff0e1baa2ad7d1"
@@ -3281,6 +3425,9 @@
       "sha256": "ea7afbc74922d4a7e7165631c878b5d376d24ebcbb41e30671cfa6f7bf4e0320",
       "caption": "Picking dates at an oasis in Arabia"
     },
+    "889": {
+      "sha256": "9b1580b4d59363956781e380e15d0198fa0678f2da1c7f9e991cb26fa8244c28"
+    },
     "890": {
       "sha256": "e0ab4dfee8b8d5dd1e6e47e188e4bcc88ab9f58198602e1f101049de395b5756"
     },
@@ -3290,8 +3437,15 @@
     "892": {
       "sha256": "ecb24921edf57b8cf9e8bd8042f6ea2ed68d85228e8509088ffcecd973ec0890"
     },
+    "893": {
+      "sha256": "03b47c57e04ae078efef5f32eca2bde6280b515011fc31428786e85612b59744",
+      "caption": "Rabbi Avraham Danzig, a merchant and scholar"
+    },
     "894": {
       "sha256": "3bf2658e19127db05f85cd3260b687f9dcd42db31e19ef40b5f7b11b2d901930"
+    },
+    "895": {
+      "sha256": "c50a84aa390d590ba12e7592770afbcfd913802732df8f0410499776f62f8d70"
     },
     "896": {
       "sha256": "f52876f504cfe8015334eff459e45b1d9c811b96519039cd12092bf25af86722",
@@ -3322,6 +3476,10 @@
       "sha256": "297804d4b781a21d2763ff85c945d2782526874cc8a64fe6dc7211866e47bce5",
       "caption": "Sending cedar logs to Jaffa by sea"
     },
+    "902": {
+      "sha256": "cce6a8ffaab40ac51e52b496ff4df8cac9489d75fc56abfdd25b1beb16991be2",
+      "caption": "Training on the dunes with sticks for rifles"
+    },
     "903": {
       "sha256": "e5ff5bb51967cbb2228e8a8e4879081949e9c8e4dfc41e3598b75489b46e581c"
     },
@@ -3343,6 +3501,9 @@
       "source": "https://commons.wikimedia.org/wiki/File:Jeszywas_Chachmei_w_Lublinie.JPG",
       "author": "Tomasz Zugaj",
       "licence": "CC BY-SA 4.0"
+    },
+    "909": {
+      "sha256": "a427ff9012f1d6c4199a7283f935e9c3c8354ebffd113ae7fd6e7266e411ad26"
     },
     "910": {
       "sha256": "db33278a3a706cd3ab2da74e66d46878879c348f56d59285d26405876eacf616",
@@ -3421,6 +3582,9 @@
       "author": "Henri Frédéric Schopin",
       "licence": "Public domain"
     },
+    "927": {
+      "sha256": "0e247c4d7930b4ad8c7b478921d3e98c387decc7d9d3d0a52662583ee0d27ecc"
+    },
     "928": {
       "sha256": "07c07c4b685d6fe7b6eb2544307b85b670b3a63875833a7c10ef0610bfb11424",
       "source": "https://commons.wikimedia.org/wiki/File:Franz%C3%B6sischer_Meister_um_1675_001.jpg",
@@ -3464,10 +3628,7 @@
       "licence": "Public domain"
     },
     "938": {
-      "sha256": "3673d2e6f68dfaf2bc91e5b01e82b07602fd2130591e9ce18b448e76794198e4",
-      "source": "https://commons.wikimedia.org/wiki/File:%D7%9E%D7%94%D7%A0%D7%93%D7%A1_%D7%A2%D7%9E%D7%A0%D7%95%D7%90%D7%9C_%D7%98%D7%95%D7%91%D7%99%D7%9D-ZKlugerPhotos-000zl78.jpeg",
-      "author": "Zoltan Kluger",
-      "licence": "Public domain"
+      "sha256": "157598de56d565959163a4fc187ab058d2ecc2258ff722f5d7e09fab9e1139b0"
     },
     "939": {
       "sha256": "05dea3e75cdc0498c4d5b252bea01ed34bad42dca206afd33ee45c08168324a6",
@@ -3488,6 +3649,9 @@
     "943": {
       "sha256": "91583cdfd25ec02c507a45f86606c4a6c4319c02f52f7daa9d6b8918ae0a1e4b",
       "caption": "The King's Mountain: the hills of Judea"
+    },
+    "944": {
+      "sha256": "9cc8152f7305faa0afb2a100cce82d91f01b373693ca05a60a51d0acce03f44d"
     },
     "945": {
       "sha256": "1324409500e169789e14946a62fa36a332f61c2a8f19842521760bec0aff681b",
@@ -3519,15 +3683,15 @@
       "author": "dr. avishai teicher User:Avi1111",
       "licence": "Public domain"
     },
+    "952": {
+      "sha256": "d458cbe71d8b0cb0b48664754b77b2d768e4057b277d5ea44883ef1c7529117d"
+    },
     "953": {
       "sha256": "eef73b6f8d7203b24d1f0994e624ee7d35029ebe9a0e977b77f1f4d9af3fafa7",
       "caption": "On the farm at Tel Hai, with only one arm"
     },
     "954": {
-      "sha256": "01adfae9da9d3236d580c01a31c7e3c1307dd0af559606c3eced2ac3caeb5819",
-      "source": "https://commons.wikimedia.org/wiki/File:Davis_Trietsch_1912.jpg",
-      "author": "Unknown author",
-      "licence": "Public domain"
+      "sha256": "75b6038781ef7a5350399342332351c180a877513ddb7b0539707840f44e35ac"
     },
     "955": {
       "sha256": "929c12369657b4e81a35801965f2fceb5f3345397118db14844b23455a63d928",
@@ -3911,11 +4075,18 @@
       "author": "Horace Vernet",
       "licence": "Public domain"
     },
+    "1051": {
+      "sha256": "f85f01a9287fe5ef30ed3c4e76b13dc2f77ee76300da186b5a2689a0f8c3ddbf",
+      "caption": "One straight tree among the crooked ones"
+    },
     "1052": {
       "sha256": "014dffd2f457870d8953ed1ad83152bb1186ef5d659e8c7d13ada9548cba31fe",
       "source": "https://commons.wikimedia.org/wiki/File:%D0%92%D0%B0%D0%BB%D0%BE%D0%B6%D1%8B%D0%BD%D1%81%D0%BA%D1%96_%D0%B5%D1%88%D1%8B%D0%B1%D0%BE%D1%82_%D1%83_%D0%BA%D0%B0%D0%BD%D1%86%D1%8B_%D1%80%D1%8D%D0%BA%D0%B0%D0%BD%D1%81%D1%82%D1%80%D1%83%D0%BA%D1%86%D1%8B%D1%96_(03).jpg",
       "author": "R.zabiela",
       "licence": "CC BY-SA 4.0"
+    },
+    "1053": {
+      "sha256": "1b5eda0b0d49ce77c360c48a189e89000787a7c8466d0f8b757a53a82a723662"
     },
     "1054": {
       "sha256": "b3d27764695ec33b646e4dbe531a9f439c11a4556d51cdd30ce821e29331b7cb",
@@ -3952,6 +4123,10 @@
       "author": "Own work",
       "licence": "Public domain"
     },
+    "1062": {
+      "sha256": "b0e144e8bb711a978372c9b6ea3ffe1489382a8c6d9623db473fdda13a09f4a8",
+      "caption": "The old fountain house at Abu Kabir"
+    },
     "1065": {
       "sha256": "7cbe0a3bd762fe6475fe93aa8ab51a4e757d8f7e41b107955658a8effbbc45c3",
       "caption": "The Sea Lion sailing into the dusk"
@@ -3971,6 +4146,12 @@
       "author": "Zoltan Kluger, 1946",
       "licence": "Public domain"
     },
+    "1070": {
+      "sha256": "ad3fffa72a7b92a7727578b8f748b3d2ca2e03ae598791d89cc3c6dc7c04c01c"
+    },
+    "1071": {
+      "sha256": "4674bae39f254a8d9f6216c9a47eae9503dd0b440b70c6c58c4b91af67e8ce4d"
+    },
     "1072": {
       "sha256": "007a6e5cc6588f085c238bc8db79ab599352cf82471568e700b4565bfdd2863e",
       "caption": "More stars than anyone could count"
@@ -3989,6 +4170,10 @@
       "source": "https://commons.wikimedia.org/wiki/File:Kissufim.jpg",
       "author": "The original uploader was Coolkof at English Wikipedia .",
       "licence": "Public domain"
+    },
+    "1077": {
+      "sha256": "b3debf2525e80c92ed895144e250eed195b846bd6908f35e80e7407d4072d568",
+      "caption": "Four hands for \"All Israel are comrades\""
     },
     "1078": {
       "sha256": "4de21040e4d8eddf7e48b18b5ff41a0d78516b55e5e2d0ff4b89bf0bf8783776",
@@ -4064,6 +4249,9 @@
     "1095": {
       "sha256": "6e46a51804276c706a3ec122f266991aecf7e8c597b799cb2f0b6347266f0f69"
     },
+    "1098": {
+      "sha256": "f3a5025efb4485943675033da99e8d11c32b050d42ecaef36322d1ac1e85b777"
+    },
     "1099": {
       "sha256": "bca62938a1ae1df7f0fa0de2ac6f87bea3a2392833c7d0141794db1bc1c9f769"
     },
@@ -4104,6 +4292,9 @@
       "sha256": "e4feeea0bd4b906984e54e2e9baa46be55db4dda3e8cfa7495a903ffc7729507",
       "caption": "Bringing ammunition to the Gallipoli trenches"
     },
+    "1115": {
+      "sha256": "5283c2e98fe8b73f2180dcabc75ec61337469b1538f9e29d73e0f6a8a4995b47"
+    },
     "1116": {
       "sha256": "babd00c88cd4155ae9cec8eecfb6bd76c6a7be1c2a3785d3d522fb51b91339d2",
       "source": "https://commons.wikimedia.org/wiki/File:Lewi_Icchak_ben_Meir.webp",
@@ -4136,6 +4327,10 @@
     },
     "1125": {
       "sha256": "e41543ed270f285ca785377d50707cb949b4dbe470ef2a4f9d1033fc8784290a"
+    },
+    "1127": {
+      "sha256": "3b1a0a9ed8b0128aed853c2d9817e78e2c9d1d18f7a98647a0155b9326b512d4",
+      "caption": "A British car after a Lehi ambush, 1944"
     },
     "1128": {
       "sha256": "25da92ba8c5de64f18b66f5d43a106810bb68697c78151691b0d5115c93b0d32"
@@ -4236,6 +4431,9 @@
       "sha256": "7299a31a5eace01fdc94075bdc572f11fe6991f6e282ccf78ec0fff207925fd0",
       "caption": "Stopping a man who reads other people's letters"
     },
+    "1157": {
+      "sha256": "5856482bad77cb485a82f8a3ebeda6c942e3a260393727ed7f30dfec5be9ba54"
+    },
     "1159": {
       "sha256": "619e3f58b860e94c69960037df1f7fdf2ee059896878e60477240456ac2d43ef",
       "caption": "Light for the eyes, as the book's name says"
@@ -4324,6 +4522,9 @@
       "author": "Ariel Palmon אריאל פלמון",
       "licence": "CC BY-SA 3.0"
     },
+    "1181": {
+      "sha256": "00bf066c57b8f9db6c8715d8b5b9dbf79dd9af38d7c1468cf294ad4010fd5d31"
+    },
     "1182": {
       "sha256": "aab2c99c0f3272e8987b9ac12e9945fa3414d62fe4707fdec31a9512b0577e65",
       "source": "https://commons.wikimedia.org/wiki/File:Midrash_Tanchuma.jpg",
@@ -4389,6 +4590,10 @@
       "source": "https://commons.wikimedia.org/wiki/File:Commiphora_myrrha_-_K%C3%B6hler%E2%80%93s_Medizinal-Pflanzen-019.jpg",
       "author": "Franz Eugen Köhler, Köhler's Medizinal-Pflanzen",
       "licence": "Public domain"
+    },
+    "1201": {
+      "sha256": "ea85609adddd5952a7041af58b753209340d98802c3528263310fe77b2cc811a",
+      "caption": "Two women who fought in the Warsaw ghetto"
     },
     "1202": {
       "sha256": "5a9af9e16a35d3b354354c5d20c4159148a5e8bf4e6cad816cdfa9d40852328b",
@@ -4489,6 +4694,9 @@
       "author": "Банк России. Original uploader was Permjak at ru.wikipedia",
       "licence": "Public domain"
     },
+    "1220": {
+      "sha256": "d376552431c9ada3dc9bb93658e0910c979c971a26696e68e334394e17edefc0"
+    },
     "1221": {
       "sha256": "4db68fa1473029aa66643884dd7a19bc40aed409fd293b97d37870c01054b210",
       "caption": "A volunteer pilot in 1948"
@@ -4506,6 +4714,9 @@
       "author": "Adiel lo",
       "licence": "CC BY-SA 3.0"
     },
+    "1225": {
+      "sha256": "6a667d610b8db895e14d0fbdca6e0eca5f99ec0ca3e21945e06e6faf24547e83"
+    },
     "1226": {
       "sha256": "181801b556fbe1ea1add2799d4afaae535214cd0c49263a4992e9872a1c61fc0"
     },
@@ -4517,6 +4728,12 @@
       "source": "https://commons.wikimedia.org/wiki/File:10.11.20_10_Metav.JPG",
       "author": "Easy n - שיחה (Transfered by מתניה /Original uploaded by Easy n )",
       "licence": "Public domain"
+    },
+    "1229": {
+      "sha256": "caef8bca88923422aa412a93df25cb7ee2f2fbacb2879bd48b5bf25f1929051d"
+    },
+    "1230": {
+      "sha256": "29232fbad5d59f8da8a9c458fcb4bdb8205f263b49f664e9b27dbb932918d6c6"
     },
     "1231": {
       "sha256": "7c3b174392e4508ae4e374ecd2b6027c7749916e02c0a9eaa031d5fd54222250",
@@ -4580,6 +4797,9 @@
       "source": "https://commons.wikimedia.org/wiki/File:Malbim_1.jpg",
       "author": "Unknown author",
       "licence": "Public domain"
+    },
+    "1248": {
+      "sha256": "32cf2f62e3f2a4e56d5c637f84432a463634a4c212c6039c8a9017ae523c8bfb"
     },
     "1249": {
       "sha256": "685592cb48a4a0699cdafc9635f8affaca7a953f5eee350fbe2d585208ea42f5",
@@ -4666,6 +4886,9 @@
       "sha256": "bfbcfca75b8dd44d29868aad3e436433589f3eb4f42ca96dadc22acedeada970",
       "caption": "Suitcases at the door of the first home"
     },
+    "1272": {
+      "sha256": "40c7825b5f20031fbcb559026facdc89809f5f9e51124108178f3d155446e30d"
+    },
     "1273": {
       "sha256": "5b8d3eedbc8d144aa6a00b655c7c1e9ea72badaab08ea444315534aa82d81028",
       "source": "https://commons.wikimedia.org/wiki/File:Mesilat_Yesharim.jpg",
@@ -4707,6 +4930,10 @@
     "1281": {
       "sha256": "b09b6e155260df7a32f3400ff026ba9e265d7a02926f943aed4bf4bf1f4f3df0",
       "caption": "The Egoz leaving Morocco at sunset"
+    },
+    "1282": {
+      "sha256": "c738f4e3f0e3249fcc227e58c8f4537b9564f0bd7ff1bdb00df042ec3c272806",
+      "caption": "The Salvador leaves harbor, crowded with people"
     },
     "1283": {
       "sha256": "a162f07914e313c3d95190d5dbd52738adb59897af5e3451a83e70ffa0f573b0",
@@ -4760,10 +4987,8 @@
       "licence": "CC0"
     },
     "1294": {
-      "sha256": "6109190807b56a0cd54c1759d0d63e83699b0d45d4ba13028bdf8fac723eb719",
-      "source": "https://commons.wikimedia.org/wiki/File:Meirmargalit.jpg",
-      "author": "לא ידוע (Transferred by Matanya /Originally uploaded by עפולה )",
-      "licence": "Public domain"
+      "sha256": "a2b0f3581e28a46bdc4eb7077342afe216dfacc765bfeab66559b8781170e12a",
+      "caption": "As the Good Soldier Švejk, his famous role"
     },
     "1295": {
       "sha256": "19c7e1932c9675bbd54784480fe2b2d7584023d1b04599345597ae3f0e4e5a77",
@@ -4781,6 +5006,9 @@
       "sha256": "be0c4bacfa4eb375048bb0046233ef428a54e3aee3debc60aaf7c764681da9a4",
       "caption": "The first farm in the Jezreel Valley"
     },
+    "1300": {
+      "sha256": "4261442c4df9eb9a909bb28c483cb3e7e7ab27fbf8fac493f48fefb25bd85509"
+    },
     "1301": {
       "sha256": "97d05acac8d651c3d40e2a48f5fe47c005b7aa628d6ea171917d9fe2ae83d1f1"
     },
@@ -4789,10 +5017,7 @@
       "caption": "The silver cup Herod says she poisoned"
     },
     "1304": {
-      "sha256": "f2c5bbefe4109dfde84ee7c3cdf90b095f2c25da6b9169e19dbbdbc619c46421",
-      "source": "https://commons.wikimedia.org/wiki/File:David_Marcus_1948.jpg",
-      "author": "Robert Capa",
-      "licence": "Public domain"
+      "sha256": "869224763ae6dd59f50a2fb08481089d3d4063c679ba8ff3ee6464cf822b620a"
     },
     "1305": {
       "sha256": "88a81b4e4ea4eb12e6a64913745c526684c7b33bfe3f67689b12cac132de84c2",
@@ -4901,6 +5126,9 @@
     "1338": {
       "sha256": "065f1a9881f61c3e13cc52a0194310c00f0a9ff429456b11c2c21d0d945c878c",
       "caption": "A speech to the Zionist Congress"
+    },
+    "1340": {
+      "sha256": "62db72efa4e5df5aaf1d409f45c473ead2aece5c638e6462e05a0fbf1d4e5b29"
     },
     "1341": {
       "sha256": "3f329389c76d4d754435d1654973ef41eded4f9e1d8070d6bfcd4fe1c9915872",
@@ -5077,6 +5305,10 @@
       "sha256": "37655bad49a3e1b0b6d2601bbacc0dade7ffab580c698bbaca51a24df1acbff3",
       "caption": "Washing in the Jordan to be healed"
     },
+    "1381": {
+      "sha256": "f318c87e13ff0e8265e66afa26fe08c69c61573c37a06b4e910247f061c13e20",
+      "caption": "The eternal light of a synagogue"
+    },
     "1382": {
       "sha256": "06524705fd9801de9a0f87f177643ab7a5bd01b39218261ce0ced9b2804c19fc"
     },
@@ -5101,6 +5333,9 @@
       "source": "https://commons.wikimedia.org/wiki/File:Lessing_Nathan_der_Weise_1779.jpg",
       "author": "© Foto H.-P.Haack .",
       "licence": "Attribution"
+    },
+    "1394": {
+      "sha256": "8a8fc0fc900b1f9759eacced0e45eb09f45ceee6eba8e11f29938b7875afd462"
     },
     "1396": {
       "sha256": "96fa0ab5eea3313f51acf62208d890bf30f04dd49b58e1d8b69ea03c7ba29166",
@@ -5149,6 +5384,9 @@
       "author": "Le.Loup.Gris",
       "licence": "CC BY-SA 3.0"
     },
+    "1406": {
+      "sha256": "4940f45d4c2b10e843363af584f775b5106ccf5827808bf2ee83982ce62331f1"
+    },
     "1407": {
       "sha256": "ec04856fbb6eb95f0c2e3d191e38d388aa154261fa1b90bb6f794a74d9d5497c"
     },
@@ -5157,6 +5395,9 @@
     },
     "1409": {
       "sha256": "0a2a5af31aa74aa7d0fd09ba35ca6f308f129fd3a4a2c9c48d017aee78fd66a7"
+    },
+    "1410": {
+      "sha256": "f59ad0455a7aa0260b0f8ea2fb4317e39ac76a16f784d51a1406d4013b055f7c"
     },
     "1411": {
       "sha256": "1edad74bdad5b71369e07d085df3786cf13c1c18c69ac32d9615cde9a5db786d"
@@ -5186,6 +5427,9 @@
     "1416": {
       "sha256": "e5b1794c8fada31160e9ec87622987f81a24e1360a9fbe3ef7b2ee9538d107d7"
     },
+    "1417": {
+      "sha256": "c860279ef4a9fac55873a9b3bc51db360fdc0579fa13f199abefa404a925377b"
+    },
     "1418": {
       "sha256": "812b201f1f9272645203a2a09789d2abb3023c2287bca320a03938c713f962cc"
     },
@@ -5197,6 +5441,9 @@
       "source": "https://commons.wikimedia.org/wiki/File:%D7%A1%D7%9C%D7%A1%D7%9C%D7%94_%D7%9E%D7%A6%D7%95%D7%99%D7%94_%D7%91%D7%92%D7%91%D7%A2%D7%AA_%D7%A0%D7%A9%D7%A8_03.jpg",
       "author": "Hanay",
       "licence": "CC BY-SA 3.0"
+    },
+    "1421": {
+      "sha256": "2af795f64ad200282d1be7e254ead00485f84d017bc2bfedcefaba67f9f48d10"
     },
     "1423": {
       "sha256": "382188de3c137f3c05895f39bdd1fdb4171b568192e9e71d46f84226591b8c99"
@@ -5254,6 +5501,10 @@
     "1440": {
       "sha256": "5b892772ce5d7248a2c4b3d18ac464b9dcc19a51e1ac1f707e3fa46962e4b303"
     },
+    "1443": {
+      "sha256": "cf1e081eed19503805061c2c68b8293c948ca1a8fadfa708ac127b68979f030a",
+      "caption": "The Maggid of Kozienice gives his blessing"
+    },
     "1444": {
       "sha256": "b1bea2585c7dcef9d8314fda04b78c975f83195960776d5a47af5e7cfe524eac",
       "caption": "Abraham crossing the river"
@@ -5301,11 +5552,22 @@
       "sha256": "de8967ce56698816484ba5792857790230a2289509c7362afb7d4c36f5c3857c",
       "caption": "A helping hand up the rock"
     },
+    "1454": {
+      "sha256": "a57c5cc82def80d0396dc3499dd771f78d0f427ec0f9d12f3e88afd81cfc1711",
+      "caption": "The gallows room in Acre prison"
+    },
+    "1455": {
+      "sha256": "c8179d41a63973dbb1c010cd19a2c4795ddbf057310ea8da6b99232687b7758a",
+      "caption": "Arriving at Jaffa port in 1921"
+    },
     "1456": {
       "sha256": "9818898d9752234521b60eec221bdae556f55380d3b370d02de4a625a2a31fb2",
       "source": "https://commons.wikimedia.org/wiki/File:Cichorium_pumilum.jpg",
       "author": "Iorsh",
       "licence": "Public domain"
+    },
+    "1457": {
+      "sha256": "3192f169bdcf7b6e448eac3d3f60e4bf7003b870d45a1eb53c9caa6cd5390270"
     },
     "1458": {
       "sha256": "5510cea1d13cfa73324d1d206effd07bdd751ffca4b37bcfd78461ad9e2e8b95",
@@ -5412,6 +5674,9 @@
       "source": "https://commons.wikimedia.org/wiki/File:PikiWiki_Israel_9595_Gan-Shmuel_-_a_group_of_youths_1946.jpg",
       "author": "אין מידע",
       "licence": "Public domain"
+    },
+    "1478": {
+      "sha256": "e01dca72579b2670e74347a17de2396390bf2f466e8c4a83953491654b5c581f"
     },
     "1479": {
       "sha256": "46db52a90a8a06759e983a3946a1c7892ce87f91d818ad1a0b42a24b9860c425",
@@ -5543,6 +5808,9 @@
       "sha256": "118bc9d599982275edf5d332816f968f65bc7d192a92534c5c3752f5fefbc64f",
       "caption": "Pumbedita, a town of learning in Babylonia"
     },
+    "1512": {
+      "sha256": "3bad3223cfa0382163512b90f3c557bfe6be1afd9af457af95b8f946b9f62723"
+    },
     "1513": {
       "sha256": "1f3a26311a54e65fa3bd31a9bf02f4f5fa534fd6cd1065ad724ce82b257bfdb1",
       "caption": "Hiding a baby from Pharaoh's man"
@@ -5610,10 +5878,8 @@
       "sha256": "48ee68db11cd3e8abe881b1b23d1ac4ea65e94ee4ebf621a3f23b97faacab31d"
     },
     "1532": {
-      "sha256": "e2189da778472f4eef8ee3d0d889840cbbcf4f67ce183dc5ad997d76d91c7f0b",
-      "source": "https://commons.wikimedia.org/wiki/File:Caesar_and_Cleopatra_Habima_1953.jpg",
-      "author": "David Eldan",
-      "licence": "Public domain"
+      "sha256": "bb829d480d4496e3591f9676d071b1f0985656b676579b2a0be190fb643ee067",
+      "caption": "As Hamlet, the first in Hebrew"
     },
     "1533": {
       "sha256": "6156b127e60339662718bf1c0ecfbb85f407078d107c9e7001e2f0bcd325f4e2",
@@ -5629,6 +5895,9 @@
       "source": "https://commons.wikimedia.org/wiki/File:WeesenerBach.JPG",
       "author": "Hajotthu",
       "licence": "CC BY-SA 3.0"
+    },
+    "1536": {
+      "sha256": "312db38e838b94639ed5eb687c7faf96bf2a751c18553507b4871db3f8ac26ea"
     },
     "1537": {
       "sha256": "5af0d556997c3d980124d5d29aab7f16d8fd9bc76d83991dee54ba99f742b08e",
@@ -5647,6 +5916,10 @@
     "1541": {
       "sha256": "c5197dc643cd405fb26ab2bcdae4400119ea227ed2a133aa00f705514baf9e68"
     },
+    "1542": {
+      "sha256": "99e30b40281ffd3abc86440533be7bf338345016fc88d5ba53397dcb59f38c90",
+      "caption": "Leaving home with all they can carry"
+    },
     "1543": {
       "sha256": "b536fb1786f7365bb3e52373abbcd56dbd5830806b0962d36a8be30c4cd05a4c",
       "caption": "Caught in the middle of an argument"
@@ -5662,10 +5935,7 @@
       "sha256": "eb44a124bc01ae740f1503f5949dcc827e4b44547b5b8ead769fbb2912cc1e00"
     },
     "1548": {
-      "sha256": "407905f9c254a99fd20f7614c5bc70c98705fa70ea3c6186f1da54bc4dbda976",
-      "source": "https://commons.wikimedia.org/wiki/File:Natan_Panz.jpg",
-      "author": "אבישי טייכר. Original uploader was Avi1111 at he.wikipedia",
-      "licence": "CC BY-SA 2.5"
+      "sha256": "736acda1f42872147c5167b10367568482c6686fcd1a39ae1ef34c98da29c25e"
     },
     "1549": {
       "sha256": "7d57effcf5ba8721c0ad5c3d986ed5e72896429a5c669b4ee63b403c1b7c2761"
@@ -5745,17 +6015,20 @@
     "1570": {
       "sha256": "3c8b63c295a9ee08858cf826d05a5ef9638e41533663dd6b447742d0bb91566d"
     },
+    "1571": {
+      "sha256": "f9c336fc79e77575d46791f2c02434e895954360404cbcfa17dde03decee5381"
+    },
     "1572": {
       "sha256": "18e8c9f34311e71881a99a0699b2e23d8a27fbfead838d8a3b718d0fe9902df5"
+    },
+    "1573": {
+      "sha256": "dc13cb43de7756cf00e8e784de25f2e31d2b226877a3afeea5b4e64686babd87"
     },
     "1574": {
       "sha256": "fc2b6aeddf304bff2235d8c40bf340ed05eded66d1502f56946803d32b06247e"
     },
     "1575": {
-      "sha256": "b2e4d27b4659189b0ba84503f19662c27b50e3add2089dae1910c9e314e8ccc0",
-      "source": "https://commons.wikimedia.org/wiki/File:RABBI_YEDIDIA_FRENKEL_(cropped).jpg",
-      "author": "Unknown author",
-      "licence": "Public domain"
+      "sha256": "9aacbd1533ca51fa59cc8faaeda60de2267ebb28647140f8d59cad0cdf2bff10"
     },
     "1576": {
       "sha256": "d48bb9bf552b3dc4bc77bef814e00d0b69f1ac9b00deec61398d348fd08f899f",
@@ -5909,11 +6182,17 @@
       "sha256": "670c364dbffb23819491d3bd013b797dfec77a5eabfb21203eb47b5b17815438",
       "caption": "Arriving from three countries on one ship"
     },
+    "1613": {
+      "sha256": "dd3e701d51afaa6630bf7d0661cd58873cb18aebdef8b2832fa3e13523140748"
+    },
     "1614": {
       "sha256": "0dfd390cc73a6ab72d761b04b5756fdbd29925aef94c62eb7dc3d5acf24e6725",
       "source": "https://commons.wikimedia.org/wiki/File:CompassRose_(mul)_16_blue_E.svg",
       "author": "Taylor",
       "licence": "CC BY-SA 4.0"
+    },
+    "1615": {
+      "sha256": "31a68c0ce1db25bdb3a984af384c50187255c89b4bf2cdaaa20a0dc85a549b21"
     },
     "1616": {
       "sha256": "2c33b37dc64be7e5152eb7645860703d114c656643086842400f014ab5815232",
@@ -6104,6 +6383,9 @@
     "1666": {
       "sha256": "93034126163e64ae39923d7d76df8b36e560a345fb56360e6eaca48ac6b9fee6"
     },
+    "1667": {
+      "sha256": "a244234f9ae0bfca7ef5749c9c045aa1f543aaaf7a0bed83572d818c0cb0aa60"
+    },
     "1668": {
       "sha256": "53ddbbd3473fe53399e4e9c7ae768e31bda49db4053072ad3cc99a486fa6f264"
     },
@@ -6113,8 +6395,14 @@
     "1670": {
       "sha256": "6eab7706fa9d337843ee70f7e6ca791a3947017aedf923a2a34346861155e5c9"
     },
+    "1671": {
+      "sha256": "150e79e14cba7ecfbec316abc27ad133273d52a2cc280ea638e2e6030d6b1c2a"
+    },
     "1672": {
       "sha256": "f329d1aa5eafcbae0c6e119de5ec4e1261912cf7f28882a0b68f4e246de145a2"
+    },
+    "1673": {
+      "sha256": "b703c49443d56978f87fd4529db69b59157ce330a6197b1917556dae0e005400"
     },
     "1674": {
       "sha256": "640216c0b4e6dc490567285a9079f0ac8e8e3de31d751d097c0af53145816be3"
@@ -6196,6 +6484,9 @@
     },
     "1697": {
       "sha256": "9ec88e544e7c27b8a8f1e74ff06a5e43120258badcec17eab290449e53989493"
+    },
+    "1698": {
+      "sha256": "376d8a7bc6fa5560465397264619cf7a44d89be95c46a4f0fa7ba27fbda01e4d"
     },
     "1699": {
       "sha256": "90663a89dca3a1cdb7f8cac1171e51d3ceb8ee5f3b07ea06ec139d91e0f05db2"
@@ -6368,6 +6659,9 @@
       "sha256": "ebe93687badab554df2db2a45eeff9a1d59c53c4a70e93ecdc873528581cc669",
       "caption": "Writing down a young man's visions"
     },
+    "1746": {
+      "sha256": "bf0f1ec8fc3f47e38333955aeb141e0ddb97c3d96a79272b59739f0d334afd63"
+    },
     "1747": {
       "sha256": "e2590216ebb9894ba23aab5bb12f0042633767c525e82bda53842040ff014ce7"
     },
@@ -6393,10 +6687,7 @@
       "licence": "CC BY-SA 3.0"
     },
     "1755": {
-      "sha256": "6d1f8b7fd3d7ffa0a0a077ae24c6579379ce10d405a79bfcd661963306fa3a74",
-      "source": "https://commons.wikimedia.org/wiki/File:Fiszel_Rottenstreich_(-1928).jpg",
-      "author": "Unknown author",
-      "licence": "Public domain"
+      "sha256": "6fae49527af18a055be61b32a4fc84ab1448b91a7bc66efc51d9d232be5617c8"
     },
     "1756": {
       "sha256": "702523fe8a69611d2573cacfa72dfc6a725064751c83e46ec15fd057940c13dd"
@@ -6446,6 +6737,9 @@
     },
     "1771": {
       "sha256": "85f1b1c0c4f176df5fba428c6a4036fac37abad8ade5a6899dd0437755aba369"
+    },
+    "1772": {
+      "sha256": "ab94a19b810d456c6b0ed219851b30211313613b7af73b3b74a281384b8b26b3"
     },
     "1773": {
       "sha256": "25bcc330ff31fc7abba87465757f23ef8d6db3717ab5d4f4a64992b2365c9396",
@@ -6523,6 +6817,10 @@
       "author": "Picture taken by Yuval Y",
       "licence": "CC BY-SA 3.0"
     },
+    "1793": {
+      "sha256": "7551ff1ed6a3b47bcaa92dd4935b94b29b78e2f967477d6ed044e0e7359c0d1e",
+      "caption": "On a path that divides, for a guide to the lost"
+    },
     "1794": {
       "sha256": "b1ca5a8f823bcca4f14c640d7e11c195094c09aeb0ce2cb7a1f91629aa95014e",
       "caption": "Chocolate, as the first factory stood here"
@@ -6530,6 +6828,9 @@
     "1795": {
       "sha256": "6178bbde9f98945b092c63d2c56faff3e9e09c63eade5e7814541cd6808fe9c0",
       "caption": "Tents in the desert, on the way from Egypt"
+    },
+    "1796": {
+      "sha256": "a8869996dba9c4fe2849903263b8387758e21c3ccb4a1d44b889e514818a5ebe"
     },
     "1797": {
       "sha256": "33d8146ce95669555b4d3f0b9f3483c966a17091e9e5aa9cdd479a049b3d887b"
@@ -6563,6 +6864,9 @@
       "source": "https://commons.wikimedia.org/wiki/File:AVIV_SY_0098.jpg",
       "author": "דג בלי מלח",
       "licence": "CC BY-SA 4.0"
+    },
+    "1803": {
+      "sha256": "94864c13f7f3d0fd5c25dbefa9db6a46e7bd46f6984e021b9828bd13d6569f22"
     },
     "1804": {
       "sha256": "3015565c858db1669adeb56db3461d4e81a9bdc746f54fae19f3f1f4677aad16"
@@ -6781,6 +7085,9 @@
       "sha256": "4b5e6eaa93dd61c275a61129643ebe943a4bb433460a42261303365ccecb70fc",
       "caption": "The three arrows of the Southern Front"
     },
+    "1873": {
+      "sha256": "942aa63862ae384a8111de1aef2e30c14a21e9e40ee35c6be21b0992e0013d65"
+    },
     "1874": {
       "sha256": "143137c362bdb2ca11157b32a6b3fc2d82ff76f9b6d3f3e72c50d6aa51b932cc",
       "caption": "A wolf and a lamb, at peace"
@@ -6877,10 +7184,7 @@
       "caption": "Finding Hillel asleep on the snowy skylight"
     },
     "1898": {
-      "sha256": "897c20eeac6bbe71aad8388ad13f85f61ad7221f6ac84faf5598ef867dca1304",
-      "source": "https://commons.wikimedia.org/wiki/File:Haim_Shmuel_Shmerling.jpg",
-      "author": "הציר אהרון אבני",
-      "licence": "Public domain"
+      "sha256": "85f23867ea28aa8eff1f84e058b9c22efea8453d28515f08e62d4154487e7970"
     },
     "1899": {
       "sha256": "76c21461304fc2bf22bd11d4af12e9856ebb876b5b6a7baf047b3f0756590d77",
@@ -6902,10 +7206,7 @@
       "caption": "Snow on Mount Hermon, also called Snir"
     },
     "1904": {
-      "sha256": "8e3ef2bf2684a2d50bc97d8791cd34a7b66f3a7c9a475578dd26721afec627e7",
-      "source": "https://commons.wikimedia.org/wiki/File:%D7%94%D7%A0%D7%97%D7%AA_%D7%90%D7%91%D7%9F_%D7%94%D7%A4%D7%99%D7%A0%D7%94_%D7%9C%D7%91%D7%99%D7%AA_%D7%94%D7%A1%D7%A4%D7%A8_%D7%94%D7%9E%D7%A7%D7%A6%D7%95%D7%A2%D7%99_%D7%A2%D7%9C_%D7%A9%D7%9D_%D7%A9%D7%A0%D7%A7%D7%A8,_%D7%A9%D7%A0%D7%A7%D7%A8_%D7%A0%D7%95%D7%90%D7%9D-ZKlugerPhotos-00132qp-907170685139954.jpg",
-      "author": "Zoltan Kluger",
-      "licence": "Public domain"
+      "sha256": "50e3f1bc6d759761b28f03db99be5ce12e0f00b4949733a95ad1e850808a7586"
     },
     "1905": {
       "sha256": "1964252392bb0cc726386b7da47d9257b09e53b59e2fe715df181497540f5265",
@@ -6940,6 +7241,9 @@
     },
     "1912": {
       "sha256": "992c4c16edbd3f29e00e244bdf59d8c9122be4ee92cce37ce313c06c212928c4"
+    },
+    "1913": {
+      "sha256": "10ee3eef18a1178d83b2e096ca381c35bf5a2f58882b3850f0ec2edfdc3a584c"
     },
     "1914": {
       "sha256": "2c7c4199fad967961eec8ee45fd0e469056817663eef94518f497f7498c94173",
@@ -7002,6 +7306,9 @@
       "author": "Yaakov2",
       "licence": "CC BY-SA 3.0"
     },
+    "1930": {
+      "sha256": "b43dbe8e9a9a0d125e54e1350844ee85fdd3f73eab30d5823a346a5b5c814bf2"
+    },
     "1931": {
       "sha256": "59b7ee5ec26207143a7a371a19d96542bfc348381e5b2a15878e99a0054f13ff",
       "source": "https://commons.wikimedia.org/wiki/File:Tvuaat_Haaretz.gif",
@@ -7055,6 +7362,10 @@
       "author": "Ori~",
       "licence": "Public domain"
     },
+    "1944": {
+      "sha256": "d9ef7dd9a60d7f006f6a8b09f3cdb6649c42d4b4bf546b8604adb51b807b998d",
+      "caption": "The battle-scarred pillbox at Tell al-Rish"
+    },
     "1945": {
       "sha256": "da31554af53a1e020e782feed2cd38009b812ef8b8168f20f00138c52bb3daf9",
       "source": "https://commons.wikimedia.org/wiki/File:Tel_Hai_-_Courtyard_(3).jpg",
@@ -7098,25 +7409,35 @@
       "sha256": "047d5b723f4a72827668548d2e26b875f4f011d1b9fdb8656f2d7796a35d983b",
       "caption": "A ram's horn, ready to sound the alarm in Tekoa"
     },
+    "1954": {
+      "sha256": "1ca4f21a4c32f966457b2cb04bad44d171a59916d859811cba0a696883aaecf8",
+      "caption": "Father of the sage Chanina Ben Teradion"
+    },
     "1955": {
-      "sha256": "fd0d681cb2283fcc6c32e2a3cb935d09700452213c2729f0342f403743974fce",
-      "caption": "The first furrow in 1882"
+      "sha256": "6047b4e98b58b4ee60de98ead08f5b9a4ad722aa7fc98889d8a8a3e083c3af43",
+      "caption": "The Hebrew year 5642, or 1882"
     },
     "1956": {
-      "sha256": "0f2687d0e80a5e40e9db98fc984829ae2eb157f3aa32de79d3db5181c2d3f218",
-      "caption": "Shells drew the lots for Tel Aviv's first plots"
+      "sha256": "0b480ccc5b6ff529fc0a6810cfc0cc5ff93cf69fecdb30a92aa046e4a5914da0",
+      "caption": "The Hebrew year 5669, or 1909"
     },
     "1957": {
-      "sha256": "03ca258c23356797fcdf014dd74b554973f6052aaad46edfe12135bbafb2c3b5",
-      "source": "https://commons.wikimedia.org/wiki/File:PikiWiki_Israel_14501_Mass_grave_of_the_jewish_victims_of_riots_of_1921.JPG",
-      "author": "ד\"ר אבישי טייכר",
-      "licence": "CC BY 2.5"
+      "sha256": "6bece9ea44ebaa33d5d5e850590dec173cb59c3340d767f76184a0003d09fa45",
+      "caption": "The Hebrew year 5681, or 1921"
     },
     "1958": {
       "sha256": "bfc78b480ae66a7f05a46c576c5d74b7923dcaf1f581f28fb344f057b39dd3ec",
       "source": "https://commons.wikimedia.org/wiki/File:Tirzah_(Tell_el-Far%27ah_North)_from_Mount_Kabir.jpg",
       "author": "עדירל",
       "licence": "CC BY-SA 4.0"
+    },
+    "1959": {
+      "sha256": "221e6759e4b9ffeb154973c437183ab9cc1ceba3becd078b3358ed1120fcf54a",
+      "caption": "The Hebrew year 5696, or 1936"
+    },
+    "1960": {
+      "sha256": "3dcd8138d506cf1499127fb9f9584c24290d61db8013bbdb48d4643fee3bde62",
+      "caption": "The Hebrew year 5708, or 1948"
     },
     "1961": {
       "sha256": "cdbd25fb36c66d042f3b742b0405111afb086325fca0fad35a4ec3f437bae136",
@@ -7239,6 +7560,9 @@
     "1998": {
       "sha256": "504b3900917e22e3978f2a8007769df97fb8a2daaeb4ccefeba3141379f777fb"
     },
+    "1999": {
+      "sha256": "84cbbc69cd65b7139af9a342d366c41888042f0ebbad7d793de57e4ea6875386"
+    },
     "2000": {
       "sha256": "f2c055432c9ec274e86fa8b20eed489ea6fc7d0815d22b81ad6ac18e8ee98a12"
     },
@@ -7351,13 +7675,13 @@
       "licence": "Public domain"
     },
     "2034": {
-      "sha256": "054e72e424e61841e7a63ccfc17a1734fd4547ee69cd93a126346d2700911add",
-      "source": "https://commons.wikimedia.org/wiki/File:Zalzman.jpg",
-      "author": "Unknown author",
-      "licence": "Public domain"
+      "sha256": "d9a6a98345ccd25288f74bf1f508be74a87942827b67ae313d7a894193f2f78f"
     },
     "2036": {
       "sha256": "e584c42271c5962457ea8401db5bcbe8c2e0d3532340b72d1c0ac9c19793d029"
+    },
+    "2037": {
+      "sha256": "fc37781454edb942d138a1e639b0bc413d3eb13ec14c011245f77177f01e2c20"
     },
     "2038": {
       "sha256": "73e50e0aaba715e22016b0c449d7995088f4ece58f89abf8ffa3023d292e3dac"
@@ -7391,6 +7715,9 @@
     },
     "2047": {
       "sha256": "540a6418f0aac6978e654183365f5a7f0eb530f858279b781bc8eed0a8512f0a"
+    },
+    "2048": {
+      "sha256": "bde784bdbd14d5842c5ec256bd3dc266007528f838c0105b8dff28eb5b7851dd"
     },
     "2049": {
       "sha256": "78012637e3228ff9ea0577ed373d08f9673aae1087a1229ea72b49fd8e28e894"
@@ -7428,10 +7755,7 @@
       "licence": "CC BY 4.0"
     },
     "2059": {
-      "sha256": "a0ed1066f240812e30f0562180e6cec23aeef82f7480ea0da80a3af5b6eb99e6",
-      "source": "https://commons.wikimedia.org/wiki/File:%D7%A2%D7%9D_%D7%A8_%D7%90%D7%A8%D7%99%D7%94_%D7%9C%D7%95%D7%99%D7%9F.jpg",
-      "author": "נווהשאנן",
-      "licence": "Public domain"
+      "sha256": "b14f42fb8bb61c47f148ef196e4ef4e69324f1fcf36e67a15fc7a550d5c026d9"
     },
     "2060": {
       "sha256": "041bdb2d1bcb408270f8151cde6780b1df8a9627221521456382ce5bf16ac97d",
@@ -7448,11 +7772,18 @@
     "2063": {
       "sha256": "4643dfa726b2b0982cc67bbd5968b8f3720d573b96b752e3093d54dc1f8ccb2f"
     },
+    "2064": {
+      "sha256": "7cc317d49c28dba792ff9183b60a3eda34a20a285e68510dc2481d6861ad67ff",
+      "caption": "The blue thread is the mark of Radzin Hasidim"
+    },
     "2066": {
       "sha256": "14d4eb8d4e56c6258da7b686e94003b7abee3ba548a3fdf718d5cbe57e272f62"
     },
     "2067": {
       "sha256": "11719e4c07f540b1822933aba5326660fa01fd2dd6e4b059b3a57eb32115d83c"
+    },
+    "2069": {
+      "sha256": "82c09b6b4a37c4771f0edaade616635878e3639adaacf96cb93ce5141f9344c7"
     },
     "2070": {
       "sha256": "aa4d3ea9099cf1a8a6a526ba9d7a250deebc10540a4e11d96385ff3032ee01e5"
@@ -7516,6 +7847,10 @@
     },
     "2091": {
       "sha256": "3786040e190303ea363cbf4ac814634ea781eac0168bd148422500973e237853"
+    },
+    "2092": {
+      "sha256": "a44cb42b9dafad4237d481ddd243e5e16c14f6c4265b3a4091fd2c266a9483a3",
+      "caption": "At a rally in Jaffa in 1947"
     },
     "2093": {
       "sha256": "5f90273afb2f8a4bcff9c45e3852444d0e2087e2515fe7470bf965c905caf501"
@@ -7613,6 +7948,12 @@
     },
     "2122": {
       "sha256": "4def443bbef166e3074d111ed2c56b3563c0b63add7456bb0adf0e0220dcf728"
+    },
+    "2123": {
+      "sha256": "8ff3d5afc550b303a3b85d76e2641e5ec50fc0499bf9537d2b3988cef963ebcc"
+    },
+    "2125": {
+      "sha256": "e043a094c43f8a41b764d4013f12354e094261dfa074ea89b71d5ffd1bc0f161"
     },
     "2126": {
       "sha256": "3f019cd812985b663674f564b23da33d425c85925de1c251279d4adffd068e9c"
