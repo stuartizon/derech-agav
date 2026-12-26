@@ -1,10 +1,8 @@
 {
   "images": {
     "1": {
-      "sha256": "f2ea854a8f8599f5194b82fb78cec82c24594bd3d428ba62b81988402fafb03b",
-      "source": "https://commons.wikimedia.org/wiki/File:(Venice)_La_distruzione_del_tempio_di_Gerusalemme_-Francesco_Hayez_-_gallerie_Accademia_Venice.jpg",
-      "author": "Didier Descouens",
-      "licence": "Public domain"
+      "sha256": "e20367f43bebc48e4dc3d4134023a9f0098964a8aea96f21d8d70ee8415eb397",
+      "caption": "Reading Lamentations on Tisha B'Av"
     },
     "2": {
       "sha256": "0c82cab50ccfbc4cdcb1cb5e3d64522689193b7248084660420629e5ecfa0a86"
@@ -111,10 +109,8 @@
       "sha256": "6170221a73eea29c2f7da81e25b1f0d5f73aca50b5c475d0da8fe6feffab4737"
     },
     "36": {
-      "sha256": "0da028150db0518bee43fa87d43afc71bfc424a1071ec09b386a15e06632a1da",
-      "source": "https://commons.wikimedia.org/wiki/File:Purim_by_Arthur_Szyk.jpg",
-      "author": "Arthur Szyk",
-      "licence": "Public domain"
+      "sha256": "6516013f761d4164cd431b9855575b011d02df9ca0c4a5a1eb97ee336a700cb7",
+      "caption": "Dressed up as a king for Purim"
     },
     "37": {
       "sha256": "d17e8015fa390ce1a84052fd4344b018c49fe371958f71de8f17a7819189a3c8",
@@ -203,10 +199,8 @@
       "licence": "Public domain"
     },
     "60": {
-      "sha256": "cdb6ef13ae7db9ce7541fc308e0c0a392213a815ddc1db9b491e8f836d2f50e8",
-      "source": "https://commons.wikimedia.org/wiki/File:Origanum-vulgare.JPG",
-      "author": "Unknown",
-      "licence": "CC BY-SA 3.0"
+      "sha256": "7ef5913cfba9712036f17fe2485be597a88ffb78859699d50230d243f8f5cfb5",
+      "caption": "Growing on a wall, as in the old saying"
     },
     "61": {
       "sha256": "de1175fbda311af62b271bf21b706f8cfc044d509bb912385e564f0da8e65004"
@@ -237,10 +231,7 @@
       "licence": "Public domain"
     },
     "67": {
-      "sha256": "c88b2c8c22bef0a17247ac227d59af65dc9b9e61f2fc8978af757c57cd3a5ad1",
-      "source": "https://commons.wikimedia.org/wiki/File:Biarum_tenuifolium.jpg",
-      "author": "od0man",
-      "licence": "CC BY-SA 2.0"
+      "sha256": "9c004443fc7e518bcfd6ea0d21fc07b0cb737f6ed6b2e2843084dd9d279345b9"
     },
     "68": {
       "sha256": "c83c644c4ef6975aca2c082fbbbced3a41c7dea1f1692dcc072a4120e41d5362"
@@ -279,10 +270,8 @@
       "licence": "Public domain"
     },
     "78": {
-      "sha256": "ff14daec87bd89486764cb401e787bb56d6ccbca3b0a30f222176aee007a5c10",
-      "source": "https://commons.wikimedia.org/wiki/File:Lag_baomer.tif",
-      "author": "Yonah baby",
-      "licence": "CC BY-SA 3.0"
+      "sha256": "71191cacbe7fae096e31c1f02e44c9e8cc3e1319a5130403b0ac12aef56dcc0f",
+      "caption": "Potatoes over the Lag BaOmer bonfire"
     },
     "79": {
       "sha256": "29277167fc4c2f5ee62972458b4317dbbde43a2f5a78ef57fde87d5a7fc0c2f4",
@@ -311,10 +300,7 @@
       "caption": "Spreading a tablecloth over Joseph Karo's table"
     },
     "85": {
-      "sha256": "8bc7dae8ec6a030569a2223802e20e63c70aa086e21b0f53bbca5d561636cbe2",
-      "source": "https://commons.wikimedia.org/wiki/File:Iris_sanguinea_cultivar,_Wakehurst_Place,_UK_-_Diliff.jpg",
-      "author": "Diliff",
-      "licence": "CC BY-SA 3.0"
+      "sha256": "da07de53d00efa81c63336de22df865dcdaf1019ba9dc6a632819c6f5ad2add3"
     },
     "86": {
       "sha256": "a85ba3ee1073de62d06b8087b528554424960d9b85e2adc49578510efdd9a4f4",
@@ -348,10 +334,8 @@
       "caption": "Old clothes and toys at a bargain stall"
     },
     "95": {
-      "sha256": "8784bac8bd1d5b24d2ea64ac29e96e91d8637d81506a8b95a2b1cfa0b56e9bc1",
-      "source": "https://commons.wikimedia.org/wiki/File:Shofar_for_the_Sabbath_from_the_Matson_Collection,_ca._1934-39_(LOC).jpg",
-      "author": "Matson Photo Servide",
-      "licence": "Public domain"
+      "sha256": "918a863c931e0246c07a4e76ea40103e6759c3d7a14f85a350440077b8388d68",
+      "caption": "Trying the shofar, which is blown in Elul"
     },
     "96": {
       "sha256": "c12fd9f3319247b49c2b9202b970d44f00b1222fcc5e199dbca59030c3e4cf3e"
@@ -753,10 +737,7 @@
       "licence": "CC BY-SA 4.0"
     },
     "203": {
-      "sha256": "528cbc5b63c07e179fde0a4c0277faf9c87b0171bdae657d890cd11a5c1c78b8",
-      "source": "https://commons.wikimedia.org/wiki/File:Glass_perfume_bottle_MET_DP108896.jpg",
-      "author": "This file was donated to Wikimedia Commons as part of a project by the Metropolitan Museum of Art . See the Image and Data Resources Open Access Policy",
-      "licence": "CC0"
+      "sha256": "8c7cb6405db585fffd70114323df1ef91520517ecb02152758b7fa7f91bc751a"
     },
     "204": {
       "sha256": "584e93388be68d9629ca24cd89a6a0dc71be28972f4134fa3277153dd18829d2",
@@ -1462,10 +1443,7 @@
       "sha256": "66d0b60d4f8977ec1201fc1fa6dc38dcd8f4128343ab623b0a9d40b50484d2f2"
     },
     "407": {
-      "sha256": "44c5a7d207fd88f699c36ae7f3079ab352d11d75d515f93cba11ad97dde5288b",
-      "source": "https://commons.wikimedia.org/wiki/File:Lithospermum_arvense_W.jpg",
-      "author": "Fornax",
-      "licence": "CC BY-SA 3.0"
+      "sha256": "4484598a51d86eb31fb2499e62697c19c75ee1a9f45e9d4d0c4d6feaa358d8cc"
     },
     "409": {
       "sha256": "362b240e24f58c2f5724d18c020168b7881cc3c9a87edf3cb7f174945146da02",
@@ -1588,16 +1566,10 @@
       "caption": "A grand entrance in Venice, horse and all"
     },
     "444": {
-      "sha256": "ad8c9693a71fcf3a0ae98c00f30a4d2a2a3294685b6ea95caaad6a4b2e9d6a0e",
-      "source": "https://commons.wikimedia.org/wiki/File:Tacuinum_Sanitatis_Mandrake_Dog.jpg",
-      "author": "Unknown author",
-      "licence": "Public domain"
+      "sha256": "5bbff192d2ad5bcc1084c3216e6753622f3b39388ff8807daef1076ba0431e20"
     },
     "445": {
-      "sha256": "216f326da2c3c87808d7eabe8fb4883be33c124ae667381711658398db0dd4f7",
-      "source": "https://commons.wikimedia.org/wiki/File:Panicum_miliaceum0.jpg",
-      "author": "Kurt Stüber [1]",
-      "licence": "CC BY-SA 3.0"
+      "sha256": "eecf44c1628c50cc29ddd85dd10e98ad9d5509d22aae51ec8014355c36e8c312"
     },
     "446": {
       "sha256": "58cb3e423788b21393f53f157e034a722edb2b9cd2def481836faa754a1998ab",
@@ -1662,10 +1634,7 @@
       "caption": "An antelope from the Bible, with a passenger"
     },
     "466": {
-      "sha256": "d96f04f94a2add0ee02659e60aa63cf0cbb2508f2099b9df078983049dbfee86",
-      "source": "https://commons.wikimedia.org/wiki/File:Helichrysum_sanguineum.jpg",
-      "author": "Iorsh at English Wikipedia",
-      "licence": "Public domain"
+      "sha256": "f50f36259413feda430a8e419de40281686b9be1832b9dbde7f18ad5b53c8c4e"
     },
     "467": {
       "sha256": "786130f6d70c14b24cd89d09f7958405a94fa14e47226262533ddd2953b05518"
@@ -1688,16 +1657,11 @@
       "licence": "CC BY-SA 3.0"
     },
     "472": {
-      "sha256": "a8ffc1437db12d3fab378dc6200d22f6375de681bca0a7fdc067bdde2f423ed4",
-      "source": "https://commons.wikimedia.org/wiki/File:Manila_dwarf_coconut_palm.jpg",
-      "author": "Unknown",
-      "licence": "Public domain"
+      "sha256": "7db228d6f8fd3c5d33ee69f3c002ffe40efd4991d1f350a2bf437cb487db6531"
     },
     "473": {
-      "sha256": "f029d385605c1a713957349dbb358da4dd9053445c5636a3a798c9b0ae3b44a1",
-      "source": "https://commons.wikimedia.org/wiki/File:Male_House_Sparrow_2_-_crop.jpg",
-      "author": "Luc Viatour from Bruxelles, Belgique, cropped by User:Tony Wills",
-      "licence": "CC BY-SA 3.0"
+      "sha256": "653c6d9a2e74de8bcf064b1bcea9d5012724c64efd166bb9a9598fdf061d98b1",
+      "caption": "Dror means freedom, and also a sparrow"
     },
     "474": {
       "sha256": "2f8e798d613935ca1256bdd5eeda23c90ba3133379c4aaecf93b455d38317990"
@@ -1713,10 +1677,7 @@
       "caption": "The fifth of Iyar: independence is declared"
     },
     "478": {
-      "sha256": "aeadb67771bed1736ce307a9f3a274844c6d8872cdff123453cf77dbf8e3a2c3",
-      "source": "https://commons.wikimedia.org/wiki/File:Walnuts_-_whole_and_open_with_halved_kernel.jpg",
-      "author": "Ivar Leidus",
-      "licence": "CC BY-SA 4.0"
+      "sha256": "613e4e12f1ecd53e733d084a826fafb54e204f7de5350228120d741198a42122"
     },
     "479": {
       "sha256": "fa8c1ee9eae647a22f1a11839248d0bbfe1948b249d8e9289b4abc74359d1de7",
@@ -1754,16 +1715,10 @@
       "licence": "Public domain"
     },
     "490": {
-      "sha256": "0501133ba2657288147d1d4f3d1e0b30edc125ffd296f1856f73930edc7e17ac",
-      "source": "https://commons.wikimedia.org/wiki/File:Asparagus_plants_-_geograph.org.uk_-_552470.jpg",
-      "author": "Evelyn Simak",
-      "licence": "CC BY-SA 2.0"
+      "sha256": "b11041b250c828bd33f5d85afa82f73ce509004af69ed9e6fb13a6f51387789b"
     },
     "491": {
-      "sha256": "8165f04c9e2161af023f25addc9a09d69eeea7787ed5a8aa17a591356cf61b0d",
-      "source": "https://commons.wikimedia.org/wiki/File:Eucalyptus_tereticornis_flowers,_capsules,_buds_and_foliage.jpeg",
-      "author": "Ethel Aardvark",
-      "licence": "CC BY 3.0"
+      "sha256": "99fcf217b565244f52e96a078eaa2078dd7518d76372fc41683e3f5a97bf942d"
     },
     "492": {
       "sha256": "2bd2270506c601318c561e14a142b61bc7ddf93e667c665fe32a9f9abb3916f3"
@@ -1772,25 +1727,17 @@
       "sha256": "aac73245f30c1f48c30965bf48926151fa8ee6fedb519632563e184984759c96"
     },
     "494": {
-      "sha256": "1e6f471eb2e02b422fe321425edfde8558f9aa71d74178c8a247878380b5d224",
-      "source": "https://commons.wikimedia.org/wiki/File:Assorted_bronze_castings.JPG",
-      "author": "No machine-readable author provided. Gaius Cornelius assumed (based on copyright claims).",
-      "licence": "Public domain"
+      "sha256": "5f97c065fc117796980aa332c00aeac77f96a12651dade9b0514bccca4987458",
+      "caption": "Pouring bronze for an ax head"
     },
     "495": {
       "sha256": "9bb969c68d008aa1edf8452065324b009a8d7831914cfb39197188e68101358d"
     },
     "496": {
-      "sha256": "7d8fd81d013f6a58333289042935b848fda05b7a323e32c59525029f3f011b91",
-      "source": "https://commons.wikimedia.org/wiki/File:Grapefruits_-_whole-halved-segments.jpg",
-      "author": "Ivar Leidus",
-      "licence": "CC BY-SA 4.0"
+      "sha256": "d5d875df3c44b4465ff191a1444db454241d0cf89350bd78fb76fbe17b36f0a7"
     },
     "497": {
-      "sha256": "6b07c59eeb1ada5146310e98f6dd38dbe4fe069c7902e33f12aa2281bddf2842",
-      "source": "https://commons.wikimedia.org/wiki/File:Etrog_at_the_Market_of_the_4_Species_at_Bnei_Brak.jpg",
-      "author": "Flavio~ from Mazkeret Batia, Israel",
-      "licence": "CC BY 2.0"
+      "sha256": "a1f525d6379f1369468507087fab51caeae9888a533d9cbccf1c819571ec87bb"
     },
     "498": {
       "sha256": "3da533ed34d9701516c1ebd6e0c7015d900fe3d711802e33e0cac709688600f0",
@@ -1802,10 +1749,7 @@
       "sha256": "2e15885c9929ce15048ccc64b1aefa71e3ee9c7f79e8b5f662a72f4ebb577254"
     },
     "501": {
-      "sha256": "42578f74f67507beb910831ab10997549b5caeaf843f82979c1c33a771009b52",
-      "source": "https://commons.wikimedia.org/wiki/File:%CE%95%CE%B8%CE%BD%CE%B9%CE%BA%CF%8C%CF%82_%CE%94%CF%81%CF%85%CE%BC%CF%8C%CF%82_%CE%A3%CE%B1%CE%BC%CE%B1%CF%81%CE%B9%CE%AC%CF%82.jpg",
-      "author": "Andloukakis",
-      "licence": "CC BY-SA 4.0"
+      "sha256": "e7fa3ba663419339a9becf8f4c2c07ec74474d7c72cc0b28252946db30b51505"
     },
     "502": {
       "sha256": "eac3618ecf175cf3dead6115dc93594cbd261ebf8e6b3b1c47af5d13a77d92e7",
@@ -1872,10 +1816,7 @@
       "licence": "Public domain"
     },
     "518": {
-      "sha256": "cb65b311b2f55e04239374f8b7de42abc4394d0d328306602fe99300f82a9182",
-      "source": "https://commons.wikimedia.org/wiki/File:Grapes,_Rostov-on-Don,_Russia.jpg",
-      "author": "Vyacheslav Argenberg",
-      "licence": "CC BY 4.0"
+      "sha256": "3a3b40bbcf775fbd2c9fd14a58397ae752d1a2b478ca154f8fe7950cbdd4c381"
     },
     "519": {
       "sha256": "9a8b10c393753d60a2ae811b88f1a6ee653b38f55503a3b416ffe14d887474d5"
@@ -1925,10 +1866,7 @@
       "caption": "A secret lesson in taking a rifle apart"
     },
     "531": {
-      "sha256": "bb07ca033e6f1d244b0c09268d6c8aaacce0e59a99c2dc02492abc1afee3c08e",
-      "source": "https://commons.wikimedia.org/wiki/File:Starr_080304-3229_Myrtus_communis.jpg",
-      "author": "Forest & Kim Starr",
-      "licence": "CC BY 3.0"
+      "sha256": "86f8b6623266965012da1b25037977d02a420719c8a67eb7050f1223383f5a27"
     },
     "533": {
       "sha256": "35d0951ddfe8e5f857204f7e64bf62adbb5967ebff0c990f914448c8a37dc8de",
@@ -1977,10 +1915,7 @@
       "sha256": "cab6c3b4223231211ea370e22a85a8e1bfc845d420d3685557b474d0c1a3f41e"
     },
     "547": {
-      "sha256": "1ca9984666526b8ae81d47d6994c5e8cf0fae1e5eb99e3ce5a1542d6f14930ea",
-      "source": "https://commons.wikimedia.org/wiki/File:El_Perell%C3%B3_-_Old_olive_tree.jpg",
-      "author": "Hans Hillewaert",
-      "licence": "CC BY-SA 3.0"
+      "sha256": "fe0cdc07b02ddfecfb66e8e0199e0228760998b396ae4077332d75b7306fc18e"
     },
     "548": {
       "sha256": "6624f2e4eac4594149e659e81707cd3bdac43f55b9778960a962a2c138d95818",
@@ -2003,10 +1938,8 @@
       "caption": "The curtain is about to open"
     },
     "554": {
-      "sha256": "04b0b75626858040e9291772bad61f4db45d402a15a79c2b25ba76785c80efed",
-      "source": "https://commons.wikimedia.org/wiki/File:Vehn%C3%A4pelto_6.jpg",
-      "author": "kallerna",
-      "licence": "CC BY-SA 4.0"
+      "sha256": "a79d6a9af07a73bebf1ab14f0cb95077288b6601eb8bf8c1dbacf7ac7b61dfc2",
+      "caption": "Wild wheat, the \"mother of wheat,\" in the Galilee"
     },
     "555": {
       "sha256": "1d9f7294913f778da5ae040397c00dd01b8aa3bc7462a074783f9f7218627728",
@@ -2025,16 +1958,10 @@
       "caption": "A squill in flower just before the first rain"
     },
     "559": {
-      "sha256": "3e6782a83934f2f8d039a3aabb1e492cd25e16bf64a4791d9924fa4f2ea5ed39",
-      "source": "https://commons.wikimedia.org/wiki/File:Holman_Blowing_the_Trumpet_at_the_Feast_of_the_New_Moon_(crop).jpg",
-      "author": "illustrators of the 1890 Holman Bible",
-      "licence": "Public domain"
+      "sha256": "e5375cb8df60884f47c2e07711b4a001fa19cb014c9ef18aa285016e572a18d4"
     },
     "560": {
-      "sha256": "c42fb1d0ba0e2a9d6f9ffa4351d86381815231e7b7bcbf4f583a100e2c3325a5",
-      "source": "https://commons.wikimedia.org/wiki/File:Garroves.JPG",
-      "author": "Unknown",
-      "licence": "CC BY-SA 3.0"
+      "sha256": "6786e16887f2b5fc0057c8974b85ef2005b49db6fdd551840dd31abf2f12cbbe"
     },
     "561": {
       "sha256": "f91584b98c2c1288e60c2b03ed94d74436f0bc1ee6825086062741a07ef6d5fe",
@@ -2043,20 +1970,15 @@
       "licence": "CC BY-SA 3.0"
     },
     "563": {
-      "sha256": "6671c5d8e50917799081adbee1209823525ece0c8b96b793b4f1d90945f511af",
-      "source": "https://commons.wikimedia.org/wiki/File:20.Falz.JPG",
-      "author": "Juan R. Lascorz",
-      "licence": "CC BY-SA 3.0"
+      "sha256": "505d8c62548bd58b45dd1ac81ce3721a8aed9ed2e9ea29650014ab50874ae985",
+      "caption": "Scythe and crescent moon share a Hebrew name"
     },
     "564": {
       "sha256": "76b223ff9ff5c4a8a15e4c38ee02a3cd6f62390e62403447fe95372c66f2f96f",
       "caption": "A crown daisy, one of the wild chrysanthemums"
     },
     "565": {
-      "sha256": "7cef68685682838c4b2c5901e0b9235d00c9f14551ce01bf4d9b8e7c3d2080d9",
-      "source": "https://commons.wikimedia.org/wiki/File:Bamun_artisan.jpg",
-      "author": "Unknown",
-      "licence": "CC BY-SA 3.0"
+      "sha256": "c26717caceb14b92cec53464be19f4880d1f8b85bece887865b7e31fb6eb24c5"
     },
     "566": {
       "sha256": "b902fbeca2854582d7c7e97391febda677572e761c00b2b062445f27cda317f9",
@@ -2102,10 +2024,7 @@
       "caption": "Everything rests on the first stone"
     },
     "582": {
-      "sha256": "4001b6428aa1e4699a1357bb2e0d615d0d084c304dc6c5e31d2ea3b99b333982",
-      "source": "https://commons.wikimedia.org/wiki/File:Jasminum_sambac_%27Grand_Duke_of_Tuscany%27.jpg",
-      "author": "Scott Zona",
-      "licence": "CC BY 2.0"
+      "sha256": "ea6ce4a1030d5053a02f74319f0d40568ba18154fe449800d4a6dbf5f16446b6"
     },
     "583": {
       "sha256": "d84f01f54e69b6407108b793057b5e5fe9f55899f6cb26e0713ef26646915161",
@@ -2146,22 +2065,13 @@
       "licence": "Public domain"
     },
     "593": {
-      "sha256": "d0471df9e06f43a381036a11b29db716fe286804f55aad2369e36e7d818e65e0",
-      "source": "https://commons.wikimedia.org/wiki/File:Stainer.jpg",
-      "author": "User:Frinck51",
-      "licence": "CC BY-SA 3.0"
+      "sha256": "da44931d60d0535077cb40f7d8725ecde2a070034bb1d60d7f938e57e224220a"
     },
     "594": {
-      "sha256": "97bb2f3f69f68a80649ac443693d85c1a26d6411c90e3d1810db18118da9d8ed",
-      "source": "https://commons.wikimedia.org/wiki/File:Preslice.jpg",
-      "author": "Ioannes2909",
-      "licence": "CC BY-SA 4.0"
+      "sha256": "ae5b490f89280487258cc9e7a93f5d869eac9634fe103c1668d534366b1f9532"
     },
     "595": {
-      "sha256": "cbddfd0723184976f050fc789ef6e68623f87326c70633234008c15102db5841",
-      "source": "https://commons.wikimedia.org/wiki/File:Anemones5.jpg",
-      "author": "Aviad2001",
-      "licence": "CC BY-SA 4.0"
+      "sha256": "36627c9374ba3cd2974c164da2fb30000cfbb183e4950e15362a4f905bd20665"
     },
     "596": {
       "sha256": "7fcfc2fdf1621b358fbe790e13cfad07c1ffa11c89854053361007423a8102d1",
@@ -2174,10 +2084,8 @@
       "caption": "A long debate among the 120 elders"
     },
     "598": {
-      "sha256": "7914b0d74ef7195d4ac84ced8489814890a696e7a54b40fe6caea037ba0081eb",
-      "source": "https://commons.wikimedia.org/wiki/File:Gwinllan_Llanerch_vinyard,_nr_Caerdydd_(Cardiff),_Cymru_(Wales)_July_2025_09.jpg",
-      "author": "Llywelyn2000",
-      "licence": "CC BY-SA 4.0"
+      "sha256": "78ae2924a95d6af6c061b6fadeaf0cee0c36ddc2300f4734c88627013a11686b",
+      "caption": "One of \"the little foxes\" of the Song of Songs"
     },
     "599": {
       "sha256": "12ac01af995352208a26fc075dcec0e458c87873d53a5b6caf0a9b6feb8595fe",
@@ -2194,16 +2102,10 @@
       "caption": "Hats of the fighters of 1948"
     },
     "603": {
-      "sha256": "a5e336da10a55c3599c2bed223b88b383cab84bb62c41c3487d1222fbb83e1ef",
-      "source": "https://commons.wikimedia.org/wiki/File:Lotus_pedunculatus_-_one_plant_(aka).jpg",
-      "author": "André Karwath aka Aka",
-      "licence": "CC BY-SA 2.5"
+      "sha256": "0a41f506e751347d1bf8da378a2483926e179a782e632bc6ab0c81378d004db3"
     },
     "605": {
-      "sha256": "78724e863310ddfff884ad0f9555554b28664325dc881f0b6eee73824a7f7a16",
-      "source": "https://commons.wikimedia.org/wiki/File:Lemon.jpg",
-      "author": "André Karwath aka Aka",
-      "licence": "CC BY-SA 2.5"
+      "sha256": "c53c8210af15e74c489f47eb665f03f1c828a0739e0308c9d0b39564bbd40cb4"
     },
     "606": {
       "sha256": "a91a45f33baf776c943c51efda9a6efacd39092019883a6b90bc6249b46ff958",
@@ -2216,16 +2118,11 @@
       "licence": "CC BY-SA 4.0"
     },
     "609": {
-      "sha256": "bba5e9685554ec0a6979ca5454413efa80be6416c43a6900a7bcaeb7704c6817",
-      "source": "https://commons.wikimedia.org/wiki/File:20170302Artemisia_absinthium3.jpg",
-      "author": "AnRo0002",
-      "licence": "CC0"
+      "sha256": "371ff8b6ebd003f4d39abf84094d6f2b44f641fdc6e9be75d06a33cc2670a0ae"
     },
     "610": {
-      "sha256": "ff49c21c7e9c5e308a2b15fbea7de1eadc518e9f279b325349ebaaa0ced4bccc",
-      "source": "https://commons.wikimedia.org/wiki/File:Pochodnia.jpg",
-      "author": "Sumek101 (image), Andrew Dunn (source photo)",
-      "licence": "CC BY-SA 4.0"
+      "sha256": "fe4702ac925a60d7d05d9c7e97468303d5cc2f3b34645d87e50d29f8c2b23842",
+      "caption": "One of Gideon's men, surprising the Midianites"
     },
     "611": {
       "sha256": "fdbf1bba7e78f5830f37fe07f9d27c7d809e1e8d729d8bfa982bcd5843786849"
@@ -2244,10 +2141,8 @@
       "sha256": "ebf238625e697c480f47fa0baa160d6e11444324e94c2dac80df2b2625f4491d"
     },
     "616": {
-      "sha256": "9ac080e5c2b56291534e3144679b33e458061fcfb3b33c44601da0da1bf4964e",
-      "source": "https://commons.wikimedia.org/wiki/File:Leuchtturm_in_Westerheversand_crop.jpg",
-      "author": "Marco Leiter",
-      "licence": "CC BY-SA 4.0"
+      "sha256": "73ab31697e88f3f45317698fa04d4a5996a7fb9f4ac775219ce8de8655c4b8c6",
+      "caption": "The light that sailors look for at night"
     },
     "617": {
       "sha256": "bfbb7114745efc4a113e408544005559e4bd357102bc049c668974e83c1d13e3",
@@ -2280,16 +2175,10 @@
       "caption": "A Maccabi gymnast on the rings, around 1912"
     },
     "625": {
-      "sha256": "056e4f35471132fe406d08bdba1267948f2d9a17ce99ff577c5d8be0476c9c52",
-      "source": "https://commons.wikimedia.org/wiki/File:Road_roller_ride-on_articulating-swivel_small_01.jpg",
-      "author": "RickP",
-      "licence": "CC BY 2.5"
+      "sha256": "93d84456a1c0d824902517608158172a0c764ae8e1d5116dac51b37eb134199e"
     },
     "626": {
-      "sha256": "9a374686363fd6abd996c99de726ab6db861f6265f93ae6bf226e277bac18fb0",
-      "source": "https://commons.wikimedia.org/wiki/File:Velden_Christkindlmarkt_Schmied_Demo_16122007_21.jpg",
-      "author": "Johann Jaritz",
-      "licence": "CC BY-SA 3.0"
+      "sha256": "cf5736aff0eae70a0cf95f929dec99293a90809c075bda2dffd3f8eb69e283fb"
     },
     "627": {
       "sha256": "f2240ef235063827ca060c0bd80a75e26df766c09078a82f4781ef819bc17c4b",
@@ -2302,10 +2191,7 @@
       "licence": "Public domain"
     },
     "629": {
-      "sha256": "3a7630264d623b0527f14daae5100f12f9b9282bbe395012398841f3204d072e",
-      "source": "https://commons.wikimedia.org/wiki/File:Displacement.gif",
-      "author": "tmoore at English Wikipedia",
-      "licence": "CC BY-SA 3.0"
+      "sha256": "2f932d2828ea79bb0d3876f76541f9bec869a497625c08b0b5f0fe415b1b297c"
     },
     "630": {
       "sha256": "62a3ca69dd5654df03be6d778af56244e69163a087a78cd505ce7dffd1ab2f52",
@@ -2327,25 +2213,16 @@
       "caption": "A factory in the city's early years"
     },
     "635": {
-      "sha256": "e0542097a31d9e0590050ae8a8c5fab0319c86c5b55cde831266c46867d19a5c",
-      "source": "https://commons.wikimedia.org/wiki/File:%D0%A0%D0%B8%D1%81%D1%83%D0%BD%D0%BA%D0%B8_%D0%BA_%D1%81%D1%82%D0%B0%D1%82%D1%8C%D0%B5_%C2%AB%D0%9F%D0%B0%D1%80%D1%83%D1%81%D0%B0%C2%BB._%D0%92%D0%BE%D0%B5%D0%BD%D0%BD%D0%B0%D1%8F_%D1%8D%D0%BD%D1%86%D0%B8%D0%BA%D0%BB%D0%BE%D0%BF%D0%B5%D0%B4%D0%B8%D1%8F_%D0%A1%D1%8B%D1%82%D0%B8%D0%BD%D0%B0_(%D0%A1%D0%B0%D0%BD%D0%BA%D1%82-%D0%9F%D0%B5%D1%82%D0%B5%D1%80%D0%B1%D1%83%D1%80%D0%B3,_1911-1915).jpg",
-      "author": "« ВЭС ». ( СПб ; 1914 год ).",
-      "licence": "Public domain"
+      "sha256": "709dc26b33a1f0117154ff76c4b85cceb135cbbfa2cf3cd74618994448582c95"
     },
     "636": {
       "sha256": "9173a0f70a61369e47154731d6304660d5297738efc4d20d0988eaca6940f349"
     },
     "637": {
-      "sha256": "28e0dbdc3ac80c381ce6fc8e978f58afe70e8395a5a9f063d87ae8ccda4d292e",
-      "source": "https://commons.wikimedia.org/wiki/File:Plastic-compass.jpg",
-      "author": "Evan-Amos",
-      "licence": "Public domain"
+      "sha256": "b052db2176df0f63157765786dd2d758e30aac02705f4df0389c5d43d8f56ca7"
     },
     "638": {
-      "sha256": "9a374686363fd6abd996c99de726ab6db861f6265f93ae6bf226e277bac18fb0",
-      "source": "https://commons.wikimedia.org/wiki/File:Velden_Christkindlmarkt_Schmied_Demo_16122007_21.jpg",
-      "author": "Johann Jaritz",
-      "licence": "CC BY-SA 3.0"
+      "sha256": "274fb304f73fc39b6f661c9bd46e9d266f6e0065ebf3c7833abd925114a52d7d"
     },
     "639": {
       "sha256": "4f8076085015d2087f6ede44bafcc427ba78d1cc1dee9a991c5421fdbeceb660",
@@ -2404,10 +2281,7 @@
       "caption": "On guard in a tall fur hat, 1936"
     },
     "654": {
-      "sha256": "45160351c1ced2b3aa7edb21b99709064ec9f39e113ef167fd252e1a3b215532",
-      "source": "https://commons.wikimedia.org/wiki/File:Cuivre_Michigan.jpg",
-      "author": "Didier Descouens",
-      "licence": "CC BY-SA 4.0"
+      "sha256": "6482b859d5b6d71a80c545402e29c83a789aa72db83b58bc4091c68bda63d4e8"
     },
     "655": {
       "sha256": "0b7466c59c707186394e7e38f3498d9785edd49a98a8ea60894045624aa8c606",
@@ -2417,10 +2291,8 @@
       "sha256": "52ca54090d25d1e4666640b0d159919822ab5e42887e9f6ee4129ea494d68d25"
     },
     "657": {
-      "sha256": "341ee43e15410509efbdd84667524039cd0dfb180e23b647027d1acd878fea84",
-      "source": "https://commons.wikimedia.org/wiki/File:Narcissus_flowers.jpg",
-      "author": "Uberprutser",
-      "licence": "CC BY-SA 3.0"
+      "sha256": "3a66bbd15e3331ef3fff172304b491b9602a2b1ff1792c69d5ceee933e9dcf2e",
+      "caption": "Looking at its own reflection, like Narcissus"
     },
     "659": {
       "sha256": "da7b744e0211597535be5208bbf5a0a5b524f17353cac44dae3ee9de123ab96b",
@@ -2438,10 +2310,7 @@
       "caption": "Tying up the finished scrolls of the Talmud"
     },
     "663": {
-      "sha256": "35f9ed59974436fc69c2ef7dee24322e50a2ce0f9fc652fca3c9e3937363464a",
-      "source": "https://commons.wikimedia.org/wiki/File:Haltern_am_See,_Sythen,_Werkzeughalle_der_Quarzwerke_--_2015_--_4990.jpg",
-      "author": "Dietmar Rabich",
-      "licence": "CC BY-SA 4.0"
+      "sha256": "5629f52e43f466bb1fd2a97516410b6546ad8181c198d1fbba834a8fc8a21e38"
     },
     "664": {
       "sha256": "e52ebce2d19ae0d4157433b6d3a65c6a55901175bf688172fd7b91cf6242dbe0",
@@ -2460,10 +2329,7 @@
       "sha256": "c76ae210381874036c27812be0679451839f1f13177e01c6c59460a947462570"
     },
     "668": {
-      "sha256": "57f727f173f90b06970f6bfc4503829b9c827910a0e6c672cff35096029d1787",
-      "source": "https://commons.wikimedia.org/wiki/File:Container_ship_Reecon_Whale_on_Black_Sea_near_Constan%C8%9Ba_Romania.jpg",
-      "author": "HopsonRoad",
-      "licence": "CC BY-SA 4.0"
+      "sha256": "6b7bf7761de0c3f42d11a6027eb1f321ae7f5918f7c4b9f3e12e824ccfa32853"
     },
     "669": {
       "sha256": "5268851d9d8d8d8e1c631e94d79758f27a5a7a4aad4d46a696badfc1dddc952f",
@@ -2473,16 +2339,10 @@
       "sha256": "1837025559512df2dfc44d93d6074e4635eceaf777d1bfbfcc6d6ada2090aefe"
     },
     "671": {
-      "sha256": "81800130d75d6d0054d015d9845faaa31ec13a8658e10f704ef27ed6b0b5ef88",
-      "source": "https://commons.wikimedia.org/wiki/File:A_musical_instrument._A_harp.jpg",
-      "author": "Eacquahdennis",
-      "licence": "CC BY 4.0"
+      "sha256": "e93da5fe583da25ac196af963b365c9e5438695c2d709d1e4d92870493e72b9b"
     },
     "672": {
-      "sha256": "853fd2fd3ca43c6fc8ce6c6332d9cb780a77aa3548ccc46103910ffd2fd1aebe",
-      "source": "https://commons.wikimedia.org/wiki/File:%D0%A1%D0%B5%D0%B2%D0%B5%D1%80%D0%BE%D0%B4%D0%B2%D0%B8%D0%BD%D1%81%D0%BA_(%D0%BF%D1%80._%D0%9B%D0%B5%D0%BD%D0%B8%D0%BD%D0%B0-%D1%83%D0%BB.%D0%9F%D0%B5%D1%80%D0%B2%D0%BE%D0%BC%D0%B0%D0%B9%D1%81%D0%BA%D0%B0%D1%8F).JPG",
-      "author": "Schekinov Alexey Victorovich",
-      "licence": "CC BY-SA 3.0"
+      "sha256": "f766add04a07cac0a0e7b754c73df9e41e412484929b07d900bba675f0e57aa3"
     },
     "673": {
       "sha256": "b08f539402b57b551c20b0c6d287a7378d090b19c11bbe28635c8add6beafd66",
@@ -2499,10 +2359,7 @@
       "caption": "An ant hauls home a whole ear of wheat"
     },
     "678": {
-      "sha256": "dfbd34f8abfff0f002c8dc87305cd15aeb6fe8aaece909bf1ce49852019a97f5",
-      "source": "https://commons.wikimedia.org/wiki/File:Ch%C3%A2taignier_120807_1.jpg",
-      "author": "Vassil",
-      "licence": "Public domain"
+      "sha256": "edc1a55e9ff63821195f9be2dbf5c36cb206e6f7fe8bd3015e0b40b32f220891"
     },
     "679": {
       "sha256": "b1b1d0c4d972e4e326049c8dbdbeaa4f17b12e75863076b370e8293c2c4b1317",
@@ -2511,19 +2368,13 @@
       "licence": "Public domain"
     },
     "680": {
-      "sha256": "4cc519f6ce845ab99305508f8f931e7dfc57f682ad381d893991a995680d095a",
-      "source": "https://commons.wikimedia.org/wiki/File:Claw-hammer.jpg",
-      "author": "Evan-Amos",
-      "licence": "Public domain"
+      "sha256": "f7e92f1a92c500978c4cfc2a25285e0df86d193f161053fdcbbd2c36f20e5623"
     },
     "681": {
       "sha256": "367ddc0f63916875c28219cb3e0b34408c2c8f508e0750efdba747cca44ce4af"
     },
     "682": {
-      "sha256": "c2d581ba4bea1e22091e3e9605427db7748a3c6bd8086dcf476211f83510e089",
-      "source": "https://commons.wikimedia.org/wiki/File:Drop_spindles.jpg",
-      "author": "Pschemp",
-      "licence": "CC BY-SA 3.0"
+      "sha256": "6ef01f6dfd87d2a85983a39e2663ff7d08e0a0950f54c6945eee55195485c54e"
     },
     "683": {
       "sha256": "53f939b3cc77b80074b7c65cac13c633d9cf358e293f5bb3e1d99a30c31f040a"
@@ -2533,10 +2384,7 @@
       "caption": "A diver finds a pearl"
     },
     "685": {
-      "sha256": "8fed58c78a191fff20f6c23b5914c2ddddcfe5471da51af03a81d7958ca441c0",
-      "source": "https://commons.wikimedia.org/wiki/File:Corolla_di_un_papavero_%22Papaver_rhoeas%22.jpg",
-      "author": "Paolobon140",
-      "licence": "CC BY-SA 3.0"
+      "sha256": "d67dac2d38501c1fc1aca45f3d745c5b06257af1091bf6d3ca41da11f8d86b7b"
     },
     "686": {
       "sha256": "d2cfd7d95506f981e95972f4c75dc7859d93ada9ed6d453a1b70be20790df033",
@@ -2547,10 +2395,7 @@
       "caption": "Faye Schulman, partisan and photographer"
     },
     "688": {
-      "sha256": "5cafd533539fdb5000961ec1e4709238ba58d44349a052cbab2f1e7a0b9380fa",
-      "source": "https://commons.wikimedia.org/wiki/File:Horseshoe.jpg",
-      "author": "Unknown",
-      "licence": "CC BY-SA 3.0"
+      "sha256": "e302952e58c63f8e348f3470a0bab9340a3fcb1dffc37f8c879f36c05efa5c45"
     },
     "689": {
       "sha256": "9860ee1a2453e5ac7687a9dd47ba86cea40e26442c55d4cca9cb569afc516201",
@@ -2559,10 +2404,7 @@
       "licence": "Public domain"
     },
     "690": {
-      "sha256": "f03c5fc169d8b1664abb9b97ce04225774211d9504f82be1e7c36f0dc1659598",
-      "source": "https://commons.wikimedia.org/wiki/File:Prickly_Pear_Closeup.jpg",
-      "author": "The original uploader was Cactus.man at English Wikipedia .",
-      "licence": "Public domain"
+      "sha256": "eb72ad4b2120afb14b3e7b41c3573cd168d508e8103579c72868e02d61af4899"
     },
     "691": {
       "sha256": "94acce1b7d2634b51f184b3bd102152cf17d33f6f516b1382fb065851aca94b5",
@@ -2579,16 +2421,10 @@
       "licence": "Public domain"
     },
     "694": {
-      "sha256": "7f38c6468906c5366d1db414002ba1400d8461db52469b274376f76d4c80d741",
-      "source": "https://commons.wikimedia.org/wiki/File:Gartennelke_1.jpg",
-      "author": "Darkone ( talk · contribs )",
-      "licence": "CC BY-SA 1.0"
+      "sha256": "2e7a461181835fa7080206d0a696881ca4a2d2144716e9c4720ae2ca33e1043a"
     },
     "695": {
-      "sha256": "0e24e9591b1325f75d599647166b3ec59557cfbc9951f43959562a19a7a1d199",
-      "source": "https://commons.wikimedia.org/wiki/File:Capparis_spinosa_Ichkeul_National_Parc.jpg",
-      "author": "IssamBarhoumi",
-      "licence": "CC BY-SA 4.0"
+      "sha256": "8d059b635b02e346841f1735a5caa4e74c4946a0fdd93c670a1a4092804fe397"
     },
     "696": {
       "sha256": "7e6188fe3b57e426ed97cda4b469ed0f80654ef49f5c743db28bdea780679e5b",
@@ -2605,20 +2441,14 @@
       "caption": "Golden resin drips from a balm tree"
     },
     "699": {
-      "sha256": "42f996e1d09f33eb06aa8ac79fe7caf69238a3b2d84d860f2fb036490d79164e",
-      "source": "https://commons.wikimedia.org/wiki/File:EJ_Smith.jpg",
-      "author": "Unknown",
-      "licence": "Public domain"
+      "sha256": "b5a8c79377bdbdfad6d9e074d60cafacd4891e15bdd75d0dbada92f117ae736a"
     },
     "700": {
       "sha256": "0ce6dcf93accf1369569831206a7ca62086b11e405d3e538d3e275991ea53de5",
       "caption": "The first Congress meets in Basel in 1897"
     },
     "701": {
-      "sha256": "0213d8ecd835d5a947b828152c37336f0d986470d134d310029b7af27b8af6d7",
-      "source": "https://commons.wikimedia.org/wiki/File:Casterplant_03.jpg",
-      "author": "Dvellakat",
-      "licence": "CC BY-SA 4.0"
+      "sha256": "97729dd91a982ce196e0c394d81bd4052726ebc17e36fff9be90f4fc786f37bf"
     },
     "702": {
       "sha256": "6a0aa6e1bacc1c9bac301a81f8fc5e56a5f42afa5197932f2af335b58d64dff2",
@@ -2639,10 +2469,7 @@
       "caption": "Simon bar Giyora and John of Gischala"
     },
     "707": {
-      "sha256": "d5efc6e0f6e0c665b468e7ac57a27fedf602f6b3f1a0044d26d797f974d900c8",
-      "source": "https://commons.wikimedia.org/wiki/File:French_horn_front.png",
-      "author": "BenP",
-      "licence": "CC BY 2.5"
+      "sha256": "014212905423ac5bcf006e455f76d3fcf4dd8385afb94bb59a27e88225b41fa7"
     },
     "708": {
       "sha256": "acae8ea9b02e61591ff3454c416a8daf8f7e07da52888f1fc47c4f7e456eeb91",
@@ -2710,10 +2537,7 @@
       "sha256": "f596bdbb5f2c986228260fe7af60cc6ba2602cc177b62ecdde53dcd0696f6914"
     },
     "726": {
-      "sha256": "0023312ef48021078e93e21fa478164d03f073d8b7a25ba4604823825aac91a4",
-      "source": "https://commons.wikimedia.org/wiki/File:Nerium_oleander_Ouarzazate_wild1.jpg",
-      "author": "Unknown",
-      "licence": "CC BY 2.5"
+      "sha256": "ee5da4e6cb20e3c5743331d8a727b4bbaeee555042e1b0cefb57b4b146c7d38d"
     },
     "727": {
       "sha256": "890c494e034a5cc91bc35a28a522526790d9ec728570b3ce1c19781c3e1716e1",
@@ -2739,25 +2563,16 @@
       "licence": "Public domain"
     },
     "732": {
-      "sha256": "34c47505e85eebc74c6b8564961ab87fc1433749ae62e46ae12fb105acbd33a5",
-      "source": "https://commons.wikimedia.org/wiki/File:Punica_granatum_004.JPG",
-      "author": "H. Zell",
-      "licence": "CC BY-SA 3.0"
+      "sha256": "3617b5bcfb5053df78b13ee0f0aaeca769a459e9e1b7dbdc2408faeb6fbb8889"
     },
     "733": {
-      "sha256": "55c1f5f7e6d4a3bab82e4d6befa5bb989d669a3db44bfb793580d0e6dfd2120c",
-      "source": "https://commons.wikimedia.org/wiki/File:Setra_S215_HD_in_Ukraine.jpg",
-      "author": "Novoklimov",
-      "licence": "CC0"
+      "sha256": "7115dd4a7d8e0ad6d1f376d56b51ca4132533fe64ce88d7ec3e2e57d1ef5cbb4"
     },
     "734": {
       "sha256": "1dae49d41e3f5fc73e12fdd0c0324c121ad934dc2e08a576a9d5e1c178865081"
     },
     "735": {
-      "sha256": "e4b550c25cc34cd362809688e66a606ad5995e612d9e5dc7cc2122adddc9e4e9",
-      "source": "https://commons.wikimedia.org/wiki/File:Tren_a_las_nubes_cruzando_Viaducto_la_Polvorilla.jpg",
-      "author": "Gavieiro Juan M",
-      "licence": "CC BY-SA 3.0"
+      "sha256": "8f9ed09a2f9da147ceb406ad0f5e6d681bba93560e633b0cdb9e43f6f51a0cb7"
     },
     "736": {
       "sha256": "fb620f42627fa1ca01ab98df26496060bd9c0765588ab3922530f41186c9fea6",
@@ -2781,10 +2596,7 @@
       "sha256": "6e74c81a69be6da142c67f86c58c88d575cf0070bc80c89682331f5ce49831af"
     },
     "742": {
-      "sha256": "e9425f4c9ea4db1f07d8b9cd58faa2390e032712fb570899bb98649245209cac",
-      "source": "https://commons.wikimedia.org/wiki/File:Wild_cyclamens.jpg",
-      "author": "Unknown",
-      "licence": "CC BY-SA 3.0"
+      "sha256": "e7f16e788fe484be30049c7c2e45eaccf8b9609549a56c2b38545827bc272e47"
     },
     "743": {
       "sha256": "ea42b4ea4ff57d2f9280a9f9e5a67bdc1c0eb568944082e90805e9c47fcac47b"
@@ -2807,10 +2619,8 @@
       "caption": "Samson carries off the city gate of Gaza"
     },
     "750": {
-      "sha256": "87f96a01cca8d390919ed046ef45154b8bf8ffcfc38c408ad7fd6520961799b5",
-      "source": "https://commons.wikimedia.org/wiki/File:Liten_askenasisk_sjofar_5380.jpg",
-      "author": "Unknown",
-      "licence": "CC BY-SA 2.5"
+      "sha256": "320ae20f82c1d9be00d8604dd95e6969eec84a56e4e354d710a5953f6dc317f2",
+      "caption": "Blowing the shofar on Rosh Hashanah"
     },
     "751": {
       "sha256": "0c61e347e126a8f29f934c52149869be9c7c78b002b0dbe14867cddc3460c0fe",
@@ -2838,10 +2648,7 @@
       "caption": "A field mouse bends an ear of wheat"
     },
     "758": {
-      "sha256": "f35ebe1d93b2d265522444b006073a47f2f1a3436dbfb21a9d449a364115ad5c",
-      "source": "https://commons.wikimedia.org/wiki/File:Acacia_dealbata.jpg",
-      "author": "Unknown",
-      "licence": "CC BY-SA 3.0"
+      "sha256": "2679921c6203a1a99dda7efe0762f2100ea1c99363a4f0f9c028a02493a11bdd"
     },
     "759": {
       "sha256": "73365f8ad6301ccfc40c743da55c5683bdfa4e79bb30f7ea4f85c12fecf74c73",
@@ -2878,16 +2685,10 @@
       "caption": "Found in a heap of plane tree leaves"
     },
     "769": {
-      "sha256": "dfd0a7ad596437f57ce10073a9e1e492ee725a54050bd9d50e1d2cf5ae238793",
-      "source": "https://commons.wikimedia.org/wiki/File:Lythrum_salicaria_2026_G1.jpg",
-      "author": "George Chernilevsky",
-      "licence": "CC BY 4.0"
+      "sha256": "04e2e5342441bd50f51466717a7095eb4d6bb7c179cf28d005b047010f866db9"
     },
     "770": {
-      "sha256": "478011769c7a9bb927b4a1c09709f71b08e82782f46f2018ca72de0770e10b20",
-      "source": "https://commons.wikimedia.org/wiki/File:Wild_barley_grains.jpg",
-      "author": "Davidbena",
-      "licence": "CC BY-SA 4.0"
+      "sha256": "34ed6290b5253a759931e842ba05ac87aabeb8e88c4125cd8079a8c9c13ea680"
     },
     "771": {
       "sha256": "3b12603fa4e554b249abe31671e8c016ed15331c8e7e816acae59fce65ac30ee",
@@ -2896,10 +2697,7 @@
       "licence": "CC BY-SA 3.0"
     },
     "772": {
-      "sha256": "6156b127e60339662718bf1c0ecfbb85f407078d107c9e7001e2f0bcd325f4e2",
-      "source": "https://commons.wikimedia.org/wiki/File:Sycomoros_old.jpg",
-      "author": "איתן פרמן 14:23, 31 May 2006 (UTC)",
-      "licence": "Public domain"
+      "sha256": "7af474471510c941051fce311ee8351f76fa44952a80cefe980153356d339bbd"
     },
     "773": {
       "sha256": "a81b0a1dc620005f3b52199f48800ea3de89b8134c2b3baadd06f88d14815a99",
@@ -2912,10 +2710,7 @@
       "licence": "Attribution"
     },
     "775": {
-      "sha256": "20d78f82fa7213683b5348b1ae813197371ad99523263917aec4c2fe2a89dc8a",
-      "source": "https://commons.wikimedia.org/wiki/File:Smokve_na_grani.jpg",
-      "author": "Silverije",
-      "licence": "CC BY-SA 4.0"
+      "sha256": "7f77e088cf83403e333c1469f67d02a8255156364474c0b3bb9e7fbb0dfe9116"
     },
     "776": {
       "sha256": "9fa850c62e77e70382b6a75f4a4fe094d4be2727d4ce317f49503760a41b52a4",
@@ -2939,20 +2734,14 @@
       "sha256": "0060e5bff0c820143be1d3d13c03f814457f8a3b2a109bc558d749f0f51810f6"
     },
     "782": {
-      "sha256": "034404f53676edf18d9afedeb2bf437c514049fc40fbe89a1aaa88205fb0ff92",
-      "source": "https://commons.wikimedia.org/wiki/File:Phoenix_dactylifera_-_EJ_Burns_-_606494286.jpeg",
-      "author": "EJ Burns",
-      "licence": "CC BY 4.0"
+      "sha256": "91bd98d04fd5c053d9cfba939bd938e9657f966e41644cc9d1b5ed95cd5d918d"
     },
     "783": {
       "sha256": "902dcc1983c9f9064ae28a81d106909814733728ad00b79368dddcc975573d2d",
       "caption": "Sages in the vineyard at Yavne"
     },
     "784": {
-      "sha256": "3842d86c574347d38c5e74ee5c843ffc70ea0b59c1f20d4ee21db2aa25ad32d6",
-      "source": "https://commons.wikimedia.org/wiki/File:Newtons_Cradle.jpg",
-      "author": "The Dean of Physics",
-      "licence": "CC BY-SA 4.0"
+      "sha256": "ecc3a66199668da138a3f998d1c3894813ae56f9bfb4eefb0e880cae800d07fc"
     },
     "785": {
       "sha256": "0ed42e95fcb1af7d2190f6c0f27b56851a82bac2212a2c40aaa18f84ae5267c6",
@@ -2969,10 +2758,7 @@
       "caption": "The Flying Camel over the Levant Fair in 1934"
     },
     "788": {
-      "sha256": "fe8434f9e8cc6983c343d1e55b323725f0c0699ff492fb56fff5433e27096a44",
-      "source": "https://commons.wikimedia.org/wiki/File:Valero_Three_Rivers_Refinery_Texas_2020.jpg",
-      "author": "Larry D. Moore",
-      "licence": "CC BY 4.0"
+      "sha256": "8dc5b0d43ce9397ce8b6763e938599d67b138d71eb9873fb3028850c94680523"
     },
     "789": {
       "sha256": "1ff410b6bc7db05a638169567fe0c782e459d2d4c2b17e359cdeb7cc8f411f06",
@@ -3096,10 +2882,7 @@
       "sha256": "467f465dd1ddc2bc4791dbdcf54f760ccb8ed6c874b568642bc8601a58f309fb"
     },
     "827": {
-      "sha256": "54a10d426c8ca169341851b5c77828114cd5dff5dbf9f14ca9fa0c362c7761b4",
-      "source": "https://commons.wikimedia.org/wiki/File:Bouquet_de_roses_doubles_-_Rosier_buisson.jpg",
-      "author": "JackyM59",
-      "licence": "CC BY-SA 4.0"
+      "sha256": "c4def370df343983a59cc5883d5955ed8bffbc7f95de9374091f42d2f734beba"
     },
     "828": {
       "sha256": "85106e0f85d6abc748035dfc4c32745f47e46818bb98822a285e7b842d91323b"
@@ -3186,10 +2969,7 @@
       "caption": "His night vision of horses among the myrtles"
     },
     "849": {
-      "sha256": "9812e6c09c6646192132cb98c8649ae8a8d9bacb8afaf72b126d3d4dda1042a3",
-      "source": "https://commons.wikimedia.org/wiki/File:Myosotis_arvensis_ois_(cropped_1x1).JPG",
-      "author": "Sedum Tauno Erik",
-      "licence": "CC BY-SA 2.5"
+      "sha256": "00089522712df03b66b2a65a563fa89d98a7b485eabb6685b22cef951d878941"
     },
     "850": {
       "sha256": "9f5d0ccbffd35b2d1c415a79e8e87a012be3fe964b5c6c447e9399397733d59a"
@@ -3234,10 +3014,8 @@
       "caption": "The crows follow the sower"
     },
     "865": {
-      "sha256": "4242a872a393415361837b2f40bec53cedc4629a97b970b92642ba5e2aaaebaf",
-      "source": "https://commons.wikimedia.org/wiki/File:Little_finger.jpg",
-      "author": "Pogrebnoj-Alexandroff",
-      "licence": "CC BY-SA 3.0"
+      "sha256": "704ab2e154e79f059a8d8d927f7c28d8f20948b6b80b3c06389324509d2cec56",
+      "caption": "Zeret means the little finger"
     },
     "866": {
       "sha256": "dcd66baebe4f9617398a34c450caff2d8aea9a9f9be17d460cf9f83b5159d18a",
@@ -3374,10 +3152,7 @@
       "caption": "Swearing that his travel letters are true"
     },
     "899": {
-      "sha256": "152564395ca99dead9670fbd69471d3a393b4c4b91e6340e4c478120be22793a",
-      "source": "https://commons.wikimedia.org/wiki/File:2014-03-10_12-32-15_Bellis-perennis.jpg",
-      "author": "Thomas Bresson",
-      "licence": "CC BY 3.0"
+      "sha256": "e949df6a38e0d8400bf97b2db716bf13ccbd401b2a7923ca4552d23d45239347"
     },
     "900": {
       "sha256": "ad4f66aeba72273cf7e5f28803c7df7befdfbe5ff6e787a061b7dc87f5f42103"
@@ -3414,10 +3189,7 @@
       "sha256": "a427ff9012f1d6c4199a7283f935e9c3c8354ebffd113ae7fd6e7266e411ad26"
     },
     "910": {
-      "sha256": "db33278a3a706cd3ab2da74e66d46878879c348f56d59285d26405876eacf616",
-      "source": "https://commons.wikimedia.org/wiki/File:Malva-sylvestris-20070430-1.jpg",
-      "author": "Luis Fernández García",
-      "licence": "CC BY-SA 2.5 es"
+      "sha256": "9fd9b611a6834e6c905bb9ee7adb679ec46dddc741f2bb667cb1bcd4983fa04e"
     },
     "911": {
       "sha256": "127304caf41bbf526ab5d8af126cf323d02aea2be6ec032897b8adb5c913198e",
@@ -3487,10 +3259,8 @@
       "sha256": "0e247c4d7930b4ad8c7b478921d3e98c387decc7d9d3d0a52662583ee0d27ecc"
     },
     "928": {
-      "sha256": "07c07c4b685d6fe7b6eb2544307b85b670b3a63875833a7c10ef0610bfb11424",
-      "source": "https://commons.wikimedia.org/wiki/File:Franz%C3%B6sischer_Meister_um_1675_001.jpg",
-      "author": "Aureliano Milani",
-      "licence": "Public domain"
+      "sha256": "024976c4bf752455c5f2c275825d23ed8f53445fac738b6eab506b85828468be",
+      "caption": "A quiet month, the only one with no holiday"
     },
     "929": {
       "sha256": "b1b4ad8a868e4fbf9fcb67335b7f0cd8393d6e145fca2ec26c7f856bd327a10c"
@@ -3511,10 +3281,8 @@
       "sha256": "2b2dc912bda4fbc4404fe0e4a88f3b99e302278423c7e4351cd984fbcd05b602"
     },
     "934": {
-      "sha256": "04763636010d32e1e256b89c27f7060b12587aff2767be0d2b0a73b3b4ea6350",
-      "source": "https://commons.wikimedia.org/wiki/File:The_art_Bible,_comprising_the_Old_and_new_Testaments_-_with_numerous_illustrations_(1896)_(14783032815).jpg",
-      "author": "Internet Archive Book Images",
-      "licence": "No restrictions"
+      "sha256": "458ccf9adcdb628f3ec18fea26b2d46b393c3af60094e268ad171255a3928c6e",
+      "caption": "Reading poems by Bialik, who was born in Tevet"
     },
     "935": {
       "sha256": "2c160f88ee9fa319511870b9d185ead250cf637c1bb824e8f1c7529b4531823f"
@@ -3836,10 +3604,7 @@
       "licence": "CC BY 2.5"
     },
     "1024": {
-      "sha256": "0eb5fb130c81a4e588ddb57b409fa9ba2dfcdf6d154ff62b8786998817b46f67",
-      "source": "https://commons.wikimedia.org/wiki/File:2021-05-05_Phalacrocorax_carbo_carbo,_Killingworth_Lake,_Northumberland_1-2.jpg",
-      "author": "MPF",
-      "licence": "CC BY-SA 4.0"
+      "sha256": "375a2d47435e31d213641968d86ffad1cc3fe2149d4319a8b75894d852fffac4"
     },
     "1025": {
       "sha256": "affc488f072942519f829933fe25128b0033d5c8778ad971a84d839b9eadd98c"
@@ -3909,10 +3674,7 @@
       "caption": "Building the first house in Zanoah"
     },
     "1044": {
-      "sha256": "57d124f50f6a83a8f6d6a53a2378caa690589f62c7fa70ba4d69dbf78a672443",
-      "source": "https://commons.wikimedia.org/wiki/File:Hyacinth_-_Anglesey_Abbey.jpg",
-      "author": "The wub",
-      "licence": "CC BY-SA 3.0"
+      "sha256": "15796956a5adc1d58fd5620860ca5a2ee0dcb3dc47b7be5b306053405ba07ff2"
     },
     "1045": {
       "sha256": "dcab8148f78878cb2e79910ad67e80b72a2a3d38d813796bddc141c6badf048f",
@@ -4049,10 +3811,8 @@
       "licence": "Public domain"
     },
     "1080": {
-      "sha256": "c5e879dc970ef3934792c8e05026df565a9d73672332470c3b0b43d25134efb7",
-      "source": "https://commons.wikimedia.org/wiki/File:Israeli_soldiers_welcoming_Hanukkah.jpg",
-      "author": "Flickr/Government Press Office",
-      "licence": "CC BY-SA 3.0"
+      "sha256": "7cfec2250a2621f479932b9edc3e9ad5efd0f24a007f5119bbd4ca345ea111c0",
+      "caption": "Lighting the last candle of Hanukkah"
     },
     "1081": {
       "sha256": "5247b76ebb7e1a855780c6c66488728f55eeb5b626420d1fd99790c34f2312dd",
@@ -4441,10 +4201,7 @@
       "licence": "CC BY-SA 4.0"
     },
     "1200": {
-      "sha256": "8c4f892a757c485f6ddc80154334cef22c4460c3c4ef68bd015c3283d3a1b693",
-      "source": "https://commons.wikimedia.org/wiki/File:Commiphora_myrrha_-_K%C3%B6hler%E2%80%93s_Medizinal-Pflanzen-019.jpg",
-      "author": "Franz Eugen Köhler, Köhler's Medizinal-Pflanzen",
-      "licence": "Public domain"
+      "sha256": "d37dd3942f2cada0c7ed8317f5a930103f3132cc6eacd93d98830fdc481bbf16"
     },
     "1201": {
       "sha256": "ea85609adddd5952a7041af58b753209340d98802c3528263310fe77b2cc811a",
@@ -4795,10 +4552,7 @@
       "caption": "As the Good Soldier Švejk, his famous role"
     },
     "1295": {
-      "sha256": "19c7e1932c9675bbd54784480fe2b2d7584023d1b04599345597ae3f0e4e5a77",
-      "source": "https://commons.wikimedia.org/wiki/File:Scarlet_Pimpernel_(Lysimachia_arvensis)_-_Pollen%C3%A7a,_Spain_2022-04-15.jpg",
-      "author": "Ryan Hodnett",
-      "licence": "CC BY-SA 4.0"
+      "sha256": "6946c28bef6f4a7b688c9b5148c149f2d4ce88c79840ab6344d1d62efbd2174b"
     },
     "1296": {
       "sha256": "e3edbef1e1ce1e46221ed9b532c6a0c28600aad1e8229ec2931055482be2520a"
@@ -4932,10 +4686,7 @@
       "sha256": "62db72efa4e5df5aaf1d409f45c473ead2aece5c638e6462e05a0fbf1d4e5b29"
     },
     "1341": {
-      "sha256": "3f329389c76d4d754435d1654973ef41eded4f9e1d8070d6bfcd4fe1c9915872",
-      "source": "https://commons.wikimedia.org/wiki/File:Persian_Buttercup_01.jpg",
-      "author": "SuperJew",
-      "licence": "CC BY-SA 3.0"
+      "sha256": "cc9a4ee4a512af825029b581f134e3c71f59d715d59cd6dcd32f29112952867d"
     },
     "1342": {
       "sha256": "9a923a27e67da9ccfa09bac23422e9c2d85ffce8d50cceeacafbe5113cc9df28",
@@ -5132,10 +4883,7 @@
       "sha256": "8a8fc0fc900b1f9759eacced0e45eb09f45ceee6eba8e11f29938b7875afd462"
     },
     "1396": {
-      "sha256": "96fa0ab5eea3313f51acf62208d890bf30f04dd49b58e1d8b69ea03c7ba29166",
-      "source": "https://commons.wikimedia.org/wiki/File:Illustration_Senecio_vulgaris0.jpg",
-      "author": "Kurt Stueber",
-      "licence": "Public domain"
+      "sha256": "1d41f791ada9b7e9b8fa19089982d9e51bd75e4af5e7d581863a7e197d732c43"
     },
     "1397": {
       "sha256": "24dccadac0991a529e996737ef3ba4abfcb8c812d858db2831018bcecb5d6ddd",
@@ -5157,10 +4905,7 @@
       "caption": "Street number 65, in Hebrew letters"
     },
     "1401": {
-      "sha256": "d4da50e85a34a496b47ac66bb47534753d1ed8ff617987291385ded8e0f92b6b",
-      "source": "https://commons.wikimedia.org/wiki/File:%D7%A1%D7%94%D7%A8%D7%95%D7%9F.jpg",
-      "author": "Eyalnew1975",
-      "licence": "CC BY-SA 4.0"
+      "sha256": "62bb962678b2260392c0f1e6193639ebd9eb86ac090c36305044b775a254b1f6"
     },
     "1402": {
       "sha256": "d5a0dcf166fe286e5e1a620a0eb085994ef4d5268d3444a724917cf4bdec4f44"
@@ -5173,10 +4918,7 @@
       "caption": "Staging a comedy in Mantua"
     },
     "1405": {
-      "sha256": "64681f1bb4e7ab94b6506733d3d46552ad129a19ff61562fcb944e154fb2bc0b",
-      "source": "https://commons.wikimedia.org/wiki/File:Onosma_simplicissima_flowers.jpg",
-      "author": "Le.Loup.Gris",
-      "licence": "CC BY-SA 3.0"
+      "sha256": "08a00be9ff42e469d9486922afc0c776ca1991ba9c174a5f53900c48adab8239"
     },
     "1406": {
       "sha256": "4940f45d4c2b10e843363af584f775b5106ccf5827808bf2ee83982ce62331f1"
@@ -5203,16 +4945,11 @@
       "licence": "Public domain"
     },
     "1413": {
-      "sha256": "7d0fe0acf6ddba8fb31af9438f5237fc51b55773143f9c24caab6729b35d3c2b",
-      "source": "https://commons.wikimedia.org/wiki/File:POSTER_FROM_THE_LATE_1940%27S_DEPICTING_THE_SHAVUOT_(FEAST_OF_PENTECOST)_HOLIDAY._%D7%9B%D7%A8%D7%96%D7%94_%D7%9E%D7%A1%D7%95%D7%A3_%D7%A9%D7%A0%D7%95%D7%AA_%D7%94-40_%D7%A9%D7%9C_%D7%97%D7%92_%D7%94%D7%A9%D7%91%D7%95%D7%A2%D7%95%D7%AA.D247-023.jpg",
-      "author": "לשכת העיתונות הממשלתית",
-      "licence": "Public domain"
+      "sha256": "d5fc93920872b233661ca8523e62de3b0a8b76873b1e722428bcaa687e77aaf5",
+      "caption": "First fruits for Shavuot"
     },
     "1414": {
-      "sha256": "96da66316c865711bb5a9d761f3fb29b2465b3b5974af1663878b9341ee75563",
-      "source": "https://commons.wikimedia.org/wiki/File:Gladiolus_communis_002.jpg",
-      "author": "Gere72",
-      "licence": "CC BY-SA 3.0"
+      "sha256": "7348b40faf82bc2df56d9a7d0fbf1ea8b6763fa2864a913289ffcef8a129dc95"
     },
     "1415": {
       "sha256": "ff4077ced8acd6c743592f9f9385ee506a3d8c59724feb19fb269305935b6084",
@@ -5231,10 +4968,7 @@
       "sha256": "38d3f324045b832d4ec0c56cff30293c0e13526244935dc8577309e481d66eb6"
     },
     "1420": {
-      "sha256": "9b4857aeccd6e929e54d476010bdb245aac38e8a347b83c010d5ab2ac52d97c3",
-      "source": "https://commons.wikimedia.org/wiki/File:%D7%A1%D7%9C%D7%A1%D7%9C%D7%94_%D7%9E%D7%A6%D7%95%D7%99%D7%94_%D7%91%D7%92%D7%91%D7%A2%D7%AA_%D7%A0%D7%A9%D7%A8_03.jpg",
-      "author": "Hanay",
-      "licence": "CC BY-SA 3.0"
+      "sha256": "b83e72e81c455ce1f29e3e173b08eb3de0ebca2098ae0d097909a9625bd8e225"
     },
     "1421": {
       "sha256": "2af795f64ad200282d1be7e254ead00485f84d017bc2bfedcefaba67f9f48d10"
@@ -5304,10 +5038,7 @@
       "caption": "Abraham crossing the river"
     },
     "1445": {
-      "sha256": "d3bf8c08b1f588db8bb64cd86b6d7e66352f3bdccff5a5074ab0c2ff80e0e595",
-      "source": "https://commons.wikimedia.org/wiki/File:Grus_antigone_-_01.jpg",
-      "author": "User:Nino Barbieri",
-      "licence": "CC BY 2.5"
+      "sha256": "3e9c93a3816f7916f641063076ed7685c6e1b035dc53ad47f30f585ba7d55ca1"
     },
     "1446": {
       "sha256": "4eed9f8a29aaab65776e15ebf1ac5d078f896442749bc1aaa1934c64dab37b3a",
@@ -5351,10 +5082,7 @@
       "caption": "Arriving at Jaffa port in 1921"
     },
     "1456": {
-      "sha256": "9818898d9752234521b60eec221bdae556f55380d3b370d02de4a625a2a31fb2",
-      "source": "https://commons.wikimedia.org/wiki/File:Cichorium_pumilum.jpg",
-      "author": "Iorsh",
-      "licence": "Public domain"
+      "sha256": "3dd7a088e962b3460c660c5628de02b937eb1348cd460d9cb2978be7786facbe"
     },
     "1457": {
       "sha256": "3192f169bdcf7b6e448eac3d3f60e4bf7003b870d45a1eb53c9caa6cd5390270"
@@ -5438,10 +5166,7 @@
       "caption": "Sunrise over the city of the sun"
     },
     "1473": {
-      "sha256": "365db82f76dd9023d54e418ce425849f47870ce454151218a75687c7b4acf640",
-      "source": "https://commons.wikimedia.org/wiki/File:Asphodelus_albus0.jpg",
-      "author": "Unknown",
-      "licence": "CC BY-SA 3.0"
+      "sha256": "5f064425571249de2018ed86cdaacfc6297dc90ea376ef107153099e118b897d"
     },
     "1474": {
       "sha256": "671791b18e258ae688fa2d583da40d87246ede3e72a473c0abc3be584d7225d4",
@@ -5667,10 +5392,7 @@
       "caption": "As Hamlet, the first in Hebrew"
     },
     "1533": {
-      "sha256": "6156b127e60339662718bf1c0ecfbb85f407078d107c9e7001e2f0bcd325f4e2",
-      "source": "https://commons.wikimedia.org/wiki/File:Sycomoros_old.jpg",
-      "author": "איתן פרמן 14:23, 31 May 2006 (UTC)",
-      "licence": "Public domain"
+      "sha256": "3ec4b5018d40e8ca030125f44a525c47423418aecd69809d5b1ae61e9f3c5f0b"
     },
     "1534": {
       "sha256": "eed41505eb08dd3589ad0a7e754e4af233120623d5d0ac3577f93bd1f1b13f16"
@@ -5738,10 +5460,7 @@
       "sha256": "7a59f2ca2d10438352e90562977b9714f690ff933d18c776577eaef5445d39aa"
     },
     "1554": {
-      "sha256": "90260c1bfec9cce5232486ed92967818358265c671bdc2da07847c7633c23ea9",
-      "source": "https://commons.wikimedia.org/wiki/File:Campanula_persicifolia_Tehumardi_Saaremaa.jpg",
-      "author": "Wilson44691",
-      "licence": "CC0"
+      "sha256": "f311a3e17e7dda7c658c2d5ec32e19bf6f857ea11fc1321242ff24efd66ad0cb"
     },
     "1555": {
       "sha256": "980d95e44368c47a7cbd124d2532a3cecf4d6a75ebc3723b3e2dabd9e4691faf",
@@ -5887,8 +5606,8 @@
       "sha256": "14790bd6ea6ca05e806714aabe033146b5d3234a883590c83cc288424463645d"
     },
     "1597": {
-      "sha256": "56fdd17bd46061fdbb9b1d23558f9a74655a58d1a07fa796dc1b8dbf5466fa4c",
-      "caption": "A violin and a book of melodies"
+      "sha256": "612f70479dd5fb1cf56b87024d55fd1d1c0d4aa5378942485a9a4e40d8009e88",
+      "caption": "Hanina Krachevsky with his school choir"
     },
     "1598": {
       "sha256": "24eb7de9d58d571a2f2089ebeaddc815df539e3ce2356bc296c77075e1408384"
@@ -5910,10 +5629,7 @@
       "sha256": "fd6660084421cd9525441074911283b72365f1745ab2588752a1f1fe67b26387"
     },
     "1603": {
-      "sha256": "fc31cdaf8ba1c4ecda44b273ab178d77e4fcb02dd61e5f6e8a56e60a3638dde1",
-      "source": "https://commons.wikimedia.org/wiki/File:Pinoli.jpg",
-      "author": "Quellenangabe und Beleg an burgkirsch(at)web.de erbeten.",
-      "licence": "CC BY-SA 2.0 de"
+      "sha256": "2441e43300222b683dfecaf1852a18dd78c9da96a6e6612dc244a49b3632d031"
     },
     "1604": {
       "sha256": "784d6fe38466ac870215c2be10fcccf3d587795a44f19f5d5ba30e13c8fe2448",
@@ -6624,18 +6340,16 @@
       "caption": "Applause for a job well done"
     },
     "1807": {
-      "sha256": "506d92a1c806535e7aa05a03ee44311e49105df537f699d486ebb087102b8bb7",
-      "source": "https://commons.wikimedia.org/wiki/File:Urue%C3%B1a_almendro1_lou.jpg",
-      "author": "Unknown",
-      "licence": "CC BY-SA 3.0"
+      "sha256": "cef079087ac0ee4ea41e8f33b0af54faad2d132ac9dddeda9b3ad2c5176ca6b5",
+      "caption": "Planting a tree for Tu BiShvat"
     },
     "1815": {
       "sha256": "7446b4c6395d34e36a3d033876b748ac7c6611971b7e0960afa8338655e61f5a",
       "caption": "The twelve stones of the High Priest's breastplate"
     },
     "1816": {
-      "sha256": "73ab31697e88f3f45317698fa04d4a5996a7fb9f4ac775219ce8de8655c4b8c6",
-      "caption": "The light that sailors look for at night"
+      "sha256": "56fd6a2c2fc5c4a2ed04b895948b464fc0570c70005b2ef0fbb2bd124c3b09fe",
+      "caption": "Striking a spark from flint"
     },
     "1817": {
       "sha256": "2e512617eaf03333e28add7ffc80b266e465bd6bb6c60880eb760cc86015c579",
@@ -6992,10 +6706,7 @@
       "sha256": "8bc01ee00cd00a44cff0a7bcc842e6d60cec8c138088c78467e41da1ee63b64c"
     },
     "1920": {
-      "sha256": "2680fda2ddb8d6aea37fddeb09e93fa8ec6c8c40e259729d00424f6d541de1ba",
-      "source": "https://commons.wikimedia.org/wiki/File:Almonds.png",
-      "author": "M.Verkerk, J.J.G.Claessens",
-      "licence": "CC BY-SA 2.5"
+      "sha256": "2932a47f43388c6cc02c989999e7fff70df372c9331449f5e1e9f338daaebb93"
     },
     "1921": {
       "sha256": "fa29cb3762d14ab84d949782b6104cdf5822fdb0bdab0e34a7c167a9d7be05db"
@@ -7065,10 +6776,7 @@
       "caption": "New Hebrew children's books in Warsaw, about 1900"
     },
     "1939": {
-      "sha256": "12dc8e9d8de43ef0ed1ba6edaea4e04883f867fa3278472984800359c3e3dc2c",
-      "source": "https://commons.wikimedia.org/wiki/File:Wild_mulberry.jpg",
-      "author": "Geo Lightspeed7",
-      "licence": "CC BY-SA 4.0"
+      "sha256": "205fbc119b4a0f2117c759c5799460a3e33c49f5e712ba05581ddc7ec9781717"
     },
     "1940": {
       "sha256": "e1efe32bb8ec5fa17a5e2112d314fdb170f5f49fdfba41c16d8843af6cb3e381",
@@ -7095,10 +6803,8 @@
       "licence": "CC BY-SA 3.0"
     },
     "1947": {
-      "sha256": "9a38942eeddd0dffd05041cfe7abb84f3fbd0bbf789bec2663bc45758cdb301c",
-      "source": "https://commons.wikimedia.org/wiki/File:Biblia_zlota_klasykow_T._1_1899_(97035525).jpg",
-      "author": "Unknown author",
-      "licence": "Public domain"
+      "sha256": "18334c721187b618a112139eb93de7174a1c49c9196ec4aeb2e47fb33fc50f1d",
+      "caption": "Watermelon, as summer begins"
     },
     "1948": {
       "sha256": "edce203d3ecbb69459c04527526ad313aa84bd237a38f3ea2e41787bd341839b"
@@ -7110,10 +6816,7 @@
       "licence": "CC BY 3.0"
     },
     "1950": {
-      "sha256": "f8ccf309c74856950adc2090408c2e374048ece61c17a7d77116f579d4200ee6",
-      "source": "https://commons.wikimedia.org/wiki/File:Reichardia_intermedia_kz1.jpg",
-      "author": "Krzysztof Ziarnek, Kenraiz",
-      "licence": "CC BY-SA 4.0"
+      "sha256": "6a5d38ab0451c751bcd94454eaef4df3a77497d5e15a3447d7477e8eb9f94f34"
     },
     "1951": {
       "sha256": "aaabf88f63523df8105e0d760a3bb05ab4c684dafeb602824793562d5a8863c3",
@@ -7122,10 +6825,7 @@
       "licence": "CC BY-SA 3.0"
     },
     "1952": {
-      "sha256": "d3bdf752bdb0ddd2b0fa525e9600d122b26062e5a59f6e06f76df234da05647b",
-      "source": "https://commons.wikimedia.org/wiki/File:Honeycrisp.jpg",
-      "author": "Jonathunder",
-      "licence": "CC BY-SA 3.0"
+      "sha256": "f919ab65fcd0bd2da0da27fb7b99f743b86747efc1ceacc623aac500aa4e364f"
     },
     "1953": {
       "sha256": "047d5b723f4a72827668548d2e26b875f4f011d1b9fdb8656f2d7796a35d983b",
@@ -7166,10 +6866,8 @@
       "caption": "Fed by ravens beside a stream"
     },
     "1962": {
-      "sha256": "33027947ddfdad1be4e9a1e51c2fa9336abdcb55200e053c9c5f033b3b7ab264",
-      "source": "https://commons.wikimedia.org/wiki/File:Simchat_Torah_was_celebrated_at_the_Tel_Aviv_Municipality_Plaza_(FL45806689).jpg",
-      "author": "Danny Gotfried",
-      "licence": "CC BY 4.0"
+      "sha256": "cb82649a48317d26893fe40dbfa719a9c2ed1e4fb978e46f4475ef228a90ef65",
+      "caption": "Apples and honey for Rosh Hashanah"
     },
     "1965": {
       "sha256": "88386d2728dd7bc2057f3661d39c4d60f8d6c77979b08925dcbd362683db32c5"
