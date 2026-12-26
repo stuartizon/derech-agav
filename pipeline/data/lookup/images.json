@@ -10,10 +10,10 @@
       "sha256": "0c82cab50ccfbc4cdcb1cb5e3d64522689193b7248084660420629e5ecfa0a86"
     },
     "3": {
-      "sha256": "1e0153157d20e3670c4ec893093b5b1dae4a810c486a601b396da676cc68e8c6"
+      "sha256": "1c5d6c0e74d6c358fb5a6987e307c5c27b6d36ae4640c68f6ee3d7354650161a"
     },
     "5": {
-      "sha256": "0fdbbd23f04945a700ac9570f552a1f26c8f6f4fdbdbd1d440df8586e6d11893",
+      "sha256": "c9946b808c1bce2dcb39d25b303a4a67c361f1aa5b42b7c5d136ecab26cee947",
       "caption": "Planning a new Tiberias by the Sea of Galilee"
     },
     "6": {
@@ -21,8 +21,7 @@
       "caption": "A burning torch, the symbol in the name"
     },
     "7": {
-      "sha256": "eab36d0585a7438d5f2a7c9eab7b05bd3b59148e5b17d0c900fd9f6d8ecfbeab",
-      "caption": "Opening a scroll at the court in Jerusalem"
+      "sha256": "c639e338ce5d38a8a91cb01a706daca921e23fc21d080889849e98c2c654f1f9"
     },
     "8": {
       "sha256": "2f8c9c3bc2c5935d0055fcfe001657f66c0a45f831126df5ee32160e84b75453",
@@ -59,13 +58,13 @@
       "caption": "Taking the water jug from Saul's camp at night"
     },
     "17": {
-      "sha256": "eb9ac63f58038c26eca56900fee4cf6e74a0449e7a7153d73c941817d4d69bd7"
+      "sha256": "67f099fd8564ec799ba32de7880af2fd7c22a36b02eae4ba86685cf2e8b16ca9"
     },
     "19": {
       "sha256": "e240029d5dbc5e9f85176965a3b6bbfee20781028aac68d6a263c971a90d1fda"
     },
     "21": {
-      "sha256": "52a2d8962cc7b7d879b7a7c99ed9fdba8454c158af42c0e21a42da6b618e9812"
+      "sha256": "2ff3a4b9e56d5de6312c03a6df9306af0f98808e870b57f53c968c33fcd65c54"
     },
     "22": {
       "sha256": "bbf02a1cf862b5dadeaf6c3f9aecc3abc00bb22bfdf902e596affd1d3754b69d"
@@ -152,7 +151,7 @@
       "sha256": "cadedd59dec2407307dbcb02ce39da31b830a0a88cec968b9ff9e406d63aa200"
     },
     "50": {
-      "sha256": "dc1a83117633779d9dca66490356c477790d1126814efaf0367ec7b648b12463"
+      "sha256": "9dfde0ce006e746d4b71d195604963319f0ae9eb0f7f3a3f329a3531c4f81244"
     },
     "51": {
       "sha256": "1a9ec939872c015bcb2504d8c8cfc99eaf61f70ab643b81d43ca1663fd9844d2",
@@ -456,7 +455,7 @@
       "caption": "In legend, Baghdad waits to fly to Jerusalem"
     },
     "126": {
-      "sha256": "833c263bdd65f42883c8e79500d6d5e164e6e099f32e140ac406e7c5878dd066"
+      "sha256": "21ca3772af3f2c0105c619d37e37a4571592ff2fc4c3e8c25e0eb04422bedbd5"
     },
     "127": {
       "sha256": "cc14ba28c7f1badb276c0f138da112206a0d1e1353c173bdd8d57fc32b94f108",
@@ -525,7 +524,7 @@
       "sha256": "5dee4ab44f78c6d9c185ff3c2aa6386f1a30fd6c453bae62115f372cfb36c576"
     },
     "145": {
-      "sha256": "aab5cd17bda4ad70f6de0004d4d3e5f0c106549fa8affe5368f716156b7f2d93"
+      "sha256": "86cd60b770c7ac8703209de53667708b6fda9bf9404e5fed8cf44213416ff376"
     },
     "146": {
       "sha256": "2271f49c596ac74bd97ee58776af78385fcd850de4f8992f5aa10fc4aaff5924",
@@ -916,8 +915,7 @@
       "licence": "Public domain"
     },
     "250": {
-      "sha256": "dd6a877fde02cd6668c1558f4663af1013e9d1c7a0959636f2296e1af2f546a8",
-      "caption": "Adding the vowel signs to a Bible in Tiberias"
+      "sha256": "37308334c362a17111f6bf61183b410c11fe8c0f2c691ec84e3ccd85a8f4d07f"
     },
     "251": {
       "sha256": "2d0d3f5c62617f2da91a6c1b7331fa91b90406f2fe88dad66457c38233ee6c72"
@@ -1010,7 +1008,7 @@
       "caption": "In a snowy pit, about to fight a lion"
     },
     "285": {
-      "sha256": "11e8db9e4343c146316a1716ce5d81ae265ac7998ee2c829fd8f4aa400db0d87"
+      "sha256": "6d8b310cef7f62b503eb56c70cb0b0f28ac3afa2b398e8b77a5fbca7f4e58d13"
     },
     "287": {
       "sha256": "16fb2dc32aa805990ec7befbb42f07f963f8ac776bbff4bae7e60aa027acf849",
@@ -1054,7 +1052,7 @@
       "sha256": "dcc4af38182a2802057d76f01c49c3248e8ab056affe498ebb11c03f2d65d328"
     },
     "300": {
-      "sha256": "75f5075f781cee13b3f8b555d764aedc7b573a705ef9c601da3b2effecb1dc7a",
+      "sha256": "d72b6f7314a9a44de042fd849a2108f199e0a323cea703129da7b69ccf599d11",
       "caption": "Ready to fight Rome in the Judean hills"
     },
     "301": {
@@ -1089,10 +1087,10 @@
       "sha256": "8bf763bf66b51cd941b3e601a23436b8cac66a87f55fb29c4a15ca76cb79b154"
     },
     "314": {
-      "sha256": "7b4f39036a275e8ad7d75492f8ade0d69b766a477dc53b073e012fcb3d58c260"
+      "sha256": "68d2379defbadc8c860a61e8983270df00afe6e8039a581ddacb06499949bfec"
     },
     "315": {
-      "sha256": "51bbbb957f3a126a341045a721ffbce95ad8a72eb71962556a8ad9c4be6e3d2e"
+      "sha256": "795ae7ec1d6a96112e665645cdbc7e1ec595037863b6713ebefc2458ae2a98f9"
     },
     "316": {
       "sha256": "8fcace7b67eb48ddc1a85f0320513b14d6f0a06effb4a065bc3fae55763ab686",
@@ -1368,7 +1366,7 @@
       "caption": "A 2,000-year-old boat comes out of the mud"
     },
     "396": {
-      "sha256": "6ca1aff130b050350ec3ab2d8bb8b486856131ce12e876bfd0d7c2cedffee75c"
+      "sha256": "8f98fd982cc950eecf075bef3e1b03e9b4cb221a18bbb9d524d4bfe598d13fa6"
     },
     "397": {
       "sha256": "2115de8bed91462794d5dcf72828df44ec4b25ea263f23918d7cc0656d2ff86d",
@@ -1459,7 +1457,7 @@
       "licence": "CC BY-SA 4.0"
     },
     "421": {
-      "sha256": "d2334bbabc1d06f82061fc3a8ab9a7de8ec9bcaebaa0cfa62b6c5d933a0d0761"
+      "sha256": "e0194781893417dd524cda302c4ede228584e6ff26466250780b902902928b80"
     },
     "422": {
       "sha256": "a5ec98286fdfdafcc27582444b70286099f3d671923311130918a46f17d6a7e8"
@@ -1519,8 +1517,7 @@
       "sha256": "03b93c9b749db481fa39dcc3a796d3082bc71f325e2de50c2021b995b14b6607"
     },
     "439": {
-      "sha256": "e4f5284a9cba0b755a97c41708c9348f255d39ae434dc50e1f9bca29fb542227",
-      "caption": "With a book, and the playing cards he loved"
+      "sha256": "258a76340c61733d34503c617b2047d7a5a2ea13d09f7a0d2476ad8ac2c14657"
     },
     "441": {
       "sha256": "49c5fdc7d8d1ebcccfcb09e6d2748847702d829dcfa717af70998ee0e8959237"
@@ -1560,7 +1557,7 @@
       "sha256": "ccc46016427cb0ba171cee4b309a078bbe10c9cc0afdbe1b6d18e2d6260bea9f"
     },
     "449": {
-      "sha256": "52d010b599d35300eb9db3ed01f4f53d429d5061469801fdb1f98562f44085da"
+      "sha256": "e47cfe4879bd01b55298c0d1390e5beef6f4ae7423f1fce96fb551d4650bc3d6"
     },
     "452": {
       "sha256": "01faff5477bf9f824df1f15aac3abe7c067af86e5edff54a5f965fed4e03abd2",
@@ -1576,7 +1573,7 @@
       "licence": "Public domain"
     },
     "455": {
-      "sha256": "267083372ac12c86d4a346dcc9a96ea07adeda2ae7495cf81f5c2ff9d9b2c40a",
+      "sha256": "d8926a1d1b22ae59d76e8dac71c43327b4cca78056d8e82f85e6c9385c189f0d",
       "caption": "With his viol at the court of Mantua"
     },
     "456": {
@@ -1706,7 +1703,7 @@
       "licence": "CC BY 3.0"
     },
     "492": {
-      "sha256": "20f8b32dc176d82839a32a15e732c721265d0fc336e8d1050901bd9ec2f14a3c"
+      "sha256": "2bd2270506c601318c561e14a142b61bc7ddf93e667c665fe32a9f9abb3916f3"
     },
     "494": {
       "sha256": "1e6f471eb2e02b422fe321425edfde8558f9aa71d74178c8a247878380b5d224",
@@ -1715,7 +1712,7 @@
       "licence": "Public domain"
     },
     "495": {
-      "sha256": "5cf11142511c920a5016c3bc74086bb39f79cdb3206c738d3bc9c837847903d0"
+      "sha256": "9bb969c68d008aa1edf8452065324b009a8d7831914cfb39197188e68101358d"
     },
     "496": {
       "sha256": "7d8fd81d013f6a58333289042935b848fda05b7a323e32c59525029f3f011b91",
@@ -1736,7 +1733,7 @@
       "licence": "CC BY-SA 2.0"
     },
     "499": {
-      "sha256": "01b0522faac3239bdc66f2d10836deff38cb72d63c3e2a2b4c1e2f490eb99658"
+      "sha256": "2e15885c9929ce15048ccc64b1aefa71e3ee9c7f79e8b5f662a72f4ebb577254"
     },
     "501": {
       "sha256": "42578f74f67507beb910831ab10997549b5caeaf843f82979c1c33a771009b52",
@@ -1805,8 +1802,7 @@
       "licence": "CC BY 4.0"
     },
     "519": {
-      "sha256": "86d7f7c9f9a07b0acf49e2c0ddee765e7586a2b6ac7a462291728b21a1c7b261",
-      "caption": "Studying behind closed shutters"
+      "sha256": "9a8b10c393753d60a2ae811b88f1a6ee653b38f55503a3b416ffe14d887474d5"
     },
     "520": {
       "sha256": "a0518c06a6452359b5ec1b446155c1d61cdbb938ea5c28901b5117e6e1423170",
@@ -2922,7 +2918,7 @@
       "sha256": "b9ba76dd37e0db2ed71260fdb3b8c41776c75ef0de2d4d366bfa839d5feaeb69"
     },
     "820": {
-      "sha256": "74680e50fd4c8635aff483b942eda3e09dde0939a36a0cff57d997ba9838ca1c"
+      "sha256": "2cf0313575a46ef9a00d4669ac474b5fbda247fd9524e920a444917e2b103531"
     },
     "821": {
       "sha256": "305cebd61bafd92f8bc735c87d271d4755de28573ea0efb713674d3eee26c795"
@@ -3254,7 +3250,7 @@
       "licence": "CC BY-SA 2.5 es"
     },
     "912": {
-      "sha256": "fb37e58758ec63df5ce372f5e6f16ebaae78b3319d4e25f1adc2da31f7d82a84",
+      "sha256": "6ae9b3f624b22466066890edaad6a7b56e626f3bda6cc819b72a26440f6d3a5b",
       "caption": "On his walk with God, as in Genesis"
     },
     "913": {
@@ -3393,7 +3389,7 @@
       "caption": "Rows of gold, as in the book's name"
     },
     "946": {
-      "sha256": "fc49ea8a44e1e3886b282a35953a0935e3c0843660844e13e0545056d07c8fd1"
+      "sha256": "204e1cea492f3591dc9b50758bf8faf28cc3c27b455a6e73dc500cb038ada4a8"
     },
     "947": {
       "sha256": "cffca0094cb22671e6f6a7e154d5c32ed66829f8c983ab47db315bca5d799a0e"
@@ -3503,10 +3499,10 @@
       "caption": "Battling the Roman ships off Jaffa"
     },
     "974": {
-      "sha256": "5727974739ebb89b994d1542bd8b5b3d1c7d9f6ae0ad4b772dce3290efbbb742"
+      "sha256": "836c74da1d0f4cf7f17501359be66868e3edbf9ff094acb23e640e07ed77b3f1"
     },
     "976": {
-      "sha256": "47fe06379b8adedbae0df892ec58c88755869be9c354baa255a29b91f437b787"
+      "sha256": "30cf4847e7a69e169e85e2478506238e2b94fcbcfab3efe95907845220b513ae"
     },
     "978": {
       "sha256": "8c970bdacbc0c69b5ffa8eb2a88d8b8a7740786072c8977078b64e00a0f28f7d"
@@ -3554,18 +3550,17 @@
       "licence": "CC BY 2.5"
     },
     "987": {
-      "sha256": "29ed46e96b9656b3be35f30258c2587f5525df4d4dbc8c2d0aa27f01d1da62b8",
-      "caption": "Starting again with his scrolls at Yavne"
+      "sha256": "21cf63e3540ec40a2b427f0e91d2f4c73798055212f47e8f5a15384a8da4f5a2"
     },
     "988": {
       "sha256": "3a602e23d94519e8153199d4508c284a3d96286d5103ef6d9c8f64fa20db90a4",
       "caption": "Leading families and donkeys through the desert"
     },
     "989": {
-      "sha256": "6ea88fea9ce997288c002993df161619bbea2ccdc028bbcd96fe4ba653ad2885"
+      "sha256": "7eadab76244df96bb7fb5f47b486e17702068c2743f906cc5e1740f6005e47ba"
     },
     "990": {
-      "sha256": "65f62fa7788626e75b32b148feca60a88faab6a0eb139ef3b2a5b2a74d938820"
+      "sha256": "0db4d726f34b1de2c82fa933a5b54ef1adee6c0948b22117b12daf8bfdb4ffa8"
     },
     "991": {
       "sha256": "973bad64731af39e12c6dd34aafee0913f1b4ad5fb9dcfab61dc395265292123",
@@ -3868,8 +3863,7 @@
       "licence": "CC BY-SA 3.0"
     },
     "1074": {
-      "sha256": "510d3776344e1f82cf2ccc5820870bfa87a8efb2f04d70f83e27a4b88ab9fa5a",
-      "caption": "Holding a clay cylinder with his decrees"
+      "sha256": "7b24815e381c667e3489b468aa49cac019a3026709f98ed2aa4c6bf6d96f5bbf"
     },
     "1076": {
       "sha256": "c2b2092a63a4034a64da49b41f8818c50496bfb1433d800ce6f4bf34a4d13ed9",
@@ -3949,7 +3943,7 @@
       "sha256": "6e46a51804276c706a3ec122f266991aecf7e8c597b799cb2f0b6347266f0f69"
     },
     "1099": {
-      "sha256": "d26d1acbf4ad2a074a413a1a18068c11e2552275a075fadd678b5aab7c2e675e"
+      "sha256": "bca62938a1ae1df7f0fa0de2ac6f87bea3a2392833c7d0141794db1bc1c9f769"
     },
     "1100": {
       "sha256": "12e320125639c553d040cb08a544a85740cc51ffbb111ae4ca8d32fdd7912009"
@@ -4240,7 +4234,7 @@
       "sha256": "49cf9c29f7e41625eaef3cc61123ba1c3e053616f3a20282eee7e6fb3e3adceb"
     },
     "1196": {
-      "sha256": "9a1831d6ed1b0a0190a60b2b7f70fcf2908875f6dacf67e9ba6c4e4c6c7adc99"
+      "sha256": "a3750345bdba710d81230223c961326d0ead3144f8979db6ba19856cb6987cf0"
     },
     "1197": {
       "sha256": "6fb91b03b4aaee0436f111e0a8fb4d6a154dce582fe3e2ee609c92646ba50d72"
@@ -4676,7 +4670,7 @@
       "licence": "CC BY 2.5"
     },
     "1325": {
-      "sha256": "27784ad6889b9c9be613fcdb10b81fbb82ce4e0ea50e52e33395c7dd51afd68d",
+      "sha256": "339e3c3069960b7860173dbb915469fd9d11a15d68046d9a3f64987077ec74ca",
       "caption": "Singing his poems to the oud"
     },
     "1326": {
@@ -4809,8 +4803,7 @@
       "licence": "Public domain"
     },
     "1357": {
-      "sha256": "cfa969caee6580f3f6dbece268eb36079e7eca94095e36726da84e5b439a7ea8",
-      "caption": "Resting in his wooden chair in the fields"
+      "sha256": "82c0368e3d408beb1897954bd3c7bdc9c1c2c4b4b34bde056abd9fb3e62f6430"
     },
     "1358": {
       "sha256": "c2d00fe20dc89f04de35bf09e5a25f31b12be9fa617024997ebf5902aa717725",
@@ -4893,7 +4886,7 @@
       "licence": "CC BY 3.0"
     },
     "1380": {
-      "sha256": "9dd27af042bd1704dea425881c7750bed610ecb850e3d44290a994c6442158a1",
+      "sha256": "37655bad49a3e1b0b6d2601bbacc0dade7ffab580c698bbaca51a24df1acbff3",
       "caption": "Washing in the Jordan to be healed"
     },
     "1382": {
@@ -5033,7 +5026,7 @@
       "sha256": "d67421c6c43f9e46d1886ae8ba912b82e40332c50c351f99e104158a662631d4"
     },
     "1429": {
-      "sha256": "aa3ee4c5e7acc6fc62ebd922b5da12e6bf30ab7624bfcaa0080b9bd5e1b87e7c"
+      "sha256": "e67d5f0b3fb89a58e0e128c15ef3b9a4e5963835af3fb96c284ec4d22260aee4"
     },
     "1430": {
       "sha256": "9e6fc052a6b2a49badec3ac86a195c553734a26c55d91762f243547569aaeb74"
@@ -5045,10 +5038,10 @@
       "licence": "Public domain"
     },
     "1433": {
-      "sha256": "33aca1f6a7029c875bcc43d25ac16b4ec858c5ac42147e7294d19e0e91215795"
+      "sha256": "86863fac594779756299241e5fef0c7fbebca4318ac793a82a28e63a52a2fa8a"
     },
     "1434": {
-      "sha256": "b714feedb0821141f65084396d044351ad3eb3d6783d997b061a42a782252f88"
+      "sha256": "7d51d0d3b7bde9f728755f1539bdd8accdcdc739d4ead08daeaf72e7a2b16b61"
     },
     "1435": {
       "sha256": "1e936da4c777abbacded089c52aa3a49574e9b6f224d330468ced7de08df46ce"
@@ -5263,8 +5256,7 @@
       "caption": "One family's tent in a transit camp, 1950"
     },
     "1489": {
-      "sha256": "3c5d972aeffc4bf92e04df666dbd32f33bdfdab08a9724b8a4a85490bbb3f5f9",
-      "caption": "With a rose and a book of love poems"
+      "sha256": "86ea5d249cfeaf472c1a02cd956a912cbf0b06ce9f2cc2bc24f6ef700bb8830c"
     },
     "1490": {
       "sha256": "d23985da6bc99e68b4e6d76e1d82e7b48f915de43f833267cff5b353d4c2ba65",
@@ -5281,7 +5273,7 @@
       "caption": "Measuring out his new city, Samaria"
     },
     "1494": {
-      "sha256": "0bf7508ffabc56d1bed3f20e7d89d02fc50b4682db83ac2dcc0688d2bd9d23c1",
+      "sha256": "d840f15585ff753b97ae6be9001d24ee1e63af875e9ac13b19fc1609caae88c5",
       "caption": "With the first Jewish prayer book"
     },
     "1495": {
@@ -5445,7 +5437,7 @@
       "sha256": "c66dbe32854dcde824908b0f4fcdb79e593b0a605097a16d944f6aee9ddd6e75"
     },
     "1541": {
-      "sha256": "557e4e621d2eb87255c962d952922d4c6969b4f58567c3d053792ea6b0f2fd68"
+      "sha256": "c5197dc643cd405fb26ab2bcdae4400119ea227ed2a133aa00f705514baf9e68"
     },
     "1543": {
       "sha256": "b536fb1786f7365bb3e52373abbcd56dbd5830806b0962d36a8be30c4cd05a4c",
@@ -5570,7 +5562,7 @@
       "sha256": "66ddf21e788a75437cf3ed2ca9d0eb5ed9ccfb10231239320999da1409a5066a"
     },
     "1580": {
-      "sha256": "f27ea6f6b5ded297da959e839c0768dcbe4175a562f8e705930e8d83169c8bca",
+      "sha256": "ae7f3ac26a5334223fc13c97732bf10e80816b3b544d005a0930d59a2e65b643",
       "caption": "Crossing the desert with a caravan"
     },
     "1582": {
@@ -5916,7 +5908,7 @@
       "sha256": "640216c0b4e6dc490567285a9079f0ac8e8e3de31d751d097c0af53145816be3"
     },
     "1675": {
-      "sha256": "931d9412d7168ada7c9295451c8f2c5baf1229ce026e3b229771c03853a29097"
+      "sha256": "447a396ae256143e3a135963208ec27d44880dd0a3c9bf44d70c8f5a64123123"
     },
     "1677": {
       "sha256": "bf54959b317abf95c19e4e542635c6e047eecef119a462d13edf4de20aaa442c",
@@ -5990,7 +5982,7 @@
       "sha256": "9ec88e544e7c27b8a8f1e74ff06a5e43120258badcec17eab290449e53989493"
     },
     "1699": {
-      "sha256": "c6124847229da07e4f9972dc2c189156af353cbeb6c5b084ff4d605a7028f5c6"
+      "sha256": "90663a89dca3a1cdb7f8cac1171e51d3ceb8ee5f3b07ea06ec139d91e0f05db2"
     },
     "1700": {
       "sha256": "c58aa71fc9a70fe06c80bdcab906b0367ac90e37013102a0f12f9dc9940bf1e4"
@@ -6078,8 +6070,7 @@
       "caption": "Learning from his old teacher on horseback"
     },
     "1723": {
-      "sha256": "27d9d3370441d8f346469e49604f60e9072f76c2d732d1ee54e0e6352ac2d219",
-      "caption": "With a scroll and a fishing net in Jaffa"
+      "sha256": "6fcc566e9b1632e53f8588d07a5180b5dd66cab40a305fd25ef11c14d3aa2403"
     },
     "1724": {
       "sha256": "67c65591c0e48c919d35a5065092ff9f5a39f004e8c17bd6dfe6ce2abfc4a2f0",
@@ -6263,7 +6254,7 @@
       "sha256": "68d410686f28e60412fe6e5dff73a9c1c431721f135fd50471b17dfd0f859c40"
     },
     "1780": {
-      "sha256": "164244ce048d0e64f95d29d53b762b483cdb1836b319b4f5d33c3d371efcf1d1"
+      "sha256": "25c2a20bb6983328ec21d9d5c3095d6bf8efcf95e3e853f332ab7259eb4aabbc"
     },
     "1781": {
       "sha256": "d87a8412e3a03d0536b441df3333021888a8ece6c87c3f7c7ccec95fc2f0e96f"
@@ -6275,11 +6266,11 @@
       "sha256": "b2e4692e91abaf7d9f61442dd102597ead3847fea6e71bd1c1f52d443b4add0b"
     },
     "1785": {
-      "sha256": "139bc8d92c35a3856f923f172dec70120d949f2ff1bca025662b5b455e237638",
+      "sha256": "c18dd137614778a67c2ad40c307de94ae05a3b6e0147fe7f80da5de3a3fddb9d",
       "caption": "Watching the stars with his astrolabe"
     },
     "1786": {
-      "sha256": "94f9625cdce2e9590f82a59546f2cb428b002ef08c22f4f232aa1acce11febb8"
+      "sha256": "c44796fb01ef3f469a8a5e3a572dddb7608280b3d98474749bd580f0c9b5c2b3"
     },
     "1787": {
       "sha256": "1d9c48bbc048b7558614f50309ba7dbf6574a3ee2ae7bc2be8bfc81764b0bc7c"
@@ -6723,7 +6714,7 @@
       "licence": "Public domain"
     },
     "1916": {
-      "sha256": "981d5c4bd55dd8d46dd249fb22db95e7db80c1c61757636d5cb9f93bf147ca85"
+      "sha256": "a086e75a808688f831527add253832fcf1275d38e98aa4b25f844c591a879f69"
     },
     "1918": {
       "sha256": "d0d872646b195ae87851d292eaa9f9c03ded7c3915441865927c5b36bae39a0c"
@@ -6952,8 +6943,7 @@
       "sha256": "ed95c8eba04d4a839c7dbdc9696580273084e5f76b16b18899cbf13649de560f"
     },
     "1984": {
-      "sha256": "a4375b90efc2d5e5494f2acc22f8afda8f8e66eada325a368606bea411f614e2",
-      "caption": "His gift to Charlemagne: a water clock"
+      "sha256": "0d273c30e938931bd3319b0dc52d8e75c38f5a2e01df04d7db30dba1ff4f58ee"
     },
     "1985": {
       "sha256": "0be72c7cce64c1c4a4a56e3bc51ff3f69556c2dda6ba3be7460ed3fb05435582"
@@ -7112,7 +7102,7 @@
       "licence": "Public domain"
     },
     "2041": {
-      "sha256": "daf677de6044f395ea50f7ded09b6933bab5616626fe57f6c99e3d21d580b94d"
+      "sha256": "2153ab8f60b13b9785870547250653a9bbc27e11017df2c4abe7dba0f7c3853f"
     },
     "2045": {
       "sha256": "3ef31ff7705162abbf6dcd97c5c2b4ec9c084e1509ed8bbc42596fcab1a20fc1",
