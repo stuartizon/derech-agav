@@ -74,6 +74,11 @@
     <string name="walk_keep_walking">Keep walking</string>
     <string name="walk_summary_title">Walk finished</string>
     <string name="walk_summary_body">Nice walk. Here\'s how it went.</string>
+    <!-- When the walk ended by itself, in the summary and in the notification. -->
+    <string name="walk_ended_title">Your walk ended</string>
+    <string name="walk_ended_body">You hadn\'t moved for 20 minutes, so we ended the walk to save your battery.</string>
+    <string name="walk_ended_notification_text">You hadn\'t moved for 20 minutes</string>
+    <string name="walk_ended_channel">Walk ended by itself</string>
     <string name="walk_summary_nothing_new">No new streets this time.</string>
     <!-- The time a walk took, once it's an hour or more, short so it fits on one line: "2h 10m". -->
     <string name="walk_summary_hours">%1$dh %2$dm</string>
