@@ -349,7 +349,8 @@
       "sha256": "c12fd9f3319247b49c2b9202b970d44f00b1222fcc5e199dbca59030c3e4cf3e"
     },
     "97": {
-      "sha256": "0dc92035ffe0f08030f908b2b3c28023d29e693a54ce6a9c4a754430de7884ce"
+      "sha256": "747cd846e55bdd884e1e123a04c4037162dbe82f5cbb5a74b9fdf8e5a4b6b3de",
+      "caption": "The shoulder strap of an aluf, a general"
     },
     "98": {
       "sha256": "2478d0c86cbd5fbf027fcd1d69cd927690b37e1cccdcb6ef57723ec8b15ec1e2",
@@ -1205,7 +1206,7 @@
       "caption": "The name means the pupil of the eye"
     },
     "343": {
-      "sha256": "351fbe3b690ba83296b5740e5001fe1a04c46a7e75cd89145ee0e089cc69c807"
+      "sha256": "2d20beb1b9bf02630647d6f9298ee4dd5ad19257283167d7cbc7658329a1705a"
     },
     "344": {
       "sha256": "d98db162a8f929feae59990d92048bdefc32ea477551a71ce0732fe7af7b4b4e",
@@ -1255,8 +1256,8 @@
       "licence": "CC BY-SA 3.0"
     },
     "355": {
-      "sha256": "e4d484114abd215064cc3e315ff344f1d1edea82fcc73c5d40925b643104fbb0",
-      "caption": "By the broken bridge of Ad Halom in 1948"
+      "sha256": "97746dccc76c0582809a437ce235867c6fcf1a4bcf250267198965a2a37cb7eb",
+      "caption": "The jeep unit of Givati, 1948"
     },
     "356": {
       "sha256": "8b898eea7c2656ed0833fbff94417fc1d0cf9bbf33a9019ff33b60b2dc651088",
@@ -1269,8 +1270,8 @@
       "caption": "Bringing in figs and grapes after the war"
     },
     "358": {
-      "sha256": "6487e53db7e0ea0adf2d609b3e75d181a458f43753c011d19e05e8d822135706",
-      "caption": "On a Gadna hike"
+      "sha256": "b3f4bccd27f881947286a163d854db3af7500dff0337c29f0e68ec67c5ae968b",
+      "caption": "Gadna cadets in training"
     },
     "359": {
       "sha256": "4f7df12d0c7d4b898dc4821d71f3c702c1c2612d94e855345da0e0afd5b9f36d",
@@ -1312,12 +1313,12 @@
       "sha256": "1e6453a812d0dff392df8720f60f4a00e66b6df3dccb439385ad3da611d6224c"
     },
     "372": {
-      "sha256": "0fa554c3b4687bddf8bfd3d58e57c574f65d314377393cb82b4ef05b9c1014d3",
-      "caption": "Held in a British camp near Asmara"
+      "sha256": "c4038599b025594e4dc946c7865ae8f1b8fa0fa624d1039d75365da90c23f3da",
+      "caption": "Meridor, Shamir and Ben-Eliezer near Asmara"
     },
     "373": {
-      "sha256": "9f91e86f14fb7eca78c11cb75bd3d3fcb801699f90e5a409b72f657fb0774f76",
-      "caption": "An escape tunnel at the Gilgil camp"
+      "sha256": "cd5f261a4afa26fca1abc5448e60e57b73b306610330a8755c0cbc097ea6f8b4",
+      "caption": "Milman, Tamir and Shamgar at the Gilgil camp"
     },
     "374": {
       "sha256": "8cbc24b178a3e7a2133993d89b1ddd0b26708a0c206ed9671970729265868545",
@@ -1961,8 +1962,8 @@
       "caption": "Water always finds its way around a stone"
     },
     "551": {
-      "sha256": "559be3513b8fc851324cae11f215890dc262d2f06890687318031f8bc785b67d",
-      "caption": "Trying out the Hebrew word for apple"
+      "sha256": "abd2bd182d73cc6829addbed28492186e837de532dfd1ea7a3784dff48495b26",
+      "caption": "Ben Yehuda, in white, and the language committee"
     },
     "552": {
       "sha256": "e4b66905fa03caaa86506bcd6d0091ae6f6c12ce05d39d654bbc824f8bc0d87b",
@@ -2374,8 +2375,8 @@
       "licence": "CC BY-SA 3.0"
     },
     "659": {
-      "sha256": "06cb5d724640a5fb86ad85d460e8df38e65df59e0efb4faf63a2c4b0f3dbec0c",
-      "caption": "The Nasi and the head of the court"
+      "sha256": "da7b744e0211597535be5208bbf5a0a5b524f17353cac44dae3ee9de123ab96b",
+      "caption": "The Nasi, head of the Sanhedrin"
     },
     "660": {
       "sha256": "86b729f6c2fd7422a5206fb9cf7afe025698e1fb20e700232b47e015d26a2c8e"
@@ -2628,8 +2629,8 @@
       "caption": "His candles melt in his joke about bad luck"
     },
     "715": {
-      "sha256": "0d3fefb344cd440296455c22ea8c2f5a2aee8779a634ef3efe19944abc060b7a",
-      "caption": "Homemade armored trucks on the Jerusalem road"
+      "sha256": "e420e5b6853a26d262a11497670c718efe711420291eaeeb37479c8ec5560b39",
+      "caption": "Guarding the road to Jerusalem in 1948"
     },
     "716": {
       "sha256": "1ba1d9fa330e9bf76340c797e1d2d2a48590d79bd63672cda977d9767dd426f5",
@@ -3721,7 +3722,7 @@
       "caption": "Catching the first rain of autumn"
     },
     "1006": {
-      "sha256": "04d9072c349c3b3ade471c6af1ded0498f706a948b35c6eaa20b4e93b2600b70",
+      "sha256": "87e20c68acc33384fdc6baedd5a83a4b7207cf094c7249fc92d7eb5d2d8ece8b",
       "caption": "The two kings named Yoram"
     },
     "1007": {
@@ -4220,7 +4221,7 @@
       "sha256": "4e4de39ee367bbb833fa0b1d1e11469dadf3098600aa00a97a102e7769d80b56"
     },
     "1152": {
-      "sha256": "d58f0b704d857353d26eba1493170567c1b35904acf081f630d4d48e70902299"
+      "sha256": "4ffe75959a03ba76c49934cda432e22964d2d9f58fecaa75e5fda804842ba463"
     },
     "1153": {
       "sha256": "5bbb3390ef97736851041a3791bc4db534786ef4acc800f628db7d8a563c2092"
@@ -4825,7 +4826,7 @@
       "licence": "CC0"
     },
     "1315": {
-      "sha256": "97921682a6cd513633ffa84d8984a1858bd8a7c37b2dd70ef8ac165cc9b08100"
+      "sha256": "4fb45e58c0209449985bb48b4147db25b0623bfa6d9fa74bcd3ab8b56ce077bd"
     },
     "1316": {
       "sha256": "436e837640558d5d7a1984cca9025a802bd1b78f3a2cd51a4c623e89773a0bf7",
@@ -5009,7 +5010,7 @@
       "sha256": "110b426976348913d27614900d9a4611e8e8566272e20e66d249eaf8d20dfb14"
     },
     "1364": {
-      "sha256": "5190d3ff987f3772509e786f013e29722f27901bf5414f38bf9f3ece48bc4e57"
+      "sha256": "bd1f5a604e683e84a6d37878874a9e11f3e03704bada2bf4a0daca91f1e75624"
     },
     "1365": {
       "sha256": "edc3d57a54ba7a168852d099a9cc4ee311927bc30c48de41b1f31c022c233566"
@@ -5054,7 +5055,7 @@
       "licence": "CC BY-SA 3.0"
     },
     "1375": {
-      "sha256": "f577e2666ae80a4d52aca60eb7f2747cfd603d8388549d7199bfc02dc8acca0f"
+      "sha256": "8a6a8f03b2bc89f2613eeb1d14db4e70056b90d3b0226fe93bdf08d0f1adadf8"
     },
     "1376": {
       "sha256": "9620f9f07d1dd57481866c11b312f3a23e9f3b3334ce63467166c3995a42803d",
@@ -5223,7 +5224,7 @@
       "sha256": "9e6fc052a6b2a49badec3ac86a195c553734a26c55d91762f243547569aaeb74"
     },
     "1431": {
-      "sha256": "0bf2f634ae8491df39f200b0947ffe0ad7092a5a79000f003640e4afb823a240",
+      "sha256": "bcf6aff5847be4cbf2f3f75d959b125ea77abb1abee0fe0057989c4271f30630",
       "caption": "The youngest judge speaks first"
     },
     "1432": {
@@ -5254,7 +5255,7 @@
       "sha256": "5b892772ce5d7248a2c4b3d18ac464b9dcc19a51e1ac1f707e3fa46962e4b303"
     },
     "1444": {
-      "sha256": "9b078bda9941057c62d07c7d4e7ed76e371ecc5b24ea0d3332ece26462aab69b",
+      "sha256": "b1bea2585c7dcef9d8314fda04b78c975f83195960776d5a47af5e7cfe524eac",
       "caption": "Abraham crossing the river"
     },
     "1445": {
@@ -5630,7 +5631,7 @@
       "licence": "CC BY-SA 3.0"
     },
     "1537": {
-      "sha256": "f261ad11085a8ae964f08619e335332e59d6f5dc260f19419abecd248ac6d6ab",
+      "sha256": "5af0d556997c3d980124d5d29aab7f16d8fd9bc76d83991dee54ba99f742b08e",
       "caption": "A crossroads in the south after the battle"
     },
     "1538": {
@@ -6567,8 +6568,8 @@
       "sha256": "3015565c858db1669adeb56db3461d4e81a9bdc746f54fae19f3f1f4677aad16"
     },
     "1806": {
-      "sha256": "539f80c6b3f54ad589d91271a96123566155ad0e37ea430c3647d08a055d6d95",
-      "caption": "At the lathe in the Shevach school"
+      "sha256": "a539cbb5e8ffbad3e1942ec0392e0f433793ee62fae877ffb0303c8960b3522a",
+      "caption": "Applause for a job well done"
     },
     "1807": {
       "sha256": "506d92a1c806535e7aa05a03ee44311e49105df537f699d486ebb087102b8bb7",
@@ -6652,7 +6653,7 @@
       "sha256": "c38806f2db072b1c6e97a6e9342384945c855f45ccbf067097f3227bd8233626"
     },
     "1836": {
-      "sha256": "5a6305416530462eeebf62b0341e9f1ce1525017cb978c126522695c280dc9b3"
+      "sha256": "99e2296f016deb97282ba120d8cbc29a4c180b7d501d42294c3204f8a97b2b41"
     },
     "1837": {
       "sha256": "4e319e161213fb1a9325338b14199d0ac2b19fd4df6e2c1888b18d8e208ceb0d"
@@ -6798,8 +6799,8 @@
       "sha256": "099a9527c7a7d1cabb6731daa4e655e9936f593a9706f8b54cebd7c5ffe62378"
     },
     "1878": {
-      "sha256": "8b881adc2e7f9645bd5686ec8b2eb0e3ed24fba960a8309ab462496bc6778882",
-      "caption": "A travel chest of books, like the Chida's"
+      "sha256": "6ce85c496185acc95359afa7705fb5c213d62580b786e0876a2396ce4ddaa83d",
+      "caption": "The Chida on his travels, with a chest of books"
     },
     "1879": {
       "sha256": "889ce4709b95a5915287887bffed5e7062b98896309b0264ec94b3271bb5a392",
@@ -7031,8 +7032,8 @@
       "licence": "CC BY-SA 3.0"
     },
     "1938": {
-      "sha256": "b74b90dc10089cc38065b6f9f001c9221f680315104d7dc9b43f493f812fa0fc",
-      "caption": "The night rescue from Port Said"
+      "sha256": "e25760a58079394a611ded4ac201c0dcfc4961591253797882e87990e14d39ce",
+      "caption": "New Hebrew children's books in Warsaw, about 1900"
     },
     "1939": {
       "sha256": "12dc8e9d8de43ef0ed1ba6edaea4e04883f867fa3278472984800359c3e3dc2c",
@@ -7299,7 +7300,7 @@
       "sha256": "1e412675d17d2e6757a3c9af342b3f745b121d08974f8d2c95aefbca23b28cf0"
     },
     "2019": {
-      "sha256": "5203ef86f7d1d94f6568a303c325823028e81de16cbd43b5c5a904900237cfe0"
+      "sha256": "00224eb2b1dcfe78cb16b0b63e145568128c7aa9b9acd1cb0cf09e71fc54a8a5"
     },
     "2020": {
       "sha256": "fc0ea8bf54b2e5ec9f9437cbe28876b76da6dcb9622b3189cac6b3e4044b927c"
@@ -7329,7 +7330,7 @@
       "sha256": "cf8faa370575692e3fc46c4d242ac7ee95d43571d4cd6bf8376b737cab9fc8c8"
     },
     "2028": {
-      "sha256": "e12acf5c35ac41ee84e96d25fea205c61ba8a6cb9931dff710f7cbec5273ade7"
+      "sha256": "7bd46b7e69825215275a90588f0665be52119141d76c8d68b4b7e7aa0145fc33"
     },
     "2029": {
       "sha256": "1456bc8c3a76471a20d3518624df99e966ba520b811adfa736ab11d6ee22e7aa",
@@ -7377,7 +7378,7 @@
       "sha256": "1d77f00f7db18e5c725a94bd3cec2f7cf51a31ddef3d89585f07517f1a8add70"
     },
     "2044": {
-      "sha256": "d6bd454bfadb57d29143a7a13186994d000a33e94cf75e48eb6c66bb55d250f4"
+      "sha256": "605fc79c35e1247eceee10f5eb9485868270054e9f2d34823ca3c1e33da42040"
     },
     "2045": {
       "sha256": "3ef31ff7705162abbf6dcd97c5c2b4ec9c084e1509ed8bbc42596fcab1a20fc1",
@@ -7484,7 +7485,7 @@
       "sha256": "22933ffc8e3c3dcc442b73fb3cc9156612e9537f610cf2a56a6498408273c98c"
     },
     "2081": {
-      "sha256": "f92f34de3902b1e7d16448d822979b0f03599ea4fd1b453a0bb7fd856b69d478"
+      "sha256": "70238f71a09110ad51c41335959db09b749194d7a20448dc8e04eb907ef4d830"
     },
     "2082": {
       "sha256": "c75aea6b2b507ecb193f7b511ba6d89acb6e2bec1895d2412c2c2fa1f0762b7e"
@@ -7626,7 +7627,7 @@
       "sha256": "71088f6130fca28a41b4f1841944a5655d8e0ef4f568a19935bf935e72c8c342"
     },
     "2132": {
-      "sha256": "9f0478f073d7b555f48291fe6362552f8d3eb93ab901c99d65efc8e4a6156a31"
+      "sha256": "27d1e8813c8f0bfd58bf123dcb147d1b2882c9c04fca864ae1c2dd6fe21db3fc"
     },
     "2134": {
       "sha256": "899fad94a1b3345c09c7054c6eb4327ae06c6f7b7ffc91eb304f2d7dc9728bb3",
