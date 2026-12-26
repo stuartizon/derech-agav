@@ -6,6 +6,9 @@
       "author": "Didier Descouens",
       "licence": "Public domain"
     },
+    "2": {
+      "sha256": "0c82cab50ccfbc4cdcb1cb5e3d64522689193b7248084660420629e5ecfa0a86"
+    },
     "3": {
       "sha256": "1e0153157d20e3670c4ec893093b5b1dae4a810c486a601b396da676cc68e8c6"
     },
@@ -48,6 +51,9 @@
     "14": {
       "sha256": "bdc7b7c12f561ec2989383fc3b7c91c060020346e5e676d7be3d1d54fc9580b0"
     },
+    "15": {
+      "sha256": "d254166772558bef9d9adffeb6850a2685d1cb127def376b2a878b20fe70a408"
+    },
     "16": {
       "sha256": "2dfde2e90c41e8dfebd3618de387ebbff979c7006a2df30c7547c49764a9b0a9",
       "caption": "Taking the water jug from Saul's camp at night"
@@ -64,6 +70,9 @@
     "22": {
       "sha256": "bbf02a1cf862b5dadeaf6c3f9aecc3abc00bb22bfdf902e596affd1d3754b69d"
     },
+    "23": {
+      "sha256": "8a8e71d492e5668f9597cabcd83ae635e2ad39ec19f56f6cbc5f03b8a7772965"
+    },
     "25": {
       "sha256": "082a5a6c18c8549d0c1311a55f4262f7fe79026ee969c9876952719cf8e80d69"
     },
@@ -75,6 +84,9 @@
     },
     "28": {
       "sha256": "d87ee61eb98fba3fd4984c74eff2c934b73b812a1437d430c65d8a5c4118cc27"
+    },
+    "29": {
+      "sha256": "4eaa2e6be9f001c88bf5d1a1bde700ab9f88c4c5a868968487387442b6d61780"
     },
     "30": {
       "sha256": "3c296e55a0634d4dbbd2195e8c7af688d190c00f1150c309c9cf4f6d359b453f"
@@ -110,6 +122,9 @@
     },
     "40": {
       "sha256": "1ce1a8c3602a6853b0c38d2d23782c6672d0efbd9ad8ac9b22785ddc9d30fd28"
+    },
+    "41": {
+      "sha256": "78f8030de93dafced04028eb9ab3667d137ab514b418cc10cb015c770c31bad1"
     },
     "42": {
       "sha256": "244ce9eb45bb4148a559bad3bb4b7967e3e26fad0fae1d0dd2dfb12e56d80f10"
@@ -371,6 +386,9 @@
       "author": "Unknown author",
       "licence": "Public domain"
     },
+    "108": {
+      "sha256": "2179b466f0d73d95849cfd98f750fcdd1838644f25f94b311b4f61994f7c9c90"
+    },
     "109": {
       "sha256": "4a9b2feecfc5cde775879c57f1b7816ef325330807e5609ab30971ff84113542",
       "caption": "Rebuilding the walls of Jerusalem"
@@ -398,6 +416,12 @@
     "114": {
       "sha256": "ef1aab943f6db09ab29107676c608d1f213e90be2b2bc4f95270da06d7755f9b",
       "caption": "Entering Jerusalem on foot in 1917"
+    },
+    "115": {
+      "sha256": "328bf3d4ae0696a5b8c0f732d083c8a419829db73c5c5b9be588ab01d00d4ebe"
+    },
+    "116": {
+      "sha256": "ef7afb9c4a7f7ac3ac351179f739792ad8eb7cce56450f8e5fa33650628f1a68"
     },
     "117": {
       "sha256": "f158af6bb89c5bced904a6544bedde75f69779aad93c5ae7746e560dda835aae",
@@ -509,6 +533,9 @@
       "author": "Ephraim Moses Lilien",
       "licence": "Public domain"
     },
+    "147": {
+      "sha256": "27478f2efa13528acb659851d73d42a10128ac4b0d2e6516429b9681afc63de1"
+    },
     "148": {
       "sha256": "be212181d92431e669fd41ad7e2885969ddde074a4d5eb4e70e58d1719d48d6c"
     },
@@ -600,6 +627,9 @@
       "author": "שלמהמ21",
       "licence": "CC BY-SA 4.0"
     },
+    "174": {
+      "sha256": "8dce184b1a8e297fdfa4ab2a047d123ee1e67dac32249a2edcac36e2f70e5489"
+    },
     "175": {
       "sha256": "11388fc2a653b34eede4d2b5d58a9a6ab2ea161211765f007b2cf5a224c8b0b8",
       "caption": "Collecting plants of the Land of Israel"
@@ -635,6 +665,9 @@
       "author": "Chumchum14",
       "licence": "CC BY-SA 3.0"
     },
+    "183": {
+      "sha256": "3406c3145f2936a0b3d3d7dce8885b9f52ec954a25f2f06e19fda17e2fa7e092"
+    },
     "185": {
       "sha256": "b6fba0fa4ec3d0850de31554a90d8349bfb43ef37350951b3e2bdaf103852424",
       "caption": "Sailing the Sea of the Talmud, as it is called"
@@ -646,12 +679,27 @@
       "sha256": "bad059981d08c5f20d4bbd468cae5356c82960bf995daf07988a25b415dc476a",
       "caption": "A clear crystal splits the light into colors"
     },
+    "188": {
+      "sha256": "ba2e1c8db44384b646b94f1d3d8a10bdf7995686e3ea046caa6372f46d980980"
+    },
+    "189": {
+      "sha256": "ad6941b085103feaef9b5a17a3e83e25d092e0ea9553b293cb7f765524c55fb5"
+    },
+    "190": {
+      "sha256": "7b4116869a4df1a584723903509b568505a3d09b3aa2eab8f9b23ec92421f36c"
+    },
     "191": {
       "sha256": "f1ff297739fd278be25e14cebefda1b9eae2474af4caeba0977b096a478eea1b"
+    },
+    "192": {
+      "sha256": "bd659c0d07402ef1fc6015c23ad418723dd0a5550e5ede1ae41962bebf3bddf7"
     },
     "193": {
       "sha256": "66e46a54a77ff249c6f0f2995ce0e118d24fd7f6832a2d889f485f10be97eaa7",
       "caption": "Building the first houses of Tel Aviv"
+    },
+    "194": {
+      "sha256": "761c91590ac66373ab09bed07acbaebc28f13521d1ef1386bba6860b411c2132"
     },
     "195": {
       "sha256": "bfb4742aa96cd693b0835c595d4899efb057345dc821f121a6c466d9c495acb6",
@@ -717,6 +765,9 @@
     },
     "211": {
       "sha256": "3bd9b8b1e48be6e7457e307aaeb53c5eeade3bba60008ce9b0803e9f7757e52c"
+    },
+    "212": {
+      "sha256": "a35cdb0985878ba5a928bef5ae49447e420363b67061cc1f3774d3ea398807fb"
     },
     "213": {
       "sha256": "fbe421683b1e06184c64efbb471e9a36369bb501496d49fae373afd549f939d5",
@@ -883,6 +934,9 @@
       "author": "Unknown author",
       "licence": "Public domain"
     },
+    "254": {
+      "sha256": "d229dda11be9d7f5acec03f9cb5a5213a69e8e91c1513c28d13777b4a3ae022e"
+    },
     "258": {
       "sha256": "9db0927b63c636db00bdc98d9bf5d6535070c03fa8c0bc535c8b09e72c838da3",
       "source": "https://commons.wikimedia.org/wiki/File:Paul-Ben-Haim_0001.jpg",
@@ -1022,11 +1076,17 @@
       "sha256": "0a9ded19ee28e87f0e25b937965ef0d4bc9aa9047307cc5c3317739b9e2b3107",
       "caption": "He saved the writings of his friend Kafka"
     },
+    "309": {
+      "sha256": "468c86ad58094b73cb3a589576366726939da6a3a1689c6b249b21dafb57d4d6"
+    },
     "310": {
       "sha256": "20682a8e35ee8f92e7f4d2f155dafe40976cf2d35e709bb3a09a81b18c458492"
     },
     "311": {
       "sha256": "78b44ea0b52282462c0a1a2bac406fb1568ab4ff76042b47bd51d6f23be2666b"
+    },
+    "313": {
+      "sha256": "8bf763bf66b51cd941b3e601a23436b8cac66a87f55fb29c4a15ca76cb79b154"
     },
     "314": {
       "sha256": "7b4f39036a275e8ad7d75492f8ade0d69b766a477dc53b073e012fcb3d58c260"
@@ -1069,6 +1129,12 @@
     "324": {
       "sha256": "d5a363a3c97b71c8a5e37ba86e7d86a1d2cd02cce991e907a833f75fd913c9a6"
     },
+    "325": {
+      "sha256": "ca31b52b78ff5d367ff5461283760099d34d870075c468771cbebd1b30e55675"
+    },
+    "326": {
+      "sha256": "71cfb43ab492332ee20d63a1f3de9b91b0ca83ab867b40544b7dc05ada9fe5e5"
+    },
     "327": {
       "sha256": "b69497ec731873824cd0dadc8783e49b2dd67fb124c87ac6d4afa27a413106a0"
     },
@@ -1087,6 +1153,9 @@
     },
     "333": {
       "sha256": "69a26a60cdfb67d2f4a4058f0d7062ca87113226552d4e9d2742e1950a063385"
+    },
+    "334": {
+      "sha256": "9dabb91df99e564b9688266d2c4eef7938bde3409c8c0aedaa9821addd78e42b"
     },
     "335": {
       "sha256": "002e78d9e216a5c8d14b7c92de473dddb5c6bfef875d8801485d5da8e4a8a57e"
@@ -1205,6 +1274,9 @@
       "sha256": "9d67001796eb5eca49d579fb0dfcbe79df04197b32a59810802c5c57fcdcc64e",
       "caption": "Painting the donkey who was all blue"
     },
+    "367": {
+      "sha256": "2e39d79c6f11c276bbcf743ce4ee55dc83424776674a5663602f9fb2ea3dce7c"
+    },
     "369": {
       "sha256": "d97a55700b9b3bf5c84d817a1e8df65012bd062a3b69432a7918f8ba26788c52"
     },
@@ -1308,14 +1380,29 @@
       "author": "דוד חובב חזנות",
       "licence": "CC0"
     },
+    "399": {
+      "sha256": "9403730c5a791ad6762358473988f8e853a094daacd4e7828e9d2bc884b7a0e9"
+    },
+    "400": {
+      "sha256": "9b9b0bfc2846fdec050d1cc0c142ddaebf288ff6ce01389fcce93df74d4194eb"
+    },
+    "401": {
+      "sha256": "6f64e4c6b63694abf39d2e903f11c7eab633d5dfa1ad17c21767658e36ac39da"
+    },
     "402": {
       "sha256": "b58ab54194412850cd4244f19e1a897edf6ac856740eb1013100d4845a3e4021"
     },
     "403": {
       "sha256": "74ef8fee3f824f7bc7d1993d41e3b88012562de29e19b82fc351b4362b2f9c0e"
     },
+    "404": {
+      "sha256": "72f38dee76c2f65e824cad6f148dd3387e2e3123a8ec2472a6f815c5754ceb27"
+    },
     "405": {
       "sha256": "439362c3033f14531a9ecbb189c9c536ce5dbb3edf22492df3bb4016c7902360"
+    },
+    "406": {
+      "sha256": "66d0b60d4f8977ec1201fc1fa6dc38dcd8f4128343ab623b0a9d40b50484d2f2"
     },
     "407": {
       "sha256": "44c5a7d207fd88f699c36ae7f3079ab352d11d75d515f93cba11ad97dde5288b",
@@ -1373,6 +1460,9 @@
     },
     "421": {
       "sha256": "d2334bbabc1d06f82061fc3a8ab9a7de8ec9bcaebaa0cfa62b6c5d933a0d0761"
+    },
+    "422": {
+      "sha256": "a5ec98286fdfdafcc27582444b70286099f3d671923311130918a46f17d6a7e8"
     },
     "423": {
       "sha256": "f17331138974757bd321ee736e2e2a135a14370d9ab9016110eea99784692442"
@@ -1534,6 +1624,9 @@
       "author": "Peter Paul Rubens",
       "licence": "Public domain"
     },
+    "469": {
+      "sha256": "da8fcb00b2fc1e8ec44200818acbf7f76c3db0e58de22a4d0bf91bd7ffcbaa0f"
+    },
     "470": {
       "sha256": "c38db199cc804cd23b78b0ba922509cd80a30ee8272249f9dad30b6d56534571",
       "caption": "Proud of his son, while a neighbor yawns"
@@ -1564,6 +1657,9 @@
     },
     "475": {
       "sha256": "50dc9fa76e90eaec2bdb75b6d216fa416da1770225e92a0d1792059da75f841a"
+    },
+    "476": {
+      "sha256": "2d095222ec59fedcb36506d5677d34c59d5a1d0c0684e68ea4e960aa79dc5824"
     },
     "477": {
       "sha256": "e937b1cc1f63813afe825f34e881aed272226b74fe6d3dd96e2dd802929ef2be",
@@ -1780,6 +1876,9 @@
     },
     "537": {
       "sha256": "2de7c6cdfcda9ef24c3ac7bb1800557b3930350f54456de4351ff795bc76df29"
+    },
+    "538": {
+      "sha256": "89e416ecc98d63a70489e692acb3b665bd05243754116dad26eace85ec7e1ed4"
     },
     "539": {
       "sha256": "b60eedb79b1f9c2e0fc8ddd9df0e5079c522010d3d4e3d3b7c99dedfa62c6fdb",
@@ -2030,6 +2129,9 @@
     "611": {
       "sha256": "fdbf1bba7e78f5830f37fe07f9d27c7d809e1e8d729d8bfa982bcd5843786849"
     },
+    "612": {
+      "sha256": "baa501f3a2c137660641b768032ee469067cc7b65760572658cc8fc045d620bd"
+    },
     "614": {
       "sha256": "c4784c49b03f10f71c11c2c6b3b9b3427f96aa67e82ca622373994bfeb7236fb"
     },
@@ -2250,6 +2352,9 @@
       "sha256": "5268851d9d8d8d8e1c631e94d79758f27a5a7a4aad4d46a696badfc1dddc952f",
       "caption": "Breaking stones for a new road in the Galilee"
     },
+    "670": {
+      "sha256": "1837025559512df2dfc44d93d6074e4635eceaf777d1bfbfcc6d6ada2090aefe"
+    },
     "671": {
       "sha256": "81800130d75d6d0054d015d9845faaa31ec13a8658e10f704ef27ed6b0b5ef88",
       "source": "https://commons.wikimedia.org/wiki/File:A_musical_instrument._A_harp.jpg",
@@ -2293,6 +2398,9 @@
       "source": "https://commons.wikimedia.org/wiki/File:Claw-hammer.jpg",
       "author": "Evan-Amos",
       "licence": "Public domain"
+    },
+    "681": {
+      "sha256": "367ddc0f63916875c28219cb3e0b34408c2c8f508e0750efdba747cca44ce4af"
     },
     "682": {
       "sha256": "c2d581ba4bea1e22091e3e9605427db7748a3c6bd8086dcf476211f83510e089",
@@ -2480,6 +2588,9 @@
       "sha256": "93da64ec08e87d1c6ac299eba0b6935fdd0a61d3c6f2f40c7f446f5e0bd51907",
       "caption": "Singing at the Sabbath table"
     },
+    "725": {
+      "sha256": "f596bdbb5f2c986228260fe7af60cc6ba2602cc177b62ecdde53dcd0696f6914"
+    },
     "726": {
       "sha256": "0023312ef48021078e93e21fa478164d03f073d8b7a25ba4604823825aac91a4",
       "source": "https://commons.wikimedia.org/wiki/File:Nerium_oleander_Ouarzazate_wild1.jpg",
@@ -2522,6 +2633,9 @@
       "source": "https://commons.wikimedia.org/wiki/File:Tren_a_las_nubes_cruzando_Viaducto_la_Polvorilla.jpg",
       "author": "Gavieiro Juan M",
       "licence": "CC BY-SA 3.0"
+    },
+    "737": {
+      "sha256": "22b85cd74b6ab3b2fd05bc57c150c046d148737297f542c0ac2286c8521f8f91"
     },
     "738": {
       "sha256": "8fcd18beaba6050aa079a5c1b356930cf464751c7cf779ff6bb9e0f6f78c767f",
@@ -2744,6 +2858,9 @@
     "794": {
       "sha256": "90f048fa87782b00fe736b2c46da5b4bab1ff46ea16d4b000ea10c6a77cc38e6"
     },
+    "795": {
+      "sha256": "832812dd0135bcb483e2aa8f01414e652e32268e06273a456a749f7fa2f7109c"
+    },
     "797": {
       "sha256": "9807a21f8f168187f6d6143b116fbce744d183a48baed9909aaec54d1f895fcb",
       "caption": "A prayer shawl gave him the idea for the flag"
@@ -2757,6 +2874,12 @@
     "801": {
       "sha256": "34bd2adf9de7fc8cd4f730addf20867315c9c4a0810425544d898fd3d945b9cc",
       "caption": "Writing down every word of the Ari"
+    },
+    "803": {
+      "sha256": "db213729146210a30eaa67f975c7edd035b8166622d2e473efd4413b85f806fb"
+    },
+    "804": {
+      "sha256": "c93e0ce25625fe1bdd4963711f85d7b9016d4689f3bd82d7b19d5963d5735e07"
     },
     "805": {
       "sha256": "81e14f6f7e553240414cb6017d0df271224b521f392b5ccfff4a84a496b4c632"
@@ -2810,11 +2933,17 @@
       "author": "Nicolas Vollmer from Munich [Allemagne]",
       "licence": "CC BY 2.0"
     },
+    "823": {
+      "sha256": "f511210fd90d1ba4029bebaa5834dca5725c259aaaf70b0f149752dc8cd54d39"
+    },
     "824": {
       "sha256": "bf38902c6671cbe2417680ff3a0c4b6569636338efb373dd03eba8a6918825a7",
       "source": "https://commons.wikimedia.org/wiki/File:Kattowitz_Conference._P._Krause._1884_(FL38048544).crop.jpg",
       "author": "P. Krause",
       "licence": "Public domain"
+    },
+    "825": {
+      "sha256": "e598a6779da4f01f874886c8c2a5bac301e5cc9cfa5287f5e88d8f02c3312bd3"
     },
     "826": {
       "sha256": "467f465dd1ddc2bc4791dbdcf54f760ccb8ed6c874b568642bc8601a58f309fb"
@@ -2877,6 +3006,9 @@
     "843": {
       "sha256": "e6f571c527d73a763ba4c95a37f7fb0fc0eef63edb205f9143dea94106cb8cb6"
     },
+    "844": {
+      "sha256": "4012f4af8d18d4209fadea4125848ad80405e9de24b18e5a864565c3e5aa0e09"
+    },
     "845": {
       "sha256": "44ec0aac6ea6738b939e45fb7e577be1d414524eb744eec1ac39205d0c289cf6",
       "caption": "Watching his own play from the side of the stage"
@@ -2906,6 +3038,9 @@
     "850": {
       "sha256": "9f5d0ccbffd35b2d1c415a79e8e87a012be3fe964b5c6c447e9399397733d59a"
     },
+    "851": {
+      "sha256": "1bcbbfe656e5a082c37fb4626ce5137af4e48e282429ca1e9da972c625e5f14b"
+    },
     "854": {
       "sha256": "a0781bb2363866d9be345a2c0cc44511212288ee3092461c262893ed04e6eeac"
     },
@@ -2914,6 +3049,9 @@
     },
     "857": {
       "sha256": "df1ee8a1f31af0596a09c3aff308ff94f31b0ac3f23075e883d56d7561a6bb28"
+    },
+    "858": {
+      "sha256": "a8f85a0fef8f7cc9544e1afe38353521a2eac87c3a4860098a2d206a9d246b09"
     },
     "859": {
       "sha256": "b21dd3999527b70f99752ea567e281a413f953bf4c47525ca4fa1f96ca7626af"
@@ -3055,6 +3193,9 @@
     "892": {
       "sha256": "ecb24921edf57b8cf9e8bd8042f6ea2ed68d85228e8509088ffcecd973ec0890"
     },
+    "894": {
+      "sha256": "3bf2658e19127db05f85cd3260b687f9dcd42db31e19ef40b5f7b11b2d901930"
+    },
     "896": {
       "sha256": "f52876f504cfe8015334eff459e45b1d9c811b96519039cd12092bf25af86722",
       "source": "https://commons.wikimedia.org/wiki/File:Heil_Mishmar_IDF.svg",
@@ -3090,6 +3231,9 @@
     "904": {
       "sha256": "aa613d04f70531f1440c389dafbdfef5321911a6809d7382225953bc4b502922",
       "caption": "A philosopher and his students in ancient Athens"
+    },
+    "905": {
+      "sha256": "03f24912c30129dfb7dda9adab0beeba55bc084edab169c43b5962d56c4c74f9"
     },
     "906": {
       "sha256": "9f9efe8ff749b35bf017bb296825dd34de02101d50b06158e599bf80165ad3dd",
@@ -3288,6 +3432,9 @@
       "sha256": "929c12369657b4e81a35801965f2fceb5f3345397118db14844b23455a63d928",
       "caption": "Checking the sundial, because the day is short"
     },
+    "956": {
+      "sha256": "9afdf44344c03c1b3e8cbc72cd01a76c5b8dea3b863ca9816308df373c4b425a"
+    },
     "957": {
       "sha256": "d0d7337ce2dca6b4ffc80dc414fb5c240d6ad46cb10bf9a8c516a413cde680de",
       "caption": "The great poet was also a children's doctor"
@@ -3468,6 +3615,9 @@
       "sha256": "cbb5239ac02b04e2aaf0d511c69e17a754d01f42b7e7df5279759a16625c139f",
       "caption": "Catching the first rain of autumn"
     },
+    "1007": {
+      "sha256": "58a0dac1cf2601aa793e4f80ef8fe1b84615bb01783e2308b5ddb0faba1b5c8c"
+    },
     "1009": {
       "sha256": "74d5784ecbf07fe25a5350b27bd034e1dbd75760ff4680b80612144728900baa",
       "caption": "A precious stone shining bright"
@@ -3544,6 +3694,9 @@
     "1026": {
       "sha256": "a6b0bc06970b4e79f5e8f48ed8ce357f780921f5867574faf0587e85c81fcf30",
       "caption": "At her tent, with a mallet and a tent peg"
+    },
+    "1027": {
+      "sha256": "6119158c569540a5e1f47641c9fef0c9ebeac6f9ce647de6d050850c6c448cc5"
     },
     "1030": {
       "sha256": "a175d63df95682a8639082901b059d17becfa655349b8636d0f1baa582759a1b"
@@ -3762,6 +3915,9 @@
       "sha256": "621542e9f9400e967d1e033214996162edc3d0e4099d8f1b39a83c35ecc26ebf",
       "caption": "Checking the first pages of his book"
     },
+    "1085": {
+      "sha256": "ee044840d969d4eaa9a143bb5ea2561a6155715281ecf868efdb6107edf59e50"
+    },
     "1086": {
       "sha256": "2c12a16a5d15e327d8c6fa9ef04eb5b2ca3171785bc2bea3c1a5ebf3ed57bfe6",
       "source": "https://commons.wikimedia.org/wiki/File:Kerem_hatemanim05-bird_view.jpg",
@@ -3821,6 +3977,9 @@
     "1111": {
       "sha256": "4816dba27b7fef68613bf1f8e269411bd0cdde5a307e994a3ce27f9c3a520f21"
     },
+    "1112": {
+      "sha256": "68549a6651767c8b24eec8383697b7c672aa534e009c870787b5b6a7993f4596"
+    },
     "1113": {
       "sha256": "b555f542bd4676d7b60c9a8d0d9a3fd63522b79ab380f8c45d55f3a486e16f49",
       "caption": "Ripe almonds split their husks"
@@ -3838,11 +3997,17 @@
     "1118": {
       "sha256": "8db38a53806e26a13b5d1916c90839ffbea29776450f5cdc9eaa3d99bc951016"
     },
+    "1119": {
+      "sha256": "4fc64837756cdfdf5591d93f3171ec68d74264e8676dfa11b3a047a3dd25b011"
+    },
     "1120": {
       "sha256": "cb3453c973b07f1810a4450003725fce6045efc46e7d219ddbc4f16253cb9bd5"
     },
     "1121": {
       "sha256": "0e662e3748d7a7512efd4a4d19f770a4322e615594183d142264e8cf5090fafc"
+    },
+    "1122": {
+      "sha256": "cb1fa0b8e077cf625e23c835ba8f66948eaeffd1252e962461f9c35e77e6cfb9"
     },
     "1123": {
       "sha256": "236c806c44da1c07e29468315030091167146d5e56edfd265aab36b80eddd4bb",
@@ -3855,6 +4020,9 @@
     },
     "1125": {
       "sha256": "e41543ed270f285ca785377d50707cb949b4dbe470ef2a4f9d1033fc8784290a"
+    },
+    "1128": {
+      "sha256": "25da92ba8c5de64f18b66f5d43a106810bb68697c78151691b0d5115c93b0d32"
     },
     "1129": {
       "sha256": "fa0cd3c8d3b39107d4ef9ad26e6079bf22e991f1b0b3292b85b9b5adfa553ddf"
@@ -3889,6 +4057,9 @@
       "source": "https://commons.wikimedia.org/wiki/File:Abraham_Liessin_1897.jpg",
       "author": "Unknown author",
       "licence": "Public domain"
+    },
+    "1139": {
+      "sha256": "8fc1e11328b2f7c9e1056507520452b0fbce05a71b724d3ad464efc182b4e8a3"
     },
     "1140": {
       "sha256": "fb9e7764e6b756ce43a4317900db41c9ef11104d414049e964bac8ea94787770",
@@ -4052,6 +4223,9 @@
     "1188": {
       "sha256": "947f92c5b4f0e46e5dde39c432cfe47af216b8a1f9bc589e43a9cb3a2b4b72af"
     },
+    "1189": {
+      "sha256": "939a8a09c9ba0b47b3b66fae71f437129b777bf5fb7ba76ff81abe57ec8bd2a6"
+    },
     "1191": {
       "sha256": "c99ab09c402c7688ad9be898c04e73259d25a81b9833bad2588acbc879620a3f"
     },
@@ -4194,6 +4368,9 @@
     },
     "1226": {
       "sha256": "181801b556fbe1ea1add2799d4afaae535214cd0c49263a4992e9872a1c61fc0"
+    },
+    "1227": {
+      "sha256": "b68fbe670e5c8acc4a35c14fe3b22e4b5b5d2366034b9d38b6eba1f4fa771d10"
     },
     "1228": {
       "sha256": "a8612abb8de38b5348c56b6544f92d1b29ae398b1c3bd53e461ddc477d217620",
@@ -4428,6 +4605,12 @@
       "author": "Ryan Hodnett",
       "licence": "CC BY-SA 4.0"
     },
+    "1296": {
+      "sha256": "e3edbef1e1ce1e46221ed9b532c6a0c28600aad1e8229ec2931055482be2520a"
+    },
+    "1298": {
+      "sha256": "503958af5bb15818ae687299c5ab629955c3a040fa9d6a137352d5571c4b5bf9"
+    },
     "1299": {
       "sha256": "be0c4bacfa4eb375048bb0046233ef428a54e3aee3debc60aaf7c764681da9a4",
       "caption": "The first farm in the Jezreel Valley"
@@ -4658,6 +4841,12 @@
     "1363": {
       "sha256": "110b426976348913d27614900d9a4611e8e8566272e20e66d249eaf8d20dfb14"
     },
+    "1365": {
+      "sha256": "edc3d57a54ba7a168852d099a9cc4ee311927bc30c48de41b1f31c022c233566"
+    },
+    "1366": {
+      "sha256": "ee6b145d60523538707ef93a72808fc27e5deb0123bba5dc09f5c979fd402667"
+    },
     "1367": {
       "sha256": "d419fa4dc31e0a69b3a99be1dc9932e28ff3cb7dd9bd99ab9e1afefc49e23c6b",
       "source": "https://commons.wikimedia.org/wiki/File:NizanaFrDo0078.JPG",
@@ -4763,6 +4952,9 @@
       "author": "Eyalnew1975",
       "licence": "CC BY-SA 4.0"
     },
+    "1402": {
+      "sha256": "d5a0dcf166fe286e5e1a620a0eb085994ef4d5268d3444a724917cf4bdec4f44"
+    },
     "1403": {
       "sha256": "aa9a7a6baa195f9a4041eb501e139ed1dc852c5be9add77c5650a8605d175d49"
     },
@@ -4824,6 +5016,9 @@
     "1423": {
       "sha256": "382188de3c137f3c05895f39bdd1fdb4171b568192e9e71d46f84226591b8c99"
     },
+    "1424": {
+      "sha256": "bdbdeefcc69d5408a9ea0a7de4c34523570fdd0fafdcb22f168570f38fdd9c4c"
+    },
     "1425": {
       "sha256": "4286f39e658572e2a0f7889fc0685e0e5740d134dd11a2bee16a6bfbf8b82d3f",
       "caption": "A grape cluster when it has only just begun"
@@ -4839,6 +5034,9 @@
     },
     "1429": {
       "sha256": "aa3ee4c5e7acc6fc62ebd922b5da12e6bf30ab7624bfcaa0080b9bd5e1b87e7c"
+    },
+    "1430": {
+      "sha256": "9e6fc052a6b2a49badec3ac86a195c553734a26c55d91762f243547569aaeb74"
     },
     "1432": {
       "sha256": "50265d4990fe41b06150c947be095506587d64277df9be2dc4d740233c5add2f",
@@ -5057,6 +5255,9 @@
       "author": "Tzafrir",
       "licence": "CC BY-SA 3.0"
     },
+    "1487": {
+      "sha256": "58f8bb9458c8bd13ca7453255b806bbdfdfe985784ccfa964370c48f8823c1f0"
+    },
     "1488": {
       "sha256": "e8ec04a40d38363663ca62eee0d6ac50708a3ccc4a4a00b4aa6dc8238a7c6a4f",
       "caption": "One family's tent in a transit camp, 1950"
@@ -5100,6 +5301,9 @@
       "sha256": "dbee3cd01a7989a69b56b78fc9f32593c8ddd8b3457a5f304d2ffc59c864e00e",
       "caption": "Ruins of a fortress on top of Mount Atzmon"
     },
+    "1500": {
+      "sha256": "30f56770eb32ed5477d02b9696f407d54b3711eab043c1e9856c8419b7b30ba5"
+    },
     "1501": {
       "sha256": "7f55f14e0de164d7be12f105d38b82e02ff9297cba699c59dc69bf108c6a6d27",
       "caption": "A willow bends over the stream"
@@ -5131,6 +5335,9 @@
     "1507": {
       "sha256": "e356fa1e3bafed3788714406e11fb7cb2a9fc05cf5376657fdb16ef662541482"
     },
+    "1508": {
+      "sha256": "447c8be665702387aa7e7e66ea9558266208badf0f73d92783297595b8882a55"
+    },
     "1509": {
       "sha256": "ad438401f3c1d55017bea7bf7edba0d3a76c276cd083a87c16afab83e2c800ab",
       "source": "https://commons.wikimedia.org/wiki/File:Emil_Feuerstein._Leksikon_toldot_ha-enoshut.jpeg",
@@ -5157,6 +5364,9 @@
     "1515": {
       "sha256": "9e4f727ce120a8746689458ad213998c35fe2105b2ed9d90fe8c52d778f90a66"
     },
+    "1517": {
+      "sha256": "934ecd9189e51c49040f1ae1f38814c11dff7e3665bb20353ee667cec82637bc"
+    },
     "1519": {
       "sha256": "cd1027ef199fb10116ee725847768425e2b8774a631f855358a741afd5014090"
     },
@@ -5178,6 +5388,9 @@
       "author": "颐园居",
       "licence": "CC BY-SA 4.0"
     },
+    "1525": {
+      "sha256": "00ed79d7360a7fef76dff5880f1428addf335ae9fa9019e4102d2ec932390158"
+    },
     "1526": {
       "sha256": "4653acbc871d6378a3cd5b29120e2ac113fe4096e9b181f2eb2495900732ac39",
       "caption": "Too deep in thought to notice the cat"
@@ -5194,6 +5407,9 @@
     "1529": {
       "sha256": "21dea0ee242a945a208f617175a2eaf65cc51c986650af3cfab75f343e407ed3"
     },
+    "1530": {
+      "sha256": "ed2eb8984049272d8db1f62675a2515e337f02770fce4a34e1b1a86d320d3c23"
+    },
     "1531": {
       "sha256": "48ee68db11cd3e8abe881b1b23d1ac4ea65e94ee4ebf621a3f23b97faacab31d"
     },
@@ -5209,11 +5425,17 @@
       "author": "איתן פרמן 14:23, 31 May 2006 (UTC)",
       "licence": "Public domain"
     },
+    "1534": {
+      "sha256": "eed41505eb08dd3589ad0a7e754e4af233120623d5d0ac3577f93bd1f1b13f16"
+    },
     "1535": {
       "sha256": "5d4f49c658d233fcb652bebabae378ea0f154cc30986f9ce86c99bdd0df468df",
       "source": "https://commons.wikimedia.org/wiki/File:WeesenerBach.JPG",
       "author": "Hajotthu",
       "licence": "CC BY-SA 3.0"
+    },
+    "1538": {
+      "sha256": "827bafe9ffd65230b9b3ec35252dfe5a6259cf48c461ad9ef6f294ff135eea81"
     },
     "1539": {
       "sha256": "de4dfd1888ecb42c1cdbe24d702c3022f1690ba150ffb857fc2970b157b53bd3",
@@ -5361,6 +5583,9 @@
       "sha256": "fb2dfe717d2d0a3a547d5b507ed2120d571de4b1de5f3587c5755f778e149350",
       "caption": "Preaching from a window during the plague"
     },
+    "1584": {
+      "sha256": "88736968c765cae4363fc8f0bcea3255223e354fdfb2bc6371185f0ad1ee0057"
+    },
     "1585": {
       "sha256": "742e82f0d8a90128ea95d7161d48f10c84176c3716b3088d15d71315408ebc19"
     },
@@ -5378,6 +5603,9 @@
       "source": "https://commons.wikimedia.org/wiki/File:ZofitHashderaStr.jpg",
       "author": "Etan J. Tal",
       "licence": "CC BY 3.0"
+    },
+    "1590": {
+      "sha256": "8adbda678a604e73b53b1a4833768b7935c00b586afcbd635c8075fa6d523084"
     },
     "1591": {
       "sha256": "83e3722013a41f60579be3a6a5f32ff64de012e17f2e92128c627d736ab2aa39",
@@ -5623,6 +5851,9 @@
     "1651": {
       "sha256": "891b215d265efe454a6e17f23c0de3eeaa6facc083f10ffe95f2bb6f7b79b889"
     },
+    "1652": {
+      "sha256": "653ec4d22b8cbf9cd1e5889ab98fbca04ef34b4313be4064af77741dfceb4b81"
+    },
     "1653": {
       "sha256": "ba1e179a0c603de9723d0b144761ada146ac23841cc278d02f6e0641da792b29"
     },
@@ -5642,6 +5873,9 @@
     "1657": {
       "sha256": "a38638fad1026b2733f76d0e093f2c6a063776c8592b426e547b8910e1ba2937"
     },
+    "1658": {
+      "sha256": "2a50158e4811fcd7d99783e535f4825165852389da569d47013673a871fb9f27"
+    },
     "1659": {
       "sha256": "acde6d5bc6b15a7b7722cc74e52f08d13e6f335c63136b00772d3be3f19290ad",
       "source": "https://commons.wikimedia.org/wiki/File:Janusz_Korczak_(cropped).jpg",
@@ -5653,6 +5887,9 @@
     },
     "1662": {
       "sha256": "ea3083e08e213e70cfbdb50640d5d79f74dc9348c04cf7caec6d04e2f525bf6f"
+    },
+    "1664": {
+      "sha256": "97bb81070f5674b79248ac292b834e6a0eb0818e0d7d15b82a08202277b76047"
     },
     "1665": {
       "sha256": "5a4a2f0e921eff72e02ba8d392ca812949bb906b261f26cf066092851dd124d4",
@@ -5671,6 +5908,9 @@
     },
     "1670": {
       "sha256": "6eab7706fa9d337843ee70f7e6ca791a3947017aedf923a2a34346861155e5c9"
+    },
+    "1672": {
+      "sha256": "f329d1aa5eafcbae0c6e119de5ec4e1261912cf7f28882a0b68f4e246de145a2"
     },
     "1674": {
       "sha256": "640216c0b4e6dc490567285a9079f0ac8e8e3de31d751d097c0af53145816be3"
@@ -5709,6 +5949,9 @@
     },
     "1685": {
       "sha256": "1a8aa88d93ea064ef3439f44e6c6f83add3d337df905bf706a64a54b349d7225"
+    },
+    "1687": {
+      "sha256": "ed3aa802cf324dc6a582e34b60890e061c92227981f6dfacf4492584f802409e"
     },
     "1688": {
       "sha256": "db5ee0c4db6ea9a0288d213126617153016ba6635e8d172405af180fc8a6121a"
@@ -5796,6 +6039,9 @@
     "1712": {
       "sha256": "a02fc6e6b576116a5ee98a6900fe0b6f5ade8cb81892af96c665e0bc93f6c3b1",
       "caption": "The captain at the wheel"
+    },
+    "1713": {
+      "sha256": "73dd1f62e55fb44665ab35dbd739700a55617ad7cc1cc11b60c2a8ce702dec22"
     },
     "1714": {
       "sha256": "99af2894a2510063bb61dd825cf5ba8bbb61b7407cb775b4b58c453ea40bc3cb",
@@ -5888,6 +6134,9 @@
       "author": "Unknown photographer",
       "licence": "Public domain"
     },
+    "1737": {
+      "sha256": "0d6872415ee8e67c064a633ebfb7ee162ffab9bbba9a4b5b57b042d14655ec14"
+    },
     "1738": {
       "sha256": "c8681e789315a970b2938a84c71ea1f82df6c62f23b2c5d421b02a0b32f2b2e6"
     },
@@ -5927,6 +6176,9 @@
     "1751": {
       "sha256": "f5721cf1eac3284615f3b8bca56c0e2469fe91a9f7b4127e18fc1b55832c2189"
     },
+    "1752": {
+      "sha256": "c6e68ffde2f3f1ddd49ad3290c01a67cd574c552cb72b4cab9101759f6dfabd6"
+    },
     "1754": {
       "sha256": "4d9698acbacdc8388bb9cad60d5b7fdf93f05a0ccba35d23a2c813f209cec821",
       "source": "https://commons.wikimedia.org/wiki/File:Ruhama_dining_room_2008.jpg",
@@ -5948,6 +6200,9 @@
     "1758": {
       "sha256": "28eef8614899e1548ce8ca6e51a5c3280c6e4aa923f137c37086b0db47546501",
       "caption": "A row of houses along a long hilltop"
+    },
+    "1759": {
+      "sha256": "b8e4b9ff248257a829928a2c4d77b4df294129ea8fd3426c9c55e42c4c1e4c1a"
     },
     "1760": {
       "sha256": "ef57b7945c003d0f24a03866063e9020b679b497521586c0fcb94807e5905da8",
@@ -6149,6 +6404,9 @@
     "1824": {
       "sha256": "4c15dee8a3beb0278cc27e14e4f21ee2389d037568375ce301a33dd7db17e63f"
     },
+    "1826": {
+      "sha256": "34a19a2ee0206c1950aaaa4697f17e96fea315a1804e7728bddaf70810458654"
+    },
     "1828": {
       "sha256": "4bc39c2c404d5a99e36c6f97b479a04d22a2a71ea2eb22f02c91a7da44373fa3",
       "caption": "A little fox steals the grapes"
@@ -6176,11 +6434,17 @@
     "1835": {
       "sha256": "c38806f2db072b1c6e97a6e9342384945c855f45ccbf067097f3227bd8233626"
     },
+    "1837": {
+      "sha256": "4e319e161213fb1a9325338b14199d0ac2b19fd4df6e2c1888b18d8e208ceb0d"
+    },
     "1838": {
       "sha256": "06eb5d376d9c3976116f18821c0fcdddb12ad0611bfb4bd1c2abd60c51fd0b70"
     },
     "1840": {
       "sha256": "87634cde6798d5685a30ec971c9aeab7de7d607f3df155a88557f4ae41dbe15d"
+    },
+    "1841": {
+      "sha256": "e4a2cfed385a12f9f8d5c6035b970daccb26192dc17b9d2b9375887e85e89795"
     },
     "1842": {
       "sha256": "d6124ce9d228f3bd604e1e1afaa2235546efc35f8762443cbb03c1f239750d64"
@@ -6515,6 +6779,9 @@
       "author": "Joseph Schwarz",
       "licence": "Public domain"
     },
+    "1932": {
+      "sha256": "38106d841b77c9e11e8d5676067b977c0cd5d5a127c7b07f6ae24c50af36e30d"
+    },
     "1933": {
       "sha256": "25426af0947df4fc0c5761520526c68e494ed5083236835dc7bb0ca95d135bbd"
     },
@@ -6624,6 +6891,9 @@
       "author": "Danny Gotfried",
       "licence": "CC BY 4.0"
     },
+    "1965": {
+      "sha256": "88386d2728dd7bc2057f3661d39c4d60f8d6c77979b08925dcbd362683db32c5"
+    },
     "1966": {
       "sha256": "37e92226943d14480adf085eb17c5622fb95fc5038e6a42f929fb43b31fa1e5c"
     },
@@ -6632,6 +6902,9 @@
       "source": "https://commons.wikimedia.org/wiki/File:Yehuda_Avramovitz.jpeg",
       "author": "Fritz Cohen",
       "licence": "Public domain"
+    },
+    "1971": {
+      "sha256": "ffc618215d46bd97c896c267818cbb31e2c46665db62e86e4f681c6f799fc017"
     },
     "1972": {
       "sha256": "30033f2550f579cacdcc031077afc495cb2bfee1063a7bfb835351d7f1ddd001"
@@ -6672,6 +6945,12 @@
       "author": "נדב דוד",
       "licence": "CC BY-SA 4.0"
     },
+    "1982": {
+      "sha256": "b63d5ec8388aa29a62b16752148318ff145e05cbdac693dc43f6b010bed5e802"
+    },
+    "1983": {
+      "sha256": "ed95c8eba04d4a839c7dbdc9696580273084e5f76b16b18899cbf13649de560f"
+    },
     "1984": {
       "sha256": "a4375b90efc2d5e5494f2acc22f8afda8f8e66eada325a368606bea411f614e2",
       "caption": "His gift to Charlemagne: a water clock"
@@ -6685,6 +6964,9 @@
     "1987": {
       "sha256": "488af4d8025f4c9d4498ac38db56fd6c8f74789527214c22a2ec779ad92060f6"
     },
+    "1988": {
+      "sha256": "b48a6ebf641f2cc1455f7198801c7f4285a4eb717129490c12089944ad77cb93"
+    },
     "1989": {
       "sha256": "daa773b89a6d91795e0a93ea4c3363979843b2668f57be99aed032f58db2b91a",
       "source": "https://commons.wikimedia.org/wiki/File:Niels_Bohr.jpg",
@@ -6693,6 +6975,9 @@
     },
     "1991": {
       "sha256": "0463b778059e53cffc5b105e7be1c72690c452868f43c7b9fd9c712a9c803dea"
+    },
+    "1992": {
+      "sha256": "bbfa9fc77e78b33258e165a55e330e32dc86bc9b90f7beb694765267a70bce5e"
     },
     "1993": {
       "sha256": "67e626a08cf9dc9dfe663241ce791445bfd12012c1a304579e4d34c801e27a6b"
@@ -6703,6 +6988,9 @@
       "author": "Zoltan Kluger",
       "licence": "Public domain"
     },
+    "1995": {
+      "sha256": "042c466fbc0078ef8153249a7a9727dda758afc80223bb7741ad7297676159d5"
+    },
     "1996": {
       "sha256": "15aa4b09511ba01b1ca92d87f93f3db30bd65357f219009b9f5bb85f483fb803",
       "source": "https://commons.wikimedia.org/wiki/File:Aluf_Haim_Ben-David.jpg",
@@ -6711,6 +6999,9 @@
     },
     "1997": {
       "sha256": "17d4f2db4f829adf7652f42b8edacd941c6060366cbf099bf44634fe3b413f11"
+    },
+    "1998": {
+      "sha256": "504b3900917e22e3978f2a8007769df97fb8a2daaeb4ccefeba3141379f777fb"
     },
     "2000": {
       "sha256": "f2c055432c9ec274e86fa8b20eed489ea6fc7d0815d22b81ad6ac18e8ee98a12"
@@ -6741,6 +7032,18 @@
       "source": "https://commons.wikimedia.org/wiki/File:Uri_Gordon.jpg",
       "author": "Avi1111 dr. avishai teicher",
       "licence": "CC BY-SA 4.0"
+    },
+    "2009": {
+      "sha256": "26db7d9a8d4fd357ed8f0cbd133e2a63649e888a91c21eac05a70f19c2453b68"
+    },
+    "2010": {
+      "sha256": "bd079559bd9d228c37b89401246ebfc223367711f5a3780caf2c6ee1245abf36"
+    },
+    "2011": {
+      "sha256": "db179337e2ba545b11326d286ac84e1f00d035a94dd6677b07dd344863431c6c"
+    },
+    "2013": {
+      "sha256": "455bfe66175edb6f1a4df327d4eb384281c179e9062f171f60fd72dc37186801"
     },
     "2014": {
       "sha256": "1ffa6f652d98f6de81d9c7f1c5074004ad6f34c582dc33d7729835c43f2b9e8e"
