@@ -1619,9 +1619,10 @@
       "recorded_at": "2026-12-12T20:33:51Z"
     },
     "300": {
-      "sha256": "228b8c1bea504599f8af80ddde402ed04b2e3b685ea2a736acf20cedbf3a82c4",
-      "seconds": 66.63,
-      "recording_hash": "1abc86078847296b1e65cc0414b6d71e4f73edd89e1dd24c8662ee4bbbdf4143"
+      "sha256": "092ef4e9c2f484527778b8acef291c55ef5762d86786dc6e26012070b7e5a56e",
+      "seconds": 66.41,
+      "recording_hash": "69980d92e235d214832b58f9c20e4f68453530d692b67cf085da8185db2767d3",
+      "recorded_at": "2026-12-26T08:21:31Z"
     },
     "301": {
       "sha256": "f175b5063457e7eb589fd788ecb7bb5d4dea7afb57cf403b90e5322c33a626a5",
