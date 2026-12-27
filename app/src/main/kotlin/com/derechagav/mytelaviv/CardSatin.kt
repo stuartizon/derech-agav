@@ -16,7 +16,7 @@ import androidx.compose.ui.layout.positionInWindow
 import androidx.compose.ui.unit.dp
 
 /** How far the folds slide across the card for each step it moves on the screen. */
-private const val SLIDE = 0.8f
+private const val SLIDE = 0.6f
 
 /**
  * A card's satin, with two soft folds of light across it. As the card moves up or down
