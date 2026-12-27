@@ -37,8 +37,8 @@ class StoriesTest {
     val folder = TemporaryFolder()
 
     /**
-     * Where the recordings and pictures download to, with Dizengoff's recording and picture and
-     * Herzl's recording, but not his picture yet.
+     * Where the recordings and images download to, with Dizengoff's recording and image and
+     * Herzl's recording, but not his image yet.
      */
     private val recordingsDir: File by lazy {
         folder.newFolder("recordings").also { dir ->
@@ -64,26 +64,26 @@ class StoriesTest {
                 sortName = "Dizengoff, Meir",
                 text = "The first mayor of Tel Aviv.",
                 recording = dizengoffRecording,
-                picture = Picture(uri = Uri.fromFile(File(recordingsDir, "fed.webp")).toString()),
+                image = StoryImage(uri = Uri.fromFile(File(recordingsDir, "fed.webp")).toString()),
             ),
             stories.forStreet(dizengoff),
         )
     }
 
     @Test
-    fun `a picture has the caption the stories file gives it, if any`() {
+    fun `an image has the caption the stories file gives it, if any`() {
         val captioned = json.replace(""""key": "fed"""", """"key": "fed", "caption": "At the town hall"""")
 
-        assertEquals("At the town hall", Stories.fromJson(captioned, recordingsDir).forStreet(dizengoff)!!.picture!!.caption)
-        assertNull(stories.forStreet(dizengoff)!!.picture!!.caption)
+        assertEquals("At the town hall", Stories.fromJson(captioned, recordingsDir).forStreet(dizengoff)!!.image!!.caption)
+        assertNull(stories.forStreet(dizengoff)!!.image!!.caption)
     }
 
     @Test
-    fun `a story with no picture has none`() {
+    fun `a story with no image has none`() {
         val file = File(folder.root, "stories.json").apply { writeText(json) }
         File(recordingsDir, "def.mp3").writeText("file")
 
-        assertNull(Stories.read(file, recordingsDir).forStreet(street("לסל", 538))!!.picture)
+        assertNull(Stories.read(file, recordingsDir).forStreet(street("לסל", 538))!!.image)
     }
 
     @Test
@@ -95,11 +95,11 @@ class StoriesTest {
     }
 
     @Test
-    fun `a story whose picture hasn't downloaded yet is told without it`() {
+    fun `a story whose image hasn't downloaded yet is told without it`() {
         val herzl = stories.forStreet(street("הרצל", 100))!!
 
         assertEquals("Theodor Herzl", herzl.name)
-        assertNull(herzl.picture)
+        assertNull(herzl.image)
     }
 
     @Test

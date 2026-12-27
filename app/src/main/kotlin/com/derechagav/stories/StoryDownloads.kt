@@ -49,7 +49,7 @@ interface StoryDownloads {
     /** Whether the download has ever been started, as Get started does, or null until that's known. */
     val started: StateFlow<Boolean?>
 
-    /** Starts downloading the recordings and pictures the phone doesn't have yet, unless it already is. */
+    /** Starts downloading the recordings and images the phone doesn't have yet, unless it already is. */
     fun start()
 
     /** Downloads now on any connection, mobile data too, and later downloads too from now on. */
@@ -83,10 +83,10 @@ fun rememberStoryDownloads(): StoryDownloads =
  */
 const val FILES_URL = "https://files.derechagav.com"
 
-/** Where the stories' recordings and pictures are downloaded to, in the app's own files. */
+/** Where the stories' recordings and images are downloaded to, in the app's own files. */
 fun recordingsDir(context: Context) = File(context.filesDir, "recordings")
 
-/** Where the stories file is, once every story's recording and picture has downloaded. */
+/** Where the stories file is, once every story's recording and image has downloaded. */
 fun storiesFile(context: Context) = File(context.filesDir, "stories.json")
 
 /** The download of the stories into the app's own files, from their addresses on the internet. */
@@ -98,7 +98,7 @@ private fun open(url: String): InputStream = URL(url).openConnection().apply {
 }.getInputStream()
 
 /**
- * Downloads the stories' recordings and pictures in the background with Android's WorkManager, so it carries
+ * Downloads the stories' recordings and images in the background with Android's WorkManager, so it carries
  * on when the app closes and picks up after an interruption. Unless the [settings] say to use
  * mobile data, it downloads recordings only on Wi-Fi (or any connection that isn't metered) and
  * waits for one otherwise. Once the stories are on the phone, it looks for newer ones on any

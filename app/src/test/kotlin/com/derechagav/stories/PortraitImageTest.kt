@@ -30,16 +30,16 @@ import kotlin.concurrent.thread
 @RunWith(RobolectricTestRunner::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 @Config(sdk = [34])
-class PortraitPictureTest {
+class PortraitImageTest {
 
     @get:Rule
     val composeRule = createComposeRule()
 
-    // The picture is a pipe with nothing in it, so reading it waits until something opens it to
+    // The image is a pipe with nothing in it, so reading it waits until something opens it to
     // write. That happens once the screen is up, or after ten seconds if the screen waits for it.
     @Test
-    fun `a picture that's slow to read doesn't hold up the screen`() {
-        val dir = Files.createTempDirectory("pictures").toFile().apply { deleteOnExit() }
+    fun `an image that's slow to read doesn't hold up the screen`() {
+        val dir = Files.createTempDirectory("images").toFile().apply { deleteOnExit() }
         val pipe = File(dir, "slow.webp").apply { deleteOnExit() }
         check(ProcessBuilder("mkfifo", pipe.path).start().waitFor() == 0)
         val screenUp = CountDownLatch(1)
@@ -50,30 +50,30 @@ class PortraitPictureTest {
         }
 
         show(pipe)
-        composeRule.onNodeWithText("Under the picture").assertIsDisplayed()
+        composeRule.onNodeWithText("Under the image").assertIsDisplayed()
         screenUp.countDown()
         writer.join(TimeUnit.SECONDS.toMillis(10))
 
-        assertTrue("The screen waited for the picture", screenCameFirst)
+        assertTrue("The screen waited for the image", screenCameFirst)
     }
 
     @OptIn(ExperimentalTestApi::class)
     @Test
-    fun `a picture that can't be read shows the initials`() {
-        show(File("/pictures/missing.webp"))
+    fun `an image that can't be read shows the initials`() {
+        show(File("/images/missing.webp"))
 
         composeRule.waitUntilExactlyOneExists(hasText("MD"), timeoutMillis = 10_000)
     }
 
-    /** Meir Dizengoff's portrait, with the picture in [file], over some text. */
+    /** Meir Dizengoff's portrait, with the image in [file], over some text. */
     private fun show(file: File) {
-        val picture = Picture(Uri.fromFile(file).toString())
-        val story = recordedStory(id = 456, name = "Meir Dizengoff", text = "The first mayor.").copy(picture = picture)
+        val image = StoryImage(Uri.fromFile(file).toString())
+        val story = recordedStory(id = 456, name = "Meir Dizengoff", text = "The first mayor.").copy(image = image)
         composeRule.setContent {
             DerechAgavTheme {
                 Column {
                     Portrait(story, CircleShape, fontSize = 24.sp, modifier = Modifier.size(88.dp))
-                    Text("Under the picture")
+                    Text("Under the image")
                 }
             }
         }

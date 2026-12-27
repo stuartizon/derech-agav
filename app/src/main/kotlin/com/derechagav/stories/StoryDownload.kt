@@ -10,14 +10,14 @@ import java.security.MessageDigest
 fun percentOf(done: Int, total: Int) = if (total == 0) 100 else done * 100 / total
 
 /**
- * A story's recording or picture to download: the [name] it's kept under, the [sha256] its bytes
+ * A story's recording or image to download: the [name] it's kept under, the [sha256] its bytes
  * have, and its [path] under the manifest's base address. A recording is named by its SHA-256,
- * which it's checked against. A picture is named by its key, and isn't checked, so its [sha256]
- * is null: HTTPS is enough for a picture.
+ * which it's checked against. An image is named by its key, and isn't checked, so its [sha256]
+ * is null: HTTPS is enough for an image.
  */
 data class StoryFile(val name: String, val sha256: String?, val path: String) {
     companion object {
-        /** The stories' recordings and pictures, from the stories file. */
+        /** The stories' recordings and images, from the stories file. */
         fun listFromJson(json: String): List<StoryFile> {
             val stories = JSONObject(json).getJSONArray("stories")
             return (0 until stories.length()).flatMap { i ->
@@ -62,11 +62,11 @@ class StoryDownload(
 
     private fun fileFor(file: StoryFile) = File(dir, file.name)
 
-    /** Whether every story, with its recording and picture, has downloaded once. */
+    /** Whether every story, with its recording and image, has downloaded once. */
     val isComplete: Boolean get() = storiesFile.exists()
 
     /**
-     * How many recordings and pictures newer stories, found but not yet downloaded, are waiting for, such as on
+     * How many recordings and images newer stories, found but not yet downloaded, are waiting for, such as on
      * mobile data. 0 when there are none, and before the first download is complete.
      */
     fun waitingRecordings(): Int {
@@ -80,7 +80,7 @@ class StoryDownload(
         if (isComplete) JSONObject(storiesFile.readText()).getJSONArray("stories").length() else 0
 
     /**
-     * How far the download has got, as a percentage of the recordings and pictures it has, from the files on
+     * How far the download has got, as a percentage of the recordings and images it has, from the files on
      * the phone, so it's known between tries too. 0 before it has the stories file.
      */
     fun percentDone(): Int {
@@ -104,7 +104,7 @@ class StoryDownload(
         if (newerFile.exists() && newerFile.renameTo(storiesFile)) deleteUnused()
     }
 
-    /** Deletes the recordings and pictures the stories don't use, such as old takes. */
+    /** Deletes the recordings and images the stories don't use, such as old takes. */
     private fun deleteUnused() {
         val used = StoryFile.listFromJson(storiesFile.readText()).map { it.name }.toSet()
         dir.listFiles { file -> file.extension in setOf("mp3", "webp") && file.name !in used }?.forEach { it.delete() }
@@ -114,7 +114,7 @@ class StoryDownload(
     /**
      * Fetches the manifest under [baseUrl], where every file is, and, unless it points to stories
      * the phone has,
-     * downloads the stories file and the recordings and pictures it doesn't have yet, calling [onProgress] with
+     * downloads the stories file and the recordings and images it doesn't have yet, calling [onProgress] with
      * how many files it has, of how many, after each. It throws an [IOException] if a file can't
      * download, as when the connection drops, or comes with the wrong hash, keeping those it has,
      * so the next try carries on from there.

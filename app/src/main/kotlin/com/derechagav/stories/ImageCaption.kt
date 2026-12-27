@@ -9,10 +9,10 @@ import androidx.compose.ui.unit.sp
 import com.derechagav.ui.theme.BrandFontFamily
 import com.derechagav.ui.theme.InkMuted
 
-/** The small line under the portrait: the [picture]'s caption, if its scene needs explaining. */
+/** The small line under the portrait: the [image]'s caption, if its scene needs explaining. */
 @Composable
-fun PictureCaption(picture: Picture, modifier: Modifier = Modifier) {
-    val text = picture.caption ?: return
+fun ImageCaption(image: StoryImage, modifier: Modifier = Modifier) {
+    val text = image.caption ?: return
     Text(
         text = text,
         fontFamily = BrandFontFamily,

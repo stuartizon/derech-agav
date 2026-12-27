@@ -42,25 +42,25 @@ fun downloadedRecordings(stories: String): File {
 }
 
 /**
- * Meir Dizengoff's picture, from Wikimedia Commons, cropped as the pipeline crops pictures, as if
+ * Meir Dizengoff's image, from Wikimedia Commons, cropped as the pipeline crops images, as if
  * downloaded.
  */
-fun dizengoffPicture(): Picture {
+fun dizengoffImage(): StoryImage {
     val file = Files.createTempFile("dizengoff", ".webp").toFile().apply { deleteOnExit() }
-    Picture::class.java.getResourceAsStream("/pictures/dizengoff.webp")!!.use { input ->
+    StoryImage::class.java.getResourceAsStream("/images/dizengoff.webp")!!.use { input ->
         file.outputStream().use { input.copyTo(it) }
     }
-    return Picture(uri = Uri.fromFile(file).toString())
+    return StoryImage(uri = Uri.fromFile(file).toString())
 }
 
 /**
- * A public-domain picture from Wikimedia Commons, [name].webp in the test pictures, small and
- * cropped as the pipeline crops pictures, as if downloaded.
+ * A public-domain image from Wikimedia Commons, [name].webp in the test images, small and
+ * cropped as the pipeline crops images, as if downloaded.
  */
-fun testPicture(name: String): Picture {
+fun testImage(name: String): StoryImage {
     val file = Files.createTempFile(name, ".webp").toFile().apply { deleteOnExit() }
-    Picture::class.java.getResourceAsStream("/pictures/$name.webp")!!.use { input ->
+    StoryImage::class.java.getResourceAsStream("/images/$name.webp")!!.use { input ->
         file.outputStream().use { input.copyTo(it) }
     }
-    return Picture(uri = Uri.fromFile(file).toString())
+    return StoryImage(uri = Uri.fromFile(file).toString())
 }

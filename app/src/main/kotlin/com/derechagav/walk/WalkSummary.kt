@@ -9,6 +9,6 @@ import com.derechagav.stories.Story
  */
 data class WalkSummary(val minutes: Int, val streets: Int, val newStreets: Int, val newStories: List<Story>) {
 
-    /** The new stories, those with a picture first, so the faces shown are faces where they can be. */
-    val faces: List<Story> get() = newStories.sortedBy { it.picture == null }
+    /** The new stories, those with an image first, so the faces shown are faces where they can be. */
+    val faces: List<Story> get() = newStories.sortedBy { it.image == null }
 }

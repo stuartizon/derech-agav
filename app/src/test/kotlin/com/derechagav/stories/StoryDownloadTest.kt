@@ -40,8 +40,8 @@ class StoryDownloadTest {
 
     private fun audio(bytes: ByteArray) = "$baseUrl/app/audio/${sha256(bytes)}.mp3"
 
-    /** Where the picture with this [key] is: pictures are named by what they're made from, not their bytes. */
-    private fun picture(key: String) = "$baseUrl/app/images/$key.webp"
+    /** Where the image with this [key] is: images are named by what they're made from, not their bytes. */
+    private fun image(key: String) = "$baseUrl/app/images/$key.webp"
 
     /** A stories file with a story for each of these recordings. */
     private fun storiesFile(vararg recordings: ByteArray): ByteArray {
@@ -109,32 +109,32 @@ class StoryDownloadTest {
         assertArrayEquals(herzl, download.fileFor(sha256(herzl)).readBytes())
     }
 
-    private val dizengoffPicture = "Dizengoff's picture".toByteArray()
+    private val dizengoffImage = "Dizengoff's image".toByteArray()
 
     private val dizengoffKey = "d1z"
 
-    /** The same stories, with a picture for Dizengoff's story. */
-    private val pictured by lazy {
+    /** The same stories, with an image for Dizengoff's story. */
+    private val illustrated by lazy {
         val json = JSONObject(String(stories))
         json.getJSONArray("stories").getJSONObject(0).put("picture", JSONObject().put("key", dizengoffKey))
         json.toString().toByteArray()
     }
 
-    private val dizengoffPictureFile by lazy { File(dir, "$dizengoffKey.webp") }
+    private val dizengoffImageFile by lazy { File(dir, "$dizengoffKey.webp") }
 
     @Test
-    fun `downloads each story's picture with its recording, named by its key`() {
-        publish(pictured)
-        server[picture(dizengoffKey)] = dizengoffPicture
+    fun `downloads each story's image with its recording, named by its key`() {
+        publish(illustrated)
+        server[image(dizengoffKey)] = dizengoffImage
 
         download.download(baseUrl)
 
-        assertArrayEquals(dizengoffPicture, dizengoffPictureFile.readBytes())
+        assertArrayEquals(dizengoffImage, dizengoffImageFile.readBytes())
     }
 
     @Test
-    fun `isn't complete until every picture has downloaded too`() {
-        publish(pictured)
+    fun `isn't complete until every image has downloaded too`() {
+        publish(illustrated)
 
         downloadExpectingFailure()
 
@@ -142,9 +142,9 @@ class StoryDownloadTest {
     }
 
     @Test
-    fun `counts pictures in how far it has got`() {
-        publish(pictured)
-        server[picture(dizengoffKey)] = dizengoffPicture
+    fun `counts images in how far it has got`() {
+        publish(illustrated)
+        server[image(dizengoffKey)] = dizengoffImage
         val progress = mutableListOf<Pair<Int, Int>>()
 
         download.download(baseUrl) { done, total -> progress += done to total }
@@ -153,9 +153,9 @@ class StoryDownloadTest {
     }
 
     @Test
-    fun `switching deletes the pictures the newer stories don't show`() {
-        publish(pictured)
-        server[picture(dizengoffKey)] = dizengoffPicture
+    fun `switching deletes the images the newer stories don't show`() {
+        publish(illustrated)
+        server[image(dizengoffKey)] = dizengoffImage
         download.download(baseUrl)
         publish(newer)
         server[audio(newTake)] = newTake
@@ -163,7 +163,7 @@ class StoryDownloadTest {
 
         download.switchToNewer()
 
-        assertFalse(dizengoffPictureFile.exists())
+        assertFalse(dizengoffImageFile.exists())
     }
 
     @Test
@@ -424,7 +424,7 @@ class StoryDownloadTest {
     }
 
     @Test
-    fun `reads the recordings and pictures from the stories file, as paths under the manifest's base address`() {
+    fun `reads the recordings and images from the stories file, as paths under the manifest's base address`() {
         val json = """
             {"format": 3, "stories": [
               {"id": 456, "name": "Meir Dizengoff", "text": "T.", "streets": [404],

@@ -14,11 +14,11 @@ import com.derechagav.ui.theme.SeaLight
 
 /**
  * The [story]'s portrait for the lock screen and the notification, [size] pixels square: its
- * picture, or, as in the app, its initials on light sea if it has none.
+ * image, or, as in the app, its initials on light sea if it has none.
  */
 fun portraitArt(context: Context, story: Story, size: Int = 512): Bitmap {
-    story.picture?.let { picture ->
-        BitmapFactory.decodeFile(Uri.parse(picture.uri).path)?.let { return Bitmap.createScaledBitmap(it, size, size, true) }
+    story.image?.let { image ->
+        BitmapFactory.decodeFile(Uri.parse(image.uri).path)?.let { return Bitmap.createScaledBitmap(it, size, size, true) }
     }
     return initialsArt(context, story.name, size)
 }

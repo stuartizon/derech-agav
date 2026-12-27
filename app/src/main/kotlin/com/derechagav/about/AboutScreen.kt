@@ -62,7 +62,7 @@ fun AboutScreen(
         color = Sand,
         modifier = if (showLicenses) Modifier.fillMaxSize().clearAndSetSemantics {} else Modifier.fillMaxSize(),
     ) {
-        // The picture at the top scrolls away with the rest, back arrow and all.
+        // The image at the top scrolls away with the rest, back arrow and all.
         Column(Modifier.verticalScroll(rememberScrollState()).navigationBarsPadding()) {
             AboutHeader(version = version, onBack = onBack)
             Column(
