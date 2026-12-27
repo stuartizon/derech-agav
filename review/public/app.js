@@ -85,9 +85,7 @@ function card(story) {
   heading.append(number);
   const listen = element("div", "listen");
   listen.append(element("span", null, duration(story.recording.seconds)), play);
-  const more = element("div", "more");
-  more.append(about(story), listen);
-  item.append(picture(story), heading, more);
+  item.append(picture(story), heading, listen, about(story));
   return item;
 }
 
