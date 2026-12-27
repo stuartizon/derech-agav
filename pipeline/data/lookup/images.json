@@ -230,7 +230,7 @@
       "sha256": "f6073a910684dbdf70e6cf06a448fc3c600deb218019a4f28c9f5ef33abcd20b"
     },
     "72": {
-      "sha256": "be2509a9f572631eedd5b0f174d81cf6c7e579e6f986c51cb8c18a6b3958024a"
+      "sha256": "775d6bbbccef301249217ee9104f6403db683363c1e5b1faf36554d705315b3b"
     },
     "73": {
       "sha256": "7aefae78fa30028fbbe359102b97479e46b216319eea796acb59beb47e6845b5"
@@ -270,7 +270,7 @@
       "sha256": "4373dc95f3a395545094aee6ce5b0752bf2eda5e7ed718ecbedaf0a88c09d2b3"
     },
     "84": {
-      "sha256": "12702fc728636ae15731303badf086430c7c2acd18145df47789063b1c7331b2",
+      "sha256": "df9e8274597641e19089bc4c38ad8a051ce5a7274d3167961a1b02091bcbfb4c",
       "caption": "Spreading a tablecloth over Joseph Karo's table"
     },
     "85": {
@@ -1277,7 +1277,7 @@
       "caption": "A 2,000-year-old boat comes out of the mud"
     },
     "396": {
-      "sha256": "8f98fd982cc950eecf075bef3e1b03e9b4cb221a18bbb9d524d4bfe598d13fa6"
+      "sha256": "691928b81697c2a781768f1aa335fba2fbdd30e4d55a5ea7654c2541a9c14bf7"
     },
     "397": {
       "sha256": "2115de8bed91462794d5dcf72828df44ec4b25ea263f23918d7cc0656d2ff86d",
@@ -1571,7 +1571,7 @@
       "sha256": "99fcf217b565244f52e96a078eaa2078dd7518d76372fc41683e3f5a97bf942d"
     },
     "492": {
-      "sha256": "2bd2270506c601318c561e14a142b61bc7ddf93e667c665fe32a9f9abb3916f3"
+      "sha256": "f93531441701dd0062eb565dcd3b2e349a8c6f55744952b20c7cab42df2de573"
     },
     "493": {
       "sha256": "aac73245f30c1f48c30965bf48926151fa8ee6fedb519632563e184984759c96"
@@ -1652,7 +1652,7 @@
       "sha256": "3a3b40bbcf775fbd2c9fd14a58397ae752d1a2b478ca154f8fe7950cbdd4c381"
     },
     "519": {
-      "sha256": "9a8b10c393753d60a2ae811b88f1a6ee653b38f55503a3b416ffe14d887474d5"
+      "sha256": "0ba1405c1f9f34648386399585212b92ca6a5a11c25a38fe91df850586cfe598"
     },
     "520": {
       "sha256": "a0518c06a6452359b5ec1b446155c1d61cdbb938ea5c28901b5117e6e1423170",
@@ -2552,7 +2552,7 @@
       "sha256": "7b283714eaf6d5de002180f5fb90dcd6e4eae65e3b1a403de6fe6a62b98fe581"
     },
     "800": {
-      "sha256": "24b8fcb6126d00f20f3376c6dbca365742b44a0083fa9d73ef98de10d50c7a7f"
+      "sha256": "f8bbf454650fdf589b8b713bddaab17264a3969b79c2c4b1547ce905ccae977d"
     },
     "801": {
       "sha256": "34bd2adf9de7fc8cd4f730addf20867315c9c4a0810425544d898fd3d945b9cc",
@@ -3925,7 +3925,7 @@
       "sha256": "eef9648cc9d7ace362d0ce9fa1532c4d8b291849d5a5ff3b1ec43dc78c62d0e5"
     },
     "1238": {
-      "sha256": "f86accc65afad9039fb7ff30b634438da8d8fe3ca44d7cc8e45c93b614c71bbb"
+      "sha256": "65ea800ba9d04e6abc8fa38c0f54b035c1f04ca7f4a7306d07e00d8dd064e95b"
     },
     "1240": {
       "sha256": "0c9140714a1feccdd14e1ca7cce2e888fb6fde190403b2be9a9bd5c227355c26"
@@ -6043,7 +6043,7 @@
       "sha256": "a086e75a808688f831527add253832fcf1275d38e98aa4b25f844c591a879f69"
     },
     "1917": {
-      "sha256": "dddc47416471fb0242ad03e7a9c3989fe89e290e975724649562b08d7d75b378",
+      "sha256": "d4dc0db492e45ded4e5357d821debcfa3a4b64dc42041aada0568460063f5e6d",
       "caption": "Singing beside the cantor"
     },
     "1918": {
