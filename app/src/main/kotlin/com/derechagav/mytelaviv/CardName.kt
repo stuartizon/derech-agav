@@ -25,12 +25,16 @@ import androidx.compose.ui.unit.sp
 import com.derechagav.ui.theme.BrandFontFamily
 
 private val Cream = Color(0xFFFFF9E8)
-private val NameSize = 14.sp
+/** The largest size at which every story's name fits on two lines, on a phone 360 dp wide. */
+private val NameSize = 12.5.sp
 private const val NAME_LINE_HEIGHT = 1.27f
 
-/** The largest size, down from the usual one, that fits a name in its space without splitting a word. */
+/**
+ * Names are all [NameSize], unless the phone's text is set larger and one no longer fits. Then it's
+ * the largest size that fits without splitting a word.
+ */
 private data object NameAutoSize : TextAutoSize {
-    private val sizes = listOf(NameSize, 13.5.sp, 13.sp, 12.5.sp, 12.sp, 11.5.sp, 11.sp, 10.5.sp, 10.sp)
+    private val sizes = listOf(NameSize, 12.sp, 11.5.sp, 11.sp, 10.5.sp, 10.sp)
 
     override fun TextAutoSizeLayoutScope.getFontSize(constraints: Constraints, text: AnnotatedString): TextUnit =
         sizes.firstOrNull { size ->
@@ -42,7 +46,7 @@ private data object NameAutoSize : TextAutoSize {
 
 /**
  * The [name] on a story's card, on a cream plate with a gold edge. The plate always has room for
- * two lines, so cards stay the same height, and a longer name is set smaller to fit.
+ * two lines, so cards stay the same height.
  */
 @Composable
 fun CardName(name: String, color: Color, modifier: Modifier = Modifier) {
