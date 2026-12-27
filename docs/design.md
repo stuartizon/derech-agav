@@ -75,7 +75,6 @@ In My Tel Aviv, each story you've heard is a card to collect, two in a row.
 - **Satin:** two soft folds of light, which slide the other way as the card scrolls, at 0.6 of its speed, as if the light stayed where it was. The gold keeps still, as moving it too is too much shine at once. Nothing moves while nothing scrolls.
 - **Colors:** 17 jewel colors. A story always has the same one, but it doesn't mean anything yet.
 - **Size:** all cards are the same, and so are the names, at 12.5 sp, the largest at which every one fits on two lines. Only when the phone's text is set larger does a name that no longer fits shrink.
-- **Gloss:** a band of light crosses the cards once when the page opens, then every 45 seconds. There's none when animations are turned off on the phone.
 
 ## App icon
 

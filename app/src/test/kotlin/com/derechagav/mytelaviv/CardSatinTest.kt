@@ -54,8 +54,6 @@ class CardSatinTest {
                 MyTelAvivScreen(Collected(stories, streets = 30, allStories = 1851, allStreets = 1930), onBack = {}, onAbout = {})
             }
         }
-        // Once the gloss has crossed, only the satin can change how the card looks.
-        composeRule.mainClock.advanceTimeBy(5_000)
         scrollBy(300f)
         val before = card()
 
