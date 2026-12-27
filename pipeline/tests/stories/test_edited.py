@@ -11,13 +11,13 @@ def story(id: int, text: str = "Poet.", recording: str = "r1", image: str | None
         "name": f"Story {id}",
         "text": text,
         "recording": {"sha256": recording, "seconds": 4},
-        **({"picture": {"key": image, "credit": {"author": "A"}}} if image else {}),
+        **({"image": {"key": image, "credit": {"author": "A"}}} if image else {}),
         "streets": [id * 10],
     }
 
 
 def stories(*items: dict) -> dict:
-    return {"format": 3, "stories": list(items)}
+    return {"format": 4, "stories": list(items)}
 
 
 RECORDINGS = {
