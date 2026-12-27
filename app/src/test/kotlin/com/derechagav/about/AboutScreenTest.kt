@@ -121,6 +121,11 @@ class AboutScreenTest {
     }
 
     @Test
+    fun `says the pictures are made with Gemini`() {
+        composeRule.onNodeWithText("Artist's impressions, made with Google Gemini.").performScrollTo().assertIsDisplayed()
+    }
+
+    @Test
     fun `links to the source code on GitHub`() {
         composeRule.onNodeWithText("Source code on GitHub").performScrollTo().performClick()
 

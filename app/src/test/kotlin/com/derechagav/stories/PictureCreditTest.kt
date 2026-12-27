@@ -1,13 +1,8 @@
 package com.derechagav.stories
 
-import androidx.compose.ui.semantics.SemanticsProperties
-import androidx.compose.ui.test.SemanticsMatcher
-import androidx.compose.ui.test.assert
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onNodeWithText
-import org.junit.Assert.assertEquals
-import org.junit.Assert.assertNull
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -27,43 +22,18 @@ class PictureCreditTest {
     )
 
     @Test
-    fun `credits a CC picture's author and licence`() {
-        assertEquals("Ephraim Moses Lilien, CC BY-SA 4.0", creditText(herzl))
-    }
-
-    @Test
-    fun `credits only the licence when the author isn't known`() {
-        assertEquals("CC BY 4.0", creditText(herzl.copy(author = null, licence = "CC BY 4.0")))
-        assertEquals("CC BY 4.0", creditText(herzl.copy(author = "Unknown author", licence = "CC BY 4.0")))
-        assertEquals("CC BY 4.0", creditText(herzl.copy(author = "Unknown", licence = "CC BY 4.0")))
-    }
-
-    @Test
-    fun `a picture free of copyright needs no credit`() {
-        assertNull(creditText(herzl.copy(licence = "Public domain")))
-        assertNull(creditText(herzl.copy(licence = "PD-old-70")))
-        assertNull(creditText(herzl.copy(licence = "CC0")))
-        assertNull(creditText(herzl.copy(licence = "No restrictions")))
-    }
-
-    @Test
-    fun `a caption takes the credit's place`() {
+    fun `says what the picture shows`() {
         composeRule.setContent {
-            PictureCredit(Picture(uri = "", credit = herzl, caption = "Pelted with etrogs in the Temple at Sukkot"))
+            PictureCredit(Picture(uri = "", caption = "Pelted with etrogs in the Temple at Sukkot"))
         }
 
         composeRule.onNodeWithText("Pelted with etrogs in the Temple at Sukkot").assertIsDisplayed()
-        composeRule.onNodeWithText("Ephraim Moses Lilien", substring = true).assertDoesNotExist()
     }
 
     @Test
-    fun `the credit is plain text, not a link`() {
+    fun `a picture with no caption has nothing under it`() {
         composeRule.setContent { PictureCredit(Picture(uri = "", credit = herzl)) }
 
-        composeRule.onNodeWithText("Ephraim Moses Lilien, CC BY-SA 4.0").assert(
-            SemanticsMatcher("has no links") { node ->
-                node.config.getOrElse(SemanticsProperties.Text) { emptyList() }.all { it.getLinkAnnotations(0, it.length).isEmpty() }
-            },
-        )
+        composeRule.onNodeWithText("Ephraim Moses Lilien", substring = true).assertDoesNotExist()
     }
 }
