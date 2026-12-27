@@ -67,7 +67,7 @@ flowchart TD
     audio("app/audio/&lt;sha256&gt;.mp3")
     images("app/images/&lt;sha256&gt;.webp")
     stories("app/stories/&lt;sha256&gt;.json")
-    manifest("app/manifest/v3.json")
+    manifest("app/manifest/v4.json")
 
     r2osm --> buildMap & buildShapes
     streetIndex --> buildMap & buildShapes
@@ -418,13 +418,13 @@ On a merge to `main` that changes the stories, the map or its style, the Pipelin
 
 1. `build-stories` builds the stories file. It comes out the same for the same stories, so building it when only the map changed leaves it as it is.
 2. `build-manifest` checks that every recording and image the stories file lists is on R2, under `app/audio/`, where Record stories uploads them, and `app/images/`, where `add-image` does, and fails if one isn't. Then it writes the manifest, with the map publish-map just built, or else the map the manifest on R2 names now, and the map style, `src/derech_agav_pipeline/map/style.json`.
-3. CI uploads the stories file under its SHA-256, `app/stories/<sha256>.json`, and the style, `app/style/<sha256>.json`, which never change, then the manifest, `app/manifest/v3.json`, last.
+3. CI uploads the stories file under its SHA-256, `app/stories/<sha256>.json`, and the style, `app/style/<sha256>.json`, which never change, then the manifest, `app/manifest/v4.json`, last.
 
 The manifest is the only file on R2 that changes, and the only one with a version in its name. Every other file is named by its SHA-256, so a new version is a new file. The manifest is small, cached for five minutes, and says which stories file and which map are current:
 
 ```json
 {
-  "format": 2,
+  "format": 4,
   "stories": {"sha256": "<sha256>"},
   "map": {
     "tiles": {"sha256": "<sha256>"},
@@ -438,4 +438,4 @@ Each is at a path made from its hash: `app/stories/<sha256>.json`, `app/map/<sha
 
 The app finds the manifest and every file under one address, `https://files.derechagav.com`. It's our own domain, so the files can move elsewhere by pointing it there, without a new app.
 
-`format` and the `v3` in its address are the manifest's format version, not the stories' version: fixing a story keeps them at 3. They cover everything the manifest points to, the map included, and only go up for a change an installed app can't read, such as renaming a field it uses or a layer of the map; then CI writes both the old and new manifest while older apps are still installed. (Going from 1 to 2, when the addresses left the stories file, only debug builds were out, so the old `app/v1/manifest.json` was left as it was: older builds keep the stories they have and get no more updates. The same went for 2 to 3, when story IDs became numbers.) A new field an older app can ignore doesn't count. Running the Pipeline workflow by hand from the Actions tab, on `main`, builds the map again and publishes it and the stories whether or not they changed.
+`format` and the `v4` in its address are the manifest's format version, not the stories' version: fixing a story keeps them at 4. They cover everything the manifest points to, the map included, and only go up for a change an installed app can't read, such as renaming a field it uses or a layer of the map; then CI writes both the old and new manifest while older apps are still installed. (Going from 1 to 2, when the addresses left the stories file, only debug builds were out, so the old `app/v1/manifest.json` was left as it was: older builds keep the stories they have and get no more updates. The same went for 2 to 3, when story IDs became numbers, and 3 to 4, when a story's `picture` became its `image`.) A new field an older app can ignore doesn't count. Running the Pipeline workflow by hand from the Actions tab, on `main`, builds the map again and publishes it and the stories whether or not they changed.

@@ -3,7 +3,7 @@
 Every other file the app downloads is stored under its own SHA-256 and never changes, so the
 manifest is the only file that does. The app checks it now and then, and new stories or a new map
 reach it when the manifest points to them. Its address has the manifest's format number in it,
-`app/manifest/v3.json`, so an app only ever reads a format it understands.
+`app/manifest/v4.json`, so an app only ever reads a format it understands.
 
 Its `stories` entry gives the stories file's SHA-256, which says where it is
 (`app/stories/<sha256>.json`) and lets the app check what it downloads. Its `map` entry does the
@@ -18,7 +18,7 @@ import json
 from collections.abc import Callable
 from pathlib import Path
 
-FORMAT = 3
+FORMAT = 4
 
 
 def map_entry(
@@ -60,7 +60,7 @@ def missing_files(stories_path: Path, exists: Callable[[str], bool]) -> list[str
         for s in stories
         for name in (
             f"{s['recording']['sha256']}.mp3",
-            *([f"{s['picture']['key']}.webp"] if "picture" in s else []),
+            *([f"{s['image']['key']}.webp"] if "image" in s else []),
         )
     ]
     return [name for name in names if not exists(name)]

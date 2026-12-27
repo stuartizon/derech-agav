@@ -17,7 +17,7 @@ from pathlib import Path
 
 from .sort_name import is_person, sort_name
 
-FORMAT = 3
+FORMAT = 4
 
 
 def build_stories(
@@ -49,7 +49,7 @@ def build_stories(
                 "sha256": recorded[key]["sha256"],
                 "seconds": recorded[key]["seconds"],
             },
-            **({"picture": _image(listed[key])} if key in listed else {}),
+            **({"image": _image(listed[key])} if key in listed else {}),
             "streets": sorted(streets[entry["id"]]),
         }
         for entry in guide["entries"]

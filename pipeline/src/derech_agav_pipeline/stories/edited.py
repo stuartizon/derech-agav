@@ -58,8 +58,8 @@ def _changed(story: dict, before: dict | None) -> bool:
     """Whether the story is new, or its text, recording or image is different."""
     if before is None:
         return True
-    image = (story.get("picture") or {}).get("key")
-    image_before = (before.get("picture") or {}).get("key")
+    image = (story.get("image") or {}).get("key")
+    image_before = (before.get("image") or {}).get("key")
     return (
         story["text"] != before["text"]
         or story["recording"]["sha256"] != before["recording"]["sha256"]
