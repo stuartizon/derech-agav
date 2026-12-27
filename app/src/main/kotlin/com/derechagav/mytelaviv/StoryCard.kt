@@ -50,7 +50,7 @@ fun StoryCard(story: Story, modifier: Modifier = Modifier) {
             .clip(CardShape)
             .background(CardGold)
             .padding(1.8.dp)
-            .background(satin(colors), RoundedCornerShape(4.5.dp))
+            .satin(colors)
             .padding(8.dp),
     ) {
         Portrait(
@@ -62,15 +62,6 @@ fun StoryCard(story: Story, modifier: Modifier = Modifier) {
         CardName(story.name, colors.dark, Modifier.fillMaxWidth().padding(horizontal = 1.5.dp))
     }
 }
-
-/** Two soft folds of light across the card. */
-private fun satin(colors: CardColors) = Brush.linearGradient(
-    0f to colors.dark,
-    0.26f to colors.bright,
-    0.52f to colors.dark,
-    0.76f to colors.bright,
-    1f to colors.dark,
-)
 
 /** Two gold lines round what's inside, with a [gap] colored one between them. */
 private fun Modifier.doubleGoldLine(gap: Color) = this

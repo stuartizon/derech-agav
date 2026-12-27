@@ -72,6 +72,7 @@ Street labels are plain white, and streets with only a municipal number have non
 In My Tel Aviv, each story you've heard is a card to collect, two in a row.
 
 - **Card:** satin in a jewel color with a thin gold edge, the whole image in a double gold line with square corners, and the name in Rubik Medium on a cream plate with a gold edge, in the dark of the card's color.
+- **Satin:** two soft folds of light, which slide a little the other way as the card scrolls, as if the light stayed where it was. Nothing moves while nothing scrolls.
 - **Colors:** 17 jewel colors. A story always has the same one, but it doesn't mean anything yet.
 - **Size:** all cards are the same, and so are the names, at 12.5 sp, the largest at which every one fits on two lines. Only when the phone's text is set larger does a name that no longer fits shrink.
 - **Gloss:** a band of light crosses the cards once when the page opens, then every 45 seconds. There's none when animations are turned off on the phone.
