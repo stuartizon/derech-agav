@@ -63,9 +63,18 @@ Street labels are plain white, and streets with only a municipal number have non
 ## Images
 
 - Every story's image is a [Gemini image](gemini-portraits.md): one painted style in muted colors, not the app's own, showing one scene that's still clear at icon size.
-- A rounded square in the players, a circle in collections.
+- A rounded square in the players, a circle in the walk's summary, and the whole square, uncropped, on the cards in My Tel Aviv.
 - An image has a small line under it only when its scene needs explaining, in a few words with no full stop. The space for it stays, so nothing moves between stories.
 - No image: initials on light sea. While an image loads: plain light sea.
+
+## Story cards
+
+In My Tel Aviv, each story you've heard is a card to collect, three in a row.
+
+- **Card:** satin in a jewel color with a thin gold edge, the whole image in a double gold line with square corners, and the name in Rubik Medium on a cream plate with a gold edge, in the dark of the card's color.
+- **Colors:** 17 jewel colors. A story always has the same one, but it doesn't mean anything yet.
+- **Size:** all cards are the same. The plate has room for two lines, and a name that needs more is set smaller.
+- **Gloss:** a band of light crosses the cards once when the page opens, then every 45 seconds. There's none when animations are turned off on the phone.
 
 ## App icon
 

@@ -16,6 +16,7 @@ import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.GridItemSpan
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.items
+import androidx.compose.foundation.lazy.grid.itemsIndexed
 import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -57,24 +58,21 @@ fun MyTelAvivScreen(collected: Collected?, onBack: () -> Unit, onAbout: () -> Un
             if (collected == null) return@Column
             var tab by rememberSaveable { mutableStateOf(MyTelAvivTab.Stories) }
             var query by rememberSaveable { mutableStateOf("") }
+            val gloss = rememberCardGloss()
             // The stories scroll behind the phone's buttons, but the last ones stop clear of them.
             val navigationBar = WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding()
             LazyVerticalGrid(
                 columns = GridCells.Fixed(3),
-                horizontalArrangement = Arrangement.spacedBy(12.dp),
-                verticalArrangement = Arrangement.spacedBy(if (tab == MyTelAvivTab.Neighborhoods) 8.dp else 16.dp),
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                verticalArrangement = Arrangement.spacedBy(8.dp),
                 contentPadding = PaddingValues(start = 20.dp, end = 20.dp, top = 8.dp, bottom = 32.dp + navigationBar),
             ) {
                 item(span = { GridItemSpan(maxLineSpan) }) {
                     if (collected.stories.isEmpty()) {
-                        CollectedCounts(collected, Modifier.padding(bottom = 8.dp))
+                        CollectedCounts(collected, Modifier.padding(bottom = 16.dp))
                         return@item
                     }
-                    // 16 dp from what's under it on either tab, though the neighborhoods are closer together.
-                    Column(
-                        verticalArrangement = Arrangement.spacedBy(12.dp),
-                        modifier = Modifier.padding(bottom = if (tab == MyTelAvivTab.Neighborhoods) 8.dp else 0.dp),
-                    ) {
+                    Column(verticalArrangement = Arrangement.spacedBy(12.dp), modifier = Modifier.padding(bottom = 8.dp)) {
                         CollectedCounts(collected)
                         MyTelAvivTabs(tab, onSelect = { tab = it })
                     }
@@ -88,13 +86,13 @@ fun MyTelAvivScreen(collected: Collected?, onBack: () -> Unit, onAbout: () -> Un
                     return@LazyVerticalGrid
                 }
                 item(span = { GridItemSpan(maxLineSpan) }) {
-                    StorySearchField(query, onQueryChange = { query = it })
+                    StorySearchField(query, onQueryChange = { query = it }, modifier = Modifier.padding(bottom = 8.dp))
                 }
                 val found = storiesMatching(collected.stories, query)
                 if (found.isEmpty()) {
                     item(span = { GridItemSpan(maxLineSpan) }) { NoStoriesMatch(query) }
                 } else {
-                    items(found, key = { it.id }) { story -> StoryHeard(story) }
+                    itemsIndexed(found, key = { _, story -> story.id }) { i, story -> StoryCard(story, Modifier.cardGloss(gloss, i)) }
                 }
             }
         }
