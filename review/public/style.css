@@ -148,19 +148,6 @@ h2 {
   overflow-wrap: anywhere;
 }
 
-.listen {
-  display: flex;
-  gap: 0.4rem;
-  align-items: center;
-  color: var(--muted);
-  font-size: 0.85rem;
-}
-
-/* Level with the bottom of the name, which is in larger type. */
-.listen span {
-  margin-top: 0.15rem;
-}
-
 .number {
   color: var(--muted);
   font-size: 0.85rem;
@@ -263,12 +250,12 @@ audio {
     gap: 1.5rem 1rem;
   }
 
-  /* The names need the full width, so the length and button go beside the text's dropdown. */
+  /* The names need the full width, so the play button goes beside the text's dropdown. */
   h2 {
     grid-column: 1 / -1;
   }
 
-  .listen {
+  .play {
     grid-area: 3 / 2;
     z-index: 1;
   }

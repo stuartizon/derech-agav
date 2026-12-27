@@ -1,7 +1,6 @@
 // The review site's page: a grid of the published stories, and a player for the one picked to hear.
 
 import {
-  duration,
   EDITED,
   MANIFEST,
   pictureUrl,
@@ -83,9 +82,7 @@ function card(story) {
   play.addEventListener("click", () => toggle(story));
   const heading = element("h2", null, `${story.name} `);
   heading.append(number);
-  const listen = element("div", "listen");
-  listen.append(element("span", null, duration(story.recording.seconds)), play);
-  item.append(picture(story), heading, listen, about(story));
+  item.append(picture(story), heading, play, about(story));
   return item;
 }
 

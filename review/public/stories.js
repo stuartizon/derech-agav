@@ -21,12 +21,6 @@ export function pictureUrl(story) {
   return story.picture ? `/app/images/${story.picture.key}.webp` : null;
 }
 
-/** A length in seconds as minutes and seconds, such as 1:15. */
-export function duration(seconds) {
-  const whole = Math.round(seconds);
-  return `${Math.floor(whole / 60)}:${String(whole % 60).padStart(2, "0")}`;
-}
-
 /**
  * The stories to show: those whose number, name or text has the query in it, and with no picture
  * if asked. Those whose name has it come first.

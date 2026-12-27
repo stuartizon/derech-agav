@@ -2,7 +2,6 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 
 import {
-  duration,
   pictureUrl,
   recordingUrl,
   shown,
@@ -36,11 +35,6 @@ test("recordings and pictures come from the same paths as the app's", () => {
   assert.equal(recordingUrl(dizengoff), "/app/audio/ab12.mp3");
   assert.equal(pictureUrl(dizengoff), "/app/images/cd34.webp");
   assert.equal(pictureUrl(nordau), null);
-});
-
-test("a recording's length reads as minutes and seconds", () => {
-  assert.equal(duration(75.4), "1:15");
-  assert.equal(duration(9), "0:09");
 });
 
 test("every story shows with no search", () => {
