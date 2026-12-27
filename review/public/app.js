@@ -1,10 +1,9 @@
-// The review site's page: a list of the published stories, and the one picked shown beside it.
+// The review site's page: a grid of the published stories, and a player for the one picked to hear.
 
 import {
   duration,
   EDITED,
   MANIFEST,
-  neighbour,
   pictureUrl,
   recordingUrl,
   shown,
@@ -13,16 +12,20 @@ import {
 } from "./stories.js";
 
 const status = document.getElementById("status");
-const list = document.getElementById("stories");
+const grid = document.getElementById("stories");
 const search = document.getElementById("search");
 const noPicture = document.getElementById("no-picture");
 const sort = document.getElementById("sort");
-const detail = document.getElementById("story");
+const player = document.getElementById("player");
+const playerName = document.getElementById("player-name");
+const audio = document.getElementById("audio");
 
 let stories = [];
 let edited = {};
-let showing = [];
-let picked = null;
+let playing = null;
+
+// Each story's card, by ID. They're made once and moved around, so an open text stays open.
+const cards = new Map();
 
 function element(tag, className, text) {
   const node = document.createElement(tag);
@@ -44,85 +47,92 @@ function changed(date) {
   });
 }
 
-function row(story) {
-  const button = element("button");
-  button.dataset.id = story.id;
+function picture(story) {
   const url = pictureUrl(story);
-  if (url) {
-    const thumb = element("img", "thumb");
-    thumb.src = url;
-    thumb.alt = "";
-    thumb.loading = "lazy";
-    button.append(thumb);
-  } else {
-    button.append(element("span", "thumb"));
-  }
-  button.append(
-    element("span", "row-name", story.name),
-    element("span", "row-length", duration(story.recording.seconds)),
-  );
-  const item = element("li");
-  item.append(button);
-  return item;
+  if (!url) return element("div", "picture no-picture", "No picture");
+  const image = element("img", "picture");
+  image.loading = "lazy";
+  image.src = url;
+  image.alt = "";
+  return image;
 }
 
-function show(story) {
-  const article = element("article");
-  const url = pictureUrl(story);
-  if (url) {
-    const picture = element("img", "picture");
-    picture.src = url;
-    picture.alt = story.name;
-    article.append(picture);
-  } else {
-    article.append(element("div", "picture no-picture", "No picture"));
-  }
-  const heading = element("h2", null, story.name);
-  heading.append(element("span", "number", `#${story.id}`));
-  article.append(heading);
+function about(story) {
+  const details = element("details");
+  details.append(element("summary", null, "Text"));
   if (story.picture) {
     // A picture painted for the app has no credit, and a caption only if its scene needs one.
     const { caption, credit } = story.picture;
     const text = caption ?? [credit?.author, credit?.licence].filter(Boolean).join(", ");
-    if (text) article.append(element("p", "credit", text));
+    if (text) details.append(element("p", "note", text));
   }
   if (edited[story.id]) {
-    article.append(element("p", "credit", `Last changed ${changed(edited[story.id])}`));
+    details.append(element("p", "note", `Last changed ${changed(edited[story.id])}`));
   }
-  const audio = element("audio");
-  audio.controls = true;
-  audio.preload = "metadata";
-  audio.src = recordingUrl(story);
-  article.append(audio, element("p", "text", story.text));
-  detail.replaceChildren(article);
-  detail.scrollTop = 0;
+  details.append(element("p", "text", story.text));
+  return details;
 }
 
-function pick(story) {
-  if (!story) return;
-  picked = story;
-  for (const button of list.querySelectorAll("[aria-current]")) button.removeAttribute("aria-current");
-  const button = list.querySelector(`[data-id="${story.id}"]`);
-  button?.setAttribute("aria-current", "true");
-  button?.scrollIntoView({ block: "nearest" });
-  history.replaceState(null, "", `#${story.id}`);
-  show(story);
+function card(story) {
+  const item = element("li", "card");
+  item.id = story.id;
+  const number = element("a", "number", `#${story.id}`);
+  number.href = `#${story.id}`;
+  const name = element("div", "name");
+  name.append(element("h2", null, story.name), number);
+  const play = element("button", "play");
+  play.setAttribute("aria-label", `Play ${story.name}`);
+  play.addEventListener("click", () => toggle(story));
+  const listen = element("div", "listen");
+  listen.append(play, element("span", null, duration(story.recording.seconds)));
+  const heading = element("div", "heading");
+  heading.append(name, listen);
+  item.append(picture(story), heading, about(story));
+  return item;
 }
+
+function toggle(story) {
+  if (playing !== story) {
+    if (playing) showPlaying(false);
+    playing = story;
+    playerName.textContent = story.name;
+    player.hidden = false;
+    audio.src = recordingUrl(story);
+  } else if (!audio.paused) {
+    audio.pause();
+    return;
+  }
+  // Starting another story before this one has loaded interrupts it, which isn't a problem.
+  audio.play().catch((error) => {
+    if (error.name === "AbortError") return;
+    playerName.textContent = `Couldn't play ${story.name}`;
+    showPlaying(false);
+  });
+}
+
+// Turns the playing story's button into a pause button, or back.
+function showPlaying(on) {
+  const item = cards.get(playing.id);
+  item.classList.toggle("playing", on);
+  item.querySelector(".play").setAttribute("aria-label", `${on ? "Pause" : "Play"} ${playing.name}`);
+}
+
+audio.addEventListener("play", () => showPlaying(true));
+audio.addEventListener("pause", () => showPlaying(false));
 
 function filter() {
   const query = search.value.trim();
   const found = shown(stories, { query, noPicture: noPicture.checked });
-  // A search lists the stories whose name matches first, so it keeps its own order.
-  showing = query ? found : sorted(found, sort.value, edited);
+  // A search shows the stories whose name matches first, so it keeps its own order.
+  const showing = query ? found : sorted(found, sort.value, edited);
   const pictured = stories.filter((story) => story.picture).length;
   status.textContent =
     `${count(stories.length)} stories, ${count(pictured)} with a picture.` +
     (showing.length === stories.length ? "" : ` Showing ${count(showing.length)}.`);
-  list.replaceChildren(...showing.map(row));
-  if (picked) list.querySelector(`[data-id="${picked.id}"]`)?.setAttribute("aria-current", "true");
+  grid.replaceChildren(...showing.map((story) => cards.get(story.id)));
 }
 
-// Searching waits for a pause in typing, so the list isn't rebuilt on every key.
+// Searching waits for a pause in typing, so the grid isn't rebuilt on every key.
 let typing;
 search.addEventListener("input", () => {
   clearTimeout(typing);
@@ -131,25 +141,6 @@ search.addEventListener("input", () => {
 noPicture.addEventListener("change", filter);
 sort.addEventListener("change", filter);
 
-list.addEventListener("click", (event) => {
-  const button = event.target.closest("button");
-  if (button) pick(stories.find((story) => story.id === Number(button.dataset.id)));
-});
-
-document.addEventListener("keydown", (event) => {
-  if (event.target === search || event.metaKey || event.ctrlKey || event.altKey) return;
-  const step = { ArrowDown: 1, ArrowUp: -1 }[event.key];
-  if (step) {
-    event.preventDefault();
-    pick(neighbour(showing, picked?.id, step));
-  } else if (event.key === " " && picked) {
-    event.preventDefault();
-    const audio = detail.querySelector("audio");
-    if (audio.paused) audio.play();
-    else audio.pause();
-  }
-});
-
 try {
   const manifest = await (await fetch(MANIFEST, { cache: "no-cache" })).json();
   stories = (await (await fetch(storiesUrl(manifest))).json()).stories;
@@ -157,9 +148,10 @@ try {
   edited = await fetch(EDITED, { cache: "no-cache" })
     .then((response) => (response.ok ? response.json() : {}))
     .catch(() => ({}));
+  for (const story of stories) cards.set(story.id, card(story));
   filter();
-  const fromLink = stories.find((story) => `#${story.id}` === location.hash);
-  pick(fromLink ?? showing[0]);
+  // The browser looked for the story in the link before the stories were here, so ask it again.
+  if (location.hash) location.replace(location.hash);
 } catch (error) {
   status.textContent = `Couldn't load the stories: ${error.message}`;
 }
