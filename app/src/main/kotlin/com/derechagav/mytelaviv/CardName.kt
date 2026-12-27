@@ -54,7 +54,7 @@ fun CardName(name: String, color: Color, modifier: Modifier = Modifier) {
     Box(
         contentAlignment = Alignment.Center,
         modifier = modifier
-            .gold()
+            .background(CardGold)
             .padding(1.8.dp)
             .background(Cream)
             .padding(horizontal = 5.dp, vertical = 2.dp)

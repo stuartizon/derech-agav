@@ -21,11 +21,11 @@ import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
 import kotlin.math.abs
 
-/** Watches the light on a card in My Tel Aviv while the cards scroll. */
+/** Watches the satin of a card in My Tel Aviv while the cards scroll. */
 @RunWith(RobolectricTestRunner::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 @Config(sdk = [34], qualifiers = "w360dp-h780dp-xxhdpi")
-class CardShineTest {
+class CardSatinTest {
 
     @get:Rule
     val composeRule = createComposeRule()
@@ -46,7 +46,7 @@ class CardShineTest {
     }
 
     @Test
-    fun `the light on a card shifts as the cards scroll, and only then`() {
+    fun `the satin shifts as the cards scroll, and only then`() {
         composeRule.mainClock.autoAdvance = false
         val stories = (1..30).map { recordedStory(id = it, name = "Story $it", text = "A story.") }
         composeRule.setContent {
@@ -54,7 +54,7 @@ class CardShineTest {
                 MyTelAvivScreen(Collected(stories, streets = 30, allStories = 1851, allStreets = 1930), onBack = {}, onAbout = {})
             }
         }
-        // Once the gloss has crossed, only the scroll can change how the card looks.
+        // Once the gloss has crossed, only the satin can change how the card looks.
         composeRule.mainClock.advanceTimeBy(5_000)
         scrollBy(300f)
         val before = card()
