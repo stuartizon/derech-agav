@@ -116,11 +116,7 @@ class StoryDownloadTest {
     /** The same stories, with a picture for Dizengoff's story. */
     private val pictured by lazy {
         val json = JSONObject(String(stories))
-        json.getJSONArray("stories").getJSONObject(0).put(
-            "picture",
-            JSONObject().put("key", dizengoffKey)
-                .put("credit", JSONObject().put("author", "A").put("licence", "Public domain").put("source", "https://example.com")),
-        )
+        json.getJSONArray("stories").getJSONObject(0).put("picture", JSONObject().put("key", dizengoffKey))
         json.toString().toByteArray()
     }
 
@@ -433,8 +429,7 @@ class StoryDownloadTest {
             {"format": 3, "stories": [
               {"id": 456, "name": "Meir Dizengoff", "text": "T.", "streets": [404],
                "recording": {"sha256": "abc", "seconds": 47.5},
-               "picture": {"key": "fed",
-                           "credit": {"author": "A", "licence": "Public domain", "source": "https://example.com"}}},
+               "picture": {"key": "fed"}},
               {"id": 1148, "name": "Ferdinand Lassalle", "text": "T.", "streets": [538],
                "recording": {"sha256": "def", "seconds": 30.0}}
             ]}

@@ -11,7 +11,7 @@ The pipeline works from four outside sources:
 | [OpenStreetMap](https://www.openstreetmap.org), from the [Geofabrik extract for Israel](https://download.geofabrik.de/asia/israel-and-palestine.html) | The offline map, and the street shapes the app works out your street from | The **Refresh OpenStreetMap data** workflow, monthly or by hand | Cloudflare R2, as it's too large to commit. `data/raw/osm.properties` pins the extract every build uses |
 | The Tel Aviv-Yafo Municipality's [street guide](https://he.wikisource.org/wiki/מדריך_רחובות_תל_אביב_יפו), on Hebrew Wikisource, and its [PDF of the streets named since 2005](https://www.tel-aviv.gov.il/Visitors/KnowTelAviv/Pages/streets.aspx) | The text the stories start from, one entry per street namesake | `./go fetch-street-guide`, by hand on your own computer, since the municipality's site turns away cloud machines | `data/raw/street-guide.json`, parsed |
 | The national [street register](https://data.gov.il/he/datasets/population_authority/israel-streets-synom), on data.gov.il | Official street codes, which become the permanent street IDs | `./go fetch-street-register`, by hand on your own computer, since data.gov.il turns away some cloud machines | `data/raw/street-register.json` |
-| Mostly [Wikimedia Commons](https://commons.wikimedia.org), and a few [made with Gemini](../docs/gemini-portraits.md) | A picture of who or what each story is about, with its credit and, for some, a caption | Chosen by hand or by asking Claude, and cropped with `./go add-image` | Cloudflare R2, one finished picture for each story, listed with their credits in `data/lookup/images.json` |
+| [Google Gemini](../docs/gemini-portraits.md) | A picture of who or what each story is about, with, for some, a caption | Painted by asking Claude, looked at, and cropped with `./go add-image` | Cloudflare R2, one finished picture for each story, listed in `data/lookup/images.json` |
 
 `data/raw/` holds only copies of outside data, written by the fetch commands and the refresh workflow, or a pin to one. Don't edit them by hand; fetch them again.
 
@@ -19,7 +19,7 @@ The pipeline works from four outside sources:
 
 - `word-pointing.json`: the Hebrew names the stories are recorded with, in pointed Hebrew (see [Pointed names](#pointed-names)).
 - `street-index.json`: one row for each street, with its permanent ID (see [Street IDs](#street-ids)), the ID of the guide entry that tells its story (see [Matching it to the streets](#matching-it-to-the-streets)), and its English name (see [English names](#english-names)). The refresh workflow drafts rows for new streets, for a person to check (see [Checking new streets](#checking-new-streets)), but every other change is made by hand.
-- `images.json`: each story's picture, by its SHA-256 on R2, with where it came from, whom to credit, and what it shows (see [The images](#the-images)).
+- `images.json`: each story's picture, by its SHA-256 on R2, and what it shows, if that needs explaining (see [The images](#the-images)).
 - `sort-names.json`: the names My Tel Aviv sorts the stories by, for the few stories the rules get wrong (see [Sort names](#sort-names)).
 
 `data/processed/` holds what our code makes from the sources, with fixes made by hand that later runs keep:
@@ -159,7 +159,7 @@ The app bundles the map, street shapes and style that the manifest names when it
 | `fetch-street-register` | By hand, on your own computer | data.gov.il turns away some cloud machines. The register changes only when streets are named |
 | `translate-street-guide` | By hand | Each run costs money, and the translation is reviewed in a pull request |
 | `record-stories` | By hand, from the **Record stories** workflow in the Actions tab | Each recording costs money, and is listened to before it ships |
-| `add-image` | By hand, or by Claude when asked | Someone has to choose the photo and look at the crop. It uploads the picture to R2, and the list is reviewed in a pull request |
+| `add-image` | By hand, or by Claude when asked | Someone has to choose the picture and look at the crop. It uploads the picture to R2, and the list is reviewed in a pull request |
 | `build-stories`, `build-manifest` | In CI's **publish-manifest** job, after publish-map, on a merge to `main` that changes the translation, the recordings, the images, the street index, the map, the style or their code, or when started by hand from the Actions tab on `main` | The app downloads the stories and the map, so they're published from `main` only, after review, and reach installed apps without a new release |
 
 They're all in one Python project because they share code, and the street shapes build uses the register and the guide.
@@ -342,26 +342,22 @@ To listen to them, open the link in the run's summary: a web page on R2, `review
 
 ### The images
 
-Each story shows a real picture of who or what it's about, where there's one we can use ([ADR 0037](../docs/adr/0037-real-pictures-from-wikidata-and-commons.md), [ADR 0051](../docs/adr/0051-keep-the-pictures-on-r2.md)). The finished pictures are on R2, like the recordings, as `app/images/<sha256>.webp`. `data/lookup/images.json` lists them by the story's ID, with only:
+Each story shows a picture of who or what it's about, painted with Gemini ([ADR 0050](../docs/adr/0050-paint-every-storys-picture-with-gemini.md), [ADR 0051](../docs/adr/0051-keep-the-pictures-on-r2.md)). [Gemini pictures](../docs/gemini-portraits.md) has the style, its prompt and how to make one. The finished pictures are on R2, like the recordings, as `app/images/<sha256>.webp`. `data/lookup/images.json` lists them by the story's ID, with only:
 
 - `sha256`: the picture's SHA-256, which is its name on R2. To look at one, open `https://files.derechagav.com/app/images/<sha256>.webp`.
-- `source`, for a photo: a link to where it came from, usually its page on Commons.
-- `author`, for a photo: who made it.
-- `licence`, for a photo: its licence, as Commons names it, such as `Public domain` or `CC BY-SA 4.0`.
-- `caption`, only if something in the picture needs explaining: a few words on it, such as `Pelted with etrogs in the Temple at Sukkot`, which the app shows under it in place of the credit. A plain portrait has none. It says what's happening, not who it is, in at most 50 characters, to fit on one line, with no full stop. Give it to `add-image` with `--caption`.
+- `caption`, only if something in the picture needs explaining: a few words on it, such as `Pelted with etrogs in the Temple at Sukkot`, which the app shows under it. A plain portrait has none. It says what's happening, not who it is, in at most 50 characters, to fit on one line, with no full stop. Give it to `add-image` with `--caption`.
 
-A story with no picture is left out. To add one, or change the one a story has, download the photo into `out/`, which git ignores, and crop it:
+Some stories that no street tells, so the app doesn't have them, still list a photo from Wikimedia Commons, with its `source`, `author` and `licence`. The app shows no credit under a picture, so paint one for a story like that before a street tells it.
+
+A story with no picture is left out. To add one, or change the one a story has, save the picture into `out/`, which git ignores, and crop it:
 
 ```sh
-./go add-image 1138 out/liessin.jpg --author "Unknown author" --licence "Public domain" \
-    --source https://commons.wikimedia.org/wiki/File:Abraham_Liessin_1897.jpg
+./go add-image 1138 out/liessin.png --part 0.03 0.03 0.94 0.94
 ```
 
-It crops the photo square around the face, with room for the whole head and the top of the shoulders, when OpenCV finds one, or else to the top of a tall photo, where a portrait's head is, or the middle of a wide one. It makes it 768 by 768 pixels, about as wide as the full player shows it on a large phone, uploads it to R2 under its hash, and lists its hash and credit. Look at the copy it saves as `out/images/<id>.webp`. If the crop is wrong, or OpenCV sees a face in something that isn't a person, run it again with `--part` and the left, top, width and height to use, each as a fraction of the photo's: `--part 0.5 0 0.5 1` is the right half of a photo of both sides of a coin, and `--part 0 0 1 1` the whole photo. With a part, no face is looked for.
+It crops the picture to the `--part` given: the left, top, width and height to use, each as a fraction of the picture's. The one above cuts off the pale border Gemini tends to paint, and `--part 0 0 1 1` is the whole picture. It makes it 768 by 768 pixels, about as wide as the full player shows it on a large phone, uploads it to R2 under its hash, and lists its hash. Look at the copy it saves as `out/images/<id>.webp`, and run it again with another part if the crop is wrong. Without a part, it crops square around the face, when OpenCV finds one, or else to the top of a tall picture or the middle of a wide one.
 
-New pictures are painted with Gemini, for people, places, things and scenes. [Gemini pictures](../docs/gemini-portraits.md) has the style, its prompt and how to add one. A Gemini picture has only its `sha256`, and a `caption` if it needs one, as About credits Gemini for all of them.
-
-The licence has to let the app show the photo, cropped, with a credit: public domain, CC0, CC BY or CC BY-SA. Not GFDL, GPL, or licences that forbid changes or commercial use. `add-image` refuses any other, and the tests in `tests/images/test_committed_images.py` check the list the same way: that each picture has a hash and is for a story, and that a credit is whole.
+The tests in `tests/images/test_committed_images.py` check the list: that each picture has a hash and is for a story, and that a photo's credit is whole.
 
 Uploading needs a Cloudflare API token with the **Workers R2 Storage: Edit** permission, in `CLOUDFLARE_API_TOKEN`. In Claude's cloud sessions the token is a network secret for `api.cloudflare.com`, which the session can use but not read, so there `CLOUDFLARE_API_TOKEN` can be anything.
 

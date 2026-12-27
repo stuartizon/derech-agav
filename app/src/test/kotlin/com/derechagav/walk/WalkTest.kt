@@ -1,6 +1,5 @@
 package com.derechagav.walk
 
-import com.derechagav.stories.Credit
 import com.derechagav.stories.Narrator
 import com.derechagav.stories.Picture
 import com.derechagav.stories.Playback
@@ -439,10 +438,9 @@ class WalkTest {
 
     @Test
     fun `the summary's faces put the stories with pictures first`() {
-        val credit = Credit(author = null, licence = "Public domain")
         val noPicture = recordedStory(id = 1, name = "Moses ibn Ezra", text = "A poet.")
-        val dizengoff = recordedStory(id = 2, name = "Meir Dizengoff", text = "The first mayor.").copy(picture = Picture("file:///2.webp", credit))
-        val bialik = recordedStory(id = 3, name = "Hayim Nahman Bialik", text = "A poet.").copy(picture = Picture("file:///3.webp", credit))
+        val dizengoff = recordedStory(id = 2, name = "Meir Dizengoff", text = "The first mayor.").copy(picture = Picture("file:///2.webp"))
+        val bialik = recordedStory(id = 3, name = "Hayim Nahman Bialik", text = "A poet.").copy(picture = Picture("file:///3.webp"))
 
         val summary = WalkSummary(minutes = 30, streets = 3, newStreets = 3, newStories = listOf(noPicture, dizengoff, bialik))
 

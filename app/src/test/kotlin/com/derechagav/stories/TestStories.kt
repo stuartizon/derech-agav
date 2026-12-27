@@ -50,13 +50,7 @@ fun dizengoffPicture(): Picture {
     Picture::class.java.getResourceAsStream("/pictures/dizengoff.webp")!!.use { input ->
         file.outputStream().use { input.copyTo(it) }
     }
-    return Picture(
-        uri = Uri.fromFile(file).toString(),
-        credit = Credit(
-            author = "Unknown author",
-            licence = "Public domain",
-        ),
-    )
+    return Picture(uri = Uri.fromFile(file).toString())
 }
 
 /**
@@ -68,8 +62,5 @@ fun testPicture(name: String): Picture {
     Picture::class.java.getResourceAsStream("/pictures/$name.webp")!!.use { input ->
         file.outputStream().use { input.copyTo(it) }
     }
-    return Picture(
-        uri = Uri.fromFile(file).toString(),
-        credit = Credit(author = null, licence = "Public domain"),
-    )
+    return Picture(uri = Uri.fromFile(file).toString())
 }

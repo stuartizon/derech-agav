@@ -1,6 +1,6 @@
 # Gemini pictures
 
-We paint the stories' pictures with Google Gemini, in one style, and where a scene needs explaining, the app says under it, in a few words, what's going on. About says they're made with Gemini. They began as portraits of people from before photography, and now cover everything a story can be about: people, places, things, events and words. Stories with no picture come first. The others keep their real picture until a painted one replaces it. [ADR 0050](adr/0050-paint-every-storys-picture-with-gemini.md) says why.
+We paint the stories' pictures with Google Gemini, in one style, and where a scene needs explaining, the app says under it, in a few words, what's going on. About says they're made with Gemini. They began as portraits of people from before photography, and now cover everything a story can be about: people, places, things, events and words. [ADR 0050](adr/0050-paint-every-storys-picture-with-gemini.md) says why.
 
 The style is a 1930s gouache illustration in muted colors: clearly a painting, not a photo, so nobody takes it for a real likeness. It doesn't use the app's own colors, which would blend into the screens around it.
 

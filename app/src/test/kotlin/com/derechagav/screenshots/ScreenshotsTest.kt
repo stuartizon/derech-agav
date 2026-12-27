@@ -31,7 +31,6 @@ import com.derechagav.map.CentreOnMe
 import com.derechagav.map.MapScreen
 import com.derechagav.notifications.NotificationsPermission
 import com.derechagav.onboarding.OnboardingScreen
-import com.derechagav.stories.Credit
 import com.derechagav.stories.FullPlayer
 import com.derechagav.stories.NowPlaying
 import com.derechagav.stories.PlayerControls
@@ -334,28 +333,7 @@ class ScreenshotsTest {
     }
 
     @Test
-    fun `full player crediting a picture whose licence asks for it`() {
-        composeRule.setContent {
-            DerechAgavTheme {
-                FullPlayer(
-                    nowPlaying = NowPlaying(
-                        // A stand-in credit, as Dizengoff's picture is in the public domain and needs none.
-                        story = recordedStory(id = 456, name = "Meir Dizengoff", text = DIZENGOFF_STORY)
-                            .copy(picture = dizengoffPicture().copy(credit = Credit(author = "Photographer's name", licence = "CC BY-SA 4.0"))),
-                        street = "Dizengoff",
-                        playing = true,
-                        progress = 0.45f,
-                    ),
-                    controls = PlayerControls(),
-                    onMinimize = {},
-                )
-            }
-        }
-        capture("full-player-picture-credit")
-    }
-
-    @Test
-    fun `full player saying what a painted picture shows`() {
+    fun `full player saying what a picture shows`() {
         composeRule.setContent {
             DerechAgavTheme {
                 FullPlayer(
@@ -363,7 +341,6 @@ class ScreenshotsTest {
                         story = recordedStory(id = 111, name = "Alexander Jannaeus", text = "High priest and king of Judea (103–76 BCE).").copy(
                             picture = testPicture("alexander-jannaeus").copy(
                                 caption = "Pelted with etrogs in the Temple at Sukkot",
-                                credit = null,
                             ),
                         ),
                         street = "Alexander Yanai",

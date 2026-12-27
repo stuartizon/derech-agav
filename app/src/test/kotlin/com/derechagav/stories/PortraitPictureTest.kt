@@ -67,7 +67,7 @@ class PortraitPictureTest {
 
     /** Meir Dizengoff's portrait, with the picture in [file], over some text. */
     private fun show(file: File) {
-        val picture = Picture(Uri.fromFile(file).toString(), Credit(author = null, licence = "Public domain"))
+        val picture = Picture(Uri.fromFile(file).toString())
         val story = recordedStory(id = 456, name = "Meir Dizengoff", text = "The first mayor.").copy(picture = picture)
         composeRule.setContent {
             DerechAgavTheme {
