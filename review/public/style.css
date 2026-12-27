@@ -133,18 +133,28 @@ h2 {
   overflow-wrap: anywhere;
 }
 
-.line {
+.more {
+  position: relative;
+  margin-top: 0.1rem;
+}
+
+/* On the same line as the text's dropdown, whether it's open or not. */
+.listen {
+  position: absolute;
+  top: 0;
+  right: 0;
   display: flex;
   gap: 0.4rem;
   align-items: center;
-  margin: 0.1rem 0;
   color: var(--muted);
   font-size: 0.85rem;
 }
 
 .number {
-  margin-right: auto;
-  color: inherit;
+  color: var(--muted);
+  font-size: 0.85rem;
+  font-weight: normal;
+  white-space: nowrap;
   text-decoration: none;
 }
 
@@ -190,6 +200,7 @@ summary {
   width: fit-content;
   color: var(--sea);
   font-size: 0.9rem;
+  line-height: 1.5rem;
   cursor: pointer;
 }
 

@@ -81,9 +81,13 @@ function card(story) {
   const play = element("button", "play");
   play.setAttribute("aria-label", `Play ${story.name}`);
   play.addEventListener("click", () => toggle(story));
-  const line = element("div", "line");
-  line.append(number, element("span", null, duration(story.recording.seconds)), play);
-  item.append(picture(story), element("h2", null, story.name), line, about(story));
+  const heading = element("h2", null, `${story.name} `);
+  heading.append(number);
+  const listen = element("div", "listen");
+  listen.append(element("span", null, duration(story.recording.seconds)), play);
+  const more = element("div", "more");
+  more.append(about(story), listen);
+  item.append(picture(story), heading, more);
   return item;
 }
 
