@@ -14,7 +14,7 @@ const dizengoff = {
   name: "Meir Dizengoff",
   text: "Dizengoff Street is named after Meir Dizengoff, the first mayor of Tel Aviv.",
   recording: { sha256: "ab12", seconds: 75.4 },
-  picture: { key: "cd34", credit: { author: "Unknown", licence: "Public domain" } },
+  image: { key: "cd34", credit: { author: "Unknown", licence: "Public domain" } },
   streets: [1148],
 };
 
@@ -27,7 +27,7 @@ const nordau = {
 };
 
 test("the stories file is the one the manifest names", () => {
-  const manifest = { format: 3, stories: { sha256: "9f00" } };
+  const manifest = { format: 4, stories: { sha256: "9f00" } };
   assert.equal(storiesUrl(manifest), "/app/stories/9f00.json");
 });
 
