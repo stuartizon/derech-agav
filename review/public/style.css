@@ -106,8 +106,6 @@ main {
 }
 
 .card {
-  /* Keeps the play button under the header as the page scrolls. */
-  isolation: isolate;
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
   column-gap: 0.5rem;
@@ -250,22 +248,9 @@ audio {
     gap: 1.5rem 1rem;
   }
 
-  /* The names need the full width, so the play button goes beside the text's dropdown. */
-  h2 {
-    grid-column: 1 / -1;
-  }
-
-  .play {
-    grid-area: 3 / 2;
-    z-index: 1;
-  }
-
-  details {
-    grid-row: 3;
-  }
-
-  summary {
-    line-height: 1.6rem;
+  /* Leaves the room for the name. Opening the text shows the number. */
+  .card:not(:has(details[open])) .number {
+    display: none;
   }
 
   #search {
