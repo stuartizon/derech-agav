@@ -21,12 +21,6 @@ export function pictureUrl(story) {
   return story.picture ? `/app/images/${story.picture.key}.webp` : null;
 }
 
-/** A length in seconds as minutes and seconds, such as 1:15. */
-export function duration(seconds) {
-  const whole = Math.round(seconds);
-  return `${Math.floor(whole / 60)}:${String(whole % 60).padStart(2, "0")}`;
-}
-
 /**
  * The stories to show: those whose number, name or text has the query in it, and with no picture
  * if asked. Those whose name has it come first.
@@ -40,16 +34,6 @@ export function shown(stories, { query, noPicture }) {
     ...candidates.filter(named),
     ...candidates.filter((story) => !named(story) && story.text.toLowerCase().includes(words)),
   ];
-}
-
-/**
- * The story [step] places from the one with this [id] among [stories], staying at the first or
- * last. From a story that isn't among them, the first.
- */
-export function neighbour(stories, id, step) {
-  const at = stories.findIndex((story) => story.id === id);
-  if (at === -1) return stories[0];
-  return stories[Math.min(Math.max(at + step, 0), stories.length - 1)];
 }
 
 /** When the review site's dates file says each story last changed, by ID. */
