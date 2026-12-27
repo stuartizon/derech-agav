@@ -16,7 +16,7 @@ import com.derechagav.stories.Story
 import com.derechagav.ui.theme.BrandFontFamily
 import com.derechagav.ui.theme.Ink
 
-/** A [story] you've heard, in My Tel Aviv: its picture in a circle, with its name under it. */
+/** A [story] you've heard, in My Tel Aviv: its image in a circle, with its name under it. */
 @Composable
 fun StoryHeard(story: Story, modifier: Modifier = Modifier) {
     Column(

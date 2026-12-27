@@ -22,15 +22,15 @@ import com.derechagav.ui.theme.BrandFontFamily
 import com.derechagav.ui.theme.SeaLight
 
 /**
- * The picture of who or what the [story] is about, filling the [shape], or, if it has none or it
+ * The image of who or what the [story] is about, filling the [shape], or, if it has none or it
  * can't be read, its initials on light sea, [fontSize] high.
  *
- * Pictures are read in the background, at the size they're shown, so they don't hold up
+ * Images are read in the background, at the size they're shown, so they don't hold up
  * scrolling. Until one is ready its shape is plain light sea.
  */
 @Composable
 fun Portrait(story: Story, shape: Shape, fontSize: TextUnit, modifier: Modifier = Modifier) {
-    val uri = story.picture?.uri
+    val uri = story.image?.uri
     var unreadable by remember(uri) { mutableStateOf(false) }
     if (uri == null || unreadable) {
         PortraitPlaceholder(story.name, shape, fontSize, modifier)
@@ -49,7 +49,7 @@ fun Portrait(story: Story, shape: Shape, fontSize: TextUnit, modifier: Modifier 
 private val loading = ColorPainter(SeaLight)
 
 /**
- * Stands in for the [person]'s portrait when there's no picture: their initials on light sea,
+ * Stands in for the [person]'s portrait when there's no image: their initials on light sea,
  * filling the [shape].
  */
 @Composable

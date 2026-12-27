@@ -1,19 +1,19 @@
-# Gemini pictures
+# Gemini images
 
-We paint the stories' pictures with Google Gemini, in one style, and where a scene needs explaining, the app says under it, in a few words, what's going on. About says they're made with Gemini. They began as portraits of people from before photography, and now cover everything a story can be about: people, places, things, events and words. [ADR 0050](adr/0050-paint-every-storys-picture-with-gemini.md) says why.
+We paint the stories' images with Google Gemini, in one style, and where a scene needs explaining, the app says under it, in a few words, what's going on. About says they're made with Gemini. They began as portraits of people from before photography, and now cover everything a story can be about: people, places, things, events and words. [ADR 0050](adr/0050-paint-every-storys-picture-with-gemini.md) says why.
 
 The style is a 1930s gouache illustration in muted colors: clearly a painting, not a photo, so nobody takes it for a real likeness. It doesn't use the app's own colors, which would blend into the screens around it.
 
 ## Choosing the scene
 
-A generic prompt gives a generic picture, so choose what to show before writing the prompt.
+A generic prompt gives a generic image, so choose what to show before writing the prompt.
 
 - Show the thing, place or event the name is about, simply: a factory for a factory, a saw for a saw, the congress itself for a congress. No invented side stories, jokes or cute animals. A Bible scene or a legend is fine when it's what the name is about.
-- For a book or a journal, paint what its title means, not a page or a newspaper, unless the title gives no picture.
+- For a book or a journal, paint what its title means, not a page or a newspaper, unless the title gives no image.
 - No person when the name is a thing or a plant. A bee on a flower is fine. End the subject with "an empty scene" to keep people out, since the style guide has people in it.
 - Don't use a scene that belongs to another street's story.
-- One large subject, close to the viewer, with few people and a quiet background. The picture is also shown as a small circle, and far-away figures can't be read.
-- Compare it with the pictures already made, so no two look alike.
+- One large subject, close to the viewer, with few people and a quiet background. The image is also shown as a small circle, and far-away figures can't be read.
+- Compare it with the images already made, so no two look alike.
 - Give the year, the place, and each person's age, face, hair and clothes. Without them Gemini falls back on modern clothes and American scenery.
 - Someone whose face is known gets a plain portrait made from a real one (see [Keeping a likeness](#keeping-a-likeness)), with one hint of their story behind them.
 - Someone in living memory gets a true, dignified scene. If nobody knows their face, show them from behind at their work, or show something else from the story, rather than invent one.
@@ -45,17 +45,17 @@ For a place, a thing or a wider scene, write "painted picture" in place of "pain
 Framing: one large, simple main subject in the center, filling about two thirds of the picture, with a strong, clear shape, seen from close by. Nothing important in the corners. The picture must still be clear when it is as small as a coin.
 ```
 
-The attached picture is [the portrait of Agripas](https://files.derechagav.com/app/images/f05f0d4e8d8e6d79f8a9a54ee9709599dd5816a0d11ae42573a047cec650945b.webp). Use the same one each time, so the style holds.
+The attached image is [the portrait of Agripas](https://files.derechagav.com/app/images/f05f0d4e8d8e6d79f8a9a54ee9709599dd5816a0d11ae42573a047cec650945b.webp). Use the same one each time, so the style holds.
 
 ## Painting them
 
-Use the model `gemini-nano-banana-3`, with a 1:1 picture at 1K and `thinkingLevel` set to `minimal`. One by one, a picture costs about 4 cents. Through the Batch API it's half that. Estimate the cost before a run, and paint a few first to check the style.
+Use the model `gemini-nano-banana-3`, with a 1:1 image at 1K and `thinkingLevel` set to `minimal`. One by one, an image costs about 4 cents. Through the Batch API it's half that. Estimate the cost before a run, and paint a few first to check the style.
 
-A single picture can also be made by hand: paste the prompt into a new chat in the Gemini app, with the same portrait attached.
+A single image can also be made by hand: paste the prompt into a new chat in the Gemini app, with the same portrait attached.
 
-To fix something small, send the picture back with "Keep this painting exactly as it is. Change only..." and the change.
+To fix something small, send the image back with "Keep this painting exactly as it is. Change only..." and the change.
 
-Look at every picture, at full size and as a small circle, beside the finished ones. Do it again if there's something from the wrong century or country, writing, a hand or tool that makes no sense, a face like another's, or a style that drifts toward watercolor or a cartoon.
+Look at every image, at full size and as a small circle, beside the finished ones. Do it again if there's something from the wrong century or country, writing, a hand or tool that makes no sense, a face like another's, or a style that drifts toward watercolor or a cartoon.
 
 ## Adding one
 
@@ -66,18 +66,18 @@ Save it into `pipeline/out/` and add it, which crops it and uploads it to R2, fr
     --caption "Joshua finds the courage to lead his people on" --part 0.03 0.03 0.94 0.94
 ```
 
-Give it a caption only if something specific is going on in the scene that needs explaining, such as `Pelted with etrogs in the Temple at Sukkot`. A plain portrait gets none, so leave out `--caption`. The app shows the caption under the picture, in at most 50 characters. Write it along with the scene, as the scene may not be in the story. It must make sense on its own, to someone who hasn't seen any other street's story.
+Give it a caption only if something specific is going on in the scene that needs explaining, such as `Pelted with etrogs in the Temple at Sukkot`. A plain portrait gets none, so leave out `--caption`. The app shows the caption under the image, in at most 50 characters. Write it along with the scene, as the scene may not be in the story. It must make sense on its own, to someone who hasn't seen any other street's story.
 
-Gemini tends to paint a pale, ragged border, even when told not to. That `--part` cuts it off. Look at the edges, and cut more if some is left. If a hat nearly touches the top, take less off the top, so the whole hat stays in the picture.
+Gemini tends to paint a pale, ragged border, even when told not to. That `--part` cuts it off. Look at the edges, and cut more if some is left. If a hat nearly touches the top, take less off the top, so the whole hat stays in the image.
 
 Then commit `images.json` and open a pull request (see [The images](../pipeline/README.md#the-images)).
 
 ## Keeping a likeness
 
-When there's a real picture of the person's face, use the one that shows their best-known look. Attach it second, start the style guide paragraph with "The first attached picture", begin the subject with "the man in the second attached picture" (or "the woman"), describe the face in words too, and end the prompt with:
+When there's a real image of the person's face, use the one that shows their best-known look. Attach it second, start the style guide paragraph with "The first attached picture", begin the subject with "the man in the second attached picture" (or "the woman"), describe the face in words too, and end the prompt with:
 
 ```
 The second attached picture shows the face of the man. Keep his likeness closely, but paint him in the style of the first picture.
 ```
 
-Attach only pictures in the public domain. A CC BY-SA picture asks for a new version of it to carry the same credit and licence.
+Attach only images in the public domain. A CC BY-SA image asks for a new version of it to carry the same credit and licence.

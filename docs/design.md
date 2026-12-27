@@ -16,7 +16,7 @@ How the app looks and sounds. The colours and type are in code in `app/src/main/
 | --- | --- | --- |
 | Sand | `#F7EEDC` | Screen background |
 | Sea blue | `#1D5FA8` | Banners |
-| Light sea | `#7FB8E6` | Water, initials behind a missing picture |
+| Light sea | `#7FB8E6` | Water, initials behind a missing image |
 | Bougainvillea pink | `#E0408A` | The main action, the location dot, the city limit |
 | Sunshine | `#F5C242` | Accent |
 | Ink | `#1E2A3A` | Text |
@@ -60,12 +60,12 @@ Street labels are plain white, and streets with only a municipal number have non
 - **Disabled:** solid grey with white words, so it still shows over the map.
 - **Floating cards** (banners, mini player, End walk) share one soft shadow.
 
-## Pictures
+## Images
 
-- Every story's picture is a [Gemini picture](gemini-portraits.md): one painted style in muted colors, not the app's own, showing one scene that's still clear at icon size.
+- Every story's image is a [Gemini image](gemini-portraits.md): one painted style in muted colors, not the app's own, showing one scene that's still clear at icon size.
 - A rounded square in the players, a circle in collections.
-- A picture has a small line under it only when its scene needs explaining, in a few words with no full stop. The space for it stays, so nothing moves between stories.
-- No picture: initials on light sea. While a picture loads: plain light sea.
+- An image has a small line under it only when its scene needs explaining, in a few words with no full stop. The space for it stays, so nothing moves between stories.
+- No image: initials on light sea. While an image loads: plain light sea.
 
 ## App icon
 

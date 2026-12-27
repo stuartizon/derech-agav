@@ -1,4 +1,4 @@
-"""Upload a story's picture to Cloudflare R2, through Cloudflare's API.
+"""Upload a story's image to Cloudflare R2, through Cloudflare's API.
 
 R2 has an S3 interface too, which CI uses. The API needs only one token, in a header, so a cloud
 session can use it without ever seeing it.
@@ -14,11 +14,11 @@ _BUCKET = (
 )
 
 
-def upload_request(name: str, picture: bytes, token: str) -> urllib.request.Request:
-    """The request that puts the picture where the app looks for it, app/images/<name>."""
+def upload_request(name: str, image: bytes, token: str) -> urllib.request.Request:
+    """The request that puts the image where the app looks for it, app/images/<name>."""
     return urllib.request.Request(
         f"{_BUCKET}/app/images/{name}",
-        data=picture,
+        data=image,
         method="PUT",
         headers={
             "Authorization": f"Bearer {token}",
@@ -30,10 +30,10 @@ def upload_request(name: str, picture: bytes, token: str) -> urllib.request.Requ
     )
 
 
-def upload(name: str, picture: bytes) -> None:
-    """Upload the picture, with the token in CLOUDFLARE_API_TOKEN. Fails if it can't."""
+def upload(name: str, image: bytes) -> None:
+    """Upload the image, with the token in CLOUDFLARE_API_TOKEN. Fails if it can't."""
     token = os.environ.get("CLOUDFLARE_API_TOKEN")
     if not token:
         raise SystemExit("Set CLOUDFLARE_API_TOKEN to a token that can edit R2")
-    with urllib.request.urlopen(upload_request(name, picture, token), timeout=60):
+    with urllib.request.urlopen(upload_request(name, image, token), timeout=60):
         pass

@@ -8,7 +8,7 @@ services:
       - ..:/repo
     working_dir: /repo/pipeline
     # For translating the street guide with Claude, recording the stories with Gemini, and
-    # uploading pictures to R2; passed through from your shell when set.
+    # uploading images to R2; passed through from your shell when set.
     environment:
       - ANTHROPIC_API_KEY
       - GEMINI_API_KEY

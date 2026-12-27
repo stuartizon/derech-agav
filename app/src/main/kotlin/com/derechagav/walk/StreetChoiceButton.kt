@@ -30,7 +30,7 @@ import com.derechagav.ui.theme.SandEdge
 
 /**
  * A street you might be on: the street's name and a play sign, as tapping it plays the story. It
- * shows no picture, since you're choosing a street, not the person it's named after.
+ * shows no image, since you're choosing a street, not the person it's named after.
  */
 @Composable
 fun StreetChoiceButton(choice: StreetChoice, onClick: () -> Unit) {

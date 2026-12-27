@@ -2,7 +2,7 @@
 
 The stories file holds only what the app needs, so these dates are kept in a file of their own,
 beside the review site on R2. Each time the stories are published, a story whose text, recording or
-picture differs from the stories file published before it was changed then. The others keep the
+image differs from the stories file published before it was changed then. The others keep the
 date they had, or, with none yet, the time their recording was taken. Stories with neither have no
 date.
 """
@@ -55,13 +55,13 @@ def write_edited_dates(
 
 
 def _changed(story: dict, before: dict | None) -> bool:
-    """Whether the story is new, or its text, recording or picture is different."""
+    """Whether the story is new, or its text, recording or image is different."""
     if before is None:
         return True
-    picture = (story.get("picture") or {}).get("key")
-    picture_before = (before.get("picture") or {}).get("key")
+    image = (story.get("image") or {}).get("key")
+    image_before = (before.get("image") or {}).get("key")
     return (
         story["text"] != before["text"]
         or story["recording"]["sha256"] != before["recording"]["sha256"]
-        or picture != picture_before
+        or image != image_before
     )

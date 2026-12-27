@@ -80,10 +80,10 @@ ROWS = [
 ]
 
 
-def test_gives_each_story_its_text_recording_picture_and_street_ids() -> None:
+def test_gives_each_story_its_text_recording_image_and_street_ids() -> None:
     stories = build_stories(GUIDE, HEBREW, RECORDINGS, IMAGES, ROWS, SORT_NAMES)
 
-    assert stories["format"] == 3
+    assert stories["format"] == 4
     bialik = next(s for s in stories["stories"] if s["id"] == 240)
     assert bialik == {
         "id": 240,
@@ -93,8 +93,8 @@ def test_gives_each_story_its_text_recording_picture_and_street_ids() -> None:
         "Born in Ukraine.",
         # Only hashes: the app finds the files from the manifest's base address.
         "recording": {"sha256": "b1", "seconds": 40.5},
-        # Only what the app shows, not where the picture came from.
-        "picture": {
+        # Only what the app shows, not where the image came from.
+        "image": {
             "key": "p1",
             "credit": {"author": "Avraham Soskin", "licence": "Public domain"},
         },
@@ -102,26 +102,26 @@ def test_gives_each_story_its_text_recording_picture_and_street_ids() -> None:
     }
 
 
-def test_gives_a_picture_its_caption_where_it_has_one() -> None:
+def test_gives_an_image_its_caption_where_it_has_one() -> None:
     captioned = {"images": {"240": {**IMAGES["images"]["240"], "caption": "At his desk"}}}
 
     stories = build_stories(GUIDE, HEBREW, RECORDINGS, captioned, ROWS, SORT_NAMES)
 
     bialik = next(s for s in stories["stories"] if s["id"] == 240)
-    assert bialik["picture"] == {
+    assert bialik["image"] == {
         "key": "p1",
         "caption": "At his desk",
         "credit": {"author": "Avraham Soskin", "licence": "Public domain"},
     }
 
 
-def test_a_painted_picture_has_a_caption_and_no_credit() -> None:
+def test_a_painted_image_has_a_caption_and_no_credit() -> None:
     painted = {"images": {"240": {"sha256": "p1", "caption": "At his desk"}}}
 
     stories = build_stories(GUIDE, HEBREW, RECORDINGS, painted, ROWS, SORT_NAMES)
 
     bialik = next(s for s in stories["stories"] if s["id"] == 240)
-    assert bialik["picture"] == {"key": "p1", "caption": "At his desk"}
+    assert bialik["image"] == {"key": "p1", "caption": "At his desk"}
 
 
 def test_lists_each_street_id_once_in_order() -> None:
@@ -130,8 +130,8 @@ def test_lists_each_street_id_once_in_order() -> None:
     shabazi = next(s for s in stories["stories"] if s["id"] == 1801)
     assert shabazi["streets"] == [900, 901]
     assert shabazi["text"] == "Poet of Yemenite Jewry."
-    # A story with no picture has none in the file, and the app shows its initials.
-    assert "picture" not in shabazi
+    # A story with no image has none in the file, and the app shows its initials.
+    assert "image" not in shabazi
 
 
 def test_sorts_a_story_by_its_hand_written_sort_name_where_it_has_one() -> None:

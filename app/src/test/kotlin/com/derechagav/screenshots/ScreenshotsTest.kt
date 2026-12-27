@@ -43,7 +43,7 @@ import com.derechagav.ui.theme.SeaMist
 import com.derechagav.streets.Street
 import com.derechagav.walk.StreetChoice
 import com.derechagav.walk.WalkProgress
-import com.derechagav.stories.dizengoffPicture
+import com.derechagav.stories.dizengoffImage
 import com.derechagav.stories.recordedStory
 import com.github.takahirom.roborazzi.ExperimentalRoborazziApi
 import com.github.takahirom.roborazzi.RobolectricDeviceQualifiers
@@ -52,7 +52,7 @@ import com.github.takahirom.roborazzi.captureRoboImage
 import com.github.takahirom.roborazzi.roborazziSystemPropertyOutputDirectory
 import com.derechagav.walk.WalkSummary
 import com.derechagav.walk.WalkSummarySheet
-import com.derechagav.stories.testPicture
+import com.derechagav.stories.testImage
 import kotlinx.coroutines.Dispatchers
 import org.junit.After
 import org.junit.Before
@@ -77,9 +77,9 @@ class ScreenshotsTest {
     @get:Rule
     val composeRule = createComposeRule()
 
-    // Reads pictures at once instead of in the background, so they're in the screenshots.
+    // Reads images at once instead of in the background, so they're in the screenshots.
     @Before
-    fun readPicturesAtOnce() {
+    fun readImagesAtOnce() {
         SingletonImageLoader.setUnsafe(
             ImageLoader.Builder(RuntimeEnvironment.getApplication())
                 .coroutineContext(Dispatchers.Unconfined)
@@ -232,7 +232,7 @@ class ScreenshotsTest {
                     location = LocationPermission(granted = true) {},
                     outside = true,
                     nowPlaying = NowPlaying(
-                        story = recordedStory(id = 456, name = "Meir Dizengoff", text = "The first mayor.").copy(picture = dizengoffPicture()),
+                        story = recordedStory(id = 456, name = "Meir Dizengoff", text = "The first mayor.").copy(image = dizengoffImage()),
                         street = "Dizengoff",
                         playing = true,
                         progress = 0.7f,
@@ -252,7 +252,7 @@ class ScreenshotsTest {
                     map = standInMap,
                     location = LocationPermission(granted = true) {},
                     nowPlaying = NowPlaying(
-                        story = recordedStory(id = 456, name = "Meir Dizengoff", text = "The first mayor.").copy(picture = dizengoffPicture()),
+                        story = recordedStory(id = 456, name = "Meir Dizengoff", text = "The first mayor.").copy(image = dizengoffImage()),
                         street = "Dizengoff",
                         playing = true,
                         progress = 0.45f,
@@ -272,7 +272,7 @@ class ScreenshotsTest {
                     map = standInMap,
                     location = LocationPermission(granted = true) {},
                     nowPlaying = NowPlaying(
-                        story = recordedStory(id = 456, name = "Meir Dizengoff", text = "The first mayor.").copy(picture = dizengoffPicture()),
+                        story = recordedStory(id = 456, name = "Meir Dizengoff", text = "The first mayor.").copy(image = dizengoffImage()),
                         street = "Dizengoff",
                         playing = true,
                         progress = 0.45f,
@@ -308,7 +308,7 @@ class ScreenshotsTest {
 
     @Test
     fun `full player playing a story`() {
-        val dizengoff = recordedStory(id = 456, name = "Meir Dizengoff", text = DIZENGOFF_STORY).copy(picture = dizengoffPicture())
+        val dizengoff = recordedStory(id = 456, name = "Meir Dizengoff", text = DIZENGOFF_STORY).copy(image = dizengoffImage())
         val lassalle = recordedStory(id = 1148, name = "Ferdinand Lassalle", text = "A German socialist.")
         composeRule.setContent {
             DerechAgavTheme {
@@ -333,13 +333,13 @@ class ScreenshotsTest {
     }
 
     @Test
-    fun `full player saying what a picture shows`() {
+    fun `full player saying what an image shows`() {
         composeRule.setContent {
             DerechAgavTheme {
                 FullPlayer(
                     nowPlaying = NowPlaying(
                         story = recordedStory(id = 111, name = "Alexander Jannaeus", text = "High priest and king of Judea (103–76 BCE).").copy(
-                            picture = testPicture("alexander-jannaeus").copy(
+                            image = testImage("alexander-jannaeus").copy(
                                 caption = "Pelted with etrogs in the Temple at Sukkot",
                             ),
                         ),
@@ -352,7 +352,7 @@ class ScreenshotsTest {
                 )
             }
         }
-        capture("full-player-picture-caption")
+        capture("full-player-image-caption")
     }
 
     @Test
@@ -380,7 +380,7 @@ class ScreenshotsTest {
             DerechAgavTheme {
                 FullPlayer(
                     nowPlaying = NowPlaying(
-                        story = recordedStory(id = 456, name = "Meir Dizengoff", text = DIZENGOFF_STORY).copy(picture = dizengoffPicture()),
+                        story = recordedStory(id = 456, name = "Meir Dizengoff", text = DIZENGOFF_STORY).copy(image = dizengoffImage()),
                         street = "Dizengoff",
                         playing = true,
                         progress = 0.18f,
@@ -504,8 +504,8 @@ class ScreenshotsTest {
             "Av" to null, "David Ben Gurion" to "ben-gurion", "Eliezer Ben Yehuda" to "ben-yehuda",
             "Hayim Nahman Bialik" to "bialik", "Meir Dizengoff" to "dizengoff", "Zina Dizengoff" to null,
             "Dr. Theodor Herzl" to "herzl", "Ibn Ezra (HaRa'ava)" to null, "Dr. Max Nordau" to null,
-        ).mapIndexed { i, (name, picture) ->
-            recordedStory(id = i, name = name, text = "A story.").copy(picture = picture?.let(::testPicture))
+        ).mapIndexed { i, (name, image) ->
+            recordedStory(id = i, name = name, text = "A story.").copy(image = image?.let(::testImage))
         }
         showMyTelAviv(Collected(stories = stories, streets = 52, allStories = 1851, allStreets = 1930))
         capture("my-tel-aviv")
@@ -515,8 +515,8 @@ class ScreenshotsTest {
     fun `my tel aviv, searching the stories heard`() {
         val stories = listOf(
             "Meir Dizengoff" to "dizengoff", "Dr. Theodor Herzl" to "herzl", "Zina Dizengoff" to null,
-        ).mapIndexed { i, (name, picture) ->
-            recordedStory(id = i, name = name, text = "A story.").copy(picture = picture?.let(::testPicture))
+        ).mapIndexed { i, (name, image) ->
+            recordedStory(id = i, name = name, text = "A story.").copy(image = image?.let(::testImage))
         }
         showMyTelAviv(Collected(stories = stories, streets = 4, allStories = 1851, allStreets = 1930))
         composeRule.onNodeWithText("Search your stories").performTextInput("dizen")
@@ -644,24 +644,24 @@ class ScreenshotsTest {
 
     @Test
     fun `summing up a walk with many new stories`() {
-        val pictured = listOf(
+        val illustrated = listOf(
             "Meir Dizengoff" to null, "Hayim Nahman Bialik" to "bialik", "Theodor Herzl" to "herzl",
             "Ahad Ha'am" to "ahad-haam", "Edmund Allenby" to "allenby", "David Ben Gurion" to "ben-gurion",
             "Eliezer Ben Yehuda" to "ben-yehuda", "Nathan Alterman" to "alterman",
-        ).mapIndexed { i, (name, picture) ->
-            recordedStory(id = i, name = name, text = "A story.").copy(picture = picture?.let(::testPicture) ?: dizengoffPicture())
+        ).mapIndexed { i, (name, image) ->
+            recordedStory(id = i, name = name, text = "A story.").copy(image = image?.let(::testImage) ?: dizengoffImage())
         }
         val others = (1..22).map { recordedStory(id = 100 + it, name = "Person $it", text = "A story.") }
-        showWalkSummary(WalkSummary(minutes = 130, streets = 41, newStreets = 30, newStories = others.take(3) + pictured + others.drop(3)))
+        showWalkSummary(WalkSummary(minutes = 130, streets = 41, newStreets = 30, newStories = others.take(3) + illustrated + others.drop(3)))
         captureScreen("walk-summary")
     }
 
     @Test
     fun `summing up a walk with a few new stories`() {
         val stories = listOf(
-            recordedStory(id = 1, name = "Meir Dizengoff", text = "A story.").copy(picture = dizengoffPicture()),
+            recordedStory(id = 1, name = "Meir Dizengoff", text = "A story.").copy(image = dizengoffImage()),
             recordedStory(id = 2, name = "Moses ibn Ezra", text = "A story."),
-            recordedStory(id = 3, name = "Ahad Ha'am", text = "A story.").copy(picture = testPicture("ahad-haam")),
+            recordedStory(id = 3, name = "Ahad Ha'am", text = "A story.").copy(image = testImage("ahad-haam")),
         )
         showWalkSummary(WalkSummary(minutes = 25, streets = 5, newStreets = 3, newStories = stories))
         captureScreen("walk-summary-few")

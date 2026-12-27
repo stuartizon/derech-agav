@@ -12,7 +12,7 @@ import kotlin.math.roundToLong
 /**
  * The story of who or what a street is named after, from the street guide: its [id], the
  * entry's permanent number, the English [name] of who or what
- * it's about, its English [text], its [recording], its [picture], if it has one, and the name
+ * it's about, its English [text], its [recording], its [image], if it has one, and the name
  * it's sorted by in My Tel Aviv, [sortName], such as "Dizengoff, Meir".
  */
 data class Story(
@@ -20,7 +20,7 @@ data class Story(
     val name: String,
     val text: String,
     val recording: Recording,
-    val picture: Picture? = null,
+    val image: StoryImage? = null,
     val sortName: String = name,
 )
 
@@ -31,10 +31,10 @@ data class Recording(val uri: String, val seconds: Float) {
 }
 
 /**
- * A picture of who or what a story is about: the [uri] of its file, downloaded to the phone, and
+ * An image of who or what a story is about: the [uri] of its file, downloaded to the phone, and
  * its [caption], a few words on what it shows, if it has one.
  */
-data class Picture(val uri: String, val caption: String? = null)
+data class StoryImage(val uri: String, val caption: String? = null)
 
 /** The stories, by the permanent IDs of the streets that tell them. */
 class Stories(private val byStreetId: Map<Int, Story>) {
@@ -57,15 +57,15 @@ class Stories(private val byStreetId: Map<Int, Story>) {
     companion object {
         /**
          * Reads the stories from the downloaded [storiesFile] whose recording is downloaded to
-         * [recordingsDir], with their pictures, or none until it has downloaded.
+         * [recordingsDir], with their images, or none until it has downloaded.
          */
         fun read(storiesFile: File, recordingsDir: File): Stories =
             if (storiesFile.exists()) fromJson(storiesFile.readText(), recordingsDir) else Stories(emptyMap())
 
         /**
          * Reads the stories from the stories file, [json], whose recording is downloaded to
-         * [recordingsDir], beside their pictures. A story whose recording isn't on the phone yet is
-         * left out, so its streets wait until it is. One whose picture isn't is told without it.
+         * [recordingsDir], beside their images. A story whose recording isn't on the phone yet is
+         * left out, so its streets wait until it is. One whose image isn't is told without it.
          */
         fun fromJson(json: String, recordingsDir: File): Stories {
             val stories = JSONObject(json).getJSONArray("stories")
@@ -83,7 +83,7 @@ class Stories(private val byStreetId: Map<Int, Story>) {
                     sortName = story.optString("sort_name").ifEmpty { name },
                     text = story.getString("text"),
                     recording = Recording(uri = Uri.fromFile(file).toString(), seconds = recording.getDouble("seconds").toFloat()),
-                    picture = story.optJSONObject("picture")?.let { picture(it, recordingsDir) },
+                    image = story.optJSONObject("picture")?.let { image(it, recordingsDir) },
                 )
                 val streets = story.getJSONArray("streets")
                 for (j in 0 until streets.length()) byStreetId[streets.getInt(j)] = told
@@ -91,13 +91,13 @@ class Stories(private val byStreetId: Map<Int, Story>) {
             return Stories(byStreetId)
         }
 
-        /** The [picture] a story lists, if it's downloaded to [dir]. */
-        private fun picture(picture: JSONObject, dir: File): Picture? {
-            val file = File(dir, "${picture.getString("key")}.webp")
+        /** The [image] a story lists, if it's downloaded to [dir]. */
+        private fun image(image: JSONObject, dir: File): StoryImage? {
+            val file = File(dir, "${image.getString("key")}.webp")
             if (!file.exists()) return null
-            return Picture(
+            return StoryImage(
                 uri = Uri.fromFile(file).toString(),
-                caption = picture.optStringOrNull("caption"),
+                caption = image.optStringOrNull("caption"),
             )
         }
 

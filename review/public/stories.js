@@ -16,18 +16,18 @@ export function recordingUrl(story) {
   return `/app/audio/${story.recording.sha256}.mp3`;
 }
 
-/** The story's picture, or null if it has none. */
-export function pictureUrl(story) {
+/** The story's image, or null if it has none. */
+export function imageUrl(story) {
   return story.picture ? `/app/images/${story.picture.key}.webp` : null;
 }
 
 /**
- * The stories to show: those whose number, name or text has the query in it, and with no picture
+ * The stories to show: those whose number, name or text has the query in it, and with no image
  * if asked. Those whose name has it come first.
  */
-export function shown(stories, { query, noPicture }) {
+export function shown(stories, { query, noImage }) {
   const words = query.trim().toLowerCase();
-  const candidates = stories.filter((story) => !noPicture || !story.picture);
+  const candidates = stories.filter((story) => !noImage || !story.picture);
   if (words === "") return candidates;
   const named = (story) => String(story.id) === words || story.name.toLowerCase().includes(words);
   return [

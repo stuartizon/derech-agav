@@ -52,8 +52,8 @@ class AboutScreenTest {
     }
 
     @Test
-    fun `opens with the beach picture from onboarding`() {
-        composeRule.onNodeWithTag("about picture").assertIsDisplayed()
+    fun `opens with the beach image from onboarding`() {
+        composeRule.onNodeWithTag("about image").assertIsDisplayed()
     }
 
     @Test
@@ -115,13 +115,13 @@ class AboutScreenTest {
 
     @Test
     fun `credits the street guide, the narration and the portraits`() {
-        listOf("Street stories", "Narration", "Pictures").forEach {
+        listOf("Street stories", "Narration", "Images").forEach {
             composeRule.onNodeWithText(it).performScrollTo().assertIsDisplayed()
         }
     }
 
     @Test
-    fun `says the pictures are made with Gemini`() {
+    fun `says the images are made with Gemini`() {
         composeRule.onNodeWithText("Artist's impressions, made with Google Gemini.").performScrollTo().assertIsDisplayed()
     }
 

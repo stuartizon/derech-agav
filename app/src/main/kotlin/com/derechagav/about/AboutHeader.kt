@@ -24,9 +24,9 @@ import com.derechagav.ui.ScreenTitle
 import com.derechagav.ui.theme.Ink
 
 /**
- * The top of About: the beach picture, as on onboarding, across the whole width, from under the status bar,
+ * The top of About: the beach image, as on onboarding, across the whole width, from under the status bar,
  * with the back arrow going to [onBack] and, as the screen's title, the app's name in English and
- * Hebrew and its [version], on the sky. The picture's sand fades into the page below it.
+ * Hebrew and its [version], on the sky. The image's sand fades into the page below it.
  */
 @Composable
 fun AboutHeader(version: String, onBack: () -> Unit, modifier: Modifier = Modifier) {
@@ -36,7 +36,7 @@ fun AboutHeader(version: String, onBack: () -> Unit, modifier: Modifier = Modifi
             painter = painterResource(R.drawable.beach),
             contentDescription = null,
             contentScale = ContentScale.FillWidth,
-            modifier = Modifier.fillMaxWidth().testTag("about picture"),
+            modifier = Modifier.fillMaxWidth().testTag("about image"),
         )
         // The app's name stands in for an About title, in the same style as other screens' titles, beside the back arrow, with the Hebrew
         // name and version under it.

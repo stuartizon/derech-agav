@@ -1,7 +1,7 @@
-"""Add a photo as a story's picture: cropped square, and listed with its credit.
+"""Add a photo as a story's image: cropped square, and listed with its credit.
 
-Each finished picture is on R2, a WebP named by its SHA-256, and the images file gives that hash by
-the story's number, with where the picture came from and whom to credit. The photo it was cropped
+Each finished image is on R2, a WebP named by its SHA-256, and the images file gives that hash by
+the story's number, with where the image came from and whom to credit. The photo it was cropped
 from isn't kept.
 """
 
@@ -11,7 +11,7 @@ import re
 from collections.abc import Callable
 from pathlib import Path
 
-from .crop import square_picture
+from .crop import square_image
 
 
 class ImageError(Exception):
@@ -19,7 +19,7 @@ class ImageError(Exception):
 
 
 def usable(licence: str | None) -> bool:
-    """Whether a licence, as Commons names it, lets the app show a picture, cropped, with a
+    """Whether a licence, as Commons names it, lets the app show an image, cropped, with a
     credit."""
     name = (licence or "").lower().replace("-", " ")
     if re.search(r"\b(nc|nd)\b", name):
@@ -42,19 +42,19 @@ def add_image(
     credit: dict[str, str],
     stories: list[dict],
     images_path: Path,
-    pictures: Path,
+    copies: Path,
     part: tuple[float, float, float, float] | None = None,
     caption: str | None = None,
     *,
     upload: Callable[[str, bytes], None],
 ) -> Path:
-    """Crop the photo as the story's picture, in place of any it had, save a copy in `pictures` to
+    """Crop the photo as the story's image, in place of any it had, save a copy in `copies` to
     look at, `upload` it under its SHA-256, such as a1b2.webp, and list the
     SHA-256 and credit (`source`, `author` and `licence`) in the images file, with its `caption`, a
-    few words on what it shows, if given. A caption the old picture had goes with it.
-    Returns the picture's path. A picture painted for the app has an empty credit.
+    few words on what it shows, if given. A caption the old image had goes with it.
+    Returns the image's path. An image painted for the app has an empty credit.
 
-    It's cropped around the face, if it has one, unless a `part` is chosen (see square_picture).
+    It's cropped around the face, if it has one, unless a `part` is chosen (see square_image).
     """
     order = [str(s["id"]) for s in stories]
     if story not in order:
@@ -68,11 +68,11 @@ def add_image(
     if part and not _inside(part):
         raise ImageError(f"The part isn't inside the photo: {part}")
     # A part is chosen to frame who or what the story is about, so no face is looked for.
-    webp = square_picture(photo, faces=part is None, part=part)
-    pictures.mkdir(parents=True, exist_ok=True)
-    path = pictures / f"{story}.webp"
+    webp = square_image(photo, faces=part is None, part=part)
+    copies.mkdir(parents=True, exist_ok=True)
+    path = copies / f"{story}.webp"
     path.write_bytes(webp)
-    # Before it's listed, so the list never has a picture that isn't there.
+    # Before it's listed, so the list never has an image that isn't there.
     sha256 = hashlib.sha256(webp).hexdigest()
     upload(f"{sha256}.webp", webp)
     images = json.loads(images_path.read_text())["images"]

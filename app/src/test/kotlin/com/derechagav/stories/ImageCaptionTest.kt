@@ -13,23 +13,23 @@ import org.robolectric.annotation.Config
 
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [34])
-class PictureCaptionTest {
+class ImageCaptionTest {
 
     @get:Rule
     val composeRule = createComposeRule()
 
     @Test
-    fun `says what the picture shows`() {
+    fun `says what the image shows`() {
         composeRule.setContent {
-            PictureCaption(Picture(uri = "", caption = "Pelted with etrogs in the Temple at Sukkot"))
+            ImageCaption(StoryImage(uri = "", caption = "Pelted with etrogs in the Temple at Sukkot"))
         }
 
         composeRule.onNodeWithText("Pelted with etrogs in the Temple at Sukkot").assertIsDisplayed()
     }
 
     @Test
-    fun `a picture with no caption has nothing under it`() {
-        composeRule.setContent { PictureCaption(Picture(uri = "")) }
+    fun `an image with no caption has nothing under it`() {
+        composeRule.setContent { ImageCaption(StoryImage(uri = "")) }
 
         composeRule.onAllNodes(hasText("", substring = true)).assertCountEquals(0)
     }

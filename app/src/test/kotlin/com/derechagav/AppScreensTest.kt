@@ -1301,11 +1301,11 @@ class AppScreensTest {
         openAbout()
 
         composeRule.onNodeWithText("1,819 stories on your phone").performScrollTo().assertIsDisplayed()
-        composeRule.onNodeWithText("Walks don't use mobile data. New recordings and pictures download by themselves.").performScrollTo().assertIsDisplayed()
+        composeRule.onNodeWithText("Walks don't use mobile data. New recordings and images download by themselves.").performScrollTo().assertIsDisplayed()
     }
 
     @Test
-    fun `About shows an update's new recordings and pictures as they download`() {
+    fun `About shows an update's new recordings and images as they download`() {
         downloads.update.value = StoryUpdate(done = 3, total = 4)
         openAbout()
 

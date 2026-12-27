@@ -3,7 +3,7 @@
 import {
   EDITED,
   MANIFEST,
-  pictureUrl,
+  imageUrl,
   recordingUrl,
   shown,
   sorted,
@@ -13,7 +13,7 @@ import {
 const status = document.getElementById("status");
 const grid = document.getElementById("stories");
 const search = document.getElementById("search");
-const noPicture = document.getElementById("no-picture");
+const noImage = document.getElementById("no-image");
 const sort = document.getElementById("sort");
 const player = document.getElementById("player");
 const playerName = document.getElementById("player-name");
@@ -46,10 +46,10 @@ function changed(date) {
   });
 }
 
-function picture(story) {
-  const url = pictureUrl(story);
-  if (!url) return element("div", "picture no-picture", "No picture");
-  const image = element("img", "picture");
+function image(story) {
+  const url = imageUrl(story);
+  if (!url) return element("div", "image no-image", "No image");
+  const image = element("img", "image");
   image.loading = "lazy";
   image.src = url;
   image.alt = "";
@@ -60,7 +60,7 @@ function about(story) {
   const details = element("details");
   details.append(element("summary", null, "Text"));
   if (story.picture) {
-    // A picture painted for the app has no credit, and a caption only if its scene needs one.
+    // An image painted for the app has no credit, and a caption only if its scene needs one.
     const { caption, credit } = story.picture;
     const text = caption ?? [credit?.author, credit?.licence].filter(Boolean).join(", ");
     if (text) details.append(element("p", "note", text));
@@ -82,7 +82,7 @@ function card(story) {
   play.addEventListener("click", () => toggle(story));
   const heading = element("h2", null, `${story.name} `);
   heading.append(number);
-  item.append(picture(story), heading, play, about(story));
+  item.append(image(story), heading, play, about(story));
   return item;
 }
 
@@ -117,12 +117,12 @@ audio.addEventListener("pause", () => showPlaying(false));
 
 function filter() {
   const query = search.value.trim();
-  const found = shown(stories, { query, noPicture: noPicture.checked });
+  const found = shown(stories, { query, noImage: noImage.checked });
   // A search shows the stories whose name matches first, so it keeps its own order.
   const showing = query ? found : sorted(found, sort.value, edited);
-  const pictured = stories.filter((story) => story.picture).length;
+  const illustrated = stories.filter((story) => story.picture).length;
   status.textContent =
-    `${count(stories.length)} stories, ${count(pictured)} with a picture.` +
+    `${count(stories.length)} stories, ${count(illustrated)} with an image.` +
     (showing.length === stories.length ? "" : ` Showing ${count(showing.length)}.`);
   grid.replaceChildren(...showing.map((story) => cards.get(story.id)));
 }
@@ -133,7 +133,7 @@ search.addEventListener("input", () => {
   clearTimeout(typing);
   typing = setTimeout(filter, 200);
 });
-noPicture.addEventListener("change", filter);
+noImage.addEventListener("change", filter);
 sort.addEventListener("change", filter);
 
 try {
