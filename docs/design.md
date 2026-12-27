@@ -74,7 +74,6 @@ In My Tel Aviv, each story you've heard is a card to collect, three in a row.
 - **Card:** satin in a jewel color with a thin gold edge, the whole image in a double gold line with square corners, and the name in Rubik Medium on a cream plate with a gold edge, in the dark of the card's color.
 - **Colors:** 17 jewel colors. A story always has the same one, but it doesn't mean anything yet.
 - **Size:** all cards are the same. The plate has room for two lines, and a name that needs more is set smaller.
-- **Gloss:** a band of light crosses the cards once when the page opens, then every 45 seconds. There's none when animations are turned off on the phone.
 
 ## App icon
 
