@@ -4,7 +4,7 @@
 // own site, from the same paths the app uses.
 
 /** The manifest the app reads, which names the published stories file. */
-export const MANIFEST = "/app/manifest/v3.json";
+export const MANIFEST = "/app/manifest/v4.json";
 
 /** The stories file the manifest names. */
 export function storiesUrl(manifest) {
@@ -18,7 +18,7 @@ export function recordingUrl(story) {
 
 /** The story's image, or null if it has none. */
 export function imageUrl(story) {
-  return story.picture ? `/app/images/${story.picture.key}.webp` : null;
+  return story.image ? `/app/images/${story.image.key}.webp` : null;
 }
 
 /**
@@ -27,7 +27,7 @@ export function imageUrl(story) {
  */
 export function shown(stories, { query, noImage }) {
   const words = query.trim().toLowerCase();
-  const candidates = stories.filter((story) => !noImage || !story.picture);
+  const candidates = stories.filter((story) => !noImage || !story.image);
   if (words === "") return candidates;
   const named = (story) => String(story.id) === words || story.name.toLowerCase().includes(words);
   return [

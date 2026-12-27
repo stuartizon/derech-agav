@@ -18,17 +18,17 @@ import org.robolectric.annotation.Config
 class StoriesTest {
 
     private val json = """
-        {"format": 3, "stories": [
+        {"format": 4, "stories": [
           {"id": 456, "name": "Meir Dizengoff", "sort_name": "Dizengoff, Meir", "text": "The first mayor of Tel Aviv.",
            "recording": {"url": "https://audio.example/app/audio/abc.mp3", "sha256": "abc", "seconds": 101.5},
-           "picture": {"key": "fed"},
+           "image": {"key": "fed"},
            "streets": [404, 405]},
           {"id": 1148, "name": "Ferdinand Lassalle", "text": "A German socialist.",
            "recording": {"url": "https://audio.example/app/audio/def.mp3", "sha256": "def", "seconds": 30},
            "streets": [538]},
           {"id": 740, "name": "Theodor Herzl", "text": "The father of Zionism.",
            "recording": {"url": "https://audio.example/app/audio/ghi.mp3", "sha256": "ghi", "seconds": 60},
-           "picture": {"key": "cba"},
+           "image": {"key": "cba"},
            "streets": [100]}
         ]}
     """.trimIndent()
@@ -92,6 +92,13 @@ class StoriesTest {
         File(recordingsDir, "def.mp3").writeText("file")
 
         assertEquals("Ferdinand Lassalle", Stories.read(file, recordingsDir).forStreet(street("לסל", 538))!!.sortName)
+    }
+
+    @Test
+    fun `a story from an older stories file, which calls its image a picture, has it too`() {
+        val older = json.replace(""""image"""", """"picture"""")
+
+        assertEquals(stories.forStreet(dizengoff), Stories.fromJson(older, recordingsDir).forStreet(dizengoff))
     }
 
     @Test

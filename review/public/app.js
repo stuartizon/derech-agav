@@ -59,9 +59,9 @@ function image(story) {
 function about(story) {
   const details = element("details");
   details.append(element("summary", null, "Text"));
-  if (story.picture) {
+  if (story.image) {
     // An image painted for the app has no credit, and a caption only if its scene needs one.
-    const { caption, credit } = story.picture;
+    const { caption, credit } = story.image;
     const text = caption ?? [credit?.author, credit?.licence].filter(Boolean).join(", ");
     if (text) details.append(element("p", "note", text));
   }
@@ -120,7 +120,7 @@ function filter() {
   const found = shown(stories, { query, noImage: noImage.checked });
   // A search shows the stories whose name matches first, so it keeps its own order.
   const showing = query ? found : sorted(found, sort.value, edited);
-  const illustrated = stories.filter((story) => story.picture).length;
+  const illustrated = stories.filter((story) => story.image).length;
   status.textContent =
     `${count(stories.length)} stories, ${count(illustrated)} with an image.` +
     (showing.length === stories.length ? "" : ` Showing ${count(showing.length)}.`);
