@@ -78,16 +78,12 @@ function card(story) {
   item.id = story.id;
   const number = element("a", "number", `#${story.id}`);
   number.href = `#${story.id}`;
-  const name = element("div", "name");
-  name.append(element("h2", null, story.name), number);
   const play = element("button", "play");
   play.setAttribute("aria-label", `Play ${story.name}`);
   play.addEventListener("click", () => toggle(story));
-  const listen = element("div", "listen");
-  listen.append(play, element("span", null, duration(story.recording.seconds)));
-  const heading = element("div", "heading");
-  heading.append(name, listen);
-  item.append(picture(story), heading, about(story));
+  const line = element("div", "line");
+  line.append(number, element("span", null, duration(story.recording.seconds)), play);
+  item.append(picture(story), element("h2", null, story.name), line, about(story));
   return item;
 }
 
