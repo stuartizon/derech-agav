@@ -10,7 +10,7 @@ Plain HTML, CSS and JavaScript, with no framework and no build step, kept on R2 
 
 | File | What |
 | --- | --- |
-| `public/` | The page: `index.html`, `style.css`, `app.js` for the page itself, and `stories.js` for what it shows, kept apart so the tests can run it |
+| `public/` | The page: `index.html`, `style.css`, `app.js` for the page itself, `stories.js` for what it shows, kept apart so the tests can run it, and `favicon.svg`, the app's icon for the browser tab |
 | `test/` | Tests, run with Node's own test runner |
 | `vite.config.js` | Settings for Vite's dev server, which serves the page on your own computer, for trying changes. Nothing is built |
 
