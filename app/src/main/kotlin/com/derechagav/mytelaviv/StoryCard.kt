@@ -12,7 +12,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.dropShadow
-import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.RectangleShape
 import androidx.compose.ui.graphics.shadow.Shadow
@@ -22,15 +21,6 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.derechagav.stories.Portrait
 import com.derechagav.stories.Story
-
-/** The gold of a card's edge, the lines round its image and its name plate, as if lit from the top left. */
-internal val CardGold = Brush.linearGradient(
-    0f to Color(0xFFB07F2C),
-    0.25f to Color(0xFFEBCB79),
-    0.5f to Color(0xFFB8862F),
-    0.75f to Color(0xFFF0D48A),
-    1f to Color(0xFFA87525),
-)
 
 private val CardShape = RoundedCornerShape(6.dp)
 private val CardShadow = Shadow(radius = 8.dp, color = Color(0x591E2A3A), offset = DpOffset(0.dp, 2.dp))
@@ -48,7 +38,7 @@ fun StoryCard(story: Story, modifier: Modifier = Modifier) {
             .semantics(mergeDescendants = true) {}
             .dropShadow(CardShape, CardShadow)
             .clip(CardShape)
-            .background(CardGold)
+            .gold()
             .padding(1.8.dp)
             .satin(colors)
             .padding(8.dp),
@@ -64,10 +54,11 @@ fun StoryCard(story: Story, modifier: Modifier = Modifier) {
 }
 
 /** Two gold lines round what's inside, with a [gap] colored one between them. */
+@Composable
 private fun Modifier.doubleGoldLine(gap: Color) = this
-    .background(CardGold)
+    .gold()
     .padding(1.8.dp)
     .background(gap)
     .padding(1.3.dp)
-    .background(CardGold)
+    .gold()
     .padding(2.dp)
