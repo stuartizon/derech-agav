@@ -5,13 +5,13 @@ from derech_agav_pipeline.stories.edited import edited_dates
 NOW = "2026-12-21T08:00:00Z"
 
 
-def story(id: int, text: str = "Poet.", recording: str = "r1", picture: str | None = None) -> dict:
+def story(id: int, text: str = "Poet.", recording: str = "r1", image: str | None = None) -> dict:
     return {
         "id": id,
         "name": f"Story {id}",
         "text": text,
         "recording": {"sha256": recording, "seconds": 4},
-        **({"picture": {"key": picture, "credit": {"author": "A"}}} if picture else {}),
+        **({"picture": {"key": image, "credit": {"author": "A"}}} if image else {}),
         "streets": [id * 10],
     }
 
@@ -35,18 +35,18 @@ def test_with_nothing_published_before_a_story_was_last_changed_when_it_was_reco
 
 
 def test_a_story_that_has_not_changed_keeps_its_date() -> None:
-    before = stories(story(1, picture="p1"))
+    before = stories(story(1, image="p1"))
     dates = edited_dates(
-        stories(story(1, picture="p1")), RECORDINGS, before, {"1": "2026-12-01T00:00:00Z"}, NOW
+        stories(story(1, image="p1")), RECORDINGS, before, {"1": "2026-12-01T00:00:00Z"}, NOW
     )
 
     assert dates == {"1": "2026-12-01T00:00:00Z"}
 
 
-def test_a_new_text_recording_or_picture_changes_the_date_to_now() -> None:
+def test_a_new_text_recording_or_image_changes_the_date_to_now() -> None:
     before = stories(story(1), story(2), story(3))
     after = stories(
-        story(1, text="Poet and writer."), story(2, recording="r2"), story(3, picture="p1")
+        story(1, text="Poet and writer."), story(2, recording="r2"), story(3, image="p1")
     )
     old = {"1": "2026-12-01T00:00:00Z", "2": "2026-12-01T00:00:00Z", "3": "2026-12-01T00:00:00Z"}
 

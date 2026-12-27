@@ -54,7 +54,7 @@ A failing test committed on its own uses ✅, for example `✅ Add failing test 
 
 ## Content changes
 
-Story text, audio and portraits are reviewed in pull requests like code ([ADR 0019](docs/adr/0019-build-and-publish-content-in-ci.md)). Read the text diffs, listen to new or changed audio, and look at new pictures, which are on R2 and not in the diff, before merging. Merging to `main` publishes.
+Story text, audio and portraits are reviewed in pull requests like code ([ADR 0019](docs/adr/0019-build-and-publish-content-in-ci.md)). Read the text diffs, listen to new or changed audio, and look at new images, which are on R2 and not in the diff, before merging. Merging to `main` publishes.
 
 ## Architecture decision records
 

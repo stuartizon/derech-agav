@@ -1,4 +1,4 @@
-"""Command-line entry point for adding a story's picture, which ./go runs."""
+"""Command-line entry point for adding a story's image, which ./go runs."""
 
 import argparse
 import json
@@ -10,11 +10,11 @@ from .r2 import upload
 
 def add_main() -> None:
     parser = argparse.ArgumentParser(
-        description="Crop a photo square as a story's picture, upload it to R2 and list it."
+        description="Crop a photo square as a story's image, upload it to R2 and list it."
     )
     parser.add_argument("en", type=Path, help="the translated street guide")
     parser.add_argument("images", type=Path, help="the JSON file of images to add it to")
-    parser.add_argument("pictures", type=Path, help="the folder to save a copy to look at in")
+    parser.add_argument("copies", type=Path, help="the folder to save a copy to look at in")
     parser.add_argument("story", help="the story's number")
     parser.add_argument("photo", type=Path, help="the photo to crop")
     parser.add_argument("--source", help="for a photo, a link to where it came from")
@@ -41,11 +41,11 @@ def add_main() -> None:
             {name: value for name, value in credit.items() if value},
             json.loads(args.en.read_text())["entries"],
             args.images,
-            args.pictures,
+            args.copies,
             tuple(args.part) if args.part else None,
             args.caption,
             upload=upload,
         )
     except ImageError as error:
         raise SystemExit(str(error)) from error
-    print(f"Uploaded the picture. There's a copy to look at in {path}")
+    print(f"Uploaded the image. There's a copy to look at in {path}")

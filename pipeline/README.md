@@ -11,7 +11,7 @@ The pipeline works from four outside sources:
 | [OpenStreetMap](https://www.openstreetmap.org), from the [Geofabrik extract for Israel](https://download.geofabrik.de/asia/israel-and-palestine.html) | The offline map, and the street shapes the app works out your street from | The **Refresh OpenStreetMap data** workflow, monthly or by hand | Cloudflare R2, as it's too large to commit. `data/raw/osm.properties` pins the extract every build uses |
 | The Tel Aviv-Yafo Municipality's [street guide](https://he.wikisource.org/wiki/מדריך_רחובות_תל_אביב_יפו), on Hebrew Wikisource, and its [PDF of the streets named since 2005](https://www.tel-aviv.gov.il/Visitors/KnowTelAviv/Pages/streets.aspx) | The text the stories start from, one entry per street namesake | `./go fetch-street-guide`, by hand on your own computer, since the municipality's site turns away cloud machines | `data/raw/street-guide.json`, parsed |
 | The national [street register](https://data.gov.il/he/datasets/population_authority/israel-streets-synom), on data.gov.il | Official street codes, which become the permanent street IDs | `./go fetch-street-register`, by hand on your own computer, since data.gov.il turns away some cloud machines | `data/raw/street-register.json` |
-| [Google Gemini](../docs/gemini-portraits.md) | A picture of who or what each story is about, with, for some, a caption | Painted by asking Claude, looked at, and cropped with `./go add-image` | Cloudflare R2, one finished picture for each story, listed in `data/lookup/images.json` |
+| [Google Gemini](../docs/gemini-portraits.md) | An image of who or what each story is about, with, for some, a caption | Painted by asking Claude, looked at, and cropped with `./go add-image` | Cloudflare R2, one finished image for each story, listed in `data/lookup/images.json` |
 
 `data/raw/` holds only copies of outside data, written by the fetch commands and the refresh workflow, or a pin to one. Don't edit them by hand; fetch them again.
 
@@ -19,7 +19,7 @@ The pipeline works from four outside sources:
 
 - `word-pointing.json`: the Hebrew names the stories are recorded with, in pointed Hebrew (see [Pointed names](#pointed-names)).
 - `street-index.json`: one row for each street, with its permanent ID (see [Street IDs](#street-ids)), the ID of the guide entry that tells its story (see [Matching it to the streets](#matching-it-to-the-streets)), and its English name (see [English names](#english-names)). The refresh workflow drafts rows for new streets, for a person to check (see [Checking new streets](#checking-new-streets)), but every other change is made by hand.
-- `images.json`: each story's picture, by its SHA-256 on R2, and what it shows, if that needs explaining (see [The images](#the-images)).
+- `images.json`: each story's image, by its SHA-256 on R2, and what it shows, if that needs explaining (see [The images](#the-images)).
 - `sort-names.json`: the names My Tel Aviv sorts the stories by, for the few stories the rules get wrong (see [Sort names](#sort-names)).
 
 `data/processed/` holds what our code makes from the sources, with fixes made by hand that later runs keep:
@@ -37,7 +37,7 @@ Steps are grey, and each is a `./go` command, apart from uploading to R2. Arrows
 
 This runs in CI on a merge to `main`. The map and street shapes are built when the map or street shapes code, `data/lookup/street-index.json` or the pin change. It builds from the pinned extract, so the same commit always gives the same map and street shapes, and both come from the same OpenStreetMap data. `build-street-shapes` only reads `data/lookup/street-index.json`, and gives each street the ID in its row. A street with no row fails the build. `build-map` reads it too, to label each street with its English name. Since the extract is pinned, new streets only come with a refresh, which adds their rows (see below), or a change to which streets the build takes.
 
-Then the manifest is written when the stories, the map or its style change: `build-stories` builds the stories file, and once `build-manifest` has checked that every recording and picture it lists is on R2, CI uploads it and the style, and then the manifest that points to them and to the map (see [Publishing the stories and the map](#publishing-the-stories-and-the-map)).
+Then the manifest is written when the stories, the map or its style change: `build-stories` builds the stories file, and once `build-manifest` has checked that every recording and image it lists is on R2, CI uploads it and the style, and then the manifest that points to them and to the map (see [Publishing the stories and the map](#publishing-the-stories-and-the-map)).
 
 ```mermaid
 ---
@@ -65,7 +65,7 @@ flowchart TD
     tiles("app/map/&lt;sha256&gt;.pmtiles")
     shapes("app/street-shapes/&lt;sha256&gt;.geojson")
     audio("app/audio/&lt;sha256&gt;.mp3")
-    pictures("app/images/&lt;sha256&gt;.webp")
+    images("app/images/&lt;sha256&gt;.webp")
     stories("app/stories/&lt;sha256&gt;.json")
     manifest("app/manifest/v3.json")
 
@@ -75,13 +75,13 @@ flowchart TD
     buildMap --> tiles
     buildShapes --> shapes
     english & guide & recordings & streetIndex & sortNames & images --> buildStories --> stories
-    stories & audio & pictures & style & tiles & shapes --> buildManifest --> manifest
+    stories & audio & images & style & tiles & shapes --> buildManifest --> manifest
 
     classDef step fill:#E8E8E8,stroke:#6B6B6B,color:#1E2A3A
     classDef r2 fill:#F8BBD7,stroke:#E0408A,color:#1E2A3A
     classDef repo fill:#7FB8E6,stroke:#1D5FA8,color:#1E2A3A
     class buildMap,buildShapes,buildStories,buildManifest step
-    class r2osm,tiles,shapes,audio,pictures,stories,manifest r2
+    class r2osm,tiles,shapes,audio,images,stories,manifest r2
     class streetIndex,neighborhoods,english,guide,sortNames,recordings,images,style repo
 ```
 
@@ -159,7 +159,7 @@ The app bundles the map, street shapes and style that the manifest names when it
 | `fetch-street-register` | By hand, on your own computer | data.gov.il turns away some cloud machines. The register changes only when streets are named |
 | `translate-street-guide` | By hand | Each run costs money, and the translation is reviewed in a pull request |
 | `record-stories` | By hand, from the **Record stories** workflow in the Actions tab | Each recording costs money, and is listened to before it ships |
-| `add-image` | By hand, or by Claude when asked | Someone has to choose the picture and look at the crop. It uploads the picture to R2, and the list is reviewed in a pull request |
+| `add-image` | By hand, or by Claude when asked | Someone has to choose the image and look at the crop. It uploads the image to R2, and the list is reviewed in a pull request |
 | `build-stories`, `build-manifest` | In CI's **publish-manifest** job, after publish-map, on a merge to `main` that changes the translation, the recordings, the images, the street index, the map, the style or their code, or when started by hand from the Actions tab on `main` | The app downloads the stories and the map, so they're published from `main` only, after review, and reach installed apps without a new release |
 
 They're all in one Python project because they share code, and the street shapes build uses the register and the guide.
@@ -342,28 +342,28 @@ To listen to them, open the link in the run's summary: a web page on R2, `review
 
 ### The images
 
-Each story shows a picture of who or what it's about, painted with Gemini ([ADR 0050](../docs/adr/0050-paint-every-storys-picture-with-gemini.md), [ADR 0051](../docs/adr/0051-keep-the-pictures-on-r2.md)). [Gemini pictures](../docs/gemini-portraits.md) has the style, its prompt and how to make one. The finished pictures are on R2, like the recordings, as `app/images/<sha256>.webp`. `data/lookup/images.json` lists them by the story's ID, with only:
+Each story shows an image of who or what it's about, painted with Gemini ([ADR 0050](../docs/adr/0050-paint-every-storys-picture-with-gemini.md), [ADR 0051](../docs/adr/0051-keep-the-pictures-on-r2.md)). [Gemini images](../docs/gemini-portraits.md) has the style, its prompt and how to make one. The finished images are on R2, like the recordings, as `app/images/<sha256>.webp`. `data/lookup/images.json` lists them by the story's ID, with only:
 
-- `sha256`: the picture's SHA-256, which is its name on R2. To look at one, open `https://files.derechagav.com/app/images/<sha256>.webp`.
-- `caption`, only if something in the picture needs explaining: a few words on it, such as `Pelted with etrogs in the Temple at Sukkot`, which the app shows under it. A plain portrait has none. It says what's happening, not who it is, in at most 50 characters, to fit on one line, with no full stop. Give it to `add-image` with `--caption`.
+- `sha256`: the image's SHA-256, which is its name on R2. To look at one, open `https://files.derechagav.com/app/images/<sha256>.webp`.
+- `caption`, only if something in the image needs explaining: a few words on it, such as `Pelted with etrogs in the Temple at Sukkot`, which the app shows under it. A plain portrait has none. It says what's happening, not who it is, in at most 50 characters, to fit on one line, with no full stop. Give it to `add-image` with `--caption`.
 
-Some stories that no street tells, so the app doesn't have them, still list a photo from Wikimedia Commons, with its `source`, `author` and `licence`. The app shows no credit under a picture, so paint one for a story like that before a street tells it.
+Some stories that no street tells, so the app doesn't have them, still list a photo from Wikimedia Commons, with its `source`, `author` and `licence`. The app shows no credit under an image, so paint one for a story like that before a street tells it.
 
-A story with no picture is left out. To add one, or change the one a story has, save the picture into `out/`, which git ignores, and crop it:
+A story with no image is left out. To add one, or change the one a story has, save the image into `out/`, which git ignores, and crop it:
 
 ```sh
 ./go add-image 1138 out/liessin.png --part 0.03 0.03 0.94 0.94
 ```
 
-It crops the picture to the `--part` given: the left, top, width and height to use, each as a fraction of the picture's. The one above cuts off the pale border Gemini tends to paint, and `--part 0 0 1 1` is the whole picture. It makes it 768 by 768 pixels, about as wide as the full player shows it on a large phone, uploads it to R2 under its hash, and lists its hash. Look at the copy it saves as `out/images/<id>.webp`, and run it again with another part if the crop is wrong. Without a part, it crops square around the face, when OpenCV finds one, or else to the top of a tall picture or the middle of a wide one.
+It crops the image to the `--part` given: the left, top, width and height to use, each as a fraction of the image's. The one above cuts off the pale border Gemini tends to paint, and `--part 0 0 1 1` is the whole image. It makes it 768 by 768 pixels, about as wide as the full player shows it on a large phone, uploads it to R2 under its hash, and lists its hash. Look at the copy it saves as `out/images/<id>.webp`, and run it again with another part if the crop is wrong. Without a part, it crops square around the face, when OpenCV finds one, or else to the top of a tall image or the middle of a wide one.
 
-The tests in `tests/images/test_committed_images.py` check the list: that each picture has a hash and is for a story, and that a photo's credit is whole.
+The tests in `tests/images/test_committed_images.py` check the list: that each image has a hash and is for a story, and that a photo's credit is whole.
 
 Uploading needs a Cloudflare API token with the **Workers R2 Storage: Edit** permission, in `CLOUDFLARE_API_TOKEN`. In Claude's cloud sessions the token is a network secret for `api.cloudflare.com`, which the session can use but not read, so there `CLOUDFLARE_API_TOKEN` can be anything.
 
-Commit `images.json` on a branch and open a pull request. The picture goes live when it merges. Nobody sees it before that, since only the list points to it. A story's new picture has a new hash, so apps download it.
+Commit `images.json` on a branch and open a pull request. The image goes live when it merges. Nobody sees it before that, since only the list points to it. A story's new image has a new hash, so apps download it.
 
-If you try again, the picture you didn't want can be deleted from R2, as long as its hash was never on `main`. One that was may still be on its way to someone's phone, and is worth keeping, as putting back its entry in `images.json` puts the picture back:
+If you try again, the image you didn't want can be deleted from R2, as long as its hash was never on `main`. One that was may still be on its way to someone's phone, and is worth keeping, as putting back its entry in `images.json` puts the image back:
 
 ```sh
 curl -X DELETE -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" \
@@ -392,9 +392,9 @@ Most streets with no entry are numbered streets, bridges, parks and squares. Mos
 - `sort_name`: the name My Tel Aviv sorts it by, such as "Dizengoff, Meir" (see [Sort names](#sort-names)).
 - `text`: the English text, starting with its opening in place of the words it replaces (see [Translating it](#translating-it)).
 - `recording`: the recording's `sha256` and length in `seconds`, from `data/processed/recordings.json`.
-- `picture`, if it has one: its `key`, the SHA-256 of the picture's file, its `credit` (`author` and `licence`), if it's a photo, and its `caption`, if it has one, from `data/lookup/images.json`. A story without one has no `picture`.
+- `image`, if it has one: its `key`, the SHA-256 of the image's file, its `credit` (`author` and `licence`), if it's a photo, and its `caption`, if it has one, from `data/lookup/images.json`. A story without one has no `image`.
 
-The file gives no addresses. The app finds each recording at `app/audio/<sha256>.mp3` and each image at `app/images/<key>.webp`, under the one address built into it, `https://files.derechagav.com`. It checks each recording against its SHA-256. Images aren't checked: HTTPS is enough for a picture.
+The file gives no addresses. The app finds each recording at `app/audio/<sha256>.mp3` and each image at `app/images/<key>.webp`, under the one address built into it, `https://files.derechagav.com`. It checks each recording against its SHA-256. Images aren't checked: HTTPS is enough for an image.
 - `streets`: the permanent IDs of the streets whose row in the street index names this entry.
 
 Only stories with a recording and at least one street go in. The app finds the story for the street you're on by its ID, so the street shapes don't say which story a street has. The code is in `src/derech_agav_pipeline/stories/`.
@@ -417,7 +417,7 @@ The rules can't tell everything: some people in the guide have no dates and no c
 On a merge to `main` that changes the stories, the map or its style, the Pipeline workflow's **publish-manifest** job, which runs after publish-map, publishes them to R2 for apps to download without a new release ([ADR 0034](../docs/adr/0034-point-the-app-to-the-current-stories-with-a-manifest.md), [ADR 0041](../docs/adr/0041-point-the-manifest-to-the-map.md)). It's the only job that writes the manifest, so publishing one can't undo the other:
 
 1. `build-stories` builds the stories file. It comes out the same for the same stories, so building it when only the map changed leaves it as it is.
-2. `build-manifest` checks that every recording and picture the stories file lists is on R2, under `app/audio/`, where Record stories uploads them, and `app/images/`, where `add-image` does, and fails if one isn't. Then it writes the manifest, with the map publish-map just built, or else the map the manifest on R2 names now, and the map style, `src/derech_agav_pipeline/map/style.json`.
+2. `build-manifest` checks that every recording and image the stories file lists is on R2, under `app/audio/`, where Record stories uploads them, and `app/images/`, where `add-image` does, and fails if one isn't. Then it writes the manifest, with the map publish-map just built, or else the map the manifest on R2 names now, and the map style, `src/derech_agav_pipeline/map/style.json`.
 3. CI uploads the stories file under its SHA-256, `app/stories/<sha256>.json`, and the style, `app/style/<sha256>.json`, which never change, then the manifest, `app/manifest/v3.json`, last.
 
 The manifest is the only file on R2 that changes, and the only one with a version in its name. Every other file is named by its SHA-256, so a new version is a new file. The manifest is small, cached for five minutes, and says which stories file and which map are current:

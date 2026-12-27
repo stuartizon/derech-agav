@@ -52,7 +52,7 @@ def write_manifest(stories_path: Path, out: Path, map: dict | None = None) -> di
 
 
 def missing_files(stories_path: Path, exists: Callable[[str], bool]) -> list[str]:
-    """The file names of the stories' recordings and pictures that [exists] says aren't on R2, in
+    """The file names of the stories' recordings and images that [exists] says aren't on R2, in
     order of story."""
     stories = json.loads(stories_path.read_text())["stories"]
     names = [

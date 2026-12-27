@@ -39,7 +39,7 @@ def test_points_to_the_stories_file_by_its_hash(tmp_path: Path) -> None:
     assert json.loads(out.read_text()) == {"format": 3, "stories": {"sha256": sha256}}
 
 
-def test_lists_the_recordings_and_pictures_r2_does_not_have(tmp_path: Path) -> None:
+def test_lists_the_recordings_and_images_r2_does_not_have(tmp_path: Path) -> None:
     stories = tmp_path / "stories.json"
     stories.write_text(json.dumps(STORIES))
 

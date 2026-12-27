@@ -1,4 +1,4 @@
-"""Checks on the committed list of pictures, which can be edited by hand."""
+"""Checks on the committed list of images, which can be edited by hand."""
 
 import json
 import re
@@ -7,7 +7,7 @@ from pathlib import Path
 from derech_agav_pipeline.images.add import usable
 
 DATA = Path(__file__).parents[2] / "data"
-# As many characters as fit on one line under the picture in the app.
+# As many characters as fit on one line under the image in the app.
 CAPTION_LENGTH = 50
 
 
@@ -32,7 +32,7 @@ def test_each_image_has_the_hash_that_names_it_on_r2() -> None:
     assert wrong == []
 
 
-def test_each_photo_has_its_whole_credit_and_each_painted_picture_at_most_a_caption() -> None:
+def test_each_photo_has_its_whole_credit_and_each_painted_image_at_most_a_caption() -> None:
     wrong = [
         key
         for key, image in images().items()

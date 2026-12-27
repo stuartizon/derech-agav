@@ -15,7 +15,7 @@ def stories_main() -> None:
     parser.add_argument("guide", type=Path, help="the street guide in English")
     parser.add_argument("hebrew", type=Path, help="the street guide in Hebrew, for who is a person")
     parser.add_argument("recordings", type=Path, help="the stories' recordings")
-    parser.add_argument("images", type=Path, help="the stories' pictures, with their credits")
+    parser.add_argument("images", type=Path, help="the stories' images, with their credits")
     parser.add_argument("streets", type=Path, help="the street index, street-index.json")
     parser.add_argument("sort_names", type=Path, help="the sort names written by hand")
     parser.add_argument("out", type=Path, help="JSON file to write")
@@ -39,7 +39,7 @@ def manifest_main() -> None:
     )
     parser.add_argument("stories", type=Path, help="the stories file")
     parser.add_argument(
-        "on_r2", type=Path, help="the names of the recordings and pictures on R2, one to a line"
+        "on_r2", type=Path, help="the names of the recordings and images on R2, one to a line"
     )
     parser.add_argument("style", type=Path, help="the map style")
     parser.add_argument(
@@ -53,7 +53,7 @@ def manifest_main() -> None:
     missing = missing_files(args.stories, lambda name: name in on_r2)
     if missing:
         raise SystemExit(
-            f"{len(missing)} recordings and pictures aren't on R2, so the app couldn't download "
+            f"{len(missing)} recordings and images aren't on R2, so the app couldn't download "
             "them: " + ", ".join(missing)
         )
     current = json.loads(args.current.read_text()) if args.current.exists() else None

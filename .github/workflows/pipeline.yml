@@ -174,7 +174,7 @@ jobs:
           mkdir -p pipeline/out
           pipeline/go build-stories
 
-      # The recordings are uploaded when they're recorded, and the pictures from the pull request
+      # The recordings are uploaded when they're recorded, and the images from the pull request
       # that adds them. The manifest is written only if every one the stories file lists is on R2,
       # so the app never sees a file it can't download.
       # Unless publish-map just built one, the map stays the one the manifest on R2 names now.

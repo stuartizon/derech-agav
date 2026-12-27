@@ -112,12 +112,12 @@ main {
   align-items: start;
 }
 
-.picture,
+.image,
 details {
   grid-column: 1 / -1;
 }
 
-.picture {
+.image {
   display: block;
   margin-bottom: 0.5rem;
   width: 100%;
@@ -127,13 +127,13 @@ details {
   background: var(--line);
 }
 
-.playing .picture,
-.card:target .picture {
+.playing .image,
+.card:target .image {
   outline: 3px solid var(--sea);
   outline-offset: 2px;
 }
 
-.no-picture {
+.no-image {
   display: grid;
   place-items: center;
   color: var(--muted);

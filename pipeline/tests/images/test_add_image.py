@@ -1,4 +1,4 @@
-"""Tests for adding a photo as a story's picture, with its credit."""
+"""Tests for adding a photo as a story's image, with its credit."""
 
 import hashlib
 import io
@@ -40,15 +40,15 @@ def images(tmp_path: Path) -> Path:
     return path
 
 
-def sha256(picture: Path) -> str:
-    return hashlib.sha256(picture.read_bytes()).hexdigest()
+def sha256(image: Path) -> str:
+    return hashlib.sha256(image.read_bytes()).hexdigest()
 
 
-def no_upload(name: str, picture: bytes) -> None:
+def no_upload(name: str, image: bytes) -> None:
     pass
 
 
-def test_uploads_the_picture_under_its_hash(images: Path) -> None:
+def test_uploads_the_image_under_its_hash(images: Path) -> None:
     uploaded: dict[str, bytes] = {}
 
     path = add_image(
@@ -58,10 +58,10 @@ def test_uploads_the_picture_under_its_hash(images: Path) -> None:
     assert uploaded == {f"{sha256(path)}.webp": path.read_bytes()}
 
 
-def test_does_not_list_a_picture_it_could_not_upload(images: Path) -> None:
+def test_does_not_list_an_image_it_could_not_upload(images: Path) -> None:
     before = images.read_text()
 
-    def fail(name: str, picture: bytes) -> None:
+    def fail(name: str, image: bytes) -> None:
         raise OSError("R2 is down")
 
     with pytest.raises(OSError, match="R2 is down"):
@@ -73,8 +73,8 @@ def test_does_not_list_a_picture_it_could_not_upload(images: Path) -> None:
 def test_saves_the_photo_cropped_square_under_the_storys_number(images: Path) -> None:
     add_image("70", photo(), CREDIT, STORIES, images, images.parent / "out", upload=no_upload)
 
-    with Image.open(images.parent / "out/70.webp") as picture:
-        assert (picture.format, picture.size) == ("WEBP", (768, 768))
+    with Image.open(images.parent / "out/70.webp") as image:
+        assert (image.format, image.size) == ("WEBP", (768, 768))
 
 
 def test_crops_only_the_part_chosen(images: Path) -> None:
@@ -89,8 +89,8 @@ def test_crops_only_the_part_chosen(images: Path) -> None:
         upload=no_upload,
     )
 
-    with Image.open(images.parent / "out/70.webp") as picture:
-        pixel = picture.convert("RGB").getpixel((10, 10))
+    with Image.open(images.parent / "out/70.webp") as image:
+        pixel = image.convert("RGB").getpixel((10, 10))
     assert isinstance(pixel, tuple)
     assert pixel[2] > 200 and pixel[0] < 50
 
@@ -101,12 +101,12 @@ def test_lists_its_hash_and_credit_in_order_of_story_and_keeps_the_others(images
     )
 
     listed = json.loads(images.read_text())["images"]
-    # The hash is the picture's name on R2, where it goes instead of into the repo.
+    # The hash is the image's name on R2, where it goes instead of into the repo.
     added = {"sha256": sha256(path), **CREDIT}
     assert list(listed.items()) == [("1", AV), ("70", added), ("240", AV)]
 
 
-def test_replaces_the_picture_a_story_had(images: Path) -> None:
+def test_replaces_the_image_a_story_had(images: Path) -> None:
     path = add_image("1", photo(), CREDIT, STORIES, images, images.parent / "out", upload=no_upload)
 
     listed = json.loads(images.read_text())["images"]
@@ -133,7 +133,7 @@ def test_refuses_a_story_there_is_not_or_a_licence_that_cannot_be_met(images: Pa
     assert not (images.parent / "out").exists()
 
 
-def test_a_painted_picture_has_a_caption_and_no_credit(images: Path) -> None:
+def test_a_painted_image_has_a_caption_and_no_credit(images: Path) -> None:
     path = add_image(
         "70",
         photo(),
@@ -149,7 +149,7 @@ def test_a_painted_picture_has_a_caption_and_no_credit(images: Path) -> None:
     assert listed == {"sha256": sha256(path), "caption": "Pelted with etrogs"}
 
 
-def test_a_painted_picture_needs_no_caption(images: Path) -> None:
+def test_a_painted_image_needs_no_caption(images: Path) -> None:
     path = add_image("70", photo(), {}, STORIES, images, images.parent / "out", upload=no_upload)
 
     listed = json.loads(images.read_text())["images"]["70"]
@@ -179,7 +179,7 @@ def test_refuses_a_part_outside_the_photo(images: Path) -> None:
         )
 
 
-def test_licences_that_let_the_app_show_a_cropped_picture_with_a_credit() -> None:
+def test_licences_that_let_the_app_show_a_cropped_image_with_a_credit() -> None:
     for licence in ("Public domain", "CC0", "CC BY 2.5", "CC BY-SA 3.0 de", "No restrictions"):
         assert usable(licence)
     for licence in ("CC BY-NC 4.0", "CC BY-ND 2.0", "GFDL", "", None):
