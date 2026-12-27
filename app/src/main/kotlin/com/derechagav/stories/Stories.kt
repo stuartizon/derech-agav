@@ -36,6 +36,12 @@ data class Recording(val uri: String, val seconds: Float) {
  */
 data class StoryImage(val uri: String, val caption: String? = null)
 
+/**
+ * The image a story in the stories file lists, or null if it has none. A file an older version of
+ * the app downloaded calls it a picture, and is on the phone until the app switches to a newer one.
+ */
+internal fun JSONObject.imageJson(): JSONObject? = optJSONObject("image") ?: optJSONObject("picture")
+
 /** The stories, by the permanent IDs of the streets that tell them. */
 class Stories(private val byStreetId: Map<Int, Story>) {
 
@@ -83,7 +89,7 @@ class Stories(private val byStreetId: Map<Int, Story>) {
                     sortName = story.optString("sort_name").ifEmpty { name },
                     text = story.getString("text"),
                     recording = Recording(uri = Uri.fromFile(file).toString(), seconds = recording.getDouble("seconds").toFloat()),
-                    image = story.optJSONObject("picture")?.let { image(it, recordingsDir) },
+                    image = story.imageJson()?.let { image(it, recordingsDir) },
                 )
                 val streets = story.getJSONArray("streets")
                 for (j in 0 until streets.length()) byStreetId[streets.getInt(j)] = told
