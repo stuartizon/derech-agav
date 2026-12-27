@@ -69,7 +69,7 @@ Street labels are plain white, and streets with only a municipal number have non
 
 ## Story cards
 
-In My Tel Aviv, each story you've heard is a card to collect, three in a row.
+In My Tel Aviv, each story you've heard is a card to collect, two in a row.
 
 - **Card:** satin in a jewel color with a thin gold edge, the whole image in a double gold line with square corners, and the name in Rubik Medium on a cream plate with a gold edge, in the dark of the card's color.
 - **Colors:** 17 jewel colors. A story always has the same one, but it doesn't mean anything yet.

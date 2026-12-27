@@ -62,14 +62,14 @@ fun MyTelAvivScreen(collected: Collected?, onBack: () -> Unit, onAbout: () -> Un
             // The stories scroll behind the phone's buttons, but the last ones stop clear of them.
             val navigationBar = WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding()
             LazyVerticalGrid(
-                columns = GridCells.Fixed(3),
-                horizontalArrangement = Arrangement.spacedBy(8.dp),
-                verticalArrangement = Arrangement.spacedBy(8.dp),
+                columns = GridCells.Fixed(2),
+                horizontalArrangement = Arrangement.spacedBy(12.dp),
+                verticalArrangement = Arrangement.spacedBy(if (tab == MyTelAvivTab.Neighborhoods) 8.dp else 12.dp),
                 contentPadding = PaddingValues(start = 20.dp, end = 20.dp, top = 8.dp, bottom = 32.dp + navigationBar),
             ) {
                 item(span = { GridItemSpan(maxLineSpan) }) {
                     if (collected.stories.isEmpty()) {
-                        CollectedCounts(collected, Modifier.padding(bottom = 16.dp))
+                        CollectedCounts(collected, Modifier.padding(bottom = 12.dp))
                         return@item
                     }
                     Column(verticalArrangement = Arrangement.spacedBy(12.dp), modifier = Modifier.padding(bottom = 8.dp)) {

@@ -32,8 +32,8 @@ internal val CardGold = Brush.linearGradient(
     1f to Color(0xFFA87525),
 )
 
-private val CardShape = RoundedCornerShape(4.dp)
-private val CardShadow = Shadow(radius = 6.dp, color = Color(0x591E2A3A), offset = DpOffset(0.dp, 2.dp))
+private val CardShape = RoundedCornerShape(6.dp)
+private val CardShadow = Shadow(radius = 8.dp, color = Color(0x591E2A3A), offset = DpOffset(0.dp, 2.dp))
 
 /**
  * A [story] you've heard, as a card to collect: satin with a gold edge, its whole image in a double
@@ -43,23 +43,23 @@ private val CardShadow = Shadow(radius = 6.dp, color = Color(0x591E2A3A), offset
 fun StoryCard(story: Story, modifier: Modifier = Modifier) {
     val colors = cardColors(story.id)
     Column(
-        verticalArrangement = Arrangement.spacedBy(4.dp),
+        verticalArrangement = Arrangement.spacedBy(6.dp),
         modifier = modifier
             .semantics(mergeDescendants = true) {}
             .dropShadow(CardShape, CardShadow)
             .clip(CardShape)
             .background(CardGold)
-            .padding(1.2.dp)
-            .background(satin(colors), RoundedCornerShape(3.dp))
-            .padding(5.dp),
+            .padding(1.8.dp)
+            .background(satin(colors), RoundedCornerShape(4.5.dp))
+            .padding(8.dp),
     ) {
         Portrait(
             story = story,
             shape = RectangleShape,
-            fontSize = 28.sp,
+            fontSize = 44.sp,
             modifier = Modifier.fillMaxWidth().aspectRatio(1f).doubleGoldLine(colors.dark).fillMaxSize(),
         )
-        CardName(story.name, colors.dark, Modifier.fillMaxWidth().padding(horizontal = 1.dp))
+        CardName(story.name, colors.dark, Modifier.fillMaxWidth().padding(horizontal = 1.5.dp))
     }
 }
 
@@ -75,8 +75,8 @@ private fun satin(colors: CardColors) = Brush.linearGradient(
 /** Two gold lines round what's inside, with a [gap] colored one between them. */
 private fun Modifier.doubleGoldLine(gap: Color) = this
     .background(CardGold)
-    .padding(1.2.dp)
+    .padding(1.8.dp)
     .background(gap)
-    .padding(0.8.dp)
-    .background(CardGold)
     .padding(1.3.dp)
+    .background(CardGold)
+    .padding(2.dp)

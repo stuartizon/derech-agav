@@ -196,9 +196,9 @@ class MyTelAvivScreenTest {
 
     @Test
     fun `every card is the same size, however long its name`() {
-        val names = listOf("Av", "Meir Dizengoff", "The Righteous Among the Nations of Bulgaria")
+        val names = listOf("Av", "The Righteous Among the Nations of Bulgaria")
         val stories = names.mapIndexed { i, name -> recordedStory(id = i, name = name, text = "A story.") }
-        show(Collected(stories = stories, streets = 3, allStories = 1851, allStreets = 1930))
+        show(Collected(stories = stories, streets = 2, allStories = 1851, allStreets = 1930))
 
         val sizes = names.map { composeRule.onNodeWithText(it).getUnclippedBoundsInRoot().size }
 

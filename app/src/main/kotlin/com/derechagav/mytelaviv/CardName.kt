@@ -25,12 +25,12 @@ import androidx.compose.ui.unit.sp
 import com.derechagav.ui.theme.BrandFontFamily
 
 private val Cream = Color(0xFFFFF9E8)
-private val NameSize = 11.sp
+private val NameSize = 14.sp
 private const val NAME_LINE_HEIGHT = 1.27f
 
 /** The largest size, down from the usual one, that fits a name in its space without splitting a word. */
 private data object NameAutoSize : TextAutoSize {
-    private val sizes = listOf(NameSize, 10.5.sp, 10.sp, 9.5.sp, 9.sp, 8.5.sp, 8.sp, 7.5.sp)
+    private val sizes = listOf(NameSize, 13.5.sp, 13.sp, 12.5.sp, 12.sp, 11.5.sp, 11.sp, 10.5.sp, 10.sp)
 
     override fun TextAutoSizeLayoutScope.getFontSize(constraints: Constraints, text: AnnotatedString): TextUnit =
         sizes.firstOrNull { size ->
@@ -51,9 +51,9 @@ fun CardName(name: String, color: Color, modifier: Modifier = Modifier) {
         contentAlignment = Alignment.Center,
         modifier = modifier
             .background(CardGold)
-            .padding(1.2.dp)
+            .padding(1.8.dp)
             .background(Cream)
-            .padding(horizontal = 3.dp, vertical = 1.dp)
+            .padding(horizontal = 5.dp, vertical = 2.dp)
             .height(twoLines + 1.dp),
     ) {
         Text(

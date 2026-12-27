@@ -67,6 +67,6 @@ fun Modifier.cardGloss(crossed: State<Float>, index: Int): Modifier = drawWithCo
             start = Offset(x, 0f),
             end = Offset(x + band, band * LEAN),
         ),
-        cornerRadius = CornerRadius(4.dp.toPx()),
+        cornerRadius = CornerRadius(6.dp.toPx()),
     )
 }
