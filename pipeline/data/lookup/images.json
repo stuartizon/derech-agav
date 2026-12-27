@@ -184,10 +184,8 @@
       "sha256": "3359b8d2782270021bf8c80efa930580b48ecf69f7230142488822f2b4411095"
     },
     "59": {
-      "sha256": "4b52233bcb9c0b582e93ad0d6f54e67e0c1138484da27d111552bb12a143769a",
-      "source": "https://commons.wikimedia.org/wiki/File:Usha,_Israel_1.JPG",
-      "author": "Ravit",
-      "licence": "Public domain"
+      "sha256": "748d9ae91dce274c8ecd0a3d2865e03846f161b928aef1b7c22cc44f7a6c19d6",
+      "caption": "The Sanhedrin meets again after the revolt"
     },
     "60": {
       "sha256": "7ef5913cfba9712036f17fe2485be597a88ffb78859699d50230d243f8f5cfb5",
@@ -269,10 +267,7 @@
       "licence": "CC BY-SA 3.0"
     },
     "80": {
-      "sha256": "53e5f097a0d52c25c29bea860656fb751fcec7ff61ecc13b2a680b4dd9047aeb",
-      "source": "https://commons.wikimedia.org/wiki/File:Eilat2.jpg",
-      "author": "No machine-readable author provided. Tango7000 assumed (based on copyright claims).",
-      "licence": "Public domain"
+      "sha256": "043ec90d9e40eaa1f7c8c4b3ec2bfb5d93bc5d548fc16230d4601b6a8b5a3ad8"
     },
     "81": {
       "sha256": "23775b8b81e07e86177a01dc57042a3ac3279ca213869e4d5d285b91ded47c45"
@@ -553,10 +548,8 @@
       "sha256": "3e0c03720a9db3720662feb974b278df4697e5b872c52641742c65b6bda13dff"
     },
     "159": {
-      "sha256": "c959382c4c4b9255975a189721c03003120075734c1de0271553aa8ab7666ead",
-      "source": "https://commons.wikimedia.org/wiki/File:Dome_of_the_Rock_seen_from_the_Mount_of_Olives_(12395649153)_(cropped).jpg",
-      "author": "askii",
-      "licence": "CC BY-SA 2.0"
+      "sha256": "e5ce537f4da881be1774dc87b4638323d557c0898b2457c5ef9e4c46fc4bb9b6",
+      "caption": "A lion of Jerusalem, which is also called Ariel"
     },
     "160": {
       "sha256": "3c61a8709d6099579e9fed91908e844ae865b4fe9f0c019047b225feba434153",
@@ -594,10 +587,8 @@
       "sha256": "56c916812ffab1087496cf749e5ac6c5b3787c5ca419f79162317290dd4e00db"
     },
     "170": {
-      "sha256": "da90df17fb2ae9204c6d03c18c05eb6ba4b747f73e91a11dc32a3d9c1b52de8a",
-      "source": "https://commons.wikimedia.org/wiki/File:%D7%9B%D7%99%D7%9B%D7%A8_%D7%94%D7%9E%D7%A4%D7%A8%D7%A9%D7%99%D7%9D_%D7%91%D7%90%D7%A9%D7%93%D7%95%D7%93,_%D7%93%D7%A6%D7%9E%D7%91%D7%A8_2023_03.jpg",
-      "author": "מקף־עברי",
-      "licence": "CC0"
+      "sha256": "02814b5e0a34d57de8b35e0557febb33bec3e057e89e4f531ae78609467d39b6",
+      "caption": "The new port opens in 1965"
     },
     "171": {
       "sha256": "a40fbc7b8ef218d8f3a4d944281f145724395a3dc02048c0447284b73619f670"
@@ -607,10 +598,7 @@
       "caption": "Studying the wheat harvest near Safed"
     },
     "173": {
-      "sha256": "a5ba9441561ba966fdd82621e01f514c2374d39ce2b35b0f3cf217f905f5428a",
-      "source": "https://commons.wikimedia.org/wiki/File:%D7%94%D7%9E%D7%9B%D7%9C%D7%9C%D7%94_%D7%94%D7%90%D7%A7%D7%93%D7%9E%D7%99%D7%AA_%D7%90%D7%A9%D7%A7%D7%9C%D7%95%D7%9F.jpg",
-      "author": "שלמהמ21",
-      "licence": "CC BY-SA 4.0"
+      "sha256": "e75af35f2e3ea2d840842f8adc8953fae2e5eb4dbaa195e740a973a3d8d8f523"
     },
     "174": {
       "sha256": "8dce184b1a8e297fdfa4ab2a047d123ee1e67dac32249a2edcac36e2f70e5489"
@@ -627,16 +615,11 @@
       "caption": "A donkey eats his travel notes"
     },
     "178": {
-      "sha256": "95d688c535c8efa9909529ddee8541cca2a4b4f1856b6651c30f2270dab3e70a",
-      "source": "https://commons.wikimedia.org/wiki/File:Be%27er_Tuvia_(before_1899).jpg",
-      "author": "See the description",
-      "licence": "Public domain"
+      "sha256": "c90a60c7ef3ceb5f3c4375674797be25f21844a71bcc2c02e1533fad2ce1d731"
     },
     "180": {
-      "sha256": "25fcbe75ebe0ebbe97e5b0f33e8f4d2ae8eae9ef5ff96dddd0dcf2327f34864b",
-      "source": "https://commons.wikimedia.org/wiki/File:PikiWiki_Israel_34440_Geography_of_Israel.JPG",
-      "author": "Yehudit Garinkol",
-      "licence": "CC BY 2.5"
+      "sha256": "2e8213d668ee91ceda3887c86e61d1c642e4156af434bb283fe53b402ade09cc",
+      "caption": "Jacob rolls the stone off the well"
     },
     "181": {
       "sha256": "a0e6886d4593fe797f074704301ad395f77694fa212c18031127b32b0cede35b",
@@ -645,10 +628,8 @@
       "licence": "CC BY-SA 3.0"
     },
     "182": {
-      "sha256": "a0e6886d4593fe797f074704301ad395f77694fa212c18031127b32b0cede35b",
-      "source": "https://commons.wikimedia.org/wiki/File:Aerial_photo_of_Beersheba.JPG",
-      "author": "Chumchum14",
-      "licence": "CC BY-SA 3.0"
+      "sha256": "cdfc83e8adeddb93a55ccf466491d54cc69095a74c2df56ece4f79bac8188961",
+      "caption": "Abraham's oath at the well"
     },
     "183": {
       "sha256": "3406c3145f2936a0b3d3d7dce8885b9f52ec954a25f2f06e19fda17e2fa7e092"
@@ -773,10 +754,8 @@
       "caption": "Jacob dreams of a ladder with angels"
     },
     "218": {
-      "sha256": "1cbfe26738946d85f78557f51ee309a1d3a93839673e3af8927acd1bdc557763",
-      "source": "https://commons.wikimedia.org/wiki/File:GilboaView_-_Beth_Alpha.jpg",
-      "author": "Gsella ; Original uploader was Gsella at he.wikipedia",
-      "licence": "Attribution"
+      "sha256": "beb7142b88bd606513a5edb956763a4fa683e4258390315642b58263489f60c8",
+      "caption": "A water cistern from the time of the First Temple"
     },
     "219": {
       "sha256": "c312d282e44760dbb5c709e7cc7830d830b7793db3f8f59a230d84ccc60fb248",
@@ -785,10 +764,8 @@
       "licence": "Public domain"
     },
     "220": {
-      "sha256": "57d1337b3a4f938ade3019c60029aabe8ab84fd85843d87f9600c11a7dd48e5f",
-      "source": "https://commons.wikimedia.org/wiki/File:Beit_Guvrin.JPG",
-      "author": "The original uploader was אסף.צ at Hebrew Wikipedia .",
-      "licence": "CC BY-SA 3.0"
+      "sha256": "6891da3526b9a4ee599f1045e589d1a5ee9c469712bbced9ce7c7ada35404a61",
+      "caption": "Beit Guvrin as a great Roman city"
     },
     "221": {
       "sha256": "ef87144b0dbb2ed5d4b7720ae89ef1d1c906d73b2242917cafd4c32b67c47d99",
@@ -813,10 +790,8 @@
       "caption": "A mezuzah for a new house, the name of the book"
     },
     "227": {
-      "sha256": "8d9a25e180ed42c7ec165c147b9b9f7927d6e3ccd04f64ffbc08db14b2fa6be0",
-      "source": "https://commons.wikimedia.org/wiki/File:Bethoron_Elyon_-_Upper_Bethoron_1880.jpg",
-      "author": "Lane-Poole, Stanley",
-      "licence": "Public domain"
+      "sha256": "7c36d4c15ddb748dc300c11371d019259c9c9075113359778c5b569fd1052ac0",
+      "caption": "Stones from the sky, in the Book of Joshua"
     },
     "228": {
       "sha256": "c5b41f58b16dece34ebfb3a982874f8380332a2eeefbbed6d2c4f13b24f2656b",
@@ -830,10 +805,8 @@
       "caption": "Digging through 16 layers of old cities"
     },
     "231": {
-      "sha256": "6057eba29524b56f5dd09e1c83639f9b126b687b9424ad384a161ba0953c31ab",
-      "source": "https://commons.wikimedia.org/wiki/File:Bethlehem_by_Mujaddara_-_panoramio_(2857).jpg",
-      "author": "Mujaddara",
-      "licence": "CC BY-SA 3.0"
+      "sha256": "c4829164128be31983e329e301b2c0617dc5b5d4601f3f67b3cfd20e3b640756",
+      "caption": "The name means \"house of bread\""
     },
     "232": {
       "sha256": "1094bd472221cc95ccf8a45503b537a4929cd1d54367b94c39083287116421f0",
@@ -953,10 +926,8 @@
       "sha256": "fea8515213a67fc76963f026ffbf835e1f7735a972d3d38b42ba1bb1be193282"
     },
     "276": {
-      "sha256": "27a5e7b8db8b20829a33a5af51e19400917dfa5f7c8500f8787eab55ad9d4b09",
-      "source": "https://commons.wikimedia.org/wiki/File:Ben_Shemen.jpg",
-      "author": "Easy n",
-      "licence": "Public domain"
+      "sha256": "9d2c4b29add2200ba1c49732abb63d9f217feb46776e32288933bfcf284306eb",
+      "caption": "The oil factory behind the name, 1906"
     },
     "278": {
       "sha256": "3b487036b7b02041e7d54d3d5a963c76be93632627aa45a6ca37f492ebf7ce2b",
@@ -967,10 +938,8 @@
       "caption": "Jacob crosses his hands to bless Ephraim first"
     },
     "280": {
-      "sha256": "a24beaa34d1f52b23d8b3e6819189d9becbe86d691ef93737b3c71c415b09230",
-      "source": "https://commons.wikimedia.org/wiki/File:A_settlement_for_Haredi_Jews_in_Bnei_Brak._1928_(id.15610996).jpg",
-      "author": "Unknown author",
-      "licence": "Public domain"
+      "sha256": "92f3bd6042a3c53456daf13e39f7933d9c6fb024df6160033a04583c4c0f1eb3",
+      "caption": "The five rabbis of the Passover Haggadah"
     },
     "281": {
       "sha256": "f7c7e5ab55c7aa8e3db764196dcfbc0fc05072eb87b327de3c016319bb1e7b60",
@@ -1156,10 +1125,8 @@
       "caption": "A soldier of the Women's Corps, early 1950s"
     },
     "339": {
-      "sha256": "5004b3f9ffacf2f5e6cdafcd6f55015d0c0cec6e135746d1d1e5a30ddfd6658f",
-      "source": "https://commons.wikimedia.org/wiki/File:Siren_3244.jpg",
-      "author": "Unknown author",
-      "licence": "Public domain"
+      "sha256": "29dd8c728c3ecd4fe31145f05e85963b7f0893060ac009a0aaba32733a944104",
+      "caption": "The name means \"daughter of the sea\""
     },
     "340": {
       "sha256": "bc2b4f93fd7fa69d71fafb7b28c423e47285176a3714c87e61a77da0dd72d9dc",
@@ -1209,10 +1176,7 @@
       "sha256": "b130381486f64d3f6b0ea7acaa029c152cc8a925850eb58b2228c43bba9bdaef"
     },
     "352": {
-      "sha256": "e207e77f4c25f73edc4caeda328ddc412467b98af6c8f2c11a7a103e709ac596",
-      "source": "https://commons.wikimedia.org/wiki/File:Givatamore.jpg",
-      "author": "Almog",
-      "licence": "Public domain"
+      "sha256": "e60eb06b10144888ac92aa5adfa1450495cc523a15600595f960a6d78af46247"
     },
     "353": {
       "sha256": "b130641cd5eeae41fd04eabd0fd33b6310ddaff46a30a3fd34070700705defc0",
@@ -1246,10 +1210,8 @@
       "caption": "Choosing his men by how they drink at the spring"
     },
     "360": {
-      "sha256": "ac846de606b6732375b17eb5b5d6ce63337ea2e64ec0db5b97a27d6b6f923bed",
-      "source": "https://commons.wikimedia.org/wiki/File:View_of_Gedera_from_Tel_Qatra.jpg",
-      "author": "Ori~",
-      "licence": "Attribution"
+      "sha256": "dd6465a6e01126c950b1acdbaebcb415ca9ed344a28921362d4c18fa013646ed",
+      "caption": "The Bilu students who founded Gedera"
     },
     "361": {
       "sha256": "8689d80984b9eb3f6c921cddabcdf34f6bd5949f671d7fda3bc2e885e665cab4",
@@ -1333,10 +1295,8 @@
       "sha256": "2d6f92692beed47742804af93d5257ec84865332f31073776ced46c979f1eaf9"
     },
     "388": {
-      "sha256": "ced8cb5661f8ee4b7ec1b5a6089ed81b50c40a908bd1fdc0307420e5922f9d13",
-      "source": "https://commons.wikimedia.org/wiki/File:Jish_Alef_02.jpg",
-      "author": "Yael Alef",
-      "licence": "CC BY-SA 3.0"
+      "sha256": "c5652558a0450b0013f30e640cb1be89d8dd5b341ca81c159c4e415bb9c6397e",
+      "caption": "John of Gush Halav prepares for the Romans"
     },
     "389": {
       "sha256": "fce526cccce712d24cd582518c6733d616a2fbae8333e3a9876a22ceaf134c57",
@@ -1352,10 +1312,8 @@
       "licence": "Public domain"
     },
     "392": {
-      "sha256": "e1aaf2b909a8aad35d2d4b33a99dc0290a6ee68adb2ebd09f76b4b766137580b",
-      "source": "https://commons.wikimedia.org/wiki/File:Gezer0809.jpg",
-      "author": "Ori~",
-      "licence": "Attribution"
+      "sha256": "fc30fcf93c7012724271f29199f6465879d4786469898ad22a0137eaa9c59821",
+      "caption": "The Gezer Calendar, a list of the farming year"
     },
     "393": {
       "sha256": "92e92c79c75f66f749a77b8ac2941f4f7bfca573712479bcd49af18d37c593a5"
@@ -1471,10 +1429,7 @@
       "licence": "Public domain"
     },
     "425": {
-      "sha256": "122bf2d0eb6c617dd4f01cd7fd40c7b1f86fee34874e262545f8832fa4c9623d",
-      "source": "https://commons.wikimedia.org/wiki/File:%D7%A8%D7%9B%D7%A1_%D7%94%D7%A8_%D7%92%D7%A8%D7%99%D7%96%D7%99%D7%9D.jpg",
-      "author": "יאיר דב",
-      "licence": "CC BY-SA 4.0"
+      "sha256": "23617a712467ef6c27323cdf856b4b8ff7164181fc9e429f4b8ed9bc79e15cc0"
     },
     "426": {
       "sha256": "f19f0cdd7732c0d6eebb08688da65086f1aa8740050a42fc8d3e01d9b633fb50"
@@ -1505,10 +1460,8 @@
       "caption": "A sheaf of ripe wheat at harvest time"
     },
     "436": {
-      "sha256": "2e2f9daa834476195ccc641cb340af296de58a6814254e457c30b1f48a52dc8a",
-      "source": "https://commons.wikimedia.org/wiki/File:PikiWiki_Israel_4368_delonix_regia.jpg",
-      "author": "אבישי טייכר",
-      "licence": "CC BY 2.5"
+      "sha256": "b5a426de37e873e7f34049083025023258167fbbc2a923317c8e5844c9001b1d",
+      "caption": "Bussel, Gordon, Trumpeldor and Golomb, 1914"
     },
     "437": {
       "sha256": "03b93c9b749db481fa39dcc3a796d3082bc71f325e2de50c2021b995b14b6607"
@@ -1576,10 +1529,8 @@
       "caption": "About to burn incense for a demon dog, in legend"
     },
     "460": {
-      "sha256": "bc9b85ea24b7f41d6937eeffab4014dfb463050d557d47c9d7837d34c844dbbc",
-      "source": "https://commons.wikimedia.org/wiki/File:Dimona_Aerial_View.jpg",
-      "author": "Amos Meron",
-      "licence": "CC BY-SA 3.0"
+      "sha256": "ccc8dff00ae6debd7fee1a498d895b8ae36cba3b906b6db5ee50e31c68d21d63",
+      "caption": "The dome of the nuclear reactor near Dimona"
     },
     "461": {
       "sha256": "60fa28f51074fe67f7a439faae2841e59f81164a690dc0fc75c548643176ef85"
@@ -1713,10 +1664,8 @@
       "caption": "Hammering a horseshoe while the horse watches"
     },
     "504": {
-      "sha256": "740d117f326eb390b96e2c73b93456e08daaa884c975d690cbde01d87b700f3e",
-      "source": "https://commons.wikimedia.org/wiki/File:%D8%A7%D9%84%D8%AC%D9%88%D9%84%D8%A7%D9%86-_%D8%B3%D9%88%D8%B1%D9%8A%D8%A7.jpg",
-      "author": "Wafaa Khatib ( وفاء خطيب )",
-      "licence": "CC BY-SA 4.0"
+      "sha256": "72a677d7405862201b130deb3b3a0e92ad75ab694cbead02957d70da48f13c5c",
+      "caption": "A bull of Bashan, as in the Bible"
     },
     "506": {
       "sha256": "308fa3608a9f4e160a29859680f08ff2c11fd7302533e7cdbe7f1d2512085d6c",
@@ -1727,10 +1676,7 @@
       "caption": "Jewish soldiers at the Western Wall"
     },
     "508": {
-      "sha256": "2f207b588f5a67283a11e94778324d7e73a745eadb3dc0874a11a73d6a8e032e",
-      "source": "https://commons.wikimedia.org/wiki/File:Brechat_ram_mt_hermon.JPG",
-      "author": "R. Ertov. Uploaded by his friend Asaf (אסף צ. העלה. ר. הרטוב יצר)",
-      "licence": "CC BY-SA 3.0"
+      "sha256": "66b892d493589f61602e37dfc0952074018d94673d6e46d31943e70ff0be0ac5"
     },
     "509": {
       "sha256": "91fb81f0bfc45f37e70509c9771da437d793ebf8f051dc579627660a9b28d89a",
@@ -1753,22 +1699,15 @@
       "caption": "A small green corner between the workshops"
     },
     "515": {
-      "sha256": "b75a9eb271626cf59c78332e6879931a531b251d0b387374d41954e7fc8b3694",
-      "source": "https://commons.wikimedia.org/wiki/File:%D7%94%D7%A8_%D7%92%D7%9C%D7%91%D7%95%D7%A2_%D7%9E%D7%91%D7%98_%D7%9E%D7%A6%D7%A4%D7%95%D7%9F4.jpg",
-      "author": "Aaadir",
-      "licence": "CC0"
+      "sha256": "f06bf84a63a2ccbbb0d4d13082fce580c72314584329af4e59542eb73cf5cb08",
+      "caption": "Where King Saul fell, says the Bible"
     },
     "516": {
-      "sha256": "235dfe567b0436cd8a5ccc0f2d45454b0e6539acd95b54bb60f3bcf6ae60a065",
-      "source": "https://commons.wikimedia.org/wiki/File:Lemon_Orchard_in_the_Galilee_by_David_Shankbone.jpg",
-      "author": "David Shankbone",
-      "licence": "CC BY-SA 3.0"
+      "sha256": "c3d0a651a9d051edbb8e6c72e09fc87a8bca885d73f90d644965a4b54824a03a"
     },
     "517": {
-      "sha256": "686e6a7d16575bc1d9fcb3d5571fde39cb20929a7221e7e64bff69e6dca7b868",
-      "source": "https://commons.wikimedia.org/wiki/File:Landscape_of_Jordan.JPG",
-      "author": "Jim Greenhill, U.S. Army",
-      "licence": "Public domain"
+      "sha256": "12bb9d9f94f4fda09060763fee80ef49a43c06398c3f4d7305855ecc3d1dca08",
+      "caption": "The heap of stones that gave Gilead its name"
     },
     "518": {
       "sha256": "3a3b40bbcf775fbd2c9fd14a58397ae752d1a2b478ca154f8fe7950cbdd4c381"
@@ -1914,10 +1853,7 @@
       "sha256": "6786e16887f2b5fc0057c8974b85ef2005b49db6fdd551840dd31abf2f12cbbe"
     },
     "561": {
-      "sha256": "f91584b98c2c1288e60c2b03ed94d74436f0bc1ee6825086062741a07ef6d5fe",
-      "source": "https://commons.wikimedia.org/wiki/File:Mount_Hermon_View.jpg",
-      "author": "בר",
-      "licence": "CC BY-SA 3.0"
+      "sha256": "8d037d24d78008a230905657d1f85c8390d498b84056d095fe0f10c931b565ef"
     },
     "563": {
       "sha256": "505d8c62548bd58b45dd1ac81ce3721a8aed9ed2e9ea29650014ab50874ae985",
@@ -1977,16 +1913,10 @@
       "sha256": "ea6ce4a1030d5053a02f74319f0d40568ba18154fe449800d4a6dbf5f16446b6"
     },
     "583": {
-      "sha256": "d84f01f54e69b6407108b793057b5e5fe9f55899f6cb26e0713ef26646915161",
-      "source": "https://commons.wikimedia.org/wiki/File:20100923_mer_morte13.JPG",
-      "author": "Jean Housen",
-      "licence": "CC BY-SA 3.0"
+      "sha256": "fd01e0aaf4a33366ea5154ea7a05d9bab38fee0529dea1e47cb5ba732cf0d15d"
     },
     "584": {
-      "sha256": "8c5a19e26921f66db445c1ff5bdf7d22588ce98f869db719f325dabfea004231",
-      "source": "https://commons.wikimedia.org/wiki/File:%D7%A2%D7%A0%D7%A0%D7%99%D7%9D_%D7%9E%D7%A2%D7%9C_%D7%94%D7%99%D7%A8%D7%A7%D7%95%D7%9F.jpg",
-      "author": "Giladtop",
-      "licence": "CC BY-SA 4.0"
+      "sha256": "ef66a07f6e1f3acc3398a24e17ee02354b5fefcf82d19e7c5827e6bd68098838"
     },
     "585": {
       "sha256": "b34f41eb7443e65613f0e3f80f562f0550e073e8d3193cfb01ec3ccef632c7a7"
@@ -2036,10 +1966,7 @@
       "caption": "One of \"the little foxes\" of the Song of Songs"
     },
     "599": {
-      "sha256": "12ac01af995352208a26fc075dcec0e458c87873d53a5b6caf0a9b6feb8595fe",
-      "source": "https://commons.wikimedia.org/wiki/File:MountCarmel1.JPG",
-      "author": "user:netanel_h",
-      "licence": "CC BY-SA 3.0"
+      "sha256": "28b27edea317b82dbf24e9e2e09c88838b7bbf63dbd710fc58d37c25da4caa9d"
     },
     "601": {
       "sha256": "e915ccc3eed0223b8a6569acf9940ce3632d7a20323003ca4603cc209da99029",
@@ -2206,10 +2133,7 @@
       "caption": "A prophet calls out to the city below"
     },
     "650": {
-      "sha256": "c4634a5a20ff83415c4dabdb6ecdb90e0ea273d7a46753de63d71ee418c0cf85",
-      "source": "https://commons.wikimedia.org/wiki/File:Negev-2005-1.JPG",
-      "author": "Unknown",
-      "licence": "Public domain"
+      "sha256": "0a09163dd38d0240ea93aa6d25b38d26b64a602ca8cf0992cbcbd5fe7c4536ac"
     },
     "651": {
       "sha256": "fd778eb9329194a205450cb20b6c44464b40646e43ce676136896f07c3c72bad",
@@ -2404,20 +2328,15 @@
       "caption": "The dove returns to Noah's ark"
     },
     "709": {
-      "sha256": "25ab7363d890a5770b09846196a6b759505a15ad1fc0d7379873ddb78f78acc7",
-      "source": "https://commons.wikimedia.org/wiki/File:Mount_Nebo_BW_6.JPG",
-      "author": "Berthold Werner",
-      "licence": "CC BY 3.0"
+      "sha256": "6a522d09542f1c2ac54c12b405635032bfab5b8d696e40722d7e4d17775c1071",
+      "caption": "Moses sees the land he will never enter"
     },
     "710": {
       "sha256": "d1829ea0048d1598a390744c75caa049633fa59012d54ff4ee0b85e9eb5fdfc0",
       "caption": "In legend, Mount Sinai burst into bloom"
     },
     "711": {
-      "sha256": "17bc5e08a135f9db4158dcee02dbc6b5beff13897fd69f926c87e90bf3659d31",
-      "source": "https://commons.wikimedia.org/wiki/File:MtZion_from_Abu_Tor.jpg",
-      "author": "Eman",
-      "licence": "CC0"
+      "sha256": "644336fdb374aadfe0005947b0c2366d36f4323321d0d991737e60e11d5760da"
     },
     "713": {
       "sha256": "40591c31f8362f9fc520d4c105d3a697165c2e0d42fb5500de73edea75130012",
@@ -2472,10 +2391,8 @@
       "caption": "Ten scrolls for ten sages"
     },
     "728": {
-      "sha256": "c3e2b610a7056a0f08da99197e1fac1dc58676cba7c29af7801ea686dbb24a6c",
-      "source": "https://commons.wikimedia.org/wiki/File:Herodium_from_above_2.jpg",
-      "author": "Asaf T.",
-      "licence": "Public domain"
+      "sha256": "7685d544b53c4df6ea0d9dbea79975ea482bcc5579c11280958a5aab122bd985",
+      "caption": "Herod's palace on its man-made peak"
     },
     "729": {
       "sha256": "1ec87aa82c4ff0404aec48806c7ea9e7f0b39d380e5e5cad6b61c023269da2fa",
@@ -2485,10 +2402,7 @@
       "sha256": "f3e5620929bc849a819cec714f7041148bbc3ba1b078b1c10bc96e22361fb4ba"
     },
     "731": {
-      "sha256": "60782f6a8082d36bd265217f4506eef9d7094028052b001b3815ef7a7c182628",
-      "source": "https://commons.wikimedia.org/wiki/File:Achituv_and_Shimshon_cement_plant1.jpg",
-      "author": "Myself",
-      "licence": "Public domain"
+      "sha256": "210e95eb7f7f825cf37dde4619f8c264af0b03c424713a20ace499ecf3444367"
     },
     "732": {
       "sha256": "3617b5bcfb5053df78b13ee0f0aaeca769a459e9e1b7dbdc2408faeb6fbb8889"
@@ -2534,10 +2448,7 @@
       "caption": "HaShomer guards in the Galilee"
     },
     "747": {
-      "sha256": "4034b44b511d3ce978134c1150cdfa87a39a6b373bafd3c5a6783577f8cdf7f6",
-      "source": "https://commons.wikimedia.org/wiki/File:Faqqua_2006.jpg",
-      "author": "Jusmine",
-      "licence": "Attribution"
+      "sha256": "e54d2641347c4521252cc4d2c7f35026ca63562d9b34b15c095b28e2065add50"
     },
     "748": {
       "sha256": "f54e971eeeb0de26fa6d7962d43d80cc1128f2e43ebeb3cf84367d8ec0dedc2c"
@@ -2612,10 +2523,7 @@
       "sha256": "34ed6290b5253a759931e842ba05ac87aabeb8e88c4125cd8079a8c9c13ea680"
     },
     "771": {
-      "sha256": "3b12603fa4e554b249abe31671e8c016ed15331c8e7e816acae59fce65ac30ee",
-      "source": "https://commons.wikimedia.org/wiki/File:Shfela.jpg",
-      "author": "User:Maglanist",
-      "licence": "CC BY-SA 3.0"
+      "sha256": "37f67af0d9846a3f6e211bd27ca4abd5692b4638b74e462b160ab9ec88b7513f"
     },
     "772": {
       "sha256": "7af474471510c941051fce311ee8351f76fa44952a80cefe980153356d339bbd"
@@ -2625,19 +2533,14 @@
       "caption": "The loudest moment of the concert"
     },
     "774": {
-      "sha256": "45f7e18a361240153b251d15aed118b758fbde137d529e5d6ddac62708910023",
-      "source": "https://commons.wikimedia.org/wiki/File:Sharon007.jpg",
-      "author": "Ori~",
-      "licence": "Attribution"
+      "sha256": "50610390ffb03ca18104492d983592afb2f089655d303ec0712f6cf08f94ba57",
+      "caption": "On the ancient sea road from Egypt"
     },
     "775": {
       "sha256": "7f77e088cf83403e333c1469f67d02a8255156364474c0b3bb9e7fbb0dfe9116"
     },
     "776": {
-      "sha256": "9fa850c62e77e70382b6a75f4a4fe094d4be2727d4ce317f49503760a41b52a4",
-      "source": "https://commons.wikimedia.org/wiki/File:Mount_Tabor4.jpg",
-      "author": "Mount_Tabor3.jpg : Eliot from The Negev derivative work: TheCuriousGnome ( talk )",
-      "licence": "CC BY 2.0"
+      "sha256": "f5f879069e7dabf8306830c52d44c27646888e08e343e5450cb967123d3ba9bb"
     },
     "778": {
       "sha256": "4453989898ba2a996a618bb7482c8d477b7cee06d43b8dc1de8586894eef0c0f",
@@ -2853,10 +2756,8 @@
       "caption": "Watching his own play from the side of the stage"
     },
     "846": {
-      "sha256": "6054a0925a0b0ddc25b6f882d24192368cc37d5b47c8eea3751b7ddf07af987f",
-      "source": "https://commons.wikimedia.org/wiki/File:Ohel_Yaakov_sinagogue_Zichron_Yaacov_from_north_east.jpg",
-      "author": "RickP 14:43, 3 June 2006 (UTC)",
-      "licence": "CC BY 2.5"
+      "sha256": "74b13cdde78c39c927a9eb6252f78e18a3af80b197f14f4e115c4b8bb24687b4",
+      "caption": "The winery, open since the 1890s"
     },
     "847": {
       "sha256": "353c33ec3b9985ae2a8c878ac92e2a4c83cd8235f56df36200600286e7069d89",
@@ -2939,10 +2840,8 @@
       "caption": "A city of the future, as Herzl imagined it"
     },
     "873": {
-      "sha256": "2fe9bf69222a48d18d3811385bba494c349fa10b9e0b3c07ac426dc7607f2a73",
-      "source": "https://commons.wikimedia.org/wiki/File:BTS_Hebron_Tour_280215_24.jpg",
-      "author": "Oren Rozen",
-      "licence": "CC BY-SA 4.0"
+      "sha256": "5d88f709f6bcf52b39a6bd3f760bbc6aa8d8a889999d9c2b9fc0dc421d1e7409",
+      "caption": "Abraham buys a burial cave for Sarah"
     },
     "874": {
       "sha256": "07b5c6e072b117c4f71a931097303ee3ca2f0b2aaeb4334d86f534c3d2ae82c4"
@@ -2955,10 +2854,8 @@
       "caption": "Wages in a bag with holes, as in his famous words"
     },
     "877": {
-      "sha256": "fca314419ed5ca339d490d3881d87fd201242c5352a5d85457b79cf824f9400c",
-      "source": "https://commons.wikimedia.org/wiki/File:Hadera_-_Giv%27at_Olga.jpg",
-      "author": "אסף.צ at Hebrew Wikipedia",
-      "licence": "Public domain"
+      "sha256": "f5a159d27450915d36cf9f0c64bc126b01e3d9719c4486ef60e7ddf54def3c72",
+      "caption": "Draining the swamps, where many died of malaria"
     },
     "878": {
       "sha256": "dc4df31755632877835cc8cccdfb7b7290ffd4a71e5598c707359461652c4df7",
@@ -3153,10 +3050,8 @@
       "sha256": "20a4430853e70d7728a216e80a1151d51c1869ef359a83ac9ce77240052a83a6"
     },
     "932": {
-      "sha256": "53b251c3e46639c1404b82aef59848d95d6d4781c7ad8bf0ed9ccfc7d9df995a",
-      "source": "https://commons.wikimedia.org/wiki/File:TIBERIAS_-_GALILEE_(7723477802).jpg",
-      "author": "israeltourism from Israel",
-      "licence": "CC BY-SA 2.0"
+      "sha256": "fa44f4cbe32c22599c9dbbaf24990d1e7cbaae763e116839da6102caef572645",
+      "caption": "Emperor Tiberius plans the city named after him"
     },
     "933": {
       "sha256": "2b2dc912bda4fbc4404fe0e4a88f3b99e302278423c7e4351cd984fbcd05b602"
@@ -3257,10 +3152,7 @@
       "caption": "Street number 12, in Hebrew letters"
     },
     "961": {
-      "sha256": "946be40a9717634a3d8876153e0587c9501b1badf89464aa0d61e1fa8f3030df",
-      "source": "https://commons.wikimedia.org/wiki/File:Yavneel.JPG",
-      "author": "Ben Herzberg",
-      "licence": "CC BY-SA 3.0"
+      "sha256": "164419603691f59d668a36a0bcdfc3185146bc79484f030c6ded880b8b9118f7"
     },
     "962": {
       "sha256": "ee5398e26b6abd392f9240b9d8697401714f242ac87d571e1fc63d5fc6548fea",
@@ -3342,10 +3234,8 @@
       "caption": "The locusts from his prophecy"
     },
     "986": {
-      "sha256": "6b41f34603e0c25f312dc55d90132cfdf989fbdfcbbe1c5dc971d1abdabf48a8",
-      "source": "https://commons.wikimedia.org/wiki/File:TelYodfat.jpg",
-      "author": "Shuki",
-      "licence": "CC BY 2.5"
+      "sha256": "1043ef415e5ea849932a592baf9a39802e9f1aa77e7d4db15d63591e63bbe9b8",
+      "caption": "A trick to fool the Romans in the siege"
     },
     "987": {
       "sha256": "21cf63e3540ec40a2b427f0e91d2f4c73798055212f47e8f5a15384a8da4f5a2"
@@ -3426,16 +3316,12 @@
       "sha256": "df7cca6717f50293acdc3be4b429ee2747d9f57a3e46073521342395e5761354"
     },
     "1012": {
-      "sha256": "fbcd0ce32dafbe2fdc84cedb1cf314a17c79bb6b180472f4b198af29d16fab1e",
-      "source": "https://commons.wikimedia.org/wiki/File:Yehiam-fortress.JPG",
-      "author": "jacob",
-      "licence": "CC BY 3.0"
+      "sha256": "879e1495040e18381947d4e5a9ebf8b4b684a0d430f44f34487bcab4841488bd",
+      "caption": "The first days of the kibbutz, 1946"
     },
     "1013": {
-      "sha256": "d44ef87bfa8acedfd061c58655baee414d2c348161a8a6b34f22a25971bfc149",
-      "source": "https://commons.wikimedia.org/wiki/File:Tiran_Island_-_Sharm_El_Sheikh_-_South_Sinai_-_Egypt.JPG",
-      "author": "Ahmed elkastawy",
-      "licence": "CC BY-SA 3.0"
+      "sha256": "40b8fc4a6faf64e48526e90968d5709aafa642da5bfc4a62d40442a56deea4fb",
+      "caption": "\"A land of streams of water,\" says the Bible"
     },
     "1015": {
       "sha256": "321fbf30a71edd240778efdf9b99b324188cbceb74bc7eb30d35faf764be8494"
@@ -3448,10 +3334,7 @@
       "caption": "Shepherd's purse, with its heart-shaped pods"
     },
     "1018": {
-      "sha256": "0b5350c1da01e2ff6e8e662c5c8d7b0670c836823214fd119a68c4006b309cc2",
-      "source": "https://commons.wikimedia.org/wiki/File:Red_Sea_37.95521E_21.41271N.jpg",
-      "author": "Unknown",
-      "licence": "Public domain"
+      "sha256": "bb3bd68bb2fdba5968901a18eb0dbe41dc84ab5d7c36ca6cb3079c1eb2b6170d"
     },
     "1019": {
       "sha256": "ba465fed3084e12be320d8a6af5465d111c390b7246ae9dc2bc70e90b83ae999",
@@ -3471,10 +3354,8 @@
       "sha256": "c5ca6397436d6262a90cf074813e81145048800f6d039c4d2db4626497c314b0"
     },
     "1023": {
-      "sha256": "1567b34544eca099c2faa1cce68e461760a6b0bfad568a6b7b78b710823dc446",
-      "source": "https://commons.wikimedia.org/wiki/File:Yesod_HaMa%27ala_synagogue.jpg",
-      "author": "Shuki",
-      "licence": "CC BY 2.5"
+      "sha256": "3bda8aa76167c3e46686acc556336b7cf7e85004dd09de5fecdb226680676ff2",
+      "caption": "\"The going up from Babylon,\" from the Book of Ezra"
     },
     "1024": {
       "sha256": "375a2d47435e31d213641968d86ffad1cc3fe2149d4319a8b75894d852fffac4"
@@ -3500,10 +3381,7 @@
       "caption": "Houses with a beautiful view of the sea"
     },
     "1033": {
-      "sha256": "d9af707596d974498f9af2e58de53226bc658b57fd464628accc6c70e35461f7",
-      "source": "https://commons.wikimedia.org/wiki/File:Israel-2013-Jaffa_01.jpg",
-      "author": "Godot13",
-      "licence": "CC BY-SA 4.0"
+      "sha256": "de0127938dd1ab9dade91442c923d12c9d4bd7a6a44483f57e20f60aa1209432"
     },
     "1034": {
       "sha256": "b229f267efae513cfc0b57b29d12861146c9f3d5a43160c945b40a3514cfdec8",
@@ -3559,20 +3437,14 @@
       "sha256": "2ca6ca95566868dfea48757767bf12c8d03d8524fd279b43114c3fca1707a864"
     },
     "1047": {
-      "sha256": "c959382c4c4b9255975a189721c03003120075734c1de0271553aa8ab7666ead",
-      "source": "https://commons.wikimedia.org/wiki/File:Dome_of_the_Rock_seen_from_the_Mount_of_Olives_(12395649153)_(cropped).jpg",
-      "author": "askii",
-      "licence": "CC BY-SA 2.0"
+      "sha256": "6de342b1bd7d296e9513f8db32d10bae285b6c41257b4176430f23e69da0e989"
     },
     "1048": {
       "sha256": "94f1039cde28911ad84373a27e92c1a4ade17bd0e2608c755379d4df4909d9a8",
       "caption": "Made in Tiberias, not in Jerusalem"
     },
     "1049": {
-      "sha256": "1c0661f5e6c46a259795f2389ea684a9f2ba297b5bf1a51f60c1bb5965140638",
-      "source": "https://commons.wikimedia.org/wiki/File:Jerycho-panorama.jpg",
-      "author": "Janusz J.",
-      "licence": "CC BY-SA 3.0"
+      "sha256": "52de89e5ea5a852a6be8246a1e993402ab78089e8f8a88caed87a419908c6c5d"
     },
     "1050": {
       "sha256": "5e0b29ddd05c42db19504d7d73487d9e43433873d15f4dd19bfcf36a3d579517",
@@ -3650,10 +3522,7 @@
       "caption": "More stars than anyone could count"
     },
     "1073": {
-      "sha256": "b7b55ab30534a18dd3bbfd6f6960bd01be55b9bd9b1dc7a157cac58656434e42",
-      "source": "https://commons.wikimedia.org/wiki/File:Korazim.jpg",
-      "author": "Jacek555",
-      "licence": "CC BY-SA 3.0"
+      "sha256": "839f4e2fb7e40ed5f7d18add496eca0cdb92e8f9aef6025f0ea12acded7e227d"
     },
     "1074": {
       "sha256": "7b24815e381c667e3489b468aa49cac019a3026709f98ed2aa4c6bf6d96f5bbf"
@@ -3673,10 +3542,7 @@
       "caption": "Flying from Yemen to Israel in 1949"
     },
     "1079": {
-      "sha256": "6c2fd5c787061df3af1ea6781eba39c206df347e97c3e31c04e2c58f7642f309",
-      "source": "https://commons.wikimedia.org/wiki/File:Lake_Tiberias_(Sea_of_Galilee),_Northern_Israel.jpg",
-      "author": "This image was taken by the NASA Expedition 20 crew.",
-      "licence": "Public domain"
+      "sha256": "9344714b8299cb2d0ce89643cdf6bd7f587014132580cc6f1f0a2ca363bd5e34"
     },
     "1080": {
       "sha256": "7cfec2250a2621f479932b9edc3e9ad5efd0f24a007f5119bbd4ca345ea111c0",
@@ -3695,10 +3561,8 @@
       "licence": "Public domain"
     },
     "1083": {
-      "sha256": "3122f6cb6297c1c6471c75c75183b2eca0f662eb49f1c2622ae96779190e179e",
-      "source": "https://commons.wikimedia.org/wiki/File:PikiWiki_Israel_61141_kfar_saba_-_weizman_street.jpg",
-      "author": "ראובן שלמי",
-      "licence": "CC BY 2.5"
+      "sha256": "93b3939ae4dcc6cc27f618fea3ada81b25d3b2477adb9cfa1a2c6d4a9a8d6ad6",
+      "caption": "Refugees from Jaffa in World War I"
     },
     "1084": {
       "sha256": "621542e9f9400e967d1e033214996162edc3d0e4099d8f1b39a83c35ecc26ebf",
@@ -3859,16 +3723,12 @@
       "sha256": "8fc1e11328b2f7c9e1056507520452b0fbce05a71b724d3ad464efc182b4e8a3"
     },
     "1140": {
-      "sha256": "fb9e7764e6b756ce43a4317900db41c9ef11104d414049e964bac8ea94787770",
-      "source": "https://commons.wikimedia.org/wiki/File:Tel_Dan_-_Israelite_Gate.jpg",
-      "author": "en:User:Adrianlw",
-      "licence": "Public domain"
+      "sha256": "6a437b88670da3063746143391e2b68f2526047924092233d9c46b2106ce6a50",
+      "caption": "The name means \"lion\""
     },
     "1141": {
-      "sha256": "5643b0c16a80612691ad61e9ee3aec7b164d3a5c8204e5d9cd2f7808cde13273",
-      "source": "https://commons.wikimedia.org/wiki/File:LachishFrontGate.jpg",
-      "author": "Wilson44691",
-      "licence": "CC BY-SA 3.0"
+      "sha256": "8d31a38d64942986e37196a9bfde46938e0e5201b1a712635e991a861abd0605",
+      "caption": "A messenger brings a letter to the fortress"
     },
     "1142": {
       "sha256": "132bb1522c58a165f04a40cf7191d6e5f6f342084cca69520347b5e4a761fedc"
@@ -3967,20 +3827,16 @@
       "caption": "Calling out good news from the hilltop"
     },
     "1173": {
-      "sha256": "2c4f8e11a6a4142813c8613b2b52deb1b312ea7e6d22685346effc13a579522f",
-      "source": "https://commons.wikimedia.org/wiki/File:Migdal.jpg",
-      "author": "אסף.צ at Hebrew Wikipedia",
-      "licence": "Public domain"
+      "sha256": "b58aa05c4c1a68058ac29ed82f19165ccbbc90ec73dbeeace967699a7d7d0d54",
+      "caption": "Trumpeldor worked on the farm at Migdal in 1912"
     },
     "1174": {
       "sha256": "448943b8dad77cb5c48fede1dbfdbd3a227fef44105d63d1e54b56bd20bbffa7",
       "caption": "Straton's Tower, before Caesarea was built"
     },
     "1175": {
-      "sha256": "db49abce1f92ba61debe2822fd435813a4644134c29473109b9bc9d589530a49",
-      "source": "https://commons.wikimedia.org/wiki/File:Megido_City_Gate1.jpg",
-      "author": "Golf Bravo 12:55, 26 May 2007 (UTC)",
-      "licence": "CC BY-SA 3.0"
+      "sha256": "d2178f9d97935d34f1fbe6d1c94ecbc19e7e41f4e41cc95103f6b4fe7b4a649e",
+      "caption": "King Josiah blocks the way of the Pharaoh"
     },
     "1176": {
       "sha256": "3086a44dee3f856f89fab0853fd7d69f2a4ed353ef5070fb2fc7507077d40ed7"
@@ -4015,10 +3871,8 @@
       "sha256": "33a1e52bb0b3439dde7642bffbdc95006eabf65dddcdd59246de8a4bd9186052"
     },
     "1186": {
-      "sha256": "6cc3f37ac6e4fd36df9b68156a9beff0721b9578d6a2f32eec8976124b74da21",
-      "source": "https://commons.wikimedia.org/wiki/File:%D7%A4%D7%90%D7%A8%D7%A7_%D7%A2%D7%A0%D7%91%D7%94_%D7%9E%D7%95%D7%93%D7%99%D7%A2%D7%99%D7%9F.jpg",
-      "author": "Lavi Shay",
-      "licence": "CC BY-SA 4.0"
+      "sha256": "d310dd2efbf89399f6d5f477208151b0601aa60811fcd5f7ae7ae230d52391cd",
+      "caption": "The Maccabees' tomb, as an old book describes it"
     },
     "1188": {
       "sha256": "947f92c5b4f0e46e5dde39c432cfe47af216b8a1f9bc589e43a9cb3a2b4b72af"
@@ -4053,10 +3907,8 @@
       "sha256": "6fb91b03b4aaee0436f111e0a8fb4d6a154dce582fe3e2ee609c92646ba50d72"
     },
     "1198": {
-      "sha256": "0ef39ea731a6b97103bd557b08876d66da8522a9924901b5fd9d4f904be88d1a",
-      "source": "https://commons.wikimedia.org/wiki/File:MotzaOct302021.jpg",
-      "author": "Hagai Agmon-Snir حچاي اچمون-سنير חגי אגמון-שניר",
-      "licence": "CC BY-SA 4.0"
+      "sha256": "b30ce62bab15521579adffc5db1f467906c740b44f4e69e6a92bf8d9bc322343",
+      "caption": "The inn on the road to Jerusalem"
     },
     "1200": {
       "sha256": "d37dd3942f2cada0c7ed8317f5a930103f3132cc6eacd93d98830fdc481bbf16"
@@ -4134,10 +3986,7 @@
       "caption": "A small desert flower with purple veins"
     },
     "1224": {
-      "sha256": "cceffe3bbd4c977c0ec9cde905c9bfd8a8cd7a5462fbef1fb178f31b1bc5c81e",
-      "source": "https://commons.wikimedia.org/wiki/File:Metula_and_Hermon.JPG",
-      "author": "Adiel lo",
-      "licence": "CC BY-SA 3.0"
+      "sha256": "bb6c76663d83507a2154b21046000a4ab2dc33c11fb3db5ac36cff0c8d25d0c7"
     },
     "1225": {
       "sha256": "6a667d610b8db895e14d0fbdca6e0eca5f99ec0ca3e21945e06e6faf24547e83"
@@ -4201,10 +4050,8 @@
       "sha256": "1884cb849399ea7e113caa917243389c75480fe376211a619faa71d1b8d8bcf5"
     },
     "1244": {
-      "sha256": "daa603e4f6ecb0652b35217c1ff9690b212156b1e6e2c9e9acf969ea848b4fec",
-      "source": "https://commons.wikimedia.org/wiki/File:Northern_slope_of_Mount_Meron.jpg",
-      "author": "Lior Golgher • ליאור גולגר",
-      "licence": "CC BY-SA 3.0"
+      "sha256": "28be0db8f43d1fc28a0358f41357e76210866766fa0a62b7fbb6a66f2dd46000",
+      "caption": "Lag BaOmer at the tomb of Bar Yochai"
     },
     "1245": {
       "sha256": "0ea8818946db265fe9f143629544f713d1a5b1f5d1c4b6449e39e25dce42c692",
@@ -4336,10 +4183,8 @@
       "caption": "A quiet bay at the tip of Sinai"
     },
     "1284": {
-      "sha256": "66c1a63cbb53b724080efec7fd86327ac98c78e52e60143a9895ffec491141bb",
-      "source": "https://commons.wikimedia.org/wiki/File:Israel-2013-Aerial_21-Masada.jpg",
-      "author": "Godot13",
-      "licence": "CC BY-SA 4.0"
+      "sha256": "53b628bfcf210581bcb824506b3b8a040006e83b6c43c5a09de1fad0c30b948d",
+      "caption": "The Zealots hold out against the Roman siege"
     },
     "1285": {
       "sha256": "9bf40405c0dc5c2a984fb7e3a38369f6a7b00595208709edc0c7ed469085cd37",
@@ -4356,10 +4201,8 @@
       "caption": "A farmer at Mitzpeh, which means \"lookout\""
     },
     "1288": {
-      "sha256": "28e63db561dd119cc555b6ec94492119c8733e8266c094d38ab5a1b657bf976d",
-      "source": "https://commons.wikimedia.org/wiki/File:PikiWiki_Israel_32212_Mikveh_Israel.jpg",
-      "author": "Dr. Avishai Teicher",
-      "licence": "CC BY 2.5"
+      "sha256": "b9c5bf9688e727b5f7b1f093c4381fe7b692dbe55d3e777c39ba8fa0417a2799",
+      "caption": "Charles Netter with the first students"
     },
     "1289": {
       "sha256": "12352f71855916a15650fe0cb6eba17dd1392179b04fa5ce0c3ff8b172791db7",
@@ -4436,10 +4279,8 @@
       "sha256": "4fb45e58c0209449985bb48b4147db25b0623bfa6d9fa74bcd3ab8b56ce077bd"
     },
     "1316": {
-      "sha256": "436e837640558d5d7a1984cca9025a802bd1b78f3a2cd51a4c623e89773a0bf7",
-      "source": "https://commons.wikimedia.org/wiki/File:Mishmar_Hayarden_-_Moshav.jpg",
-      "author": "Hanay",
-      "licence": "CC BY-SA 3.0"
+      "sha256": "a8fead9e76689178264f5d3dcf227cfe883b01020d82bd7b0fbce7fb66a9efe1",
+      "caption": "The Daughters of Jacob Bridge"
     },
     "1319": {
       "sha256": "908bf21957e5cdbfa3ab36b5e9d8150ed7e4b04c05c5ebd54f40f6d93f76b309",
@@ -4470,10 +4311,8 @@
       "caption": "Street number 55, in Hebrew letters"
     },
     "1329": {
-      "sha256": "a3dbe194334f24d895288c7b4e8945d6284ef8afecf09266affb74ad0f54ae6f",
-      "source": "https://commons.wikimedia.org/wiki/File:%D7%A0%D7%94%D7%9C%D7%9C_-_%D7%96%D7%90%D7%91_%D7%A9%D7%98%D7%99%D7%99%D7%9F.jpg",
-      "author": "ZeevStein",
-      "licence": "CC BY-SA 4.0"
+      "sha256": "53fe8e338de430b4bf433213b4541eb097632b6c1aaf11e273da6f49d11cf705",
+      "caption": "Young Moshe Dayan above his village"
     },
     "1330": {
       "sha256": "07176c6353ffe99bc811c348a8df98a09fe5c9ecd575130a58976010c8a14c25",
@@ -4528,16 +4367,11 @@
       "caption": "Warning that Nineveh will fall"
     },
     "1347": {
-      "sha256": "e60ebd538b274577f3799699c502f71fe66e11393784c45d8ecfe082b236af3e",
-      "source": "https://commons.wikimedia.org/wiki/File:Azrli_29.JPG",
-      "author": "Beivushtang at English Wikipedia",
-      "licence": "CC BY-SA 3.0"
+      "sha256": "cee53cc5099953d5ce77b2f2d1177a05cdccc04dc42f15228709eb7e0adc2f9b"
     },
     "1348": {
-      "sha256": "8af46f6e5711b97d654ba73baa3160cec59b20f838ee72e2332f79ea85cedd61",
-      "source": "https://commons.wikimedia.org/wiki/File:IHM_%D7%92%D7%A9%D7%A8_%D7%94%D7%9E%D7%A1%D7%99%D7%9C%D7%94_%D7%94%D7%99%D7%A9%D7%9F_1.jpeg",
-      "author": "Zarmi",
-      "licence": "CC BY-SA 4.0"
+      "sha256": "eb4d61d8a0717aae8790a88e6b71ae6da7c7997fcb4f5822672b1289a86b121b",
+      "caption": "David greets the men who were too tired to go on"
     },
     "1349": {
       "sha256": "ee5b5c1c58a52828c48ff4df8d06a4be17296b4fbcb62ad5c5cfcbb54edb6ec1",
@@ -4546,10 +4380,8 @@
       "licence": "CC BY 2.5"
     },
     "1350": {
-      "sha256": "6c82c4d4ebfcb370a984073919b4118ebb454ace40b646cbc2e3186f7e645581",
-      "source": "https://commons.wikimedia.org/wiki/File:ValleyOfSorek.jpg",
-      "author": "הדס",
-      "licence": "CC BY-SA 3.0"
+      "sha256": "d619b77e8e3bb0c5be198e53a342f8ac09b7ec9cef5ac81a81a07706260e2447",
+      "caption": "Samson and Delilah in the valley of Sorek"
     },
     "1351": {
       "sha256": "c177925752d35cafaa55e239d27aec51b960efc980190276f24cd54122e689c9",
@@ -4612,10 +4444,7 @@
       "sha256": "ee6b145d60523538707ef93a72808fc27e5deb0123bba5dc09f5c979fd402667"
     },
     "1367": {
-      "sha256": "d419fa4dc31e0a69b3a99be1dc9932e28ff3cb7dd9bd99ab9e1afefc49e23c6b",
-      "source": "https://commons.wikimedia.org/wiki/File:NizanaFrDo0078.JPG",
-      "author": "Acer11",
-      "licence": "CC BY-SA 3.0"
+      "sha256": "18a443fd1823ebdea3eb8c8b8f4b97533e599d8a2f4280291ef2b9c84dbf94b7"
     },
     "1368": {
       "sha256": "2ae1a7c48d71f16b23f296ac4a2cfe686fd3f17c1b5ff7bff8fa76095bd02803",
@@ -4636,16 +4465,12 @@
       "sha256": "0c0110eaca79b67fb846b273f9d375a3b2a33e607b58112bffbb1612db61f46b"
     },
     "1373": {
-      "sha256": "d0e77c9531f01f6d275f2fcc0018e4d18462a84903da88f3e025cb2a1e233e47",
-      "source": "https://commons.wikimedia.org/wiki/File:OLD_JAFFA_PORT.jpg",
-      "author": "Noam.armonn",
-      "licence": "CC BY-SA 3.0"
+      "sha256": "7b97e9f7e0b78c42b726cb0e63553ed6c53a0fb1da722f7421006151517dc102",
+      "caption": "Pilgrims come ashore at Jaffa"
     },
     "1374": {
-      "sha256": "e1a9a9a5f55737d69f7f2915efa8ba1602a2652aebc11f34157de6a65c426aae",
-      "source": "https://commons.wikimedia.org/wiki/File:Tel_Aviv_Port_Lowshot.jpg",
-      "author": "אילן ארד",
-      "licence": "CC BY-SA 3.0"
+      "sha256": "3d74ad5fe5ea3ce410a01ca1af49ca25b465067517725a6b4bb25d311fd844fc",
+      "caption": "The port's first day, in 1936"
     },
     "1375": {
       "sha256": "8a6a8f03b2bc89f2613eeb1d14db4e70056b90d3b0226fe93bdf08d0f1adadf8"
@@ -4661,10 +4486,8 @@
       "caption": "The knight from Disraeli's novel"
     },
     "1378": {
-      "sha256": "3641b233d7c3373846631535a5135660a13f8e07fa4a24399c84bb26b204aa20",
-      "source": "https://commons.wikimedia.org/wiki/File:Ness_Ziona_pic08.jpg",
-      "author": "MathKnight",
-      "licence": "CC BY 3.0"
+      "sha256": "40c74badf6f76859e2aee71b64b930908ba472a7409e03b087dcc4e7393a7c8b",
+      "caption": "Raising the banner that gave the town its name"
     },
     "1380": {
       "sha256": "37655bad49a3e1b0b6d2601bbacc0dade7ffab580c698bbaca51a24df1acbff3",
@@ -4688,10 +4511,8 @@
       "sha256": "ec3ffc40630d617f1b0328be266c916a51eef87f4a5e78c9497db00e00d04f36"
     },
     "1388": {
-      "sha256": "546467ee2b549f8b4779957a901be4119bd461b5eb7bf55ba35cfb2df1544e64",
-      "source": "https://commons.wikimedia.org/wiki/File:BabaSaliTomb_exterior.jpg",
-      "author": "Shuki",
-      "licence": "Public domain"
+      "sha256": "747847726fc4bf46339bff593c93ea0cc0a1229f56d920ff9ec7ccb77c3975f4",
+      "caption": "Families come to be blessed by the Baba Sali"
     },
     "1392": {
       "sha256": "bbab211f3c05555632e7db52fda5f89d4c55fbf2b757b4af8e0fbcf7bdc790df",
@@ -4710,10 +4531,8 @@
       "sha256": "538dfe5e48aa0dc9e67e2943f6dd34de7cf3775a01beff958b4909f4afa49430"
     },
     "1399": {
-      "sha256": "9d1777a6e7fdcc96e4437b56c0880d82d6cdca23cdfeb799b4c6e2c73b760df7",
-      "source": "https://commons.wikimedia.org/wiki/File:Ilania_7.JPG",
-      "author": "User:Ravit",
-      "licence": "Public domain"
+      "sha256": "e1a19d93d642ef243053cd23e461ed6eb0e4156658a4bd11e352f170c18a19f5",
+      "caption": "David Ben-Gurion plowing in Sejera"
     },
     "1400": {
       "sha256": "0f904b81631e77397c9184dab9b51cfcd1d27416068a334a1c314857c8cda450",
@@ -4857,10 +4676,8 @@
       "caption": "He wrote his stories standing up, by hand"
     },
     "1447": {
-      "sha256": "e34a039208ae331860526d0b1c43f8a571b26deaf8685427ffd76d374dbb4366",
-      "source": "https://commons.wikimedia.org/wiki/File:Hill_of_Adullam,_Covered_in_Pines.jpg",
-      "author": "Davidbena",
-      "licence": "CC BY-SA 3.0"
+      "sha256": "7cbedc3e41afdea28b42995aeb6d6959585071235dc1d7cd6924f995fdd81e9c",
+      "caption": "David hides from Saul in a cave"
     },
     "1448": {
       "sha256": "b4a5ff59df1061abdb57cca9091fcc82e48e50227116a51f0eea06dbfc1b753c",
@@ -4900,10 +4717,8 @@
       "sha256": "3192f169bdcf7b6e448eac3d3f60e4bf7003b870d45a1eb53c9caa6cd5390270"
     },
     "1458": {
-      "sha256": "5510cea1d13cfa73324d1d206effd07bdd751ffca4b37bcfd78461ad9e2e8b95",
-      "source": "https://commons.wikimedia.org/wiki/File:WMC_Gaza_City.jpg",
-      "author": "Template:Wmcu",
-      "licence": "Public domain"
+      "sha256": "93b0f43f90ae94f50437709ba3af870446a8840116176b45a1bb45978031dd4f",
+      "caption": "Laying the synagogue floor in Gaza, 508"
     },
     "1459": {
       "sha256": "d7712f95058e8db4a4cbe0247c3a04d5d80858434070ca41dacbe775d7111bb2",
@@ -4922,10 +4737,8 @@
       "licence": "Public domain"
     },
     "1462": {
-      "sha256": "28af4197d4dc41140aed186397e45d813fe5e679178fce23affe52531423e45f",
-      "source": "https://commons.wikimedia.org/wiki/File:PikiWiki_Israel_32875_Ayanot_School.JPG",
-      "author": "Dr. Avishai Teicher",
-      "licence": "CC BY 2.5"
+      "sha256": "2ec0cde46377d86a970035dd1804a5a8f9d6fbe520060859d03817cb629fbf50",
+      "caption": "Learning to run a farm in the 1930s"
     },
     "1463": {
       "sha256": "26869a32c4c78d40c623c47398a8cb87c77b7f5d6b4e602f86764c050314311d",
@@ -4934,16 +4747,11 @@
       "licence": "Public domain"
     },
     "1464": {
-      "sha256": "36952b29cbbd7e092efdd6e7792f424382748dc7a51700fa7151d7caa5e8d1d9",
-      "source": "https://commons.wikimedia.org/wiki/File:Ein_Gedi_16360_(11828179976).jpg",
-      "author": "Sarah Murray from South Bend, IN, USA",
-      "licence": "CC BY-SA 2.0"
+      "sha256": "03a12bc821732997a964db865e7998b0bb5105b53d0b23c5ff90924ebd29d5eb"
     },
     "1465": {
-      "sha256": "9405ab828c8f0dc205ca2b28e17f25fea4f22fcabaf89fb37c6657beba6dbb35",
-      "source": "https://commons.wikimedia.org/wiki/File:%27%D7%91%D7%99%D7%AA_%D7%A4%D7%A1%D7%99%D7%9C%D7%95%D7%91%27_%D7%91%D7%A9%D7%9B%D7%95%D7%A0%D7%AA_%D7%A2%D7%99%D7%9F_%D7%92%D7%A0%D7%99%D7%9D_%D7%91%D7%A4%D7%AA%D7%97_%D7%AA%D7%A7%D7%95%D7%94.jpg",
-      "author": "אבישי טייכר משתמש:Avi1111 . Original uploader was Avi1111 at he.wikipedia",
-      "licence": "CC BY-SA 2.5"
+      "sha256": "82f5c972500b07dd6be3fede20441b048fc10953a42bd75dfe5ba7d7fe98ac51",
+      "caption": "A. D. Gordon, one of the founders"
     },
     "1467": {
       "sha256": "2b285746cf5309cfc839071079a731ed7c8a6e4533a9692d0c674ae8e4689b6d",
@@ -4977,10 +4785,7 @@
       "sha256": "5f064425571249de2018ed86cdaacfc6297dc90ea376ef107153099e118b897d"
     },
     "1474": {
-      "sha256": "671791b18e258ae688fa2d583da40d87246ede3e72a473c0abc3be584d7225d4",
-      "source": "https://commons.wikimedia.org/wiki/File:Acre_-_Akko_Tower.jpg",
-      "author": "CristianChirita",
-      "licence": "CC0"
+      "sha256": "331758b83efa6aa21ccc06d6ee6b815f15001cec5bd59189526214aaecca43e3"
     },
     "1475": {
       "sha256": "cf23e955d087b19bfa7886dfea5c03087f46d08d30f826ae991816894e766280",
@@ -5039,10 +4844,8 @@
       "sha256": "86ea5d249cfeaf472c1a02cd956a912cbf0b06ce9f2cc2bc24f6ef700bb8830c"
     },
     "1490": {
-      "sha256": "d23985da6bc99e68b4e6d76e1d82e7b48f915de43f833267cff5b353d4c2ba65",
-      "source": "https://commons.wikimedia.org/wiki/File:EmekAyalon.jpg",
-      "author": "Maglanist ( talk )",
-      "licence": "CC BY-SA 3.0"
+      "sha256": "ff6565b360b60cf06ad52d71d9dcf9c3e988aed5538382e8b1501816173114c2",
+      "caption": "The day the sun and moon stood still"
     },
     "1491": {
       "sha256": "8bbae11ebe2e50580614a7dd96345dcbe23bd4281b4ecc3fc4bf7b7fa0d67edd",
@@ -5064,10 +4867,8 @@
       "caption": "The open gate of Anatot, a city of refuge"
     },
     "1498": {
-      "sha256": "33d2c12cb334b96680bb969b90067ccb43f3367ba57b3d2a38e1a1db816b6ff2",
-      "source": "https://commons.wikimedia.org/wiki/File:Exodus_Map.jpg",
-      "author": "This map has been uploaded by Electionworld from en.wikipedia.org to enable the Wikimedia Atlas of the World . Original uploader to en.wikipedia.org was ThaThinker , known as ThaThinker at en.wikipedia.org. Electionworld is not the creator of this map. Licensing information is below.",
-      "licence": "CC BY 2.5"
+      "sha256": "53d3b61e7f31ac2881a7b45fd99c8c57be3093a65ee90fcd7664483e7353a4d0",
+      "caption": "King Solomon's fleet sets sail"
     },
     "1499": {
       "sha256": "dbee3cd01a7989a69b56b78fc9f32593c8ddd8b3457a5f304d2ffc59c864e00e",
@@ -5131,10 +4932,7 @@
       "caption": "Hiding a baby from Pharaoh's man"
     },
     "1514": {
-      "sha256": "3d235000d39190be4645fdaf0cc8284e17aa91a96a7eca2910f4e5dba90e5e30",
-      "source": "https://commons.wikimedia.org/wiki/File:Poriya_-_Kfar_Avoda_(3).JPG",
-      "author": "Hanay",
-      "licence": "CC BY-SA 3.0"
+      "sha256": "66f2589ef5dfbe12b175d257650baffcc3ff6d17ba4603901ab4c9768134788f"
     },
     "1515": {
       "sha256": "9e4f727ce120a8746689458ad213998c35fe2105b2ed9d90fe8c52d778f90a66"
@@ -5262,10 +5060,8 @@
       "sha256": "f311a3e17e7dda7c658c2d5ec32e19bf6f857ea11fc1321242ff24efd66ad0cb"
     },
     "1555": {
-      "sha256": "980d95e44368c47a7cbd124d2532a3cecf4d6a75ebc3723b3e2dabd9e4691faf",
-      "source": "https://commons.wikimedia.org/wiki/File:2016_WLM_-_OVEDC_-_PEKIIN_-_ELEF_MILIM_04.jpg",
-      "author": "Ovedc",
-      "licence": "CC BY-SA 4.0"
+      "sha256": "c9968a20cabdbd31b6ca6c677a16c7123aeb18bba3dc08c351048ec2c42d36d0",
+      "caption": "Hiding from the Romans near Peki'in, in legend"
     },
     "1556": {
       "sha256": "d5652a9a117b4b5fa5063d8e48320526643b00a6f42317b2dd5aed8daefb2984"
@@ -5377,10 +5173,7 @@
       "caption": "Sighing over his unlucky son"
     },
     "1592": {
-      "sha256": "238c854686b0f772a40311d3f7635ce0704e52ee6d5463a256c0eb0d45eeef70",
-      "source": "https://commons.wikimedia.org/wiki/File:SidonNewCity.jpg",
-      "author": "Heretiq",
-      "licence": "CC BY-SA 2.5"
+      "sha256": "898e1378c07b127162700b38e1d50871829b5a71b7281e50cbd194b2b149d18f"
     },
     "1593": {
       "sha256": "4fa9996aa271fd20d246cfa57a96e011fdde95ce34c3137bd1a62325f6d570e1",
@@ -5430,16 +5223,12 @@
       "caption": "The morning wind fills the sheets like sails"
     },
     "1606": {
-      "sha256": "67175a98a1271a12b96e7b88d2a14c14548d934d137cad242af14b10503d20af",
-      "source": "https://commons.wikimedia.org/wiki/File:Safed1.jpg",
-      "author": "No machine-readable author provided. Beny Shlevich assumed (based on copyright claims).",
-      "licence": "CC BY-SA 3.0"
+      "sha256": "4cfe8c900d5a67f225028bdc5a51464f7cb503ddb192189584f628d13e88b933",
+      "caption": "The fire that announced a new month"
     },
     "1607": {
-      "sha256": "dfdeb885a3137e32e298fafbebe604fb0fd2f53742fce507a6e7920b87512e87",
-      "source": "https://commons.wikimedia.org/wiki/File:Philistines_pentapolis.jpg",
-      "author": "Cush",
-      "licence": "CC0"
+      "sha256": "08f40471fc476a7d9ab929ec94757ee32b30a815793eb741ae6491a0adbd1f99",
+      "caption": "David's town, while he hid from Saul"
     },
     "1608": {
       "sha256": "119551a93ba641f7ac9eaa1d8437687ec92cd11878a1cec55d33bbcc36392c34",
@@ -5448,10 +5237,8 @@
       "licence": "CC BY-SA 4.0"
     },
     "1609": {
-      "sha256": "536878275cc3f764b7794681c03064ddc4ae2b34b928ae1effa99a1c69e8b3d2",
-      "source": "https://commons.wikimedia.org/wiki/File:Mosaic_floor_at_Zorah.jpg",
-      "author": "Davidbena",
-      "licence": "CC BY-SA 4.0"
+      "sha256": "18d4d17bdccfa91a10dba6781636e1d7e394cd7309cfdd98a99d09fd87126532",
+      "caption": "Samson was born in Tzora"
     },
     "1610": {
       "sha256": "2d6ef6dbc0efa2336f07283973ed9c23e9e0aa614ccf4c1de3eaa775a50a23f2"
@@ -5480,10 +5267,7 @@
       "caption": "Tears and cheers for the new Temple's foundation"
     },
     "1617": {
-      "sha256": "2c1dd0055d2a27c2de81d0ea0de2553d3fecbdceeaa800da8866c40b6f48f88d",
-      "source": "https://commons.wikimedia.org/wiki/File:KidronValleyFromOldCity.JPG",
-      "author": "Wilson44691",
-      "licence": "Public domain"
+      "sha256": "5667d686ac0fc67470ca7d0d1c8b70ce3791849927a8e5a3d8ff5343e9fc9e5f"
     },
     "1618": {
       "sha256": "b2303888cc8ad178deb20a66ad8ded00b156dc6b1e4e1565cccd0bfa620d4de9",
@@ -5774,16 +5558,12 @@
       "sha256": "16cd87fec132f8501edad14a9422fca545721782feb0e7b43bd11f4abca45032"
     },
     "1705": {
-      "sha256": "37655aff5ee37c441e69ceeced00f1b5c0803d547700a8b50be2611e99d32693",
-      "source": "https://commons.wikimedia.org/wiki/File:Roshpina.jpg",
-      "author": "Almog",
-      "licence": "Public domain"
+      "sha256": "c64cb356c6d1738fd0661df5f6afe1e9b5da6b5e2f3e3436e5caca7139ea5a81",
+      "caption": "The rejected stone becomes the cornerstone"
     },
     "1706": {
-      "sha256": "e6f7a4cc8cb078b9455395849df6e72eed2c1d00501c2ee6b9c5721f0b35e1be",
-      "source": "https://commons.wikimedia.org/wiki/File:Rishon_LeZion_West_Aerial_View.jpg",
-      "author": "Amos Meron",
-      "licence": "CC BY-SA 3.0"
+      "sha256": "f4b31dc557df2252b82221de4130b10c9daaefcda969422623f476a91774c7e3",
+      "caption": "The orchestra plays for Herzl, 1898"
     },
     "1707": {
       "sha256": "f6a2a0b4b55cdf110db4c8b66ba5482a523333ba660b841e153310f9d9419aee",
@@ -6246,10 +6026,8 @@
       "sha256": "d1b5834ffb522394b7a678bda98131a527969a2f9413f026eab9dde95e3a2d15"
     },
     "1855": {
-      "sha256": "96a9ed7167ff91a4c0369d800c0bba1cbda6797a9146686ac190244fe9c46a1b",
-      "source": "https://commons.wikimedia.org/wiki/File:Flickr_-_RonAlmog_-_%D7%AA%D7%9C_%D7%A9%D7%99%D7%9C%D7%94_(6).jpg",
-      "author": "RonAlmog from Israel (ישראל)",
-      "licence": "CC BY 2.0"
+      "sha256": "5916408e7419fd9f775a9e9e0cc6e80ef6e1a169163c7a4688c2a7142425a829",
+      "caption": "The Tabernacle stood at Shilo"
     },
     "1856": {
       "sha256": "fa20bed457d62582e3b7644ecaa74ea11c0c4e17826d2d197b43c18eb1cce026"
@@ -6409,8 +6187,8 @@
       "sha256": "7921706cd45233f82ffb24d51310e49d742049a551dbc7c3bd43cb7b86207006"
     },
     "1903": {
-      "sha256": "8d037d24d78008a230905657d1f85c8390d498b84056d095fe0f10c931b565ef",
-      "caption": "Snow on Mount Hermon, also called Snir"
+      "sha256": "246ab33634267a22b3ffdc43a58e9277f5f3067394d064a28cf72110199137d7",
+      "caption": "The Snir, one of the Jordan's three sources"
     },
     "1904": {
       "sha256": "50e3f1bc6d759761b28f03db99be5ce12e0f00b4949733a95ad1e850808a7586"
@@ -6432,10 +6210,8 @@
       "caption": "The gates of repentance are always open"
     },
     "1909": {
-      "sha256": "10dec0576d7cd6e5b6c37260bcc13c14dee377bca1a7d9521b38d3427a116d82",
-      "source": "https://commons.wikimedia.org/wiki/File:PikiWiki_Israel_45088_Meir_Shfeya_youth_village.JPG",
-      "author": "Dr. Avishai Teicher",
-      "licence": "CC BY 2.5"
+      "sha256": "1fe04558600c0377cff2c876cb6eeb57409f8da93b4ee7b74100fc33e6c1e50a",
+      "caption": "The village's famous mandolin orchestra"
     },
     "1910": {
       "sha256": "8c3e0b3841315679ad971b6a13f7d0f9cd992941ff37ee5051033236851d4e61",
@@ -6568,10 +6344,8 @@
       "sha256": "edce203d3ecbb69459c04527526ad313aa84bd237a38f3ea2e41787bd341839b"
     },
     "1949": {
-      "sha256": "5ca7c4693d211b1e8672f28ce58642ce0fd9b451cc2a9cacbc2e5c7faf65a664",
-      "source": "https://commons.wikimedia.org/wiki/File:Mushroom_in_Timna_Park_in_summer_2011_(1).JPG",
-      "author": "Chmee2",
-      "licence": "CC BY 3.0"
+      "sha256": "fe56147b5ccbfe9a13391c8b384360275c9b0ec2892410fe647f7c7a1ad8fccd",
+      "caption": "Mining copper in the desert in ancient times"
     },
     "1950": {
       "sha256": "6a5d38ab0451c751bcd94454eaef4df3a77497d5e15a3447d7477e8eb9f94f34"
@@ -6606,10 +6380,8 @@
       "caption": "The Hebrew year 5681, or 1921"
     },
     "1958": {
-      "sha256": "bfc78b480ae66a7f05a46c576c5d74b7923dcaf1f581f28fb344f057b39dd3ec",
-      "source": "https://commons.wikimedia.org/wiki/File:Tirzah_(Tell_el-Far%27ah_North)_from_Mount_Kabir.jpg",
-      "author": "עדירל",
-      "licence": "CC BY-SA 4.0"
+      "sha256": "4910694223e785df28ba9343ca1009fc12549f066be803048fa6905bedb5fb72",
+      "caption": "A palace left unfinished"
     },
     "1959": {
       "sha256": "221e6759e4b9ffeb154973c437183ab9cc1ceba3becd078b3358ed1120fcf54a",
