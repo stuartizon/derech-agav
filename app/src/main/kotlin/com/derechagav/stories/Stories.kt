@@ -31,14 +31,10 @@ data class Recording(val uri: String, val seconds: Float) {
 }
 
 /**
- * A picture of who or what a story is about: the [uri] of its file, downloaded to the phone, its
- * [credit], if it isn't one painted for the app, and its [caption], a few words on what it shows,
- * if it has one.
+ * A picture of who or what a story is about: the [uri] of its file, downloaded to the phone, and
+ * its [caption], a few words on what it shows, if it has one.
  */
-data class Picture(val uri: String, val credit: Credit? = null, val caption: String? = null)
-
-/** Who a picture is by, if that's known, and its [licence]. */
-data class Credit(val author: String?, val licence: String)
+data class Picture(val uri: String, val caption: String? = null)
 
 /** The stories, by the permanent IDs of the streets that tell them. */
 class Stories(private val byStreetId: Map<Int, Story>) {
@@ -101,9 +97,6 @@ class Stories(private val byStreetId: Map<Int, Story>) {
             if (!file.exists()) return null
             return Picture(
                 uri = Uri.fromFile(file).toString(),
-                credit = picture.optJSONObject("credit")?.let {
-                    Credit(author = it.optStringOrNull("author"), licence = it.getString("licence"))
-                },
                 caption = picture.optStringOrNull("caption"),
             )
         }

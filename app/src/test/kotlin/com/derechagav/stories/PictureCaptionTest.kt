@@ -1,6 +1,8 @@
 package com.derechagav.stories
 
+import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onNodeWithText
 import org.junit.Rule
@@ -11,20 +13,15 @@ import org.robolectric.annotation.Config
 
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [34])
-class PictureCreditTest {
+class PictureCaptionTest {
 
     @get:Rule
     val composeRule = createComposeRule()
 
-    private val herzl = Credit(
-        author = "Ephraim Moses Lilien",
-        licence = "CC BY-SA 4.0",
-    )
-
     @Test
     fun `says what the picture shows`() {
         composeRule.setContent {
-            PictureCredit(Picture(uri = "", caption = "Pelted with etrogs in the Temple at Sukkot"))
+            PictureCaption(Picture(uri = "", caption = "Pelted with etrogs in the Temple at Sukkot"))
         }
 
         composeRule.onNodeWithText("Pelted with etrogs in the Temple at Sukkot").assertIsDisplayed()
@@ -32,8 +29,8 @@ class PictureCreditTest {
 
     @Test
     fun `a picture with no caption has nothing under it`() {
-        composeRule.setContent { PictureCredit(Picture(uri = "", credit = herzl)) }
+        composeRule.setContent { PictureCaption(Picture(uri = "")) }
 
-        composeRule.onNodeWithText("Ephraim Moses Lilien", substring = true).assertDoesNotExist()
+        composeRule.onAllNodes(hasText("", substring = true)).assertCountEquals(0)
     }
 }

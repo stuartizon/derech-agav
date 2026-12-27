@@ -22,9 +22,8 @@ import com.derechagav.ui.theme.BrandFontFamily
 import com.derechagav.ui.theme.InkMuted
 
 /**
- * The portrait, with its picture's caption or credit, and the name, street, progress, controls and text of
- * the story [nowPlaying]. The portrait
- * slides between the walk's stories, and swipes to them.
+ * The portrait, with its picture's caption, and the name, street, progress, controls and text of the
+ * story [nowPlaying]. The portrait slides between the walk's stories, and swipes to them.
  */
 @Composable
 fun StoryDetails(nowPlaying: NowPlaying, controls: PlayerControls) {
@@ -47,7 +46,7 @@ fun StoryDetails(nowPlaying: NowPlaying, controls: PlayerControls) {
                 )
                 // The same height with or without a line under it, so the name doesn't move between stories.
                 Box(contentAlignment = Alignment.Center, modifier = Modifier.padding(top = 4.dp).width(side).height(24.dp)) {
-                    shown.story.picture?.let { PictureCredit(it) }
+                    shown.story.picture?.let { PictureCaption(it) }
                 }
             }
         }

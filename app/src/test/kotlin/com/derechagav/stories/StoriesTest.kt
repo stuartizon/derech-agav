@@ -3,7 +3,6 @@ package com.derechagav.stories
 import android.net.Uri
 import com.derechagav.streets.Street
 import java.io.File
-import org.json.JSONObject
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertSame
@@ -22,19 +21,14 @@ class StoriesTest {
         {"format": 3, "stories": [
           {"id": 456, "name": "Meir Dizengoff", "sort_name": "Dizengoff, Meir", "text": "The first mayor of Tel Aviv.",
            "recording": {"url": "https://audio.example/app/audio/abc.mp3", "sha256": "abc", "seconds": 101.5},
-           "picture": {"key": "fed",
-                       "credit": {"author": "Unknown author", "licence": "Public domain", "licence_url": null,
-                                  "source": "https://commons.wikimedia.org/wiki/File:Meir_Dizengoff.jpg"}},
+           "picture": {"key": "fed"},
            "streets": [404, 405]},
           {"id": 1148, "name": "Ferdinand Lassalle", "text": "A German socialist.",
            "recording": {"url": "https://audio.example/app/audio/def.mp3", "sha256": "def", "seconds": 30},
            "streets": [538]},
           {"id": 740, "name": "Theodor Herzl", "text": "The father of Zionism.",
            "recording": {"url": "https://audio.example/app/audio/ghi.mp3", "sha256": "ghi", "seconds": 60},
-           "picture": {"key": "cba",
-                       "credit": {"author": "Ephraim Moses Lilien", "licence": "CC BY-SA 4.0",
-                                  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
-                                  "source": "https://commons.wikimedia.org/wiki/File:Herzl.jpg"}},
+           "picture": {"key": "cba"},
            "streets": [100]}
         ]}
     """.trimIndent()
@@ -70,13 +64,7 @@ class StoriesTest {
                 sortName = "Dizengoff, Meir",
                 text = "The first mayor of Tel Aviv.",
                 recording = dizengoffRecording,
-                picture = Picture(
-                    uri = Uri.fromFile(File(recordingsDir, "fed.webp")).toString(),
-                    credit = Credit(
-                        author = "Unknown author",
-                        licence = "Public domain",
-                    ),
-                ),
+                picture = Picture(uri = Uri.fromFile(File(recordingsDir, "fed.webp")).toString()),
             ),
             stories.forStreet(dizengoff),
         )
@@ -84,22 +72,10 @@ class StoriesTest {
 
     @Test
     fun `a picture has the caption the stories file gives it, if any`() {
-        val captioned = json.replace(""""key": "fed",""", """"key": "fed", "caption": "At the town hall",""")
+        val captioned = json.replace(""""key": "fed"""", """"key": "fed", "caption": "At the town hall"""")
 
         assertEquals("At the town hall", Stories.fromJson(captioned, recordingsDir).forStreet(dizengoff)!!.picture!!.caption)
         assertNull(stories.forStreet(dizengoff)!!.picture!!.caption)
-    }
-
-    @Test
-    fun `a picture painted for the app has a caption and no credit`() {
-        val painted = JSONObject(json)
-        painted.getJSONArray("stories").getJSONObject(0)
-            .put("picture", JSONObject().put("key", "fed").put("caption", "At the town hall"))
-
-        val picture = Stories.fromJson(painted.toString(), recordingsDir).forStreet(dizengoff)!!.picture!!
-
-        assertEquals("At the town hall", picture.caption)
-        assertNull(picture.credit)
     }
 
     @Test
