@@ -31,14 +31,15 @@ import com.derechagav.ui.theme.SandEdge
 
 /**
  * My Tel Aviv before you've heard any stories: an empty dashed circle, waiting for its first
- * face, and how stories get here.
+ * face, and how stories get here, in the middle of the height
+ * the [modifier] gives it.
  */
 @Composable
 fun NoStoriesYet(modifier: Modifier = Modifier) {
     Column(
         horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.spacedBy(12.dp),
-        modifier = modifier.fillMaxWidth().padding(start = 12.dp, end = 12.dp, top = 48.dp),
+        verticalArrangement = Arrangement.spacedBy(12.dp, Alignment.CenterVertically),
+        modifier = modifier.fillMaxWidth().padding(horizontal = 12.dp),
     ) {
         Box(
             contentAlignment = Alignment.Center,

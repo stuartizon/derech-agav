@@ -64,10 +64,12 @@ class MyTelAvivScreenTest {
     }
 
     @Test
-    fun `before the first walk, says the stories collect here, without tabs`() {
+    fun `before the first story, says the stories collect here, without counts or tabs`() {
         show(Collected(stories = emptyList(), streets = 0, allStories = 1851, allStreets = 1930))
 
         composeRule.onNodeWithText("Your stories collect here").assertIsDisplayed()
+        composeRule.onAllNodesWithText("stories heard").assertCountEquals(0)
+        composeRule.onAllNodesWithText("streets colored in").assertCountEquals(0)
         composeRule.onAllNodesWithText("Stories").assertCountEquals(0)
         composeRule.onAllNodesWithText("Neighborhoods").assertCountEquals(0)
     }
