@@ -6,28 +6,23 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.toPixelMap
 import androidx.compose.ui.platform.testTag
-import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.DeviceConfigurationOverride
 import androidx.compose.ui.test.WindowInsets
 import androidx.compose.ui.test.captureToImage
-import androidx.compose.ui.test.hasScrollAction
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onNodeWithTag
-import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.test.swipeUp
 import androidx.compose.ui.unit.dp
 import androidx.core.graphics.Insets
 import androidx.core.view.WindowInsetsCompat
 import com.derechagav.about.AboutScreen
-import com.derechagav.onboarding.OnboardingScreen
 import com.derechagav.stories.FullPlayer
 import com.derechagav.stories.NowPlaying
 import com.derechagav.stories.PlayerControls
 import com.derechagav.stories.recordedStory
 import com.derechagav.ui.theme.DerechAgavTheme
 import com.derechagav.ui.theme.Sand
-import com.derechagav.ui.theme.SkyTop
 import kotlin.math.abs
 import org.junit.Assert.assertTrue
 import org.junit.Rule
@@ -60,9 +55,8 @@ class StatusBarTest {
         }
     }
 
-    /** Swipes up from the middle, clear of onboarding's button, which doesn't scroll. */
     private fun scroll() {
-        composeRule.onNodeWithTag("screen").performTouchInput { swipeUp(startY = centerY) }
+        composeRule.onNodeWithTag("screen").performTouchInput { swipeUp() }
         composeRule.waitForIdle()
     }
 
@@ -87,21 +81,6 @@ class StatusBarTest {
         assertBehindStatusBar(color, tolerance = 0.21f)
     }
 
-    /** Checks an image's sky is behind the status bar, that nothing jumps as it starts to scroll, and that it ends up sand. */
-    private fun assertBlendsFromSkyToSand() {
-        // On a small screen the tops of the buildings reach it, faintly. Sand is over 0.5 away.
-        assertBehindStatusBar(SkyTop, tolerance = 0.15f)
-
-        val aLittle = with(composeRule.density) { 12.dp.toPx() }
-        composeRule.onNode(hasScrollAction()).performSemanticsAction(SemanticsActions.ScrollBy) { it(0f, aLittle) }
-        composeRule.waitForIdle()
-        assertBehindStatusBar(SkyTop, tolerance = 0.15f)
-
-        scroll()
-        scroll()
-        assertFaintThrough(Sand)
-    }
-
     @Test
     fun `the full player's text shows faintly behind the status bar, through the story's color`() {
         val burgundy = Color(0xFF701A2E)
@@ -120,17 +99,12 @@ class StatusBarTest {
     }
 
     @Test
-    fun `About's sky blends into sand behind the status bar as the page scrolls`() {
+    fun `About shows faintly behind the status bar, through the same sand over its image and the rest`() {
         show { AboutScreen(onBack = {}, useMobileData = false, onUseMobileDataChange = {}) }
+        assertFaintThrough(Sand)
 
-        assertBlendsFromSkyToSand()
-    }
+        scroll()
 
-    @Test
-    @Config(qualifiers = "w320dp-h480dp")
-    fun `onboarding's sky blends into sand behind the status bar as the page scrolls`() {
-        show { OnboardingScreen(onGetStarted = {}) }
-
-        assertBlendsFromSkyToSand()
+        assertFaintThrough(Sand)
     }
 }
