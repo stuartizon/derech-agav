@@ -3,9 +3,12 @@ package com.derechagav.mytelaviv
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -31,14 +34,18 @@ import com.derechagav.ui.theme.SandEdge
 
 /**
  * My Tel Aviv before you've heard any stories: an empty dashed circle, waiting for its first
- * face, and how stories get here.
+ * face, and how stories get here, in the middle of the room there is. It scrolls if it doesn't fit.
  */
 @Composable
 fun NoStoriesYet(modifier: Modifier = Modifier) {
     Column(
         horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.spacedBy(12.dp),
-        modifier = modifier.fillMaxWidth().padding(start = 12.dp, end = 12.dp, top = 48.dp),
+        verticalArrangement = Arrangement.spacedBy(12.dp, Alignment.CenterVertically),
+        modifier = modifier
+            .fillMaxSize()
+            .verticalScroll(rememberScrollState())
+            .navigationBarsPadding()
+            .padding(horizontal = 32.dp, vertical = 16.dp),
     ) {
         Box(
             contentAlignment = Alignment.Center,

@@ -41,7 +41,7 @@ import com.derechagav.ui.theme.Sand
  * colored in, over two tabs. Stories has all the groups the stories are in, with a field to search
  * the stories you've heard by name, and Neighborhoods all of them, with the most colored in first.
  * Tapping a group slides its own page in from the right, and going back slides it out again.
- * Before the first walk there are no tabs, only how the stories get here.
+ * Before the first story there are no counts or tabs, only how the stories get here.
  * Until the stories have been read, [collected] is null and only the top bar shows, so it never
  * says you've heard nothing when you have. The back arrow and Android's Back go to [onBack],
  * and the cog opens [onAbout].
@@ -96,6 +96,10 @@ private fun MyTelAvivPage(
                 SettingsButton(onClick = onAbout)
             }
             if (collected == null) return@Column
+            if (collected.stories.isEmpty()) {
+                NoStoriesYet()
+                return@Column
+            }
             var tab by rememberSaveable { mutableStateOf(MyTelAvivTab.Stories) }
             var query by rememberSaveable { mutableStateOf("") }
             // The stories scroll behind the phone's buttons, but the last ones stop clear of them.
@@ -107,10 +111,6 @@ private fun MyTelAvivPage(
                 contentPadding = PaddingValues(start = 20.dp, end = 20.dp, top = 8.dp, bottom = 32.dp + navigationBar),
             ) {
                 item(span = { GridItemSpan(maxLineSpan) }) {
-                    if (collected.stories.isEmpty()) {
-                        CollectedCounts(collected, Modifier.padding(bottom = 12.dp))
-                        return@item
-                    }
                     Column(
                         verticalArrangement = Arrangement.spacedBy(12.dp),
                         modifier = Modifier.padding(bottom = if (tab == MyTelAvivTab.Neighborhoods) 8.dp else 4.dp),
@@ -118,10 +118,6 @@ private fun MyTelAvivPage(
                         CollectedCounts(collected)
                         MyTelAvivTabs(tab, onSelect = { tab = it })
                     }
-                }
-                if (collected.stories.isEmpty()) {
-                    item(span = { GridItemSpan(maxLineSpan) }) { NoStoriesYet() }
-                    return@LazyVerticalGrid
                 }
                 if (tab == MyTelAvivTab.Neighborhoods) {
                     items(collected.neighborhoods, key = { it.name }, span = { GridItemSpan(maxLineSpan) }) { NeighborhoodCard(it) }
