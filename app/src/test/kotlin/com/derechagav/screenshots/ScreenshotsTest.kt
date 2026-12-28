@@ -586,6 +586,12 @@ class ScreenshotsTest {
     }
 
     @Test
+    fun `my tel aviv while the stories download`() {
+        showMyTelAviv(Collected(stories = emptyList(), streets = 0, allStories = 0, allStreets = 0))
+        capture("my-tel-aviv-while-the-stories-download")
+    }
+
+    @Test
     fun `my tel aviv, neighborhoods`() {
         val stories = List(48) { recordedStory(id = it, name = "A story", text = "A story.") }
         val neighborhoods = listOf(

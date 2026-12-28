@@ -21,7 +21,8 @@ import com.derechagav.ui.theme.InkMuted
 
 /**
  * One of My Tel Aviv's counts on a [fill] card: its [value], large, in [ink], over its [label],
- * and "of" how many there are, [all], under that.
+ * and "of" how many there are, [all], under that. Until the stories have downloaded, [all] is 0,
+ * and that line is empty, so the card is already the size it will be.
  */
 @Composable
 fun CollectedCount(value: Int, label: String, all: Int, fill: Color, ink: Color, modifier: Modifier = Modifier) {
@@ -31,6 +32,7 @@ fun CollectedCount(value: Int, label: String, all: Int, fill: Color, ink: Color,
     ) {
         Text("$value", fontFamily = BrandFontFamily, fontWeight = FontWeight.ExtraBold, fontSize = 28.sp, color = ink, maxLines = 1, softWrap = false)
         Text(label, fontFamily = BrandFontFamily, fontSize = 14.sp, color = Ink, maxLines = 1, overflow = TextOverflow.Ellipsis)
-        Text(stringResource(R.string.my_tel_aviv_of_all, all), fontFamily = BrandFontFamily, fontSize = 12.sp, color = InkMuted, maxLines = 1)
+        val ofAll = if (all == 0) "" else stringResource(R.string.my_tel_aviv_of_all, all)
+        Text(ofAll, fontFamily = BrandFontFamily, fontSize = 12.sp, color = InkMuted, maxLines = 1)
     }
 }
