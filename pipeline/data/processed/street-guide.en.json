@@ -12741,7 +12741,7 @@
     {
       "id": 1160,
       "he_name": "מאיר בעל הנס, רבי או ה־13 לספירה",
-      "subgroup": "torah-scholars",
+      "subgroup": "medieval-sages",
       "input_hash": "d1d96425e5dfd5396ac91c0423935eb33d02769cf7257e2ea44604de67d30617",
       "name": "Rabbi Meir Ba'al HaNes",
       "text": "This was the name by which Rabbi Meir Katzin was known. He immigrated to the Land of Israel at the head of hundreds of rabbis from France at the beginning of the 13th century, and when he died he was apparently buried in Gush Halav. His tomb is therefore named after him. According to this theory, the tomb in Tiberias, which is also called the tomb of Rabbi Meir Ba'al HaNes, is named after a different Rabbi Meir. Moshe Bassola writes in his 15th-century book that a certain Rabbi Meir swore not to sit down until the Messiah came, \"and was buried standing\"; this may refer to Rabbi Meir ben Jacob, who immigrated to the Land of Israel in the 13th century with the Tosafists, the sages of France. It is also possible that the name was originally given to the Tanna Rabbi Meir, one of the greatest halakhic authorities of his generation and the husband of Bruriya, who preached in Tiberias and, according to tradition, is buried there.",
@@ -15685,7 +15685,7 @@
     {
       "id": 1434,
       "he_name": "סעדיה גאון, רבי",
-      "subgroup": "talmud-sages",
+      "subgroup": "medieval-sages",
       "input_hash": "2dcf589398c6677dfaa77b5bbd5b800bdf33af05cb196f80ca484984ce3e2098",
       "name": "Rabbi Sa'adia Gaon",
       "text": "The greatest Torah scholar of the Geonic period, a scholar of the Hebrew language, a philosopher and a liturgical poet. He was born in Egypt, was expelled from it and went up to the Land of Israel, and from there to Babylonia. He fought the Karaites, conducted a dispute over the Hebrew calendar, taught Torah in Pumbedita and became Gaon of the Sura Academy, which in his day became the most important center of Torah study in Babylonia. He translated the Bible into Arabic. He compiled a Hebrew dictionary, set the order of the prayers (the siddur) and added liturgical poems of his own composition. The great philosophical work he wrote was Beliefs and Opinions, which deals with the theoretical principles underlying Judaism.",
@@ -16349,7 +16349,7 @@
     {
       "id": 1494,
       "he_name": "עמרם גאון",
-      "subgroup": "talmud-sages",
+      "subgroup": "medieval-sages",
       "input_hash": "76be6436a58cb0ac9d404385d3a59728f20258be442b870aec14f4282f3774f5",
       "name": "Amram Gaon",
       "text": "Gaon of the Sura Academy and author of the first Jewish prayer book, which is named after him: Seder Rav Amram. It was apparently written at the request of the leaders of the Jewish community of Barcelona, and it served as the basis for the Sephardic rite prayer book. Amram Gaon was a student of Rav Natronai bar Hilai and was crowned Gaon while his predecessor was still alive. His prayer book was based on the Talmud and on the customs of the Babylonian academies.",
@@ -18801,7 +18801,7 @@
     {
       "id": 1711,
       "he_name": "רב האי גאון",
-      "subgroup": "talmud-sages",
+      "subgroup": "medieval-sages",
       "input_hash": "fb41774dcaa8e6d0862aa124d77862971c6ebe88974e23a6da53cf4f4969d56b",
       "name": "Rav Hai Gaon",
       "text": "One of the leaders of Babylonian Jewry, and the last to bear the title Gaon. He came from a family of Exilarchs (heads of the Diaspora) – his father was Rav Sherira Gaon – and headed the Pumbedita yeshiva for about 40 years. He worked together with his father and left behind many rulings on matters of halakha (Jewish law).",
@@ -21125,7 +21125,7 @@
     {
       "id": 1923,
       "he_name": "שרירא גאון",
-      "subgroup": "talmud-sages",
+      "subgroup": "medieval-sages",
       "input_hash": "824c082d29b39e20d47ed457df4f60a8bfa970cb29b7cd242cca6a09532d9d03",
       "name": "Sherira Gaon",
       "text": "Head of the Pumbedita Yeshiva (968–1006). He was a descendant of Bostanai and his heirs, who traced their lineage to the House of David and bore the title Reish Galuta (Exilarch). Under Sherira Gaon, the yeshiva he headed came to surpass the Sura Yeshiva. His response to a question from Rabbi Jacob ben Nissim of Kairouan is one of the sources of information about the order in which the Oral Torah – the Mishnah, the Tosefta and the Talmud – was written down and edited, up to the time of the Savoraim and the Geonim. His son was Rav Hai Gaon.",
