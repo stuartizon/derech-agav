@@ -6,8 +6,8 @@ from pathlib import Path
 from derech_agav_pipeline.stories.build import build_stories, write_stories
 
 
-def english(id: int, he_name: str, name: str, text: str, **opening: str) -> dict:
-    return {"id": id, "he_name": he_name, "name": name, "text": text, **opening}
+def english(id: int, he_name: str, name: str, text: str, **rest: str) -> dict:
+    return {"id": id, "he_name": he_name, "name": name, "text": text, **rest}
 
 
 def recording(sha256: str, seconds: float) -> dict:
@@ -30,8 +30,15 @@ BIALIK = english(
     "Poet and translator. Born in Ukraine.",
     opening="Bialik Street is named for Hayim Nahman Bialik, poet and translator.",
     replaces="Poet and translator.",
+    subgroup="hebrew-poets",
 )
-SHABAZI = english(1801, "שבזי, שלום", "Shalom Shabazi", "Poet of Yemenite Jewry.")
+SHABAZI = english(
+    1801,
+    "שבזי, שלום",
+    "Shalom Shabazi",
+    "Poet of Yemenite Jewry.",
+    subgroup="poets-of-long-ago",
+)
 UNRECORDED = english(6, "אבוקה", "Avuka", "An agricultural farm.")
 NO_STREET = english(410, "הבימה", "Habima", "A theater.")
 
@@ -55,13 +62,13 @@ SORT_NAMES = {"sort_names": {"1801": {"name": "Shalom Shabazi", "sort_name": "Sh
 GROUPS = {
     "groups": [
         {
+            "id": "artists-and-writers",
             "name": "Artists and writers",
             "color": "#1F7F80",
             "cover": 240,
             "subgroups": [
-                {"name": "Hebrew poets", "stories": {"240": "Hayim Nahman Bialik"}},
-                {"name": "Theater", "stories": {"410": "Habima"}},
-                {"name": "Poets of long ago", "stories": {"1801": "Shalom Shabazi"}},
+                {"id": "hebrew-poets", "name": "Hebrew poets"},
+                {"id": "poets-of-long-ago", "name": "Poets of long ago"},
             ],
         },
     ]
@@ -103,6 +110,7 @@ def test_gives_each_story_its_text_recording_image_and_street_ids() -> None:
         "id": 240,
         "name": "Hayim Nahman Bialik",
         "sort_name": "Bialik, Hayim Nahman",
+        "subgroup": "hebrew-poets",
         "text": "Bialik Street is named for Hayim Nahman Bialik, poet and translator. "
         "Born in Ukraine.",
         # Only hashes: the app finds the files from the manifest's base address.
@@ -155,21 +163,11 @@ def test_sorts_a_story_by_its_hand_written_sort_name_where_it_has_one() -> None:
     assert shabazi["sort_name"] == "Shabazi"
 
 
-def test_lists_the_groups_in_order_with_the_stories_in_the_file() -> None:
+def test_gives_the_groups_and_each_story_its_subgroup() -> None:
     stories = build_stories(GUIDE, HEBREW, RECORDINGS, IMAGES, ROWS, SORT_NAMES, GROUPS)
 
-    # Habima has no street, so its subgroup would be empty.
-    assert stories["groups"] == [
-        {
-            "name": "Artists and writers",
-            "color": "#1F7F80",
-            "cover": 240,
-            "subgroups": [
-                {"name": "Hebrew poets", "stories": [240]},
-                {"name": "Poets of long ago", "stories": [1801]},
-            ],
-        }
-    ]
+    assert stories["groups"] == GROUPS["groups"]
+    assert [s["subgroup"] for s in stories["stories"]] == ["hebrew-poets", "poets-of-long-ago"]
 
 
 def test_leaves_out_stories_with_no_recording_or_no_street() -> None:

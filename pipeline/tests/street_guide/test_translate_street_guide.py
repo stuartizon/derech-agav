@@ -108,6 +108,20 @@ class TestTranslateGuide:
         [entry] = json.loads(out.read_text())["entries"]
         assert entry["text"] == "EN סופר, עיתונאי ורופא."
 
+    def test_a_story_translated_again_keeps_its_subgroup(self, tmp_path: Path) -> None:
+        out = tmp_path / "en.json"
+        translate_guide(write_guide(tmp_path / "he.json", [NORDAU]), out, FakeTranslator())
+        english = json.loads(out.read_text())
+        english["entries"][0]["subgroup"] = "herzls-circle"
+        out.write_text(json.dumps(english))
+
+        edited = {**NORDAU, "text": "סופר, עיתונאי ורופא."}
+        translate_guide(write_guide(tmp_path / "he.json", [edited]), out, FakeTranslator())
+
+        [entry] = json.loads(out.read_text())["entries"]
+        assert entry["text"] == "EN סופר, עיתונאי ורופא."
+        assert entry["subgroup"] == "herzls-circle"
+
     def test_keeps_an_out_of_date_translation_it_wasnt_asked_about(
         self, tmp_path: Path, capsys: pytest.CaptureFixture[str]
     ) -> None:
