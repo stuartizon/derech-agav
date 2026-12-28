@@ -216,7 +216,7 @@
     {
       "id": 19,
       "he_name": "אלחוסיין אִבְּן סינא",
-      "subgroup": "world-thinkers",
+      "subgroup": "philosophers",
       "input_hash": "33728fcba2a4eba622c5f93f00aa056c9b5c6a2f17d9c4206808773faa180569",
       "name": "Avicenna",
       "text": "One of the greatest Arab philosophers, regarded as the father of Arab medical science. He was born in Bukhara, in today's Uzbekistan, and while still a youth he cured the sultan. He died in Persia, today Iran, while accompanying the governor of Isfahan. European philosophers, on whom he also had a great influence, garbled his name, and he is known as Avicenna.",
@@ -252,7 +252,7 @@
     {
       "id": 22,
       "he_name": "מוחמד אִבְּן רוּשד",
-      "subgroup": "world-thinkers",
+      "subgroup": "philosophers",
       "input_hash": "8f2c32649126dc1d8f0d14dd32ee760f6add87e3223d9e061f1cafbc54e9de41",
       "name": "Ibn Rushd",
       "text": "One of the greatest Arab philosophers in Spain during the period when the Arabs ruled that country. Born in Córdoba, he served there as qadi in 1171 and also held similar posts in other cities. He was court physician to the Caliph Abu Yaqub Yusuf. He wrote works of philosophy, among them commentaries on the writings of Plato and Aristotle. Islamic scholars regarded him as a heretic; he was persecuted and exiled, and his books were burned. He died in Morocco. His fellow philosophers in Europe garbled his name, and he is known as Averroes.",
@@ -1196,7 +1196,7 @@
     {
       "id": 107,
       "he_name": "אליקום",
-      "subgroup": "languages",
+      "subgroup": "historians",
       "input_hash": "e7fcae2f063effdf8ff0e2e1831da6840977052e83e812bf79f99c889a59bc52",
       "name": "Elikum",
       "text": "The pen name of Prof. Heinrich Elyakim Loewe (1869-1951), librarian, scholar and bibliographer. He was born in Germany and earned a doctorate in history (1894) at the University of Berlin. He founded Zionist societies and published the newspaper The Jewish People, as well as a monthly called Zion. In 1899 he was appointed a librarian at the University of Berlin, and in 1905 he submitted a memorandum to the Zionist Congress on establishing a national library in Jerusalem. He immigrated to the Land of Israel in 1933, settled in Tel Aviv and succeeded Azar as director of the Sha'ar Tzion municipal library. He held this post until the age of 79, in 1948. He wrote a book called The Languages of the Jews, as well as studies of Jewish folklore and Jewish humor.",
@@ -1684,7 +1684,7 @@
     {
       "id": 148,
       "he_name": "אפלטון",
-      "subgroup": "world-thinkers",
+      "subgroup": "philosophers",
       "input_hash": "71197964e11940b7ab51f23b66410bda081f1c3ba0346253b9dd04127a506a08",
       "name": "Plato",
       "text": "One of the greatest philosophers. He was a student of Socrates and the father of systematic philosophy in Greece and in the world. With great modesty, he presented his writings as though they were entirely the teachings of his master, the chief speaker in the dialogues, the literary form of these writings. His most prominent student at his school in Athens, the Academy, was Aristotle, who would go on to influence Western science for some two thousand years.",
@@ -1828,7 +1828,7 @@
     {
       "id": 161,
       "he_name": "אָריסטו",
-      "subgroup": "world-thinkers",
+      "subgroup": "philosophers",
       "input_hash": "990c8bcc4e7dd71cbd5cb695d0555db5d5d3c05b6a8999674254109adddd086f",
       "name": "Aristotle",
       "text": "One of the greatest philosophers. He was born in Greece, studied at Plato's Academy, founded a school of his own, the Lyceum, and was the private tutor of Alexander the Great. The logic he formulated and his scientific views became the foundation of knowledge and science for some two thousand years.",
@@ -2944,7 +2944,7 @@
     {
       "id": 264,
       "he_name": "בן יעקב יצחק איזיק",
-      "subgroup": "languages",
+      "subgroup": "historians",
       "input_hash": "d866a0fe888a00fbe08bad927d988f20bd001a2c5e6e240381e50787fd41fa20",
       "name": "Isaac Ben Ya'akov",
       "text": "The first Hebrew bibliographer of the modern era. Born in Latvia, he worked as a bookseller and publisher. Among other works, he printed the Bible with Rashi's commentary, Adam HaCohen's Shirei Sefat Kodesh, and Rabbeinu Bahya ibn Paquda's Duties of the Heart. He devoted some twenty years (together with Steinschneider) to writing Otzar HaSefarim, a book that lists 17,000 Hebrew books published up to 1863, including their contents.",
@@ -9945,7 +9945,7 @@
     {
       "id": 904,
       "he_name": "חכמי אתונה",
-      "subgroup": "world-thinkers",
+      "subgroup": "philosophers",
       "input_hash": "b5e32776ce33dfd87cfb2840e0d6ca396099c9c1eb3064ae8ba9bfd4e3464f78",
       "name": "Chachmei Atuna",
       "text": "The great philosophers, playwrights and poets who were active in this important cultural center of Greece, mainly from the 5th century BCE onward. While in Jerusalem the great teachers of human morality, the prophets, arose, in Athens they concerned themselves with being and nothingness, with knowledge, and with questions of aesthetics. The phrase \"Elders of Athens\" appears in the Gemara in one of the stories about Rabbi Joshua ben Hananiah, who was challenged to prove that he was wiser than they were; the story contains no philosophical struggle, only clever wordplay met with clever wordplay in return.",
@@ -15401,7 +15401,7 @@
     {
       "id": 1409,
       "he_name": "סוקרטס",
-      "subgroup": "world-thinkers",
+      "subgroup": "philosophers",
       "input_hash": "acbcfcda06d159c98b724c54519316187ce890399ca5f972f8cfc785ba6fcc0a",
       "name": "Socrates",
       "text": "One of the greatest philosophers. He was born and worked in Athens, Greece, and all his work as a philosopher and as a teacher of philosophy was done through speech rather than writing: to examine philosophical and scientific questions, he would conduct a dialogue, posing questions and leading the person he was speaking with to agreement. His thought was preserved in the dialogues recorded by his student, Plato. Toward the end of his life he angered several of the city's prominent figures and was put on trial for corrupting the youth, because he taught, according to the prosecution, that the gods have no real existence. He was convicted by a court of 500 judges and was put to death by drinking poison, after refusing to save his life by fleeing the city.",
@@ -16985,7 +16985,7 @@
     {
       "id": 1550,
       "he_name": "ֶּפ ָסט ֹוצי, יוהן היינריך",
-      "subgroup": "world-thinkers",
+      "subgroup": "teachers",
       "input_hash": "772ddc8d19890bb52ae47bbf7038522a49f34b797e3254fb08cccff6588be7d9",
       "name": "Johann Heinrich Pestalozzi",
       "text": "Educator and writer. Born in Switzerland, he educated about 20 boys who both studied and worked on his farm. In 1798 he was appointed director of an orphanage, where he put into practice one of his key principles: that an educational institution should be a kind of family for its pupils. Instilling self-confidence would make it possible to plant moral and social values in the young people in his care. His approach was considered a success, even though the institutions he ran were closed down. The method of education he proposed was close to the spirit that prevailed in the Yishuv, because it was based on both academic study and vocational training. He also wrote novels about it.",
@@ -16997,7 +16997,7 @@
     {
       "id": 1551,
       "he_name": "פסטר, לואי, ד\"ר",
-      "subgroup": "world-thinkers",
+      "subgroup": "scientists",
       "input_hash": "c68c5b1fbbd024c2ee1725cc1599160075ccaf6eaaf0773c60b550800298d1c5",
       "name": "Dr. Louis Pasteur",
       "text": "A groundbreaking scientist, founder of the science of microbiology, and an inventor. He was born in France and worked there. He studied at the Sorbonne, became professor of chemistry at the University of Strasbourg in 1849, and was dean of the faculty of sciences at the University of Lille from 1854. There he researched the fermentation of wine and beer through a discovery of his: yeast. He also proved the existence of bacteria. This led to the development of the process named after him, pasteurization, which keeps milk (and other foods) from spoiling. He was head of science studies at the École Normale in Paris from 1857 and head of the department of physical chemistry in 1868. His research focused on diseases transmitted by animals, among them cholera, anthrax and especially rabies. From 1889 he directed the institute that bears his name.",
@@ -20217,7 +20217,7 @@
     {
       "id": 1842,
       "he_name": "שטינשנידר, משה",
-      "subgroup": "languages",
+      "subgroup": "historians",
       "input_hash": "9edaa94e4f0a7f48a8cb542df7f885e4d50236364580b9e167f642276e8c4924",
       "name": "Moritz Steinschneider",
       "text": "One of the founders of modern bibliography in Jewish studies. He was born in Moravia, studied at a yeshiva and was even ordained as a rabbi (in 1841). From 1833 he studied in Prague, mainly Semitic languages. He continued his studies in Vienna and worked on medieval Hebrew literature. In 1845 he moved to Berlin and wrote Hebrew textbooks. From 1859 he began researching the connection between Hebrew writing in Europe and neighboring cultures; to that end he spent many years combing through Europe's great libraries and cataloging their holdings. His catalogs are a bibliographic tool of the first rank for scholars of Jewish studies. From 1869 he was a librarian at the Royal Library in Berlin, in addition to his post as a lecturer, and from then until 1890 he also ran the Jewish school for girls. Among other subjects, his books dealt with translations and with Jewish, Arab (from Greek) and European (from Arabic) translators. Together with Benjacob he compiled bibliographic data on 17,000 books on Jewish subjects, Otzar HaSefarim, eight times as many as the pioneering work Siftei Yeshenim.",

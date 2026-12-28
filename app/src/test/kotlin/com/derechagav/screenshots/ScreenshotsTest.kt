@@ -553,15 +553,15 @@ class ScreenshotsTest {
                 group(
                     "Zionists and founders", 0xFF1F4E86, testImage("herzl"), 286,
                     CollectedSubgroup("Herzl's circle", listOf(herzl), 11),
-                    CollectedSubgroup("First residents and founders", listOf(meirDizengoff, zinaDizengoff, weiss), 45),
+                    CollectedSubgroup("Tel Aviv's founders", listOf(meirDizengoff, zinaDizengoff, weiss), 45),
                     CollectedSubgroup("Presidents and prime ministers", listOf(benGurion), 13),
                 ),
                 group("Sages and rabbis", 0xFF701A2E, testImage("akiva"), 226),
                 group("Nature and everyday life", 0xFF4F7A3A, testImage("anemone"), 240, CollectedSubgroup("Hebrew months", listOf(av), 12)),
                 group(
                     "Scientists and thinkers", 0xFF566673, testImage("einstein"), 248,
-                    CollectedSubgroup("Britons in the story", listOf(allenby), 17),
-                    CollectedSubgroup("Hebrew and other languages", listOf(benYehuda), 9),
+                    CollectedSubgroup("British figures", listOf(allenby), 17),
+                    CollectedSubgroup("Linguists", listOf(benYehuda), 9),
                 ),
                 group("Places", 0xFF8E5230, testImage("jaffa"), 201),
                 group("The Bible and its land", 0xFF5B3A7E, testImage("salome"), 195),
