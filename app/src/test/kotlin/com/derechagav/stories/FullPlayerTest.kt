@@ -7,12 +7,17 @@ import androidx.compose.runtime.snapshots.Snapshot
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.toPixelMap
+import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.captureToImage
 import androidx.compose.ui.test.getBoundsInRoot
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.test.performTouchInput
+import androidx.compose.ui.text.TextLayoutResult
+import com.derechagav.ui.theme.Ink
 import com.derechagav.ui.theme.Sand
 import com.derechagav.ui.theme.Sea
 import com.derechagav.walk.WalkProgress
@@ -122,6 +127,32 @@ class FullPlayerTest {
         }
 
         assertBetweenColors(background())
+    }
+
+    @Test
+    fun `End walk's words are in the color of its story's group`() {
+        composeRule.setContent {
+            FullPlayer(walkStory(1), PlayerControls(), onMinimize = {}, walk = WalkProgress(minutes = 12, storiesHeard = 2))
+        }
+
+        assertEquals(burgundy, wordsColor("End walk"))
+    }
+
+    @Test
+    fun `Cancel's words are ink before a walk's first story`() {
+        composeRule.setContent {
+            FullPlayer(nowPlaying = null, PlayerControls(), onMinimize = {}, walk = WalkProgress(minutes = 0, storiesHeard = 0))
+        }
+
+        assertEquals(Ink, wordsColor("Cancel"))
+    }
+
+    /** The color the words [text] are drawn in. */
+    private fun wordsColor(text: String): Color {
+        val layouts = mutableListOf<TextLayoutResult>()
+        composeRule.onNodeWithText(text, useUnmergedTree = true)
+            .performSemanticsAction(SemanticsActions.GetTextLayoutResult) { it(layouts) }
+        return layouts.single().layoutInput.style.color
     }
 
     /** Checks that a [color] is on the way from blue to burgundy, and neither of them. */
