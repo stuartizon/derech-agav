@@ -53,14 +53,14 @@ def write_manifest(stories_path: Path, out: Path, map: dict | None = None) -> di
 
 def missing_files(stories_path: Path, exists: Callable[[str], bool]) -> list[str]:
     """The file names of the stories' recordings and images that [exists] says aren't on R2, in
-    order of story."""
-    stories = json.loads(stories_path.read_text())["stories"]
+    order of story, then those of the groups' images."""
+    file = json.loads(stories_path.read_text())
     names = [
         name
-        for s in stories
+        for s in file["stories"]
         for name in (
             f"{s['recording']['sha256']}.mp3",
             *([f"{s['image']['key']}.webp"] if "image" in s else []),
         )
-    ]
+    ] + [f"{group['image']}.webp" for group in file.get("groups", [])]
     return [name for name in names if not exists(name)]

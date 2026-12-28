@@ -10,7 +10,7 @@ Recordings and images are on R2 under their SHA-256, so the file gives no addres
 them from the base address in the manifest.
 
 The file also has the `groups` My Tel Aviv shows the stories in, in order. Each has its `id`,
-its `name`, its `color`, the ID of the story whose image is its `cover`, and its `subgroups`, each
+its `name`, its `color`, the SHA-256 of its `image`, and its `subgroups`, each
 with an `id` and a `name`.
 
 Only stories the app can play go in: those with a recording and at least one street. `format`
