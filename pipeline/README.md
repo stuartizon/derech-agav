@@ -418,7 +418,7 @@ The rules can't tell everything: some people in the guide have no dates and no c
 
 My Tel Aviv shows the stories in groups, such as Places, split into subgroups, such as Kibbutzim. `data/lookup/story-groups.json` lists them by hand, in the order the app shows them. Each group has its `name`, the `color` of its cards, dark enough for white text, and its `cover`, the ID of the story whose image stands for it. Each subgroup has its `name` and its `stories`, by ID, with each one's English name, to tell people which it is.
 
-To move a story, move its line. A new story needs adding to a subgroup: `./go test` fails if a story the app plays is in none, if one is in two, or if a name differs from the translation. `build-stories` puts the groups in the stories file with only the IDs, so they can change without a new app.
+To move a story, move its line. A new story needs adding to a subgroup: `./go test` fails if a story the app plays is in none, if one is in two, or if a name differs from the translation. `build-stories` puts the groups in the stories file with only the IDs, so they can change without a new app ([ADR 0052](../docs/adr/0052-put-the-story-groups-in-the-stories-file.md)).
 
 ### Publishing the stories and the map
 
