@@ -18,7 +18,6 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.derechagav.ui.theme.BrandFontFamily
-import com.derechagav.ui.theme.Ink
 
 /**
  * The name of who or what a story is about, as the full player's heading. It's always one line,
@@ -37,7 +36,7 @@ fun StoryName(name: String, modifier: Modifier = Modifier, inset: Dp = 28.dp) {
         fontWeight = FontWeight.ExtraBold,
         fontSize = 24.sp,
         lineHeight = 30.sp,
-        color = Ink,
+        color = Color.White,
         maxLines = 1,
         softWrap = false,
         modifier = modifier

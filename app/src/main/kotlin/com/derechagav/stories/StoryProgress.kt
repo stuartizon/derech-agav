@@ -21,7 +21,6 @@ import androidx.compose.ui.semantics.setProgress
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -38,9 +37,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.derechagav.ui.theme.Bougainvillea
 import com.derechagav.ui.theme.BrandFontFamily
-import com.derechagav.ui.theme.InkMuted
 
 /**
  * The progress bar, with how far in it is and how long the story is underneath.
@@ -115,7 +112,7 @@ fun StoryProgress(nowPlaying: NowPlaying, onSeek: (progress: Float) -> Unit, mod
                 Modifier
                     .fillMaxWidth(progress)
                     .requiredHeight(thickness)
-                    .background(Bougainvillea, CircleShape),
+                    .background(Color.White, CircleShape),
             )
             Box(
                 Modifier
@@ -123,8 +120,7 @@ fun StoryProgress(nowPlaying: NowPlaying, onSeek: (progress: Float) -> Unit, mod
                     // than pushing the times down.
                     .offset { IntOffset(((maxWidth - 14.dp) * progress + (14.dp - dot) / 2).roundToPx(), 0) }
                     .requiredSize(dot)
-                    .background(Bougainvillea, CircleShape)
-                    .border(2.dp, Color.White, CircleShape),
+                    .background(Color.White, CircleShape),
             )
         }
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
@@ -137,8 +133,8 @@ fun StoryProgress(nowPlaying: NowPlaying, onSeek: (progress: Float) -> Unit, mod
 /** How quickly the bar thickens when held, and thins again when let go: the same both ways. */
 private val HOLD_EASING = tween<Dp>(durationMillis = 500)
 
-/** The empty part of the progress bar, a little deeper than sand. */
-private val ProgressTrack = Color(0xFFE6D6B5)
+/** The empty part of the progress bar: white, but faint, so the player's color shows through. */
+private val ProgressTrack = Color.White.copy(alpha = 0.3f)
 
 @Composable
 private fun Time(seconds: Int) {
@@ -146,6 +142,6 @@ private fun Time(seconds: Int) {
         text = "%d:%02d".format(seconds / 60, seconds % 60),
         fontFamily = BrandFontFamily,
         fontSize = 12.sp,
-        color = InkMuted,
+        color = Color.White,
     )
 }

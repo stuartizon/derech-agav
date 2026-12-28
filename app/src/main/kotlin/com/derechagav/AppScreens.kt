@@ -166,6 +166,7 @@ fun AppScreens(
                 storyDownload = storyDownloads.status.collectAsState().value,
                 onUseMobileData = storyDownloads::useMobileData,
                 notifications = notifications,
+                covered = covered,
             )
             theWalk.summary?.let { summary ->
                 WalkSummarySheet(

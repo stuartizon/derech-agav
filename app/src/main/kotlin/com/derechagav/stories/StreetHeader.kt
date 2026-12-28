@@ -11,6 +11,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
@@ -20,7 +21,6 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.derechagav.R
 import com.derechagav.ui.theme.BrandFontFamily
-import com.derechagav.ui.theme.Ink
 
 /** The arrow that minimizes the player, and the street you're on. */
 @Composable
@@ -33,7 +33,7 @@ fun StreetHeader(street: String, onMinimize: () -> Unit) {
             Icon(
                 painter = painterResource(R.drawable.ic_minimize),
                 contentDescription = stringResource(R.string.player_minimize),
-                tint = Ink,
+                tint = Color.White,
                 modifier = Modifier.size(30.dp),
             )
         }
@@ -42,7 +42,7 @@ fun StreetHeader(street: String, onMinimize: () -> Unit) {
             fontFamily = BrandFontFamily,
             fontWeight = FontWeight.Bold,
             fontSize = 15.sp,
-            color = Ink,
+            color = Color.White,
             textAlign = TextAlign.Center,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,

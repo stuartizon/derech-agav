@@ -50,6 +50,7 @@ import androidx.compose.ui.test.swipeLeft
 import androidx.compose.ui.test.swipeRight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.width
+import androidx.core.view.WindowCompat
 import androidx.lifecycle.Lifecycle
 import com.derechagav.map.CentreOnMe
 import android.Manifest.permission.POST_NOTIFICATIONS
@@ -649,6 +650,41 @@ class AppScreensTest {
 
         val top = composeRule.onNodeWithTag("full player").getBoundsInRoot().top
         assertTrue("full player top is $top", top > 50.dp)
+    }
+
+    private val statusBar get() = WindowCompat.getInsetsController(activity.window, activity.window.decorView)
+
+    @Test
+    fun `the status bar's icons are white only while the colored full player is behind them`() {
+        activity.runOnUiThread { statusBar.isAppearanceLightStatusBars = true }
+        startWalk()
+        assertTrue("dark on sand, before the first story", statusBar.isAppearanceLightStatusBars)
+
+        hearDizengoff()
+        assertFalse("white on the full player's color", statusBar.isAppearanceLightStatusBars)
+
+        composeRule.onNodeWithContentDescription("Minimize").performClick()
+        composeRule.waitForIdle()
+        assertTrue("dark on the map", statusBar.isAppearanceLightStatusBars)
+    }
+
+    @Test
+    fun `the status bar's icons are dark on About opened over the full player`() {
+        activity.runOnUiThread { statusBar.isAppearanceLightStatusBars = true }
+        var askedToOpenAbout by mutableStateOf(false)
+        composeRule.setContent {
+            AppScreens(map = standInMap, walk = { walk }, downloads = { downloads }, openAbout = askedToOpenAbout)
+        }
+        composeRule.onNodeWithText("Get started").performClick()
+        composeRule.waitForIdle()
+        runBlocking { walk.start() }
+        composeRule.waitForIdle()
+        hearDizengoff()
+
+        askedToOpenAbout = true
+        composeRule.waitForIdle()
+
+        assertTrue(statusBar.isAppearanceLightStatusBars)
     }
 
     @Test
