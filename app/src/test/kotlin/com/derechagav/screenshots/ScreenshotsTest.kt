@@ -236,7 +236,7 @@ class ScreenshotsTest {
                     location = LocationPermission(granted = true) {},
                     outside = true,
                     nowPlaying = NowPlaying(
-                        story = recordedStory(id = 456, name = "Meir Dizengoff", text = "The first mayor.").copy(image = dizengoffImage()),
+                        story = recordedStory(id = 456, name = "Meir Dizengoff", text = "The first mayor.").copy(image = dizengoffImage(), color = Color(0xFF1F4E86)),
                         street = "Dizengoff",
                         playing = true,
                         progress = 0.7f,
@@ -256,7 +256,7 @@ class ScreenshotsTest {
                     map = standInMap,
                     location = LocationPermission(granted = true) {},
                     nowPlaying = NowPlaying(
-                        story = recordedStory(id = 456, name = "Meir Dizengoff", text = "The first mayor.").copy(image = dizengoffImage()),
+                        story = recordedStory(id = 456, name = "Meir Dizengoff", text = "The first mayor.").copy(image = dizengoffImage(), color = Color(0xFF1F4E86)),
                         street = "Dizengoff",
                         playing = true,
                         progress = 0.45f,
@@ -276,7 +276,7 @@ class ScreenshotsTest {
                     map = standInMap,
                     location = LocationPermission(granted = true) {},
                     nowPlaying = NowPlaying(
-                        story = recordedStory(id = 456, name = "Meir Dizengoff", text = "The first mayor.").copy(image = dizengoffImage()),
+                        story = recordedStory(id = 456, name = "Meir Dizengoff", text = "The first mayor.").copy(image = dizengoffImage(), color = Color(0xFF1F4E86)),
                         street = "Dizengoff",
                         playing = true,
                         progress = 0.45f,
@@ -297,7 +297,7 @@ class ScreenshotsTest {
                     map = standInMap,
                     location = LocationPermission(granted = true) {},
                     nowPlaying = NowPlaying(
-                        story = recordedStory(id = 456, name = "Meir Dizengoff", text = "The first mayor."),
+                        story = recordedStory(id = 456, name = "Meir Dizengoff", text = "The first mayor.").copy(color = Color(0xFF1F4E86)),
                         street = "Dizengoff",
                         playing = false,
                         progress = 1f,
