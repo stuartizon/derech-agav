@@ -553,7 +553,7 @@ class ScreenshotsTest {
                 group(
                     "Zionists and founders", 0xFF1F4E86, testImage("herzl"), 286,
                     CollectedSubgroup("Herzl's circle", listOf(herzl), 11),
-                    CollectedSubgroup("First residents and founders", listOf(meirDizengoff, zinaDizengoff, weiss), 45),
+                    CollectedSubgroup("Tel Aviv's founders", listOf(meirDizengoff, zinaDizengoff, weiss), 45),
                     CollectedSubgroup("Presidents and prime ministers", listOf(benGurion), 13),
                 ),
                 group("Sages and rabbis", 0xFF701A2E, testImage("akiva"), 226),
