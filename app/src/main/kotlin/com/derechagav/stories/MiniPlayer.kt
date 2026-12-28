@@ -53,7 +53,7 @@ fun MiniPlayer(
             ) {
                 Portrait(
                     story = nowPlaying.story,
-                    shape = RoundedCornerShape(10.dp),
+                    shape = RoundedCornerShape(4.dp),
                     fontSize = 18.sp,
                     modifier = Modifier.size(56.dp),
                 )
