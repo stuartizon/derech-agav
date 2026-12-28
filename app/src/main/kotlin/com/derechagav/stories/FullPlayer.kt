@@ -18,6 +18,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
+import com.derechagav.ui.StatusBarCover
 import com.derechagav.ui.theme.Sand
 import com.derechagav.walk.EndWalkBar
 import com.derechagav.walk.StreetChoice
@@ -61,6 +62,7 @@ fun FullPlayer(
     val pager = nowPlaying?.let { rememberStoryPagerState(it) }
     // Read only while drawing, or by the small parts in this color, so blending doesn't redo the page.
     val color = { if (nowPlaying != null && pager != null) playerColor(nowPlaying, pager) else Sand }
+    val scroll = rememberScrollState()
     Box(
         modifier
             .fillMaxSize()
@@ -70,7 +72,7 @@ fun FullPlayer(
         Column(
             Modifier
                 .fillMaxSize()
-                .verticalScroll(rememberScrollState())
+                .verticalScroll(scroll)
                 .statusBarsPadding()
                 .navigationBarsPadding()
                 .padding(bottom = if (walk != null) END_WALK_CLEARANCE else 0.dp),
@@ -88,6 +90,7 @@ fun FullPlayer(
                 WaitingForFirstStory(Modifier.padding(top = 96.dp))
             }
         }
+        StatusBarCover(scroll, color)
         if (walk != null) {
             val end = { if (walk.storiesHeard > 0) confirmingEnd = true else onEndWalk() }
             EndWalkBar(color, Modifier.align(Alignment.BottomCenter)) {
