@@ -102,29 +102,55 @@ class StoriesTest {
         assertEquals(stories.forStreet(dizengoff), Stories.fromJson(older, recordingsDir).forStreet(dizengoff))
     }
 
-    @Test
-    fun `a story has the color of its group`() {
+    private val grouped by lazy {
         val groups = """
             "groups": [
-              {"id": "artists", "name": "Artists and writers", "color": "#1F7F80", "cover": 240, "subgroups": [{"id": "hebrew-poets", "name": "Hebrew poets"}]},
-              {"id": "zionists", "name": "Zionists, founders and leaders", "color": "#1F4E86", "cover": 740, "subgroups": [
+              {"id": "artists", "name": "Artists and writers", "color": "#1F7F80", "image": "bed", "subgroups": [{"id": "hebrew-poets", "name": "Hebrew poets"}]},
+              {"id": "zionists", "name": "Zionists, founders and leaders", "color": "#1F4E86", "image": "fed", "subgroups": [
                 {"id": "herzls-circle", "name": "Herzl's circle"}, {"id": "mayors", "name": "Mayors"}
               ]}
             ],
         """.trimIndent()
-        val grouped = Stories.fromJson(
+        Stories.fromJson(
             json.replace(""""stories": [""", """$groups "stories": [""")
                 .replace(""""id": 456,""", """"id": 456, "subgroup": "mayors",""")
                 .replace(""""id": 740,""", """"id": 740, "subgroup": "herzls-circle","""),
             recordingsDir,
         )
+    }
 
+    @Test
+    fun `a story has the color of its group`() {
         assertEquals(Color(0xFF1F4E86), grouped.forStreet(dizengoff)!!.color)
         assertEquals(Color(0xFF1F4E86), grouped.forStreetId(100)!!.color)
     }
 
     @Test
-    fun `a story from an older stories file, with no groups, has no color`() {
+    fun `groups come in order, with the stories downloaded in each subgroup`() {
+        val herzl = grouped.forStreetId(100)!!
+
+        // Bialik's story isn't there, so Artists and writers has an empty subgroup.
+        assertEquals(
+            listOf(
+                StoryGroup(
+                    "Artists and writers", Color(0xFF1F7F80), image = StoryImage(Uri.fromFile(File(recordingsDir, "bed.webp")).toString()),
+                    listOf(StorySubgroup("Hebrew poets", emptyList())),
+                ),
+                StoryGroup(
+                    "Zionists, founders and leaders", Color(0xFF1F4E86), image = grouped.forStreet(dizengoff)!!.image!!,
+                    listOf(
+                        StorySubgroup("Herzl's circle", listOf(herzl)),
+                        StorySubgroup("Mayors", listOf(grouped.forStreet(dizengoff)!!)),
+                    ),
+                ),
+            ),
+            grouped.groups,
+        )
+    }
+
+    @Test
+    fun `an older stories file has no groups, and its stories no color`() {
+        assertEquals(emptyList<StoryGroup>(), stories.groups)
         assertNull(stories.forStreet(dizengoff)!!.color)
     }
 

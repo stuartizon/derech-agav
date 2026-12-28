@@ -2,14 +2,10 @@ package com.derechagav.mytelaviv
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -60,8 +56,6 @@ fun NeighborhoodCard(neighborhood: Neighborhood, modifier: Modifier = Modifier) 
                 modifier = Modifier.alignByBaseline(),
             )
         }
-        Box(Modifier.fillMaxWidth().height(8.dp).background(SandDeep, CircleShape)) {
-            Box(Modifier.fillMaxWidth(neighborhood.share).fillMaxHeight().background(WalkedBar, CircleShape))
-        }
+        CollectedBar(neighborhood.share, color = WalkedBar, track = SandDeep, height = 8.dp)
     }
 }

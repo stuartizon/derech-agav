@@ -1,6 +1,10 @@
 package com.derechagav.mytelaviv
 
+import androidx.compose.ui.graphics.Color
 import com.derechagav.stories.Stories
+import com.derechagav.stories.StoryGroup
+import com.derechagav.stories.StoryImage
+import com.derechagav.stories.StorySubgroup
 import com.derechagav.stories.recordedStory
 import com.derechagav.streets.Street
 import org.junit.Assert.assertEquals
@@ -52,6 +56,34 @@ class CollectedTest {
         assertEquals(4, collected.allStreets)
         assertEquals(emptyList<Any>(), collected.stories)
         assertEquals(0, collected.streets)
+    }
+
+    @Test
+    fun `each group has the stories heard in it, in alphabetical order, of all there are`() {
+        val zionists = StoryGroup(
+            "Zionists", Color.Blue, StoryImage("file:///herzl.webp"),
+            listOf(StorySubgroup("Leaders", listOf(herzl, dizengoff)), StorySubgroup("Thinkers", listOf(lassalle))),
+        )
+        val stories = Stories(mapOf(404 to dizengoff, 538 to lassalle, 100 to herzl), groups = listOf(zionists))
+
+        val collected = Collected.of(walked = listOf(100, 404), stories = stories)
+
+        val group = collected.groups.single()
+        assertEquals(2, group.heard)
+        assertEquals(3, group.all)
+        // Thinkers has no story heard yet, so it stays a surprise.
+        assertEquals(listOf(CollectedSubgroup("Leaders", heard = listOf(dizengoff, herzl), all = 2)), group.subgroups)
+    }
+
+    @Test
+    fun `a group with no story heard is there too`() {
+        val view = StoryImage("file:///view.webp")
+        val places = StoryGroup("Places", Color.Red, image = view, listOf(StorySubgroup("Cities", listOf(herzl, lassalle))))
+        val stories = Stories(mapOf(404 to dizengoff, 538 to lassalle, 100 to herzl), groups = listOf(places))
+
+        val collected = Collected.of(walked = listOf(404), stories = stories)
+
+        assertEquals(listOf(CollectedGroup("Places", Color.Red, view, all = 2, subgroups = emptyList())), collected.groups)
     }
 
     private fun street(id: Int, vararg neighborhoods: String) =
