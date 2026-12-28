@@ -19,6 +19,7 @@ import androidx.compose.ui.test.performTextInput
 import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.test.swipeUp
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.size
 import androidx.core.graphics.Insets
 import androidx.core.view.WindowInsetsCompat
 import com.derechagav.stories.recordedStory
@@ -191,5 +192,16 @@ class MyTelAvivScreenTest {
         val nameBottom = composeRule.onNodeWithText("Story 30").getUnclippedBoundsInRoot().bottom
         // The list's own space at the end stays, above the buttons.
         assertEquals((buttons + 32.dp).value, (listBottom - nameBottom).value, 1f)
+    }
+
+    @Test
+    fun `every card is the same size, however long its name`() {
+        val names = listOf("Av", "The Righteous Among the Nations of Bulgaria")
+        val stories = names.mapIndexed { i, name -> recordedStory(id = i, name = name, text = "A story.") }
+        show(Collected(stories = stories, streets = 2, allStories = 1851, allStreets = 1930))
+
+        val sizes = names.map { composeRule.onNodeWithText(it).getUnclippedBoundsInRoot().size }
+
+        assertEquals(1, sizes.distinct().size)
     }
 }
