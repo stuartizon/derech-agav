@@ -27,7 +27,7 @@ import com.derechagav.R
  */
 @Composable
 fun PlayerHeader(onMinimize: () -> Unit) {
-    Box(Modifier.fillMaxWidth().height(21.dp)) {
+    Box(Modifier.fillMaxWidth().padding(top = 6.dp).height(21.dp)) {
         Box(
             Modifier
                 .align(Alignment.Center)
