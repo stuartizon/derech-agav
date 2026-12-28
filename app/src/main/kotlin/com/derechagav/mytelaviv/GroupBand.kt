@@ -38,7 +38,7 @@ private val BandShape = RoundedCornerShape(12.dp)
  * How high a band is, and how wide its image, so the whole image shows and there's room for the
  * name on one line, even on a phone 360 dp wide.
  */
-private val BandHeight = 96.dp
+private val BandHeight = 80.dp
 
 /**
  * A [group] on My Tel Aviv's main page: its name and how many of its stories you've heard, on its
@@ -56,7 +56,7 @@ fun GroupBand(group: CollectedGroup, onClick: () -> Unit, modifier: Modifier = M
             .height(IntrinsicSize.Min),
     ) {
         Column(
-            verticalArrangement = Arrangement.spacedBy(6.dp, Alignment.CenterVertically),
+            verticalArrangement = Arrangement.spacedBy(4.dp, Alignment.CenterVertically),
             modifier = Modifier.weight(1f).heightIn(min = BandHeight).padding(horizontal = 14.dp, vertical = 8.dp),
         ) {
             Text(
