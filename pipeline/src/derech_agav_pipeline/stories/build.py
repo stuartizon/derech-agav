@@ -1,16 +1,17 @@
 """Build the stories file the app reads.
 
 Each story is a street guide entry, with its permanent `id`, the entry's number, the English name
-of who or what it's about (`name`), the name My Tel Aviv sorts it by (`sort_name`), its English
-text starting with its opening (`text`), its recording (`recording`: `sha256` and `seconds`), its
-image if it has one (`image`: its SHA-256 in `key`, and its `credit` and `caption`, if it has
-them), and the permanent IDs of the streets that tell it (`streets`). The app finds the story for
-the street you're on by the street's ID. Recordings and images are on R2 under their SHA-256, so
-the file gives no addresses: the app makes them from the base address in the manifest.
+of who or what it's about (`name`), the name My Tel Aviv sorts it by (`sort_name`), the ID of the
+subgroup My Tel Aviv shows it in (`subgroup`), its English text starting with its opening (`text`),
+its recording (`recording`: `sha256` and `seconds`), its image if it has one (`image`: its SHA-256
+in `key`, and its `credit` and `caption`, if it has them), and the permanent IDs of the streets
+that tell it (`streets`). The app finds the story for the street you're on by the street's ID.
+Recordings and images are on R2 under their SHA-256, so the file gives no addresses: the app makes
+them from the base address in the manifest.
 
-The file also has the `groups` My Tel Aviv shows the stories in, in order. Each has its `name`,
-its `color`, the ID of the story whose image is its `cover`, and its `subgroups`, each with a
-`name` and the IDs of its `stories`.
+The file also has the `groups` My Tel Aviv shows the stories in, in order. Each has its `id`,
+its `name`, its `color`, the ID of the story whose image is its `cover`, and its `subgroups`, each
+with an `id` and a `name`.
 
 Only stories the app can play go in: those with a recording and at least one street. `format`
 says which shape the file has, so an app never reads a shape it doesn't understand.
@@ -49,6 +50,7 @@ def build_stories(
             "name": entry["name"],
             "sort_name": by_hand.get(entry["id"])
             or sort_name(entry["name"], person=entry["id"] in people),
+            "subgroup": entry["subgroup"],
             "text": _opened_text(entry),
             "recording": {
                 "sha256": recorded[key]["sha256"],
@@ -63,7 +65,7 @@ def build_stories(
     ]
     return {
         "format": FORMAT,
-        "groups": _groups(groups, {story["id"] for story in stories}),
+        "groups": groups["groups"],
         "stories": sorted(stories, key=lambda story: story["id"]),
     }
 
@@ -91,23 +93,6 @@ def write_stories(
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps(stories, ensure_ascii=False, separators=(",", ":")))
     return stories
-
-
-def _groups(groups: dict, told: set[int]) -> list[dict]:
-    """The groups, with only the stories [told], and without subgroups that have none."""
-    return [
-        {
-            "name": group["name"],
-            "color": group["color"],
-            "cover": group["cover"],
-            "subgroups": [
-                {"name": subgroup["name"], "stories": stories}
-                for subgroup in group["subgroups"]
-                if (stories := [int(key) for key in subgroup["stories"] if int(key) in told])
-            ],
-        }
-        for group in groups["groups"]
-    ]
 
 
 def _opened_text(entry: dict) -> str:
