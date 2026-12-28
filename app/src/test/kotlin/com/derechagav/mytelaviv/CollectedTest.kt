@@ -61,7 +61,7 @@ class CollectedTest {
     @Test
     fun `each group has the stories heard in it, in alphabetical order, of all there are`() {
         val zionists = StoryGroup(
-            "Zionists", Color.Blue, image = null,
+            "Zionists", Color.Blue, StoryImage("file:///herzl.webp"),
             listOf(StorySubgroup("Leaders", listOf(herzl, dizengoff)), StorySubgroup("Thinkers", listOf(lassalle))),
         )
         val stories = Stories(mapOf(404 to dizengoff, 538 to lassalle, 100 to herzl), groups = listOf(zionists))

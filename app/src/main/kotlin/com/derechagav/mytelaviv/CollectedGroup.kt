@@ -12,7 +12,7 @@ import com.derechagav.stories.StoryImage
 data class CollectedGroup(
     val name: String,
     val color: Color,
-    val image: StoryImage?,
+    val image: StoryImage,
     val all: Int,
     val subgroups: List<CollectedSubgroup>,
 ) {

@@ -34,6 +34,7 @@ import com.derechagav.ui.theme.BrandFontFamily
 import com.derechagav.ui.theme.GoldLine
 
 private val BandShape = RoundedCornerShape(12.dp)
+
 /**
  * How high a band is, and how wide its image, so the whole image shows and there's room for the
  * name on one line, even on a phone 360 dp wide.
@@ -42,7 +43,7 @@ private val BandHeight = 80.dp
 
 /**
  * A [group] on My Tel Aviv's main page: its name and how many of its stories you've heard, on its
- * color, beside its image, once that's on the phone. Tapping it opens the group.
+ * color, beside its image. Tapping it opens the group.
  */
 @Composable
 fun GroupBand(group: CollectedGroup, onClick: () -> Unit, modifier: Modifier = Modifier) {
@@ -79,15 +80,13 @@ fun GroupBand(group: CollectedGroup, onClick: () -> Unit, modifier: Modifier = M
             )
             CollectedBar(group.share, color = Color.White, track = Color.White.copy(alpha = 0.35f), height = 5.dp)
         }
-        group.image?.let {
-            Box(Modifier.width(2.dp).fillMaxHeight().background(GoldLine))
-            // Its height is the band's, so the image doesn't make the band taller.
-            AsyncImage(
-                model = it.uri,
-                contentDescription = null,
-                contentScale = ContentScale.Crop,
-                modifier = Modifier.width(BandHeight).fillMaxHeight(),
-            )
-        }
+        Box(Modifier.width(2.dp).fillMaxHeight().background(GoldLine))
+        // Its height is the band's, so the image doesn't make the band taller.
+        AsyncImage(
+            model = group.image.uri,
+            contentDescription = null,
+            contentScale = ContentScale.Crop,
+            modifier = Modifier.width(BandHeight).fillMaxHeight(),
+        )
     }
 }

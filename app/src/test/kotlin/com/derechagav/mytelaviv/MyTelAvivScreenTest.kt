@@ -24,6 +24,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.size
 import androidx.core.graphics.Insets
 import androidx.core.view.WindowInsetsCompat
+import com.derechagav.stories.StoryImage
 import com.derechagav.stories.recordedStory
 import com.derechagav.ui.theme.DerechAgavTheme
 import org.junit.Assert.assertEquals
@@ -206,8 +207,8 @@ class MyTelAvivScreenTest {
     private val grouped = Collected(
         stories = listOf(herzl), streets = 1, allStories = 1851, allStreets = 1930,
         groups = listOf(
-            CollectedGroup("Zionists", Color.Blue, image = null, all = 286, listOf(CollectedSubgroup("Herzl's circle", listOf(herzl), all = 11))),
-            CollectedGroup("Places", Color.Red, image = null, all = 201, subgroups = emptyList()),
+            CollectedGroup("Zionists", Color.Blue, StoryImage("file:///herzl.webp"), all = 286, listOf(CollectedSubgroup("Herzl's circle", listOf(herzl), all = 11))),
+            CollectedGroup("Places", Color.Red, StoryImage("file:///jaffa.webp"), all = 201, subgroups = emptyList()),
         ),
     )
 

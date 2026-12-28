@@ -18,10 +18,10 @@ internal class GroupJson(private val json: JSONObject) {
     val image: String get() = json.getString("image")
 
     /**
-     * The group itself, with its [image], if it's on the phone, and the stories that are, listed
-     * [bySubgroup], by its ID.
+     * The group itself, with its [image] and the stories on the phone, listed [bySubgroup], by
+     * its ID.
      */
-    fun of(image: StoryImage?, bySubgroup: Map<String, List<Story>>) = StoryGroup(
+    fun of(image: StoryImage, bySubgroup: Map<String, List<Story>>) = StoryGroup(
         name = json.getString("name"),
         color = color,
         image = image,
