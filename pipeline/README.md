@@ -21,13 +21,14 @@ The pipeline works from four outside sources:
 - `street-index.json`: one row for each street, with its permanent ID (see [Street IDs](#street-ids)), the ID of the guide entry that tells its story (see [Matching it to the streets](#matching-it-to-the-streets)), and its English name (see [English names](#english-names)). The refresh workflow drafts rows for new streets, for a person to check (see [Checking new streets](#checking-new-streets)), but every other change is made by hand.
 - `images.json`: each story's image, by its SHA-256 on R2, and what it shows, if that needs explaining (see [The images](#the-images)).
 - `sort-names.json`: the names My Tel Aviv sorts the stories by, for the few stories the rules get wrong (see [Sort names](#sort-names)).
+- `story-groups.json`: the names, colors and subgroups of the groups My Tel Aviv shows the stories in (see [Story groups](#story-groups)).
 
 `data/processed/` holds what our code makes from the sources, with fixes made by hand that later runs keep:
 
 - `street-guide.en.json`: the guide's English translation (see [Translating it](#translating-it)).
 - `recordings.json`: the stories recorded so far, by story ID, each with its MP3's SHA-256 on R2 (see [Recording the stories](#recording-the-stories)).
 
-The map, the street shapes and the stories file aren't committed. CI builds the map and street shapes from the pinned extract and uploads them to Cloudflare R2, and the manifest points the app to them (see [The map](#the-map)). CI builds the stories file from the translation, the recordings, the images and the street index, and publishes it to R2, where the app downloads it (see [The stories file](#the-stories-file)).
+The map, the street shapes and the stories file aren't committed. CI builds the map and street shapes from the pinned extract and uploads them to Cloudflare R2, and the manifest points the app to them (see [The map](#the-map)). CI builds the stories file from the translation, the recordings, the images, the street index and the story groups, and publishes it to R2, where the app downloads it (see [The stories file](#the-stories-file)).
 
 ## How the steps fit together
 
@@ -61,6 +62,7 @@ flowchart TD
     images("data/lookup/images.json")
     guide("data/raw/street-guide.json")
     sortNames("data/lookup/sort-names.json")
+    storyGroups("data/lookup/story-groups.json")
     style("src/.../map/style.json")
     tiles("app/map/&lt;sha256&gt;.pmtiles")
     shapes("app/street-shapes/&lt;sha256&gt;.geojson")
@@ -74,7 +76,7 @@ flowchart TD
     neighborhoods --> buildShapes
     buildMap --> tiles
     buildShapes --> shapes
-    english & guide & recordings & streetIndex & sortNames & images --> buildStories --> stories
+    english & guide & recordings & streetIndex & sortNames & storyGroups & images --> buildStories --> stories
     stories & audio & images & style & tiles & shapes --> buildManifest --> manifest
 
     classDef step fill:#E8E8E8,stroke:#6B6B6B,color:#1E2A3A
@@ -82,7 +84,7 @@ flowchart TD
     classDef repo fill:#7FB8E6,stroke:#1D5FA8,color:#1E2A3A
     class buildMap,buildShapes,buildStories,buildManifest step
     class r2osm,tiles,shapes,audio,images,stories,manifest r2
-    class streetIndex,neighborhoods,english,guide,sortNames,recordings,images,style repo
+    class streetIndex,neighborhoods,english,guide,sortNames,storyGroups,recordings,images,style repo
 ```
 
 ### Refreshing the OpenStreetMap data
@@ -302,7 +304,7 @@ export ANTHROPIC_API_KEY=...
 
 To run it without your own computer, start the **Translate street guide** workflow from the Actions tab on your branch. It uses the `ANTHROPIC_API_KEY` repository secret and commits the result back to the branch, even if the run fails partway.
 
-Each English entry has the `id` and Hebrew heading (`he_name`) of the entry it translates, its English `name` and `text`, and an `input_hash` of the Hebrew, the prompt and the model. A run skips entries whose hash is already in the file, so after a parser fix or a Wikisource edit it only translates the entries that changed, and it drops translations of entries that are gone. A run for only some stories keeps the others' translations even when their Hebrew has changed, and lists them as kept out of date, so a run without names translates them again. Changing the prompt or the model in `src/derech_agav_pipeline/street_guide/translate.py` changes every hash, so the next run translates everything again. Pointers to other entries have no text and aren't translated.
+Each English entry has the `id` and Hebrew heading (`he_name`) of the entry it translates, its English `name` and `text`, and an `input_hash` of the Hebrew, the prompt and the model. A run skips entries whose hash is already in the file, so after a parser fix or a Wikisource edit it only translates the entries that changed, and it drops translations of entries that are gone. A run for only some stories keeps the others' translations even when their Hebrew has changed, and lists them as kept out of date, so a run without names translates them again. Each entry the app plays also has the `subgroup` its story is in, put there by hand (see [Story groups](#story-groups)), which an entry translated again keeps. Changing the prompt or the model in `src/derech_agav_pipeline/street_guide/translate.py` changes every hash, so the next run translates everything again. Pointers to other entries have no text and aren't translated.
 
 The same run then respells names in the English to follow the streets' English names in the [street index](#english-names), so the story of the street called Aviasaf isn't about "Abiasaph". For each entry it tells Claude the English names of the streets named after it, and of the other streets whose Hebrew name, official name in the register, or namesake's surname appears in the Hebrew text. Claude answers with only the names to respell, such as "Abiasaph" to "Aviasaf", and the code makes those changes to every whole word in the entry's `name` and `text`. Only people's names are respelled, and only their spelling: places, groups and words such as "Haganah" and "Beersheba" stay as the translation has them, and so do other forms of a name, such as "King Saul" and "Avicenna", even though their streets are HaHagana, Be'er Sheva, Shaul HaMelech and Ibn Sina. It asks about eight entries at once, prints every change as it makes it, to check in the pull request, and saves after each entry, so a stopped run carries on where it left off. Each respelled entry has a `spellings_hash` of the street names it followed, the respelling prompt and the model, so a run only respells again the entries whose streets have been renamed, or that were translated again. The prompt is in `src/derech_agav_pipeline/street_guide/respell.py`. Last, without Claude, each story's title takes its street's spelling where they're the same words spelled another way, such as Zikhron Ya'akov for the street Zichron Ya'akov, and so does the text wherever it has the title. A respelled title of more than one word changes in every other story too, so the stories that mention Hovevei Zion say Chovevei Tzion, like its street. A one-word name, such as Joel, can be someone else, so it doesn't spread, unless it's a Hebrew name starting with Ha (HaTechiya). A translated title (Hyssop for the street Ezov), another form of a person's name (Max Bodenheimer for Dr. Bodenheimer), or a word the street gives Ha to (Shofar for HaShofar) stays. No title starts with initials, which `./go test` checks, so write the first name by hand if a translation brings them back, and bring its `opening_hash` in step if the opening still fits, so it isn't written and recorded again.
 
@@ -385,11 +387,12 @@ Most streets with no entry are numbered streets, bridges, parks and squares. Mos
 
 ## The stories file
 
-`./go build-stories` writes `out/stories.json`, everything the app needs about the stories it plays ([ADR 0033](../docs/adr/0033-keep-stories-in-their-own-file-found-by-street-id.md)). It has a `format` number, for the file's shape, and a `stories` list, sorted by ID, each with:
+`./go build-stories` writes `out/stories.json`, everything the app needs about the stories it plays ([ADR 0033](../docs/adr/0033-keep-stories-in-their-own-file-found-by-street-id.md)). It has a `format` number, for the file's shape, the `groups` My Tel Aviv shows the stories in (see [Story groups](#story-groups)), and a `stories` list, sorted by ID, each with:
 
 - `id`: the guide entry's permanent number, which identifies the story (see [The street guide](#the-street-guide)). It isn't shown: the app uses it to play each story once per walk, to list the walk's stories and as the lock screen's media ID. It's a number of our own rather than the English name or the Hebrew heading because the English names aren't unique (two stories are both "Beersheba") and change when names are respelled (Judah Leib became Yehuda Leib), and a few headings head two entries and can change when the guide is fixed. The street index's `story` points to it too. It isn't a street ID: one story can belong to several streets, like Nordau Boulevard and Nordau Alley.
 - `name`: the English name of who or what it's about, from the translation.
 - `sort_name`: the name My Tel Aviv sorts it by, such as "Dizengoff, Meir" (see [Sort names](#sort-names)).
+- `subgroup`: the ID of the subgroup My Tel Aviv shows it in (see [Story groups](#story-groups)).
 - `text`: the English text, starting with its opening in place of the words it replaces (see [Translating it](#translating-it)).
 - `recording`: the recording's `sha256` and length in `seconds`, from `data/processed/recordings.json`.
 - `image`, if it has one: its `key`, the SHA-256 of the image's file, its `credit` (`author` and `licence`), if it's a photo, and its `caption`, if it has one, from `data/lookup/images.json`. A story without one has no `image`.
@@ -412,12 +415,18 @@ My Tel Aviv lists the stories you've heard in alphabetical order, the way you'd 
 
 The rules can't tell everything: some people in the guide have no dates and no comma, a surname can be two words (Lloyd George), and some people are known by their given name (Leonardo da Vinci). `data/lookup/sort-names.json` gives these by hand, by story ID, with the story's English `name`, to tell people which it is, and its `sort_name`. To change how a story is sorted, add or edit its entry. A run of `./go test` checks each entry is for a story, by ID and English name, and that each still differs from what the rules give, so the list only holds what the rules get wrong.
 
+### Story groups
+
+My Tel Aviv shows the stories in groups, such as Places, split into subgroups, such as Kibbutzim. `data/lookup/story-groups.json` lists the groups, in the order the app shows them. Each has an `id`, its `name`, the `color` of its cards, dark enough for white text, the SHA-256 of its `image`, which is on R2 like the stories' images, and its `subgroups`, each with an `id` and a `name`. Each story's entry in `data/processed/street-guide.en.json` names its `subgroup` by ID. All of it is kept by hand.
+
+For now each image is one of the group's stories', until the groups have their own. To move a story, change its `subgroup`. To rename a group or subgroup, change only its `name`, so its stories still find it by its ID. A new story needs a `subgroup`: `./go test` fails if a story the app plays has none, or one that isn't listed. `build-stories` puts the groups and each story's subgroup in the stories file, so they can change without a new app ([ADR 0052](../docs/adr/0052-put-the-story-groups-in-the-stories-file.md)).
+
 ### Publishing the stories and the map
 
 On a merge to `main` that changes the stories, the map or its style, the Pipeline workflow's **publish-manifest** job, which runs after publish-map, publishes them to R2 for apps to download without a new release ([ADR 0034](../docs/adr/0034-point-the-app-to-the-current-stories-with-a-manifest.md), [ADR 0041](../docs/adr/0041-point-the-manifest-to-the-map.md)). It's the only job that writes the manifest, so publishing one can't undo the other:
 
 1. `build-stories` builds the stories file. It comes out the same for the same stories, so building it when only the map changed leaves it as it is.
-2. `build-manifest` checks that every recording and image the stories file lists is on R2, under `app/audio/`, where Record stories uploads them, and `app/images/`, where `add-image` does, and fails if one isn't. Then it writes the manifest, with the map publish-map just built, or else the map the manifest on R2 names now, and the map style, `src/derech_agav_pipeline/map/style.json`.
+2. `build-manifest` checks that every recording and image the stories file lists, the groups' included, is on R2, under `app/audio/`, where Record stories uploads them, and `app/images/`, where `add-image` does, and fails if one isn't. Then it writes the manifest, with the map publish-map just built, or else the map the manifest on R2 names now, and the map style, `src/derech_agav_pipeline/map/style.json`.
 3. CI uploads the stories file under its SHA-256, `app/stories/<sha256>.json`, and the style, `app/style/<sha256>.json`, which never change, then the manifest, `app/manifest/v4.json`, last.
 
 The manifest is the only file on R2 that changes, and the only one with a version in its name. Every other file is named by its SHA-256, so a new version is a new file. The manifest is small, cached for five minutes, and says which stories file and which map are current:

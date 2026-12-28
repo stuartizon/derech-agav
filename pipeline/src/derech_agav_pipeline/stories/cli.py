@@ -18,6 +18,7 @@ def stories_main() -> None:
     parser.add_argument("images", type=Path, help="the stories' images, with their credits")
     parser.add_argument("streets", type=Path, help="the street index, street-index.json")
     parser.add_argument("sort_names", type=Path, help="the sort names written by hand")
+    parser.add_argument("groups", type=Path, help="the groups My Tel Aviv shows the stories in")
     parser.add_argument("out", type=Path, help="JSON file to write")
     args = parser.parse_args()
     stories = write_stories(
@@ -27,6 +28,7 @@ def stories_main() -> None:
         args.images,
         args.streets,
         args.sort_names,
+        args.groups,
         args.out,
     )
     size = args.out.stat().st_size / 1e6
