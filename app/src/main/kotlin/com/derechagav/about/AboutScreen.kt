@@ -28,7 +28,7 @@ import androidx.compose.ui.unit.dp
 import com.derechagav.R
 import com.derechagav.stories.StoryDownloadStatus
 import com.derechagav.stories.StoryUpdate
-import com.derechagav.ui.frostedStatusBar
+import com.derechagav.ui.StatusBarCover
 import com.derechagav.ui.theme.InkSubtle
 import com.derechagav.ui.theme.Sand
 
@@ -56,16 +56,16 @@ fun AboutScreen(
     val version = remember(context) { context.versionText() }
     var showLicenses by rememberSaveable { mutableStateOf(false) }
     var askToReset by rememberSaveable { mutableStateOf(false) }
-    val page = Modifier.fillMaxSize().frostedStatusBar { Sand }
+    val scroll = rememberScrollState()
     Box(modifier.fillMaxSize()) {
     // A Surface takes the touches, so nothing underneath can be reached through it. Under the
     // licenses it's out of reach for TalkBack too.
     Surface(
         color = Sand,
-        modifier = if (showLicenses) page.clearAndSetSemantics {} else page,
+        modifier = if (showLicenses) Modifier.fillMaxSize().clearAndSetSemantics {} else Modifier.fillMaxSize(),
     ) {
         // The image at the top scrolls away with the rest, back arrow and all.
-        Column(Modifier.verticalScroll(rememberScrollState()).navigationBarsPadding()) {
+        Column(Modifier.verticalScroll(scroll).navigationBarsPadding()) {
             AboutHeader(version = version, onBack = onBack)
             Column(
                 verticalArrangement = Arrangement.spacedBy(16.dp),
@@ -94,6 +94,7 @@ fun AboutScreen(
             }
         }
     }
+    StatusBarCover(scroll) { Sand }
     if (showLicenses) LicensesScreen(onBack = { showLicenses = false })
     if (askToReset) {
         ResetProgressDialog(
