@@ -6,11 +6,14 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.toPixelMap
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.DeviceConfigurationOverride
 import androidx.compose.ui.test.WindowInsets
 import androidx.compose.ui.test.captureToImage
+import androidx.compose.ui.test.hasScrollAction
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.test.swipeUp
 import androidx.compose.ui.unit.dp
@@ -24,8 +27,9 @@ import com.derechagav.stories.PlayerControls
 import com.derechagav.stories.recordedStory
 import com.derechagav.ui.theme.DerechAgavTheme
 import com.derechagav.ui.theme.Sand
-import org.junit.Assert.assertEquals
-import org.junit.Assert.assertFalse
+import com.derechagav.ui.theme.SkyTop
+import kotlin.math.abs
+import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -69,8 +73,36 @@ class StatusBarTest {
         return buildSet { for (y in 0 until height) for (x in 0 until pixels.width) add(pixels[x, y]) }
     }
 
+    /** Checks everything behind the status bar is nearly [color]: within [tolerance], where 1 is black to white. */
+    private fun assertBehindStatusBar(color: Color, tolerance: Float) {
+        val furthest = behindStatusBar().maxOf {
+            maxOf(abs(it.red - color.red), abs(it.green - color.green), abs(it.blue - color.blue))
+        }
+        assertTrue("up to $furthest away from $color", furthest <= tolerance)
+    }
+
+    /** Checks the page shows behind the status bar, but faintly, through [color]. */
+    private fun assertFaintThrough(color: Color) {
+        assertTrue("the page shows", behindStatusBar().size > 1)
+        assertBehindStatusBar(color, tolerance = 0.21f)
+    }
+
+    /** Checks an image's sky is behind the status bar, that nothing jumps as it starts to scroll, and that it ends up sand. */
+    private fun assertBlendsFromSkyToSand() {
+        assertBehindStatusBar(SkyTop, tolerance = 0.03f)
+
+        val aLittle = with(composeRule.density) { 12.dp.toPx() }
+        composeRule.onNode(hasScrollAction()).performSemanticsAction(SemanticsActions.ScrollBy) { it(0f, aLittle) }
+        composeRule.waitForIdle()
+        assertBehindStatusBar(SkyTop, tolerance = 0.1f)
+
+        scroll()
+        scroll()
+        assertFaintThrough(Sand)
+    }
+
     @Test
-    fun `the full player's text stops under the status bar, which stays in the story's color`() {
+    fun `the full player's text shows faintly behind the status bar, through the story's color`() {
         val burgundy = Color(0xFF701A2E)
         val story = recordedStory(id = 1, name = "Rabbi Akiva", text = "A sage who began to study at forty. ".repeat(100))
         show {
@@ -83,27 +115,21 @@ class StatusBarTest {
 
         scroll()
 
-        assertEquals(setOf(burgundy), behindStatusBar())
+        assertFaintThrough(burgundy)
     }
 
     @Test
-    fun `About's image is behind the status bar until the page scrolls under it`() {
+    fun `About's sky blends into sand behind the status bar as the page scrolls`() {
         show { AboutScreen(onBack = {}, useMobileData = false, onUseMobileDataChange = {}) }
-        assertFalse(Sand in behindStatusBar())
 
-        scroll()
-
-        assertEquals(setOf(Sand), behindStatusBar())
+        assertBlendsFromSkyToSand()
     }
 
     @Test
     @Config(qualifiers = "w320dp-h480dp")
-    fun `onboarding's image is behind the status bar until the page scrolls under it`() {
+    fun `onboarding's sky blends into sand behind the status bar as the page scrolls`() {
         show { OnboardingScreen(onGetStarted = {}) }
-        assertFalse(Sand in behindStatusBar())
 
-        scroll()
-
-        assertEquals(setOf(Sand), behindStatusBar())
+        assertBlendsFromSkyToSand()
     }
 }
