@@ -18,7 +18,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
-import com.derechagav.ui.StatusBarCover
+import com.derechagav.ui.frostedStatusBar
 import com.derechagav.ui.theme.Sand
 import com.derechagav.walk.EndWalkBar
 import com.derechagav.walk.StreetChoice
@@ -65,6 +65,7 @@ fun FullPlayer(
     Box(
         modifier
             .fillMaxSize()
+            .frostedStatusBar(color)
             .drawBehind { drawRect(color()) }
             .testTag("full player"),
     ) {
@@ -89,7 +90,6 @@ fun FullPlayer(
                 WaitingForFirstStory(Modifier.padding(top = 96.dp))
             }
         }
-        StatusBarCover(color = color)
         if (walk != null) {
             val end = { if (walk.storiesHeard > 0) confirmingEnd = true else onEndWalk() }
             EndWalkBar(color, Modifier.align(Alignment.BottomCenter)) {

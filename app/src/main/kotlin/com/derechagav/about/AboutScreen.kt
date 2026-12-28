@@ -28,10 +28,9 @@ import androidx.compose.ui.unit.dp
 import com.derechagav.R
 import com.derechagav.stories.StoryDownloadStatus
 import com.derechagav.stories.StoryUpdate
-import com.derechagav.ui.StatusBarCover
+import com.derechagav.ui.frostedStatusBar
 import com.derechagav.ui.theme.InkSubtle
 import com.derechagav.ui.theme.Sand
-import com.derechagav.ui.theme.SkyTop
 
 /**
  * About, opened from My Tel Aviv: the app's name and version, who made it, where the stories are
@@ -57,12 +56,13 @@ fun AboutScreen(
     val version = remember(context) { context.versionText() }
     var showLicenses by rememberSaveable { mutableStateOf(false) }
     var askToReset by rememberSaveable { mutableStateOf(false) }
+    val page = Modifier.fillMaxSize().frostedStatusBar { Sand }
     Box(modifier.fillMaxSize()) {
     // A Surface takes the touches, so nothing underneath can be reached through it. Under the
     // licenses it's out of reach for TalkBack too.
     Surface(
         color = Sand,
-        modifier = if (showLicenses) Modifier.fillMaxSize().clearAndSetSemantics {} else Modifier.fillMaxSize(),
+        modifier = if (showLicenses) page.clearAndSetSemantics {} else page,
     ) {
         // The image at the top scrolls away with the rest, back arrow and all.
         Column(Modifier.verticalScroll(rememberScrollState()).navigationBarsPadding()) {
@@ -94,8 +94,6 @@ fun AboutScreen(
             }
         }
     }
-    // The sky of the image at the top, so it hardly shows until the page scrolls.
-    StatusBarCover { SkyTop }
     if (showLicenses) LicensesScreen(onBack = { showLicenses = false })
     if (askToReset) {
         ResetProgressDialog(
