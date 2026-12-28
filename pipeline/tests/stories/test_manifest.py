@@ -48,6 +48,16 @@ def test_lists_the_recordings_and_images_r2_does_not_have(tmp_path: Path) -> Non
     assert missing == ["p1.webp", "s1.mp3"]
 
 
+def test_names_the_groups_images_that_arent_on_r2(tmp_path: Path) -> None:
+    stories = tmp_path / "stories.json"
+    groups = [{"id": "poets", "image": "p1"}, {"id": "places", "image": "g1"}]
+    stories.write_text(json.dumps(STORIES | {"groups": groups}))
+
+    missing = missing_files(stories, exists=lambda name: name != "g1.webp")
+
+    assert missing == ["g1.webp"]
+
+
 def test_points_to_the_map_by_the_hashes_of_its_tiles_street_shapes_and_style(
     tmp_path: Path,
 ) -> None:

@@ -49,10 +49,5 @@ def test_each_group_has_its_own_color() -> None:
     assert len(set(colors)) == len(colors)
 
 
-def test_each_cover_is_one_of_the_groups_stories_with_an_image() -> None:
-    images = read("data/lookup/images.json")["images"]
-    in_subgroup = subgroups()
-
-    for group in groups():
-        assert in_subgroup[group["cover"]] in {s["id"] for s in group["subgroups"]}, group["name"]
-        assert str(group["cover"]) in images, group["name"]
+def test_each_group_has_an_image() -> None:
+    assert all(re.fullmatch("[0-9a-f]{64}", group["image"]) for group in groups())

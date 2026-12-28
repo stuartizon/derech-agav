@@ -65,7 +65,7 @@ GROUPS = {
             "id": "artists-and-writers",
             "name": "Artists and writers",
             "color": "#1F7F80",
-            "cover": 240,
+            "image": "f00d",
             "subgroups": [
                 {"id": "hebrew-poets", "name": "Hebrew poets"},
                 {"id": "poets-of-long-ago", "name": "Poets of long ago"},
