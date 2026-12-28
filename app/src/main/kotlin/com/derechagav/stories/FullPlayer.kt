@@ -25,6 +25,7 @@ import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
+import com.derechagav.ui.StatusBarCover
 import com.derechagav.ui.theme.Sand
 import com.derechagav.walk.EndWalkBar
 import com.derechagav.walk.StreetChoice
@@ -78,9 +79,8 @@ fun FullPlayer(
         Column(
             Modifier
                 .fillMaxSize()
-                // Outside the scrolling, so the page stops under the phone's clock and icons.
-                .statusBarsPadding()
                 .verticalScroll(rememberScrollState())
+                .statusBarsPadding()
                 .navigationBarsPadding()
                 .padding(bottom = if (walk != null) END_WALK_CLEARANCE else 0.dp),
         ) {
@@ -110,6 +110,7 @@ fun FullPlayer(
                 WaitingForFirstStory(Modifier.padding(top = 96.dp))
             }
         }
+        StatusBarCover(color = color)
         if (walk != null) {
             val end = { if (walk.storiesHeard > 0) confirmingEnd = true else onEndWalk() }
             EndWalkBar(color, Modifier.align(Alignment.BottomCenter)) {

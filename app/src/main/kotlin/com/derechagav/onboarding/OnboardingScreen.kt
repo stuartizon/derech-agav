@@ -47,7 +47,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.derechagav.R
-import com.derechagav.ui.StatusBarCover
+import com.derechagav.ui.BeachStatusBarCover
 import com.derechagav.ui.theme.BougainvilleaDark
 import com.derechagav.ui.theme.BougainvilleaMist
 import com.derechagav.ui.theme.DerechAgavTheme
@@ -132,7 +132,7 @@ fun OnboardingScreen(onGetStarted: () -> Unit, modifier: Modifier = Modifier) {
                     }
                 }
             }
-            StatusBarCover(scroll)
+            BeachStatusBarCover(scroll, imageHeight = { with(density) { heroHeight.roundToPx() } })
         }
 
         Column(

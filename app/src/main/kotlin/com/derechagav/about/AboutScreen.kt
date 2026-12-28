@@ -15,11 +15,13 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.clearAndSetSemantics
@@ -28,7 +30,7 @@ import androidx.compose.ui.unit.dp
 import com.derechagav.R
 import com.derechagav.stories.StoryDownloadStatus
 import com.derechagav.stories.StoryUpdate
-import com.derechagav.ui.StatusBarCover
+import com.derechagav.ui.BeachStatusBarCover
 import com.derechagav.ui.theme.InkSubtle
 import com.derechagav.ui.theme.Sand
 
@@ -57,6 +59,7 @@ fun AboutScreen(
     var showLicenses by rememberSaveable { mutableStateOf(false) }
     var askToReset by rememberSaveable { mutableStateOf(false) }
     val scroll = rememberScrollState()
+    var imageHeight by remember { mutableIntStateOf(0) }
     Box(modifier.fillMaxSize()) {
     // A Surface takes the touches, so nothing underneath can be reached through it. Under the
     // licenses it's out of reach for TalkBack too.
@@ -66,7 +69,7 @@ fun AboutScreen(
     ) {
         // The image at the top scrolls away with the rest, back arrow and all.
         Column(Modifier.verticalScroll(scroll).navigationBarsPadding()) {
-            AboutHeader(version = version, onBack = onBack)
+            AboutHeader(version = version, onBack = onBack, modifier = Modifier.onSizeChanged { imageHeight = it.height })
             Column(
                 verticalArrangement = Arrangement.spacedBy(16.dp),
                 modifier = Modifier.padding(start = 20.dp, end = 20.dp, bottom = 28.dp),
@@ -94,7 +97,7 @@ fun AboutScreen(
             }
         }
     }
-    StatusBarCover(scroll)
+    BeachStatusBarCover(scroll, imageHeight = { imageHeight })
     if (showLicenses) LicensesScreen(onBack = { showLicenses = false })
     if (askToReset) {
         ResetProgressDialog(
