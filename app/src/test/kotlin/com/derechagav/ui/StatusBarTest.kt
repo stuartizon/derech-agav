@@ -56,8 +56,9 @@ class StatusBarTest {
         }
     }
 
+    /** Swipes up from the middle, clear of onboarding's button, which doesn't scroll. */
     private fun scroll() {
-        composeRule.onNodeWithTag("screen").performTouchInput { swipeUp() }
+        composeRule.onNodeWithTag("screen").performTouchInput { swipeUp(startY = centerY) }
         composeRule.waitForIdle()
     }
 

@@ -78,8 +78,9 @@ fun FullPlayer(
         Column(
             Modifier
                 .fillMaxSize()
-                .verticalScroll(rememberScrollState())
+                // Outside the scrolling, so the page stops under the phone's clock and icons.
                 .statusBarsPadding()
+                .verticalScroll(rememberScrollState())
                 .navigationBarsPadding()
                 .padding(bottom = if (walk != null) END_WALK_CLEARANCE else 0.dp),
         ) {

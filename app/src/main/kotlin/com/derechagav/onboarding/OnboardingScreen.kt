@@ -47,6 +47,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.derechagav.R
+import com.derechagav.ui.StatusBarCover
 import com.derechagav.ui.theme.BougainvilleaDark
 import com.derechagav.ui.theme.BougainvilleaMist
 import com.derechagav.ui.theme.DerechAgavTheme
@@ -72,7 +73,8 @@ fun OnboardingScreen(onGetStarted: () -> Unit, modifier: Modifier = Modifier) {
             val minHeroHeight = WindowInsets.statusBars.asPaddingValues().calculateTopPadding() + 200.dp
             val heroHeight = maxOf(maxHeight - textHeight, minHeroHeight)
 
-            Column(modifier = Modifier.verticalScroll(rememberScrollState())) {
+            val scroll = rememberScrollState()
+            Column(modifier = Modifier.verticalScroll(scroll)) {
                 Box(
                     modifier = Modifier
                         .fillMaxWidth()
@@ -130,6 +132,7 @@ fun OnboardingScreen(onGetStarted: () -> Unit, modifier: Modifier = Modifier) {
                     }
                 }
             }
+            StatusBarCover(scroll)
         }
 
         Column(
