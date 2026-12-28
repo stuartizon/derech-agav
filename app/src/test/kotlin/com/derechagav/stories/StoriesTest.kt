@@ -105,13 +105,18 @@ class StoriesTest {
     private val grouped by lazy {
         val groups = """
             "groups": [
-              {"name": "Artists and writers", "color": "#1F7F80", "cover": 240, "subgroups": [{"name": "Hebrew poets", "stories": [240]}]},
-              {"name": "Zionists, founders and leaders", "color": "#1F4E86", "cover": 740, "subgroups": [
-                {"name": "Herzl's circle", "stories": [740]}, {"name": "Mayors", "stories": [456]}
+              {"id": "artists", "name": "Artists and writers", "color": "#1F7F80", "cover": 240, "subgroups": [{"id": "hebrew-poets", "name": "Hebrew poets"}]},
+              {"id": "zionists", "name": "Zionists, founders and leaders", "color": "#1F4E86", "cover": 740, "subgroups": [
+                {"id": "herzls-circle", "name": "Herzl's circle"}, {"id": "mayors", "name": "Mayors"}
               ]}
             ],
         """.trimIndent()
-        Stories.fromJson(json.replace(""""stories": [""", """$groups "stories": ["""), recordingsDir)
+        Stories.fromJson(
+            json.replace(""""stories": [""", """$groups "stories": [""")
+                .replace(""""id": 456,""", """"id": 456, "subgroup": "mayors",""")
+                .replace(""""id": 740,""", """"id": 740, "subgroup": "herzls-circle","""),
+            recordingsDir,
+        )
     }
 
     @Test

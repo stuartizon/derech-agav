@@ -88,16 +88,15 @@ class Stories(private val byStreetId: Map<Int, Story>) {
                 val audio = File(recordingsDir, "${recording.getString("sha256")}.mp3")
                 if (!audio.exists()) continue
                 val name = story.getString("name")
-                val id = story.getInt("id")
                 val told = Story(
-                    id = id,
+                    id = story.getInt("id"),
                     name = name,
                     // Older stories files have no sort name.
                     sortName = story.optString("sort_name").ifEmpty { name },
                     text = story.getString("text"),
                     recording = Recording(uri = Uri.fromFile(audio).toString(), seconds = recording.getDouble("seconds").toFloat()),
                     image = story.imageJson()?.let { image(it, recordingsDir) },
-                    color = colors[id],
+                    color = colors[story.optString("subgroup")],
                 )
                 val streets = story.getJSONArray("streets")
                 for (j in 0 until streets.length()) byStreetId[streets.getInt(j)] = told
@@ -105,17 +104,14 @@ class Stories(private val byStreetId: Map<Int, Story>) {
             return Stories(byStreetId)
         }
 
-        /** The color of each story's group, by the story's ID. Older stories [file]s have no groups. */
-        private fun colors(file: JSONObject): Map<Int, Color> = buildMap {
+        /** The color of each subgroup, by its ID. Older stories [file]s have no groups. */
+        private fun colors(file: JSONObject): Map<String, Color> = buildMap {
             val groups = file.optJSONArray("groups") ?: return@buildMap
             for (i in 0 until groups.length()) {
                 val group = groups.getJSONObject(i)
                 val color = Color(group.getString("color").toColorInt())
                 val subgroups = group.getJSONArray("subgroups")
-                for (j in 0 until subgroups.length()) {
-                    val stories = subgroups.getJSONObject(j).getJSONArray("stories")
-                    for (k in 0 until stories.length()) put(stories.getInt(k), color)
-                }
+                for (j in 0 until subgroups.length()) put(subgroups.getJSONObject(j).getString("id"), color)
             }
         }
 
