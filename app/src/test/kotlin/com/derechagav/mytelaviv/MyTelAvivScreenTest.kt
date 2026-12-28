@@ -197,7 +197,6 @@ class MyTelAvivScreenTest {
     }
 
     private val herzl = recordedStory(id = 740, name = "Theodor Herzl", text = "The father of Zionism.")
-    private val jaffa = recordedStory(id = 1033, name = "Jaffa", text = "A port.")
 
     private fun scrollTo(text: String) {
         composeRule.onNode(hasScrollToIndexAction()).performScrollToNode(hasText(text))
@@ -207,8 +206,8 @@ class MyTelAvivScreenTest {
     private val grouped = Collected(
         stories = listOf(herzl), streets = 1, allStories = 1851, allStreets = 1930,
         groups = listOf(
-            CollectedGroup("Zionists", Color.Blue, herzl, all = 286, listOf(CollectedSubgroup("Herzl's circle", listOf(herzl), all = 11))),
-            CollectedGroup("Places", Color.Red, jaffa, all = 201, subgroups = emptyList()),
+            CollectedGroup("Zionists", Color.Blue, image = null, all = 286, listOf(CollectedSubgroup("Herzl's circle", listOf(herzl), all = 11))),
+            CollectedGroup("Places", Color.Red, image = null, all = 201, subgroups = emptyList()),
         ),
     )
 

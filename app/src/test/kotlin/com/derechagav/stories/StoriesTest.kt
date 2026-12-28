@@ -5,6 +5,7 @@ import androidx.compose.ui.graphics.Color
 import com.derechagav.streets.Street
 import java.io.File
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertSame
 import org.junit.Rule
@@ -105,8 +106,8 @@ class StoriesTest {
     private val grouped by lazy {
         val groups = """
             "groups": [
-              {"id": "artists", "name": "Artists and writers", "color": "#1F7F80", "cover": 240, "subgroups": [{"id": "hebrew-poets", "name": "Hebrew poets"}]},
-              {"id": "zionists", "name": "Zionists, founders and leaders", "color": "#1F4E86", "cover": 740, "subgroups": [
+              {"id": "artists", "name": "Artists and writers", "color": "#1F7F80", "image": "bed", "subgroups": [{"id": "hebrew-poets", "name": "Hebrew poets"}]},
+              {"id": "zionists", "name": "Zionists, founders and leaders", "color": "#1F4E86", "image": "fed", "subgroups": [
                 {"id": "herzls-circle", "name": "Herzl's circle"}, {"id": "mayors", "name": "Mayors"}
               ]}
             ],
@@ -128,13 +129,14 @@ class StoriesTest {
     @Test
     fun `groups come in order, with the stories downloaded in each subgroup`() {
         val herzl = grouped.forStreetId(100)!!
+        assertNotNull(grouped.forStreet(dizengoff)!!.image)
 
-        // Bialik's story isn't there, so Artists and writers has no cover and an empty subgroup.
+        // Bialik's story isn't there, so Artists and writers has an empty subgroup. Nor is its image.
         assertEquals(
             listOf(
-                StoryGroup("Artists and writers", Color(0xFF1F7F80), cover = null, listOf(StorySubgroup("Hebrew poets", emptyList()))),
+                StoryGroup("Artists and writers", Color(0xFF1F7F80), image = null, listOf(StorySubgroup("Hebrew poets", emptyList()))),
                 StoryGroup(
-                    "Zionists, founders and leaders", Color(0xFF1F4E86), cover = herzl,
+                    "Zionists, founders and leaders", Color(0xFF1F4E86), image = grouped.forStreet(dizengoff)!!.image,
                     listOf(
                         StorySubgroup("Herzl's circle", listOf(herzl)),
                         StorySubgroup("Mayors", listOf(grouped.forStreet(dizengoff)!!)),

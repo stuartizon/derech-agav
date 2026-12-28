@@ -37,8 +37,8 @@ import com.derechagav.onboarding.OnboardingScreen
 import com.derechagav.stories.FullPlayer
 import com.derechagav.stories.NowPlaying
 import com.derechagav.stories.PlayerControls
-import com.derechagav.stories.Story
 import com.derechagav.stories.StoryDownloadStatus
+import com.derechagav.stories.StoryImage
 import com.derechagav.stories.StoryUpdate
 import com.derechagav.stories.WalkStory
 import com.derechagav.ui.theme.DerechAgavTheme
@@ -544,29 +544,29 @@ class ScreenshotsTest {
         val herzl = card("Dr. Theodor Herzl", "herzl", 0xFF1F4E86)
         val weiss = card("Akiva Aryeh Weiss", null, 0xFF1F4E86)
 
-        fun group(name: String, color: Long, cover: Story?, all: Int, vararg subgroups: CollectedSubgroup) =
-            CollectedGroup(name, Color(color), cover, all, subgroups.toList())
+        fun group(name: String, color: Long, image: StoryImage?, all: Int, vararg subgroups: CollectedSubgroup) =
+            CollectedGroup(name, Color(color), image, all, subgroups.toList())
         Collected(
             stories = listOf(ahadHaam, allenby, alterman, av, benGurion, benYehuda, bialik, meirDizengoff, zinaDizengoff, herzl, weiss),
             streets = 52, allStories = 1851, allStreets = 1930,
             groups = listOf(
                 group(
-                    "Zionists, founders and leaders", 0xFF1F4E86, herzl, 286,
+                    "Zionists, founders and leaders", 0xFF1F4E86, testImage("herzl"), 286,
                     CollectedSubgroup("Herzl's circle", listOf(herzl), 11),
                     CollectedSubgroup("First residents and founders", listOf(meirDizengoff, zinaDizengoff, weiss), 45),
                     CollectedSubgroup("Presidents and prime ministers", listOf(benGurion), 13),
                 ),
                 group("Sages, rabbis and their books", 0xFF701A2E, null, 226),
-                group("Nature and everyday life", 0xFF4F7A3A, av, 240, CollectedSubgroup("Hebrew months", listOf(av), 12)),
+                group("Nature and everyday life", 0xFF4F7A3A, null, 240, CollectedSubgroup("Hebrew months", listOf(av), 12)),
                 group(
-                    "Scholars, journalists and world figures", 0xFF566673, benYehuda, 248,
+                    "Scholars, journalists and world figures", 0xFF566673, testImage("ben-yehuda"), 248,
                     CollectedSubgroup("Britons in the story", listOf(allenby), 17),
                     CollectedSubgroup("Hebrew and other languages", listOf(benYehuda), 9),
                 ),
                 group("Places", 0xFF8E5230, null, 201),
                 group("The Bible and its land", 0xFF5B3A7E, null, 195),
                 group(
-                    "Artists and writers", 0xFF1F7F80, bialik, 297,
+                    "Artists and writers", 0xFF1F7F80, testImage("bialik"), 297,
                     CollectedSubgroup("Hebrew poets", listOf(alterman, bialik), 34),
                     CollectedSubgroup("Storytellers and essayists", listOf(ahadHaam), 38),
                 ),

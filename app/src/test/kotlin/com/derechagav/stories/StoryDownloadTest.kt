@@ -457,4 +457,15 @@ class StoryDownloadTest {
             StoryFile.listFromJson(json),
         )
     }
+
+    @Test
+    fun `reads the groups' images too, and one a story also has only once`() {
+        val json = """
+            {"format": 4,
+             "groups": [{"id": "zionists", "image": "fed"}, {"id": "places", "image": "bed"}],
+             "stories": [{"id": 456, "recording": {"sha256": "abc", "seconds": 47.5}, "image": {"key": "fed"}}]}
+        """.trimIndent()
+
+        assertEquals(listOf("abc.mp3", "fed.webp", "bed.webp"), StoryFile.listFromJson(json).map { it.name })
+    }
 }

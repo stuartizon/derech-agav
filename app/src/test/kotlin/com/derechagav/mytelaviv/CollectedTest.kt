@@ -3,6 +3,7 @@ package com.derechagav.mytelaviv
 import androidx.compose.ui.graphics.Color
 import com.derechagav.stories.Stories
 import com.derechagav.stories.StoryGroup
+import com.derechagav.stories.StoryImage
 import com.derechagav.stories.StorySubgroup
 import com.derechagav.stories.recordedStory
 import com.derechagav.streets.Street
@@ -60,7 +61,7 @@ class CollectedTest {
     @Test
     fun `each group has the stories heard in it, in alphabetical order, of all there are`() {
         val zionists = StoryGroup(
-            "Zionists", Color.Blue, cover = herzl,
+            "Zionists", Color.Blue, image = null,
             listOf(StorySubgroup("Leaders", listOf(herzl, dizengoff)), StorySubgroup("Thinkers", listOf(lassalle))),
         )
         val stories = Stories(mapOf(404 to dizengoff, 538 to lassalle, 100 to herzl), groups = listOf(zionists))
@@ -76,12 +77,13 @@ class CollectedTest {
 
     @Test
     fun `a group with no story heard is there too`() {
-        val places = StoryGroup("Places", Color.Red, cover = herzl, listOf(StorySubgroup("Cities", listOf(herzl, lassalle))))
+        val view = StoryImage("file:///view.webp")
+        val places = StoryGroup("Places", Color.Red, image = view, listOf(StorySubgroup("Cities", listOf(herzl, lassalle))))
         val stories = Stories(mapOf(404 to dizengoff, 538 to lassalle, 100 to herzl), groups = listOf(places))
 
         val collected = Collected.of(walked = listOf(404), stories = stories)
 
-        assertEquals(listOf(CollectedGroup("Places", Color.Red, herzl, all = 2, subgroups = emptyList())), collected.groups)
+        assertEquals(listOf(CollectedGroup("Places", Color.Red, view, all = 2, subgroups = emptyList())), collected.groups)
     }
 
     private fun street(id: Int, vararg neighborhoods: String) =
