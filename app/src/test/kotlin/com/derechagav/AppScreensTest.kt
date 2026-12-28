@@ -1546,16 +1546,6 @@ class AppScreensTest {
     }
 
     @Test
-    fun `the walk's header shows the minutes walked`() {
-        startWalk()
-
-        hearDizengoff()
-
-        composeRule.onNodeWithText("0 min").assertIsDisplayed()
-        composeRule.onNodeWithText("Meir Dizengoff").assertIsDisplayed()
-    }
-
-    @Test
     fun `during a walk, the map has no Start a walk or End walk button`() {
         shadowOf(app).grantPermissions(ACCESS_FINE_LOCATION, ACCESS_COARSE_LOCATION)
         startWalk()
@@ -1582,12 +1572,14 @@ class AppScreensTest {
     }
 
     @Test
-    fun `once the first story starts, the full player says the walk is in progress and can be minimized`() {
+    fun `once the first story starts, the full player can be minimized and has no words above the picture`() {
         startWalk()
 
         hearDizengoff()
 
-        composeRule.onNodeWithText("WALK IN PROGRESS").assertIsDisplayed()
+        composeRule.onAllNodesWithText("STARTING YOUR WALK").assertCountEquals(0)
+        composeRule.onAllNodesWithText("WALK IN PROGRESS").assertCountEquals(0)
+        composeRule.onAllNodesWithText("0 min").assertCountEquals(0)
         composeRule.onNodeWithText("End walk").assertIsDisplayed()
         composeRule.onNodeWithContentDescription("Minimize").assertIsDisplayed()
     }
