@@ -31,7 +31,7 @@
         {"id": "mishnah-sages", "name": "Sages of the Mishna"},
         {"id": "talmud-sages", "name": "Sages of the Talmud"},
         {"id": "medieval-sages", "name": "Sages of the Middle Ages"},
-        {"id": "torah-scholars", "name": "Great Torah scholars"},
+        {"id": "torah-scholars", "name": "Later Torah scholars"},
         {"id": "city-rabbis", "name": "Chief rabbis and city rabbis"},
         {"id": "hasidic-masters", "name": "Hasidic masters"},
         {"id": "kabbalists", "name": "Kabbalists"},
