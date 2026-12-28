@@ -676,6 +676,7 @@ class AppScreensTest {
             AppScreens(map = standInMap, walk = { walk }, downloads = { downloads }, openAbout = askedToOpenAbout)
         }
         composeRule.onNodeWithText("Get started").performClick()
+        composeRule.waitForIdle()
         runBlocking { walk.start() }
         composeRule.waitForIdle()
         hearDizengoff()

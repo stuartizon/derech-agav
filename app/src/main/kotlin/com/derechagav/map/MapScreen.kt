@@ -13,6 +13,7 @@ import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -41,6 +42,7 @@ import com.derechagav.stories.NowPlaying
 import com.derechagav.stories.PlayerControls
 import com.derechagav.stories.StoryDownloadStatus
 import com.derechagav.stories.rememberPlayerSheet
+import com.derechagav.ui.WhiteStatusBarIcons
 import com.derechagav.walk.EndWalkDialog
 import com.derechagav.walk.StartWalkButton
 import com.derechagav.walk.StreetChoice
@@ -83,6 +85,9 @@ import kotlinx.coroutines.flow.first
  * street chosen there, when the walk can't tell which you're on, goes to [onChooseStreet]. Until
  * the walk's first story there's nothing to minimize to, so the full player stays open, and Back
  * cancels the walk, as its Cancel button does. When the walk ends, the full player slides away.
+ *
+ * The phone's status bar icons turn white while the full player's color is behind them, unless
+ * another screen has [covered] this one.
  */
 @Composable
 fun MapScreen(
@@ -102,6 +107,7 @@ fun MapScreen(
     storyDownload: StoryDownloadStatus = StoryDownloadStatus.Done,
     onUseMobileData: () -> Unit = {},
     notifications: NotificationsPermission = NotificationsPermission(ask = false, allow = {}, notNow = {}),
+    covered: Boolean = false,
 ) {
     // Location turned off on the phone is the same as not having it, until it's back on.
     val canFindYou = location.granted && locationSetting.on
@@ -257,6 +263,8 @@ fun MapScreen(
                 )
             }
         }
+        val underStatusBar by remember { derivedStateOf { sheet.fraction > UNDER_STATUS_BAR } }
+        if (nowPlaying != null && underStatusBar && !covered) WhiteStatusBarIcons()
         if (hasPlayer && sheet.fraction > 0f) {
             // A panel that slides up from the bottom of the screen, over the mini player. Its
             // rounded top corners show while it slides, and sit under the phone's own when open.
@@ -284,6 +292,9 @@ fun MapScreen(
         )
     }
 }
+
+/** How far open the full player is when its top is about halfway up the phone's status bar. */
+private const val UNDER_STATUS_BAR = 0.98f
 
 /** How far the mini player floats above the bottom of the screen. */
 private val MINI_PLAYER_BOTTOM = 18.dp

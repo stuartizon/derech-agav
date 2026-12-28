@@ -5,6 +5,7 @@ import androidx.compose.animation.core.tween
 import androidx.compose.foundation.gestures.animateScrollBy
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.pager.HorizontalPager
+import androidx.compose.foundation.pager.PagerState
 import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -23,7 +24,7 @@ import androidx.compose.ui.unit.dp
  * a music app. Swiping left plays the next story, through [onNext], and right the previous one,
  * through [onPrevious], with the page following the finger and springing back if there's no
  * story that way. When the player moves to another story by itself, the page slides to it the
- * same way.
+ * same way. The [pager] can come from outside, for something else to keep pace with it.
  */
 @Composable
 fun StoryPager(
@@ -31,14 +32,13 @@ fun StoryPager(
     onNext: () -> Unit,
     onPrevious: () -> Unit,
     modifier: Modifier = Modifier,
+    pager: PagerState = rememberStoryPagerState(nowPlaying),
     contentPadding: PaddingValues = PaddingValues(0.dp),
     pageSpacing: Dp = 0.dp,
     content: @Composable (NowPlaying) -> Unit,
 ) {
     val walkStories = nowPlaying.walkStories
-    val count = walkStories.size.coerceAtLeast(1)
-    val current = nowPlaying.playingAt.coerceIn(0, count - 1)
-    val pager = rememberPagerState(initialPage = current) { count }
+    val current = nowPlaying.page
 
     // Slides to the story the player has moved to. Jumping ahead, as when a story ends and the
     // newest street's starts, it slides past the last few stories skipped, in about the time of
@@ -87,6 +87,17 @@ fun StoryPager(
         content(shown)
     }
 }
+
+/** Where a [StoryPager] is among the walk's stories, starting at the one [nowPlaying]. */
+@Composable
+fun rememberStoryPagerState(nowPlaying: NowPlaying): PagerState =
+    rememberPagerState(initialPage = nowPlaying.page) { nowPlaying.pages }
+
+/** How many pages the walk's stories take: always one, for the story playing. */
+private val NowPlaying.pages: Int get() = walkStories.size.coerceAtLeast(1)
+
+/** The page of the story playing. */
+private val NowPlaying.page: Int get() = playingAt.coerceIn(0, pages - 1)
 
 /** How long a slide past one story takes, in milliseconds. */
 internal const val SLIDE_MILLIS = 400

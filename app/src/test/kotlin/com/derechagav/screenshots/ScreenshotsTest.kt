@@ -312,8 +312,8 @@ class ScreenshotsTest {
 
     @Test
     fun `full player playing a story`() {
-        val dizengoff = recordedStory(id = 456, name = "Meir Dizengoff", text = DIZENGOFF_STORY).copy(image = dizengoffImage())
-        val lassalle = recordedStory(id = 1148, name = "Ferdinand Lassalle", text = "A German socialist.")
+        val dizengoff = recordedStory(id = 456, name = "Meir Dizengoff", text = DIZENGOFF_STORY).copy(image = dizengoffImage(), color = Color(0xFF1F4E86))
+        val lassalle = recordedStory(id = 1148, name = "Ferdinand Lassalle", text = "A German socialist.").copy(color = Color(0xFF566673))
         composeRule.setContent {
             DerechAgavTheme {
                 FullPlayer(
@@ -346,6 +346,7 @@ class ScreenshotsTest {
                             image = testImage("alexander-jannaeus").copy(
                                 caption = "Pelted with etrogs in the Temple at Sukkot",
                             ),
+                            color = Color(0xFF5B3A7E),
                         ),
                         street = "Alexander Yanai",
                         playing = true,
@@ -365,7 +366,7 @@ class ScreenshotsTest {
             DerechAgavTheme {
                 FullPlayer(
                     nowPlaying = NowPlaying(
-                        story = recordedStory(id = 81, name = "Dr. Micha Josef Berdyczewski", text = "A Hebrew writer, critic and thinker."),
+                        story = recordedStory(id = 81, name = "Dr. Micha Josef Berdyczewski", text = "A Hebrew writer, critic and thinker.").copy(color = Color(0xFF1F7F80)),
                         street = "Berdyczewski",
                         playing = true,
                         progress = 0.45f,
@@ -384,7 +385,7 @@ class ScreenshotsTest {
             DerechAgavTheme {
                 FullPlayer(
                     nowPlaying = NowPlaying(
-                        story = recordedStory(id = 456, name = "Meir Dizengoff", text = DIZENGOFF_STORY).copy(image = dizengoffImage()),
+                        story = recordedStory(id = 456, name = "Meir Dizengoff", text = DIZENGOFF_STORY).copy(image = dizengoffImage(), color = Color(0xFF1F4E86)),
                         street = "Dizengoff",
                         playing = true,
                         progress = 0.18f,
@@ -404,7 +405,7 @@ class ScreenshotsTest {
             DerechAgavTheme {
                 FullPlayer(
                     nowPlaying = NowPlaying(
-                        story = recordedStory(id = 456, name = "Meir Dizengoff", text = DIZENGOFF_STORY),
+                        story = recordedStory(id = 456, name = "Meir Dizengoff", text = DIZENGOFF_STORY).copy(color = Color(0xFF1F4E86)),
                         street = "Dizengoff",
                         playing = true,
                         progress = 0.18f,

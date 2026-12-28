@@ -8,25 +8,27 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.pager.PagerState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.shadow
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.min
 import androidx.compose.ui.unit.sp
 import com.derechagav.ui.theme.BrandFontFamily
-import com.derechagav.ui.theme.InkMuted
 
 /**
  * The portrait, with its image's caption, and the name, street, progress, controls and text of the
- * story [nowPlaying]. The portrait slides between the walk's stories, and swipes to them.
+ * story [nowPlaying], in white on the player's [color]. The portrait slides between the walk's
+ * stories, on the [pager], and swipes to them.
  */
 @Composable
-fun StoryDetails(nowPlaying: NowPlaying, controls: PlayerControls) {
+fun StoryDetails(nowPlaying: NowPlaying, controls: PlayerControls, pager: PagerState, color: () -> Color) {
     BoxWithConstraints(
         Modifier
             .fillMaxWidth()
@@ -34,7 +36,7 @@ fun StoryDetails(nowPlaying: NowPlaying, controls: PlayerControls) {
     ) {
         val side = min(maxWidth - 56.dp, 300.dp)
         // Only the portrait swipes between the walk's stories; the rest changes with it.
-        StoryPager(nowPlaying, controls.onNext, controls.onPrevious, Modifier.testTag("portrait")) { shown ->
+        StoryPager(nowPlaying, controls.onNext, controls.onPrevious, Modifier.testTag("portrait"), pager) { shown ->
             Column(horizontalAlignment = Alignment.CenterHorizontally, modifier = Modifier.fillMaxWidth()) {
                 Portrait(
                     story = shown.story,
@@ -56,13 +58,13 @@ fun StoryDetails(nowPlaying: NowPlaying, controls: PlayerControls) {
         text = nowPlaying.street,
         fontFamily = BrandFontFamily,
         fontSize = 14.sp,
-        color = InkMuted,
+        color = Color.White,
         modifier = Modifier.padding(start = 28.dp, top = 3.dp, end = 28.dp),
     )
     StoryProgress(nowPlaying, controls.onSeek, Modifier.padding(start = 28.dp, top = 14.dp, end = 28.dp))
-    PlaybackControls(nowPlaying, controls, Modifier.padding(start = 22.dp, top = 2.dp, end = 22.dp))
+    PlaybackControls(nowPlaying, controls, color, Modifier.padding(start = 22.dp, top = 2.dp, end = 22.dp))
     StoryText(
         text = nowPlaying.story.text,
-        modifier = Modifier.padding(start = 12.dp, top = 18.dp, end = 12.dp, bottom = 16.dp),
+        modifier = Modifier.padding(start = 28.dp, top = 22.dp, end = 28.dp, bottom = 16.dp),
     )
 }

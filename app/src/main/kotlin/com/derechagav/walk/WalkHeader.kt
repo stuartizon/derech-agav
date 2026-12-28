@@ -12,6 +12,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
@@ -19,13 +20,13 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.derechagav.R
 import com.derechagav.ui.theme.BrandFontFamily
-import com.derechagav.ui.theme.Ink
 import com.derechagav.ui.theme.InkMuted
 
 /**
  * The top of the full player during a walk: the arrow that [onMinimize]s it, and "WALK IN
  * PROGRESS" over the minutes walked. While the walk is [starting], before
- * its first story, there's nothing to minimize to, so it just says "STARTING YOUR WALK".
+ * its first story, there's nothing to minimize to, so it just says "STARTING YOUR WALK", in ink on
+ * sand. After that it's white, on the story's color.
  */
 @Composable
 fun WalkHeader(progress: WalkProgress, starting: Boolean, onMinimize: () -> Unit, modifier: Modifier = Modifier) {
@@ -40,7 +41,7 @@ fun WalkHeader(progress: WalkProgress, starting: Boolean, onMinimize: () -> Unit
                 Icon(
                     painter = painterResource(R.drawable.ic_minimize),
                     contentDescription = stringResource(R.string.player_minimize),
-                    tint = Ink,
+                    tint = Color.White,
                     modifier = Modifier.size(30.dp),
                 )
             }
@@ -52,14 +53,14 @@ fun WalkHeader(progress: WalkProgress, starting: Boolean, onMinimize: () -> Unit
                 fontWeight = FontWeight.Bold,
                 fontSize = 11.sp,
                 letterSpacing = 1.2.sp,
-                color = InkMuted,
+                color = if (starting) InkMuted else Color.White,
             )
             if (!starting) Text(
                 text = stringResource(R.string.walk_minutes, progress.minutes),
                 fontFamily = BrandFontFamily,
                 fontWeight = FontWeight.Bold,
                 fontSize = 14.sp,
-                color = Ink,
+                color = Color.White,
             )
         }
         Spacer(Modifier.width(48.dp))

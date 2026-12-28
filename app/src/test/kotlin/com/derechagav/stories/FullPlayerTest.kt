@@ -3,6 +3,7 @@ package com.derechagav.stories
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.snapshots.Snapshot
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.toPixelMap
@@ -102,6 +103,7 @@ class FullPlayerTest {
 
         composeRule.mainClock.autoAdvance = false
         nowPlaying = walkStory(1)
+        Snapshot.sendApplyNotifications()
         composeRule.mainClock.advanceTimeBy(150)
         assertBetweenColors(background())
 

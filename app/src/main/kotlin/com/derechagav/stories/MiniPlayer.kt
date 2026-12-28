@@ -22,7 +22,6 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.derechagav.R
 import com.derechagav.ui.theme.BrandFontFamily
-import com.derechagav.ui.theme.Sea
 
 /**
  * A slim player floating over the map, as in a music app: the person's portrait, their name and
@@ -41,7 +40,7 @@ fun MiniPlayer(
     onStop: (() -> Unit)? = null,
 ) {
     Surface(
-        color = nowPlaying.story.color ?: Sea,
+        color = nowPlaying.story.playerColor,
         contentColor = Color.White,
         shape = RoundedCornerShape(14.dp),
         shadowElevation = 6.dp,
