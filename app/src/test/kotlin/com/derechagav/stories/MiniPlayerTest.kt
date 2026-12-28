@@ -39,7 +39,7 @@ class MiniPlayerTest {
     }
 
     @Test
-    fun `the picture has a thin border, without a taller player or less room for the name`() {
+    fun `the picture nearly fills the height, in line with the start of the progress line`() {
         composeRule.setContent {
             MiniPlayer(
                 NowPlaying(recordedStory(id = 1, name = "Rabbi Akiva", text = "A sage."), street = "Akiva", playing = true, progress = 0.5f),
@@ -51,10 +51,12 @@ class MiniPlayerTest {
         val pixels = composeRule.onRoot().captureToImage().toPixelMap()
         // With no image, it's a square of light sea. This row is above its initials.
         val picture = (0 until pixels.width).filter { x -> pixels[x, 16] == SeaLight }
-        assertEquals(4, picture.first())
-        assertEquals(59, picture.last())
+        assertEquals(8, picture.first())
+        assertEquals(63, picture.last())
+        // The middle of the progress line, which is white up to halfway through the story.
+        assertEquals(picture.first(), (0 until pixels.width).first { x -> pixels[x, 65] == Color.White })
         assertEquals(73, pixels.height)
-        assertEquals(68.dp, composeRule.onNodeWithText("Rabbi Akiva", useUnmergedTree = true).getBoundsInRoot().left)
+        assertEquals(72.dp, composeRule.onNodeWithText("Rabbi Akiva", useUnmergedTree = true).getBoundsInRoot().left)
     }
 
     /** The mini player's color for a story whose group has this [color], just inside its left edge. */
