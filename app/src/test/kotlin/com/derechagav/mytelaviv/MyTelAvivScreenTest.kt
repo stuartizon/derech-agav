@@ -199,6 +199,10 @@ class MyTelAvivScreenTest {
     private val herzl = recordedStory(id = 740, name = "Theodor Herzl", text = "The father of Zionism.")
     private val jaffa = recordedStory(id = 1033, name = "Jaffa", text = "A port.")
 
+    private fun scrollTo(text: String) {
+        composeRule.onNode(hasScrollToIndexAction()).performScrollToNode(hasText(text))
+    }
+
     /** Herzl's story heard, in one group, and none in the other. */
     private val grouped = Collected(
         stories = listOf(herzl), streets = 1, allStories = 1851, allStreets = 1930,
@@ -214,6 +218,7 @@ class MyTelAvivScreenTest {
 
         composeRule.onNodeWithText("Zionists").assertIsDisplayed()
         composeRule.onNodeWithText("1 of 286").assertIsDisplayed()
+        scrollTo("Places")
         composeRule.onNodeWithText("Places").assertIsDisplayed()
         composeRule.onNodeWithText("0 of 201").assertIsDisplayed()
         composeRule.onAllNodesWithText("Theodor Herzl").assertCountEquals(0)
@@ -232,7 +237,7 @@ class MyTelAvivScreenTest {
 
         composeRule.onNodeWithContentDescription("Back").performClick()
 
-        composeRule.onNodeWithText("Places").assertIsDisplayed()
+        composeRule.onNodeWithText("Zionists").assertIsDisplayed()
         composeRule.onAllNodesWithText("Theodor Herzl").assertCountEquals(0)
     }
 
@@ -240,6 +245,7 @@ class MyTelAvivScreenTest {
     fun `a group with no story heard says how to get some`() {
         show(grouped)
 
+        scrollTo("Places")
         composeRule.onNodeWithText("Places").performClick()
 
         composeRule.onNodeWithText("0 of 201 stories").assertIsDisplayed()

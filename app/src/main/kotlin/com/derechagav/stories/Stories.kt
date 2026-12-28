@@ -3,7 +3,6 @@ package com.derechagav.stories
 import android.content.Context
 import android.net.Uri
 import androidx.compose.ui.graphics.Color
-import androidx.core.graphics.toColorInt
 import com.derechagav.streets.Street
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
@@ -46,8 +45,11 @@ data class StoryImage(val uri: String, val caption: String? = null)
  */
 internal fun JSONObject.imageJson(): JSONObject? = optJSONObject("image") ?: optJSONObject("picture")
 
-/** The stories, by the permanent IDs of the streets that tell them. */
-class Stories(private val byStreetId: Map<Int, Story>) {
+/**
+ * The stories, by the permanent IDs of the streets that tell them, and the [groups] My Tel Aviv
+ * shows them in, in order. An older stories file has no groups.
+ */
+class Stories(private val byStreetId: Map<Int, Story>, val groups: List<StoryGroup> = emptyList()) {
 
     /** The story for this [street], or null if it has none. */
     fun forStreet(street: Street): Story? = street.id?.let(::forStreetId)
@@ -79,15 +81,19 @@ class Stories(private val byStreetId: Map<Int, Story>) {
          */
         fun fromJson(json: String, recordingsDir: File): Stories {
             val file = JSONObject(json)
-            val colors = colors(file)
+            val groups = file.optJSONArray("groups").orEmpty().map(::GroupJson)
+            val colors = groups.flatMap { group -> group.subgroups.keys.map { it to group.color } }.toMap()
             val stories = file.getJSONArray("stories")
             val byStreetId = mutableMapOf<Int, Story>()
+            val bySubgroup = mutableMapOf<String, List<Story>>()
             for (i in 0 until stories.length()) {
                 val story = stories.getJSONObject(i)
                 val recording = story.getJSONObject("recording")
                 val audio = File(recordingsDir, "${recording.getString("sha256")}.mp3")
                 if (!audio.exists()) continue
                 val name = story.getString("name")
+                // Older stories files have no groups.
+                val subgroup = story.optString("subgroup")
                 val told = Story(
                     id = story.getInt("id"),
                     name = name,
@@ -96,23 +102,13 @@ class Stories(private val byStreetId: Map<Int, Story>) {
                     text = story.getString("text"),
                     recording = Recording(uri = Uri.fromFile(audio).toString(), seconds = recording.getDouble("seconds").toFloat()),
                     image = story.imageJson()?.let { image(it, recordingsDir) },
-                    color = colors[story.optString("subgroup")],
+                    color = colors[subgroup],
                 )
+                bySubgroup.merge(subgroup, listOf(told), List<Story>::plus)
                 val streets = story.getJSONArray("streets")
                 for (j in 0 until streets.length()) byStreetId[streets.getInt(j)] = told
             }
-            return Stories(byStreetId)
-        }
-
-        /** The color of each subgroup, by its ID. Older stories [file]s have no groups. */
-        private fun colors(file: JSONObject): Map<String, Color> = buildMap {
-            val groups = file.optJSONArray("groups") ?: return@buildMap
-            for (i in 0 until groups.length()) {
-                val group = groups.getJSONObject(i)
-                val color = Color(group.getString("color").toColorInt())
-                val subgroups = group.getJSONArray("subgroups")
-                for (j in 0 until subgroups.length()) put(subgroups.getJSONObject(j).getString("id"), color)
-            }
+            return Stories(byStreetId, groups.map { it.of(bySubgroup) })
         }
 
         /** The [image] a story lists, if it's downloaded to [dir]. */

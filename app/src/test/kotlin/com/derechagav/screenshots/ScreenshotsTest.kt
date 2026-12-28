@@ -24,6 +24,8 @@ import com.derechagav.R
 import com.derechagav.about.AboutScreen
 import com.derechagav.about.LicensesScreen
 import com.derechagav.mytelaviv.Collected
+import com.derechagav.mytelaviv.CollectedGroup
+import com.derechagav.mytelaviv.CollectedSubgroup
 import com.derechagav.mytelaviv.MyTelAvivScreen
 import com.derechagav.mytelaviv.Neighborhood
 import com.derechagav.location.LocationPermission
@@ -35,6 +37,7 @@ import com.derechagav.onboarding.OnboardingScreen
 import com.derechagav.stories.FullPlayer
 import com.derechagav.stories.NowPlaying
 import com.derechagav.stories.PlayerControls
+import com.derechagav.stories.Story
 import com.derechagav.stories.StoryDownloadStatus
 import com.derechagav.stories.StoryUpdate
 import com.derechagav.stories.WalkStory
@@ -499,16 +502,22 @@ class ScreenshotsTest {
     /** Draws a drawable at 432 px, four times the launcher icon's 108 dp layer, mask and all. */
     @Test
     fun `my tel aviv`() {
-        // In the order of their sort names: Ahad Ha'am, Allenby, Alterman, Av, Ben Gurion...
-        val stories = listOf(
-            card("Ahad Ha'am", "ahad-haam", 0xFF1F7F80), card("Edmund Allenby", "allenby", 0xFF566673),
-            card("Nathan Alterman", "alterman", 0xFF1F7F80), card("Av", null, 0xFF4F7A3A),
-            card("David Ben Gurion", "ben-gurion", 0xFF1F4E86), card("Eliezer Ben Yehuda", "ben-yehuda", 0xFF566673),
-            card("Hayim Nahman Bialik", "bialik", 0xFF1F7F80), card("Meir Dizengoff", "dizengoff", 0xFF1F4E86),
-            card("Zina Dizengoff", null, 0xFF1F4E86), card("Dr. Theodor Herzl", "herzl", 0xFF1F4E86),
-        )
-        showMyTelAviv(Collected(stories = stories, streets = 52, allStories = 1851, allStreets = 1930))
+        showMyTelAviv(collected)
         capture("my-tel-aviv")
+    }
+
+    @Test
+    fun `my tel aviv, a group of stories`() {
+        showMyTelAviv(collected)
+        composeRule.onNodeWithText("Zionists, founders and leaders").performClick()
+        capture("my-tel-aviv-group")
+    }
+
+    @Test
+    fun `my tel aviv, stories without groups`() {
+        // In the order of their sort names: Ahad Ha'am, Allenby, Alterman, Av, Ben Gurion...
+        showMyTelAviv(collected.copy(groups = emptyList()))
+        capture("my-tel-aviv-without-groups")
     }
 
     @Test
@@ -520,6 +529,50 @@ class ScreenshotsTest {
         showMyTelAviv(Collected(stories = stories, streets = 4, allStories = 1851, allStreets = 1930))
         composeRule.onNodeWithText("Search your stories").performTextInput("dizen")
         capture("my-tel-aviv-searching")
+    }
+
+    private val collected by lazy {
+        val ahadHaam = card("Ahad Ha'am", "ahad-haam", 0xFF1F7F80)
+        val allenby = card("Edmund Allenby", "allenby", 0xFF566673)
+        val alterman = card("Nathan Alterman", "alterman", 0xFF1F7F80)
+        val av = card("Av", null, 0xFF4F7A3A)
+        val benGurion = card("David Ben Gurion", "ben-gurion", 0xFF1F4E86)
+        val benYehuda = card("Eliezer Ben Yehuda", "ben-yehuda", 0xFF566673)
+        val bialik = card("Hayim Nahman Bialik", "bialik", 0xFF1F7F80)
+        val meirDizengoff = card("Meir Dizengoff", "dizengoff", 0xFF1F4E86)
+        val zinaDizengoff = card("Zina Dizengoff", null, 0xFF1F4E86)
+        val herzl = card("Dr. Theodor Herzl", "herzl", 0xFF1F4E86)
+        val weiss = card("Akiva Aryeh Weiss", null, 0xFF1F4E86)
+
+        fun group(name: String, color: Long, cover: Story?, all: Int, vararg subgroups: CollectedSubgroup) =
+            CollectedGroup(name, Color(color), cover, all, subgroups.toList())
+        Collected(
+            stories = listOf(ahadHaam, allenby, alterman, av, benGurion, benYehuda, bialik, meirDizengoff, zinaDizengoff, herzl, weiss),
+            streets = 52, allStories = 1851, allStreets = 1930,
+            groups = listOf(
+                group(
+                    "Zionists, founders and leaders", 0xFF1F4E86, herzl, 286,
+                    CollectedSubgroup("Herzl's circle", listOf(herzl), 11),
+                    CollectedSubgroup("First residents and founders", listOf(meirDizengoff, zinaDizengoff, weiss), 45),
+                    CollectedSubgroup("Presidents and prime ministers", listOf(benGurion), 13),
+                ),
+                group("Sages, rabbis and their books", 0xFF701A2E, null, 226),
+                group("Nature and everyday life", 0xFF4F7A3A, av, 240, CollectedSubgroup("Hebrew months", listOf(av), 12)),
+                group(
+                    "Scholars, journalists and world figures", 0xFF566673, benYehuda, 248,
+                    CollectedSubgroup("Britons in the story", listOf(allenby), 17),
+                    CollectedSubgroup("Hebrew and other languages", listOf(benYehuda), 9),
+                ),
+                group("Places", 0xFF8E5230, null, 201),
+                group("The Bible and its land", 0xFF5B3A7E, null, 195),
+                group(
+                    "Artists and writers", 0xFF1F7F80, bialik, 297,
+                    CollectedSubgroup("Hebrew poets", listOf(alterman, bialik), 34),
+                    CollectedSubgroup("Storytellers and essayists", listOf(ahadHaam), 38),
+                ),
+                group("War and remembrance", 0xFF2E3138, null, 163),
+            ),
+        )
     }
 
     /** A story heard, named [name], with a test [image] and the [color] of its group. */

@@ -1,7 +1,11 @@
 package com.derechagav.mytelaviv
 
 import androidx.activity.compose.BackHandler
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.slideInHorizontally
+import androidx.compose.animation.slideOutHorizontally
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
@@ -25,6 +29,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.unit.dp
 import com.derechagav.R
 import com.derechagav.ui.BackButton
@@ -33,8 +38,9 @@ import com.derechagav.ui.theme.Sand
 
 /**
  * My Tel Aviv, opened from the map: what you've [collected], the stories heard and the streets
- * colored in, over two tabs. Stories has every story you've heard, in alphabetical order, with a
- * field to search them by name, and Neighborhoods all of them, with the most colored in first.
+ * colored in, over two tabs. Stories has all the groups the stories are in, with a field to search
+ * the stories you've heard by name, and Neighborhoods all of them, with the most colored in first.
+ * Tapping a group slides its own page in from the right, and going back slides it out again.
  * Before the first walk there are no tabs, only how the stories get here.
  * Until the stories have been read, [collected] is null and only the top bar shows, so it never
  * says you've heard nothing when you have. The back arrow and Android's Back go to [onBack],
@@ -43,6 +49,41 @@ import com.derechagav.ui.theme.Sand
 @Composable
 fun MyTelAvivScreen(collected: Collected?, onBack: () -> Unit, onAbout: () -> Unit, modifier: Modifier = Modifier) {
     BackHandler(onBack = onBack)
+    // The name of the group opened last, which stays while its page slides out.
+    var openedGroup by rememberSaveable { mutableStateOf<String?>(null) }
+    var showGroup by rememberSaveable { mutableStateOf(false) }
+    val group = collected?.groups?.find { it.name == openedGroup }
+    val covered = showGroup && group != null
+    Box(modifier) {
+        MyTelAvivPage(
+            collected,
+            onBack = onBack,
+            onAbout = onAbout,
+            onGroup = {
+                openedGroup = it.name
+                showGroup = true
+            },
+            modifier = if (covered) Modifier.clearAndSetSemantics {} else Modifier,
+        )
+        AnimatedVisibility(
+            visible = covered,
+            enter = slideInHorizontally { it },
+            exit = slideOutHorizontally { it },
+        ) {
+            group?.let { GroupScreen(it, onBack = { showGroup = false }) }
+        }
+    }
+}
+
+/** My Tel Aviv itself, without the page of a group over it. Tapping a group calls [onGroup]. */
+@Composable
+private fun MyTelAvivPage(
+    collected: Collected?,
+    onBack: () -> Unit,
+    onAbout: () -> Unit,
+    onGroup: (CollectedGroup) -> Unit,
+    modifier: Modifier = Modifier,
+) {
     // A Surface takes the touches, so the map underneath can't be moved through it.
     Surface(color = Sand, modifier = modifier.fillMaxSize()) {
         Column(Modifier.statusBarsPadding()) {
@@ -85,6 +126,13 @@ fun MyTelAvivScreen(collected: Collected?, onBack: () -> Unit, onAbout: () -> Un
                 }
                 item(span = { GridItemSpan(maxLineSpan) }) {
                     StorySearchField(query, onQueryChange = { query = it }, modifier = Modifier.padding(bottom = 8.dp))
+                }
+                // A stories file from before there were groups has all its stories here instead.
+                if (query.isBlank() && collected.groups.isNotEmpty()) {
+                    items(collected.groups, key = { it.name }, span = { GridItemSpan(maxLineSpan) }) { group ->
+                        GroupBand(group, onClick = { onGroup(group) })
+                    }
+                    return@LazyVerticalGrid
                 }
                 val found = storiesMatching(collected.stories, query)
                 if (found.isEmpty()) {

@@ -7,6 +7,7 @@ import androidx.compose.foundation.text.TextAutoSize
 import androidx.compose.foundation.text.modifiers.TextAutoSizeLayoutScope
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -23,16 +24,14 @@ import androidx.compose.ui.unit.em
 import androidx.compose.ui.unit.sp
 import com.derechagav.ui.theme.BrandFontFamily
 
-/** The largest size at which every story's name fits on two lines, on a phone 360 dp wide. */
-private val NameSize = 14.sp
 private const val NAME_LINE_HEIGHT = 1.27f
 
 /**
- * Names are all [NameSize], unless the phone's text is set larger and one no longer fits. Then it's
+ * Names are all [size], unless the phone's text is set larger and one no longer fits. Then it's
  * the largest size that fits without splitting a word.
  */
-private data object NameAutoSize : TextAutoSize {
-    private val sizes = listOf(NameSize, 13.sp, 12.sp, 11.sp, 10.sp)
+private data class NameAutoSize(private val size: TextUnit) : TextAutoSize {
+    private val sizes = listOf(size) + listOf(13.sp, 12.sp, 11.sp, 10.sp, 9.sp).filter { it < size }
 
     override fun TextAutoSizeLayoutScope.getFontSize(constraints: Constraints, text: AnnotatedString): TextUnit =
         sizes.firstOrNull { size ->
@@ -43,19 +42,19 @@ private data object NameAutoSize : TextAutoSize {
 }
 
 /**
- * The [name] on a story's card, in white. There's always room for two lines, so cards stay the
- * same height.
+ * The [name] on a story's card, in white, its text of this [size]. There's always room for two
+ * lines, so cards stay the same height.
  */
 @Composable
-fun CardName(name: String, modifier: Modifier = Modifier) {
-    val twoLines = with(LocalDensity.current) { (NameSize * NAME_LINE_HEIGHT * 2).toDp() }
+fun CardName(name: String, size: TextUnit, modifier: Modifier = Modifier) {
+    val twoLines = with(LocalDensity.current) { (size * NAME_LINE_HEIGHT * 2).toDp() }
     Box(
         contentAlignment = Alignment.Center,
         modifier = modifier.padding(horizontal = 8.dp, vertical = 6.dp).height(twoLines + 1.dp),
     ) {
         Text(
             text = name,
-            autoSize = NameAutoSize,
+            autoSize = remember(size) { NameAutoSize(size) },
             style = TextStyle(
                 fontFamily = BrandFontFamily,
                 fontWeight = FontWeight.Medium,

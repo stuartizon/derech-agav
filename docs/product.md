@@ -16,7 +16,7 @@ Tourists and locals walking in Tel Aviv. English first, Hebrew later.
 2. **Map:** the home screen, with Start a walk, My location, My Tel Aviv, your walked streets in pink and one banner at a time for location, notifications or being outside Tel Aviv.
 3. **Walk:** each street's story plays as you walk onto it, in the full player, the mini player over the map or on the lock screen.
 4. **Walk summary:** after End walk, a sheet with the time, the streets walked and the new stories heard.
-5. **My Tel Aviv:** your counts, every story you've heard, with search, and how much of each neighborhood you've coloured in.
+5. **My Tel Aviv:** your counts, the stories in eight groups, such as Places, each opening on the stories you've heard in it, a search through all of them, and how much of each neighborhood you've coloured in.
 6. **About:** reached from My Tel Aviv, with the stories' status, permissions, privacy, credits and licences.
 
 ## Gamification
