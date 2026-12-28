@@ -103,7 +103,7 @@ private fun MyTelAvivPage(
             LazyVerticalGrid(
                 columns = GridCells.Fixed(2),
                 horizontalArrangement = Arrangement.spacedBy(16.dp),
-                verticalArrangement = Arrangement.spacedBy(if (tab == MyTelAvivTab.Neighborhoods) 8.dp else 16.dp),
+                verticalArrangement = Arrangement.spacedBy(if (tab == MyTelAvivTab.Neighborhoods) 8.dp else 12.dp),
                 contentPadding = PaddingValues(start = 20.dp, end = 20.dp, top = 8.dp, bottom = 32.dp + navigationBar),
             ) {
                 item(span = { GridItemSpan(maxLineSpan) }) {
@@ -111,7 +111,10 @@ private fun MyTelAvivPage(
                         CollectedCounts(collected, Modifier.padding(bottom = 12.dp))
                         return@item
                     }
-                    Column(verticalArrangement = Arrangement.spacedBy(12.dp), modifier = Modifier.padding(bottom = 8.dp)) {
+                    Column(
+                        verticalArrangement = Arrangement.spacedBy(12.dp),
+                        modifier = Modifier.padding(bottom = if (tab == MyTelAvivTab.Neighborhoods) 8.dp else 4.dp),
+                    ) {
                         CollectedCounts(collected)
                         MyTelAvivTabs(tab, onSelect = { tab = it })
                     }
@@ -125,7 +128,7 @@ private fun MyTelAvivPage(
                     return@LazyVerticalGrid
                 }
                 item(span = { GridItemSpan(maxLineSpan) }) {
-                    StorySearchField(query, onQueryChange = { query = it }, modifier = Modifier.padding(bottom = 8.dp))
+                    StorySearchField(query, onQueryChange = { query = it }, modifier = Modifier.padding(bottom = 4.dp))
                 }
                 // A stories file from before there were groups has all its stories here instead.
                 if (query.isBlank() && collected.groups.isNotEmpty()) {
@@ -138,7 +141,7 @@ private fun MyTelAvivPage(
                 if (found.isEmpty()) {
                     item(span = { GridItemSpan(maxLineSpan) }) { NoStoriesMatch(query) }
                 } else {
-                    items(found, key = { it.id }) { story -> StoryCard(story) }
+                    items(found, key = { it.id }) { story -> StoryCard(story, Modifier.padding(top = 4.dp)) }
                 }
             }
         }
