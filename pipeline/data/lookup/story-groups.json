@@ -2,7 +2,7 @@
   "groups": [
     {
       "id": "zionists",
-      "name": "Zionists, founders and leaders",
+      "name": "Zionists and founders",
       "color": "#1F4E86",
       "image": "b73f21257d18c1f79565f7ddb8bf74308b1ade0966495ed00eff029628d5f2df",
       "subgroups": [
@@ -24,7 +24,7 @@
     },
     {
       "id": "sages",
-      "name": "Sages, rabbis and their books",
+      "name": "Sages and rabbis",
       "color": "#701A2E",
       "image": "f95e905369d0dfb74829c4baff809f9b231a1f2bd79373fc5343cf6b335feb20",
       "subgroups": [
@@ -60,8 +60,8 @@
       ]
     },
     {
-      "id": "scholars",
-      "name": "Scholars, journalists and world figures",
+      "id": "thinkers",
+      "name": "Scientists and thinkers",
       "color": "#566673",
       "image": "e78fd3c5e6bbe0f05f868b25ae8085d066ce62582def0e9d19c4cd28e8cbb08e",
       "subgroups": [
