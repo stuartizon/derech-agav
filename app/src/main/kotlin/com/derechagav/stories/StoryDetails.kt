@@ -14,11 +14,9 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.min
 import androidx.compose.ui.unit.sp
 import com.derechagav.ui.theme.BrandFontFamily
 
@@ -32,19 +30,18 @@ fun StoryDetails(nowPlaying: NowPlaying, controls: PlayerControls, pager: PagerS
     BoxWithConstraints(
         Modifier
             .fillMaxWidth()
-            .padding(top = 14.dp),
+            .padding(top = 15.dp),
     ) {
-        val side = min(maxWidth - 56.dp, 300.dp)
+        // As wide as the name and controls below.
+        val side = maxWidth - 56.dp
         // Only the portrait swipes between the walk's stories; the rest changes with it.
         StoryPager(nowPlaying, controls.onNext, controls.onPrevious, Modifier.testTag("portrait"), pager) { shown ->
             Column(horizontalAlignment = Alignment.CenterHorizontally, modifier = Modifier.fillMaxWidth()) {
                 Portrait(
                     story = shown.story,
-                    shape = RoundedCornerShape(24.dp),
+                    shape = RoundedCornerShape(16.dp),
                     fontSize = 96.sp,
-                    modifier = Modifier
-                        .size(side)
-                        .shadow(12.dp, RoundedCornerShape(24.dp)),
+                    modifier = Modifier.size(side),
                 )
                 // The same height with or without a line under it, so the name doesn't move between stories.
                 Box(contentAlignment = Alignment.Center, modifier = Modifier.padding(top = 4.dp).width(side).height(24.dp)) {
@@ -53,7 +50,7 @@ fun StoryDetails(nowPlaying: NowPlaying, controls: PlayerControls, pager: PagerS
             }
         }
     }
-    StoryName(nowPlaying.story.name, Modifier.padding(top = 6.dp))
+    StoryName(nowPlaying.story.name, Modifier.padding(top = 16.dp))
     Text(
         text = nowPlaying.street,
         fontFamily = BrandFontFamily,

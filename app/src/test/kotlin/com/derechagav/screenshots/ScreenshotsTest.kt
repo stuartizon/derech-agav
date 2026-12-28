@@ -241,7 +241,7 @@ class ScreenshotsTest {
                         playing = true,
                         progress = 0.7f,
                     ),
-                    walk = WalkProgress(minutes = 18, storiesHeard = 5),
+                    walk = WalkProgress(storiesHeard = 5),
                 )
             }
         }
@@ -261,7 +261,7 @@ class ScreenshotsTest {
                         playing = true,
                         progress = 0.45f,
                     ),
-                    walk = WalkProgress(minutes = 12, storiesHeard = 5),
+                    walk = WalkProgress(storiesHeard = 5),
                 )
             }
         }
@@ -281,7 +281,7 @@ class ScreenshotsTest {
                         playing = true,
                         progress = 0.45f,
                     ),
-                    walk = WalkProgress(minutes = 12, storiesHeard = 5),
+                    walk = WalkProgress(storiesHeard = 5),
                 )
             }
         }
@@ -303,7 +303,7 @@ class ScreenshotsTest {
                         progress = 1f,
                         finished = true,
                     ),
-                    walk = WalkProgress(minutes = 12, storiesHeard = 5),
+                    walk = WalkProgress(storiesHeard = 5),
                 )
             }
         }
@@ -392,7 +392,7 @@ class ScreenshotsTest {
                     ),
                     controls = PlayerControls(),
                     onMinimize = {},
-                    walk = WalkProgress(minutes = 12, storiesHeard = 5),
+                    walk = WalkProgress(storiesHeard = 5),
                 )
             }
         }
@@ -412,7 +412,7 @@ class ScreenshotsTest {
                     ),
                     controls = PlayerControls(),
                     onMinimize = {},
-                    walk = WalkProgress(minutes = 12, storiesHeard = 5),
+                    walk = WalkProgress(storiesHeard = 5),
                 )
             }
         }
@@ -428,7 +428,7 @@ class ScreenshotsTest {
                     nowPlaying = null,
                     controls = PlayerControls(),
                     onMinimize = {},
-                    walk = WalkProgress(minutes = 0, storiesHeard = 0),
+                    walk = WalkProgress(storiesHeard = 0),
                 )
             }
         }
@@ -443,7 +443,7 @@ class ScreenshotsTest {
                     nowPlaying = null,
                     controls = PlayerControls(),
                     onMinimize = {},
-                    walk = WalkProgress(minutes = 0, storiesHeard = 0, finding = true),
+                    walk = WalkProgress(storiesHeard = 0, finding = true),
                 )
             }
         }
@@ -458,7 +458,7 @@ class ScreenshotsTest {
                     nowPlaying = null,
                     controls = PlayerControls(),
                     onMinimize = {},
-                    walk = WalkProgress(minutes = 0, storiesHeard = 0, offStreet = true),
+                    walk = WalkProgress(storiesHeard = 0, offStreet = true),
                 )
             }
         }
@@ -474,7 +474,6 @@ class ScreenshotsTest {
                     controls = PlayerControls(),
                     onMinimize = {},
                     walk = WalkProgress(
-                        minutes = 0,
                         storiesHeard = 0,
                         choices = listOf(
                             choice(456, "דיזנגוף", "Dizengoff", "Meir Dizengoff"),

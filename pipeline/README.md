@@ -357,7 +357,7 @@ A story with no image is left out. To add one, or change the one a story has, sa
 ./go add-image 1138 out/liessin.png --part 0.03 0.03 0.94 0.94
 ```
 
-It crops the image to the `--part` given: the left, top, width and height to use, each as a fraction of the image's. The one above cuts off the pale border Gemini tends to paint, and `--part 0 0 1 1` is the whole image. It makes it 768 by 768 pixels, about as wide as the full player shows it on a large phone, uploads it to R2 under its hash, and lists its hash. Look at the copy it saves as `out/images/<id>.webp`, and run it again with another part if the crop is wrong. Without a part, it crops square around the face, when OpenCV finds one, or else to the top of a tall image or the middle of a wide one.
+It crops the image to the `--part` given: the left, top, width and height to use, each as a fraction of the image's. The one above cuts off the pale border Gemini tends to paint, and `--part 0 0 1 1` is the whole image. It makes it 768 by 768 pixels, a little less than the full player shows it at on most phones, uploads it to R2 under its hash, and lists its hash. Look at the copy it saves as `out/images/<id>.webp`, and run it again with another part if the crop is wrong. Without a part, it crops square around the face, when OpenCV finds one, or else to the top of a tall image or the middle of a wide one.
 
 The tests in `tests/images/test_committed_images.py` check the list: that each image has a hash and is for a story, and that a photo's credit is whole.
 
