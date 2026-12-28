@@ -1,6 +1,7 @@
 package com.derechagav.stories
 
 import android.net.Uri
+import androidx.compose.ui.graphics.Color
 import com.derechagav.streets.Street
 import java.io.File
 import org.junit.Assert.assertEquals
@@ -99,6 +100,27 @@ class StoriesTest {
         val older = json.replace(""""image"""", """"picture"""")
 
         assertEquals(stories.forStreet(dizengoff), Stories.fromJson(older, recordingsDir).forStreet(dizengoff))
+    }
+
+    @Test
+    fun `a story has the color of its group`() {
+        val groups = """
+            "groups": [
+              {"name": "Artists and writers", "color": "#1F7F80", "cover": 240, "subgroups": [{"name": "Hebrew poets", "stories": [240]}]},
+              {"name": "Zionists, founders and leaders", "color": "#1F4E86", "cover": 740, "subgroups": [
+                {"name": "Herzl's circle", "stories": [740]}, {"name": "Mayors", "stories": [456]}
+              ]}
+            ],
+        """.trimIndent()
+        val grouped = Stories.fromJson(json.replace(""""stories": [""", """$groups "stories": ["""), recordingsDir)
+
+        assertEquals(Color(0xFF1F4E86), grouped.forStreet(dizengoff)!!.color)
+        assertEquals(Color(0xFF1F4E86), grouped.forStreetId(100)!!.color)
+    }
+
+    @Test
+    fun `a story from an older stories file, with no groups, has no color`() {
+        assertNull(stories.forStreet(dizengoff)!!.color)
     }
 
     @Test
