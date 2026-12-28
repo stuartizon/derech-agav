@@ -22,7 +22,7 @@ import com.derechagav.stories.NowPlaying
 import com.derechagav.stories.PlayerControls
 import com.derechagav.stories.recordedStory
 import com.derechagav.ui.theme.DerechAgavTheme
-import com.derechagav.ui.theme.Sand
+import com.derechagav.ui.theme.SkyTop
 import kotlin.math.abs
 import org.junit.Assert.assertTrue
 import org.junit.Rule
@@ -99,12 +99,12 @@ class StatusBarTest {
     }
 
     @Test
-    fun `About shows faintly behind the status bar, through the same sand over its image and the rest`() {
+    fun `About shows faintly behind the status bar, through its image's sky blue all the way down`() {
         show { AboutScreen(onBack = {}, useMobileData = false, onUseMobileDataChange = {}) }
-        assertFaintThrough(Sand)
+        assertFaintThrough(SkyTop)
 
         scroll()
 
-        assertFaintThrough(Sand)
+        assertFaintThrough(SkyTop)
     }
 }
