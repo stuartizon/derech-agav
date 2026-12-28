@@ -43,7 +43,7 @@ import com.derechagav.walk.Walk
 import com.derechagav.walk.WalkService
 import com.derechagav.walk.WalkSummarySheet
 import com.derechagav.walk.rememberStartWalk
-import com.derechagav.walk.rememberWalkProgress
+import com.derechagav.walk.progress
 import com.derechagav.walk.rememberWalk
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
@@ -157,7 +157,7 @@ fun AppScreens(
                         onSeek = playback::seekTo,
                     )
                 },
-                walk = rememberWalkProgress(theWalk),
+                walk = theWalk.progress,
                 onStartWalk = startWalk,
                 onEndWalk = { WalkService.end(context) },
                 onChooseStreet = theWalk::choose,

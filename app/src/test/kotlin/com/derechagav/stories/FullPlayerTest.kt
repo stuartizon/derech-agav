@@ -116,7 +116,7 @@ class FullPlayerTest {
     @Test
     fun `it's sand before a walk's first story`() {
         composeRule.setContent {
-            FullPlayer(nowPlaying = null, PlayerControls(), onMinimize = {}, walk = WalkProgress(minutes = 0, storiesHeard = 0))
+            FullPlayer(nowPlaying = null, PlayerControls(), onMinimize = {}, walk = WalkProgress(storiesHeard = 0))
         }
 
         assertEquals(Sand, background())
@@ -154,7 +154,7 @@ class FullPlayerTest {
     @Test
     fun `End walk's words are in the color of its story's group`() {
         composeRule.setContent {
-            FullPlayer(walkStory(1), PlayerControls(), onMinimize = {}, walk = WalkProgress(minutes = 12, storiesHeard = 2))
+            FullPlayer(walkStory(1), PlayerControls(), onMinimize = {}, walk = WalkProgress(storiesHeard = 2))
         }
 
         assertEquals(burgundy, wordsColor("End walk"))
@@ -163,7 +163,7 @@ class FullPlayerTest {
     @Test
     fun `Cancel's words are ink before a walk's first story`() {
         composeRule.setContent {
-            FullPlayer(nowPlaying = null, PlayerControls(), onMinimize = {}, walk = WalkProgress(minutes = 0, storiesHeard = 0))
+            FullPlayer(nowPlaying = null, PlayerControls(), onMinimize = {}, walk = WalkProgress(storiesHeard = 0))
         }
 
         assertEquals(Ink, wordsColor("Cancel"))

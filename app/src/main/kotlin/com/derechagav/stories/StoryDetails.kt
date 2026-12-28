@@ -18,7 +18,6 @@ import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.min
 import androidx.compose.ui.unit.sp
 import com.derechagav.ui.theme.BrandFontFamily
 
@@ -32,9 +31,10 @@ fun StoryDetails(nowPlaying: NowPlaying, controls: PlayerControls, pager: PagerS
     BoxWithConstraints(
         Modifier
             .fillMaxWidth()
-            .padding(top = 14.dp),
+            .padding(top = 4.dp),
     ) {
-        val side = min(maxWidth - 56.dp, 300.dp)
+        // As wide as the name and controls below.
+        val side = maxWidth - 56.dp
         // Only the portrait swipes between the walk's stories; the rest changes with it.
         StoryPager(nowPlaying, controls.onNext, controls.onPrevious, Modifier.testTag("portrait"), pager) { shown ->
             Column(horizontalAlignment = Alignment.CenterHorizontally, modifier = Modifier.fillMaxWidth()) {
