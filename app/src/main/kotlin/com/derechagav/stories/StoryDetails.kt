@@ -14,7 +14,6 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
@@ -42,9 +41,7 @@ fun StoryDetails(nowPlaying: NowPlaying, controls: PlayerControls, pager: PagerS
                     story = shown.story,
                     shape = RoundedCornerShape(24.dp),
                     fontSize = 96.sp,
-                    modifier = Modifier
-                        .size(side)
-                        .shadow(12.dp, RoundedCornerShape(24.dp)),
+                    modifier = Modifier.size(side),
                 )
                 // The same height with or without a line under it, so the name doesn't move between stories.
                 Box(contentAlignment = Alignment.Center, modifier = Modifier.padding(top = 4.dp).width(side).height(24.dp)) {
