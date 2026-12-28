@@ -6,13 +6,16 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.toPixelMap
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.semantics.SemanticsActions
+import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.DeviceConfigurationOverride
+import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.WindowInsets
 import androidx.compose.ui.test.captureToImage
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onNodeWithTag
-import androidx.compose.ui.test.performTouchInput
-import androidx.compose.ui.test.swipeUp
+import androidx.compose.ui.test.performSemanticsAction
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.core.graphics.Insets
 import androidx.core.view.WindowInsetsCompat
@@ -23,8 +26,9 @@ import com.derechagav.stories.PlayerControls
 import com.derechagav.stories.recordedStory
 import com.derechagav.ui.theme.DerechAgavTheme
 import com.derechagav.ui.theme.Sand
+import com.derechagav.ui.theme.SkyTop
 import kotlin.math.abs
-import org.junit.Assert.assertTrue
+import org.junit.Assert.assertEquals
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -55,33 +59,28 @@ class StatusBarTest {
         }
     }
 
-    private fun scroll() {
-        composeRule.onNodeWithTag("screen").performTouchInput { swipeUp() }
+    /** Scrolls the page by [distance], and lets anything it sets off finish. */
+    private fun scroll(distance: Dp) {
+        val pixels = with(composeRule.density) { distance.toPx() }
+        composeRule.onNode(SemanticsMatcher.keyIsDefined(SemanticsProperties.VerticalScrollAxisRange))
+            .performSemanticsAction(SemanticsActions.ScrollBy) { it(0f, pixels) }
         composeRule.waitForIdle()
     }
 
-    /**
-     * Checks no words or edges show behind the clock and icons, only soft patches near [color].
-     * The bottom of the status bar is left out, as the blur fades away there.
-     */
-    private fun assertFrosted(color: Color) {
+    /** How far the furthest color behind the status bar is from [color], where 1 is black to white. */
+    private fun furthestFrom(color: Color): Float {
         val pixels = composeRule.onNodeWithTag("screen").captureToImage().toPixelMap()
-        val height = with(composeRule.density) { 32.dp.roundToPx() }
-        var sharpest = 0f
+        val height = with(composeRule.density) { statusBar.roundToPx() }
         var furthest = 0f
-        for (y in 0 until height) for (x in 1 until pixels.width) {
-            sharpest = maxOf(sharpest, difference(pixels[x, y], pixels[x - 1, y]))
-            furthest = maxOf(furthest, difference(pixels[x, y], color))
+        for (y in 0 until height) for (x in 0 until pixels.width) {
+            val shown = pixels[x, y]
+            furthest = maxOf(furthest, abs(shown.red - color.red), abs(shown.green - color.green), abs(shown.blue - color.blue))
         }
-        assertTrue("edges of $sharpest show", sharpest < 0.04f)
-        assertTrue("up to $furthest away from $color", furthest < 0.35f)
+        return furthest
     }
 
-    /** How far apart two colors are, where 1 is black to white. */
-    private fun difference(a: Color, b: Color) = maxOf(abs(a.red - b.red), abs(a.green - b.green), abs(a.blue - b.blue))
-
     @Test
-    fun `the full player's text is blurred behind the status bar, in the story's color`() {
+    fun `the full player's text shows only faintly behind the status bar, through the story's color`() {
         val burgundy = Color(0xFF701A2E)
         val story = recordedStory(id = 1, name = "Rabbi Akiva", text = "A sage who began to study at forty. ".repeat(100))
         show {
@@ -92,17 +91,20 @@ class StatusBarTest {
             )
         }
 
-        scroll()
+        scroll(800.dp)
 
-        assertFrosted(burgundy)
+        assertEquals(0.2f, furthestFrom(burgundy), 0.05f)
     }
 
     @Test
-    fun `About is blurred behind the status bar, in sand`() {
+    fun `About has only its image behind the status bar at the top, and sand over it after a short scroll`() {
         show { AboutScreen(onBack = {}, useMobileData = false, onUseMobileDataChange = {}) }
+        assertEquals("sky at the top", 0f, furthestFrom(SkyTop), 0.03f)
 
-        scroll()
+        scroll(12.dp)
+        assertEquals("sand after a short scroll", 0f, furthestFrom(Sand), 0.21f)
 
-        assertFrosted(Sand)
+        scroll((-12).dp)
+        assertEquals("sky back at the top", 0f, furthestFrom(SkyTop), 0.03f)
     }
 }
