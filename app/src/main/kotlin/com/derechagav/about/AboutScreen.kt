@@ -31,6 +31,7 @@ import com.derechagav.stories.StoryUpdate
 import com.derechagav.ui.StatusBarCover
 import com.derechagav.ui.theme.InkSubtle
 import com.derechagav.ui.theme.Sand
+import com.derechagav.ui.theme.SkyTop
 
 /**
  * About, opened from My Tel Aviv: the app's name and version, who made it, where the stories are
@@ -93,7 +94,8 @@ fun AboutScreen(
             }
         }
     }
-    StatusBarCover { Sand }
+    // The sky of the image at the top, so it hardly shows until the page scrolls.
+    StatusBarCover { SkyTop }
     if (showLicenses) LicensesScreen(onBack = { showLicenses = false })
     if (askToReset) {
         ResetProgressDialog(
