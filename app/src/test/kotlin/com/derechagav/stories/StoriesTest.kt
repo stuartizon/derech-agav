@@ -131,10 +131,13 @@ class StoriesTest {
         val herzl = grouped.forStreetId(100)!!
         assertNotNull(grouped.forStreet(dizengoff)!!.image)
 
-        // Bialik's story isn't there, so Artists and writers has an empty subgroup. Nor is its image.
+        // Bialik's story isn't there, so Artists and writers has an empty subgroup.
         assertEquals(
             listOf(
-                StoryGroup("Artists and writers", Color(0xFF1F7F80), image = null, listOf(StorySubgroup("Hebrew poets", emptyList()))),
+                StoryGroup(
+                    "Artists and writers", Color(0xFF1F7F80), image = StoryImage(Uri.fromFile(File(recordingsDir, "bed.webp")).toString()),
+                    listOf(StorySubgroup("Hebrew poets", emptyList())),
+                ),
                 StoryGroup(
                     "Zionists, founders and leaders", Color(0xFF1F4E86), image = grouped.forStreet(dizengoff)!!.image,
                     listOf(
