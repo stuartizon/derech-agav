@@ -9,6 +9,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onRoot
 import androidx.test.core.app.ApplicationProvider
@@ -500,13 +501,12 @@ class ScreenshotsTest {
     fun `my tel aviv`() {
         // In the order of their sort names: Ahad Ha'am, Allenby, Alterman, Av, Ben Gurion...
         val stories = listOf(
-            "Ahad Ha'am" to "ahad-haam", "Edmund Allenby" to "allenby", "Nathan Alterman" to "alterman",
-            "Av" to null, "David Ben Gurion" to "ben-gurion", "Eliezer Ben Yehuda" to "ben-yehuda",
-            "Hayim Nahman Bialik" to "bialik", "Meir Dizengoff" to "dizengoff", "Zina Dizengoff" to null,
-            "Dr. Theodor Herzl" to "herzl", "Ibn Ezra (HaRa'ava)" to null, "Dr. Max Nordau" to null,
-        ).mapIndexed { i, (name, image) ->
-            recordedStory(id = i, name = name, text = "A story.").copy(image = image?.let(::testImage))
-        }
+            card("Ahad Ha'am", "ahad-haam", 0xFF1F7F80), card("Edmund Allenby", "allenby", 0xFF566673),
+            card("Nathan Alterman", "alterman", 0xFF1F7F80), card("Av", null, 0xFF4F7A3A),
+            card("David Ben Gurion", "ben-gurion", 0xFF1F4E86), card("Eliezer Ben Yehuda", "ben-yehuda", 0xFF566673),
+            card("Hayim Nahman Bialik", "bialik", 0xFF1F7F80), card("Meir Dizengoff", "dizengoff", 0xFF1F4E86),
+            card("Zina Dizengoff", null, 0xFF1F4E86), card("Dr. Theodor Herzl", "herzl", 0xFF1F4E86),
+        )
         showMyTelAviv(Collected(stories = stories, streets = 52, allStories = 1851, allStreets = 1930))
         capture("my-tel-aviv")
     }
@@ -514,14 +514,17 @@ class ScreenshotsTest {
     @Test
     fun `my tel aviv, searching the stories heard`() {
         val stories = listOf(
-            "Meir Dizengoff" to "dizengoff", "Dr. Theodor Herzl" to "herzl", "Zina Dizengoff" to null,
-        ).mapIndexed { i, (name, image) ->
-            recordedStory(id = i, name = name, text = "A story.").copy(image = image?.let(::testImage))
-        }
+            card("Meir Dizengoff", "dizengoff", 0xFF1F4E86), card("Dr. Theodor Herzl", "herzl", 0xFF1F4E86),
+            card("Zina Dizengoff", null, 0xFF1F4E86),
+        )
         showMyTelAviv(Collected(stories = stories, streets = 4, allStories = 1851, allStreets = 1930))
         composeRule.onNodeWithText("Search your stories").performTextInput("dizen")
         capture("my-tel-aviv-searching")
     }
+
+    /** A story heard, named [name], with a test [image] and the [color] of its group. */
+    private fun card(name: String, image: String?, color: Long) =
+        recordedStory(id = name.hashCode(), name = name, text = "A story.").copy(image = image?.let(::testImage), color = Color(color))
 
     @Test
     fun `my tel aviv before the first walk`() {

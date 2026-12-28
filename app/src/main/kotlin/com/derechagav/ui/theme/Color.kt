@@ -1,5 +1,6 @@
 package com.derechagav.ui.theme
 
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 
 // The Tel Aviv palette: sand, sea, bougainvillea and sunshine.
@@ -32,6 +33,18 @@ val WalkedBar = Color(0xFFF2A3C7)
 val Sunshine = Color(0xFFF5C242)
 val SunshineDark = Color(0xFF8A6410)
 val SunshineMist = Color(0xFFFFF1C7)
+
+/** The thin gold line on the cards in My Tel Aviv, as if light catches it in two places. */
+val GoldLine = Brush.linearGradient(
+    0f to Color(0xFFB07F2C),
+    0.25f to Color(0xFFEBCB79),
+    0.5f to Color(0xFFB8862F),
+    0.75f to Color(0xFFF0D48A),
+    1f to Color(0xFFA87525),
+)
+
+/** A card in My Tel Aviv whose story has no group. */
+val Steel = Color(0xFF566673)
 
 /** For things that are done and all well, such as the stories all being on the phone. */
 val Leaf = Color(0xFF1F7A3E)

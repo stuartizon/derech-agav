@@ -2,6 +2,8 @@ package com.derechagav.stories
 
 import android.content.Context
 import android.net.Uri
+import androidx.compose.ui.graphics.Color
+import androidx.core.graphics.toColorInt
 import com.derechagav.streets.Street
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
@@ -12,8 +14,9 @@ import kotlin.math.roundToLong
 /**
  * The story of who or what a street is named after, from the street guide: its [id], the
  * entry's permanent number, the English [name] of who or what
- * it's about, its English [text], its [recording], its [image], if it has one, and the name
- * it's sorted by in My Tel Aviv, [sortName], such as "Dizengoff, Meir".
+ * it's about, its English [text], its [recording], its [image], if it has one, the name
+ * it's sorted by in My Tel Aviv, [sortName], such as "Dizengoff, Meir", and the [color] of its
+ * group there, if the stories file has groups.
  */
 data class Story(
     val id: Int,
@@ -22,6 +25,7 @@ data class Story(
     val recording: Recording,
     val image: StoryImage? = null,
     val sortName: String = name,
+    val color: Color? = null,
 )
 
 /** A story's recording: the [uri] of its file, downloaded to the phone, and how long it is. */
@@ -74,27 +78,45 @@ class Stories(private val byStreetId: Map<Int, Story>) {
          * left out, so its streets wait until it is. One whose image isn't is told without it.
          */
         fun fromJson(json: String, recordingsDir: File): Stories {
-            val stories = JSONObject(json).getJSONArray("stories")
+            val file = JSONObject(json)
+            val colors = colors(file)
+            val stories = file.getJSONArray("stories")
             val byStreetId = mutableMapOf<Int, Story>()
             for (i in 0 until stories.length()) {
                 val story = stories.getJSONObject(i)
                 val recording = story.getJSONObject("recording")
-                val file = File(recordingsDir, "${recording.getString("sha256")}.mp3")
-                if (!file.exists()) continue
+                val audio = File(recordingsDir, "${recording.getString("sha256")}.mp3")
+                if (!audio.exists()) continue
                 val name = story.getString("name")
+                val id = story.getInt("id")
                 val told = Story(
-                    id = story.getInt("id"),
+                    id = id,
                     name = name,
                     // Older stories files have no sort name.
                     sortName = story.optString("sort_name").ifEmpty { name },
                     text = story.getString("text"),
-                    recording = Recording(uri = Uri.fromFile(file).toString(), seconds = recording.getDouble("seconds").toFloat()),
+                    recording = Recording(uri = Uri.fromFile(audio).toString(), seconds = recording.getDouble("seconds").toFloat()),
                     image = story.imageJson()?.let { image(it, recordingsDir) },
+                    color = colors[id],
                 )
                 val streets = story.getJSONArray("streets")
                 for (j in 0 until streets.length()) byStreetId[streets.getInt(j)] = told
             }
             return Stories(byStreetId)
+        }
+
+        /** The color of each story's group, by the story's ID. Older stories [file]s have no groups. */
+        private fun colors(file: JSONObject): Map<Int, Color> = buildMap {
+            val groups = file.optJSONArray("groups") ?: return@buildMap
+            for (i in 0 until groups.length()) {
+                val group = groups.getJSONObject(i)
+                val color = Color(group.getString("color").toColorInt())
+                val subgroups = group.getJSONArray("subgroups")
+                for (j in 0 until subgroups.length()) {
+                    val stories = subgroups.getJSONObject(j).getJSONArray("stories")
+                    for (k in 0 until stories.length()) put(stories.getInt(k), color)
+                }
+            }
         }
 
         /** The [image] a story lists, if it's downloaded to [dir]. */
