@@ -108,14 +108,17 @@ class Stories(private val byStreetId: Map<Int, Story>, val groups: List<StoryGro
                 val streets = story.getJSONArray("streets")
                 for (j in 0 until streets.length()) byStreetId[streets.getInt(j)] = told
             }
-            return Stories(byStreetId, groups.map { it.of(image(it.image, recordingsDir), bySubgroup) })
+            return Stories(byStreetId, groups.map { it.of(StoryImage(imageUri(it.image, recordingsDir)), bySubgroup) })
         }
 
         /** The image with this [key], if it's downloaded to [dir]. */
         private fun image(key: String, dir: File, caption: String? = null): StoryImage? {
-            val file = File(dir, "$key.webp")
-            return if (file.exists()) StoryImage(Uri.fromFile(file).toString(), caption) else null
+            return if (imageFile(key, dir).exists()) StoryImage(imageUri(key, dir), caption) else null
         }
+
+        private fun imageFile(key: String, dir: File) = File(dir, "$key.webp")
+
+        private fun imageUri(key: String, dir: File) = Uri.fromFile(imageFile(key, dir)).toString()
 
         /** The string at [key], or null if it's missing, null or empty. */
         private fun JSONObject.optStringOrNull(key: String): String? =

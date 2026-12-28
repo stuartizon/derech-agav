@@ -544,7 +544,7 @@ class ScreenshotsTest {
         val herzl = card("Dr. Theodor Herzl", "herzl", 0xFF1F4E86)
         val weiss = card("Akiva Arieh Weiss", "weiss", 0xFF1F4E86)
 
-        fun group(name: String, color: Long, image: StoryImage?, all: Int, vararg subgroups: CollectedSubgroup) =
+        fun group(name: String, color: Long, image: StoryImage, all: Int, vararg subgroups: CollectedSubgroup) =
             CollectedGroup(name, Color(color), image, all, subgroups.toList())
         Collected(
             stories = listOf(ahadHaam, allenby, alterman, av, benGurion, benYehuda, bialik, meirDizengoff, zinaDizengoff, herzl, weiss),
