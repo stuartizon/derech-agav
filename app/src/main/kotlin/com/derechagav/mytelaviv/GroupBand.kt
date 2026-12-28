@@ -15,7 +15,10 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.TextStyle
@@ -40,9 +43,17 @@ private val ImageSize = DpSize(120.dp, BandHeight)
 private val ImageRoom = 100.dp
 
 /**
+ * How much white lightens the band behind the image, from its left side to its right. It starts and
+ * ends gently, so no edge shows.
+ */
+private val Lightening = arrayOf(0f to 0f, 0.25f to 0.06f, 0.5f to 0.18f, 0.75f to 0.3f, 1f to 0.36f)
+    .map { (at, alpha) -> at to Color.White.copy(alpha = alpha) }
+    .toTypedArray()
+
+/**
  * A [group] on My Tel Aviv's main page: its name and how many of its stories you've heard, on its
- * color. Its image has a transparent background, so it stands on the same color. Tapping it opens
- * the group.
+ * color. Its image has a transparent background, so it stands on the same color, which gets lighter
+ * behind it. Tapping it opens the group.
  */
 @Composable
 fun GroupBand(group: CollectedGroup, onClick: () -> Unit, modifier: Modifier = Modifier) {
@@ -52,6 +63,7 @@ fun GroupBand(group: CollectedGroup, onClick: () -> Unit, modifier: Modifier = M
             .cardShadow(BandShape)
             .clip(BandShape)
             .background(group.color)
+            .drawBehind { lightenBehindImage() }
             .clickable(role = Role.Button, onClick = onClick),
     ) {
         AsyncImage(
@@ -87,4 +99,10 @@ fun GroupBand(group: CollectedGroup, onClick: () -> Unit, modifier: Modifier = M
             CollectedBar(group.share, color = Color.White, track = Color.White.copy(alpha = 0.35f), height = 5.dp)
         }
     }
+}
+
+private fun DrawScope.lightenBehindImage() {
+    val start = size.width - 150.dp.toPx()
+    val end = size.width - 40.dp.toPx()
+    drawRect(Brush.horizontalGradient(*Lightening, startX = start, endX = end))
 }

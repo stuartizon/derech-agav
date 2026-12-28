@@ -79,7 +79,7 @@ Each story group has a picture of its own, for its band on My Tel Aviv's main pa
 Gemini can't paint a transparent background, so make one in two steps:
 
 1. Ask for a picture 3 wide by 2 high, with the subject on the right and the background "one single, perfectly flat, even color", giving the group's color. No brush strokes, texture, gradient, light or shadow, and a clean, sharp outline.
-2. Make every pixel of that color transparent, softening the few in between at the outline. If something is cut off on the left, such as the ground, fade its left end.
+2. Make every pixel of that color transparent, softening the few in between at the outline. Whatever they stand on, such as a stone or the ground, should end in a clean, natural edge, not be cut off or fade.
 
 The text covers the left sixth of the picture, so keep that empty. Crop the picture close to the subject, to 768 by 512 pixels, and save it as WebP. `add-image` can't be used, because it makes images square and fills in what's transparent. Upload the picture to R2 as `app/images/<sha256>.webp`, and give its SHA-256 as the group's `image` in `pipeline/data/lookup/story-groups.json`.
 

@@ -85,7 +85,7 @@
       "id": "places",
       "name": "Places",
       "color": "#8E5230",
-      "image": "115750efd3394276b85789968487bafc3df8713fde3ec9e3c36924a9f94f4f7a",
+      "image": "962a63250356f1c421203a39a313337ad8a877c3dd029afbcb2744a39e47855b",
       "subgroups": [
         {"id": "neighborhoods", "name": "Tel Aviv's neighborhoods"},
         {"id": "farming-villages", "name": "First farming villages"},
@@ -139,7 +139,7 @@
       "id": "war",
       "name": "War and remembrance",
       "color": "#2E3138",
-      "image": "8df1511c702b538d0f30b52fa997e0696495b3674c8b5fa33607a39cede29652",
+      "image": "01bdc02ddbad6a3e5834df3449578dc341a3502c0370a1d4e4019ebf5f3f0310",
       "subgroups": [
         {"id": "remembrance", "name": "Remembrance"},
         {"id": "war-of-independence", "name": "War of Independence"},
