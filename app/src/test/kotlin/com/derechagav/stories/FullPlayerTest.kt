@@ -78,7 +78,8 @@ class FullPlayerTest {
 
         val arrow = composeRule.onNodeWithContentDescription("Minimize").getUnclippedBoundsInRoot()
         val handle = composeRule.onNodeWithTag("handle").getUnclippedBoundsInRoot()
-        assertEquals((handle.top + handle.bottom) / 2, (arrow.top + arrow.bottom) / 2)
+        // To within the half pixel lost by drawing on whole ones.
+        assertEquals((handle.top + handle.bottom).value / 2, (arrow.top + arrow.bottom).value / 2, 0.5f)
     }
 
     @Test

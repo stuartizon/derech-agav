@@ -3,7 +3,9 @@ package com.derechagav.stories
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.requiredSize
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.Icon
@@ -20,20 +22,23 @@ import com.derechagav.R
 
 /**
  * The top of the full player while a story shows: the handle it's pulled down by, and beside it
- * the arrow that [onMinimize]s it. There's nothing else, to leave the room to the picture.
+ * the arrow that [onMinimize]s it. There's nothing else, to leave the room to the picture. The
+ * arrow's touch area is taller than this, reaching over the phone's status bar and the gap below.
  */
 @Composable
 fun PlayerHeader(onMinimize: () -> Unit) {
-    Box(Modifier.fillMaxWidth()) {
+    Box(Modifier.fillMaxWidth().height(21.dp)) {
         Box(
             Modifier
-                .align(Alignment.TopCenter)
-                .padding(top = 8.dp)
+                .align(Alignment.Center)
                 .size(width = 40.dp, height = 5.dp)
                 .testTag("handle")
                 .background(Color.White.copy(alpha = 0.4f), CircleShape),
         )
-        IconButton(onClick = onMinimize, modifier = Modifier.padding(start = 12.dp).size(48.dp)) {
+        IconButton(
+            onClick = onMinimize,
+            modifier = Modifier.align(Alignment.CenterStart).padding(start = 12.dp).requiredSize(48.dp),
+        ) {
             Icon(
                 painter = painterResource(R.drawable.ic_minimize),
                 contentDescription = stringResource(R.string.player_minimize),

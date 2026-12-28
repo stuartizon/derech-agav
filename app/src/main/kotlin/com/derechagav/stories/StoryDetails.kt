@@ -30,7 +30,7 @@ fun StoryDetails(nowPlaying: NowPlaying, controls: PlayerControls, pager: PagerS
     BoxWithConstraints(
         Modifier
             .fillMaxWidth()
-            .padding(top = 4.dp),
+            .padding(top = 15.dp),
     ) {
         // As wide as the name and controls below.
         val side = maxWidth - 56.dp
@@ -50,7 +50,7 @@ fun StoryDetails(nowPlaying: NowPlaying, controls: PlayerControls, pager: PagerS
             }
         }
     }
-    StoryName(nowPlaying.story.name, Modifier.padding(top = 6.dp))
+    StoryName(nowPlaying.story.name, Modifier.padding(top = 16.dp))
     Text(
         text = nowPlaying.street,
         fontFamily = BrandFontFamily,
