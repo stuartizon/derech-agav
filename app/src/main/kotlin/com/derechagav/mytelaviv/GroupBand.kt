@@ -34,7 +34,10 @@ import com.derechagav.ui.theme.BrandFontFamily
 import com.derechagav.ui.theme.GoldLine
 
 private val BandShape = RoundedCornerShape(12.dp)
-/** An image as wide as this shows whole, and leaves room for a name on one line on a phone 360 dp wide. */
+/**
+ * How high a band is, and how wide its image, so the whole image shows and there's room for the
+ * name on one line, even on a phone 360 dp wide.
+ */
 private val BandHeight = 96.dp
 
 /**
