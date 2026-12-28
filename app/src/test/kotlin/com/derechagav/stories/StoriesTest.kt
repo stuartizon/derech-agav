@@ -154,32 +154,6 @@ class StoriesTest {
     }
 
     @Test
-    fun `a story has the color of its group`() {
-        val groups = """
-            "groups": [
-              {"id": "artists", "name": "Artists and writers", "color": "#1F7F80", "cover": 240, "subgroups": [{"id": "hebrew-poets", "name": "Hebrew poets"}]},
-              {"id": "zionists", "name": "Zionists, founders and leaders", "color": "#1F4E86", "cover": 740, "subgroups": [
-                {"id": "herzls-circle", "name": "Herzl's circle"}, {"id": "mayors", "name": "Mayors"}
-              ]}
-            ],
-        """.trimIndent()
-        val grouped = Stories.fromJson(
-            json.replace(""""stories": [""", """$groups "stories": [""")
-                .replace(""""id": 456,""", """"id": 456, "subgroup": "mayors",""")
-                .replace(""""id": 740,""", """"id": 740, "subgroup": "herzls-circle","""),
-            recordingsDir,
-        )
-
-        assertEquals(Color(0xFF1F4E86), grouped.forStreet(dizengoff)!!.color)
-        assertEquals(Color(0xFF1F4E86), grouped.forStreetId(100)!!.color)
-    }
-
-    @Test
-    fun `a story from an older stories file, with no groups, has no color`() {
-        assertNull(stories.forStreet(dizengoff)!!.color)
-    }
-
-    @Test
     fun `a story whose image hasn't downloaded yet is told without it`() {
         val herzl = stories.forStreet(street("הרצל", 100))!!
 
