@@ -41,22 +41,10 @@ fun downloadedRecordings(stories: String): File {
     return dir
 }
 
-/**
- * Meir Dizengoff's image, from Wikimedia Commons, cropped as the pipeline crops images, as if
- * downloaded.
- */
-fun dizengoffImage(): StoryImage {
-    val file = Files.createTempFile("dizengoff", ".webp").toFile().apply { deleteOnExit() }
-    StoryImage::class.java.getResourceAsStream("/images/dizengoff.webp")!!.use { input ->
-        file.outputStream().use { input.copyTo(it) }
-    }
-    return StoryImage(uri = Uri.fromFile(file).toString())
-}
+/** The app's image of Meir Dizengoff, as if downloaded. */
+fun dizengoffImage(): StoryImage = testImage("dizengoff")
 
-/**
- * A public-domain image from Wikimedia Commons, [name].webp in the test images, small and
- * cropped as the pipeline crops images, as if downloaded.
- */
+/** One of the app's images, [name].webp in the test images, as if downloaded. */
 fun testImage(name: String): StoryImage {
     val file = Files.createTempFile(name, ".webp").toFile().apply { deleteOnExit() }
     StoryImage::class.java.getResourceAsStream("/images/$name.webp")!!.use { input ->

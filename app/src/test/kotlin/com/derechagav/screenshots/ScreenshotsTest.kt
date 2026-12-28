@@ -524,7 +524,7 @@ class ScreenshotsTest {
     fun `my tel aviv, searching the stories heard`() {
         val stories = listOf(
             card("Meir Dizengoff", "dizengoff", 0xFF1F4E86), card("Dr. Theodor Herzl", "herzl", 0xFF1F4E86),
-            card("Zina Dizengoff", null, 0xFF1F4E86),
+            card("Zina Dizengoff", "zina-dizengoff", 0xFF1F4E86),
         )
         showMyTelAviv(Collected(stories = stories, streets = 4, allStories = 1851, allStreets = 1930))
         composeRule.onNodeWithText("Search your stories").performTextInput("dizen")
@@ -535,14 +535,14 @@ class ScreenshotsTest {
         val ahadHaam = card("Ahad Ha'am", "ahad-haam", 0xFF1F7F80)
         val allenby = card("Edmund Allenby", "allenby", 0xFF566673)
         val alterman = card("Nathan Alterman", "alterman", 0xFF1F7F80)
-        val av = card("Av", null, 0xFF4F7A3A)
+        val av = card("Av", "av", 0xFF4F7A3A)
         val benGurion = card("David Ben Gurion", "ben-gurion", 0xFF1F4E86)
         val benYehuda = card("Eliezer Ben Yehuda", "ben-yehuda", 0xFF566673)
         val bialik = card("Hayim Nahman Bialik", "bialik", 0xFF1F7F80)
         val meirDizengoff = card("Meir Dizengoff", "dizengoff", 0xFF1F4E86)
-        val zinaDizengoff = card("Zina Dizengoff", null, 0xFF1F4E86)
+        val zinaDizengoff = card("Zina Dizengoff", "zina-dizengoff", 0xFF1F4E86)
         val herzl = card("Dr. Theodor Herzl", "herzl", 0xFF1F4E86)
-        val weiss = card("Akiva Aryeh Weiss", null, 0xFF1F4E86)
+        val weiss = card("Akiva Arieh Weiss", "weiss", 0xFF1F4E86)
 
         fun group(name: String, color: Long, image: StoryImage, all: Int, vararg subgroups: CollectedSubgroup) =
             CollectedGroup(name, Color(color), image, all, subgroups.toList())
@@ -576,8 +576,8 @@ class ScreenshotsTest {
     }
 
     /** A story heard, named [name], with a test [image] and the [color] of its group. */
-    private fun card(name: String, image: String?, color: Long) =
-        recordedStory(id = name.hashCode(), name = name, text = "A story.").copy(image = image?.let(::testImage), color = Color(color))
+    private fun card(name: String, image: String, color: Long) =
+        recordedStory(id = name.hashCode(), name = name, text = "A story.").copy(image = testImage(image), color = Color(color))
 
     @Test
     fun `my tel aviv before the first walk`() {
@@ -701,11 +701,11 @@ class ScreenshotsTest {
     @Test
     fun `summing up a walk with many new stories`() {
         val illustrated = listOf(
-            "Meir Dizengoff" to null, "Hayim Nahman Bialik" to "bialik", "Theodor Herzl" to "herzl",
+            "Meir Dizengoff" to "dizengoff", "Hayim Nahman Bialik" to "bialik", "Theodor Herzl" to "herzl",
             "Ahad Ha'am" to "ahad-haam", "Edmund Allenby" to "allenby", "David Ben Gurion" to "ben-gurion",
             "Eliezer Ben Yehuda" to "ben-yehuda", "Nathan Alterman" to "alterman",
         ).mapIndexed { i, (name, image) ->
-            recordedStory(id = i, name = name, text = "A story.").copy(image = image?.let(::testImage) ?: dizengoffImage())
+            recordedStory(id = i, name = name, text = "A story.").copy(image = testImage(image))
         }
         val others = (1..22).map { recordedStory(id = 100 + it, name = "Person $it", text = "A story.") }
         showWalkSummary(WalkSummary(minutes = 130, streets = 41, newStreets = 30, newStories = others.take(3) + illustrated + others.drop(3)))
