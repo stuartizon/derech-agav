@@ -28,10 +28,12 @@ import androidx.compose.ui.unit.dp
 import com.derechagav.ui.theme.Sand
 import com.derechagav.walk.EndWalkBar
 import com.derechagav.walk.StreetChoice
+import com.derechagav.walk.CancelWalkButton
 import com.derechagav.walk.CantFindYou
 import com.derechagav.walk.HeadForAStreet
 import com.derechagav.walk.WaitingForFirstStory
 import com.derechagav.walk.StreetPicker
+import com.derechagav.walk.EndWalkButton
 import com.derechagav.walk.EndWalkDialog
 import com.derechagav.walk.WalkHeader
 import com.derechagav.walk.WalkProgress
@@ -108,12 +110,10 @@ fun FullPlayer(
             }
         }
         if (walk != null) {
-            EndWalkBar(
-                onEndWalk = { if (walk.storiesHeard > 0) confirmingEnd = true else onEndWalk() },
-                starting = starting,
-                color = color,
-                modifier = Modifier.align(Alignment.BottomCenter),
-            )
+            val end = { if (walk.storiesHeard > 0) confirmingEnd = true else onEndWalk() }
+            EndWalkBar(color, Modifier.align(Alignment.BottomCenter)) {
+                if (starting) CancelWalkButton(onClick = end) else EndWalkButton(onClick = end, color = color)
+            }
         }
     }
     if (confirmingEnd && walk != null) {

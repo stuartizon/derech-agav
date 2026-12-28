@@ -13,12 +13,11 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 
 /**
- * End walk, floating at the bottom of the player, with the page fading out into the player's
- * [color] behind it so the button stands clear of the text going under it. It's Cancel while the
- * walk is [starting].
+ * Floats the [button] that ends or cancels the walk at the bottom of the player, with the page
+ * fading out into the player's [color] behind it so it stands clear of the text going under it.
  */
 @Composable
-fun EndWalkBar(onEndWalk: () -> Unit, starting: Boolean, color: () -> Color, modifier: Modifier = Modifier) {
+fun EndWalkBar(color: () -> Color, modifier: Modifier = Modifier, button: @Composable () -> Unit) {
     Box(
         contentAlignment = Alignment.Center,
         modifier = modifier
@@ -30,6 +29,6 @@ fun EndWalkBar(onEndWalk: () -> Unit, starting: Boolean, color: () -> Color, mod
             .navigationBarsPadding()
             .padding(top = 40.dp, bottom = 18.dp),
     ) {
-        EndWalkButton(onClick = onEndWalk, color = color, starting = starting)
+        button()
     }
 }
