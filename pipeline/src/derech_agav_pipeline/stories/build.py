@@ -8,6 +8,10 @@ them), and the permanent IDs of the streets that tell it (`streets`). The app fi
 the street you're on by the street's ID. Recordings and images are on R2 under their SHA-256, so
 the file gives no addresses: the app makes them from the base address in the manifest.
 
+The file also has the `groups` My Tel Aviv shows the stories in, in order. Each has its `name`,
+its `color`, the ID of the story whose image is its `cover`, and its `subgroups`, each with a
+`name` and the IDs of its `stories`.
+
 Only stories the app can play go in: those with a recording and at least one street. `format`
 says which shape the file has, so an app never reads a shape it doesn't understand.
 """
@@ -27,9 +31,10 @@ def build_stories(
     images: dict,
     rows: list[dict],
     sort_names: dict,
+    groups: dict,
 ) -> dict:
     """The stories, from the translated guide, the Hebrew guide, recordings, images,
-    the street index and the sort names written by hand."""
+    the street index, the sort names written by hand and the story groups."""
     recorded = recordings["recordings"]
     listed = images["images"]
     people = {entry["id"] for entry in hebrew["entries"] if is_person(entry)}
@@ -56,7 +61,11 @@ def build_stories(
         for key in [str(entry["id"])]
         if key in recorded and entry["id"] in streets
     ]
-    return {"format": FORMAT, "stories": sorted(stories, key=lambda story: story["id"])}
+    return {
+        "format": FORMAT,
+        "groups": _groups(groups, {story["id"] for story in stories}),
+        "stories": sorted(stories, key=lambda story: story["id"]),
+    }
 
 
 def write_stories(
@@ -66,6 +75,7 @@ def write_stories(
     images_path: Path,
     index_path: Path,
     sort_names_path: Path,
+    groups_path: Path,
     out: Path,
 ) -> dict:
     """Build the stories from these files and write them to `out`. Returns the stories."""
@@ -76,10 +86,28 @@ def write_stories(
         json.loads(images_path.read_text()),
         json.loads(index_path.read_text())["streets"],
         json.loads(sort_names_path.read_text()),
+        json.loads(groups_path.read_text()),
     )
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps(stories, ensure_ascii=False, separators=(",", ":")))
     return stories
+
+
+def _groups(groups: dict, told: set[int]) -> list[dict]:
+    """The groups, with only the stories [told], and without subgroups that have none."""
+    return [
+        {
+            "name": group["name"],
+            "color": group["color"],
+            "cover": group["cover"],
+            "subgroups": [
+                {"name": subgroup["name"], "stories": stories}
+                for subgroup in group["subgroups"]
+                if (stories := [int(key) for key in subgroup["stories"] if int(key) in told])
+            ],
+        }
+        for group in groups["groups"]
+    ]
 
 
 def _opened_text(entry: dict) -> str:

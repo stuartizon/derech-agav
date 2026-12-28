@@ -21,13 +21,14 @@ The pipeline works from four outside sources:
 - `street-index.json`: one row for each street, with its permanent ID (see [Street IDs](#street-ids)), the ID of the guide entry that tells its story (see [Matching it to the streets](#matching-it-to-the-streets)), and its English name (see [English names](#english-names)). The refresh workflow drafts rows for new streets, for a person to check (see [Checking new streets](#checking-new-streets)), but every other change is made by hand.
 - `images.json`: each story's image, by its SHA-256 on R2, and what it shows, if that needs explaining (see [The images](#the-images)).
 - `sort-names.json`: the names My Tel Aviv sorts the stories by, for the few stories the rules get wrong (see [Sort names](#sort-names)).
+- `story-groups.json`: the groups My Tel Aviv shows the stories in (see [Story groups](#story-groups)).
 
 `data/processed/` holds what our code makes from the sources, with fixes made by hand that later runs keep:
 
 - `street-guide.en.json`: the guide's English translation (see [Translating it](#translating-it)).
 - `recordings.json`: the stories recorded so far, by story ID, each with its MP3's SHA-256 on R2 (see [Recording the stories](#recording-the-stories)).
 
-The map, the street shapes and the stories file aren't committed. CI builds the map and street shapes from the pinned extract and uploads them to Cloudflare R2, and the manifest points the app to them (see [The map](#the-map)). CI builds the stories file from the translation, the recordings, the images and the street index, and publishes it to R2, where the app downloads it (see [The stories file](#the-stories-file)).
+The map, the street shapes and the stories file aren't committed. CI builds the map and street shapes from the pinned extract and uploads them to Cloudflare R2, and the manifest points the app to them (see [The map](#the-map)). CI builds the stories file from the translation, the recordings, the images, the street index and the story groups, and publishes it to R2, where the app downloads it (see [The stories file](#the-stories-file)).
 
 ## How the steps fit together
 
@@ -61,6 +62,7 @@ flowchart TD
     images("data/lookup/images.json")
     guide("data/raw/street-guide.json")
     sortNames("data/lookup/sort-names.json")
+    storyGroups("data/lookup/story-groups.json")
     style("src/.../map/style.json")
     tiles("app/map/&lt;sha256&gt;.pmtiles")
     shapes("app/street-shapes/&lt;sha256&gt;.geojson")
@@ -74,7 +76,7 @@ flowchart TD
     neighborhoods --> buildShapes
     buildMap --> tiles
     buildShapes --> shapes
-    english & guide & recordings & streetIndex & sortNames & images --> buildStories --> stories
+    english & guide & recordings & streetIndex & sortNames & storyGroups & images --> buildStories --> stories
     stories & audio & images & style & tiles & shapes --> buildManifest --> manifest
 
     classDef step fill:#E8E8E8,stroke:#6B6B6B,color:#1E2A3A
@@ -82,7 +84,7 @@ flowchart TD
     classDef repo fill:#7FB8E6,stroke:#1D5FA8,color:#1E2A3A
     class buildMap,buildShapes,buildStories,buildManifest step
     class r2osm,tiles,shapes,audio,images,stories,manifest r2
-    class streetIndex,neighborhoods,english,guide,sortNames,recordings,images,style repo
+    class streetIndex,neighborhoods,english,guide,sortNames,storyGroups,recordings,images,style repo
 ```
 
 ### Refreshing the OpenStreetMap data
@@ -385,7 +387,7 @@ Most streets with no entry are numbered streets, bridges, parks and squares. Mos
 
 ## The stories file
 
-`./go build-stories` writes `out/stories.json`, everything the app needs about the stories it plays ([ADR 0033](../docs/adr/0033-keep-stories-in-their-own-file-found-by-street-id.md)). It has a `format` number, for the file's shape, and a `stories` list, sorted by ID, each with:
+`./go build-stories` writes `out/stories.json`, everything the app needs about the stories it plays ([ADR 0033](../docs/adr/0033-keep-stories-in-their-own-file-found-by-street-id.md)). It has a `format` number, for the file's shape, the `groups` My Tel Aviv shows the stories in (see [Story groups](#story-groups)), and a `stories` list, sorted by ID, each with:
 
 - `id`: the guide entry's permanent number, which identifies the story (see [The street guide](#the-street-guide)). It isn't shown: the app uses it to play each story once per walk, to list the walk's stories and as the lock screen's media ID. It's a number of our own rather than the English name or the Hebrew heading because the English names aren't unique (two stories are both "Beersheba") and change when names are respelled (Judah Leib became Yehuda Leib), and a few headings head two entries and can change when the guide is fixed. The street index's `story` points to it too. It isn't a street ID: one story can belong to several streets, like Nordau Boulevard and Nordau Alley.
 - `name`: the English name of who or what it's about, from the translation.
@@ -411,6 +413,12 @@ My Tel Aviv lists the stories you've heard in alphabetical order, the way you'd 
 - Everything else is sorted by its name: places, months, words, groups and Talmudic sages.
 
 The rules can't tell everything: some people in the guide have no dates and no comma, a surname can be two words (Lloyd George), and some people are known by their given name (Leonardo da Vinci). `data/lookup/sort-names.json` gives these by hand, by story ID, with the story's English `name`, to tell people which it is, and its `sort_name`. To change how a story is sorted, add or edit its entry. A run of `./go test` checks each entry is for a story, by ID and English name, and that each still differs from what the rules give, so the list only holds what the rules get wrong.
+
+### Story groups
+
+My Tel Aviv shows the stories in groups, such as Places, split into subgroups, such as Kibbutzim. `data/lookup/story-groups.json` lists them by hand, in the order the app shows them. Each group has its `name`, the `color` of its cards, dark enough for white text, and its `cover`, the ID of the story whose image stands for it. Each subgroup has its `name` and its `stories`, by ID, with each one's English name, to tell people which it is.
+
+To move a story, move its line. A new story needs adding to a subgroup: `./go test` fails if a story the app plays is in none, if one is in two, or if a name differs from the translation. `build-stories` puts the groups in the stories file with only the IDs, so they can change without a new app.
 
 ### Publishing the stories and the map
 
