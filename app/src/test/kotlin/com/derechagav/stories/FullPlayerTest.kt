@@ -17,9 +17,11 @@ import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.text.TextLayoutResult
+import androidx.compose.ui.unit.dp
 import com.derechagav.ui.theme.Ink
 import com.derechagav.ui.theme.Sand
 import com.derechagav.ui.theme.Sea
+import com.derechagav.ui.theme.SeaLight
 import com.derechagav.walk.WalkProgress
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
@@ -56,6 +58,26 @@ class FullPlayerTest {
         composeRule.waitForIdle()
 
         assertEquals(short, composeRule.onNodeWithContentDescription("Pause").getBoundsInRoot().top)
+    }
+
+    @Test
+    fun `the picture is as wide as the controls`() {
+        composeRule.setContent { FullPlayer(playing("Meir Dizengoff", "Dizengoff"), PlayerControls(), onMinimize = {}) }
+
+        val portrait = composeRule.onNodeWithTag("portrait").captureToImage().toPixelMap()
+        val middle = portrait.width / 2
+        // With no image, it's a square of light sea.
+        assertEquals(SeaLight, portrait[29, middle])
+        assertEquals(SeaLight, portrait[portrait.width - 30, middle])
+    }
+
+    @Test
+    fun `the arrow is at the very top, with the picture right under it`() {
+        composeRule.setContent { FullPlayer(playing("Meir Dizengoff", "Dizengoff"), PlayerControls(), onMinimize = {}) }
+
+        val arrow = composeRule.onNodeWithContentDescription("Minimize").getBoundsInRoot()
+        assertEquals(0.dp, arrow.top)
+        assertEquals(arrow.bottom + 4.dp, composeRule.onNodeWithTag("portrait").getBoundsInRoot().top)
     }
 
     private val blue = Color(0xFF1F4E86)
