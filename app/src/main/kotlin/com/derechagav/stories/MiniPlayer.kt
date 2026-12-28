@@ -49,11 +49,10 @@ fun MiniPlayer(
         Column(Modifier.clickable(onClickLabel = stringResource(R.string.player_open), onClick = onOpen)) {
             Row(
                 verticalAlignment = Alignment.CenterVertically,
-                modifier = Modifier.padding(start = 4.dp, top = 4.dp, end = 6.dp, bottom = 4.dp),
+                modifier = Modifier.padding(start = 8.dp, top = 4.dp, end = 6.dp, bottom = 4.dp),
             ) {
                 Portrait(
                     story = nowPlaying.story,
-                    // The card's corners less the border, so the two curves run parallel.
                     shape = RoundedCornerShape(10.dp),
                     fontSize = 18.sp,
                     modifier = Modifier.size(56.dp),

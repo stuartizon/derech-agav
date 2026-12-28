@@ -9,7 +9,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 
-/** How far through the story it is, as a thin line along the bottom. */
+/** How far through the story it is, as a thin line along the bottom, starting in line with the picture. */
 @Composable
 fun MiniProgressLine(nowPlaying: NowPlaying) {
     LinearProgressIndicator(
@@ -19,7 +19,7 @@ fun MiniProgressLine(nowPlaying: NowPlaying) {
         gapSize = 0.dp,
         drawStopIndicator = {},
         modifier = Modifier
-            .padding(start = 10.dp, end = 10.dp, bottom = 6.dp)
+            .padding(start = 8.dp, end = 8.dp, bottom = 6.dp)
             .fillMaxWidth()
             .height(3.dp),
     )
