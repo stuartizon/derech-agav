@@ -17,7 +17,6 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
-import androidx.compose.ui.BiasAlignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
@@ -35,10 +34,11 @@ import com.derechagav.ui.theme.BrandFontFamily
 import com.derechagav.ui.theme.GoldLine
 
 private val BandShape = RoundedCornerShape(12.dp)
+/**
+ * How high a band is, and how wide its image, so the whole image shows and there's room for the
+ * name on one line, even on a phone 360 dp wide.
+ */
 private val BandHeight = 96.dp
-
-/** The image is cropped at the top and bottom, but less at the top, where the faces are. */
-private val NearTheTop = BiasAlignment(horizontalBias = 0f, verticalBias = -0.5f)
 
 /**
  * A [group] on My Tel Aviv's main page: its name and how many of its stories you've heard, on its
@@ -86,8 +86,7 @@ fun GroupBand(group: CollectedGroup, onClick: () -> Unit, modifier: Modifier = M
                 model = it.uri,
                 contentDescription = null,
                 contentScale = ContentScale.Crop,
-                alignment = NearTheTop,
-                modifier = Modifier.width(118.dp).fillMaxHeight(),
+                modifier = Modifier.width(BandHeight).fillMaxHeight(),
             )
         }
     }
