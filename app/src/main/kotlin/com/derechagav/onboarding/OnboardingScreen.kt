@@ -47,7 +47,6 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.derechagav.R
-import com.derechagav.ui.BeachStatusBarCover
 import com.derechagav.ui.theme.BougainvilleaDark
 import com.derechagav.ui.theme.BougainvilleaMist
 import com.derechagav.ui.theme.DerechAgavTheme
@@ -73,8 +72,7 @@ fun OnboardingScreen(onGetStarted: () -> Unit, modifier: Modifier = Modifier) {
             val minHeroHeight = WindowInsets.statusBars.asPaddingValues().calculateTopPadding() + 200.dp
             val heroHeight = maxOf(maxHeight - textHeight, minHeroHeight)
 
-            val scroll = rememberScrollState()
-            Column(modifier = Modifier.verticalScroll(scroll)) {
+            Column(modifier = Modifier.verticalScroll(rememberScrollState())) {
                 Box(
                     modifier = Modifier
                         .fillMaxWidth()
@@ -132,7 +130,6 @@ fun OnboardingScreen(onGetStarted: () -> Unit, modifier: Modifier = Modifier) {
                     }
                 }
             }
-            BeachStatusBarCover(scroll, imageHeight = { with(density) { heroHeight.roundToPx() } })
         }
 
         Column(

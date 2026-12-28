@@ -60,7 +60,7 @@ Street labels are plain white, and streets with only a municipal number have non
 - **Map buttons:** My location is a white floating action button; My Tel Aviv is a round avatar.
 - **Dialogs:** text buttons on the right.
 - **Disabled:** solid grey with white words, so it still shows over the map.
-- **Behind the phone's clock and icons:** a see-through strip in the page's own color, so you can see the full player and About moving under them and still read them. Over the beach image it starts as sky and blends into sand as the image scrolls away. The map has no strip.
+- **Behind the phone's clock and icons:** a see-through strip in the page's own color, so you can see the full player and About moving under them and still read them. The map has no strip.
 - **Floating cards** (banners, mini player, End walk) share one soft shadow.
 
 ## Images
