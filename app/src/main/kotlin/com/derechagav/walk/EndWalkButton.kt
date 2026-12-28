@@ -15,20 +15,21 @@ import com.derechagav.ui.theme.Ink
 
 /**
  * End walk, at the bottom of the full player: Material's elevated button, a white pill with a
- * stop square in the player's [color] before the words. While the walk is still [starting], before
- * its first story, it's Cancel, with no square because nothing is playing yet.
+ * stop square before the words, both in the player's [color]. While the walk is still [starting],
+ * before its first story, it's Cancel in ink, with no square because nothing is playing yet.
  */
 @Composable
 fun EndWalkButton(onClick: () -> Unit, color: () -> Color, modifier: Modifier = Modifier, starting: Boolean = false) {
-    // Ink rather than Material's pink words, which are too faint on white.
     ElevatedButton(
         onClick = onClick,
+        // For the ripple. Material's own is pink.
         colors = ButtonDefaults.elevatedButtonColors(contentColor = Ink),
         modifier = modifier.heightIn(min = 56.dp),
     ) {
         if (!starting) StopSquare(color)
         Text(
             text = stringResource(if (starting) R.string.walk_cancel else R.string.walk_end),
+            color = if (starting) Ink else color(),
             modifier = Modifier.padding(start = 12.dp, end = if (starting) 12.dp else 6.dp),
         )
     }

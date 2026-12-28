@@ -50,7 +50,7 @@ Street labels are plain white, and streets with only a municipal number have non
 - **Main action:** a filled pink pill, such as Get started. White on a coloured background, like the blue banner.
 - **Secondary:** a tonal pill in deeper sand, such as Send feedback.
 - **Start a walk:** a pink floating action button stretched into a bar, as wide as the mini player that replaces it.
-- **End walk:** an elevated white pill with ink words and a stop square in the color of the story's group, floating over the full player's text, which fades out behind it, so it's clear there's more to scroll to. The square is taller than the words, so it isn't mistaken for a bullet point. Before the first story it's Cancel, with words only.
+- **End walk:** an elevated white pill with its words and a stop square in the color of the story's group, floating over the full player's text, which fades out behind it, so it's clear there's more to scroll to. The square is taller than the words, so it isn't mistaken for a bullet point. Before the first story it's Cancel, in ink, with no square.
 - **Stop in the mini player:** a bare white icon that ends the walk, not only the story, after asking. It sits inside play/pause, which keeps the corner.
 - **Mini player:** in the color of its story's group, like the story's [card](#story-cards), with everything on it in white.
 - **Full player:** in the same color, with everything on it in white too, and the story's text straight on the color, with no card. Between stories, the color blends into the next one's as the picture slides, following the finger on a swipe. The phone's own icons at the top turn white. Before a walk's first story there's no group, so it's sand.
