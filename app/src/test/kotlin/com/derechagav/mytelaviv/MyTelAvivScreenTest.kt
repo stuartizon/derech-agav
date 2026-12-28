@@ -2,9 +2,6 @@ package com.derechagav.mytelaviv
 
 import androidx.activity.OnBackPressedDispatcher
 import androidx.activity.compose.LocalOnBackPressedDispatcherOwner
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.test.DeviceConfigurationOverride
 import androidx.compose.ui.test.WindowInsets
@@ -67,31 +64,14 @@ class MyTelAvivScreenTest {
     }
 
     @Test
-    fun `before the first walk, says the stories collect here, without tabs`() {
+    fun `before the first story, says the stories collect here, without counts or tabs`() {
         show(Collected(stories = emptyList(), streets = 0, allStories = 1851, allStreets = 1930))
 
         composeRule.onNodeWithText("Your stories collect here").assertIsDisplayed()
+        composeRule.onAllNodesWithText("stories heard").assertCountEquals(0)
+        composeRule.onAllNodesWithText("streets colored in").assertCountEquals(0)
         composeRule.onAllNodesWithText("Stories").assertCountEquals(0)
         composeRule.onAllNodesWithText("Neighborhoods").assertCountEquals(0)
-    }
-
-    @Test
-    fun `leaves out how many there are until the stories have downloaded, without moving anything`() {
-        var all by mutableStateOf(0)
-        composeRule.setContent {
-            DerechAgavTheme {
-                val collected = Collected(stories = emptyList(), streets = 0, allStories = all, allStreets = all)
-                MyTelAvivScreen(collected, onBack = {}, onAbout = {})
-            }
-        }
-        val message = composeRule.onNodeWithText("Your stories collect here")
-        val top = message.getUnclippedBoundsInRoot().top
-        composeRule.onAllNodesWithText("of 0").assertCountEquals(0)
-
-        all = 1851
-
-        composeRule.onAllNodesWithText("of 1,851").assertCountEquals(2)
-        assertEquals(top, message.getUnclippedBoundsInRoot().top)
     }
 
     @Test
