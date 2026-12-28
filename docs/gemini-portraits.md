@@ -72,6 +72,17 @@ Gemini tends to paint a pale, ragged border, even when told not to. That `--part
 
 Then commit `images.json` and open a pull request (see [The images](../pipeline/README.md#the-images)).
 
+## The story groups
+
+Each story group has a picture of its own, for its band on My Tel Aviv's main page. It shows there at only 80 dp, so keep it simpler than a story's: one or two well-known people from the chest up, or one or two things. They stand straight on the band's color, so the picture has a transparent background. For two people, attach both their portraits, and dress them differently enough to tell apart.
+
+Gemini can't paint a transparent background, so make one in two steps:
+
+1. Ask for a picture 3 wide by 2 high, with the subject on the right and the background "one single, perfectly flat, even color", giving the group's color. No brush strokes, texture, gradient, light or shadow, and a clean, sharp outline.
+2. Make every pixel of that color transparent, softening the few in between at the outline. Whatever they stand on, such as a stone or the ground, should end in a clean, natural edge, not be cut off or fade.
+
+Crop it so the subject starts about a quarter of the way in, to line up with the other groups and stay clear of the text. Save it as WebP, 768 by 512 pixels. `add-image` can't be used, because it makes images square and fills in what's transparent. Upload the picture to R2 as `app/images/<sha256>.webp`, and give its SHA-256 as the group's `image` in `pipeline/data/lookup/story-groups.json`.
+
 ## Keeping a likeness
 
 When there's a real image of the person's face, use the one that shows their best-known look. Attach it second, start the style guide paragraph with "The first attached picture", begin the subject with "the man in the second attached picture" (or "the woman"), describe the face in words too, and end the prompt with:

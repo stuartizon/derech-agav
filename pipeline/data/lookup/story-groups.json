@@ -4,7 +4,7 @@
       "id": "zionists",
       "name": "Zionists and founders",
       "color": "#1F4E86",
-      "image": "b73f21257d18c1f79565f7ddb8bf74308b1ade0966495ed00eff029628d5f2df",
+      "image": "78afb561fa29c893fb1c6d73ba2a6de9e86b2f21f60603c6e1ec5d1866196c22",
       "subgroups": [
         {"id": "herzls-circle", "name": "Herzl's circle"},
         {"id": "world-zionists", "name": "Zionists around the world"},
@@ -26,7 +26,7 @@
       "id": "sages",
       "name": "Sages and rabbis",
       "color": "#701A2E",
-      "image": "f95e905369d0dfb74829c4baff809f9b231a1f2bd79373fc5343cf6b335feb20",
+      "image": "990662dcf294d7c5a2487dbefc5ef07faa3511385a8503927c2b95e8ac098008",
       "subgroups": [
         {"id": "mishnah-sages", "name": "Sages of the Mishnah"},
         {"id": "talmud-sages", "name": "Sages of the Talmud"},
@@ -43,7 +43,7 @@
       "id": "nature",
       "name": "Nature and everyday life",
       "color": "#4F7A3A",
-      "image": "36627c9374ba3cd2974c164da2fb30000cfbb183e4950e15362a4f905bd20665",
+      "image": "fa4ecb2f88dc55ed049da9142f3854ed7be3b2635d39a101964265392de495cd",
       "subgroups": [
         {"id": "trees", "name": "Trees, fruit and grain"},
         {"id": "wildflowers", "name": "Wildflowers"},
@@ -63,7 +63,7 @@
       "id": "thinkers",
       "name": "Scientists and thinkers",
       "color": "#566673",
-      "image": "e78fd3c5e6bbe0f05f868b25ae8085d066ce62582def0e9d19c4cd28e8cbb08e",
+      "image": "4f2761191e37cfe35663c935876999a8c358a91faf47bcaac4e4b902e1424713",
       "subgroups": [
         {"id": "historians", "name": "Historians and researchers"},
         {"id": "journalists", "name": "Journalists and publishers"},
@@ -85,7 +85,7 @@
       "id": "places",
       "name": "Places",
       "color": "#8E5230",
-      "image": "de0127938dd1ab9dade91442c923d12c9d4bd7a6a44483f57e20f60aa1209432",
+      "image": "0f88223556b557e74631989096e696c9bf5a2cd789edfd2327379a935e1b407b",
       "subgroups": [
         {"id": "neighborhoods", "name": "Tel Aviv's neighborhoods"},
         {"id": "farming-villages", "name": "First farming villages"},
@@ -100,7 +100,7 @@
       "id": "bible",
       "name": "The Bible and its land",
       "color": "#5B3A7E",
-      "image": "5f927347a3cd9a1e3cf1b719f5b6b8bf8bfd9780f13559718cab61b22ef39c42",
+      "image": "598f31363b7ed703109ee82cca9e3701bb31d7a0599c81438af16b23faf29780",
       "subgroups": [
         {"id": "tribes", "name": "Tribes and Bible stories"},
         {"id": "judges", "name": "Judges and heroes"},
@@ -117,7 +117,7 @@
       "id": "artists",
       "name": "Artists and writers",
       "color": "#1F7F80",
-      "image": "53caeeb1d77ddd8ef8ebf78ce63b4af22eca420d6c41c173097031657131c831",
+      "image": "d32e4a58e6c43dde7b80dc93afef2d1cb66bc4f6e3716a1f15c86e43834da347",
       "subgroups": [
         {"id": "musicians", "name": "Musicians and composers"},
         {"id": "music", "name": "Music and song"},
@@ -139,7 +139,7 @@
       "id": "war",
       "name": "War and remembrance",
       "color": "#2E3138",
-      "image": "86863fac594779756299241e5fef0c7fbebca4318ac793a82a28e63a52a2fa8a",
+      "image": "df6343ca65496b9047e6c9b58ec0010cca1dd13931593414495ff86753067582",
       "subgroups": [
         {"id": "remembrance", "name": "Remembrance"},
         {"id": "war-of-independence", "name": "War of Independence"},

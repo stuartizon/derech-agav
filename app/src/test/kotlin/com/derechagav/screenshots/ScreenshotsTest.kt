@@ -551,26 +551,26 @@ class ScreenshotsTest {
             streets = 52, allStories = 1851, allStreets = 1930,
             groups = listOf(
                 group(
-                    "Zionists and founders", 0xFF1F4E86, testImage("herzl"), 286,
+                    "Zionists and founders", 0xFF1F4E86, testImage("group-zionists"), 286,
                     CollectedSubgroup("Herzl's circle", listOf(herzl), 11),
                     CollectedSubgroup("Tel Aviv's founders", listOf(meirDizengoff, zinaDizengoff, weiss), 45),
                     CollectedSubgroup("Presidents and prime ministers", listOf(benGurion), 13),
                 ),
-                group("Sages and rabbis", 0xFF701A2E, testImage("akiva"), 226),
-                group("Nature and everyday life", 0xFF4F7A3A, testImage("anemone"), 240, CollectedSubgroup("Hebrew months", listOf(av), 12)),
+                group("Sages and rabbis", 0xFF701A2E, testImage("group-sages"), 226),
+                group("Nature and everyday life", 0xFF4F7A3A, testImage("group-nature"), 240, CollectedSubgroup("Hebrew months", listOf(av), 12)),
                 group(
-                    "Scientists and thinkers", 0xFF566673, testImage("einstein"), 248,
+                    "Scientists and thinkers", 0xFF566673, testImage("group-thinkers"), 248,
                     CollectedSubgroup("British figures", listOf(allenby), 17),
                     CollectedSubgroup("Linguists", listOf(benYehuda), 9),
                 ),
-                group("Places", 0xFF8E5230, testImage("jaffa"), 201),
-                group("The Bible and its land", 0xFF5B3A7E, testImage("salome"), 195),
+                group("Places", 0xFF8E5230, testImage("group-places"), 201),
+                group("The Bible and its land", 0xFF5B3A7E, testImage("group-bible"), 195),
                 group(
-                    "Artists and writers", 0xFF1F7F80, testImage("bialik"), 297,
+                    "Artists and writers", 0xFF1F7F80, testImage("group-artists"), 297,
                     CollectedSubgroup("Hebrew poets", listOf(alterman, bialik), 34),
                     CollectedSubgroup("Storytellers and essayists", listOf(ahadHaam), 38),
                 ),
-                group("War and remembrance", 0xFF2E3138, testImage("szenes"), 163),
+                group("War and remembrance", 0xFF2E3138, testImage("group-war"), 163),
             ),
         )
     }
