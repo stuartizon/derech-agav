@@ -2,6 +2,8 @@ package com.derechagav.stories
 
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.toPixelMap
+import androidx.compose.ui.semantics.SemanticsProperties.ProgressBarRangeInfo
+import androidx.compose.ui.test.SemanticsMatcher.Companion.keyIsDefined
 import androidx.compose.ui.test.captureToImage
 import androidx.compose.ui.test.getBoundsInRoot
 import androidx.compose.ui.test.junit4.v2.createComposeRule
@@ -53,8 +55,8 @@ class MiniPlayerTest {
         val picture = (0 until pixels.width).filter { x -> pixels[x, 16] == SeaLight }
         assertEquals(8, picture.first())
         assertEquals(63, picture.last())
-        // The middle of the progress line, which is white up to halfway through the story.
-        assertEquals(picture.first(), (0 until pixels.width).first { x -> pixels[x, 65] == Color.White })
+        val progressLine = composeRule.onNode(keyIsDefined(ProgressBarRangeInfo), useUnmergedTree = true).getBoundsInRoot()
+        assertEquals(picture.first().dp, progressLine.left)
         assertEquals(73, pixels.height)
         assertEquals(72.dp, composeRule.onNodeWithText("Rabbi Akiva", useUnmergedTree = true).getBoundsInRoot().left)
     }
