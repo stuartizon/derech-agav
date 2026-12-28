@@ -22,7 +22,7 @@ import com.derechagav.stories.NowPlaying
 import com.derechagav.stories.PlayerControls
 import com.derechagav.stories.recordedStory
 import com.derechagav.ui.theme.DerechAgavTheme
-import com.derechagav.ui.theme.SkyTop
+import com.derechagav.ui.theme.Sand
 import kotlin.math.abs
 import org.junit.Assert.assertTrue
 import org.junit.Rule
@@ -60,29 +60,28 @@ class StatusBarTest {
         composeRule.waitForIdle()
     }
 
-    /** Every color behind the status bar. */
-    private fun behindStatusBar(): Set<Color> {
+    /**
+     * Checks no words or edges show behind the clock and icons, only soft patches near [color].
+     * The bottom of the status bar is left out, as the blur fades away there.
+     */
+    private fun assertFrosted(color: Color) {
         val pixels = composeRule.onNodeWithTag("screen").captureToImage().toPixelMap()
-        val height = with(composeRule.density) { statusBar.roundToPx() }
-        return buildSet { for (y in 0 until height) for (x in 0 until pixels.width) add(pixels[x, y]) }
-    }
-
-    /** Checks everything behind the status bar is nearly [color]: within [tolerance], where 1 is black to white. */
-    private fun assertBehindStatusBar(color: Color, tolerance: Float) {
-        val furthest = behindStatusBar().maxOf {
-            maxOf(abs(it.red - color.red), abs(it.green - color.green), abs(it.blue - color.blue))
+        val height = with(composeRule.density) { 32.dp.roundToPx() }
+        var sharpest = 0f
+        var furthest = 0f
+        for (y in 0 until height) for (x in 1 until pixels.width) {
+            sharpest = maxOf(sharpest, difference(pixels[x, y], pixels[x - 1, y]))
+            furthest = maxOf(furthest, difference(pixels[x, y], color))
         }
-        assertTrue("up to $furthest away from $color", furthest <= tolerance)
+        assertTrue("edges of $sharpest show", sharpest < 0.04f)
+        assertTrue("up to $furthest away from $color", furthest < 0.35f)
     }
 
-    /** Checks the page shows behind the status bar, but faintly, through [color]. */
-    private fun assertFaintThrough(color: Color) {
-        assertTrue("the page shows", behindStatusBar().size > 1)
-        assertBehindStatusBar(color, tolerance = 0.21f)
-    }
+    /** How far apart two colors are, where 1 is black to white. */
+    private fun difference(a: Color, b: Color) = maxOf(abs(a.red - b.red), abs(a.green - b.green), abs(a.blue - b.blue))
 
     @Test
-    fun `the full player's text shows faintly behind the status bar, through the story's color`() {
+    fun `the full player's text is blurred behind the status bar, in the story's color`() {
         val burgundy = Color(0xFF701A2E)
         val story = recordedStory(id = 1, name = "Rabbi Akiva", text = "A sage who began to study at forty. ".repeat(100))
         show {
@@ -95,16 +94,15 @@ class StatusBarTest {
 
         scroll()
 
-        assertFaintThrough(burgundy)
+        assertFrosted(burgundy)
     }
 
     @Test
-    fun `About shows faintly behind the status bar, through its image's sky blue all the way down`() {
+    fun `About is blurred behind the status bar, in sand`() {
         show { AboutScreen(onBack = {}, useMobileData = false, onUseMobileDataChange = {}) }
-        assertFaintThrough(SkyTop)
 
         scroll()
 
-        assertFaintThrough(SkyTop)
+        assertFrosted(Sand)
     }
 }
