@@ -39,7 +39,7 @@ fun StoryDetails(nowPlaying: NowPlaying, controls: PlayerControls, pager: PagerS
             Column(horizontalAlignment = Alignment.CenterHorizontally, modifier = Modifier.fillMaxWidth()) {
                 Portrait(
                     story = shown.story,
-                    shape = RoundedCornerShape(24.dp),
+                    shape = RoundedCornerShape(8.dp),
                     fontSize = 96.sp,
                     modifier = Modifier.size(side),
                 )
