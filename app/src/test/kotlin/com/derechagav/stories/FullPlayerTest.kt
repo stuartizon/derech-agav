@@ -9,7 +9,9 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.toPixelMap
 import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.captureToImage
+import androidx.compose.ui.test.click
 import androidx.compose.ui.test.getBoundsInRoot
+import androidx.compose.ui.test.getUnclippedBoundsInRoot
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithTag
@@ -20,6 +22,7 @@ import androidx.compose.ui.text.TextLayoutResult
 import com.derechagav.ui.theme.Ink
 import com.derechagav.ui.theme.Sand
 import com.derechagav.ui.theme.Sea
+import com.derechagav.ui.theme.SeaLight
 import com.derechagav.walk.WalkProgress
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
@@ -58,6 +61,37 @@ class FullPlayerTest {
         assertEquals(short, composeRule.onNodeWithContentDescription("Pause").getBoundsInRoot().top)
     }
 
+    @Test
+    fun `the picture is as wide as the controls`() {
+        composeRule.setContent { FullPlayer(playing("Meir Dizengoff", "Dizengoff"), PlayerControls(), onMinimize = {}) }
+
+        val portrait = composeRule.onNodeWithTag("portrait").captureToImage().toPixelMap()
+        val middle = portrait.width / 2
+        // With no image, it's a square of light sea.
+        assertEquals(SeaLight, portrait[29, middle])
+        assertEquals(SeaLight, portrait[portrait.width - 30, middle])
+    }
+
+    @Test
+    fun `the arrow is level with the handle`() {
+        composeRule.setContent { FullPlayer(playing("Meir Dizengoff", "Dizengoff"), PlayerControls(), onMinimize = {}) }
+
+        val arrow = composeRule.onNodeWithContentDescription("Minimize").getUnclippedBoundsInRoot()
+        val handle = composeRule.onNodeWithTag("handle").getUnclippedBoundsInRoot()
+        // To within the half pixel lost by drawing on whole ones.
+        assertEquals((handle.top + handle.bottom).value / 2, (arrow.top + arrow.bottom).value / 2, 0.5f)
+    }
+
+    @Test
+    fun `the arrow can be tapped just below it too`() {
+        var minimized = false
+        composeRule.setContent { FullPlayer(playing("Meir Dizengoff", "Dizengoff"), PlayerControls(), onMinimize = { minimized = true }) }
+
+        composeRule.onNodeWithTag("full player").performTouchInput { click(Offset(36f, 32f)) }
+
+        assertTrue(minimized)
+    }
+
     private val blue = Color(0xFF1F4E86)
     private val burgundy = Color(0xFF701A2E)
 
@@ -94,7 +128,7 @@ class FullPlayerTest {
     @Test
     fun `it's sand before a walk's first story`() {
         composeRule.setContent {
-            FullPlayer(nowPlaying = null, PlayerControls(), onMinimize = {}, walk = WalkProgress(minutes = 0, storiesHeard = 0))
+            FullPlayer(nowPlaying = null, PlayerControls(), onMinimize = {}, walk = WalkProgress(storiesHeard = 0))
         }
 
         assertEquals(Sand, background())
@@ -132,7 +166,7 @@ class FullPlayerTest {
     @Test
     fun `End walk's words are in the color of its story's group`() {
         composeRule.setContent {
-            FullPlayer(walkStory(1), PlayerControls(), onMinimize = {}, walk = WalkProgress(minutes = 12, storiesHeard = 2))
+            FullPlayer(walkStory(1), PlayerControls(), onMinimize = {}, walk = WalkProgress(storiesHeard = 2))
         }
 
         assertEquals(burgundy, wordsColor("End walk"))
@@ -141,7 +175,7 @@ class FullPlayerTest {
     @Test
     fun `Cancel's words are ink before a walk's first story`() {
         composeRule.setContent {
-            FullPlayer(nowPlaying = null, PlayerControls(), onMinimize = {}, walk = WalkProgress(minutes = 0, storiesHeard = 0))
+            FullPlayer(nowPlaying = null, PlayerControls(), onMinimize = {}, walk = WalkProgress(storiesHeard = 0))
         }
 
         assertEquals(Ink, wordsColor("Cancel"))
