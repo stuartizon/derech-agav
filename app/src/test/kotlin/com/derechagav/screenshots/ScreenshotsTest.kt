@@ -560,8 +560,8 @@ class ScreenshotsTest {
                 group("Nature and everyday life", 0xFF4F7A3A, testImage("anemone"), 240, CollectedSubgroup("Hebrew months", listOf(av), 12)),
                 group(
                     "Scientists and thinkers", 0xFF566673, testImage("einstein"), 248,
-                    CollectedSubgroup("Britons in the story", listOf(allenby), 17),
-                    CollectedSubgroup("Hebrew and other languages", listOf(benYehuda), 9),
+                    CollectedSubgroup("British figures", listOf(allenby), 17),
+                    CollectedSubgroup("Linguists", listOf(benYehuda), 9),
                 ),
                 group("Places", 0xFF8E5230, testImage("jaffa"), 201),
                 group("The Bible and its land", 0xFF5B3A7E, testImage("salome"), 195),

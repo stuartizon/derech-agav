@@ -35,7 +35,7 @@
         {"id": "city-rabbis", "name": "Chief rabbis and city rabbis"},
         {"id": "hasidic-masters", "name": "Hasidic masters"},
         {"id": "kabbalists", "name": "Kabbalists"},
-        {"id": "talmud-and-kabbalah", "name": "Talmud, midrash and Kabbalah"},
+        {"id": "talmud-and-kabbalah", "name": "Talmud and Kabbalah books"},
         {"id": "rabbis-books", "name": "Rabbis' books"}
       ]
     },
@@ -71,12 +71,11 @@
         {"id": "doctors", "name": "Doctors"},
         {"id": "philosophers", "name": "Philosophers"},
         {"id": "teachers", "name": "Teachers"},
-        {"id": "languages", "name": "Hebrew and other languages"},
+        {"id": "languages", "name": "Linguists"},
         {"id": "scientists", "name": "Scientists and inventors"},
         {"id": "travelers", "name": "Travelers"},
-        {"id": "world-thinkers", "name": "World thinkers and scientists"},
         {"id": "world-leaders", "name": "World leaders and friends"},
-        {"id": "britons", "name": "Britons in the story"},
+        {"id": "britons", "name": "British figures"},
         {"id": "helpers", "name": "People who helped"},
         {"id": "lawyers", "name": "Judges, lawyers and trials"},
         {"id": "courtiers", "name": "Courtiers and false messiahs"}
