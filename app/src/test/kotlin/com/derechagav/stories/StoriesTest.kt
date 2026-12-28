@@ -102,8 +102,7 @@ class StoriesTest {
         assertEquals(stories.forStreet(dizengoff), Stories.fromJson(older, recordingsDir).forStreet(dizengoff))
     }
 
-    @Test
-    fun `a story has the color of its group`() {
+    private val grouped by lazy {
         val groups = """
             "groups": [
               {"name": "Artists and writers", "color": "#1F7F80", "cover": 240, "subgroups": [{"name": "Hebrew poets", "stories": [240]}]},
@@ -112,14 +111,38 @@ class StoriesTest {
               ]}
             ],
         """.trimIndent()
-        val grouped = Stories.fromJson(json.replace(""""stories": [""", """$groups "stories": ["""), recordingsDir)
+        Stories.fromJson(json.replace(""""stories": [""", """$groups "stories": ["""), recordingsDir)
+    }
 
+    @Test
+    fun `a story has the color of its group`() {
         assertEquals(Color(0xFF1F4E86), grouped.forStreet(dizengoff)!!.color)
         assertEquals(Color(0xFF1F4E86), grouped.forStreetId(100)!!.color)
     }
 
     @Test
-    fun `a story from an older stories file, with no groups, has no color`() {
+    fun `groups come in order, with the stories downloaded in each subgroup`() {
+        val herzl = grouped.forStreetId(100)!!
+
+        // Bialik's story isn't there, so Artists and writers has no cover and an empty subgroup.
+        assertEquals(
+            listOf(
+                StoryGroup("Artists and writers", Color(0xFF1F7F80), cover = null, listOf(StorySubgroup("Hebrew poets", emptyList()))),
+                StoryGroup(
+                    "Zionists, founders and leaders", Color(0xFF1F4E86), cover = herzl,
+                    listOf(
+                        StorySubgroup("Herzl's circle", listOf(herzl)),
+                        StorySubgroup("Mayors", listOf(grouped.forStreet(dizengoff)!!)),
+                    ),
+                ),
+            ),
+            grouped.groups,
+        )
+    }
+
+    @Test
+    fun `an older stories file has no groups, and its stories no color`() {
+        assertEquals(emptyList<StoryGroup>(), stories.groups)
         assertNull(stories.forStreet(dizengoff)!!.color)
     }
 
