@@ -52,6 +52,20 @@ HEBREW = {
     ]
 }
 SORT_NAMES = {"sort_names": {"1801": {"name": "Shalom Shabazi", "sort_name": "Shabazi"}}}
+GROUPS = {
+    "groups": [
+        {
+            "name": "Artists and writers",
+            "color": "#1F7F80",
+            "cover": 240,
+            "subgroups": [
+                {"name": "Hebrew poets", "stories": {"240": "Hayim Nahman Bialik"}},
+                {"name": "Theater", "stories": {"410": "Habima"}},
+                {"name": "Poets of long ago", "stories": {"1801": "Shalom Shabazi"}},
+            ],
+        },
+    ]
+}
 RECORDINGS = {
     "recordings": {
         "240": recording("b1", 40.5),
@@ -81,7 +95,7 @@ ROWS = [
 
 
 def test_gives_each_story_its_text_recording_image_and_street_ids() -> None:
-    stories = build_stories(GUIDE, HEBREW, RECORDINGS, IMAGES, ROWS, SORT_NAMES)
+    stories = build_stories(GUIDE, HEBREW, RECORDINGS, IMAGES, ROWS, SORT_NAMES, GROUPS)
 
     assert stories["format"] == 4
     bialik = next(s for s in stories["stories"] if s["id"] == 240)
@@ -105,7 +119,7 @@ def test_gives_each_story_its_text_recording_image_and_street_ids() -> None:
 def test_gives_an_image_its_caption_where_it_has_one() -> None:
     captioned = {"images": {"240": {**IMAGES["images"]["240"], "caption": "At his desk"}}}
 
-    stories = build_stories(GUIDE, HEBREW, RECORDINGS, captioned, ROWS, SORT_NAMES)
+    stories = build_stories(GUIDE, HEBREW, RECORDINGS, captioned, ROWS, SORT_NAMES, GROUPS)
 
     bialik = next(s for s in stories["stories"] if s["id"] == 240)
     assert bialik["image"] == {
@@ -118,14 +132,14 @@ def test_gives_an_image_its_caption_where_it_has_one() -> None:
 def test_a_painted_image_has_a_caption_and_no_credit() -> None:
     painted = {"images": {"240": {"sha256": "p1", "caption": "At his desk"}}}
 
-    stories = build_stories(GUIDE, HEBREW, RECORDINGS, painted, ROWS, SORT_NAMES)
+    stories = build_stories(GUIDE, HEBREW, RECORDINGS, painted, ROWS, SORT_NAMES, GROUPS)
 
     bialik = next(s for s in stories["stories"] if s["id"] == 240)
     assert bialik["image"] == {"key": "p1", "caption": "At his desk"}
 
 
 def test_lists_each_street_id_once_in_order() -> None:
-    stories = build_stories(GUIDE, HEBREW, RECORDINGS, IMAGES, ROWS, SORT_NAMES)
+    stories = build_stories(GUIDE, HEBREW, RECORDINGS, IMAGES, ROWS, SORT_NAMES, GROUPS)
 
     shabazi = next(s for s in stories["stories"] if s["id"] == 1801)
     assert shabazi["streets"] == [900, 901]
@@ -135,14 +149,31 @@ def test_lists_each_street_id_once_in_order() -> None:
 
 
 def test_sorts_a_story_by_its_hand_written_sort_name_where_it_has_one() -> None:
-    stories = build_stories(GUIDE, HEBREW, RECORDINGS, IMAGES, ROWS, SORT_NAMES)
+    stories = build_stories(GUIDE, HEBREW, RECORDINGS, IMAGES, ROWS, SORT_NAMES, GROUPS)
 
     shabazi = next(s for s in stories["stories"] if s["id"] == 1801)
     assert shabazi["sort_name"] == "Shabazi"
 
 
+def test_lists_the_groups_in_order_with_the_stories_in_the_file() -> None:
+    stories = build_stories(GUIDE, HEBREW, RECORDINGS, IMAGES, ROWS, SORT_NAMES, GROUPS)
+
+    # Habima has no street, so its subgroup would be empty.
+    assert stories["groups"] == [
+        {
+            "name": "Artists and writers",
+            "color": "#1F7F80",
+            "cover": 240,
+            "subgroups": [
+                {"name": "Hebrew poets", "stories": [240]},
+                {"name": "Poets of long ago", "stories": [1801]},
+            ],
+        }
+    ]
+
+
 def test_leaves_out_stories_with_no_recording_or_no_street() -> None:
-    stories = build_stories(GUIDE, HEBREW, RECORDINGS, IMAGES, ROWS, SORT_NAMES)
+    stories = build_stories(GUIDE, HEBREW, RECORDINGS, IMAGES, ROWS, SORT_NAMES, GROUPS)
 
     # Sorted by ID, so the file only changes when the stories do.
     assert [s["id"] for s in stories["stories"]] == [240, 1801]
@@ -154,15 +185,17 @@ def test_writes_the_same_bytes_for_the_same_stories(tmp_path: Path) -> None:
     guide.write_text(json.dumps(GUIDE))
     he.write_text(json.dumps(HEBREW))
     sort_names.write_text(json.dumps(SORT_NAMES))
+    groups = tmp_path / "groups.json"
+    groups.write_text(json.dumps(GROUPS))
     recordings.write_text(json.dumps(RECORDINGS))
     images.write_text(json.dumps(IMAGES))
     index.write_text(json.dumps({"streets": ROWS}))
     first, second = tmp_path / "1.json", tmp_path / "2.json"
 
-    write_stories(guide, he, recordings, images, index, sort_names, first)
-    write_stories(guide, he, recordings, images, index, sort_names, second)
+    write_stories(guide, he, recordings, images, index, sort_names, groups, first)
+    write_stories(guide, he, recordings, images, index, sort_names, groups, second)
 
     assert first.read_bytes() == second.read_bytes()
     assert json.loads(first.read_text()) == build_stories(
-        GUIDE, HEBREW, RECORDINGS, IMAGES, ROWS, SORT_NAMES
+        GUIDE, HEBREW, RECORDINGS, IMAGES, ROWS, SORT_NAMES, GROUPS
     )
