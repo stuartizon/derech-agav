@@ -37,8 +37,8 @@ fun SubgroupRow(subgroup: CollectedSubgroup, color: Color, modifier: Modifier = 
                     text = subgroup.name,
                     fontFamily = BrandFontFamily,
                     fontWeight = FontWeight.Bold,
-                    fontSize = 18.sp,
-                    lineHeight = 23.sp,
+                    fontSize = 17.sp,
+                    lineHeight = 22.sp,
                     color = Ink,
                     modifier = Modifier.weight(1f).alignByBaseline().semantics { heading() },
                 )

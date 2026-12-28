@@ -8,7 +8,7 @@
       "subgroups": [
         {"id": "herzls-circle", "name": "Herzl's circle"},
         {"id": "world-zionists", "name": "Zionists around the world"},
-        {"id": "lovers-of-zion", "name": "Lovers of Zion"},
+        {"id": "lovers-of-zion", "name": "Lovers of Zion and forerunners"},
         {"id": "zionist-thinkers", "name": "Thinkers and founders"},
         {"id": "hopes-for-zion", "name": "Hopes for Zion"},
         {"id": "organizations", "name": "Societies and organizations"},
@@ -17,8 +17,8 @@
         {"id": "founders", "name": "First residents and founders"},
         {"id": "mayors", "name": "Mayors"},
         {"id": "business", "name": "Business, banks and donors"},
-        {"id": "prime-ministers", "name": "Presidents and premiers"},
-        {"id": "knesset-members", "name": "Knesset members"},
+        {"id": "prime-ministers", "name": "Presidents and prime ministers"},
+        {"id": "knesset-members", "name": "Ministers and the Knesset"},
         {"id": "labor-leaders", "name": "Labor leaders"}
       ]
     },
@@ -35,7 +35,7 @@
         {"id": "city-rabbis", "name": "Chief rabbis and city rabbis"},
         {"id": "hasidic-masters", "name": "Hasidic masters"},
         {"id": "kabbalists", "name": "Kabbalists"},
-        {"id": "talmud-and-kabbalah", "name": "Talmud and Kabbalah"},
+        {"id": "talmud-and-kabbalah", "name": "Talmud, midrash and Kabbalah"},
         {"id": "rabbis-books", "name": "Rabbis' books"}
       ]
     },
@@ -78,7 +78,7 @@
         {"id": "world-leaders", "name": "World leaders and friends"},
         {"id": "britons", "name": "Britons in the story"},
         {"id": "helpers", "name": "People who helped"},
-        {"id": "lawyers", "name": "Law and famous trials"},
+        {"id": "lawyers", "name": "Judges, lawyers and trials"},
         {"id": "courtiers", "name": "Courtiers and false messiahs"}
       ]
     },
@@ -108,7 +108,7 @@
         {"id": "kings", "name": "Kings and David's circle"},
         {"id": "prophets", "name": "Prophets"},
         {"id": "return-to-zion", "name": "Return to Zion"},
-        {"id": "hasmoneans", "name": "Hasmoneans and rebels"},
+        {"id": "hasmoneans", "name": "Hasmoneans and the revolts"},
         {"id": "bible-towns", "name": "Towns of the Bible"},
         {"id": "mountains", "name": "Mountains and regions"},
         {"id": "rivers", "name": "Rivers, seas and valleys"}
