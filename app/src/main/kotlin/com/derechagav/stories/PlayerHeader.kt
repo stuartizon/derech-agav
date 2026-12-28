@@ -12,6 +12,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
@@ -29,6 +30,7 @@ fun PlayerHeader(onMinimize: () -> Unit) {
                 .align(Alignment.TopCenter)
                 .padding(top = 8.dp)
                 .size(width = 40.dp, height = 5.dp)
+                .testTag("handle")
                 .background(Color.White.copy(alpha = 0.4f), CircleShape),
         )
         IconButton(onClick = onMinimize, modifier = Modifier.padding(start = 12.dp).size(48.dp)) {

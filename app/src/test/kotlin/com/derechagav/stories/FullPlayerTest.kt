@@ -9,7 +9,9 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.toPixelMap
 import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.captureToImage
+import androidx.compose.ui.test.click
 import androidx.compose.ui.test.getBoundsInRoot
+import androidx.compose.ui.test.getUnclippedBoundsInRoot
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithTag
@@ -17,7 +19,6 @@ import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.text.TextLayoutResult
-import androidx.compose.ui.unit.dp
 import com.derechagav.ui.theme.Ink
 import com.derechagav.ui.theme.Sand
 import com.derechagav.ui.theme.Sea
@@ -72,12 +73,22 @@ class FullPlayerTest {
     }
 
     @Test
-    fun `the arrow is at the very top, with the picture right under it`() {
+    fun `the arrow is level with the handle`() {
         composeRule.setContent { FullPlayer(playing("Meir Dizengoff", "Dizengoff"), PlayerControls(), onMinimize = {}) }
 
-        val arrow = composeRule.onNodeWithContentDescription("Minimize").getBoundsInRoot()
-        assertEquals(0.dp, arrow.top)
-        assertEquals(arrow.bottom + 4.dp, composeRule.onNodeWithTag("portrait").getBoundsInRoot().top)
+        val arrow = composeRule.onNodeWithContentDescription("Minimize").getUnclippedBoundsInRoot()
+        val handle = composeRule.onNodeWithTag("handle").getUnclippedBoundsInRoot()
+        assertEquals((handle.top + handle.bottom) / 2, (arrow.top + arrow.bottom) / 2)
+    }
+
+    @Test
+    fun `the arrow can be tapped just below it too`() {
+        var minimized = false
+        composeRule.setContent { FullPlayer(playing("Meir Dizengoff", "Dizengoff"), PlayerControls(), onMinimize = { minimized = true }) }
+
+        composeRule.onNodeWithTag("full player").performTouchInput { click(Offset(36f, 32f)) }
+
+        assertTrue(minimized)
     }
 
     private val blue = Color(0xFF1F4E86)
