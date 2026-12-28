@@ -14,17 +14,19 @@ internal class GroupJson(private val json: JSONObject) {
     val subgroups: Map<String, String> =
         json.getJSONArray("subgroups").orEmpty().associate { it.getString("id") to it.getString("name") }
 
-    /** The group itself, with the stories on the phone, listed [bySubgroup], by its ID. */
-    fun of(bySubgroup: Map<String, List<Story>>): StoryGroup {
-        val stories = subgroups.map { (id, name) -> StorySubgroup(name, bySubgroup[id].orEmpty()) }
-        val cover = json.getInt("cover")
-        return StoryGroup(
-            name = json.getString("name"),
-            color = color,
-            cover = stories.flatMap { it.stories }.find { it.id == cover },
-            subgroups = stories,
-        )
-    }
+    /** The key of its image, its SHA-256. */
+    val image: String get() = json.getString("image")
+
+    /**
+     * The group itself, with its [image], if it's on the phone, and the stories that are, listed
+     * [bySubgroup], by its ID.
+     */
+    fun of(image: StoryImage?, bySubgroup: Map<String, List<Story>>) = StoryGroup(
+        name = json.getString("name"),
+        color = color,
+        image = image,
+        subgroups = subgroups.map { (id, name) -> StorySubgroup(name, bySubgroup[id].orEmpty()) },
+    )
 }
 
 /** The objects in this array, or none if there's no array. */

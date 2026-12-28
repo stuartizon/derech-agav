@@ -17,20 +17,23 @@ fun percentOf(done: Int, total: Int) = if (total == 0) 100 else done * 100 / tot
  */
 data class StoryFile(val name: String, val sha256: String?, val path: String) {
     companion object {
-        /** The stories' recordings and images, from the stories file. */
+        /** The stories' recordings and images, and their groups' images, from the stories file. */
         fun listFromJson(json: String): List<StoryFile> {
-            val stories = JSONObject(json).getJSONArray("stories")
-            return (0 until stories.length()).flatMap { i ->
-                val story = stories.getJSONObject(i)
+            val file = JSONObject(json)
+            // Older stories files have no groups.
+            val groupImages = file.optJSONArray("groups").orEmpty().map { image(it.getString("image")) }
+            val files = file.getJSONArray("stories").orEmpty().flatMap { story ->
                 val sha256 = story.getJSONObject("recording").getString("sha256")
                 listOfNotNull(
                     StoryFile("$sha256.mp3", sha256, "app/audio/$sha256.mp3"),
-                    story.imageJson()?.getString("key")?.let { key ->
-                        StoryFile("$key.webp", null, "app/images/$key.webp")
-                    },
+                    story.imageJson()?.getString("key")?.let(::image),
                 )
             }
+            // A group can share its image with a story.
+            return (files + groupImages).distinct()
         }
+
+        private fun image(key: String) = StoryFile("$key.webp", null, "app/images/$key.webp")
     }
 }
 

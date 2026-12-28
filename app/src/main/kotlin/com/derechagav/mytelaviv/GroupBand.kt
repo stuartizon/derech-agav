@@ -21,7 +21,7 @@ import androidx.compose.ui.BiasAlignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.RectangleShape
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.TextStyle
@@ -29,20 +29,20 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.LineBreak
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import coil3.compose.AsyncImage
 import com.derechagav.R
-import com.derechagav.stories.Portrait
 import com.derechagav.ui.theme.BrandFontFamily
 import com.derechagav.ui.theme.GoldLine
 
 private val BandShape = RoundedCornerShape(12.dp)
 private val BandHeight = 96.dp
 
-/** The cover's image is cropped at the top and bottom, but less at the top, where the faces are. */
+/** The image is cropped at the top and bottom, but less at the top, where the faces are. */
 private val NearTheTop = BiasAlignment(horizontalBias = 0f, verticalBias = -0.5f)
 
 /**
  * A [group] on My Tel Aviv's main page: its name and how many of its stories you've heard, on its
- * color, beside its cover, once that's on the phone. Tapping it opens the group.
+ * color, beside its image, once that's on the phone. Tapping it opens the group.
  */
 @Composable
 fun GroupBand(group: CollectedGroup, onClick: () -> Unit, modifier: Modifier = Modifier) {
@@ -79,10 +79,16 @@ fun GroupBand(group: CollectedGroup, onClick: () -> Unit, modifier: Modifier = M
             )
             CollectedBar(group.share, color = Color.White, track = Color.White.copy(alpha = 0.35f), height = 5.dp)
         }
-        group.cover?.let {
+        group.image?.let {
             Box(Modifier.width(2.dp).fillMaxHeight().background(GoldLine))
             // Its height is the band's, so the image doesn't make the band taller.
-            Portrait(it, RectangleShape, fontSize = 32.sp, alignment = NearTheTop, modifier = Modifier.width(118.dp).fillMaxHeight())
+            AsyncImage(
+                model = it.uri,
+                contentDescription = null,
+                contentScale = ContentScale.Crop,
+                alignment = NearTheTop,
+                modifier = Modifier.width(118.dp).fillMaxHeight(),
+            )
         }
     }
 }

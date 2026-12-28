@@ -3,15 +3,16 @@ package com.derechagav.mytelaviv
 import androidx.compose.ui.graphics.Color
 import com.derechagav.stories.Story
 import com.derechagav.stories.StoryGroup
+import com.derechagav.stories.StoryImage
 
 /**
- * What you've collected of a group of stories: its [name], [color] and [cover], how many stories
+ * What you've collected of a group of stories: its [name], [color] and [image], how many stories
  * there are to collect in it, [all], and the [subgroups] you've heard a story of.
  */
 data class CollectedGroup(
     val name: String,
     val color: Color,
-    val cover: Story?,
+    val image: StoryImage?,
     val all: Int,
     val subgroups: List<CollectedSubgroup>,
 ) {
@@ -26,7 +27,7 @@ data class CollectedGroup(
         fun of(group: StoryGroup, heard: List<Story>) = CollectedGroup(
             name = group.name,
             color = group.color,
-            cover = group.cover,
+            image = group.image,
             all = group.subgroups.sumOf { it.stories.size },
             subgroups = group.subgroups.mapNotNull { subgroup ->
                 val ids = subgroup.stories.mapTo(mutableSetOf()) { it.id }

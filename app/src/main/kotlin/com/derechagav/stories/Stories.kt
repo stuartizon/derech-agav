@@ -101,24 +101,20 @@ class Stories(private val byStreetId: Map<Int, Story>, val groups: List<StoryGro
                     sortName = story.optString("sort_name").ifEmpty { name },
                     text = story.getString("text"),
                     recording = Recording(uri = Uri.fromFile(audio).toString(), seconds = recording.getDouble("seconds").toFloat()),
-                    image = story.imageJson()?.let { image(it, recordingsDir) },
+                    image = story.imageJson()?.let { image(it.getString("key"), recordingsDir, it.optStringOrNull("caption")) },
                     color = colors[subgroup],
                 )
                 bySubgroup.merge(subgroup, listOf(told), List<Story>::plus)
                 val streets = story.getJSONArray("streets")
                 for (j in 0 until streets.length()) byStreetId[streets.getInt(j)] = told
             }
-            return Stories(byStreetId, groups.map { it.of(bySubgroup) })
+            return Stories(byStreetId, groups.map { it.of(image(it.image, recordingsDir), bySubgroup) })
         }
 
-        /** The [image] a story lists, if it's downloaded to [dir]. */
-        private fun image(image: JSONObject, dir: File): StoryImage? {
-            val file = File(dir, "${image.getString("key")}.webp")
-            if (!file.exists()) return null
-            return StoryImage(
-                uri = Uri.fromFile(file).toString(),
-                caption = image.optStringOrNull("caption"),
-            )
+        /** The image with this [key], if it's downloaded to [dir]. */
+        private fun image(key: String, dir: File, caption: String? = null): StoryImage? {
+            val file = File(dir, "$key.webp")
+            return if (file.exists()) StoryImage(Uri.fromFile(file).toString(), caption) else null
         }
 
         /** The string at [key], or null if it's missing, null or empty. */

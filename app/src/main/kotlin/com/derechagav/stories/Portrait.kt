@@ -26,11 +26,10 @@ import com.derechagav.ui.theme.SeaLight
  * can't be read, its initials on light sea, [fontSize] high.
  *
  * Images are read in the background, at the size they're shown, so they don't hold up
- * scrolling. Until one is ready its shape is plain light sea. In a shape that isn't square, the
- * [alignment] says which part of the image shows.
+ * scrolling. Until one is ready its shape is plain light sea.
  */
 @Composable
-fun Portrait(story: Story, shape: Shape, fontSize: TextUnit, modifier: Modifier = Modifier, alignment: Alignment = Alignment.Center) {
+fun Portrait(story: Story, shape: Shape, fontSize: TextUnit, modifier: Modifier = Modifier) {
     val uri = story.image?.uri
     var unreadable by remember(uri) { mutableStateOf(false) }
     if (uri == null || unreadable) {
@@ -42,7 +41,6 @@ fun Portrait(story: Story, shape: Shape, fontSize: TextUnit, modifier: Modifier 
             placeholder = loading,
             onError = { unreadable = true },
             contentScale = ContentScale.Crop,
-            alignment = alignment,
             modifier = modifier.clip(shape),
         )
     }
