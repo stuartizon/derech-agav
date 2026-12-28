@@ -74,9 +74,14 @@ Then commit `images.json` and open a pull request (see [The images](../pipeline/
 
 ## The story groups
 
-Each story group has a picture of its own, for its band on My Tel Aviv's main page. It shows there at only 80 dp, so keep it simpler than a story's: one or two well-known people from the chest up, or one or two things, on a plain background. The background is a softer shade of the group's color, a little lighter in the middle, so the picture and the band go together. For two people, attach both their portraits, and dress them differently enough to tell apart.
+Each story group has a picture of its own, for its band on My Tel Aviv's main page. It shows there at only 80 dp, so keep it simpler than a story's: one or two well-known people from the chest up, or one or two things. They stand straight on the band's color, so the picture has a transparent background. For two people, attach both their portraits, and dress them differently enough to tell apart.
 
-Crop the picture to 768 by 768 pixels and save it as WebP, as `add-image` does. Upload it to R2 as `app/images/<sha256>.webp`, and give its SHA-256 as the group's `image` in `pipeline/data/lookup/story-groups.json`.
+Gemini can't paint a transparent background, so make one in two steps:
+
+1. Ask for a picture 3 wide by 2 high, with the subject on the right and the background "one single, perfectly flat, even color", giving the group's color. No brush strokes, texture, gradient, light or shadow, and a clean, sharp outline.
+2. Make every pixel of that color transparent, softening the few in between at the outline. If something is cut off on the left, such as the ground, fade its left end.
+
+The text covers the left sixth of the picture, so keep that empty. Crop the picture close to the subject, to 768 by 512 pixels, and save it as WebP. `add-image` can't be used, because it makes images square and fills in what's transparent. Upload the picture to R2 as `app/images/<sha256>.webp`, and give its SHA-256 as the group's `image` in `pipeline/data/lookup/story-groups.json`.
 
 ## Keeping a likeness
 
