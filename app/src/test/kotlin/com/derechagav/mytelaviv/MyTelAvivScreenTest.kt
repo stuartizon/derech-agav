@@ -229,7 +229,8 @@ class MyTelAvivScreenTest {
 
         composeRule.onNodeWithText("Zionists").performClick()
 
-        composeRule.onNodeWithText("1 of 286 stories").assertIsDisplayed()
+        // The group's own count is only on its band.
+        composeRule.onAllNodesWithText("1 of 286", substring = true).assertCountEquals(0)
         composeRule.onNodeWithText("Herzl's circle").assertIsDisplayed()
         composeRule.onNodeWithText("1 of 11").assertIsDisplayed()
         composeRule.onNodeWithText("Theodor Herzl").assertIsDisplayed()
@@ -247,7 +248,6 @@ class MyTelAvivScreenTest {
         scrollTo("Places")
         composeRule.onNodeWithText("Places").performClick()
 
-        composeRule.onNodeWithText("0 of 201 stories").assertIsDisplayed()
         composeRule.onNodeWithText("Your stories collect here").assertIsDisplayed()
     }
 
