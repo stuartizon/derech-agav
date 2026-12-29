@@ -1174,6 +1174,64 @@ class AppScreensTest {
         composeRule.onNodeWithText("Mayor Dizengoff").assertIsDisplayed()
     }
 
+    /** Opens Dizengoff's card in My Tel Aviv. */
+    private fun openDizengoffsCard() {
+        composeRule.onNodeWithText("Meir Dizengoff").performClick()
+        composeRule.waitForIdle()
+    }
+
+    @Test
+    fun `tapping a card in My Tel Aviv opens its story, with the street walked, and Back closes it`() {
+        openMyTelAvivWithDizengoff()
+        composeRule.onAllNodesWithText("The first mayor.").assertCountEquals(0)
+
+        openDizengoffsCard()
+
+        composeRule.onNodeWithText("The first mayor.").assertIsDisplayed()
+        composeRule.onNodeWithText("Dizengoff").assertIsDisplayed()
+
+        activity.onBackPressedDispatcher.onBackPressed()
+        composeRule.waitForIdle()
+
+        composeRule.onAllNodesWithText("The first mayor.").assertCountEquals(0)
+        composeRule.onNodeWithText("My Tel Aviv").assertIsDisplayed()
+    }
+
+    @Test
+    fun `an opened card closes with its arrow, or by pulling it down`() {
+        openMyTelAvivWithDizengoff()
+        openDizengoffsCard()
+
+        composeRule.onNodeWithContentDescription("Close").performClick()
+        composeRule.waitForIdle()
+        composeRule.onAllNodesWithText("The first mayor.").assertCountEquals(0)
+
+        openDizengoffsCard()
+        composeRule.onNodeWithTag("story page").performTouchInput { swipeDown() }
+        composeRule.waitForIdle()
+        composeRule.onAllNodesWithText("The first mayor.").assertCountEquals(0)
+    }
+
+    @Test
+    fun `a card grows from its own place as it opens`() {
+        openMyTelAvivWithDizengoff()
+        val card = composeRule.onNodeWithText("Meir Dizengoff").getBoundsInRoot()
+        composeRule.mainClock.autoAdvance = false
+
+        composeRule.onNodeWithText("Meir Dizengoff").performClick()
+        composeRule.mainClock.advanceTimeByFrame()
+        composeRule.mainClock.advanceTimeByFrame()
+        val starting = composeRule.onNodeWithTag("story page image").getUnclippedBoundsInRoot()
+        assertEquals(card.left.value, starting.left.value, 12f)
+        assertEquals(card.top.value, starting.top.value, 40f)
+        assertEquals(card.width.value, starting.width.value, 20f)
+
+        composeRule.mainClock.advanceTimeBy(2_000)
+        val screen = composeRule.onNodeWithTag("map").getUnclippedBoundsInRoot()
+        val open = composeRule.onNodeWithTag("story page image").getUnclippedBoundsInRoot()
+        assertEquals((screen.width - 56.dp).value, open.width.value, 1f)
+    }
+
     @Test
     fun `My Tel Aviv slides in from the right as it opens`() {
         openMap()
