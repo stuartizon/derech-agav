@@ -34,14 +34,15 @@ class WalkSummarySheetTest {
     private fun stories(vararg names: String) = names.mapIndexed { i, name -> recordedStory(id = i, name = name, text = "A story.") }
 
     @Test
-    fun `shows the time walked, the streets walked and the new streets colored in`() {
+    fun `shows the time walked and the streets walked, without counting the new ones`() {
         show(WalkSummary(minutes = 25, streets = 5, newStreets = 3, newStories = stories("Meir Dizengoff")))
 
         composeRule.onNodeWithText("Walk finished").assertIsDisplayed()
         composeRule.onNodeWithText("Nice walk. Here's how it went.").assertIsDisplayed()
         composeRule.onNodeWithText("25 min").assertIsDisplayed()
         composeRule.onNodeWithText("5").assertIsDisplayed()
-        composeRule.onNodeWithText("3").assertIsDisplayed()
+        composeRule.onNodeWithText("3").assertDoesNotExist()
+        composeRule.onNodeWithText("colored in").assertDoesNotExist()
     }
 
     @Test
@@ -68,11 +69,10 @@ class WalkSummarySheetTest {
     }
 
     @Test
-    fun `with nothing new, says so, counts no new streets and shows no new stories`() {
+    fun `with nothing new, says so and shows no new stories`() {
         show(WalkSummary(minutes = 40, streets = 6, newStreets = 0, newStories = emptyList()))
 
         composeRule.onNodeWithText("No new streets this time.").assertIsDisplayed()
-        composeRule.onNodeWithText("0").assertIsDisplayed()
         composeRule.onNodeWithText("NEW STORIES HEARD").assertDoesNotExist()
     }
 
