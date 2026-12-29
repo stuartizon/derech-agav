@@ -1236,6 +1236,45 @@ class AppScreensTest {
         assertEquals((screen.width - 56.dp).value, open.width.value, 1f)
     }
 
+    /** How many milliseconds Dizengoff's story takes to appear or go, once [started]. */
+    private fun millisUntil(shown: Boolean, started: () -> Unit): Long {
+        composeRule.mainClock.autoAdvance = false
+        started()
+        val from = composeRule.mainClock.currentTime
+        composeRule.mainClock.advanceTimeUntil(5_000) {
+            val page = composeRule.onAllNodesWithTag("story page").fetchSemanticsNodes().singleOrNull()
+            val image = composeRule.onAllNodesWithTag("story page image").fetchSemanticsNodes().singleOrNull()
+            if (shown) page != null && image != null && image.boundsInRoot.width >= page.size.width - with(composeRule.density) { 57.dp.toPx() } else page == null
+        }
+        val took = composeRule.mainClock.currentTime - from
+        composeRule.mainClock.autoAdvance = true
+        composeRule.waitForIdle()
+        return took
+    }
+
+    @Test
+    fun `a card closes as fast as it opens, whether by its arrow, Back or pulling it down`() {
+        openMyTelAvivWithDizengoff()
+        val open = { composeRule.onNodeWithText("Meir Dizengoff").performClick(); Unit }
+
+        val opening = millisUntil(shown = true, open)
+        val byArrow = millisUntil(shown = false) { composeRule.onNodeWithContentDescription("Close").performClick() }
+        openDizengoffsCard()
+        val byBack = millisUntil(shown = false) { composeRule.runOnUiThread { activity.onBackPressedDispatcher.onBackPressed() } }
+        openDizengoffsCard()
+        // Slowly, so letting go adds no speed of its own.
+        composeRule.onNodeWithTag("story page").performTouchInput {
+            down(topCenter)
+            repeat(10) { moveBy(Offset(0f, height * 0.04f), delayMillis = 100) }
+            advanceEventTime(500)
+        }
+        val byPulling = millisUntil(shown = false) { composeRule.onNodeWithTag("story page").performTouchInput { up() } }
+
+        assertEquals("arrow", opening.toFloat(), byArrow.toFloat(), 100f)
+        assertEquals("Back", opening.toFloat(), byBack.toFloat(), 100f)
+        assertEquals("pulling", opening.toFloat(), byPulling.toFloat(), 100f)
+    }
+
     @Test
     fun `an opened card plays its story only once asked, and stops as it closes`() {
         openMyTelAvivWithDizengoff()
