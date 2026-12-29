@@ -14,7 +14,7 @@ import com.derechagav.ui.theme.SeaMist
 import com.derechagav.ui.theme.Walked
 
 /**
- * The walk's three counts side by side: the time it took, in light sea, and the streets walked and
+ * The walk's three counts side by side: the time it took, in pale sea, and the streets walked and
  * the new streets colored in, both in the pink of walked streets on the map.
  */
 @Composable

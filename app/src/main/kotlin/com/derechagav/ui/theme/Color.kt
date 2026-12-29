@@ -13,8 +13,6 @@ val SandTonal = Color(0xFFEFE2C6)
 val Beach = Color(0xFFF9D98A)
 
 val Sea = Color(0xFF1D5FA8)
-val SeaDark = Color(0xFF14457C)
-val SeaLight = Color(0xFF7FB8E6)
 val SeaMist = Color(0xFFCDE3F5)
 
 /** The top of the beach image's sky, which carries on above it on tall onboarding screens. */

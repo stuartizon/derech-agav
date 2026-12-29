@@ -16,7 +16,8 @@ How the app looks and sounds. The colours and type are in code in `app/src/main/
 | --- | --- | --- |
 | Sand | `#F7EEDC` | Screen background |
 | Sea blue | `#1D5FA8` | Only small icons on light blue: the My Tel Aviv button and onboarding's location icon. It's too close to the blue of the Zionists' [story cards](#story-cards) for anything bigger |
-| Light sea | `#7FB8E6` | Water, initials behind a missing image. A paler shade is behind the stories heard and a walk's time, with ink on it |
+| Light sea | `#7FB8E6` | Water on the map |
+| Pale sea | `#CDE3F5` | Behind the stories heard, a walk's time and the initials of a missing image, all in ink, and behind the small icons in sea blue |
 | Bougainvillea pink | `#E0408A` | The main action, banners, progress bars, the location dot, the city limit |
 | Sunshine | `#F5C242` | Accent |
 | Ink | `#1E2A3A` | Text |
@@ -70,7 +71,7 @@ Street labels are plain white, and streets with only a municipal number have non
 - Every story's image is a [Gemini image](gemini-portraits.md): one painted style in muted colors, not the app's own, showing one scene that's still clear at icon size.
 - A rounded square in the players, a circle in the walk's summary, and the whole square, uncropped, on the cards in My Tel Aviv.
 - An image has a small line under it only when its scene needs explaining, in a few words with no full stop. The space for it stays, so nothing moves between stories.
-- No image: initials on light sea. While an image loads: plain light sea.
+- No image: initials in ink on pale sea. While an image loads: plain pale sea.
 
 ## Story cards
 

@@ -17,7 +17,7 @@ import com.derechagav.ui.theme.SeaMist
 
 /**
  * My Tel Aviv: a round avatar, as other apps show your account, which opens the My Tel Aviv
- * screen. There's no sign-in, so it's always the same generic person, in light sea, with a white
+ * screen. There's no sign-in, so it's always the same generic person, in pale sea, with a white
  * ring and a soft shadow to lift it off the map. It's drawn at 40 dp, and takes taps across
  * Material's 48 dp.
  */
