@@ -14,8 +14,8 @@ import com.derechagav.ui.theme.SeaMist
 import com.derechagav.ui.theme.Walked
 
 /**
- * My Tel Aviv's two counts side by side: the stories heard, in light sea, and the streets colored
- * in, in the pink of walked streets on the map.
+ * My Tel Aviv's two counts side by side: the stories heard, in blue on pale sea, and the streets
+ * colored in, in the pink of walked streets on the map.
  */
 @Composable
 fun CollectedCounts(collected: Collected, modifier: Modifier = Modifier) {

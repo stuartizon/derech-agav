@@ -15,12 +15,12 @@ How the app looks and sounds. The colours and type are in code in `app/src/main/
 | Colour | Hex | Use |
 | --- | --- | --- |
 | Sand | `#F7EEDC` | Screen background |
-| Sea blue | `#1D5FA8` | Banners |
-| Light sea | `#7FB8E6` | Water, initials behind a missing image |
-| Bougainvillea pink | `#E0408A` | The main action, the location dot, the city limit |
+| Sea blue | `#1F4E86` | Banners, the My Tel Aviv button, onboarding's location icon, and the numbers for stories heard and a walk's time. The same blue as the Zionists' [story cards](#story-cards), so there's only one dark blue |
+| Pale sea | `#CDE3F5` | Behind the stories heard, a walk's time and onboarding's location icon, all in sea blue, and the initials of a missing image, in ink. Also the person on the My Tel Aviv button and the small print on banners |
+| Bougainvillea pink | `#E0408A` | The main action, progress bars, the location dot, the city limit |
 | Sunshine | `#F5C242` | Accent |
 | Ink | `#1E2A3A` | Text |
-| Walked pink | `#F8BBD7` | Walked streets, and what stands for them elsewhere. Never buttons |
+| Walked pink | `#F8BBD7` | Walked streets, and what stands for them elsewhere, such as the counts of streets. Never buttons |
 
 Each colour has darker and lighter shades in `Color.kt`, such as a deeper sand for tonal buttons and muted inks for secondary text.
 
@@ -47,7 +47,7 @@ Street labels are plain white, and streets with only a municipal number have non
 
 ## Buttons and surfaces
 
-- **Main action:** a filled pink pill, such as Get started. White on a coloured background, like the blue banner.
+- **Main action:** a filled pink pill, such as Get started. White on a coloured background, like the blue banners.
 - **Secondary:** a tonal pill in deeper sand, such as Send feedback.
 - **Start a walk:** a pink floating action button stretched into a bar, as wide as the mini player that replaces it.
 - **End walk:** an elevated white pill with its words and a stop square in the color of the story's group, floating over the full player's text, which fades out behind it, so it's clear there's more to scroll to. The square is taller than the words, so it isn't mistaken for a bullet point. Before the first story it's Cancel, in ink, with no square.
@@ -57,7 +57,9 @@ Street labels are plain white, and streets with only a municipal number have non
 - **Previous and Next:** bare white icons, never greyed out.
 - **Play/pause in the full player:** a large white circle, with its icon in the color of the story's group.
 - **Icon-only buttons:** flat circles, such as the minimize arrow and the banner's ×.
-- **Map buttons:** My location is a white floating action button; My Tel Aviv is a round avatar.
+- **Map buttons:** My location is a white floating action button, with its icon in the pink of the location dot; My Tel Aviv is a round avatar.
+- **Banners:** sea blue, with white words and a white button.
+- **Story download status:** in About, its icon is pink while downloading or once it's done, ink while waiting for Wi-Fi and grey while offline. On the map it's ink, or grey while offline, so only the bar and Use mobile data are pink.
 - **Dialogs:** text buttons on the right.
 - **Disabled:** solid grey with white words, so it still shows over the map.
 - **Behind the phone's clock and icons:** nothing at the top of a page. After a short scroll, a see-through strip in the page's own color fades in on the full player and About, so you can still read them. The map has no strip.
@@ -68,7 +70,7 @@ Street labels are plain white, and streets with only a municipal number have non
 - Every story's image is a [Gemini image](gemini-portraits.md): one painted style in muted colors, not the app's own, showing one scene that's still clear at icon size.
 - A rounded square in the players, a circle in the walk's summary, and the whole square, uncropped, on the cards in My Tel Aviv.
 - An image has a small line under it only when its scene needs explaining, in a few words with no full stop. The space for it stays, so nothing moves between stories.
-- No image: initials on light sea. While an image loads: plain light sea.
+- No image: initials in ink on pale sea. While an image loads: plain pale sea.
 
 ## Story cards
 

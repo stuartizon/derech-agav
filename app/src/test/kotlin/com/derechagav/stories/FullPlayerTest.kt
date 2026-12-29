@@ -22,7 +22,7 @@ import androidx.compose.ui.text.TextLayoutResult
 import com.derechagav.ui.theme.Ink
 import com.derechagav.ui.theme.Sand
 import com.derechagav.ui.theme.Sea
-import com.derechagav.ui.theme.SeaLight
+import com.derechagav.ui.theme.SeaMist
 import com.derechagav.walk.WalkProgress
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
@@ -67,9 +67,9 @@ class FullPlayerTest {
 
         val portrait = composeRule.onNodeWithTag("portrait").captureToImage().toPixelMap()
         val middle = portrait.width / 2
-        // With no image, it's a square of light sea.
-        assertEquals(SeaLight, portrait[29, middle])
-        assertEquals(SeaLight, portrait[portrait.width - 30, middle])
+        // With no image, it's a square of pale sea.
+        assertEquals(SeaMist, portrait[29, middle])
+        assertEquals(SeaMist, portrait[portrait.width - 30, middle])
     }
 
     @Test

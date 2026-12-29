@@ -12,9 +12,8 @@ val SandEdge = Color(0xFFE2CC9F)
 val SandTonal = Color(0xFFEFE2C6)
 val Beach = Color(0xFFF9D98A)
 
-val Sea = Color(0xFF1D5FA8)
-val SeaDark = Color(0xFF14457C)
-val SeaLight = Color(0xFF7FB8E6)
+/** The same blue as the Zionists' stories, so the app has only one dark blue. */
+val Sea = Color(0xFF1F4E86)
 val SeaMist = Color(0xFFCDE3F5)
 
 /** The top of the beach image's sky, which carries on above it on tall onboarding screens. */
@@ -45,10 +44,6 @@ val GoldLine = Brush.linearGradient(
 
 /** A card in My Tel Aviv whose story has no group. */
 val Steel = Color(0xFF566673)
-
-/** For things that are done and all well, such as the stories all being on the phone. */
-val Leaf = Color(0xFF1F7A3E)
-val LeafMist = Color(0xFFDFF1E4)
 
 val Ink = Color(0xFF1E2A3A)
 val InkMuted = Color(0xFF4A5568)
