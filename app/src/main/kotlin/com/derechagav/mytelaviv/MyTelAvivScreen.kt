@@ -66,7 +66,7 @@ fun MyTelAvivScreen(collected: Collected?, onBack: () -> Unit, onAbout: () -> Un
     var showGroup by rememberSaveable { mutableStateOf(false) }
     val group = collected?.groups?.find { it.name == openedGroup }
     var openedCard by remember { mutableStateOf<OpenedCard?>(null) }
-    val storySheet = rememberPlayerSheet()
+    val storySheet = rememberPlayerSheet(oneSpeed = true)
     // When the screen is made again, such as after the phone's text size changes, the card is
     // forgotten but the sheet isn't, so it closes, ready for the next card.
     LaunchedEffect(storySheet) { if (openedCard == null) storySheet.minimize() }
