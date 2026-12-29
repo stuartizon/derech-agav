@@ -1,12 +1,14 @@
 package com.derechagav.walk
 
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.getBoundsInRoot
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import com.derechagav.stories.recordedStory
 import com.derechagav.ui.theme.DerechAgavTheme
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -67,10 +69,13 @@ class WalkSummarySheetTest {
     }
 
     @Test
-    fun `with no new stories, says so and shows none`() {
+    fun `with no new stories, says so under the counts, where they'd be`() {
         show(WalkSummary(minutes = 40, streets = 6, newStories = emptyList()))
 
-        composeRule.onNodeWithText("No new stories this time.").assertIsDisplayed()
+        composeRule.onNodeWithText("Nice walk. Here's how it went.").assertIsDisplayed()
+        val counts = composeRule.onNodeWithText("streets total").getBoundsInRoot()
+        val message = composeRule.onNodeWithText("No new stories this time.").assertIsDisplayed().getBoundsInRoot()
+        assertTrue(message.top > counts.bottom)
         composeRule.onNodeWithText("NEW STORIES HEARD").assertDoesNotExist()
     }
 
