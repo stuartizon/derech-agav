@@ -38,6 +38,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.unit.dp
 import com.derechagav.R
+import com.derechagav.stories.Playback
 import com.derechagav.stories.rememberPlayerSheet
 import com.derechagav.ui.BackButton
 import com.derechagav.ui.ScreenTitle
@@ -50,14 +51,15 @@ import com.derechagav.ui.theme.Sand
  * the stories you've heard by name, and Neighborhoods all of them, with the most colored in first.
  * Tapping a group slides its own page in from the right, and going back slides it out again.
  * Tapping a story's card, there or in a search, opens its story, which grows out of the card to
- * fill the screen, and shrinks back into it as it closes.
+ * fill the screen, and shrinks back into it as it closes. It plays there through [replays], which
+ * is null during a walk, when it can only be read.
  * Before the first story there are no counts or tabs, only how the stories get here.
  * Until the stories have been read, [collected] is null and only the top bar shows, so it never
  * says you've heard nothing when you have. The back arrow and Android's Back go to [onBack],
  * and the cog opens [onAbout].
  */
 @Composable
-fun MyTelAvivScreen(collected: Collected?, onBack: () -> Unit, onAbout: () -> Unit, modifier: Modifier = Modifier) {
+fun MyTelAvivScreen(collected: Collected?, onBack: () -> Unit, onAbout: () -> Unit, modifier: Modifier = Modifier, replays: Playback? = null) {
     BackHandler(onBack = onBack)
     // The name of the group opened last, which stays while its page slides out.
     var openedGroup by rememberSaveable { mutableStateOf<String?>(null) }
@@ -104,7 +106,7 @@ fun MyTelAvivScreen(collected: Collected?, onBack: () -> Unit, onAbout: () -> Un
         if (card != null && story != null) {
             BackHandler(onBack = storySheet::minimize)
             if (storySheet.isOpen) WhiteStatusBarIcons()
-            StoryPage(story, collected?.streetNames?.get(story.id).orEmpty(), card, storySheet)
+            StoryPage(story, collected?.streetNames?.get(story.id).orEmpty(), card, storySheet, replays)
         }
     }
 }

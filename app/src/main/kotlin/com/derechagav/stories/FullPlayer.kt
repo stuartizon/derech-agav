@@ -18,9 +18,10 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
+import com.derechagav.ui.FLOATING_BAR_CLEARANCE
+import com.derechagav.ui.FloatingBar
 import com.derechagav.ui.StatusBarCover
 import com.derechagav.ui.theme.Sand
-import com.derechagav.walk.EndWalkBar
 import com.derechagav.walk.StreetChoice
 import com.derechagav.walk.CancelWalkButton
 import com.derechagav.walk.CantFindYou
@@ -75,7 +76,7 @@ fun FullPlayer(
                 .verticalScroll(scroll)
                 .statusBarsPadding()
                 .navigationBarsPadding()
-                .padding(bottom = if (walk != null) END_WALK_CLEARANCE else 0.dp),
+                .padding(bottom = if (walk != null) FLOATING_BAR_CLEARANCE else 0.dp),
         ) {
             if (nowPlaying != null) PlayerHeader(onMinimize) else StartingWalkHeader()
             if (nowPlaying != null && pager != null) {
@@ -93,7 +94,7 @@ fun FullPlayer(
         StatusBarCover(scroll, color)
         if (walk != null) {
             val end = { if (walk.storiesHeard > 0) confirmingEnd = true else onEndWalk() }
-            EndWalkBar(color, Modifier.align(Alignment.BottomCenter)) {
+            FloatingBar(color, Modifier.align(Alignment.BottomCenter)) {
                 if (starting) CancelWalkButton(onClick = end) else EndWalkButton(onClick = end, color = color)
             }
         }
@@ -108,6 +109,3 @@ fun FullPlayer(
         )
     }
 }
-
-/** How far the page scrolls on past its end during a walk, so End walk covers none of it. */
-private val END_WALK_CLEARANCE = 88.dp

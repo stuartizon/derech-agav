@@ -49,6 +49,18 @@ class CollectedTest {
     }
 
     @Test
+    fun `each story comes with the names of the streets it was heard on, but not its others`() {
+        val streets = listOf(
+            Street("דיזנגוף", "Dizengoff", emptyList(), id = 404), Street("כיכר דיזנגוף", "Dizengoff Square", emptyList(), id = 405),
+            Street("לסל", null, emptyList(), id = 538), Street("הרצל", "Herzl", emptyList(), id = 100),
+        )
+
+        val collected = Collected.of(walked = listOf(405, 538, 404), stories = stories, streets = streets)
+
+        assertEquals(mapOf(dizengoff.id to listOf("Dizengoff Square", "Dizengoff"), lassalle.id to listOf("לסל")), collected.streetNames)
+    }
+
+    @Test
     fun `counts every story and every street with a story, to collect`() {
         val collected = Collected.of(walked = emptyList(), stories = stories)
 
