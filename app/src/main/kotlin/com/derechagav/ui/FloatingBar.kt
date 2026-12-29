@@ -1,4 +1,4 @@
-package com.derechagav.walk
+package com.derechagav.ui
 
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -12,12 +12,15 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 
+/** How far a page scrolls on past its end under a [FloatingBar], so it covers none of the page. */
+val FLOATING_BAR_CLEARANCE = 88.dp
+
 /**
- * Floats the [button] that ends or cancels the walk at the bottom of the player, with the page
- * fading out into the player's [color] behind it so it stands clear of the text going under it.
+ * Floats the [content], such as End walk, at the bottom of a story's page, with the page fading
+ * out into its [color] behind it so it stands clear of the text going under it.
  */
 @Composable
-fun EndWalkBar(color: () -> Color, modifier: Modifier = Modifier, button: @Composable () -> Unit) {
+fun FloatingBar(color: () -> Color, modifier: Modifier = Modifier, content: @Composable () -> Unit) {
     Box(
         contentAlignment = Alignment.Center,
         modifier = modifier
@@ -29,6 +32,6 @@ fun EndWalkBar(color: () -> Color, modifier: Modifier = Modifier, button: @Compo
             .navigationBarsPadding()
             .padding(top = 40.dp, bottom = 18.dp),
     ) {
-        button()
+        content()
     }
 }

@@ -35,8 +35,11 @@ import com.derechagav.map.MapScreen
 import com.derechagav.notifications.NotificationsPermission
 import com.derechagav.onboarding.OnboardingScreen
 import com.derechagav.stories.FullPlayer
+import com.derechagav.stories.Narrator
 import com.derechagav.stories.NowPlaying
+import com.derechagav.stories.Playback
 import com.derechagav.stories.PlayerControls
+import com.derechagav.stories.Story
 import com.derechagav.stories.StoryDownloadStatus
 import com.derechagav.stories.StoryImage
 import com.derechagav.stories.StoryUpdate
@@ -600,8 +603,53 @@ class ScreenshotsTest {
         capture("my-tel-aviv-neighborhoods")
     }
 
-    private fun showMyTelAviv(collected: Collected) {
-        composeRule.setContent { DerechAgavTheme { MyTelAvivScreen(collected, onBack = {}, onAbout = {}) } }
+    private fun showMyTelAviv(collected: Collected, replays: Playback? = null) {
+        composeRule.setContent { DerechAgavTheme { MyTelAvivScreen(collected, onBack = {}, onAbout = {}, replays = replays) } }
+    }
+
+    private val jannaeus by lazy {
+        val image = testImage("alexander-jannaeus").copy(caption = "Pelted with etrogs in the Temple at Sukkot")
+        val text = "High priest and king of Judea (103–76 BCE). The first Jew to mint coins bearing the title of king. One of " +
+            "the sons of John Hyrcanus, he ruled after the death of his brother Aristobulus. He is also known by his Hebrew " +
+            "name, Jonathan. He considerably expanded the borders of the Hasmonean kingdom, almost to the size of King " +
+            "David's kingdom. All his life he struggled against the Pharisees, the religious sages, but on his deathbed he " +
+            "advised his wife, Salome Alexandra, to make peace with them."
+        recordedStory(id = 111, name = "Alexander Jannaeus", text = text, seconds = 42.34f).copy(image = image, color = Color(0xFF5B3A7E))
+    }
+
+    /** Opens a story from its card, with [replays] to play it, or null as during a walk. */
+    private fun openStoryPage(replays: Playback?) {
+        showMyTelAviv(Collected(listOf(jannaeus), streets = 1, allStories = 1851, allStreets = 1930), replays)
+        composeRule.onNodeWithText("Alexander Jannaeus").performClick()
+        composeRule.waitForIdle()
+    }
+
+    /** Plays nothing, so a story stays where it's put. */
+    private val silentNarrator = object : Narrator {
+        override fun speak(story: Story, fromMillis: Long, onPosition: (Long) -> Unit, onPaused: () -> Unit, onDone: () -> Unit) = Unit
+
+        override fun stop() = Unit
+    }
+
+    @Test
+    fun `a story opened from its card`() {
+        openStoryPage(Playback(silentNarrator))
+        capture("story-page")
+    }
+
+    @Test
+    fun `a story opened from its card, playing`() {
+        val replays = Playback(silentNarrator)
+        openStoryPage(replays)
+        composeRule.onNodeWithText("Play story").performClick()
+        composeRule.runOnIdle { replays.seekTo(0.35f) }
+        capture("story-page-playing")
+    }
+
+    @Test
+    fun `a story opened from its card during a walk`() {
+        openStoryPage(replays = null)
+        capture("story-page-walk")
     }
 
     @Test

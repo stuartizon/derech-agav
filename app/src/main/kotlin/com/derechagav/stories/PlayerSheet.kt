@@ -26,12 +26,17 @@ import kotlinx.coroutines.launch
  * How far the full player is open, as a panel that slides up from the bottom of the screen
  * over the map and the mini player: 0 is closed, 1 covers the screen. Dragging moves it with the
  * finger, and letting go settles it open or closed, carrying on at the speed of the finger.
+ *
+ * A story opened from its card in My Tel Aviv opens and closes with one too, but grows out of the
+ * card instead of sliding. That one moves at [oneSpeed], so however it's closed, it goes back the
+ * way it came. The full player instead slides away quickly, and gently when it's let go.
  */
 @Stable
 class PlayerSheet internal constructor(
     open: Boolean,
     private val scope: CoroutineScope,
     private val flingVelocity: Float,
+    private val oneSpeed: Boolean = false,
 ) {
     /** How far open it is right now, from 0 (minimized) to 1 (open). */
     var fraction by mutableFloatStateOf(if (open) 1f else 0f)
@@ -49,7 +54,7 @@ class PlayerSheet internal constructor(
 
     private var settling: Job? = null
 
-    fun open() = settle(open = true, velocity = 0f, stiffness = Spring.StiffnessMediumLow)
+    fun open() = settle(open = true, velocity = 0f, stiffness = OPENING)
 
     /** Slides it away quickly, as for the arrow or Back. */
     fun minimize() = settle(open = false, velocity = 0f, stiffness = Spring.StiffnessMedium)
@@ -84,7 +89,11 @@ class PlayerSheet internal constructor(
                 initialValue = fraction,
                 targetValue = if (open) 1f else 0f,
                 initialVelocity = -velocity / travel,
-                animationSpec = spring(dampingRatio = Spring.DampingRatioNoBouncy, stiffness = stiffness),
+                animationSpec = if (oneSpeed) {
+                    spring(Spring.DampingRatioNoBouncy, OPENING, visibilityThreshold = LANDED)
+                } else {
+                    spring(Spring.DampingRatioNoBouncy, stiffness)
+                },
             ) { value, _ -> fraction = value.coerceIn(0f, 1f) }
         }
     }
@@ -115,17 +124,29 @@ class PlayerSheet internal constructor(
     }
 }
 
+/** How quickly the sheet opens. */
+private const val OPENING = Spring.StiffnessMediumLow
+
+/**
+ * How near its place a story opened from its card has to be to stop there. A spring otherwise stops
+ * a hundredth of the way off, which is far enough to see the card jump the last bit.
+ */
+private const val LANDED = 0.002f
+
 /** How far from where it started the sheet has to be dragged to move on when let go. */
 private const val SETTLE_FRACTION = 0.2f
 
-/** A sheet that's minimized to start with, and stays open or minimized when the screen rotates. */
+/**
+ * A sheet that's minimized to start with, and stays open or minimized when the screen rotates. At
+ * [oneSpeed], it closes as fast as it opens, however it's closed.
+ */
 @Composable
-fun rememberPlayerSheet(): PlayerSheet {
+fun rememberPlayerSheet(oneSpeed: Boolean = false): PlayerSheet {
     val scope = rememberCoroutineScope()
     val flingVelocity = with(LocalDensity.current) { FLING_VELOCITY.toPx() }
     return rememberSaveable(
-        saver = Saver(save = { it.isOpen }, restore = { PlayerSheet(it, scope, flingVelocity) }),
-    ) { PlayerSheet(false, scope, flingVelocity) }
+        saver = Saver(save = { it.isOpen }, restore = { PlayerSheet(it, scope, flingVelocity, oneSpeed) }),
+    ) { PlayerSheet(false, scope, flingVelocity, oneSpeed) }
 }
 
 /** How fast a flick has to be to open or minimize the sheet, a second. */

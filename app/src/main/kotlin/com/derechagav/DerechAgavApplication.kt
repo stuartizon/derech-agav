@@ -31,6 +31,12 @@ class DerechAgavApplication : Application() {
     val settings: Settings by lazy { Settings(dataStoreFile("settings.json"), scope) }
 
     /**
+     * Plays stories again from their cards in My Tel Aviv. It's apart from the walk's player, so
+     * they don't count as walking their streets, or show on the map or the lock screen.
+     */
+    val replays: Playback by lazy { Playback(RecordingPlayer(this)) }
+
+    /**
      * The walk, shared by the app's screens and the walk service, so stories carry on with the
      * screen off. It plays stories' recordings, and keeps the streets you've walked in a file of the app's own. Tests can swap in one with stand-ins.
      */
