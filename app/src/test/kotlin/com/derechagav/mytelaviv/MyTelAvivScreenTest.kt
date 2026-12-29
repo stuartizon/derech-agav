@@ -48,17 +48,15 @@ class MyTelAvivScreenTest {
     }
 
     @Test
-    fun `shows the stories heard and the streets colored in, each of all there are`() {
+    fun `shows the stories heard, without totals above the tabs`() {
         val stories = listOf(
             recordedStory(id = 740, name = "Theodor Herzl", text = "The father of Zionism."),
             recordedStory(id = 456, name = "Meir Dizengoff", text = "The first mayor of Tel Aviv."),
         )
         show(Collected(stories = stories, streets = 3, allStories = 1851, allStreets = 1930))
 
-        composeRule.onNodeWithText("stories heard").assertIsDisplayed()
-        composeRule.onNodeWithText("of 1,851").assertIsDisplayed()
-        composeRule.onNodeWithText("streets colored in").assertIsDisplayed()
-        composeRule.onNodeWithText("of 1,930").assertIsDisplayed()
+        composeRule.onAllNodesWithText("stories heard").assertCountEquals(0)
+        composeRule.onAllNodesWithText("streets colored in").assertCountEquals(0)
         composeRule.onNodeWithText("Theodor Herzl").assertIsDisplayed()
         composeRule.onNodeWithText("Meir Dizengoff").assertIsDisplayed()
     }
@@ -158,7 +156,6 @@ class MyTelAvivScreenTest {
         composeRule.onNodeWithText("Lev HaIr").assertIsDisplayed()
         composeRule.onNodeWithText("15 of 48 streets").assertIsDisplayed()
         composeRule.onNodeWithText("0 of 30 streets").assertIsDisplayed()
-        composeRule.onNodeWithText("streets colored in").assertIsDisplayed()
         composeRule.onAllNodesWithText("Meir Dizengoff").assertCountEquals(0)
 
         composeRule.onNodeWithText("Stories").performClick()
