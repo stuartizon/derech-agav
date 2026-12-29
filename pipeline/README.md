@@ -81,7 +81,7 @@ flowchart TD
 
     classDef step fill:#E8E8E8,stroke:#6B6B6B,color:#1E2A3A
     classDef r2 fill:#F8BBD7,stroke:#E0408A,color:#1E2A3A
-    classDef repo fill:#7FB8E6,stroke:#1D5FA8,color:#1E2A3A
+    classDef repo fill:#7FB8E6,stroke:#1F4E86,color:#1E2A3A
     class buildMap,buildShapes,buildStories,buildManifest step
     class r2osm,tiles,shapes,audio,images,stories,manifest r2
     class streetIndex,neighborhoods,english,guide,sortNames,storyGroups,recordings,images,style repo
@@ -110,7 +110,7 @@ flowchart TD
 
     classDef step fill:#E8E8E8,stroke:#6B6B6B,color:#1E2A3A
     classDef r2 fill:#F8BBD7,stroke:#E0408A,color:#1E2A3A
-    classDef repo fill:#7FB8E6,stroke:#1D5FA8,color:#1E2A3A
+    classDef repo fill:#7FB8E6,stroke:#1F4E86,color:#1E2A3A
     class keep,buildMap,buildIndex step
     class r2osm r2
     class register,guide,streetIndex repo
@@ -141,7 +141,7 @@ flowchart TD
 
     classDef step fill:#E8E8E8,stroke:#6B6B6B,color:#1E2A3A
     classDef r2 fill:#F8BBD7,stroke:#E0408A,color:#1E2A3A
-    classDef repo fill:#7FB8E6,stroke:#1D5FA8,color:#1E2A3A
+    classDef repo fill:#7FB8E6,stroke:#1F4E86,color:#1E2A3A
     class fetchRegister,fetchGuide,translate step
     class register,guide,english,index repo
 ```
