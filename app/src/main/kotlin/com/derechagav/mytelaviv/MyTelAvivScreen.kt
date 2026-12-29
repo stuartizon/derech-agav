@@ -46,14 +46,14 @@ import com.derechagav.ui.WhiteStatusBarIcons
 import com.derechagav.ui.theme.Sand
 
 /**
- * My Tel Aviv, opened from the map: what you've [collected], the stories heard and the streets
- * colored in, over two tabs. Stories has all the groups the stories are in, with a field to search
- * the stories you've heard by name, and Neighborhoods all of them, with the most colored in first.
+ * My Tel Aviv, opened from the map: what you've [collected], in two tabs. Stories has all the
+ * groups the stories are in, with a field to search the stories you've heard by name, and
+ * Neighborhoods all of them, with the most colored in first.
  * Tapping a group slides its own page in from the right, and going back slides it out again.
  * Tapping a story's card, there or in a search, opens its story, which grows out of the card to
  * fill the screen, and shrinks back into it as it closes. It plays there through [replays], which
  * is null during a walk, when it can only be read.
- * Before the first story there are no counts or tabs, only how the stories get here.
+ * Before the first story there are no tabs, only how the stories get here.
  * Until the stories have been read, [collected] is null and only the top bar shows, so it never
  * says you've heard nothing when you have. The back arrow and Android's Back go to [onBack],
  * and the cog opens [onAbout].
@@ -155,13 +155,11 @@ private fun MyTelAvivPage(
                 contentPadding = PaddingValues(start = 20.dp, end = 20.dp, top = 8.dp, bottom = 32.dp + navigationBar),
             ) {
                 item(span = { GridItemSpan(maxLineSpan) }) {
-                    Column(
-                        verticalArrangement = Arrangement.spacedBy(12.dp),
+                    MyTelAvivTabs(
+                        tab,
+                        onSelect = { tab = it },
                         modifier = Modifier.padding(bottom = if (tab == MyTelAvivTab.Neighborhoods) 8.dp else 4.dp),
-                    ) {
-                        CollectedCounts(collected)
-                        MyTelAvivTabs(tab, onSelect = { tab = it })
-                    }
+                    )
                 }
                 if (tab == MyTelAvivTab.Neighborhoods) {
                     items(collected.neighborhoods, key = { it.name }, span = { GridItemSpan(maxLineSpan) }) { NeighborhoodCard(it) }

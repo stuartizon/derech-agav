@@ -529,7 +529,7 @@ class ScreenshotsTest {
             card("Meir Dizengoff", "dizengoff", 0xFF1F4E86), card("Dr. Theodor Herzl", "herzl", 0xFF1F4E86),
             card("Zina Dizengoff", "zina-dizengoff", 0xFF1F4E86),
         )
-        showMyTelAviv(Collected(stories = stories, streets = 4, allStories = 1851, allStreets = 1930))
+        showMyTelAviv(Collected(stories = stories))
         composeRule.onNodeWithText("Search your stories").performTextInput("dizen")
         capture("my-tel-aviv-searching")
     }
@@ -551,7 +551,6 @@ class ScreenshotsTest {
             CollectedGroup(name, Color(color), image, all, subgroups.toList())
         Collected(
             stories = listOf(ahadHaam, allenby, alterman, av, benGurion, benYehuda, bialik, meirDizengoff, zinaDizengoff, herzl, weiss),
-            streets = 52, allStories = 1851, allStreets = 1930,
             groups = listOf(
                 group(
                     "Zionists and founders", 0xFF1F4E86, testImage("group-zionists"), 286,
@@ -584,7 +583,7 @@ class ScreenshotsTest {
 
     @Test
     fun `my tel aviv before the first walk`() {
-        showMyTelAviv(Collected(stories = emptyList(), streets = 0, allStories = 1851, allStreets = 1930))
+        showMyTelAviv(Collected(stories = emptyList()))
         capture("my-tel-aviv-before-the-first-walk")
     }
 
@@ -596,9 +595,7 @@ class ScreenshotsTest {
             Neighborhood("Old North", 20, 197), Neighborhood("Florentin", 3, 30), Neighborhood("Ajami", 0, 41),
             Neighborhood("Bavli", 0, 14), Neighborhood("Bitzaron", 0, 17),
         )
-        showMyTelAviv(
-            Collected(stories = stories, streets = 52, allStories = 1851, allStreets = 1930, neighborhoods = neighborhoods),
-        )
+        showMyTelAviv(Collected(stories = stories, neighborhoods = neighborhoods))
         composeRule.onNodeWithText("Neighborhoods").performClick()
         capture("my-tel-aviv-neighborhoods")
     }
@@ -619,7 +616,7 @@ class ScreenshotsTest {
 
     /** Opens a story from its card, with [replays] to play it, or null as during a walk. */
     private fun openStoryPage(replays: Playback?) {
-        showMyTelAviv(Collected(listOf(jannaeus), streets = 1, allStories = 1851, allStreets = 1930), replays)
+        showMyTelAviv(Collected(listOf(jannaeus)), replays)
         composeRule.onNodeWithText("Alexander Jannaeus").performClick()
         composeRule.waitForIdle()
     }

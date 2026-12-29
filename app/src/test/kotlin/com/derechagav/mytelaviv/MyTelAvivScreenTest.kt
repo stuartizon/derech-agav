@@ -48,24 +48,22 @@ class MyTelAvivScreenTest {
     }
 
     @Test
-    fun `shows the stories heard and the streets colored in, each of all there are`() {
+    fun `shows the stories heard, without totals above the tabs`() {
         val stories = listOf(
             recordedStory(id = 740, name = "Theodor Herzl", text = "The father of Zionism."),
             recordedStory(id = 456, name = "Meir Dizengoff", text = "The first mayor of Tel Aviv."),
         )
-        show(Collected(stories = stories, streets = 3, allStories = 1851, allStreets = 1930))
+        show(Collected(stories = stories))
 
-        composeRule.onNodeWithText("stories heard").assertIsDisplayed()
-        composeRule.onNodeWithText("of 1,851").assertIsDisplayed()
-        composeRule.onNodeWithText("streets colored in").assertIsDisplayed()
-        composeRule.onNodeWithText("of 1,930").assertIsDisplayed()
+        composeRule.onAllNodesWithText("stories heard").assertCountEquals(0)
+        composeRule.onAllNodesWithText("streets colored in").assertCountEquals(0)
         composeRule.onNodeWithText("Theodor Herzl").assertIsDisplayed()
         composeRule.onNodeWithText("Meir Dizengoff").assertIsDisplayed()
     }
 
     @Test
     fun `before the first story, says the stories collect here, without counts or tabs`() {
-        show(Collected(stories = emptyList(), streets = 0, allStories = 1851, allStreets = 1930))
+        show(Collected(stories = emptyList()))
 
         composeRule.onNodeWithText("Your stories collect here").assertIsDisplayed()
         composeRule.onAllNodesWithText("stories heard").assertCountEquals(0)
@@ -89,7 +87,7 @@ class MyTelAvivScreenTest {
             recordedStory(id = 740, name = "Theodor Herzl", text = "The father of Zionism."),
             recordedStory(id = 456, name = "Meir Dizengoff", text = "The first mayor of Tel Aviv."),
         )
-        show(Collected(stories = stories, streets = 3, allStories = 1851, allStreets = 1930))
+        show(Collected(stories = stories))
 
         composeRule.onNodeWithText("Search your stories").performTextInput("dizen")
 
@@ -100,7 +98,7 @@ class MyTelAvivScreenTest {
     @Test
     fun `searching for a name no story heard has says so`() {
         val stories = listOf(recordedStory(id = 740, name = "Theodor Herzl", text = "The father of Zionism."))
-        show(Collected(stories = stories, streets = 1, allStories = 1851, allStreets = 1930))
+        show(Collected(stories = stories))
 
         composeRule.onNodeWithText("Search your stories").performTextInput("allenby")
 
@@ -109,7 +107,7 @@ class MyTelAvivScreenTest {
 
     @Test
     fun `before the first walk, there's nothing to search`() {
-        show(Collected(stories = emptyList(), streets = 0, allStories = 1851, allStreets = 1930))
+        show(Collected(stories = emptyList()))
 
         composeRule.onAllNodesWithText("Search your stories").assertCountEquals(0)
     }
@@ -123,7 +121,7 @@ class MyTelAvivScreenTest {
             dispatcher = LocalOnBackPressedDispatcherOwner.current!!.onBackPressedDispatcher
             DerechAgavTheme {
                 MyTelAvivScreen(
-                    Collected(stories = stories, streets = 1, allStories = 1851, allStreets = 1930),
+                    Collected(stories = stories),
                     onBack = { backs++ },
                     onAbout = {},
                 )
@@ -147,7 +145,7 @@ class MyTelAvivScreenTest {
     fun `Neighborhoods shows how much of each is colored in, in place of the stories`() {
         show(
             Collected(
-                stories = someStories, streets = 15, allStories = 1851, allStreets = 1930,
+                stories = someStories,
                 neighborhoods = listOf(Neighborhood("Lev HaIr", 15, 48), Neighborhood("Florentin", 0, 30)),
             ),
         )
@@ -158,7 +156,6 @@ class MyTelAvivScreenTest {
         composeRule.onNodeWithText("Lev HaIr").assertIsDisplayed()
         composeRule.onNodeWithText("15 of 48 streets").assertIsDisplayed()
         composeRule.onNodeWithText("0 of 30 streets").assertIsDisplayed()
-        composeRule.onNodeWithText("streets colored in").assertIsDisplayed()
         composeRule.onAllNodesWithText("Meir Dizengoff").assertCountEquals(0)
 
         composeRule.onNodeWithText("Stories").performClick()
@@ -181,7 +178,7 @@ class MyTelAvivScreenTest {
             DeviceConfigurationOverride(DeviceConfigurationOverride.WindowInsets(insets)) {
                 DerechAgavTheme {
                     MyTelAvivScreen(
-                        Collected(stories = stories, streets = 30, allStories = 1851, allStreets = 1930),
+                        Collected(stories = stories),
                         onBack = {},
                         onAbout = {},
                     )
@@ -207,7 +204,7 @@ class MyTelAvivScreenTest {
 
     /** Herzl's story heard, in one group, and none in the other. */
     private val grouped = Collected(
-        stories = listOf(herzl), streets = 1, allStories = 1851, allStreets = 1930,
+        stories = listOf(herzl),
         groups = listOf(
             CollectedGroup("Zionists", Color.Blue, StoryImage("file:///herzl.webp"), all = 286, listOf(CollectedSubgroup("Herzl's circle", listOf(herzl), all = 11))),
             CollectedGroup("Places", Color.Red, StoryImage("file:///jaffa.webp"), all = 201, subgroups = emptyList()),
@@ -268,7 +265,7 @@ class MyTelAvivScreenTest {
     fun `every card is the same size, however long its name`() {
         val names = listOf("Av", "The Righteous Among the Nations of Bulgaria")
         val stories = names.mapIndexed { i, name -> recordedStory(id = i, name = name, text = "A story.") }
-        show(Collected(stories = stories, streets = 2, allStories = 1851, allStreets = 1930))
+        show(Collected(stories = stories))
 
         val sizes = names.map { composeRule.onNodeWithText(it).getUnclippedBoundsInRoot().size }
 

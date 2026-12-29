@@ -45,17 +45,6 @@ class CollectedTest {
         val collected = Collected.of(walked = listOf(404, 538, 405), stories = stories)
 
         assertEquals(listOf(dizengoff, lassalle), collected.stories)
-        assertEquals(3, collected.streets)
-    }
-
-    @Test
-    fun `counts every story and every street with a story, to collect`() {
-        val collected = Collected.of(walked = emptyList(), stories = stories)
-
-        assertEquals(3, collected.allStories)
-        assertEquals(4, collected.allStreets)
-        assertEquals(emptyList<Any>(), collected.stories)
-        assertEquals(0, collected.streets)
     }
 
     @Test

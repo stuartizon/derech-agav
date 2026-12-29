@@ -86,9 +86,6 @@
     <string name="walk_summary_done">Done</string>
     <string name="back">Back</string>
     <string name="my_tel_aviv">My Tel Aviv</string>
-    <string name="my_tel_aviv_stories_heard">stories heard</string>
-    <string name="my_tel_aviv_streets_colored_in">streets colored in</string>
-    <string name="my_tel_aviv_of_all">of %1$,d</string>
     <string name="story_page_play">Play story</string>
     <string name="story_page_close">Close</string>
     <string name="my_tel_aviv_stories">Stories</string>
