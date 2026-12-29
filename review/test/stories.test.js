@@ -13,7 +13,7 @@ const dizengoff = {
   id: 409,
   name: "Meir Dizengoff",
   text: "Dizengoff Street is named after Meir Dizengoff, the first mayor of Tel Aviv.",
-  recording: { sha256: "ab12", seconds: 75.4 },
+  recording: { sha256: "ab12", extension: "ogg", seconds: 75.4 },
   image: { key: "cd34", credit: { author: "Unknown", licence: "Public domain" } },
   streets: [1148],
 };
@@ -32,7 +32,7 @@ test("the stories file is the one the manifest names", () => {
 });
 
 test("recordings and images come from the same paths as the app's", () => {
-  assert.equal(recordingUrl(dizengoff), "/app/audio/ab12.mp3");
+  assert.equal(recordingUrl(dizengoff), "/app/audio/ab12.ogg");
   assert.equal(imageUrl(dizengoff), "/app/images/cd34.webp");
   assert.equal(imageUrl(nordau), null);
 });
