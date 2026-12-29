@@ -69,10 +69,10 @@ class WalkSummarySheetTest {
     }
 
     @Test
-    fun `with nothing new, says so and shows no new stories`() {
-        show(WalkSummary(minutes = 40, streets = 6, newStreets = 0, newStories = emptyList()))
+    fun `with no new stories, says so, even if a street was new`() {
+        show(WalkSummary(minutes = 40, streets = 6, newStreets = 1, newStories = emptyList()))
 
-        composeRule.onNodeWithText("No new streets this time.").assertIsDisplayed()
+        composeRule.onNodeWithText("No new stories this time.").assertIsDisplayed()
         composeRule.onNodeWithText("NEW STORIES HEARD").assertDoesNotExist()
     }
 
