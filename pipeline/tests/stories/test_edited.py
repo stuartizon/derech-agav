@@ -17,7 +17,7 @@ def story(id: int, text: str = "Poet.", recording: str = "r1", image: str | None
 
 
 def stories(*items: dict) -> dict:
-    return {"format": 4, "stories": list(items)}
+    return {"format": 5, "stories": list(items)}
 
 
 RECORDINGS = {
@@ -51,6 +51,14 @@ def test_a_new_text_recording_or_image_changes_the_date_to_now() -> None:
     old = {"1": "2026-12-01T00:00:00Z", "2": "2026-12-01T00:00:00Z", "3": "2026-12-01T00:00:00Z"}
 
     assert edited_dates(after, RECORDINGS, before, old, NOW) == {"1": NOW, "2": NOW, "3": NOW}
+
+
+def test_the_same_take_in_another_file_format_does_not_change_the_date() -> None:
+    before, after = stories(story(1, recording="r1")), stories(story(1, recording="o1"))
+    after["stories"][0]["recording"]["extension"] = "ogg"
+    old = {"1": "2026-12-01T00:00:00Z"}
+
+    assert edited_dates(after, RECORDINGS, before, old, NOW) == old
 
 
 def test_a_story_published_for_the_first_time_was_changed_now() -> None:

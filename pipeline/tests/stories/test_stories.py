@@ -75,7 +75,7 @@ GROUPS = {
 }
 RECORDINGS = {
     "recordings": {
-        "240": recording("b1", 40.5),
+        "240": recording("b1", 40.5) | {"opus_sha256": "o1"},
         "1801": recording("s1", 30.25),
         "410": recording("h1", 20.0),
     }
@@ -104,7 +104,7 @@ ROWS = [
 def test_gives_each_story_its_text_recording_image_and_street_ids() -> None:
     stories = build_stories(GUIDE, HEBREW, RECORDINGS, IMAGES, ROWS, SORT_NAMES, GROUPS)
 
-    assert stories["format"] == 4
+    assert stories["format"] == 5
     bialik = next(s for s in stories["stories"] if s["id"] == 240)
     assert bialik == {
         "id": 240,
@@ -114,7 +114,7 @@ def test_gives_each_story_its_text_recording_image_and_street_ids() -> None:
         "text": "Bialik Street is named for Hayim Nahman Bialik, poet and translator. "
         "Born in Ukraine.",
         # Only hashes: the app finds the files from the manifest's base address.
-        "recording": {"sha256": "b1", "seconds": 40.5},
+        "recording": {"sha256": "o1", "extension": "ogg", "seconds": 40.5},
         # Only what the app shows, not where the image came from.
         "image": {
             "key": "p1",
@@ -122,6 +122,13 @@ def test_gives_each_story_its_text_recording_image_and_street_ids() -> None:
         },
         "streets": [300],
     }
+
+
+def test_plays_the_original_mp3_of_a_story_with_no_opus() -> None:
+    stories = build_stories(GUIDE, HEBREW, RECORDINGS, IMAGES, ROWS, SORT_NAMES, GROUPS)
+
+    shabazi = next(s for s in stories["stories"] if s["id"] == 1801)
+    assert shabazi["recording"] == {"sha256": "s1", "extension": "mp3", "seconds": 30.25}
 
 
 def test_gives_an_image_its_caption_where_it_has_one() -> None:
