@@ -24,8 +24,8 @@ import com.derechagav.ui.theme.InkMuted
 
 /**
  * Sums up a walk as it ends, in a Material bottom sheet over the map: the time it took, the
- * streets walked and the new ones colored in, and the faces of the new stories met. My Tel Aviv
- * [onMyTelAviv]s, and Done, or swiping the sheet away, [onDone]s.
+ * streets walked and the faces of the new stories met. My Tel Aviv [onMyTelAviv]s, and Done, or
+ * swiping the sheet away, [onDone]s.
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
