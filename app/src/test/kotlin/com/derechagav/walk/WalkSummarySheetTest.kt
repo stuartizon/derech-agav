@@ -34,27 +34,25 @@ class WalkSummarySheetTest {
     private fun stories(vararg names: String) = names.mapIndexed { i, name -> recordedStory(id = i, name = name, text = "A story.") }
 
     @Test
-    fun `shows the time walked and the streets walked, without counting the new ones`() {
-        show(WalkSummary(minutes = 25, streets = 5, newStreets = 3, newStories = stories("Meir Dizengoff")))
+    fun `shows the time walked and the streets walked`() {
+        show(WalkSummary(minutes = 25, streets = 5, newStories = stories("Meir Dizengoff")))
 
         composeRule.onNodeWithText("Walk finished").assertIsDisplayed()
         composeRule.onNodeWithText("Nice walk. Here's how it went.").assertIsDisplayed()
         composeRule.onNodeWithText("25 min").assertIsDisplayed()
         composeRule.onNodeWithText("5").assertIsDisplayed()
-        composeRule.onNodeWithText("3").assertDoesNotExist()
-        composeRule.onNodeWithText("colored in").assertDoesNotExist()
     }
 
     @Test
     fun `an hour or more shows as hours and minutes, to fit on one line`() {
-        show(WalkSummary(minutes = 130, streets = 41, newStreets = 30, newStories = emptyList()))
+        show(WalkSummary(minutes = 130, streets = 41, newStories = emptyList()))
 
         composeRule.onNodeWithText("2h 10m").assertIsDisplayed()
     }
 
     @Test
     fun `names each of up to four new stories`() {
-        show(WalkSummary(minutes = 25, streets = 4, newStreets = 4, newStories = stories("Meir Dizengoff", "Moses ibn Ezra", "Ahad Ha'am", "Edmund Allenby")))
+        show(WalkSummary(minutes = 25, streets = 4, newStories = stories("Meir Dizengoff", "Moses ibn Ezra", "Ahad Ha'am", "Edmund Allenby")))
 
         composeRule.onNodeWithText("NEW STORIES HEARD").assertIsDisplayed()
         composeRule.onNodeWithText("Meir Dizengoff").assertIsDisplayed()
@@ -63,14 +61,14 @@ class WalkSummarySheetTest {
 
     @Test
     fun `more than four new stories names the first two and counts the others`() {
-        show(WalkSummary(minutes = 130, streets = 41, newStreets = 30, newStories = stories("Meir Dizengoff", "Hayim Nahman Bialik", "Theodor Herzl", "Ahad Ha'am", "Edmund Allenby")))
+        show(WalkSummary(minutes = 130, streets = 41, newStories = stories("Meir Dizengoff", "Hayim Nahman Bialik", "Theodor Herzl", "Ahad Ha'am", "Edmund Allenby")))
 
         composeRule.onNodeWithText("Meir Dizengoff, Hayim Nahman Bialik and 3 others").assertIsDisplayed()
     }
 
     @Test
-    fun `with no new stories, says so, even if a street was new`() {
-        show(WalkSummary(minutes = 40, streets = 6, newStreets = 1, newStories = emptyList()))
+    fun `with no new stories, says so and shows none`() {
+        show(WalkSummary(minutes = 40, streets = 6, newStories = emptyList()))
 
         composeRule.onNodeWithText("No new stories this time.").assertIsDisplayed()
         composeRule.onNodeWithText("NEW STORIES HEARD").assertDoesNotExist()
@@ -78,7 +76,7 @@ class WalkSummarySheetTest {
 
     @Test
     fun `Done closes it`() {
-        show(WalkSummary(minutes = 25, streets = 1, newStreets = 1, newStories = stories("Meir Dizengoff")))
+        show(WalkSummary(minutes = 25, streets = 1, newStories = stories("Meir Dizengoff")))
 
         composeRule.onNodeWithText("Done").performClick()
 
@@ -87,7 +85,7 @@ class WalkSummarySheetTest {
 
     @Test
     fun `My Tel Aviv opens My Tel Aviv`() {
-        show(WalkSummary(minutes = 25, streets = 1, newStreets = 1, newStories = stories("Meir Dizengoff")))
+        show(WalkSummary(minutes = 25, streets = 1, newStories = stories("Meir Dizengoff")))
 
         composeRule.onNodeWithText("My Tel Aviv").performClick()
 

@@ -72,7 +72,7 @@
     <string name="walk_keep_walking">Keep walking</string>
     <string name="walk_summary_title">Walk finished</string>
     <string name="walk_summary_body">Nice walk. Here\'s how it went.</string>
-    <string name="walk_summary_nothing_new">No new streets this time.</string>
+    <string name="walk_summary_nothing_new">No new stories this time.</string>
     <!-- The time a walk took, once it's an hour or more, short so it fits on one line: "2h 10m". -->
     <string name="walk_summary_hours">%1$dh %2$dm</string>
     <string name="walk_summary_walking">walking</string>

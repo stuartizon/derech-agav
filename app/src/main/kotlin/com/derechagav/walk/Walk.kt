@@ -291,9 +291,9 @@ class Walk(
     }
 
     /**
-     * Sums up this walk: every street it found you on, even those whose stories it skipped, those
-     * colored in for the first time, and the stories met for the first time. A story is new only if none of its streets was walked before, so walking a
-     * second street named after someone already met colors it in without meeting them again.
+     * Sums up this walk: every street it found you on, even those whose stories it skipped, and the
+     * stories met for the first time. A story is new only if none of its streets was walked before,
+     * so walking a second street named after someone already met doesn't count as meeting them again.
      */
     private fun summarize(): WalkSummary {
         val heard = playback.started.drop(startedBefore)
@@ -301,7 +301,7 @@ class Walk(
         val newStreets = heardStreets.filter { it !in walkedBeforeWalk }.toSet()
         val newStories = heard.filter { it.streetId in newStreets }.map { it.story }.distinctBy { it.id }
             .filter { story -> stories?.streetsOf(story).orEmpty().none { it in walkedBeforeWalk } }
-        return WalkSummary(minutes(), (streetsOnWalk + heardStreets).size, newStreets.size, newStories)
+        return WalkSummary(minutes(), (streetsOnWalk + heardStreets).size, newStories)
     }
 }
 

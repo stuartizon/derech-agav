@@ -42,7 +42,7 @@ fun WalkSummarySheet(summary: WalkSummary, onMyTelAviv: () -> Unit, onDone: () -
             Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
                 Text(stringResource(R.string.walk_summary_title), style = MaterialTheme.typography.headlineMedium, color = Ink)
                 Text(
-                    text = stringResource(if (summary.newStreets > 0) R.string.walk_summary_body else R.string.walk_summary_nothing_new),
+                    text = stringResource(if (summary.newStories.isNotEmpty()) R.string.walk_summary_body else R.string.walk_summary_nothing_new),
                     style = MaterialTheme.typography.bodyMedium,
                     color = InkMuted,
                 )
