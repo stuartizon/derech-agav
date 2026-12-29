@@ -56,3 +56,4 @@ One file per decision, numbered in sequence. See [0001](0001-record-architecture
 | [0050](0050-paint-every-storys-picture-with-gemini.md) | Paint every story's picture with Gemini, in one style |
 | [0051](0051-keep-the-pictures-on-r2.md) | Keep the pictures on R2, and list them in the repo |
 | [0052](0052-put-the-story-groups-in-the-stories-file.md) | Put the story groups in the stories file |
+| [0053](0053-play-the-recordings-in-opus.md) | Play the recordings in Opus, and keep the MP3s |

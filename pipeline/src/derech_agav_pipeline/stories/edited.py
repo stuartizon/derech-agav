@@ -2,7 +2,8 @@
 
 The stories file holds only what the app needs, so these dates are kept in a file of their own,
 beside the review site on R2. Each time the stories are published, a story whose text, recording or
-image differs from the stories file published before it was changed then. The others keep the
+image differs from the stories file published before it was changed then. The same take in another
+file format isn't a change. The others keep the
 date they had, or, with none yet, the time their recording was taken. Stories with neither have no
 date.
 """
@@ -60,8 +61,11 @@ def _changed(story: dict, before: dict | None) -> bool:
         return True
     image = (story.get("image") or {}).get("key")
     image_before = (before.get("image") or {}).get("key")
+    recording, recording_before = story["recording"], before["recording"]
+    # Stories files before format 5 don't give the extension: their recordings are all MP3s.
+    same_format = recording.get("extension", "mp3") == recording_before.get("extension", "mp3")
     return (
         story["text"] != before["text"]
-        or story["recording"]["sha256"] != before["recording"]["sha256"]
+        or (same_format and recording["sha256"] != recording_before["sha256"])
         or image != image_before
     )
