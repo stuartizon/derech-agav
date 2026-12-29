@@ -3,14 +3,13 @@ package com.derechagav.mytelaviv
 import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.layout.LayoutCoordinates
 import androidx.compose.ui.layout.positionInRoot
-import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.toSize
 
 /**
  * A card that's been tapped: its story, by ID, and where it was on the screen, its [bounds] in
- * pixels, with its rounded [corner].
+ * pixels, and which [size] of card it is.
  */
-class OpenedCard(val storyId: Int, val bounds: Rect, val corner: Dp)
+class OpenedCard(val storyId: Int, val bounds: Rect, val size: CardSize)
 
 /** Keeps track of where a card is, without drawing it again as it scrolls. */
 internal class CardPlace {

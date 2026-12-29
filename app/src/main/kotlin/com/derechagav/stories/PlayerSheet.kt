@@ -89,7 +89,11 @@ class PlayerSheet internal constructor(
                 initialValue = fraction,
                 targetValue = if (open) 1f else 0f,
                 initialVelocity = -velocity / travel,
-                animationSpec = spring(dampingRatio = Spring.DampingRatioNoBouncy, stiffness = if (oneSpeed) OPENING else stiffness),
+                animationSpec = if (oneSpeed) {
+                    spring(Spring.DampingRatioNoBouncy, OPENING, visibilityThreshold = LANDED)
+                } else {
+                    spring(Spring.DampingRatioNoBouncy, stiffness)
+                },
             ) { value, _ -> fraction = value.coerceIn(0f, 1f) }
         }
     }
@@ -122,6 +126,12 @@ class PlayerSheet internal constructor(
 
 /** How quickly the sheet opens. */
 private const val OPENING = Spring.StiffnessMediumLow
+
+/**
+ * How near its place a story opened from its card has to be to stop there. A spring otherwise stops
+ * a hundredth of the way off, which is far enough to see the card jump the last bit.
+ */
+private const val LANDED = 0.002f
 
 /** How far from where it started the sheet has to be dragged to move on when let go. */
 private const val SETTLE_FRACTION = 0.2f

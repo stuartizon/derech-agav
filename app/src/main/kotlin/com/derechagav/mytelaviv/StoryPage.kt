@@ -46,8 +46,8 @@ import com.derechagav.ui.StatusBarCover
 /**
  * A [story] you've heard, opened from its [card] in My Tel Aviv: its large picture with the
  * caption, its name and its text, in white on its group's color, as in the full player. There's no
- * street, as a story can be told on several. It grows out of the card as the [sheet] opens, and shrinks back into it as
- * it closes, which the arrow at the top left does, or pulling the page down.
+ * street, as a story can be told on several. It grows out of the card as the [sheet] opens, and
+ * shrinks back into it as it closes, which the arrow at the top left does, or pulling the page down.
  *
  * A button at the bottom plays it through [replays], if there are any: during a walk there aren't,
  * as the walk's own stories are playing. It stops as the page closes, and pauses when you leave the
@@ -104,6 +104,7 @@ fun StoryPage(
             StoryName(story.name, Modifier.padding(top = 16.dp))
             StoryText(story.text, Modifier.padding(start = 28.dp, top = 22.dp, end = 28.dp, bottom = 16.dp))
         }
+        CardFootOnPage(story.name, card, color, picture = { picture }, fraction = { sheet.fraction })
         StatusBarCover(scroll) { color }
         if (replays != null) {
             FloatingBar({ color }, Modifier.align(Alignment.BottomCenter)) {

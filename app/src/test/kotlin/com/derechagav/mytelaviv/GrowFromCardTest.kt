@@ -28,8 +28,8 @@ class GrowFromCardTest {
     val composeRule = createComposeRule()
 
     @Test
-    fun `the page stays solid until it's almost back in its card, so the card never shows through it`() {
-        val card = OpenedCard(storyId = 1, bounds = Rect(Offset(100f, 100f), Size(100f, 140f)), corner = CardSize.Large.corner)
+    fun `the page stays solid all the way back to its card, so the card never shows through it`() {
+        val card = OpenedCard(storyId = 1, bounds = Rect(Offset(100f, 100f), Size(100f, 140f)), size = CardSize.Large)
         composeRule.setContent {
             Box(Modifier.fillMaxSize().background(Color.Red)) {
                 Box(

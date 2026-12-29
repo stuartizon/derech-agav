@@ -2,11 +2,9 @@ package com.derechagav.mytelaviv
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
@@ -21,7 +19,6 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.derechagav.stories.Portrait
 import com.derechagav.stories.Story
-import com.derechagav.ui.theme.GoldLine
 import com.derechagav.ui.theme.Steel
 
 /**
@@ -53,10 +50,9 @@ fun StoryCard(story: Story, modifier: Modifier = Modifier, size: CardSize = Card
             .cardShadow(shape)
             .clip(shape)
             .background(story.color ?: Steel)
-            .clickable(role = Role.Button) { onOpen(OpenedCard(story.id, place.bounds(), size.corner)) },
+            .clickable(role = Role.Button) { onOpen(OpenedCard(story.id, place.bounds(), size)) },
     ) {
         Portrait(story, RectangleShape, fontSize = size.initialsSize, modifier = Modifier.fillMaxWidth().aspectRatio(1f))
-        Box(Modifier.fillMaxWidth().height(2.dp).background(GoldLine))
-        CardName(story.name, size.nameSize, Modifier.fillMaxWidth())
+        CardFoot(story.name, size)
     }
 }
