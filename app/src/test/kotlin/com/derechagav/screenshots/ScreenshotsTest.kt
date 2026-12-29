@@ -756,7 +756,7 @@ class ScreenshotsTest {
             recordedStory(id = i, name = name, text = "A story.").copy(image = testImage(image))
         }
         val others = (1..22).map { recordedStory(id = 100 + it, name = "Person $it", text = "A story.") }
-        showWalkSummary(WalkSummary(minutes = 130, streets = 41, newStreets = 30, newStories = others.take(3) + illustrated + others.drop(3)))
+        showWalkSummary(WalkSummary(minutes = 130, streets = 41, newStories = others.take(3) + illustrated + others.drop(3)))
         captureScreen("walk-summary")
     }
 
@@ -767,13 +767,13 @@ class ScreenshotsTest {
             recordedStory(id = 2, name = "Moses ibn Ezra", text = "A story."),
             recordedStory(id = 3, name = "Ahad Ha'am", text = "A story.").copy(image = testImage("ahad-haam")),
         )
-        showWalkSummary(WalkSummary(minutes = 25, streets = 5, newStreets = 3, newStories = stories))
+        showWalkSummary(WalkSummary(minutes = 25, streets = 5, newStories = stories))
         captureScreen("walk-summary-few")
     }
 
     @Test
-    fun `summing up a walk with nothing new`() {
-        showWalkSummary(WalkSummary(minutes = 40, streets = 6, newStreets = 0, newStories = emptyList()))
+    fun `summing up a walk with no new stories`() {
+        showWalkSummary(WalkSummary(minutes = 40, streets = 6, newStories = emptyList()))
         captureScreen("walk-summary-nothing-new")
     }
 

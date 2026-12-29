@@ -14,15 +14,14 @@ import com.derechagav.ui.theme.SeaMist
 import com.derechagav.ui.theme.Walked
 
 /**
- * The walk's three counts side by side: the time it took, in pale sea, and the streets walked and
- * the new streets colored in, both in the pink of walked streets on the map.
+ * The walk's two counts side by side: the time it took, in pale sea, and the streets walked, in the
+ * pink of walked streets on the map.
  */
 @Composable
 fun WalkSummaryCounts(summary: WalkSummary, modifier: Modifier = Modifier) {
     Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = modifier.fillMaxWidth()) {
         WalkSummaryCount(walkedTime(summary.minutes), stringResource(R.string.walk_summary_walking), SeaMist, Sea, Modifier.weight(1f))
         WalkSummaryCount("${summary.streets}", stringResource(R.string.walk_summary_streets), Walked, BougainvilleaDark, Modifier.weight(1f))
-        WalkSummaryCount("${summary.newStreets}", stringResource(R.string.walk_summary_colored_in), Walked, BougainvilleaDark, Modifier.weight(1f))
     }
 }
 
