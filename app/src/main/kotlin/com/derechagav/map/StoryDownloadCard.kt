@@ -32,11 +32,10 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.derechagav.R
 import com.derechagav.stories.StoryDownloadStatus
+import com.derechagav.ui.theme.Bougainvillea
 import com.derechagav.ui.theme.Ink
 import com.derechagav.ui.theme.InkMuted
 import com.derechagav.ui.theme.SandTonal
-import com.derechagav.ui.theme.Sea
-import com.derechagav.ui.theme.SunshineDark
 
 /**
  * How the story download is getting on: a card where Start a walk will be, full width with a
@@ -57,9 +56,9 @@ fun StoryDownloadCard(status: StoryDownloadStatus, modifier: Modifier = Modifier
     }
     val (icon, tint, text) = when (status) {
         is StoryDownloadStatus.Downloading ->
-            Triple(R.drawable.ic_download, Sea, stringResource(R.string.story_download_downloading, status.percent))
+            Triple(R.drawable.ic_download, Ink, stringResource(R.string.story_download_downloading, status.percent))
         StoryDownloadStatus.WaitingForWiFi ->
-            Triple(R.drawable.ic_wifi, SunshineDark, stringResource(R.string.story_download_waiting_for_wifi))
+            Triple(R.drawable.ic_wifi, Ink, stringResource(R.string.story_download_waiting_for_wifi))
         StoryDownloadStatus.Offline, StoryDownloadStatus.Done ->
             Triple(R.drawable.ic_cloud_off, InkMuted, stringResource(R.string.story_download_offline))
     }
@@ -101,7 +100,7 @@ fun StoryDownloadCard(status: StoryDownloadStatus, modifier: Modifier = Modifier
             if (status is StoryDownloadStatus.Downloading) {
                 LinearProgressIndicator(
                     progress = { status.percent / 100f },
-                    color = Sea,
+                    color = Bougainvillea,
                     trackColor = SandTonal,
                     strokeCap = StrokeCap.Round,
                     gapSize = 0.dp,

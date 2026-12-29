@@ -9,7 +9,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.derechagav.R
 import com.derechagav.ui.theme.BougainvilleaDark
-import com.derechagav.ui.theme.Sea
+import com.derechagav.ui.theme.Ink
 import com.derechagav.ui.theme.SeaMist
 import com.derechagav.ui.theme.Walked
 
@@ -25,7 +25,7 @@ fun CollectedCounts(collected: Collected, modifier: Modifier = Modifier) {
             label = stringResource(R.string.my_tel_aviv_stories_heard),
             all = collected.allStories,
             fill = SeaMist,
-            ink = Sea,
+            ink = Ink,
             modifier = Modifier.weight(1f),
         )
         CollectedCount(

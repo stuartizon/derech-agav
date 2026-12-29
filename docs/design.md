@@ -5,7 +5,7 @@ How the app looks and sounds. The colours and type are in code in `app/src/main/
 ## Principles
 
 - **Bright and playful, drawn from Tel Aviv:** an illustrated travel map in the colours of the city's sea, sand and bougainvillea.
-- **Bold accents on neutrals:** pink, blue and yellow, as in the Bauhaus art of the White City's era (Kandinsky taught there), on sand, white and ink.
+- **Bold accents on neutrals:** pink, light blue and yellow, as in the Bauhaus art of the White City's era (Kandinsky taught there), on sand, white and ink.
 - **One pink thing to press per screen:** its main action. Everything else stays neutral.
 - **Native on Android:** Compose's own Material 3 components in our colours, with no custom edges or ledges.
 - **Made for walking:** portrait only, held in one hand, and nothing needs looking at during a walk.
@@ -15,12 +15,12 @@ How the app looks and sounds. The colours and type are in code in `app/src/main/
 | Colour | Hex | Use |
 | --- | --- | --- |
 | Sand | `#F7EEDC` | Screen background |
-| Sea blue | `#1D5FA8` | Banners |
-| Light sea | `#7FB8E6` | Water, initials behind a missing image |
-| Bougainvillea pink | `#E0408A` | The main action, the location dot, the city limit |
+| Sea blue | `#1D5FA8` | Only small icons on light blue: the My Tel Aviv button and onboarding's location icon. It's too close to the blue of the Zionists' [story cards](#story-cards) for anything bigger |
+| Light sea | `#7FB8E6` | Water, initials behind a missing image. A paler shade is behind the stories heard and a walk's time, with ink on it |
+| Bougainvillea pink | `#E0408A` | The main action, banners, progress bars, the location dot, the city limit |
 | Sunshine | `#F5C242` | Accent |
 | Ink | `#1E2A3A` | Text |
-| Walked pink | `#F8BBD7` | Walked streets, and what stands for them elsewhere. Never buttons |
+| Walked pink | `#F8BBD7` | Walked streets, and what stands for them elsewhere, such as the counts of streets. Never buttons |
 
 Each colour has darker and lighter shades in `Color.kt`, such as a deeper sand for tonal buttons and muted inks for secondary text.
 
@@ -47,7 +47,7 @@ Street labels are plain white, and streets with only a municipal number have non
 
 ## Buttons and surfaces
 
-- **Main action:** a filled pink pill, such as Get started. White on a coloured background, like the blue banner.
+- **Main action:** a filled pink pill, such as Get started. White on a coloured background, like the pink banners.
 - **Secondary:** a tonal pill in deeper sand, such as Send feedback.
 - **Start a walk:** a pink floating action button stretched into a bar, as wide as the mini player that replaces it.
 - **End walk:** an elevated white pill with its words and a stop square in the color of the story's group, floating over the full player's text, which fades out behind it, so it's clear there's more to scroll to. The square is taller than the words, so it isn't mistaken for a bullet point. Before the first story it's Cancel, in ink, with no square.
@@ -58,6 +58,8 @@ Street labels are plain white, and streets with only a municipal number have non
 - **Play/pause in the full player:** a large white circle, with its icon in the color of the story's group.
 - **Icon-only buttons:** flat circles, such as the minimize arrow and the banner's ×.
 - **Map buttons:** My location is a white floating action button; My Tel Aviv is a round avatar.
+- **Banners:** pink, with white words and a white button.
+- **Story download status:** in About, its icon is pink while downloading or once it's done, ink while waiting for Wi-Fi and grey while offline. On the map it's ink, or grey while offline, so only the bar and Use mobile data are pink.
 - **Dialogs:** text buttons on the right.
 - **Disabled:** solid grey with white words, so it still shows over the map.
 - **Behind the phone's clock and icons:** nothing at the top of a page. After a short scroll, a see-through strip in the page's own color fades in on the full player and About, so you can still read them. The map has no strip.

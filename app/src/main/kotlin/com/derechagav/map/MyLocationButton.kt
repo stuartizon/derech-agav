@@ -11,7 +11,6 @@ import androidx.compose.ui.semantics.disabled
 import androidx.compose.ui.semantics.semantics
 import com.derechagav.R
 import com.derechagav.ui.theme.Ink
-import com.derechagav.ui.theme.Sea
 
 /**
  * My location: a white Material floating action button with Android's usual crosshair, which
@@ -26,7 +25,7 @@ fun MyLocationButton(onClick: () -> Unit, modifier: Modifier = Modifier, enabled
     FloatingActionButton(
         onClick = { if (enabled) onClick() },
         containerColor = Color.White,
-        contentColor = if (enabled) Sea else Ink.copy(alpha = 0.38f),
+        contentColor = if (enabled) Ink else Ink.copy(alpha = 0.38f),
         modifier = if (enabled) modifier else modifier.semantics { disabled() },
     ) {
         Icon(
