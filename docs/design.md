@@ -57,7 +57,7 @@ Street labels are plain white, and streets with only a municipal number have non
 - **Previous and Next:** bare white icons, never greyed out.
 - **Play/pause in the full player:** a large white circle, with its icon in the color of the story's group.
 - **Icon-only buttons:** flat circles, such as the minimize arrow and the banner's ×.
-- **Map buttons:** My location is a white floating action button; My Tel Aviv is a round avatar.
+- **Map buttons:** My location is a white floating action button, with its icon in the pink of the location dot; My Tel Aviv is a round avatar.
 - **Banners:** pink, with white words and a white button.
 - **Story download status:** in About, its icon is pink while downloading or once it's done, ink while waiting for Wi-Fi and grey while offline. On the map it's ink, or grey while offline, so only the bar and Use mobile data are pink.
 - **Dialogs:** text buttons on the right.
