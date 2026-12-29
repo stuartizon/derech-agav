@@ -9,13 +9,13 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.derechagav.R
 import com.derechagav.ui.theme.BougainvilleaDark
-import com.derechagav.ui.theme.Ink
+import com.derechagav.ui.theme.Sea
 import com.derechagav.ui.theme.SeaMist
 import com.derechagav.ui.theme.Walked
 
 /**
- * My Tel Aviv's two counts side by side: the stories heard, in pale sea, and the streets colored
- * in, in the pink of walked streets on the map.
+ * My Tel Aviv's two counts side by side: the stories heard, in blue on pale sea, and the streets
+ * colored in, in the pink of walked streets on the map.
  */
 @Composable
 fun CollectedCounts(collected: Collected, modifier: Modifier = Modifier) {
@@ -25,7 +25,7 @@ fun CollectedCounts(collected: Collected, modifier: Modifier = Modifier) {
             label = stringResource(R.string.my_tel_aviv_stories_heard),
             all = collected.allStories,
             fill = SeaMist,
-            ink = Ink,
+            ink = Sea,
             modifier = Modifier.weight(1f),
         )
         CollectedCount(
