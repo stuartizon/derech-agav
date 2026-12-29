@@ -83,7 +83,7 @@ class Stories(private val byStreetId: Map<Int, Story>, val groups: List<StoryGro
             for (i in 0 until stories.length()) {
                 val story = stories.getJSONObject(i)
                 val recording = story.getJSONObject("recording")
-                val audio = File(recordingsDir, "${recording.getString("sha256")}.mp3")
+                val audio = File(recordingsDir, recordingFileName(recording))
                 if (!audio.exists()) continue
                 val name = story.getString("name")
                 // Older stories files have no groups.
