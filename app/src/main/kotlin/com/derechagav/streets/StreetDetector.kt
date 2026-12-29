@@ -14,7 +14,9 @@ import kotlin.math.sin
  * from the fix, plus up to [HEADING_WEIGHT] metres for running across the direction you're
  * walking, so at a junction the street you're walking along beats the cross street even when the
  * fix is nearer the cross street. A street that wins becomes current only once it has kept
- * winning over [SWITCH_DISTANCE] metres of walking, so standing still never switches.
+ * winning over [SWITCH_DISTANCE] metres of walking, so standing still never switches. A jump of
+ * more than [JUMP_DISTANCE] metres between two fixes counts too, even if the phone says you're
+ * standing still, as when GPS comes back after a bus ride, or a fake GPS app moves you.
  *
  * A fix less accurate than [MAX_ACCURACY], or far from every street, says nothing about the
  * current street or the streets [nearby], which stay as they were. So does a gap in fixes.
@@ -46,7 +48,8 @@ class StreetDetector(private val streets: List<Street>) {
 
         val point = projection.project(fix.latitude, fix.longitude)
         val moving = fix.speed == null || fix.speed >= MIN_WALKING_SPEED
-        val walked = previous?.takeIf { moving }?.let { hypot(point.x - it.x, point.y - it.y) } ?: 0.0
+        val moved = previous?.let { hypot(point.x - it.x, point.y - it.y) } ?: 0.0
+        val walked = if (moving || moved > JUMP_DISTANCE) moved else 0.0
         previous = point
 
         val matches = matches(point, fix.bearing.takeIf { moving })
@@ -101,6 +104,13 @@ class StreetDetector(private val streets: List<Street>) {
          * cross street on the first.
          */
         const val SWITCH_DISTANCE = 10.0
+
+        /**
+         * How far apart, in metres, two fixes have to be to count as moving at any speed. It's as
+         * far as two fixes of [MAX_ACCURACY] could be off between them. On the recorded walks, the
+         * furthest GPS drifted from one fix to the next while standing still was 34 m.
+         */
+        const val JUMP_DISTANCE = 50.0
 
         /** Below this speed, in m/s, you're standing still, and the bearing means nothing. */
         const val MIN_WALKING_SPEED = 0.5f
