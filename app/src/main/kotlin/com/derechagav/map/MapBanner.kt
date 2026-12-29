@@ -16,11 +16,11 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import com.derechagav.ui.theme.Bougainvillea
-import com.derechagav.ui.theme.BougainvilleaDark
+import com.derechagav.ui.theme.Sea
+import com.derechagav.ui.theme.SeaMist
 
 /**
- * A pink banner at the top of the map, for something that stops the app finding your street: a
+ * A blue banner at the top of the map, for something that stops the app finding your street: a
  * [title], a line of small print under it, and, when there's something to do about it, a white
  * [button] that does it. There's no way to dismiss it, since the app can't do anything until it's
  * sorted.
@@ -34,7 +34,7 @@ fun MapBanner(
     onClick: () -> Unit = {},
 ) {
     Surface(
-        color = Bougainvillea,
+        color = Sea,
         contentColor = Color.White,
         shape = RoundedCornerShape(16.dp),
         shadowElevation = 3.dp,
@@ -53,13 +53,14 @@ fun MapBanner(
                 Text(
                     text = body,
                     style = MaterialTheme.typography.bodySmall,
+                    color = SeaMist,
                 )
             }
-            // Material's filled button, in white so it shows on the pink.
+            // Material's filled button, in white so it shows on the blue.
             if (button != null) {
                 Button(
                     onClick = onClick,
-                    colors = ButtonDefaults.buttonColors(containerColor = Color.White, contentColor = BougainvilleaDark),
+                    colors = ButtonDefaults.buttonColors(containerColor = Color.White, contentColor = Sea),
                     modifier = Modifier.padding(start = 8.dp),
                 ) {
                     Text(button)

@@ -21,8 +21,8 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.derechagav.R
-import com.derechagav.ui.theme.Bougainvillea
-import com.derechagav.ui.theme.BougainvilleaDark
+import com.derechagav.ui.theme.Sea
+import com.derechagav.ui.theme.SeaMist
 
 /**
  * Asks for notifications in context, explaining what they're for, before Android's question.
@@ -32,7 +32,7 @@ import com.derechagav.ui.theme.BougainvilleaDark
 @Composable
 fun NotificationsBanner(onAllow: () -> Unit, onNotNow: () -> Unit, modifier: Modifier = Modifier) {
     Surface(
-        color = Bougainvillea,
+        color = Sea,
         contentColor = Color.White,
         shape = RoundedCornerShape(16.dp),
         shadowElevation = 3.dp,
@@ -53,12 +53,13 @@ fun NotificationsBanner(onAllow: () -> Unit, onNotNow: () -> Unit, modifier: Mod
                 Text(
                     text = stringResource(R.string.notifications_banner_body),
                     style = MaterialTheme.typography.bodySmall,
+                    color = SeaMist,
                 )
             }
-            // Material's filled button, in white so it shows on the pink, as on the location banner.
+            // Material's filled button, in white so it shows on the blue, as on the location banner.
             Button(
                 onClick = onAllow,
-                colors = ButtonDefaults.buttonColors(containerColor = Color.White, contentColor = BougainvilleaDark),
+                colors = ButtonDefaults.buttonColors(containerColor = Color.White, contentColor = Sea),
                 modifier = Modifier.padding(start = 8.dp),
             ) {
                 Text(stringResource(R.string.notifications_banner_allow))
