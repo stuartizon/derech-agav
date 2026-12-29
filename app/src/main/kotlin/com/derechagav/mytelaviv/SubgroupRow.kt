@@ -26,10 +26,10 @@ import com.derechagav.ui.theme.SandEdge
 
 /**
  * A [subgroup] on its group's page: its name, how many of its stories you've heard, with a bar in
- * the group's [color], and their cards side by side, to swipe through.
+ * the group's [color], and their cards side by side, to swipe through. Tapping a card calls [onOpenCard].
  */
 @Composable
-fun SubgroupRow(subgroup: CollectedSubgroup, color: Color, modifier: Modifier = Modifier) {
+fun SubgroupRow(subgroup: CollectedSubgroup, color: Color, modifier: Modifier = Modifier, onOpenCard: (OpenedCard) -> Unit = {}) {
     Column(verticalArrangement = Arrangement.spacedBy(12.dp), modifier = modifier) {
         Column(verticalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.padding(horizontal = 20.dp)) {
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -57,7 +57,7 @@ fun SubgroupRow(subgroup: CollectedSubgroup, color: Color, modifier: Modifier = 
             contentPadding = PaddingValues(horizontal = 20.dp),
         ) {
             // On a phone two and a half cards show, so it's clear there are more.
-            items(subgroup.heard, key = { it.id }) { StoryCard(it, Modifier.width(132.dp), CardSize.Small) }
+            items(subgroup.heard, key = { it.id }) { StoryCard(it, Modifier.width(132.dp), CardSize.Small, onOpenCard) }
         }
     }
 }

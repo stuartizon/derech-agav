@@ -26,6 +26,9 @@ import kotlinx.coroutines.launch
  * How far the full player is open, as a panel that slides up from the bottom of the screen
  * over the map and the mini player: 0 is closed, 1 covers the screen. Dragging moves it with the
  * finger, and letting go settles it open or closed, carrying on at the speed of the finger.
+ *
+ * A story opened from its card in My Tel Aviv opens and closes with one too, but grows out of the
+ * card instead of sliding.
  */
 @Stable
 class PlayerSheet internal constructor(

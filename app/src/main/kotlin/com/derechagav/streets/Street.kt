@@ -15,7 +15,10 @@ data class Street(
     val lines: List<List<LatLon>>,
     val id: Int? = null,
     val neighborhoods: List<String> = emptyList(),
-)
+) {
+    /** What to call it in the app: its English name, or its Hebrew one if it has none. */
+    val shownName: String get() = nameEn ?: name
+}
 
 /**
  * One location fix. [accuracy] is in metres, [speed] in m/s and [bearing] in degrees clockwise

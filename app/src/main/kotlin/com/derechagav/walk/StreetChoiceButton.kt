@@ -50,7 +50,7 @@ fun StreetChoiceButton(choice: StreetChoice, onClick: () -> Unit) {
             modifier = Modifier.padding(start = 20.dp, top = 12.dp, end = 12.dp, bottom = 12.dp),
         ) {
             Text(
-                text = street.nameEn ?: street.name,
+                text = street.shownName,
                 fontFamily = BrandFontFamily,
                 fontWeight = FontWeight.Bold,
                 fontSize = 17.sp,

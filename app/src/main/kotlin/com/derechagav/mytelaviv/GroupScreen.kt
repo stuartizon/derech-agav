@@ -26,10 +26,10 @@ import com.derechagav.ui.theme.Sand
 /**
  * A [group] of stories, opened from My Tel Aviv: each subgroup you've heard a story of. How
  * many you've heard in the whole group is on its band there. The back arrow and Android's Back
- * go to [onBack].
+ * go to [onBack], and tapping a card to [onOpenCard].
  */
 @Composable
-fun GroupScreen(group: CollectedGroup, onBack: () -> Unit, modifier: Modifier = Modifier) {
+fun GroupScreen(group: CollectedGroup, onBack: () -> Unit, modifier: Modifier = Modifier, onOpenCard: (OpenedCard) -> Unit = {}) {
     BackHandler(onBack = onBack)
     // A Surface takes the touches, so the page underneath can't be tapped through it.
     Surface(color = Sand, modifier = modifier.fillMaxSize()) {
@@ -47,7 +47,7 @@ fun GroupScreen(group: CollectedGroup, onBack: () -> Unit, modifier: Modifier = 
                 contentPadding = PaddingValues(top = 8.dp, bottom = 32.dp + navigationBar),
             ) {
                 if (group.subgroups.isEmpty()) item { NoStoriesYet(Modifier.padding(start = 20.dp, end = 20.dp, top = 48.dp)) }
-                items(group.subgroups, key = { it.name }) { SubgroupRow(it, group.color) }
+                items(group.subgroups, key = { it.name }) { SubgroupRow(it, group.color, onOpenCard = onOpenCard) }
             }
         }
     }

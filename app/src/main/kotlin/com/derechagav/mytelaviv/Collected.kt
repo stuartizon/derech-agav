@@ -8,7 +8,8 @@ import com.derechagav.streets.Street
  * What you've collected: the [stories] you've heard, in alphabetical order, and how many [streets] you've
  * colored in, with how many there are of each to collect, [allStories] and [allStreets],
  * the [neighborhoods] those streets are in, with the most colored in first, and all the [groups]
- * the stories are in, or none if the stories file is an older one without them.
+ * the stories are in, or none if the stories file is an older one without them. [streetNames] are
+ * the names of the streets you heard each story on, by the story's ID.
  */
 data class Collected(
     val stories: List<Story>,
@@ -17,6 +18,7 @@ data class Collected(
     val allStreets: Int,
     val neighborhoods: List<Neighborhood> = emptyList(),
     val groups: List<CollectedGroup> = emptyList(),
+    val streetNames: Map<Int, List<String>> = emptyMap(),
 ) {
 
     companion object {
@@ -37,7 +39,16 @@ data class Collected(
                 allStreets = stories.streetCount,
                 neighborhoods = Neighborhood.of(walked, stories, streets),
                 groups = stories.groups.map { CollectedGroup.of(it, heard) },
+                streetNames = streetNames(walked, stories, streets),
             )
+        }
+
+        /** The names of the streets [walked], by the ID of the story they tell. */
+        private fun streetNames(walked: Collection<Int>, stories: Stories, streets: List<Street>): Map<Int, List<String>> {
+            val names = streets.associate { it.id to it.shownName }
+            return walked.mapNotNull { id -> names[id]?.let { name -> stories.forStreetId(id)?.let { it.id to name } } }
+                .distinct()
+                .groupBy({ it.first }, { it.second })
         }
     }
 }

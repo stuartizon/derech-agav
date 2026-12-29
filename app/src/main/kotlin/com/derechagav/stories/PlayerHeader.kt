@@ -21,12 +21,13 @@ import androidx.compose.ui.unit.dp
 import com.derechagav.R
 
 /**
- * The top of the full player while a story shows: the handle it's pulled down by, and beside it
- * the arrow that [onMinimize]s it. There's nothing else, to leave the room to the picture. The
- * arrow's touch area is taller than this, reaching over the phone's status bar and the gap below.
+ * The top of the full player while a story shows, and of a story opened from its card: the handle
+ * it's pulled down by, and beside it the arrow that [onMinimize]s it, which TalkBack reads out as
+ * its [label]. There's nothing else, to leave the room to the picture. The arrow's touch area is
+ * taller than this, reaching over the phone's status bar and the gap below.
  */
 @Composable
-fun PlayerHeader(onMinimize: () -> Unit) {
+fun PlayerHeader(onMinimize: () -> Unit, label: String = stringResource(R.string.player_minimize)) {
     Box(Modifier.fillMaxWidth().padding(top = 6.dp).height(21.dp)) {
         Box(
             Modifier
@@ -41,7 +42,7 @@ fun PlayerHeader(onMinimize: () -> Unit) {
         ) {
             Icon(
                 painter = painterResource(R.drawable.ic_minimize),
-                contentDescription = stringResource(R.string.player_minimize),
+                contentDescription = label,
                 tint = Color.White,
                 modifier = Modifier.size(30.dp),
             )

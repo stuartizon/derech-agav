@@ -1221,13 +1221,13 @@ class AppScreensTest {
         composeRule.onNodeWithText("Meir Dizengoff").performClick()
         composeRule.mainClock.advanceTimeByFrame()
         composeRule.mainClock.advanceTimeByFrame()
-        val starting = composeRule.onNodeWithTag("story page image").getUnclippedBoundsInRoot()
+        val starting = composeRule.onNodeWithTag("story page image").getBoundsInRoot()
         assertEquals(card.left.value, starting.left.value, 12f)
         assertEquals(card.top.value, starting.top.value, 40f)
         assertEquals(card.width.value, starting.width.value, 20f)
 
         composeRule.mainClock.advanceTimeBy(2_000)
-        val screen = composeRule.onNodeWithTag("map").getUnclippedBoundsInRoot()
+        val screen = composeRule.onNodeWithTag("story page").getUnclippedBoundsInRoot()
         val open = composeRule.onNodeWithTag("story page image").getUnclippedBoundsInRoot()
         assertEquals((screen.width - 56.dp).value, open.width.value, 1f)
     }

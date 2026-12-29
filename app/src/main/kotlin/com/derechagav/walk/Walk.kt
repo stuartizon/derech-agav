@@ -225,7 +225,7 @@ class Walk(
         if (found == null || found == street) return
         street = found
         streetsOnWalk = streetsOnWalk + listOfNotNull(found.id)
-        playback.onStreet(stories?.forStreet(found), found.nameEn ?: found.name, found.id)
+        playback.onStreet(stories?.forStreet(found), found.shownName, found.id)
         noteFirstStory()
     }
 
@@ -253,7 +253,7 @@ class Walk(
         choices = emptyList()
         street = choice.street
         streetsOnWalk = streetsOnWalk + listOfNotNull(choice.street.id)
-        playback.play(choice.story, choice.street.nameEn ?: choice.street.name, choice.street.id)
+        playback.play(choice.story, choice.street.shownName, choice.street.id)
         noteFirstStory()
     }
 
