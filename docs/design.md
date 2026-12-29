@@ -15,9 +15,9 @@ How the app looks and sounds. The colours and type are in code in `app/src/main/
 | Colour | Hex | Use |
 | --- | --- | --- |
 | Sand | `#F7EEDC` | Screen background |
-| Sea blue | `#1D5FA8` | Only small icons on light blue: the My Tel Aviv button and onboarding's location icon. It's too close to the blue of the Zionists' [story cards](#story-cards) for anything bigger |
+| Sea blue | `#1F4E86` | The My Tel Aviv button and onboarding's location icon. The same blue as the Zionists' [story cards](#story-cards), so there's only one dark blue |
 | Light sea | `#7FB8E6` | Water on the map |
-| Pale sea | `#CDE3F5` | Behind the stories heard, a walk's time and the initials of a missing image, all in ink, and behind the small icons in sea blue |
+| Pale sea | `#CDE3F5` | Behind the stories heard, a walk's time and the initials of a missing image, all in ink, and onboarding's location icon. Also the person on the My Tel Aviv button |
 | Bougainvillea pink | `#E0408A` | The main action, banners, progress bars, the location dot, the city limit |
 | Sunshine | `#F5C242` | Accent |
 | Ink | `#1E2A3A` | Text |

@@ -12,7 +12,8 @@ val SandEdge = Color(0xFFE2CC9F)
 val SandTonal = Color(0xFFEFE2C6)
 val Beach = Color(0xFFF9D98A)
 
-val Sea = Color(0xFF1D5FA8)
+/** The same blue as the Zionists' stories, so the app has only one dark blue. */
+val Sea = Color(0xFF1F4E86)
 val SeaMist = Color(0xFFCDE3F5)
 
 /** The top of the beach image's sky, which carries on above it on tall onboarding screens. */
