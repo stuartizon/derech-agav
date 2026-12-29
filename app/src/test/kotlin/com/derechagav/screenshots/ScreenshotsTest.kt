@@ -619,8 +619,7 @@ class ScreenshotsTest {
 
     /** Opens a story from its card, with [replays] to play it, or null as during a walk. */
     private fun openStoryPage(replays: Playback?) {
-        val names = mapOf(jannaeus.id to listOf("Alexander Yanai"))
-        showMyTelAviv(Collected(listOf(jannaeus), streets = 1, allStories = 1851, allStreets = 1930, streetNames = names), replays)
+        showMyTelAviv(Collected(listOf(jannaeus), streets = 1, allStories = 1851, allStreets = 1930), replays)
         composeRule.onNodeWithText("Alexander Jannaeus").performClick()
         composeRule.waitForIdle()
     }

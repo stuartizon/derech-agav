@@ -38,7 +38,6 @@ import com.derechagav.stories.Story
 import com.derechagav.stories.StoryName
 import com.derechagav.stories.StoryPicture
 import com.derechagav.stories.StoryText
-import com.derechagav.stories.StreetName
 import com.derechagav.stories.playerColor
 import com.derechagav.ui.FLOATING_BAR_CLEARANCE
 import com.derechagav.ui.FloatingBar
@@ -46,8 +45,8 @@ import com.derechagav.ui.StatusBarCover
 
 /**
  * A [story] you've heard, opened from its [card] in My Tel Aviv: its large picture with the
- * caption, its name, the [streets] you heard it on and its text, in white on its group's color, as
- * in the full player. It grows out of the card as the [sheet] opens, and shrinks back into it as
+ * caption, its name and its text, in white on its group's color, as in the full player. There's no
+ * street, as a story can be told on several. It grows out of the card as the [sheet] opens, and shrinks back into it as
  * it closes, which the arrow at the top left does, or pulling the page down.
  *
  * A button at the bottom plays it through [replays], if there are any: during a walk there aren't,
@@ -58,14 +57,12 @@ import com.derechagav.ui.StatusBarCover
 @Composable
 fun StoryPage(
     story: Story,
-    streets: List<String>,
     card: OpenedCard,
     sheet: PlayerSheet,
     replays: Playback?,
     modifier: Modifier = Modifier,
 ) {
     val color = story.playerColor
-    val street = streets.joinToString()
     // Only this story, as it is now: if a newer one has downloaded since it started, it starts over.
     val nowPlaying = replays?.nowPlaying?.takeIf { it.story == story }
     if (replays != null) {
@@ -105,7 +102,6 @@ fun StoryPage(
                     .testTag("story page image"),
             )
             StoryName(story.name, Modifier.padding(top = 16.dp))
-            StreetName(street, Modifier.padding(start = 28.dp, top = 3.dp, end = 28.dp))
             StoryText(story.text, Modifier.padding(start = 28.dp, top = 22.dp, end = 28.dp, bottom = 16.dp))
         }
         StatusBarCover(scroll) { color }
@@ -114,7 +110,7 @@ fun StoryPage(
                 CardPlayer(
                     nowPlaying,
                     color,
-                    onPlay = { replays.play(story, street) },
+                    onPlay = { replays.play(story, street = "") },
                     controls = remember(replays) { PlayerControls(onPlayPause = replays::playPause, onSeek = replays::seekTo) },
                     modifier = Modifier.padding(horizontal = 28.dp),
                 )

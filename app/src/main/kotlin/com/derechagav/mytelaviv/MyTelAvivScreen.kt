@@ -106,7 +106,7 @@ fun MyTelAvivScreen(collected: Collected?, onBack: () -> Unit, onAbout: () -> Un
         if (card != null && story != null) {
             BackHandler(onBack = storySheet::minimize)
             if (storySheet.isOpen) WhiteStatusBarIcons()
-            StoryPage(story, collected?.streetNames?.get(story.id).orEmpty(), card, storySheet, replays)
+            StoryPage(story, card, storySheet, replays)
         }
     }
 }

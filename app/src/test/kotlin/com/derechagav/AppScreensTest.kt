@@ -1185,14 +1185,14 @@ class AppScreensTest {
     }
 
     @Test
-    fun `tapping a card in My Tel Aviv opens its story, with the street walked, and Back closes it`() {
+    fun `tapping a card in My Tel Aviv opens its story, without the street, and Back closes it`() {
         openMyTelAvivWithDizengoff()
         composeRule.onAllNodesWithText("The first mayor.").assertCountEquals(0)
 
         openDizengoffsCard()
 
         composeRule.onNodeWithText("The first mayor.").assertIsDisplayed()
-        composeRule.onNodeWithText("Dizengoff").assertIsDisplayed()
+        composeRule.onAllNodesWithText("Dizengoff").assertCountEquals(0)
 
         activity.onBackPressedDispatcher.onBackPressed()
         composeRule.waitForIdle()

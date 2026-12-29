@@ -2,11 +2,14 @@ package com.derechagav.stories
 
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.pager.PagerState
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import com.derechagav.ui.theme.BrandFontFamily
 
 /**
  * The portrait, with its image's caption, and the name, street, progress, controls and text of the
@@ -21,7 +24,13 @@ fun StoryDetails(nowPlaying: NowPlaying, controls: PlayerControls, pager: PagerS
         StoryPicture(shown.story, Modifier.padding(horizontal = 28.dp))
     }
     StoryName(nowPlaying.story.name, Modifier.padding(top = 16.dp))
-    StreetName(nowPlaying.street, Modifier.padding(start = 28.dp, top = 3.dp, end = 28.dp))
+    Text(
+        text = nowPlaying.street,
+        fontFamily = BrandFontFamily,
+        fontSize = 14.sp,
+        color = Color.White,
+        modifier = Modifier.padding(start = 28.dp, top = 3.dp, end = 28.dp),
+    )
     StoryProgress(nowPlaying, controls.onSeek, Modifier.padding(start = 28.dp, top = 14.dp, end = 28.dp))
     PlaybackControls(nowPlaying, controls, color, Modifier.padding(start = 22.dp, top = 2.dp, end = 22.dp))
     StoryText(
