@@ -1,6 +1,6 @@
 :root {
   --sand: #F7EEDC;
-  --sea: #1D5FA8;
+  --sea: #1F4E86;
   --ink: #1E2A3A;
   --muted: #5B6573;
   --line: #E6DCC6;
@@ -75,7 +75,7 @@ select {
   padding: 0.3rem 2rem 0.3rem 0.75rem;
   border: 1px solid #D8CDB6;
   border-radius: 999px;
-  background: white url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%231D5FA8' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 0.75rem center;
+  background: white url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%231F4E86' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 0.75rem center;
   cursor: pointer;
 }
 

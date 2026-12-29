@@ -25,7 +25,7 @@ h2 { font-size: 1.15rem; margin: 0; }
 .mark { background: #E0408A; color: white; border-radius: 999px; padding: 0 0.6rem;
   font-size: 0.8rem; margin-left: 0.5rem; vertical-align: middle; }
 audio { width: 100%; margin: 0.5rem 0; }
-summary { cursor: pointer; color: #1D5FA8; }
+summary { cursor: pointer; color: #1F4E86; }
 .spoken { font-size: 1.05rem; }
 .when { color: #5b6573; font-size: 0.9rem; margin: 0.25rem 0 0; }
 .problems { color: #B3261E; margin: 0.25rem 0; padding-left: 1.25rem; }
