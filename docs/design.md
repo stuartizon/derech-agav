@@ -15,7 +15,7 @@ How the app looks and sounds. The colours and type are in code in `app/src/main/
 | Colour | Hex | Use |
 | --- | --- | --- |
 | Sand | `#F7EEDC` | Screen background |
-| Sea blue | `#1F4E86` | Banners, the My Tel Aviv button, onboarding's location icon, and the numbers for stories heard and a walk's time. The same blue as the Zionists' [story cards](#story-cards), so there's only one dark blue |
+| Sea blue | `#1F4E86` | Banners, the My location icon, the My Tel Aviv button, onboarding's location icon, and the numbers for stories heard and a walk's time. The same blue as the Zionists' [story cards](#story-cards), so there's only one dark blue |
 | Pale sea | `#CDE3F5` | Behind the stories heard, a walk's time and onboarding's location icon, all in sea blue, and the initials of a missing image, in ink. Also the person on the My Tel Aviv button and the small print on banners |
 | Bougainvillea pink | `#E0408A` | The main action, progress bars, the location dot, the city limit |
 | Sunshine | `#F5C242` | Accent |
@@ -57,7 +57,7 @@ Street labels are plain white, and streets with only a municipal number have non
 - **Previous and Next:** bare white icons, never greyed out.
 - **Play/pause in the full player:** a large white circle, with its icon in the color of the story's group.
 - **Icon-only buttons:** flat circles, such as the minimize arrow and the banner's ×.
-- **Map buttons:** My location is a white floating action button, with its icon in the pink of the location dot; My Tel Aviv is a round avatar.
+- **Map buttons:** My location is a white floating action button, with its icon in sea blue; My Tel Aviv is a round avatar.
 - **Banners:** sea blue, with white words and a white button.
 - **Story download status:** in About, its icon is pink while downloading or once it's done, ink while waiting for Wi-Fi and grey while offline. On the map it's ink, or grey while offline, so only the bar and Use mobile data are pink.
 - **Dialogs:** text buttons on the right.
