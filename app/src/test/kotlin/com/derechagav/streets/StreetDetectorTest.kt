@@ -60,6 +60,37 @@ class StreetDetectorTest {
     }
 
     @Test
+    fun `a jump to another street switches, though the phone says it's standing still`() {
+        walkEast(from = -300, to = -200, y = 2.0)
+
+        // As a fake GPS app moves you, or GPS coming back after a bus ride.
+        repeat(5) { detector.update(fix(x = 2.0, y = 200.0, speed = 0f, bearing = 0f)) }
+
+        assertEquals(cross, detector.current)
+    }
+
+    @Test
+    fun `a jump while standing still goes by the nearest street, not the direction`() {
+        walkNorth(from = -300, to = -200, x = 2.0)
+
+        // Nearer Main, with a bearing along Cross that means nothing without walking.
+        repeat(5) { detector.update(fix(x = 10.0, y = 2.0, speed = 0f, bearing = 0f)) }
+
+        assertEquals(main, detector.current)
+    }
+
+    @Test
+    fun `GPS drifting while you stand still doesn't count as a jump`() {
+        walkEast(from = -100, to = 0, y = 2.0)
+
+        repeat(60) { second ->
+            detector.update(fix(x = 2.0, y = if (second % 2 == 0) 5.0 else 45.0, speed = 0f, bearing = null))
+        }
+
+        assertEquals(main, detector.current)
+    }
+
+    @Test
     fun `fixes with poor accuracy keep the last street`() {
         walkEast(from = -100, to = 0, y = 2.0)
 
