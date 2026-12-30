@@ -40,22 +40,46 @@ def images(tmp_path: Path) -> Path:
     return path
 
 
-def sha256(image: Path) -> str:
-    return hashlib.sha256(image.read_bytes()).hexdigest()
+def hashes(images: Path, story: str) -> dict[str, str]:
+    """The hashes the story's image is listed with."""
+    listed = json.loads(images.read_text())["images"][story]
+    return {name: listed[name] for name in ("sha256", "small_sha256")}
 
 
 def no_upload(name: str, image: bytes) -> None:
     pass
 
 
-def test_uploads_the_image_under_its_hash(images: Path) -> None:
+def noisy_photo() -> bytes:
+    """One with enough detail that how it's compressed shows in its size."""
+    out = io.BytesIO()
+    Image.effect_noise((800, 800), 60).convert("RGB").save(out, "PNG")
+    return out.getvalue()
+
+
+def test_uploads_the_original_and_a_smaller_one_for_the_app_each_under_its_hash(
+    images: Path,
+) -> None:
     uploaded: dict[str, bytes] = {}
 
     path = add_image(
-        "70", photo(), CREDIT, STORIES, images, images.parent / "out", upload=uploaded.__setitem__
+        "70",
+        noisy_photo(),
+        CREDIT,
+        STORIES,
+        images,
+        images.parent / "out",
+        upload=uploaded.__setitem__,
     )
 
-    assert uploaded == {f"{sha256(path)}.webp": path.read_bytes()}
+    assert all(name == f"{hashlib.sha256(b).hexdigest()}.webp" for name, b in uploaded.items())
+    listed = json.loads(images.read_text())["images"]["70"]
+    original = uploaded[f"{listed['sha256']}.webp"]
+    small = uploaded[f"{listed['small_sha256']}.webp"]
+    assert len(uploaded) == 2
+    assert len(small) < len(original)
+    # The copy to look at is the one the app shows.
+    assert path.read_bytes() == small
 
 
 def test_does_not_list_an_image_it_could_not_upload(images: Path) -> None:
@@ -96,21 +120,19 @@ def test_crops_only_the_part_chosen(images: Path) -> None:
 
 
 def test_lists_its_hash_and_credit_in_order_of_story_and_keeps_the_others(images: Path) -> None:
-    path = add_image(
-        "70", photo(), CREDIT, STORIES, images, images.parent / "out", upload=no_upload
-    )
+    add_image("70", photo(), CREDIT, STORIES, images, images.parent / "out", upload=no_upload)
 
     listed = json.loads(images.read_text())["images"]
-    # The hash is the image's name on R2, where it goes instead of into the repo.
-    added = {"sha256": sha256(path), **CREDIT}
+    # The hashes are the names on R2, where the image goes instead of into the repo.
+    added = {**hashes(images, "70"), **CREDIT}
     assert list(listed.items()) == [("1", AV), ("70", added), ("240", AV)]
 
 
 def test_replaces_the_image_a_story_had(images: Path) -> None:
-    path = add_image("1", photo(), CREDIT, STORIES, images, images.parent / "out", upload=no_upload)
+    add_image("1", photo(), CREDIT, STORIES, images, images.parent / "out", upload=no_upload)
 
     listed = json.loads(images.read_text())["images"]
-    assert listed == {"1": {"sha256": sha256(path), **CREDIT}, "240": AV}
+    assert listed == {"1": {**hashes(images, "1"), **CREDIT}, "240": AV}
 
 
 def test_refuses_a_story_there_is_not_or_a_licence_that_cannot_be_met(images: Path) -> None:
@@ -134,7 +156,7 @@ def test_refuses_a_story_there_is_not_or_a_licence_that_cannot_be_met(images: Pa
 
 
 def test_a_painted_image_has_a_caption_and_no_credit(images: Path) -> None:
-    path = add_image(
+    add_image(
         "70",
         photo(),
         {},
@@ -146,14 +168,14 @@ def test_a_painted_image_has_a_caption_and_no_credit(images: Path) -> None:
     )
 
     listed = json.loads(images.read_text())["images"]["70"]
-    assert listed == {"sha256": sha256(path), "caption": "Pelted with etrogs"}
+    assert listed == {**hashes(images, "70"), "caption": "Pelted with etrogs"}
 
 
 def test_a_painted_image_needs_no_caption(images: Path) -> None:
-    path = add_image("70", photo(), {}, STORIES, images, images.parent / "out", upload=no_upload)
+    add_image("70", photo(), {}, STORIES, images, images.parent / "out", upload=no_upload)
 
     listed = json.loads(images.read_text())["images"]["70"]
-    assert listed == {"sha256": sha256(path)}
+    assert listed == hashes(images, "70")
 
 
 def test_refuses_a_photo_with_only_part_of_its_credit(images: Path) -> None:

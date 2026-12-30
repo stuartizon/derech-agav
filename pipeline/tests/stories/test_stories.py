@@ -84,6 +84,7 @@ IMAGES = {
     "images": {
         "240": {
             "sha256": "p1",
+            "small_sha256": "q1",
             "source": "https://commons.wikimedia.org/wiki/File:Bialik.jpg",
             "author": "Avraham Soskin",
             "licence": "Public domain",
@@ -117,7 +118,7 @@ def test_gives_each_story_its_text_recording_image_and_street_ids() -> None:
         "recording": {"sha256": "o1", "extension": "ogg", "seconds": 40.5},
         # Only what the app shows, not where the image came from.
         "image": {
-            "key": "p1",
+            "key": "q1",
             "credit": {"author": "Avraham Soskin", "licence": "Public domain"},
         },
         "streets": [300],
@@ -138,13 +139,15 @@ def test_gives_an_image_its_caption_where_it_has_one() -> None:
 
     bialik = next(s for s in stories["stories"] if s["id"] == 240)
     assert bialik["image"] == {
-        "key": "p1",
+        "key": "q1",
         "caption": "At his desk",
         "credit": {"author": "Avraham Soskin", "licence": "Public domain"},
     }
 
 
-def test_a_painted_image_has_a_caption_and_no_credit() -> None:
+def test_shows_the_original_of_an_image_with_no_smaller_file_and_a_painted_one_has_no_credit() -> (
+    None
+):
     painted = {"images": {"240": {"sha256": "p1", "caption": "At his desk"}}}
 
     stories = build_stories(GUIDE, HEBREW, RECORDINGS, painted, ROWS, SORT_NAMES, GROUPS)

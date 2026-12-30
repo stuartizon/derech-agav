@@ -4,7 +4,7 @@ import io
 
 from PIL import Image
 
-from derech_agav_pipeline.images.crop import Box, square_around, square_image
+from derech_agav_pipeline.images.crop import Box, square_around, square_image, to_webp
 
 
 def jpeg(width: int, height: int) -> bytes:
@@ -38,7 +38,7 @@ def test_without_a_face_takes_the_top_of_a_tall_image_and_the_middle_of_a_wide_o
 
 
 def test_makes_a_square_webp() -> None:
-    with Image.open(io.BytesIO(square_image(jpeg(300, 400)))) as image:
+    with Image.open(io.BytesIO(to_webp(square_image(jpeg(300, 400)), 82))) as image:
         assert (image.format, image.size) == ("WEBP", (768, 768))
 
 
@@ -50,8 +50,7 @@ def test_crops_only_the_part_of_an_image_chosen() -> None:
 
     right = square_image(out.getvalue(), faces=False, part=(0.5, 0, 0.5, 1))
 
-    with Image.open(io.BytesIO(right)) as image:
-        pixel = image.convert("RGB").getpixel((10, 10))
+    pixel = right.getpixel((10, 10))
     assert isinstance(pixel, tuple)
     red, _, blue = pixel
     assert blue > 200 and red < 50
@@ -64,6 +63,4 @@ def test_puts_a_see_through_image_on_white_not_black() -> None:
 
     square = square_image(out.getvalue(), faces=False)
 
-    with Image.open(io.BytesIO(square)) as image:
-        pixel = image.convert("RGB").getpixel((10, 10))
-    assert pixel == (255, 255, 255)
+    assert square.getpixel((10, 10)) == (255, 255, 255)
