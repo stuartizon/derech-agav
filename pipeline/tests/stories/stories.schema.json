@@ -1,0 +1,172 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Stories file",
+  "$comment": "What installed apps can read. Before changing it, see 'Publishing the stories and the map' in the pipeline README.",
+  "description": "Everything the app needs about the stories it plays.",
+  "type": "object",
+  "properties": {
+    "format": {
+      "description": "The version of this shape.",
+      "const": 5
+    },
+    "groups": {
+      "description": "The groups My Tel Aviv shows the stories in, in order.",
+      "type": "array",
+      "items": {
+        "description": "A story group.",
+        "type": "object",
+        "properties": {
+          "id": {
+            "description": "Its ID.",
+            "type": "string"
+          },
+          "name": {
+            "description": "Its name.",
+            "type": "string"
+          },
+          "color": {
+            "description": "Its color.",
+            "type": "string",
+            "pattern": "^#[0-9A-Fa-f]{6}$"
+          },
+          "image": {
+            "description": "Its image's name on R2.",
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "subgroups": {
+            "description": "Its subgroups, in order.",
+            "type": "array",
+            "items": {
+              "description": "A subgroup.",
+              "type": "object",
+              "properties": {
+                "id": {
+                  "description": "Its ID, which its stories give.",
+                  "type": "string"
+                },
+                "name": {
+                  "description": "Its name.",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "id",
+                "name"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "color",
+          "image",
+          "subgroups"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "stories": {
+      "description": "The stories, sorted by ID.",
+      "type": "array",
+      "items": {
+        "description": "A story.",
+        "type": "object",
+        "properties": {
+          "id": {
+            "description": "Its permanent ID.",
+            "type": "integer"
+          },
+          "name": {
+            "description": "Who or what it's about.",
+            "type": "string"
+          },
+          "sort_name": {
+            "description": "The name My Tel Aviv sorts it by.",
+            "type": "string"
+          },
+          "subgroup": {
+            "description": "The ID of the subgroup it's in.",
+            "type": "string"
+          },
+          "text": {
+            "description": "Its text, starting with its opening.",
+            "type": "string"
+          },
+          "recording": {
+            "description": "The recording the app plays.",
+            "type": "object",
+            "properties": {
+              "sha256": {
+                "description": "Its name on R2.",
+                "type": "string",
+                "pattern": "^[0-9a-f]{64}$"
+              },
+              "extension": {
+                "description": "Its file's extension.",
+                "enum": [
+                  "ogg",
+                  "mp3"
+                ]
+              },
+              "seconds": {
+                "description": "Its length.",
+                "type": "number"
+              }
+            },
+            "required": [
+              "sha256",
+              "extension",
+              "seconds"
+            ],
+            "additionalProperties": false
+          },
+          "streets": {
+            "description": "The permanent IDs of the streets that tell it.",
+            "type": "array",
+            "items": {
+              "type": "integer"
+            }
+          },
+          "image": {
+            "description": "Its image, if it has one.",
+            "type": "object",
+            "properties": {
+              "key": {
+                "description": "Its name on R2.",
+                "type": "string",
+                "pattern": "^[0-9a-f]{64}$"
+              },
+              "caption": {
+                "description": "What the image shows, if it needs saying.",
+                "type": "string"
+              }
+            },
+            "required": [
+              "key"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "sort_name",
+          "subgroup",
+          "text",
+          "recording",
+          "streets"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "format",
+    "groups",
+    "stories"
+  ],
+  "additionalProperties": false
+}
