@@ -61,7 +61,6 @@ class Walk(
     private val scope: CoroutineScope,
     private val clock: () -> Long = System::currentTimeMillis,
     private val loadCityLimit: suspend () -> CityLimit? = { null },
-    private val timeoutMillis: Long = Stillness.TIMEOUT_MILLIS,
 ) {
     init {
         playback.onStart = ::saveWalked
@@ -307,7 +306,7 @@ class Walk(
         val now = clock()
         val playing = playback.nowPlaying?.playing == true
         val lastActiveAt = if (playing) now else maxOf(stillness.since, lastPlayedAt)
-        return (lastActiveAt + timeoutMillis - now).coerceAtLeast(0)
+        return (lastActiveAt + Stillness.TIMEOUT_MILLIS - now).coerceAtLeast(0)
     }
 
     private fun end(timedOut: Boolean) {
