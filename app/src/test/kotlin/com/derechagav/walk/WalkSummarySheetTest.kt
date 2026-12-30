@@ -43,6 +43,15 @@ class WalkSummarySheetTest {
         composeRule.onNodeWithText("Nice walk. Here's how it went.").assertIsDisplayed()
         composeRule.onNodeWithText("25 min").assertIsDisplayed()
         composeRule.onNodeWithText("5").assertIsDisplayed()
+        composeRule.onNodeWithText("streets walked").assertIsDisplayed()
+    }
+
+    @Test
+    fun `a walk along one street counts a street, not streets`() {
+        show(WalkSummary(minutes = 25, streets = 1, newStories = stories("Meir Dizengoff")))
+
+        composeRule.onNodeWithText("1").assertIsDisplayed()
+        composeRule.onNodeWithText("street walked").assertIsDisplayed()
     }
 
     @Test
@@ -73,7 +82,7 @@ class WalkSummarySheetTest {
         show(WalkSummary(minutes = 40, streets = 6, newStories = emptyList()))
 
         composeRule.onNodeWithText("Nice walk. Here's how it went.").assertIsDisplayed()
-        val counts = composeRule.onNodeWithText("streets total").getBoundsInRoot()
+        val counts = composeRule.onNodeWithText("streets walked").getBoundsInRoot()
         val message = composeRule.onNodeWithText("No new stories this time.").assertIsDisplayed().getBoundsInRoot()
         assertTrue(message.top > counts.bottom)
         composeRule.onNodeWithText("NEW STORIES HEARD").assertDoesNotExist()
