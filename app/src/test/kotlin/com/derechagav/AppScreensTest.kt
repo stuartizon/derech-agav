@@ -66,6 +66,7 @@ import com.derechagav.streets.CityLimit
 import com.derechagav.streets.Fix
 import com.derechagav.streets.LatLon
 import com.derechagav.streets.Street
+import com.derechagav.walk.PastWalks
 import com.derechagav.walk.Walk
 import com.derechagav.walk.WalkService
 import com.derechagav.walk.WalkedStreets
@@ -191,6 +192,7 @@ class AppScreensTest {
         loadStreets = { listOf(dizengoff, noStory) },
         loadStories = { phoneStories },
         walked = walked,
+        pastWalks = PastWalks(File.createTempFile("past-walks", ".json").also { it.delete() }, CoroutineScope(Dispatchers.IO + storeJob)),
         scope = CoroutineScope(Dispatchers.IO + Job()),
         clock = { now },
         loadCityLimit = { centralTelAviv },
