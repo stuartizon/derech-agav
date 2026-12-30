@@ -71,7 +71,7 @@ fun AboutScreen(
                 verticalArrangement = Arrangement.spacedBy(16.dp),
                 modifier = Modifier.padding(start = 20.dp, end = 20.dp, bottom = 28.dp),
             ) {
-                MadeByCard(onSupport = {}, onFeedback = context::writeFeedback)
+                MadeByCard(onFeedback = context::writeFeedback)
                 StoriesCard(download = download, update = update, count = storyCount)
                 SettingsCard(
                     useMobileData = useMobileData,
