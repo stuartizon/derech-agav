@@ -4,8 +4,6 @@ import json
 import re
 from pathlib import Path
 
-from derech_agav_pipeline.images.add import usable
-
 DATA = Path(__file__).parents[2] / "data"
 # As many characters as fit on one line under the image in the app.
 CAPTION_LENGTH = 50
@@ -34,19 +32,14 @@ def test_each_image_has_the_hashes_that_name_it_on_r2() -> None:
     assert wrong == []
 
 
-def test_each_photo_has_its_whole_credit_and_each_painted_image_at_most_a_caption() -> None:
-    wrong = [
-        key
+def test_each_image_lists_only_its_hashes_and_caption() -> None:
+    wrong = {
+        key: image
         for key, image in images().items()
-        if set(image) - {"caption", "small_sha256"} != {"sha256"}
-        and (
-            set(image) - {"caption", "small_sha256"} != {"sha256", "source", "author", "licence"}
-            or not image["source"].startswith("https://")
-            or not image["author"]
-        )
-    ]
+        if set(image) - {"sha256", "small_sha256", "caption"}
+    }
 
-    assert wrong == []
+    assert wrong == {}
 
 
 def test_each_caption_is_a_few_words_on_one_line() -> None:
@@ -61,12 +54,5 @@ def test_each_caption_is_a_few_words_on_one_line() -> None:
             or any(mark in image["caption"] for mark in "\n—·")
         )
     }
-
-    assert wrong == {}
-
-
-def test_each_licence_lets_the_app_show_the_image() -> None:
-    licences = {key: image["licence"] for key, image in images().items() if "licence" in image}
-    wrong = {key: licence for key, licence in licences.items() if not usable(licence)}
 
     assert wrong == {}

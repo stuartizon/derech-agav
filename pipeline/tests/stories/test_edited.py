@@ -11,7 +11,7 @@ def story(id: int, text: str = "Poet.", recording: str = "r1", image: str | None
         "name": f"Story {id}",
         "text": text,
         "recording": {"sha256": recording, "seconds": 4},
-        **({"image": {"key": image, "credit": {"author": "A"}}} if image else {}),
+        **({"image": {"key": image}} if image else {}),
         "streets": [id * 10],
     }
 

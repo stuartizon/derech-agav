@@ -15,7 +15,7 @@ def stories_main() -> None:
     parser.add_argument("guide", type=Path, help="the street guide in English")
     parser.add_argument("hebrew", type=Path, help="the street guide in Hebrew, for who is a person")
     parser.add_argument("recordings", type=Path, help="the stories' recordings")
-    parser.add_argument("images", type=Path, help="the stories' images, with their credits")
+    parser.add_argument("images", type=Path, help="the list of the stories' images")
     parser.add_argument("streets", type=Path, help="the street index, street-index.json")
     parser.add_argument("sort_names", type=Path, help="the sort names written by hand")
     parser.add_argument("groups", type=Path, help="the groups My Tel Aviv shows the stories in")

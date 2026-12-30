@@ -82,13 +82,7 @@ RECORDINGS = {
 }
 IMAGES = {
     "images": {
-        "240": {
-            "sha256": "p1",
-            "small_sha256": "q1",
-            "source": "https://commons.wikimedia.org/wiki/File:Bialik.jpg",
-            "author": "Avraham Soskin",
-            "licence": "Public domain",
-        },
+        "240": {"sha256": "p1", "small_sha256": "q1"},
     }
 }
 ROWS = [
@@ -116,11 +110,7 @@ def test_gives_each_story_its_text_recording_image_and_street_ids() -> None:
         "Born in Ukraine.",
         # Only hashes: the app finds the files from the manifest's base address.
         "recording": {"sha256": "o1", "extension": "ogg", "seconds": 40.5},
-        # Only what the app shows, not where the image came from.
-        "image": {
-            "key": "q1",
-            "credit": {"author": "Avraham Soskin", "licence": "Public domain"},
-        },
+        "image": {"key": "q1"},
         "streets": [300],
     }
 
@@ -138,19 +128,13 @@ def test_gives_an_image_its_caption_where_it_has_one() -> None:
     stories = build_stories(GUIDE, HEBREW, RECORDINGS, captioned, ROWS, SORT_NAMES, GROUPS)
 
     bialik = next(s for s in stories["stories"] if s["id"] == 240)
-    assert bialik["image"] == {
-        "key": "q1",
-        "caption": "At his desk",
-        "credit": {"author": "Avraham Soskin", "licence": "Public domain"},
-    }
+    assert bialik["image"] == {"key": "q1", "caption": "At his desk"}
 
 
-def test_shows_the_original_of_an_image_with_no_smaller_file_and_a_painted_one_has_no_credit() -> (
-    None
-):
-    painted = {"images": {"240": {"sha256": "p1", "caption": "At his desk"}}}
+def test_shows_the_original_of_an_image_with_no_smaller_file() -> None:
+    original = {"images": {"240": {"sha256": "p1", "caption": "At his desk"}}}
 
-    stories = build_stories(GUIDE, HEBREW, RECORDINGS, painted, ROWS, SORT_NAMES, GROUPS)
+    stories = build_stories(GUIDE, HEBREW, RECORDINGS, original, ROWS, SORT_NAMES, GROUPS)
 
     bialik = next(s for s in stories["stories"] if s["id"] == 240)
     assert bialik["image"] == {"key": "p1", "caption": "At his desk"}

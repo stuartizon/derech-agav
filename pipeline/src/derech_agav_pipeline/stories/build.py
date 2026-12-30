@@ -4,8 +4,8 @@ Each story is a street guide entry, with its permanent `id`, the entry's number,
 of who or what it's about (`name`), the name My Tel Aviv sorts it by (`sort_name`), the ID of the
 subgroup My Tel Aviv shows it in (`subgroup`), its English text starting with its opening (`text`),
 its recording (`recording`: its file's `sha256` and `extension`, and its `seconds`), its image if
-it has one (`image`: its SHA-256 in `key`, and its `credit` and `caption`, if it has them), and the
-permanent IDs of the streets that tell it (`streets`). The app finds the story for the
+it has one (`image`: its SHA-256 in `key`, and its `caption`, if it has one), and the permanent
+IDs of the streets that tell it (`streets`). The app finds the story for the
 street you're on by the street's ID. Recordings and images are on R2 under their SHA-256, so the
 file gives no addresses: the app makes them from the base address in the manifest.
 
@@ -117,16 +117,11 @@ def _recording(recording: dict) -> dict:
 
 
 def _image(image: dict) -> dict:
-    """The image's key, and its caption and credit, if it has them, which is all the app needs.
+    """The image's key, and its caption, if it has one, which is all the app needs.
     The key is the name on R2, the SHA-256, of its smaller file, or of its original if it has none,
     so a story can go back to its original. A story's new image has a new one, and the app
     downloads it."""
     return {
         "key": image.get("small_sha256", image["sha256"]),
         **({"caption": image["caption"]} if "caption" in image else {}),
-        **(
-            {"credit": {"author": image["author"], "licence": image["licence"]}}
-            if "licence" in image
-            else {}
-        ),
     }

@@ -14,7 +14,7 @@ STORIES = {
             "name": "Hayim Nahman Bialik",
             "text": "Poet.",
             "recording": {"sha256": "b1", "extension": "ogg", "seconds": 4},
-            "image": {"key": "p1", "credit": {"author": "Soskin", "licence": "CC0"}},
+            "image": {"key": "p1"},
             "streets": [300],
         },
         {
