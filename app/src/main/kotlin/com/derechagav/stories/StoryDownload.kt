@@ -3,6 +3,7 @@ package com.derechagav.stories
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.runBlocking
+import org.json.JSONException
 import org.json.JSONObject
 import java.io.File
 import java.io.IOException
@@ -148,6 +149,25 @@ class StoryDownload(
         if (newerFile.exists() && newerFile.renameTo(storiesFile)) deleteUnused()
     }
 
+    /**
+     * Deletes the stories files on the phone that this version of the app can't read, such as ones
+     * an older version downloaded, so they download again rather than crash the app. The
+     * recordings and images stay, as the new stories use most of them. It switches to newer
+     * stories if only those can be read. Call it before anything else reads the stories.
+     */
+    fun deleteUnreadable() {
+        listOfNotNull(storiesFile, newerFile, nextFile()).filter { it.exists() && !canRead(it) }.forEach { it.delete() }
+        if (!isComplete) switchToNewer()
+    }
+
+    /** Whether the app can read this stories [file]. */
+    private fun canRead(file: File): Boolean = try {
+        Stories.read(file, dir)
+        true
+    } catch (e: JSONException) {
+        false
+    }
+
     /** Deletes the recordings and images the stories don't use, such as old takes. */
     private fun deleteUnused() {
         val used = StoryFile.listFromJson(storiesFile.readText()).map { it.name }.toSet()
@@ -164,6 +184,8 @@ class StoryDownload(
      *
      * Where it [mayDownloadRecordings] not, such as on mobile data, it stops once it has the
      * stories file, so the phone knows how many recordings wait.
+     *
+     * It downloads nothing more if it can't read the stories file.
      *
      * It stops as soon as [isStopped] says so, without finishing, because Android stops a long
      * background download and starts it again later, and a stopped one that carried on would run
@@ -191,6 +213,12 @@ class StoryDownload(
         // doesn't fetch it again.
         val next = File(dir, "$sha256.json")
         if (!next.exists() && !downloadOne("$baseUrl/app/stories/$sha256.json", sha256, next, isStopped)) return
+        // Stories published by mistake in a shape the app can't read. It keeps those it has, and
+        // looks again the next time it checks.
+        if (!canRead(next)) {
+            next.delete()
+            return
+        }
         // Any other is from stories the manifest has moved on from.
         dir.listFiles { file -> file.name.endsWith(".json") && file != next }?.forEach { it.delete() }
         val files = StoryFile.listFromJson(next.readText())

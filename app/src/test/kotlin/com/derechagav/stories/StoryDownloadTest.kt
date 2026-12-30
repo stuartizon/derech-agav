@@ -47,17 +47,27 @@ class StoryDownloadTest {
     /** Where the image with this [key] is: images are named by what they're made from, not their bytes. */
     private fun image(key: String) = "$baseUrl/app/images/$key.webp"
 
-    /** A stories file with a story for each of these recordings. */
+    private val groupImage = "The Zionists' image".toByteArray()
+
+    private val groupImageKey = "2ion"
+
+    /** The only group in the stories files, with its subgroup and image. */
+    private val group get() = JSONObject().put("id", "zionists").put("name", "Zionists").put("color", "#1F4E86")
+        .put("image", groupImageKey)
+        .put("subgroups", JSONArray().put(JSONObject().put("id", "mayors").put("name", "Mayors")))
+
+    /** A stories file with a story for each of these recordings, in one group. */
     private fun storiesFile(vararg recordings: ByteArray): ByteArray {
         val stories = JSONArray()
         recordings.forEachIndexed { i, bytes ->
             stories.put(
-                JSONObject().put("id", i).put("name", "Story $i").put("text", "T.")
+                JSONObject().put("id", i).put("name", "Story $i").put("sort_name", "Story $i")
+                    .put("subgroup", "mayors").put("text", "T.")
                     .put("streets", JSONArray().put(i))
                     .put("recording", JSONObject().put("sha256", sha256(bytes)).put("seconds", 10.0)),
             )
         }
-        return JSONObject().put("format", 5).put("groups", JSONArray()).put("stories", stories).toString().toByteArray()
+        return JSONObject().put("format", 5).put("groups", JSONArray().put(group)).put("stories", stories).toString().toByteArray()
     }
 
     private val stories = storiesFile(dizengoff, lassalle, herzl)
@@ -67,6 +77,7 @@ class StoryDownloadTest {
         audio(dizengoff) to dizengoff,
         audio(lassalle) to lassalle,
         audio(herzl) to herzl,
+        image(groupImageKey) to groupImage,
     )
 
     /** Puts these [stories] on the stand-in server, hash-named, and points the manifest to them. */
@@ -155,7 +166,7 @@ class StoryDownloadTest {
 
         download.download(baseUrl) { done, total -> progress += done to total }
 
-        assertEquals(4 to 4, progress.last())
+        assertEquals(5 to 5, progress.last())
     }
 
     @Test
@@ -207,19 +218,19 @@ class StoryDownloadTest {
         download.download(baseUrl)
 
         assertEquals(
-            listOf(manifestUrl, "$baseUrl/app/stories/${sha256(stories)}.json", audio(dizengoff), audio(herzl)),
+            listOf(manifestUrl, "$baseUrl/app/stories/${sha256(stories)}.json", audio(dizengoff), audio(herzl), image(groupImageKey)),
             fetched,
         )
     }
 
     @Test
-    fun `says how far it has got, as recordings it has of how many, counting recordings it already has`() {
+    fun `says how far it has got, as files it has of how many, counting recordings it already has`() {
         File(dir, "${sha256(dizengoff)}.mp3").writeBytes(dizengoff)
         val progress = mutableListOf<Pair<Int, Int>>()
 
         download.download(baseUrl) { done, total -> progress += done to total }
 
-        assertEquals(listOf(1 to 3, 2 to 3, 3 to 3), progress)
+        assertEquals(listOf(1 to 4, 2 to 4, 3 to 4, 4 to 4), progress)
     }
 
     @Test
@@ -237,7 +248,7 @@ class StoryDownloadTest {
         download.download(baseUrl)
 
         assertTrue(download.isComplete)
-        assertEquals(listOf(manifestUrl, audio(lassalle), audio(herzl)), fetched)
+        assertEquals(listOf(manifestUrl, audio(lassalle), audio(herzl), image(groupImageKey)), fetched)
     }
 
     @Test
@@ -247,7 +258,7 @@ class StoryDownloadTest {
 
         downloadExpectingFailure()
 
-        assertEquals(33, StoryDownload(dir, storiesFile, atOnce = 1, fetch).percentDone())
+        assertEquals(25, StoryDownload(dir, storiesFile, atOnce = 1, fetch).percentDone())
     }
 
     @Test
@@ -309,7 +320,7 @@ class StoryDownloadTest {
         severalAtOnce.download(baseUrl) { done, total -> progress += done to total }
 
         assertTrue(severalAtOnce.isComplete)
-        assertEquals(listOf(0 to 3, 1 to 3, 2 to 3, 3 to 3), progress)
+        assertEquals(listOf(0 to 4, 1 to 4, 2 to 4, 3 to 4, 4 to 4), progress)
     }
 
     @Test
@@ -453,7 +464,7 @@ class StoryDownloadTest {
         download.switchToNewer()
 
         assertEquals(
-            setOf("${sha256(newTake)}.mp3", "${sha256(lassalle)}.mp3"),
+            setOf("${sha256(newTake)}.mp3", "${sha256(lassalle)}.mp3", "$groupImageKey.webp"),
             dir.list()!!.toSet(),
         )
     }
@@ -470,7 +481,7 @@ class StoryDownloadTest {
 
         download.switchToNewer()
 
-        assertEquals(setOf("${sha256(opus)}.ogg"), dir.list()!!.toSet())
+        assertEquals(setOf("${sha256(opus)}.ogg", "$groupImageKey.webp"), dir.list()!!.toSet())
     }
 
     @Test
@@ -486,7 +497,7 @@ class StoryDownloadTest {
 
         download.switchToNewer()
 
-        assertEquals(listOf(dizengoff, lassalle, herzl).map { "${sha256(it)}.mp3" }.toSet(), dir.list()!!.toSet())
+        assertEquals(listOf(dizengoff, lassalle, herzl).map { "${sha256(it)}.mp3" }.toSet() + "$groupImageKey.webp", dir.list()!!.toSet())
     }
 
     @Test
@@ -536,7 +547,7 @@ class StoryDownloadTest {
         download.switchToNewer()
 
         assertArrayEquals(stories, storiesFile.readBytes())
-        assertEquals(3, dir.list()!!.size)
+        assertEquals(4, dir.list()!!.size)
     }
 
     @Test
@@ -550,6 +561,75 @@ class StoryDownloadTest {
         download.download(baseUrl)
 
         assertEquals(listOf(manifestUrl), fetched)
+    }
+
+    /** Stories in a shape the app doesn't know: each story's name is under another word. */
+    private val unreadable = String(newer).replace("\"name\"", "\"title\"").toByteArray()
+
+    @Test
+    fun `keeps the stories it has when it can't read the newer ones`() {
+        download.download(baseUrl)
+        publish(unreadable)
+        server[audio(newTake)] = newTake
+
+        download.download(baseUrl)
+
+        assertFalse(download.newerReady)
+        assertEquals(0, download.waitingRecordings())
+        assertArrayEquals(stories, storiesFile.readBytes())
+        assertFalse(audio(newTake) in fetched)
+    }
+
+    @Test
+    fun `deletes stories it can't read, and downloads them again without the recordings it has`() {
+        download.download(baseUrl)
+        storiesFile.writeBytes(unreadable)
+        fetched.clear()
+
+        download.deleteUnreadable()
+        assertFalse(download.isComplete)
+
+        download.download(baseUrl)
+        assertTrue(download.isComplete)
+        assertEquals(listOf(manifestUrl, "$baseUrl/app/stories/${sha256(stories)}.json"), fetched)
+    }
+
+    @Test
+    fun `switches to newer stories when it can read those and not the ones it has`() {
+        download.download(baseUrl)
+        publish(newer)
+        server[audio(newTake)] = newTake
+        download.download(baseUrl)
+        storiesFile.writeBytes(unreadable)
+
+        download.deleteUnreadable()
+
+        assertArrayEquals(newer, storiesFile.readBytes())
+    }
+
+    @Test
+    fun `deletes newer stories it can't read, whether waiting or still downloading`() {
+        download.download(baseUrl)
+        val waiting = File(folder.root, "stories.newer.json").apply { writeBytes(unreadable) }
+        val downloading = File(dir, "${sha256(unreadable)}.json").apply { writeBytes(unreadable) }
+
+        download.deleteUnreadable()
+
+        assertFalse(waiting.exists())
+        assertFalse(downloading.exists())
+        assertArrayEquals(stories, storiesFile.readBytes())
+    }
+
+    @Test
+    fun `keeps every stories file it can read`() {
+        download.download(baseUrl)
+        publish(newer)
+        downloadExpectingFailure()
+
+        download.deleteUnreadable()
+
+        assertTrue(download.isComplete)
+        assertEquals(1, download.waitingRecordings())
     }
 
     @Test
