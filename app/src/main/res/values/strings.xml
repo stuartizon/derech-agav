@@ -9,7 +9,7 @@
     <string name="onboarding_feature_location">Your location never leaves your phone</string>
     <string name="onboarding_feature_offline">Over 1,800 stories work offline once downloaded</string>
     <string name="onboarding_get_started">Get started</string>
-    <string name="onboarding_download">Get started downloads the stories, about 400 MB, on Wi-Fi. No account needed.</string>
+    <string name="onboarding_download">Get started downloads the stories, about 350 MB, on Wi-Fi. No account needed.</string>
     <string name="map_attribution">© OpenStreetMap contributors</string>
     <string name="location_banner_title">Allow precise location</string>
     <string name="location_banner_body">Show where you are on the map</string>
@@ -49,7 +49,7 @@
     </plurals>
     <string name="story_download_use_mobile_data">Use mobile data</string>
     <string name="story_download_mobile_data_title">Use mobile data?</string>
-    <string name="story_download_mobile_data_body">The stories are a one-time download of about 400 MB. Or wait, and they download by themselves on Wi-Fi.</string>
+    <string name="story_download_mobile_data_body">The stories are a one-time download of about 350 MB. Or wait, and they download by themselves on Wi-Fi.</string>
     <string name="story_download_wait">Wait</string>
     <string name="story_download_now">Download now</string>
     <string name="walk_end">End walk</string>
@@ -124,8 +124,8 @@
     </plurals>
     <string name="about_stories_update_waiting_body">They download by themselves on Wi-Fi, or turn on Use mobile data below.</string>
     <string name="about_stories_updating_body">The new ones play from your next walk.</string>
-    <string name="about_stories_downloading_body">About 400 MB in all. Walks start once they\'re all here.</string>
-    <string name="about_stories_waiting_body">The stories are about 400 MB. Or turn on Use mobile data below.</string>
+    <string name="about_stories_downloading_body">About 350 MB in all. Walks start once they\'re all here.</string>
+    <string name="about_stories_waiting_body">The stories are about 350 MB. Or turn on Use mobile data below.</string>
     <string name="about_stories_offline_body">They download by themselves once you\'re online.</string>
     <string name="about_permissions">Permissions</string>
     <string name="about_permissions_body">Location and notifications, in your phone\'s settings</string>
