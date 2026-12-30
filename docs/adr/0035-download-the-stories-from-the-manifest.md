@@ -4,6 +4,8 @@ Date: 2026-12-14
 
 Supersedes in part [0033](0033-keep-stories-in-their-own-file-found-by-street-id.md), for committing the stories file and bundling it in the app.
 
+Superseded in part by [0054](0054-run-story-updates-in-the-foreground.md), for updates running as plain background work.
+
 ## Context
 
 Since [0034](0034-point-the-app-to-the-current-stories-with-a-manifest.md), every merge to `main` that changes the stories publishes the stories file to R2 and points the manifest to it. The app still bundled its own copy, committed to the repo, so a fixed story or a new take still needed a new app.

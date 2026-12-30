@@ -1,5 +1,6 @@
 package com.derechagav.stories
 
+import android.app.ActivityManager
 import android.app.Notification
 import android.content.Context
 import android.content.pm.ServiceInfo
@@ -218,17 +219,17 @@ class StoryCheckWorker(context: Context, params: WorkerParameters) : CoroutineWo
 }
 
 /**
- * Downloads the stories the manifest points to, saying how far it has got. The first download
- * runs in the foreground with a notification of its progress, so Android lets it run to the end
- * rather than stopping it every few minutes. Updates download quietly, with an ordinary
- * notification.
+ * Downloads the stories the manifest points to, saying how far it has got. It runs in the
+ * foreground with a notification of its progress, so Android lets it run to the end rather than
+ * stopping it every few minutes, or as soon as the user leaves the app. One that starts with the
+ * app in the background can't until the app is opened, so until then it downloads quietly.
  */
 class StoryDownloadWorker(context: Context, params: WorkerParameters) : CoroutineWorker(context, params) {
 
     override suspend fun doWork(): Result = withContext(Dispatchers.IO) {
         val download = storyDownload(applicationContext)
         val first = !download.isComplete
-        val progress = DownloadProgress(applicationContext, first, inForeground = ::showProgress)
+        val progress = DownloadProgress(applicationContext, first, ::appIsOpen, inForeground = ::showProgress)
         val settings = (applicationContext as DerechAgavApplication).settings
         // An update looks for newer stories on any connection, but downloads their recordings
         // only where the first download would.
@@ -262,16 +263,19 @@ class StoryDownloadWorker(context: Context, params: WorkerParameters) : Coroutin
     }
 }
 
-/**
- * Shows the download's progress, running it in the foreground. If Android won't allow that, such
- * as when the download starts with the app in the background, it carries on without.
- */
+/** Shows the download's progress, running it in the foreground. */
 private fun CoroutineWorker.showProgress(notification: Notification) {
     try {
         setForegroundAsync(ForegroundInfo(STORY_DOWNLOAD_NOTIFICATION_ID, notification, ServiceInfo.FOREGROUND_SERVICE_TYPE_DATA_SYNC))
     } catch (e: IllegalStateException) {
         // The download doesn't need the notification to work.
     }
+}
+
+/** Whether the app is on the screen. */
+private fun appIsOpen(): Boolean {
+    val state = ActivityManager.RunningAppProcessInfo().also(ActivityManager::getMyMemoryState)
+    return state.importance <= ActivityManager.RunningAppProcessInfo.IMPORTANCE_FOREGROUND
 }
 
 private fun connectionOf(capabilities: NetworkCapabilities?): Connection = when {
