@@ -517,6 +517,13 @@ class ScreenshotsTest {
     }
 
     @Test
+    fun `my tel aviv, a group with no stories heard`() {
+        showMyTelAviv(collected)
+        composeRule.onNodeWithText("Sages and rabbis").performClick()
+        capture("my-tel-aviv-group-no-stories")
+    }
+
+    @Test
     fun `my tel aviv, stories without groups`() {
         // In the order of their sort names: Ahad Ha'am, Allenby, Alterman, Av, Ben Gurion...
         showMyTelAviv(collected.copy(groups = emptyList()))

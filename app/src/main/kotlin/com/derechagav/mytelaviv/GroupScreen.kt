@@ -46,7 +46,7 @@ fun GroupScreen(group: CollectedGroup, onBack: () -> Unit, modifier: Modifier = 
                 verticalArrangement = Arrangement.spacedBy(28.dp),
                 contentPadding = PaddingValues(top = 8.dp, bottom = 32.dp + navigationBar),
             ) {
-                if (group.subgroups.isEmpty()) item { NoStoriesYet(Modifier.padding(start = 20.dp, end = 20.dp, top = 48.dp)) }
+                if (group.subgroups.isEmpty()) item { NoStoriesInGroup() }
                 items(group.subgroups, key = { it.name }) { SubgroupRow(it, group.color, onOpenCard = onOpenCard) }
             }
         }
