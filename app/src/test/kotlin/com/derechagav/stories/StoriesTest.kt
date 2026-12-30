@@ -43,12 +43,12 @@ class StoriesTest {
     val folder = TemporaryFolder()
 
     /**
-     * Where the recordings and images download to, with Dizengoff's recording and image and
-     * Herzl's recording, but not his image yet.
+     * Where the recordings and images download to, with Dizengoff's and Herzl's, but not
+     * Lassalle's recording yet.
      */
     private val recordingsDir: File by lazy {
         folder.newFolder("recordings").also { dir ->
-            listOf("abc.ogg", "fed.webp", "ghi.mp3").forEach { File(dir, it).writeText("file") }
+            listOf("abc.ogg", "fed.webp", "ghi.mp3", "cba.webp").forEach { File(dir, it).writeText("file") }
         }
     }
 
@@ -86,7 +86,7 @@ class StoriesTest {
     }
 
     @Test
-    fun `a story with no image has none`() {
+    fun `a story the stories file gives no image is told without one`() {
         val file = File(folder.root, "stories.json").apply { writeText(json) }
         File(recordingsDir, "def.ogg").writeText("file")
 
@@ -124,11 +124,10 @@ class StoriesTest {
     }
 
     @Test
-    fun `a story whose image hasn't downloaded yet is told without it`() {
-        val herzl = stories.forStreet(street("הרצל", 100))!!
+    fun `a story whose image hasn't downloaded yet has no story`() {
+        File(recordingsDir, "cba.webp").delete()
 
-        assertEquals("Theodor Herzl", herzl.name)
-        assertNull(herzl.image)
+        assertNull(stories.forStreet(street("הרצל", 100)))
     }
 
     @Test
