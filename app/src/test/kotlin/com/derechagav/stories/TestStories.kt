@@ -1,6 +1,8 @@
 package com.derechagav.stories
 
 import android.net.Uri
+import androidx.compose.ui.graphics.Color
+import org.json.JSONArray
 import org.json.JSONObject
 import java.io.File
 import java.nio.file.Files
@@ -10,11 +12,11 @@ import java.nio.file.Files
  * the text at 15 characters a second, a normal speaking pace.
  */
 fun recordedStory(id: Int, name: String, text: String, seconds: Float = text.length / 15f, sortName: String = name) =
-    Story(id, name, text, Recording("file:///recordings/$id.mp3", seconds), sortName = sortName)
+    Story(id, name, text, Recording("file:///recordings/$id.mp3", seconds), sortName = sortName, color = Color(0xFF1F4E86))
 
 /**
  * The stories in a stand-in stories file, [json], each with a stand-in recording, downloaded,
- * read at 15 characters a second.
+ * read at 15 characters a second, sorted by its name, and all in one group.
  */
 fun recordedStories(json: String): Stories {
     val stories = JSONObject(json).getJSONArray("stories")
@@ -25,8 +27,11 @@ fun recordedStories(json: String): Stories {
             JSONObject().put("sha256", "$i")
                 .put("seconds", story.getString("text").length / 15.0),
         )
+        story.put("sort_name", story.getString("name")).put("subgroup", "founders")
     }
-    val recorded = JSONObject().put("stories", stories).toString()
+    val group = JSONObject().put("name", "Zionists").put("color", "#1F4E86").put("image", "fed")
+        .put("subgroups", JSONArray().put(JSONObject().put("id", "founders").put("name", "Founders")))
+    val recorded = JSONObject().put("groups", JSONArray().put(group)).put("stories", stories).toString()
     return Stories.fromJson(recorded, downloadedRecordings(recorded))
 }
 

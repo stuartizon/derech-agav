@@ -57,7 +57,7 @@ class StoryDownloadTest {
                     .put("recording", JSONObject().put("sha256", sha256(bytes)).put("seconds", 10.0)),
             )
         }
-        return JSONObject().put("format", 5).put("stories", stories).toString().toByteArray()
+        return JSONObject().put("format", 5).put("groups", JSONArray()).put("stories", stories).toString().toByteArray()
     }
 
     private val stories = storiesFile(dizengoff, lassalle, herzl)
@@ -170,19 +170,6 @@ class StoryDownloadTest {
         download.switchToNewer()
 
         assertFalse(dizengoffImageFile.exists())
-    }
-
-    @Test
-    fun `switching to stories an older app downloaded keeps their images`() {
-        download.download(baseUrl)
-        // Before an update to the app, which now finds them waiting, with each image called a picture.
-        publish(String(illustrated).replace(""""image"""", """"picture"""").toByteArray())
-        server[image(dizengoffKey)] = dizengoffImage
-        download.download(baseUrl)
-
-        download.switchToNewer()
-
-        assertArrayEquals(dizengoffImage, dizengoffImageFile.readBytes())
     }
 
     @Test
@@ -568,7 +555,7 @@ class StoryDownloadTest {
     @Test
     fun `reads the recordings and images from the stories file, as paths under the manifest's base address`() {
         val json = """
-            {"format": 5, "stories": [
+            {"format": 5, "groups": [], "stories": [
               {"id": 456, "name": "Meir Dizengoff", "text": "T.", "streets": [404],
                "recording": {"sha256": "abc", "extension": "ogg", "seconds": 47.5},
                "image": {"key": "fed"}},

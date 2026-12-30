@@ -43,9 +43,6 @@ val GoldLine = Brush.linearGradient(
     1f to Color(0xFFA87525),
 )
 
-/** A card in My Tel Aviv whose story has no group. */
-val Steel = Color(0xFF566673)
-
 val Ink = Color(0xFF1E2A3A)
 val InkMuted = Color(0xFF4A5568)
 val InkSubtle = Color(0xFF5A6472)

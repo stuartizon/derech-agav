@@ -524,13 +524,6 @@ class ScreenshotsTest {
     }
 
     @Test
-    fun `my tel aviv, stories without groups`() {
-        // In the order of their sort names: Ahad Ha'am, Allenby, Alterman, Av, Ben Gurion...
-        showMyTelAviv(collected.copy(groups = emptyList()))
-        capture("my-tel-aviv-without-groups")
-    }
-
-    @Test
     fun `my tel aviv, searching the stories heard`() {
         val stories = listOf(
             card("Meir Dizengoff", "dizengoff", 0xFF1F4E86), card("Dr. Theodor Herzl", "herzl", 0xFF1F4E86),
@@ -637,6 +630,7 @@ class ScreenshotsTest {
     /** Opens a story from its card, with [replays] to play it, or null as during a walk. */
     private fun openStoryPage(replays: Playback?) {
         showMyTelAviv(Collected(listOf(jannaeus)), replays)
+        composeRule.onNodeWithText("Search your stories").performTextInput("alex")
         composeRule.onNodeWithText("Alexander Jannaeus").performClick()
         composeRule.waitForIdle()
     }

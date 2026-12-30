@@ -12,7 +12,7 @@ internal class GroupJson(private val json: JSONObject) {
 
     /** The names of its subgroups by ID, in order. */
     val subgroups: Map<String, String> =
-        json.getJSONArray("subgroups").orEmpty().associate { it.getString("id") to it.getString("name") }
+        json.getJSONArray("subgroups").objects().associate { it.getString("id") to it.getString("name") }
 
     /** The key of its image, its SHA-256. */
     val image: String get() = json.getString("image")
@@ -29,5 +29,5 @@ internal class GroupJson(private val json: JSONObject) {
     )
 }
 
-/** The objects in this array, or none if there's no array. */
-internal fun JSONArray?.orEmpty(): List<JSONObject> = this?.let { List(length(), ::getJSONObject) } ?: emptyList()
+/** The objects in this array. */
+internal fun JSONArray.objects(): List<JSONObject> = List(length(), ::getJSONObject)

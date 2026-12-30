@@ -25,14 +25,13 @@ data class StoryFile(val name: String, val sha256: String?, val path: String) {
         /** The stories' recordings and images, and their groups' images, from the stories file. */
         fun listFromJson(json: String): List<StoryFile> {
             val file = JSONObject(json)
-            // Older stories files have no groups.
-            val groupImages = file.optJSONArray("groups").orEmpty().map { image(it.getString("image")) }
-            val files = file.getJSONArray("stories").orEmpty().flatMap { story ->
+            val groupImages = file.getJSONArray("groups").objects().map { image(it.getString("image")) }
+            val files = file.getJSONArray("stories").objects().flatMap { story ->
                 val recording = story.getJSONObject("recording")
                 val name = recordingFileName(recording)
                 listOfNotNull(
                     StoryFile(name, recording.getString("sha256"), "app/audio/$name"),
-                    story.imageJson()?.getString("key")?.let(::image),
+                    story.optJSONObject("image")?.getString("key")?.let(::image),
                 )
             }
             // A group can share its image with a story.
