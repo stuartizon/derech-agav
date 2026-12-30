@@ -23,9 +23,6 @@ class Bounds:
             and self.north >= other.north
         )
 
-    def as_arg(self) -> str:
-        return f"{self.west},{self.south},{self.east},{self.north}"
-
 
 # The bounding box of the Tel Aviv-Yafo municipal boundary in OpenStreetMap.
 TEL_AVIV_YAFO = Bounds(west=34.7425, south=32.0293, east=34.8516, north=32.1469)
