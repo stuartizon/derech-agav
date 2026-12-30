@@ -53,12 +53,12 @@ import com.derechagav.ui.theme.DerechAgavTheme
 import com.derechagav.ui.theme.Ink
 import com.derechagav.ui.theme.InkMuted
 import com.derechagav.ui.theme.InkSubtle
+import com.derechagav.ui.theme.Leaf
+import com.derechagav.ui.theme.LeafMist
 import com.derechagav.ui.theme.Sand
 import com.derechagav.ui.theme.Sea
 import com.derechagav.ui.theme.SeaMist
 import com.derechagav.ui.theme.SkyTop
-import com.derechagav.ui.theme.SunshineDark
-import com.derechagav.ui.theme.SunshineMist
 
 @Composable
 fun OnboardingScreen(onGetStarted: () -> Unit, modifier: Modifier = Modifier) {
@@ -124,9 +124,9 @@ fun OnboardingScreen(onGetStarted: () -> Unit, modifier: Modifier = Modifier) {
                         modifier = Modifier.padding(start = 24.dp, end = 24.dp, top = 20.dp, bottom = 16.dp),
                         verticalArrangement = Arrangement.spacedBy(12.dp),
                     ) {
-                        FeatureRow(R.drawable.ic_headphones, BougainvilleaDark, BougainvilleaMist, R.string.onboarding_feature_autoplay)
-                        FeatureRow(R.drawable.ic_location, Sea, SeaMist, R.string.onboarding_feature_location)
-                        FeatureRow(R.drawable.ic_download, SunshineDark, SunshineMist, R.string.onboarding_feature_offline)
+                        FeatureRow(R.drawable.ic_headphones, Sea, SeaMist, R.string.onboarding_feature_autoplay)
+                        FeatureRow(R.drawable.ic_location, BougainvilleaDark, BougainvilleaMist, R.string.onboarding_feature_location)
+                        FeatureRow(R.drawable.ic_download, Leaf, LeafMist, R.string.onboarding_feature_offline)
                     }
                 }
             }
