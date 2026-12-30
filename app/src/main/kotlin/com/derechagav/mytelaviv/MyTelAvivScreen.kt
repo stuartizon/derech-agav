@@ -97,14 +97,15 @@ fun MyTelAvivScreen(collected: Collected?, onBack: () -> Unit, onAbout: () -> Un
             group?.let {
                 GroupScreen(
                     it,
-                    onBack = { showGroup = false },
+                    // Still called while it slides out, when a quick second Back is for My Tel Aviv.
+                    onBack = { if (showGroup) showGroup = false else onBack() },
                     modifier = if (story != null) Modifier.clearAndSetSemantics {} else Modifier,
                     onOpenCard = openCard,
                 )
             }
         }
         if (card != null && story != null) {
-            BackHandler(onBack = storySheet::minimize)
+            BackHandler(enabled = storySheet.isOpen, onBack = storySheet::minimize)
             if (storySheet.isOpen) WhiteStatusBarIcons()
             StoryPage(story, card, storySheet, replays)
         }

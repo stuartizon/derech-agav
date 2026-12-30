@@ -214,7 +214,8 @@ fun AppScreens(
                     value = if (download == StoryDownloadStatus.Done) storyDownloads.storyCount() else null
                 }
                 AboutScreen(
-                    onBack = { showAbout = false },
+                    // Still called while it slides out, when a quick second Back is for My Tel Aviv.
+                    onBack = { if (showAbout) showAbout = false else showMyTelAviv = false },
                     useMobileData = storyDownloads.usesMobileData.collectAsState().value,
                     onUseMobileDataChange = storyDownloads::setUseMobileData,
                     download = download,
