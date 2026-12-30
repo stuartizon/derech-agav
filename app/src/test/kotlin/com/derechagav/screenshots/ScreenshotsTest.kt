@@ -517,6 +517,13 @@ class ScreenshotsTest {
     }
 
     @Test
+    fun `my tel aviv, a group with no stories heard`() {
+        showMyTelAviv(collected)
+        composeRule.onNodeWithText("Sages and rabbis").performClick()
+        capture("my-tel-aviv-group-no-stories")
+    }
+
+    @Test
     fun `my tel aviv, stories without groups`() {
         // In the order of their sort names: Ahad Ha'am, Allenby, Alterman, Av, Ben Gurion...
         showMyTelAviv(collected.copy(groups = emptyList()))
@@ -557,8 +564,21 @@ class ScreenshotsTest {
                     CollectedSubgroup("Herzl's circle", listOf(herzl), 11),
                     CollectedSubgroup("Tel Aviv's founders", listOf(meirDizengoff, zinaDizengoff, weiss), 45),
                     CollectedSubgroup("Presidents and prime ministers", listOf(benGurion), 13),
+                    CollectedSubgroup("Zionists around the world", emptyList(), 35),
+                    CollectedSubgroup("Lovers of Zion and forerunners", emptyList(), 14),
                 ),
-                group("Sages and rabbis", 0xFF701A2E, testImage("group-sages"), 226),
+                group(
+                    "Sages and rabbis", 0xFF701A2E, testImage("group-sages"), 226,
+                    CollectedSubgroup("Sages of the Mishnah", emptyList(), 39),
+                    CollectedSubgroup("Sages of the Talmud", emptyList(), 14),
+                    CollectedSubgroup("Sages of the Middle Ages", emptyList(), 31),
+                    CollectedSubgroup("Later Torah scholars", emptyList(), 42),
+                    CollectedSubgroup("Chief rabbis and city rabbis", emptyList(), 20),
+                    CollectedSubgroup("Hasidic masters", emptyList(), 16),
+                    CollectedSubgroup("Kabbalists", emptyList(), 14),
+                    CollectedSubgroup("Talmud and Kabbalah books", emptyList(), 17),
+                    CollectedSubgroup("Rabbis' books", emptyList(), 33),
+                ),
                 group("Nature and everyday life", 0xFF4F7A3A, testImage("group-nature"), 240, CollectedSubgroup("Hebrew months", listOf(av), 12)),
                 group(
                     "Scientists and thinkers", 0xFF566673, testImage("group-thinkers"), 248,
