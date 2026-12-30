@@ -89,8 +89,8 @@ class WalkSummarySheetTest {
     }
 
     @Test
-    fun `a walk that ended by itself says why`() {
-        show(WalkSummary(minutes = 48, streets = 5, newStories = emptyList(), endedByItself = true))
+    fun `a walk that timed out says why`() {
+        show(WalkSummary(minutes = 48, streets = 5, newStories = emptyList(), timedOut = true))
 
         composeRule.onNodeWithText("Your walk ended").assertIsDisplayed()
         composeRule.onNodeWithText("You hadn't moved for 20 minutes, so we ended the walk to save your battery.").assertIsDisplayed()

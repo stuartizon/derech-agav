@@ -43,7 +43,7 @@ import kotlinx.coroutines.launch
  * or the walk ends, and so does another when you walk out of Tel Aviv, until you're back.
  *
  * An alarm checks whether you've stopped moving and using the app, as it goes off even while the
- * phone sleeps, and with no GPS to say so. If you have, the walk ends by itself, and a
+ * phone sleeps, and with no GPS to say so. If you have, the walk times out and ends, and a
  * notification says so if you'd heard a story.
  */
 class WalkService : Service(), LocationListener {
@@ -68,7 +68,7 @@ class WalkService : Service(), LocationListener {
                 walk.onUserInteraction()
                 walk.playback.playPause()
             }
-            ACTION_END_IF_STILL -> endIfStill()
+            ACTION_END_IF_TIMED_OUT -> endIfTimedOut()
         }
         // If Android kills the service, don't restart it: a walk needs the user to start it.
         return START_NOT_STICKY
@@ -80,7 +80,7 @@ class WalkService : Service(), LocationListener {
             stopSelf()
             return
         }
-        cancelWalkEnded(this)
+        cancelWalkTimedOut(this)
         val session = StorySession(this, walk.playback, onChange = ::updateNotification, onUserInteraction = walk::onUserInteraction)
         this.session = session
         ContextCompat.registerReceiver(
@@ -97,7 +97,7 @@ class WalkService : Service(), LocationListener {
         )
         scope.launch {
             walk.start()
-            if (walk.inProgress) checkStillLater()
+            if (walk.inProgress) checkTimeoutLater()
             if (walk.inProgress) {
                 lastFix()?.let(::onFix)
                 listen()
@@ -111,27 +111,27 @@ class WalkService : Service(), LocationListener {
     }
 
     /** Ends the walk if you've stopped moving, or checks again later if you haven't. */
-    private fun endIfStill() {
-        if (walk.endIfStill()) {
+    private fun endIfTimedOut() {
+        if (walk.endIfTimedOut()) {
             finish()
-            if (walk.summary != null) notifyWalkEnded(this)
+            if (walk.summary != null) notifyWalkTimedOut(this)
         } else if (walk.inProgress) {
-            checkStillLater()
+            checkTimeoutLater()
         } else {
             stopSelf()
         }
     }
 
-    private fun checkStillLater() = alarms().setAndAllowWhileIdle(
+    private fun checkTimeoutLater() = alarms().setAndAllowWhileIdle(
         AlarmManager.ELAPSED_REALTIME_WAKEUP,
-        SystemClock.elapsedRealtime() + walk.millisUntilStill(),
-        endIfStillIntent(),
+        SystemClock.elapsedRealtime() + walk.millisUntilTimeout(),
+        endIfTimedOutIntent(),
     )
 
-    private fun endIfStillIntent() = PendingIntent.getService(
+    private fun endIfTimedOutIntent() = PendingIntent.getService(
         this,
         0,
-        Intent(this, WalkService::class.java).setAction(ACTION_END_IF_STILL),
+        Intent(this, WalkService::class.java).setAction(ACTION_END_IF_TIMED_OUT),
         PendingIntent.FLAG_IMMUTABLE,
     )
 
@@ -154,7 +154,7 @@ class WalkService : Service(), LocationListener {
     private fun release() {
         val session = session ?: return
         this.session = null
-        alarms().cancel(endIfStillIntent())
+        alarms().cancel(endIfTimedOutIntent())
         unregisterReceiver(unplugged)
         session.release()
     }
@@ -251,7 +251,7 @@ class WalkService : Service(), LocationListener {
         const val ACTION_START = "com.derechagav.walk.START"
         const val ACTION_END = "com.derechagav.walk.END"
         const val ACTION_PLAY_PAUSE = "com.derechagav.walk.PLAY_PAUSE"
-        private const val ACTION_END_IF_STILL = "com.derechagav.walk.END_IF_STILL"
+        private const val ACTION_END_IF_TIMED_OUT = "com.derechagav.walk.END_IF_TIMED_OUT"
         private const val NOTIFICATION_ID = 2
         private const val LOCATION_OFF_NOTIFICATION_ID = 4
         private const val OUTSIDE_NOTIFICATION_ID = 5

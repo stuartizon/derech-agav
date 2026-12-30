@@ -36,7 +36,7 @@ class Stillness(since: Long) {
         /** How far, in metres, you can wander and still count as being in one place. */
         const val RADIUS = 100.0
 
-        /** How long, in milliseconds, you can stay in one place before the walk ends by itself. */
-        const val LIMIT_MILLIS = 20 * 60_000L
+        /** How long, in milliseconds, you can stay in one place before the walk times out. */
+        const val TIMEOUT_MILLIS = 20 * 60_000L
     }
 }

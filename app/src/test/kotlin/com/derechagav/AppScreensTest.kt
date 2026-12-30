@@ -67,7 +67,7 @@ import com.derechagav.streets.CityLimit
 import com.derechagav.streets.Fix
 import com.derechagav.streets.LatLon
 import com.derechagav.streets.Street
-import com.derechagav.walk.notifyWalkEnded
+import com.derechagav.walk.notifyWalkTimedOut
 import com.derechagav.walk.Walk
 import com.derechagav.walk.WalkService
 import com.derechagav.walk.WalkedStreets
@@ -1927,11 +1927,11 @@ class AppScreensTest {
     }
 
     @Test
-    fun `seeing the summary of a walk that ended by itself takes its notification away`() {
+    fun `seeing the summary of a walk that timed out takes its notification away`() {
         val notifications = composeRule.activity.getSystemService(NotificationManager::class.java)
         startWalk()
         hearDizengoff()
-        notifyWalkEnded(composeRule.activity)
+        notifyWalkTimedOut(composeRule.activity)
         composeRule.waitForIdle()
         assertEquals(1, shadowOf(notifications).size())
 

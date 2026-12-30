@@ -29,7 +29,7 @@ class MainActivity : ComponentActivity() {
         if (opensAbout(intent)) openAbout = true
     }
 
-    /** Android calls this for every touch, so a walk doesn't end by itself while you're using the app. */
+    /** Android calls this for every touch, so a walk doesn't time out while you're using the app. */
     override fun onUserInteraction() {
         super.onUserInteraction()
         (application as DerechAgavApplication).walk.onUserInteraction()

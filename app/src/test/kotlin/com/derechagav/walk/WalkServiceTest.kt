@@ -414,8 +414,8 @@ class WalkServiceTest {
         assertNull(outsideNotification())
     }
 
-    /** The notification that says the walk ended by itself, if it's showing. */
-    private fun walkEndedNotification(): Notification? =
+    /** The notification that says the walk timed out, if it's showing. */
+    private fun walkTimedOutNotification(): Notification? =
         shadowOf(app.getSystemService(NotificationManager::class.java)).allNotifications
             .singleOrNull { shadowOf(it).contentTitle == "Your walk ended" }
 
@@ -442,10 +442,10 @@ class WalkServiceTest {
         assertFalse(walk.inProgress)
         assertTrue(shadowOf(service.get()).isStoppedBySelf)
         assertTrue(shadowOf(locationManager).getLocationUpdateListeners(GPS_PROVIDER).isEmpty())
-        assertEquals("You hadn't moved for 20 minutes", shadowOf(walkEndedNotification()).contentText)
+        assertEquals("You hadn't moved for 20 minutes", shadowOf(walkTimedOutNotification()).contentText)
         assertEquals(
             MainActivity::class.java.name,
-            shadowOf(walkEndedNotification()!!.contentIntent).savedIntent.component?.className,
+            shadowOf(walkTimedOutNotification()!!.contentIntent).savedIntent.component?.className,
         )
     }
 
@@ -458,7 +458,7 @@ class WalkServiceTest {
         stayStill(minutes = 21)
 
         val channel = app.getSystemService(NotificationManager::class.java)
-            .getNotificationChannel(walkEndedNotification()!!.channelId)
+            .getNotificationChannel(walkTimedOutNotification()!!.channelId)
         assertEquals(NotificationManager.IMPORTANCE_DEFAULT, channel.importance)
     }
 
@@ -469,7 +469,7 @@ class WalkServiceTest {
         stayStill(minutes = 21)
 
         assertFalse(walk.inProgress)
-        assertNull(walkEndedNotification())
+        assertNull(walkTimedOutNotification())
     }
 
     @Test
@@ -483,7 +483,7 @@ class WalkServiceTest {
         walk.playback.pause()
         stayStill(minutes = 2)
         assertFalse(walk.inProgress)
-        assertNotNull(walkEndedNotification())
+        assertNotNull(walkTimedOutNotification())
     }
 
     @Test
@@ -537,7 +537,7 @@ class WalkServiceTest {
         shadowOf(Looper.getMainLooper()).idle()
 
         assertTrue(shadowOf(app.getSystemService(AlarmManager::class.java)).scheduledAlarms.isEmpty())
-        assertNull(walkEndedNotification())
+        assertNull(walkTimedOutNotification())
     }
 
     @Test
@@ -550,7 +550,7 @@ class WalkServiceTest {
         service.withIntent(WalkService.startIntent(app)).startCommand(0, 4)
         shadowOf(Looper.getMainLooper()).idle()
 
-        assertNull(walkEndedNotification())
+        assertNull(walkTimedOutNotification())
     }
 
     @Test

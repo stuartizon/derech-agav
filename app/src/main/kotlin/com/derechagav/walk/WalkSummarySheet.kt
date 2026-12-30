@@ -23,8 +23,8 @@ import com.derechagav.ui.theme.InkMuted
 
 /**
  * Sums up a walk as it ends, in a Material bottom sheet over the map: the time it took, the
- * streets walked and the faces of the new stories met, or that there were none. If the walk ended
- * by itself, it says why. My Tel Aviv
+ * streets walked and the faces of the new stories met, or that there were none. If the walk timed
+ * out, it says why. My Tel Aviv
  * [onMyTelAviv]s, and Done, or swiping the sheet away, [onDone]s.
  */
 @OptIn(ExperimentalMaterial3Api::class)
@@ -41,12 +41,12 @@ fun WalkSummarySheet(summary: WalkSummary, onMyTelAviv: () -> Unit, onDone: () -
         ) {
             Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
                 Text(
-                    text = stringResource(if (summary.endedByItself) R.string.walk_ended_title else R.string.walk_summary_title),
+                    text = stringResource(if (summary.timedOut) R.string.walk_timed_out_title else R.string.walk_summary_title),
                     style = MaterialTheme.typography.headlineMedium,
                     color = Ink,
                 )
                 Text(
-                    text = stringResource(if (summary.endedByItself) R.string.walk_ended_body else R.string.walk_summary_body),
+                    text = stringResource(if (summary.timedOut) R.string.walk_timed_out_body else R.string.walk_summary_body),
                     style = MaterialTheme.typography.bodyMedium,
                     color = InkMuted,
                 )

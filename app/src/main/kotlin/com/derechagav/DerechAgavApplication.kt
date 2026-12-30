@@ -49,7 +49,7 @@ class DerechAgavApplication : Application() {
             scope = scope,
             loadCityLimit = { loadCityLimit(this) },
             // Only for a test build: 2 minutes instead of 20. Never merge this.
-            stillLimitMillis = 2 * 60_000L,
+            timeoutMillis = 2 * 60_000L,
         ).also { currentWalk = it }
         set(value) {
             currentWalk = value

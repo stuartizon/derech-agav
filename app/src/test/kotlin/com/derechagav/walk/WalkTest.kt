@@ -409,18 +409,18 @@ class WalkTest {
     }
 
     @Test
-    fun `ends by itself once you've stayed in one place for 20 minutes`() {
+    fun `times out once you've stayed in one place for 20 minutes`() {
         walkAndPause()
 
         now += 19 * MINUTE
         walk.onFix(fixes[59])
-        assertFalse(walk.endIfStill())
+        assertFalse(walk.endIfTimedOut())
         assertTrue(walk.inProgress)
 
         now += MINUTE
-        assertTrue(walk.endIfStill())
+        assertTrue(walk.endIfTimedOut())
         assertFalse(walk.inProgress)
-        assertTrue(walk.summary!!.endedByItself)
+        assertTrue(walk.summary!!.timedOut)
     }
 
     @Test
@@ -431,18 +431,18 @@ class WalkTest {
         walk.onFix(fixes[200])
         now += 15 * MINUTE
 
-        assertFalse(walk.endIfStill())
-        assertEquals(5 * MINUTE, walk.millisUntilStill())
+        assertFalse(walk.endIfTimedOut())
+        assertEquals(5 * MINUTE, walk.millisUntilTimeout())
     }
 
     @Test
-    fun `ends by itself after 20 minutes without a usable fix`() {
+    fun `times out after 20 minutes without a usable fix`() {
         walkAndPause()
         now += 10 * MINUTE
         walk.onFix(fixes[200].copy(accuracy = 80f))
         now += 10 * MINUTE
 
-        assertTrue(walk.endIfStill())
+        assertTrue(walk.endIfTimedOut())
     }
 
     @Test
@@ -452,20 +452,20 @@ class WalkTest {
         walk.onFix(TestWalks.inRamatGan(seconds = 1).single())
         now += 15 * MINUTE
 
-        assertFalse(walk.endIfStill())
+        assertFalse(walk.endIfTimedOut())
     }
 
     @Test
-    fun `waits for a story that's playing before ending by itself`() {
+    fun `waits for a story that's playing before timing out`() {
         runBlocking { walk.start() }
         fixes.take(60).forEach(walk::onFix)
         now += 25 * MINUTE
 
-        assertFalse(walk.endIfStill())
-        assertEquals(MINUTE, walk.millisUntilStill())
+        assertFalse(walk.endIfTimedOut())
+        assertEquals(MINUTE, walk.millisUntilTimeout())
 
         walk.playback.pause()
-        assertTrue(walk.endIfStill())
+        assertTrue(walk.endIfTimedOut())
     }
 
     @Test
@@ -475,42 +475,42 @@ class WalkTest {
         walk.onUserInteraction()
         now += 15 * MINUTE
 
-        assertFalse(walk.endIfStill())
-        assertEquals(5 * MINUTE, walk.millisUntilStill())
+        assertFalse(walk.endIfTimedOut())
+        assertEquals(5 * MINUTE, walk.millisUntilTimeout())
 
         now += 5 * MINUTE
-        assertTrue(walk.endIfStill())
+        assertTrue(walk.endIfTimedOut())
     }
 
     @Test
-    fun `a walk that ended by itself counts all its minutes, those standing still too`() {
+    fun `a walk that timed out counts all its minutes, those standing still too`() {
         walkAndPause()
         now += 10 * MINUTE
         walk.onFix(fixes[200])
         now += 20 * MINUTE
 
-        walk.endIfStill()
+        walk.endIfTimedOut()
 
         assertEquals(30, walk.summary!!.minutes)
     }
 
     @Test
-    fun `a walk that ended by itself before any story sums up nothing`() {
+    fun `a walk that timed out before any story sums up nothing`() {
         runBlocking { walk.start() }
         now += 20 * MINUTE
 
-        assertTrue(walk.endIfStill())
+        assertTrue(walk.endIfTimedOut())
 
         assertNull(walk.summary)
     }
 
     @Test
-    fun `ending a walk yourself doesn't say it ended by itself`() {
+    fun `ending a walk yourself doesn't say it timed out`() {
         walkAndPause()
 
         walk.end()
 
-        assertFalse(walk.summary!!.endedByItself)
+        assertFalse(walk.summary!!.timedOut)
     }
 
     @Test
