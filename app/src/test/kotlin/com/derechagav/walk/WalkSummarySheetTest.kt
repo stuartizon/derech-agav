@@ -98,6 +98,24 @@ class WalkSummarySheetTest {
     }
 
     @Test
+    fun `Done slides it down before closing it`() {
+        show(WalkSummary(minutes = 25, streets = 1, newStories = stories("Meir Dizengoff")))
+        val title = composeRule.onNodeWithText("Walk finished")
+        val open = title.getBoundsInRoot().top
+        composeRule.mainClock.autoAdvance = false
+
+        composeRule.onNodeWithText("Done").performClick()
+        composeRule.mainClock.advanceTimeBy(100)
+
+        assertTrue(title.getBoundsInRoot().top > open)
+        assertEquals(0, dones)
+
+        composeRule.mainClock.autoAdvance = true
+        composeRule.waitForIdle()
+        assertEquals(1, dones)
+    }
+
+    @Test
     fun `My Tel Aviv opens My Tel Aviv`() {
         show(WalkSummary(minutes = 25, streets = 1, newStories = stories("Meir Dizengoff")))
 
