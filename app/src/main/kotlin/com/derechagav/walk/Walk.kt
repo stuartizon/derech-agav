@@ -16,10 +16,12 @@ import com.derechagav.streets.LatLon
 import com.derechagav.streets.Street
 import com.derechagav.streets.StreetDetector
 import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import java.time.Instant
+import java.time.LocalDate
 import java.time.ZoneId
 
 /**
@@ -51,13 +53,15 @@ import java.time.ZoneId
  * run the battery down.
  *
  * Ending a walk after its first story sums it up in [summary], until it's dismissed or the next
- * walk starts. It's kept only while the app runs, so a summary never turns up later.
+ * walk starts. It's kept only while the app runs, so a summary never turns up later. The walk
+ * itself is saved in [pastWalks].
  */
 class Walk(
     val playback: Playback,
     private val loadStreets: suspend () -> List<Street>,
     private val loadStories: suspend () -> Stories,
     private val walked: WalkedStreets,
+    private val pastWalks: PastWalks,
     private val scope: CoroutineScope,
     private val clock: () -> Long = System::currentTimeMillis,
     private val loadCityLimit: suspend () -> CityLimit? = { null },
@@ -165,15 +169,18 @@ class Walk(
     private var startedBeforeReset by mutableIntStateOf(0)
 
     /**
-     * Forgets every street you've walked, on the phone too, so none is colored in on the map.
+     * Forgets every street you've walked, on the phone too, so none is colored in on the map, and
+     * every past walk.
      * A walk in progress ends first, as its stories would otherwise stay in its list to go back to.
      */
     suspend fun resetProgress() {
         if (inProgress) end()
+        savingWalk?.join() // Or the walk could be saved after the others are cleared.
         summary = null
         walkedBefore = emptySet()
         startedBeforeReset = playback.started.size
         walked.clear()
+        pastWalks.clear()
     }
 
     /** Reads the streets walked before the app opened, by ID. */
@@ -184,9 +191,12 @@ class Walk(
     /** Saves the street of [story], which has just started, as walked today. */
     private fun saveWalked(story: WalkStory) {
         val id = story.streetId ?: return
-        val today = Instant.ofEpochMilli(clock()).atZone(ZoneId.systemDefault()).toLocalDate()
+        val today = dayOf(clock())
         scope.launch { walked.add(id, today) }
     }
+
+    /** The day it is on the phone at [millis]. */
+    private fun dayOf(millis: Long): LocalDate = Instant.ofEpochMilli(millis).atZone(ZoneId.systemDefault()).toLocalDate()
 
     /** The streets, read from the street shapes the first time they're needed. */
     suspend fun streets(): List<Street> = streets ?: loadStreets().also { streets = it }
@@ -284,7 +294,7 @@ class Walk(
 
     /**
      * Ends the walk, stopping the story and emptying the player, as the walk is over, and sums it
-     * up if any story started on it.
+     * up and saves it if any story started on it.
      */
     fun end() = end(timedOut = false)
 
@@ -310,7 +320,7 @@ class Walk(
     }
 
     private fun end(timedOut: Boolean) {
-        if (inProgress && storiesHeard > 0) summary = summarize(timedOut)
+        if (inProgress && storiesHeard > 0) summary = summarize(timedOut).also(::save)
         inProgress = false
         detector = null
         street = null
@@ -321,14 +331,31 @@ class Walk(
         playback.stop()
     }
 
+    /** Saving the last walk, or null if none has ended since the app opened. */
+    private var savingWalk: Job? = null
+
+    /** Saves this walk, summed up in [summary], under the day it started. */
+    private fun save(summary: WalkSummary) {
+        val walk = PastWalk(
+            day = dayOf(firstStoryAt ?: clock()),
+            minutes = summary.minutes,
+            streets = streetsWalked().toList(),
+            newStories = summary.newStories.map { it.id },
+        )
+        savingWalk = scope.launch { pastWalks.add(walk) }
+    }
+
+    /** Every street this walk found you on, by ID, even those whose stories it skipped. */
+    private fun streetsWalked(): Set<Int> = streetsOnWalk + playback.started.drop(startedBefore).mapNotNull { it.streetId }
+
     /** Forgets the last walk's summary, once it's been seen. */
     fun dismissSummary() {
         summary = null
     }
 
     /**
-     * Sums up this walk, which may have [timedOut]: every street it found you on, even
-     * those whose stories it skipped, and the stories met for the first time. A story is new only if none of its streets was walked before,
+     * Sums up this walk, which may have [timedOut]: its time, how many streets it found you on, and
+     * the stories met for the first time. A story is new only if none of its streets was walked before,
      * so walking a second street named after someone already met doesn't count as meeting them again.
      */
     private fun summarize(timedOut: Boolean): WalkSummary {
@@ -337,7 +364,7 @@ class Walk(
         val newStreets = heardStreets.filter { it !in walkedBeforeWalk }.toSet()
         val newStories = heard.filter { it.streetId in newStreets }.map { it.story }.distinctBy { it.id }
             .filter { story -> stories?.streetsOf(story).orEmpty().none { it in walkedBeforeWalk } }
-        return WalkSummary(minutes(), (streetsOnWalk + heardStreets).size, newStories, timedOut)
+        return WalkSummary(minutes(), streetsWalked().size, newStories, timedOut)
     }
 }
 

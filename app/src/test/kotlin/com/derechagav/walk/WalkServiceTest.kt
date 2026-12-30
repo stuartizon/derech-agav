@@ -87,6 +87,7 @@ class WalkServiceTest {
             File.createTempFile("walked-streets", ".json").also { it.delete() },
             CoroutineScope(Dispatchers.IO + storeJob),
         ),
+        pastWalks = PastWalks(File.createTempFile("past-walks", ".json").also { it.delete() }, CoroutineScope(Dispatchers.IO + storeJob)),
         scope = CoroutineScope(Dispatchers.IO + Job()),
         clock = SystemClock::elapsedRealtime,
         loadCityLimit = { TestWalks.cityAroundFirstWalk },

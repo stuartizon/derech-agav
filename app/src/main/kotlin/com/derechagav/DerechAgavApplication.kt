@@ -9,6 +9,7 @@ import com.derechagav.stories.WorkStoryDownloads
 import com.derechagav.stories.loadStories
 import com.derechagav.streets.loadCityLimit
 import com.derechagav.streets.loadStreetShapes
+import com.derechagav.walk.PastWalks
 import com.derechagav.walk.Walk
 import com.derechagav.walk.WalkedStreets
 import androidx.datastore.dataStoreFile
@@ -38,7 +39,8 @@ class DerechAgavApplication : Application() {
 
     /**
      * The walk, shared by the app's screens and the walk service, so stories carry on with the
-     * screen off. It plays stories' recordings, and keeps the streets you've walked in a file of the app's own. Tests can swap in one with stand-ins.
+     * screen off. It plays stories' recordings, and keeps the streets you've walked and the walks
+     * you've finished in files of the app's own. Tests can swap in one with stand-ins.
      */
     var walk: Walk
         get() = currentWalk ?: Walk(
@@ -46,6 +48,7 @@ class DerechAgavApplication : Application() {
             loadStreets = { loadStreetShapes(this) },
             loadStories = { loadStories(this) },
             walked = WalkedStreets(dataStoreFile("walked-streets.json"), scope),
+            pastWalks = PastWalks(dataStoreFile("past-walks.json"), scope),
             scope = scope,
             loadCityLimit = { loadCityLimit(this) },
         ).also { currentWalk = it }

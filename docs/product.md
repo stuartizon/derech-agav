@@ -30,6 +30,7 @@ Free, with no ads, perhaps with a support link. Sponsorship by the municipality 
 ## Later
 
 - Search
+- A list of your past walks in My Tel Aviv; walks are saved on the phone for it already
 - Themed walks and "on this day"
 - Hebrew text and narration
 - iOS

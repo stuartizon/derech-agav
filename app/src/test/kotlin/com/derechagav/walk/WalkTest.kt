@@ -28,6 +28,8 @@ import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 import java.io.File
 import java.time.LocalDate
+import java.time.LocalDateTime
+import java.time.ZoneId
 
 // Reading the street shapes needs Robolectric's org.json.
 @RunWith(RobolectricTestRunner::class)
@@ -71,10 +73,21 @@ class WalkTest {
     /** The file the walked streets are kept in, which a reopened app reads again. */
     private val walkedFile = File.createTempFile("walked-streets", ".json").also { it.delete() }
 
-    /** Where the walked streets file is read and written, until the app closes. */
+    /** The file the finished walks are kept in, which a reopened app reads again. */
+    private val pastWalksFile = File.createTempFile("past-walks", ".json").also { it.delete() }
+
+    private fun pastWalks() = PastWalks(pastWalksFile, CoroutineScope(Dispatchers.IO + storeJob))
+
+    /** The walks saved on the phone, read as a reopened app would. */
+    private fun savedWalks(): List<PastWalk> {
+        closeApp()
+        return runBlocking { pastWalks().all() }
+    }
+
+    /** Where the walked streets and finished walks are read and written, until the app closes. */
     private var storeJob = Job()
 
-    /** Saving each walked street, which the app finishes before it closes. */
+    /** Saving each walked street and finished walk, which the app finishes before it closes. */
     private val saves = Job()
 
     private fun newWalk() = Walk(
@@ -82,6 +95,7 @@ class WalkTest {
         loadStreets = { TestWalks.streetsAroundFirstWalk() },
         loadStories = { stories },
         walked = WalkedStreets(walkedFile, CoroutineScope(Dispatchers.IO + storeJob)),
+        pastWalks = pastWalks(),
         scope = CoroutineScope(Dispatchers.IO + saves),
         clock = { now },
         loadCityLimit = { TestWalks.cityAroundFirstWalk },
@@ -110,6 +124,7 @@ class WalkTest {
             loadStreets = { TestWalks.streetsAroundFirstWalk() },
             loadStories = { loads++; stories },
             walked = WalkedStreets(walkedFile, CoroutineScope(Dispatchers.IO + storeJob)),
+            pastWalks = pastWalks(),
             scope = CoroutineScope(Dispatchers.IO + saves),
             clock = { now },
         )
@@ -127,6 +142,7 @@ class WalkTest {
         loadStreets = { TestWalks.streetsAroundFirstWalk() },
         loadStories = { current() },
         walked = WalkedStreets(walkedFile, CoroutineScope(Dispatchers.IO + storeJob)),
+        pastWalks = pastWalks(),
         scope = CoroutineScope(Dispatchers.IO + saves),
         clock = { now },
     )
@@ -424,6 +440,16 @@ class WalkTest {
     }
 
     @Test
+    fun `a walk that times out is saved like any other`() {
+        walkAndPause()
+        now += 20 * MINUTE
+
+        assertTrue(walk.endIfTimedOut())
+
+        assertEquals(20, savedWalks().single().minutes)
+    }
+
+    @Test
     fun `moving more than 100 m starts the 20 minutes again`() {
         walkAndPause()
         now += 15 * MINUTE
@@ -516,6 +542,57 @@ class WalkTest {
         walk.end()
 
         assertFalse(walk.summary!!.timedOut)
+    }
+
+    @Test
+    fun `ending a walk saves the day it started, its minutes, every street walked and the new stories`() {
+        val evening = LocalDateTime.of(2026, 12, 29, 23, 50)
+        now = evening.atZone(ZoneId.systemDefault()).toInstant().toEpochMilli()
+        runBlocking { walk.start() }
+        fixes.forEach(walk::onFix)
+        now += 25 * 60_000L
+
+        walk.end()
+
+        val saved = savedWalks().single()
+        assertEquals(LocalDate.of(2026, 12, 29), saved.day)
+        assertEquals(25, saved.minutes)
+        assertEquals(5, saved.streets.distinct().size)
+        assertEquals(listOf(1338), saved.newStories)
+    }
+
+    @Test
+    fun `saves a walk with no new stories too`() {
+        repeat(2) {
+            runBlocking { walk.start() }
+            fixes.take(60).forEach(walk::onFix)
+            walk.end()
+            runBlocking { saves.children.toList().joinAll() }
+        }
+
+        assertEquals(listOf(listOf(1338), emptyList()), savedWalks().map { it.newStories })
+    }
+
+    @Test
+    fun `ending a walk before its first story saves nothing`() {
+        runBlocking { walk.start() }
+
+        walk.end()
+
+        assertEquals(emptyList<PastWalk>(), savedWalks())
+    }
+
+    @Test
+    fun `resetting progress clears the saved walks, the one in progress included`() {
+        repeat(2) {
+            runBlocking { walk.start() }
+            fixes.take(60).forEach(walk::onFix)
+            if (it == 0) walk.end()
+        }
+
+        runBlocking { walk.resetProgress() }
+
+        assertEquals(emptyList<PastWalk>(), savedWalks())
     }
 
     @Test
@@ -809,6 +886,7 @@ class WalkTest {
             loadStreets = { listOf(bialik, otherBialik) },
             loadStories = { bialikStories },
             walked = WalkedStreets(walkedFile, CoroutineScope(Dispatchers.IO + storeJob)),
+            pastWalks = pastWalks(),
             scope = CoroutineScope(Dispatchers.IO + saves),
             clock = { now },
         )
