@@ -10,7 +10,6 @@ val SandEdge = Color(0xFFE2CC9F)
 
 /** Material's tonal buttons: a little deeper than sand, so they show on it. */
 val SandTonal = Color(0xFFEFE2C6)
-val Beach = Color(0xFFF9D98A)
 
 /** The same blue as the Zionists' stories, so the app has only one dark blue. */
 val Sea = Color(0xFF1F4E86)

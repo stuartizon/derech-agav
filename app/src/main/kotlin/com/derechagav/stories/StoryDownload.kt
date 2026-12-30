@@ -153,7 +153,6 @@ class StoryDownload(
     private fun deleteUnused() {
         val used = StoryFile.listFromJson(storiesFile.readText()).map { it.name }.toSet()
         dir.listFiles { file -> file.extension in setOf("mp3", "ogg", "webp") && file.name !in used }?.forEach { it.delete() }
-        File(dir, ".complete").delete() // Left by an earlier version of the app.
     }
 
     /**
