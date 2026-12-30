@@ -362,7 +362,7 @@ A story with no image is left out. To add one, or change the one a story has, sa
 
 It crops the image to the `--part` given: the left, top, width and height to use, each as a fraction of the image's. The one above cuts off the pale border Gemini tends to paint, and `--part 0 0 1 1` is the whole image. It makes it 768 by 768 pixels, a little less than the full player shows it at on most phones, makes the original and the smaller file from it, uploads both to R2, each under its hash, and lists the hashes. Look at the copy it saves, which is the smaller file, as `out/images/<id>.webp`, and run it again with another part if the crop is wrong. Without a part, it crops square around the face, when OpenCV finds one, or else to the top of a tall image or the middle of a wide one.
 
-The tests in `tests/images/test_committed_images.py` check the list: that each image has its hashes and is for a story, and that a photo's credit is whole.
+The tests in `tests/images/test_committed_images.py` check the list: that each image has its hashes, is for a story, and lists nothing else but a caption that fits on one line.
 
 Uploading needs a Cloudflare API token with the **Workers R2 Storage: Edit** permission, in `CLOUDFLARE_API_TOKEN`. In Claude's cloud sessions the token is a network secret for `api.cloudflare.com`, which the session can use but not read, so there `CLOUDFLARE_API_TOKEN` can be anything.
 
@@ -398,7 +398,7 @@ Most streets with no entry are numbered streets, bridges, parks and squares. Mos
 - `subgroup`: the ID of the subgroup My Tel Aviv shows it in (see [Story groups](#story-groups)).
 - `text`: the English text, starting with its opening in place of the words it replaces (see [Translating it](#translating-it)).
 - `recording`: the `sha256` and `extension` of the file the app plays, `ogg` or, for a story with no Opus, `mp3`, and its length in `seconds`, from `data/processed/recordings.json`.
-- `image`, if it has one: its `key`, the SHA-256 of the smaller file, or of the original if it has none, its `credit` (`author` and `licence`), if it's a photo, and its `caption`, if it has one, from `data/lookup/images.json`. A story without one has no `image`.
+- `image`, if it has one: its `key`, the SHA-256 of the smaller file, or of the original if it has none, and its `caption`, if it has one, from `data/lookup/images.json`. A story without one has no `image`.
 
 The file gives no addresses. The app finds each recording at `app/audio/<sha256>.<extension>` and each image at `app/images/<key>.webp`, under the one address built into it, `https://files.derechagav.com`. It checks each recording against its SHA-256. Images aren't checked: HTTPS is enough for an image.
 - `streets`: the permanent IDs of the streets whose row in the street index names this entry.

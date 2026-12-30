@@ -58,7 +58,7 @@ def find_face(image: Image.Image) -> Box | None:
 
 
 def _on_white(image: Image.Image) -> Image.Image:
-    """The image in RGB, with any see-through part white, as on its Commons page, not black."""
+    """The image in RGB, with any see-through part white, not black."""
     rgba = image.convert("RGBA")
     white = Image.new("RGBA", rgba.size, "white")
     return Image.alpha_composite(white, rgba).convert("RGB")

@@ -59,12 +59,8 @@ function image(story) {
 function about(story) {
   const details = element("details");
   details.append(element("summary", null, "Text"));
-  if (story.image) {
-    // An image painted for the app has no credit, and a caption only if its scene needs one.
-    const { caption, credit } = story.image;
-    const text = caption ?? [credit?.author, credit?.licence].filter(Boolean).join(", ");
-    if (text) details.append(element("p", "note", text));
-  }
+  // An image has a caption only if its scene needs one.
+  if (story.image?.caption) details.append(element("p", "note", story.image.caption));
   if (edited[story.id]) {
     details.append(element("p", "note", `Last changed ${changed(edited[story.id])}`));
   }
