@@ -93,6 +93,7 @@ class WalkSummarySheetTest {
         show(WalkSummary(minutes = 25, streets = 1, newStories = stories("Meir Dizengoff")))
 
         composeRule.onNodeWithText("Done").performClick()
+        composeRule.waitForIdle()
 
         assertEquals(1, dones)
     }
