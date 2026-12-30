@@ -24,7 +24,7 @@ One file per decision, numbered in sequence. See [0001](0001-record-architecture
 | [0018](0018-content-sources-and-credits.md) | Source content from the municipal street guide and OpenStreetMap (portraits superseded by 0037) |
 | [0019](0019-build-and-publish-content-in-ci.md) | Build and publish content in CI |
 | [0020](0020-app-id-and-minimum-android-version.md) | App ID `com.derechagav`, minimum Android 10 |
-| [0021](0021-record-test-walks-as-gpx-in-debug-builds.md) | Record test walks as GPX tracks, in debug builds only |
+| [0021](0021-record-test-walks-as-gpx-in-debug-builds.md) | Record test walks as GPX tracks, in debug builds only (superseded by 0058) |
 | [0022](0022-commit-screenshots-of-the-screens.md) | Commit screenshots of the app's screens, checked by the tests |
 | [0023](0023-translate-the-street-guide-with-claude.md) | Translate the street guide with Claude, by hand |
 | [0024](0024-narrate-with-gemini-tts-names-in-pointed-hebrew.md) | Narrate with Gemini TTS, with Hebrew names written in pointed Hebrew |
@@ -61,3 +61,4 @@ One file per decision, numbered in sequence. See [0001](0001-record-architecture
 | [0055](0055-fetch-files-with-okhttp-several-at-once.md) | Fetch files with OkHttp, several at once |
 | [0056](0056-show-smaller-images-and-keep-the-originals.md) | Show smaller images, and keep the originals |
 | [0057](0057-save-each-walk-on-the-phone.md) | Save each walk on the phone |
+| [0058](0058-tune-street-detection-from-beta-feedback.md) | Tune street detection from beta testers' feedback, without a walk recorder |

@@ -22,15 +22,3 @@ To try a pull request before it merges, open it in the GitHub app or your phone'
 ```
 
 When you change a screen, run `./gradlew recordRoborazziDebug` and commit the new images. `verifyRoborazziDebug` fails if a screen no longer matches its screenshot, and writes before, difference and after images to `build/outputs/roborazzi/`.
-
-## Recording a test walk
-
-Debug builds have a second launcher icon, **Walk recorder**, for recording real walks as GPS tracks to test street detection against. Release builds don't include it.
-
-1. Open **Walk recorder** and tap **Start recording**. The first time, allow precise location and notifications.
-2. Lock the phone and walk. A "Recording a walk" notification stays up, with a GPS fix saved every second.
-3. Tap **Stop** on the notification, or **Stop recording** in the recorder.
-4. Tap **Share** next to the walk to send its GPX file to Drive, Gmail, Quick Share or similar. Drop it on [gpx.studio](https://gpx.studio) to check it on a map.
-
-Walks stay in the app's private storage until shared, and go if the app is uninstalled or its storage cleared.
-

@@ -29,7 +29,7 @@ object TestWalks {
     private fun resource(name: String) =
         checkNotNull(javaClass.getResource("/streets/$name")) { "No test resource $name" }.readText()
 
-    /** The fixes in a GPX file from the walk recorder. */
+    /** The fixes in a GPX file, with each one's accuracy, speed and bearing as extensions. */
     private fun readGpx(gpx: String): List<Fix> {
         val factory = DocumentBuilderFactory.newInstance().apply { isNamespaceAware = true }
         val document = factory.newDocumentBuilder().parse(gpx.byteInputStream())
