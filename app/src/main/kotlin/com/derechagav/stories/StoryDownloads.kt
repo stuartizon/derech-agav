@@ -255,8 +255,10 @@ class StoryDownloadWorker(context: Context, params: WorkerParameters) : Coroutin
             }
             Result.success()
         } catch (e: IOException) {
+            logStop(applicationContext, "a file failed: $e")
             Result.retry()
         } finally {
+            if (isStopped) logStop(applicationContext, "Android stopped it: ${stopName()}")
             progress.ended()
         }
     }
@@ -301,3 +303,26 @@ private fun connection(context: Context): Flow<Connection> = callbackFlow {
     manager.registerDefaultNetworkCallback(callback)
     awaitClose { manager.unregisterNetworkCallback(callback) }
 }.distinctUntilChanged()
+
+/** For the test build: why each download stopped. */
+fun stopLogFile(context: Context) = File(context.filesDir, "download-stops.txt")
+
+private fun logStop(context: Context, why: String) =
+    stopLogFile(context).appendText("${java.time.LocalTime.now().withNano(0)} $why\n")
+
+private fun CoroutineWorker.stopName(): String {
+    if (android.os.Build.VERSION.SDK_INT < 31) return "unknown"
+    val names = mapOf(
+        WorkInfo.STOP_REASON_CANCELLED_BY_APP to "replaced by the app, as when Use mobile data is switched",
+        WorkInfo.STOP_REASON_CONSTRAINT_CONNECTIVITY to "the connection was lost or changed",
+        WorkInfo.STOP_REASON_QUOTA to "background limit (quota)",
+        WorkInfo.STOP_REASON_TIMEOUT to "ran too long (timeout)",
+        WorkInfo.STOP_REASON_APP_STANDBY to "app standby",
+        WorkInfo.STOP_REASON_BACKGROUND_RESTRICTION to "background restriction",
+        WorkInfo.STOP_REASON_DEVICE_STATE to "device state, such as battery saver or heat",
+        WorkInfo.STOP_REASON_PREEMPT to "made way for something else (preempt)",
+        WorkInfo.STOP_REASON_SYSTEM_PROCESSING to "system processing",
+        WorkInfo.STOP_REASON_USER to "stopped by the user",
+    )
+    return "${names[stopReason] ?: "other"} [$stopReason]"
+}

@@ -33,6 +33,20 @@
             </intent-filter>
         </activity>
 
+        <activity
+            android:name=".updatetest.UpdateTestActivity"
+            android:exported="true"
+            android:label="Update test"
+            android:launchMode="singleTask"
+            android:screenOrientation="portrait"
+            tools:ignore="DiscouragedApi,LockedOrientationActivity,HardcodedText"
+            android:taskAffinity="com.derechagav.updatetest">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
         <service
             android:name=".walkrecorder.WalkRecorderService"
             android:exported="false"
