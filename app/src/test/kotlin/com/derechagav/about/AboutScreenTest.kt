@@ -63,6 +63,12 @@ class AboutScreenTest {
     }
 
     @Test
+    fun `doesn't ask for support while there's no way to give it`() {
+        composeRule.onNodeWithText("Support the app").assertDoesNotExist()
+        composeRule.onNodeWithText("help keep it going", substring = true).assertDoesNotExist()
+    }
+
+    @Test
     fun `the back arrow goes back`() {
         composeRule.onNodeWithContentDescription("Back").performClick()
 
