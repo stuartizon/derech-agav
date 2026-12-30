@@ -19,7 +19,6 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.derechagav.stories.Portrait
 import com.derechagav.stories.Story
-import com.derechagav.ui.theme.Steel
 
 /**
  * How big a story's card is, and with it its [corner], its [nameSize] and, if it
@@ -36,9 +35,8 @@ enum class CardSize(val corner: Dp, val nameSize: TextUnit, val initialsSize: Te
 
 /**
  * A [story] you've heard, as a card to collect: its whole image up to the edges, a thin gold line,
- * and its name on the color of its group, or on steel if its stories file has no groups. Cards as
- * wide as each other are as high too. Tapping it calls [onOpen] with where it is on the screen, for
- * its story's page to grow from.
+ * and its name on the color of its group. Cards as wide as each other are as high too. Tapping it
+ * calls [onOpen] with where it is on the screen, for its story's page to grow from.
  */
 @Composable
 fun StoryCard(story: Story, modifier: Modifier = Modifier, size: CardSize = CardSize.Large, onOpen: (OpenedCard) -> Unit = {}) {
@@ -49,7 +47,7 @@ fun StoryCard(story: Story, modifier: Modifier = Modifier, size: CardSize = Card
             .onGloballyPositioned { place.coordinates = it }
             .cardShadow(shape)
             .clip(shape)
-            .background(story.color ?: Steel)
+            .background(story.color)
             .clickable(role = Role.Button) { onOpen(OpenedCard(story.id, place.bounds(), size)) },
     ) {
         Portrait(story, RectangleShape, fontSize = size.initialsSize, modifier = Modifier.fillMaxWidth().aspectRatio(1f))

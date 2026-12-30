@@ -15,7 +15,7 @@ import kotlin.math.roundToLong
  * entry's permanent number, the English [name] of who or what
  * it's about, its English [text], its [recording], its [image], if it has one, the name
  * it's sorted by in My Tel Aviv, [sortName], such as "Dizengoff, Meir", and the [color] of its
- * group there, if the stories file has groups.
+ * group there.
  */
 data class Story(
     val id: Int,
@@ -23,8 +23,8 @@ data class Story(
     val text: String,
     val recording: Recording,
     val image: StoryImage? = null,
-    val sortName: String = name,
-    val color: Color? = null,
+    val sortName: String,
+    val color: Color,
 )
 
 /** A story's recording: the [uri] of its file, downloaded to the phone, and how long it is. */
@@ -40,14 +40,8 @@ data class Recording(val uri: String, val seconds: Float) {
 data class StoryImage(val uri: String, val caption: String? = null)
 
 /**
- * The image a story in the stories file lists, or null if it has none. A file an older version of
- * the app downloaded calls it a picture, and is on the phone until the app switches to a newer one.
- */
-internal fun JSONObject.imageJson(): JSONObject? = optJSONObject("image") ?: optJSONObject("picture")
-
-/**
  * The stories, by the permanent IDs of the streets that tell them, and the [groups] My Tel Aviv
- * shows them in, in order. An older stories file has no groups.
+ * shows them in, in order.
  */
 class Stories(private val byStreetId: Map<Int, Story>, val groups: List<StoryGroup> = emptyList()) {
 
@@ -75,7 +69,7 @@ class Stories(private val byStreetId: Map<Int, Story>, val groups: List<StoryGro
          */
         fun fromJson(json: String, recordingsDir: File): Stories {
             val file = JSONObject(json)
-            val groups = file.optJSONArray("groups").orEmpty().map(::GroupJson)
+            val groups = file.getJSONArray("groups").objects().map(::GroupJson)
             val colors = groups.flatMap { group -> group.subgroups.keys.map { it to group.color } }.toMap()
             val stories = file.getJSONArray("stories")
             val byStreetId = mutableMapOf<Int, Story>()
@@ -85,18 +79,15 @@ class Stories(private val byStreetId: Map<Int, Story>, val groups: List<StoryGro
                 val recording = story.getJSONObject("recording")
                 val audio = File(recordingsDir, recordingFileName(recording))
                 if (!audio.exists()) continue
-                val name = story.getString("name")
-                // Older stories files have no groups.
-                val subgroup = story.optString("subgroup")
+                val subgroup = story.getString("subgroup")
                 val told = Story(
                     id = story.getInt("id"),
-                    name = name,
-                    // Older stories files have no sort name.
-                    sortName = story.optString("sort_name").ifEmpty { name },
+                    name = story.getString("name"),
+                    sortName = story.getString("sort_name"),
                     text = story.getString("text"),
                     recording = Recording(uri = Uri.fromFile(audio).toString(), seconds = recording.getDouble("seconds").toFloat()),
-                    image = story.imageJson()?.let { image(it.getString("key"), recordingsDir, it.optStringOrNull("caption")) },
-                    color = colors[subgroup],
+                    image = story.optJSONObject("image")?.let { image(it.getString("key"), recordingsDir, it.optStringOrNull("caption")) },
+                    color = colors.getValue(subgroup),
                 )
                 bySubgroup.merge(subgroup, listOf(told), List<Story>::plus)
                 val streets = story.getJSONArray("streets")

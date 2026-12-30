@@ -3,10 +3,6 @@ package com.derechagav.stories
 import androidx.compose.foundation.pager.PagerState
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.lerp
-import com.derechagav.ui.theme.Sea
-
-/** The color of the players while this story plays: its group's, or sea blue if its stories file has no groups. */
-val Story.playerColor: Color get() = color ?: Sea
 
 /**
  * The full player's color while the [pager] shows the walk's stories: the color of the story it's
@@ -16,7 +12,7 @@ val Story.playerColor: Color get() = color ?: Sea
 fun playerColor(nowPlaying: NowPlaying, pager: PagerState): Color {
     val position = pager.currentPage + pager.currentPageOffsetFraction
     val before = position.toInt()
-    return lerp(nowPlaying.storyAt(before).playerColor, nowPlaying.storyAt(before + 1).playerColor, position - before)
+    return lerp(nowPlaying.storyAt(before).color, nowPlaying.storyAt(before + 1).color, position - before)
 }
 
 /** The story on a [page] of the pager, which is the one playing if the walk has no story there. */

@@ -6,8 +6,7 @@ import com.derechagav.streets.Street
 
 /**
  * What you've collected: the [stories] you've heard, in alphabetical order, the [neighborhoods],
- * with the most colored in first, and all the [groups] the stories are in, or none if the stories
- * file is an older one without them.
+ * with the most colored in first, and all the [groups] the stories are in.
  */
 data class Collected(
     val stories: List<Story>,

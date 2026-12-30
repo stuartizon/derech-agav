@@ -38,7 +38,6 @@ import com.derechagav.stories.Story
 import com.derechagav.stories.StoryName
 import com.derechagav.stories.StoryPicture
 import com.derechagav.stories.StoryText
-import com.derechagav.stories.playerColor
 import com.derechagav.ui.FLOATING_BAR_CLEARANCE
 import com.derechagav.ui.FloatingBar
 import com.derechagav.ui.StatusBarCover
@@ -62,7 +61,7 @@ fun StoryPage(
     replays: Playback?,
     modifier: Modifier = Modifier,
 ) {
-    val color = story.playerColor
+    val color = story.color
     // Only this story, as it is now: if a newer one has downloaded since it started, it starts over.
     val nowPlaying = replays?.nowPlaying?.takeIf { it.story == story }
     if (replays != null) {

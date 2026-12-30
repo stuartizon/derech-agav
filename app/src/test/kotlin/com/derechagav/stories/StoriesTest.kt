@@ -19,15 +19,20 @@ import org.robolectric.annotation.Config
 class StoriesTest {
 
     private val json = """
-        {"format": 5, "stories": [
-          {"id": 456, "name": "Meir Dizengoff", "sort_name": "Dizengoff, Meir", "text": "The first mayor of Tel Aviv.",
+        {"format": 5, "groups": [
+          {"id": "artists", "name": "Artists and writers", "color": "#1F7F80", "image": "bed", "subgroups": [{"id": "hebrew-poets", "name": "Hebrew poets"}]},
+          {"id": "zionists", "name": "Zionists, founders and leaders", "color": "#1F4E86", "image": "fed", "subgroups": [
+            {"id": "herzls-circle", "name": "Herzl's circle"}, {"id": "mayors", "name": "Mayors"}, {"id": "thinkers", "name": "Thinkers"}
+          ]}
+        ], "stories": [
+          {"id": 456, "name": "Meir Dizengoff", "sort_name": "Dizengoff, Meir", "subgroup": "mayors", "text": "The first mayor of Tel Aviv.",
            "recording": {"sha256": "abc", "extension": "ogg", "seconds": 101.5},
            "image": {"key": "fed"},
            "streets": [404, 405]},
-          {"id": 1148, "name": "Ferdinand Lassalle", "text": "A German socialist.",
+          {"id": 1148, "name": "Ferdinand Lassalle", "sort_name": "Lassalle, Ferdinand", "subgroup": "thinkers", "text": "A German socialist.",
            "recording": {"sha256": "def", "extension": "ogg", "seconds": 30},
            "streets": [538]},
-          {"id": 740, "name": "Theodor Herzl", "text": "The father of Zionism.",
+          {"id": 740, "name": "Theodor Herzl", "sort_name": "Herzl, Theodor", "subgroup": "herzls-circle", "text": "The father of Zionism.",
            "recording": {"sha256": "ghi", "seconds": 60},
            "image": {"key": "cba"},
            "streets": [100]}
@@ -66,6 +71,7 @@ class StoriesTest {
                 text = "The first mayor of Tel Aviv.",
                 recording = dizengoffRecording,
                 image = StoryImage(uri = Uri.fromFile(File(recordingsDir, "fed.webp")).toString()),
+                color = Color(0xFF1F4E86),
             ),
             stories.forStreet(dizengoff),
         )
@@ -88,48 +94,16 @@ class StoriesTest {
     }
 
     @Test
-    fun `a story from an older stories file, with no sort name, is sorted by its name`() {
-        val file = File(folder.root, "stories.json").apply { writeText(json) }
-        File(recordingsDir, "def.ogg").writeText("file")
-
-        assertEquals("Ferdinand Lassalle", Stories.read(file, recordingsDir).forStreet(street("לסל", 538))!!.sortName)
-    }
-
-    @Test
-    fun `a story from an older stories file, which calls its image a picture, has it too`() {
-        val older = json.replace(""""image"""", """"picture"""")
-
-        assertEquals(stories.forStreet(dizengoff), Stories.fromJson(older, recordingsDir).forStreet(dizengoff))
-    }
-
-    private val grouped by lazy {
-        val groups = """
-            "groups": [
-              {"id": "artists", "name": "Artists and writers", "color": "#1F7F80", "image": "bed", "subgroups": [{"id": "hebrew-poets", "name": "Hebrew poets"}]},
-              {"id": "zionists", "name": "Zionists, founders and leaders", "color": "#1F4E86", "image": "fed", "subgroups": [
-                {"id": "herzls-circle", "name": "Herzl's circle"}, {"id": "mayors", "name": "Mayors"}
-              ]}
-            ],
-        """.trimIndent()
-        Stories.fromJson(
-            json.replace(""""stories": [""", """$groups "stories": [""")
-                .replace(""""id": 456,""", """"id": 456, "subgroup": "mayors",""")
-                .replace(""""id": 740,""", """"id": 740, "subgroup": "herzls-circle","""),
-            recordingsDir,
-        )
-    }
-
-    @Test
     fun `a story has the color of its group`() {
-        assertEquals(Color(0xFF1F4E86), grouped.forStreet(dizengoff)!!.color)
-        assertEquals(Color(0xFF1F4E86), grouped.forStreetId(100)!!.color)
+        assertEquals(Color(0xFF1F4E86), stories.forStreet(dizengoff)!!.color)
+        assertEquals(Color(0xFF1F4E86), stories.forStreetId(100)!!.color)
     }
 
     @Test
     fun `groups come in order, with the stories downloaded in each subgroup`() {
-        val herzl = grouped.forStreetId(100)!!
+        val herzl = stories.forStreetId(100)!!
 
-        // Bialik's story isn't there, so Artists and writers has an empty subgroup.
+        // Lassalle's recording isn't there, and no story here is of a Hebrew poet, so those subgroups are empty.
         assertEquals(
             listOf(
                 StoryGroup(
@@ -137,21 +111,16 @@ class StoriesTest {
                     listOf(StorySubgroup("Hebrew poets", emptyList())),
                 ),
                 StoryGroup(
-                    "Zionists, founders and leaders", Color(0xFF1F4E86), image = grouped.forStreet(dizengoff)!!.image!!,
+                    "Zionists, founders and leaders", Color(0xFF1F4E86), image = stories.forStreet(dizengoff)!!.image!!,
                     listOf(
                         StorySubgroup("Herzl's circle", listOf(herzl)),
-                        StorySubgroup("Mayors", listOf(grouped.forStreet(dizengoff)!!)),
+                        StorySubgroup("Mayors", listOf(stories.forStreet(dizengoff)!!)),
+                        StorySubgroup("Thinkers", emptyList()),
                     ),
                 ),
             ),
-            grouped.groups,
+            stories.groups,
         )
-    }
-
-    @Test
-    fun `an older stories file has no groups, and its stories no color`() {
-        assertEquals(emptyList<StoryGroup>(), stories.groups)
-        assertNull(stories.forStreet(dizengoff)!!.color)
     }
 
     @Test

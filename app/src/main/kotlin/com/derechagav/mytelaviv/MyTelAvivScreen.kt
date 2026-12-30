@@ -169,8 +169,7 @@ private fun MyTelAvivPage(
                 item(span = { GridItemSpan(maxLineSpan) }) {
                     StorySearchField(query, onQueryChange = { query = it }, modifier = Modifier.padding(bottom = 4.dp))
                 }
-                // A stories file from before there were groups has all its stories here instead.
-                if (query.isBlank() && collected.groups.isNotEmpty()) {
+                if (query.isBlank()) {
                     items(collected.groups, key = { it.name }, span = { GridItemSpan(maxLineSpan) }) { group ->
                         GroupBand(group, onClick = { onGroup(group) })
                     }

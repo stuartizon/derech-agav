@@ -21,7 +21,6 @@ import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.text.TextLayoutResult
 import com.derechagav.ui.theme.Ink
 import com.derechagav.ui.theme.Sand
-import com.derechagav.ui.theme.Sea
 import com.derechagav.ui.theme.SeaMist
 import com.derechagav.walk.WalkProgress
 import org.junit.Assert.assertEquals
@@ -116,13 +115,6 @@ class FullPlayerTest {
         composeRule.setContent { FullPlayer(walkStory(1), PlayerControls(), onMinimize = {}) }
 
         assertEquals(burgundy, background())
-    }
-
-    @Test
-    fun `it's sea blue if the stories file has no groups`() {
-        composeRule.setContent { FullPlayer(playing("Meir Dizengoff", "Dizengoff"), PlayerControls(), onMinimize = {}) }
-
-        assertEquals(Sea, background())
     }
 
     @Test

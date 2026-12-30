@@ -40,7 +40,7 @@ fun MiniPlayer(
     onStop: (() -> Unit)? = null,
 ) {
     Surface(
-        color = nowPlaying.story.playerColor,
+        color = nowPlaying.story.color,
         contentColor = Color.White,
         shape = RoundedCornerShape(14.dp),
         shadowElevation = 6.dp,

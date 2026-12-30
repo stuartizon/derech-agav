@@ -48,17 +48,11 @@ class MyTelAvivScreenTest {
     }
 
     @Test
-    fun `shows the stories heard, without totals above the tabs`() {
-        val stories = listOf(
-            recordedStory(id = 740, name = "Theodor Herzl", text = "The father of Zionism."),
-            recordedStory(id = 456, name = "Meir Dizengoff", text = "The first mayor of Tel Aviv."),
-        )
-        show(Collected(stories = stories))
+    fun `shows no totals above the tabs`() {
+        show(grouped)
 
         composeRule.onAllNodesWithText("stories heard").assertCountEquals(0)
         composeRule.onAllNodesWithText("streets colored in").assertCountEquals(0)
-        composeRule.onNodeWithText("Theodor Herzl").assertIsDisplayed()
-        composeRule.onNodeWithText("Meir Dizengoff").assertIsDisplayed()
     }
 
     @Test
@@ -139,13 +133,10 @@ class MyTelAvivScreenTest {
         composeRule.runOnIdle { assertEquals(1, backs) }
     }
 
-    private val someStories = listOf(recordedStory(id = 456, name = "Meir Dizengoff", text = "The first mayor of Tel Aviv."))
-
     @Test
     fun `Neighborhoods shows how much of each is colored in, in place of the stories`() {
         show(
-            Collected(
-                stories = someStories,
+            grouped.copy(
                 neighborhoods = listOf(Neighborhood("Lev HaIr", 15, 48), Neighborhood("Florentin", 0, 30)),
             ),
         )
@@ -156,16 +147,16 @@ class MyTelAvivScreenTest {
         composeRule.onNodeWithText("Lev HaIr").assertIsDisplayed()
         composeRule.onNodeWithText("15 of 48 streets").assertIsDisplayed()
         composeRule.onNodeWithText("0 of 30 streets").assertIsDisplayed()
-        composeRule.onAllNodesWithText("Meir Dizengoff").assertCountEquals(0)
+        composeRule.onAllNodesWithText("Zionists").assertCountEquals(0)
 
         composeRule.onNodeWithText("Stories").performClick()
 
-        composeRule.onNodeWithText("Meir Dizengoff").assertIsDisplayed()
+        composeRule.onNodeWithText("Zionists").assertIsDisplayed()
         composeRule.onAllNodesWithText("Lev HaIr").assertCountEquals(0)
     }
 
     @Test
-    fun `the last stories scroll clear of the phone's buttons`() {
+    fun `the last stories found scroll clear of the phone's buttons`() {
         val stories = (1..30).map { recordedStory(id = it, name = "Story $it", text = "A story.") }
         val buttons = 48.dp
         val insets = WindowInsetsCompat.Builder()
@@ -186,6 +177,7 @@ class MyTelAvivScreenTest {
             }
         }
 
+        composeRule.onNodeWithText("Search your stories").performTextInput("story")
         val list = composeRule.onNode(hasScrollToIndexAction())
         list.performScrollToNode(hasText("Story 30"))
         list.performTouchInput { swipeUp() }
@@ -288,6 +280,7 @@ class MyTelAvivScreenTest {
         val names = listOf("Av", "The Righteous Among the Nations of Bulgaria")
         val stories = names.mapIndexed { i, name -> recordedStory(id = i, name = name, text = "A story.") }
         show(Collected(stories = stories))
+        composeRule.onNodeWithText("Search your stories").performTextInput("a")
 
         val sizes = names.map { composeRule.onNodeWithText(it).getUnclippedBoundsInRoot().size }
 

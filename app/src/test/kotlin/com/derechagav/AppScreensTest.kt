@@ -36,7 +36,9 @@ import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performImeAction
 import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.test.performTextInput
 import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.test.getBoundsInRoot
 import androidx.compose.ui.test.getUnclippedBoundsInRoot
@@ -1108,11 +1110,18 @@ class AppScreensTest {
         composeRule.waitForIdle()
     }
 
+    /** Opens the group in My Tel Aviv that Dizengoff's card is in. */
+    private fun openDizengoffsGroup() {
+        openMyTelAvivWithDizengoff()
+        composeRule.onNodeWithText("Zionists").performClick()
+        composeRule.waitForIdle()
+    }
+
     @Test
     fun `newer stories that have downloaded show in My Tel Aviv once the app opens, without a walk`() {
         phoneStories = newerStories
 
-        openMyTelAvivWithDizengoff()
+        openDizengoffsGroup()
 
         composeRule.onNodeWithText("Mayor Dizengoff").assertIsDisplayed()
     }
@@ -1129,7 +1138,7 @@ class AppScreensTest {
 
     @Test
     fun `newer stories that finish downloading while the app is open show in My Tel Aviv`() {
-        openMyTelAvivWithDizengoff()
+        openDizengoffsGroup()
         composeRule.onNodeWithText("Meir Dizengoff").assertIsDisplayed()
 
         phoneStories = newerStories
@@ -1141,7 +1150,7 @@ class AppScreensTest {
 
     @Test
     fun `newer stories that downloaded while the app was away show in My Tel Aviv on coming back`() {
-        openMyTelAvivWithDizengoff()
+        openDizengoffsGroup()
 
         phoneStories = newerStories
         leaveAndComeBack()
@@ -1169,7 +1178,7 @@ class AppScreensTest {
 
     @Test
     fun `during the walk that switches to newer stories, My Tel Aviv shows them too`() {
-        openMyTelAvivWithDizengoff()
+        openDizengoffsGroup()
         phoneStories = newerStories
 
         runBlocking { walk.start() }
@@ -1186,7 +1195,7 @@ class AppScreensTest {
 
     @Test
     fun `tapping a card in My Tel Aviv opens its story, without the street, and Back closes it`() {
-        openMyTelAvivWithDizengoff()
+        openDizengoffsGroup()
         composeRule.onAllNodesWithText("The first mayor.").assertCountEquals(0)
 
         openDizengoffsCard()
@@ -1198,12 +1207,12 @@ class AppScreensTest {
         composeRule.waitForIdle()
 
         composeRule.onAllNodesWithText("The first mayor.").assertCountEquals(0)
-        composeRule.onNodeWithText("My Tel Aviv").assertIsDisplayed()
+        composeRule.onNodeWithText("Founders").assertIsDisplayed()
     }
 
     @Test
     fun `an opened card closes with its arrow, or by pulling it down`() {
-        openMyTelAvivWithDizengoff()
+        openDizengoffsGroup()
         openDizengoffsCard()
 
         composeRule.onNodeWithContentDescription("Close").performClick()
@@ -1218,7 +1227,7 @@ class AppScreensTest {
 
     @Test
     fun `a card grows from its own place as it opens`() {
-        openMyTelAvivWithDizengoff()
+        openDizengoffsGroup()
         val card = composeRule.onNodeWithText("Meir Dizengoff").getBoundsInRoot()
         composeRule.mainClock.autoAdvance = false
 
@@ -1254,7 +1263,7 @@ class AppScreensTest {
 
     @Test
     fun `a card closes as fast as it opens, whether by its arrow, Back or pulling it down`() {
-        openMyTelAvivWithDizengoff()
+        openDizengoffsGroup()
         val open = { composeRule.onNodeWithText("Meir Dizengoff").performClick(); Unit }
 
         val opening = millisUntil(shown = true, open)
@@ -1277,7 +1286,7 @@ class AppScreensTest {
 
     @Test
     fun `an opened card plays its story only once asked, and stops as it closes`() {
-        openMyTelAvivWithDizengoff()
+        openDizengoffsGroup()
         openDizengoffsCard()
         assertEquals(emptyList<String>(), spoken)
 
@@ -1298,7 +1307,7 @@ class AppScreensTest {
 
     @Test
     fun `playing a card's story doesn't start a walk, count the street again or put a player on the map`() {
-        openMyTelAvivWithDizengoff()
+        openDizengoffsGroup()
         openDizengoffsCard()
 
         composeRule.onNodeWithText("Play story").performClick()
@@ -1312,7 +1321,7 @@ class AppScreensTest {
 
     @Test
     fun `a card's story pauses when you leave the app, and waits for you`() {
-        openMyTelAvivWithDizengoff()
+        openDizengoffsGroup()
         openDizengoffsCard()
         composeRule.onNodeWithText("Play story").performClick()
         composeRule.waitForIdle()
@@ -1325,7 +1334,7 @@ class AppScreensTest {
 
     @Test
     fun `during a walk, a card opens to read, with nothing to play it`() {
-        openMyTelAvivWithDizengoff()
+        openDizengoffsGroup()
         runBlocking { walk.start() }
         composeRule.waitForIdle()
 
@@ -1478,8 +1487,10 @@ class AppScreensTest {
     }
 
     @Test
-    fun `Back pressed twice quickly in a story opened from its card goes past My Tel Aviv to the map`() {
+    fun `Back pressed twice quickly in a story opened from a search goes past My Tel Aviv to the map`() {
         openMyTelAvivWithDizengoff()
+        composeRule.onNodeWithText("Search your stories").performTextInput("meir")
+        composeRule.onNodeWithText("meir").performImeAction()
         openDizengoffsCard()
 
         pressBackTwiceQuickly()

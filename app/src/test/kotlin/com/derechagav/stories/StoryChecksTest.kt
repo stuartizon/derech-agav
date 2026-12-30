@@ -74,7 +74,7 @@ class StoryChecksTest {
 
     @Test
     fun `once the stories are on the phone, looks for newer ones on any connection`() {
-        storiesFile(context).writeText("""{"stories": []}""")
+        storiesFile(context).writeText("""{"groups": [], "stories": []}""")
         val settings = Settings(File.createTempFile("settings", ".json").also { it.delete() }, scope)
 
         WorkStoryDownloads(context, settings, scope).start()
