@@ -14,7 +14,7 @@ const dizengoff = {
   name: "Meir Dizengoff",
   text: "Dizengoff Street is named after Meir Dizengoff, the first mayor of Tel Aviv.",
   recording: { sha256: "ab12", extension: "ogg", seconds: 75.4 },
-  image: { key: "cd34", credit: { author: "Unknown", licence: "Public domain" } },
+  image: { key: "cd34" },
   streets: [1148],
 };
 
