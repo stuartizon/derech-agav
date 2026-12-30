@@ -60,3 +60,4 @@ One file per decision, numbered in sequence. See [0001](0001-record-architecture
 | [0054](0054-run-story-updates-in-the-foreground.md) | Run story updates in the foreground when Android allows it |
 | [0055](0055-fetch-files-with-okhttp-several-at-once.md) | Fetch files with OkHttp, several at once |
 | [0056](0056-show-smaller-images-and-keep-the-originals.md) | Show smaller images, and keep the originals |
+| [0057](0057-save-each-walk-on-the-phone.md) | Save each walk on the phone |
