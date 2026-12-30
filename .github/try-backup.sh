@@ -21,10 +21,13 @@ round() { # name apk
   echo "-- after reinstalling"; in_app "ls -lR files"; in_app "cat files/datastore/walked-streets.json"; echo
 }
 echo "$S" > /tmp/walked.json; echo '{"download_started":true}' > /tmp/settings.json
-round "BEFORE, 60 MB of recordings" /tmp/before.apk 60
-round "AFTER, 60 MB of recordings" /tmp/after.apk 60
-adb shell am start -W -n $P/.MainActivity; sleep 25; adb exec-out screencap -p > /tmp/shots/after-restore.png
-echo "-- stories after opening it"; in_app "ls files/recordings | wc -l"
-adb shell settings put secure backup_local_transport_parameters "is_device_transfer=true"
-round "AFTER, moving to a new phone" /tmp/after.apk 60
+look() { echo "-- restore in the log"; adb logcat -d | grep -iE "derechagav|LocalTransport|RestoreAtInstall|PerformUnifiedRestore|FullRestore|BackupManagerService" | grep -iE "restor|backup|transport|token" | tail -40; adb logcat -c; }
+adb logcat -c
+round "CLOUD 1" /tmp/after.apk 60; look
+round "CLOUD 2" /tmp/after.apk 60; look
+echo "-- sets"; adb shell bmgr list sets
+echo "-- asked for"; adb shell bmgr restore 1 $P; sleep 3; in_app "cat files/datastore/walked-streets.json"; echo; look
+adb shell am start -W -n $P/.MainActivity >/dev/null; sleep 20
+echo "-- on screen"; adb shell uiautomator dump /sdcard/ui.xml >/dev/null; adb shell cat /sdcard/ui.xml | grep -oE '(text|content-desc)="[^"]+"' | sort -u
+in_app "ls files/recordings | wc -l"
 exit 0
