@@ -2,6 +2,8 @@
 
 Date: 2026-11-29
 
+Superseded by [0058](0058-tune-street-detection-from-beta-feedback.md).
+
 ## Context
 
 Street detection ([0005](0005-detect-the-current-street-on-the-phone.md)) will be built test-first by replaying recorded GPS tracks, so it can be tested without walking. The tracks have to be real walks in Tel Aviv, because the hard cases are what a phone's GPS really does at corners, on parallel streets and between tall buildings. That needs a way to record a walk on a phone, with the screen off, and get the file onto a computer.
