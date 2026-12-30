@@ -132,8 +132,11 @@ class WorkStoryDownloads(
 
     // Takes the place of any download already waiting or running, under the new rule.
     override fun setUseMobileData(use: Boolean) {
-        enqueue(if (use) NetworkType.CONNECTED else NetworkType.UNMETERED, ExistingWorkPolicy.REPLACE)
-        scope.launch { settings.setUseMobileData(use) }
+        scope.launch {
+            // Saved first, since the new download reads it when it starts.
+            settings.setUseMobileData(use)
+            enqueue(if (use) NetworkType.CONNECTED else NetworkType.UNMETERED, ExistingWorkPolicy.REPLACE)
+        }
     }
 
     private fun enqueue(network: NetworkType, policy: ExistingWorkPolicy) = enqueueStoryDownload(context, network, policy)
@@ -154,15 +157,17 @@ class WorkStoryDownloads(
         )
 
     override val update: StateFlow<StoryUpdate?> =
-        work.getWorkInfosForUniqueWorkFlow(WORK_NAME).map { infos ->
-            val info = infos.current()
-            storyUpdate(
-                complete = download.isComplete,
-                running = info?.state == WorkInfo.State.RUNNING,
-                done = info?.progress?.getInt(NEW_DONE, 0) ?: 0,
-                total = info?.progress?.getInt(NEW_TOTAL, 0) ?: 0,
-                waiting = download.waitingRecordings(),
-            )
+        combine(
+            work.getWorkInfosForUniqueWorkFlow(WORK_NAME),
+            connection(context),
+            settings.mobileData,
+        ) { infos, connection, usesMobileData ->
+            // Between tries, and before a try says, how far it got is worked out from the files.
+            val reported = infos.current()?.takeIf { it.state == WorkInfo.State.RUNNING }?.progress
+                ?.let { it.getInt(DONE, 0) to it.getInt(TOTAL, 0) }
+                ?.takeIf { (_, total) -> total > 0 }
+            val (done, total) = reported ?: download.updateProgress()
+            storyUpdate(download.isComplete, done, total, connection, usesMobileData)
         }.stateIn(scope, SharingStarted.Eagerly, null)
 
     override val newerReady: StateFlow<Boolean> =
@@ -176,9 +181,9 @@ class WorkStoryDownloads(
         const val CHECK_NAME = "story-check"
         const val PERCENT = "percent"
 
-        /** How many of the files this download didn't start with it has, of how many. */
-        const val NEW_DONE = "new_done"
-        const val NEW_TOTAL = "new_total"
+        /** How many files it has, of how many, counting only the new ones in an update. */
+        const val DONE = "done"
+        const val TOTAL = "total"
     }
 }
 
@@ -223,23 +228,26 @@ class StoryDownloadWorker(context: Context, params: WorkerParameters) : Coroutin
     override suspend fun doWork(): Result = withContext(Dispatchers.IO) {
         val download = storyDownload(applicationContext)
         val first = !download.isComplete
-        val progress = DownloadProgress(applicationContext, first, inForeground = ::showProgress)
+        val progress = DownloadProgress(applicationContext, first, inForeground = ::showProgress, updateInForeground = foregroundTestFile(applicationContext).exists())
         val settings = (applicationContext as DerechAgavApplication).settings
         // An update looks for newer stories on any connection, but downloads their recordings
         // only where the first download would.
         val mayDownloadRecordings = first || settings.useMobileData() || currentConnection(applicationContext) == Connection.WiFi
         var doneAtStart: Int? = null
+        var downloaded = 0
         try {
-            download.download(FILES_URL, isStopped = { isStopped }, mayDownloadRecordings = { mayDownloadRecordings }) { done, total ->
-                val before = doneAtStart ?: done.also { doneAtStart = it }
-                setProgressAsync(
-                    workDataOf(
-                        WorkStoryDownloads.PERCENT to percentOf(done, total),
-                        WorkStoryDownloads.NEW_DONE to done - before,
-                        WorkStoryDownloads.NEW_TOTAL to total - before,
-                    ),
-                )
-                progress.onProgress(done, total)
+            retryingWhileItGetsFurther(filesSoFar = { downloaded }) {
+                download.download(FILES_URL, isStopped = { isStopped }, mayDownloadRecordings = { mayDownloadRecordings }) { done, total ->
+                    downloaded = done - (doneAtStart ?: done.also { doneAtStart = it })
+                    setProgressAsync(
+                        workDataOf(
+                            WorkStoryDownloads.PERCENT to percentOf(done, total),
+                            WorkStoryDownloads.DONE to done,
+                            WorkStoryDownloads.TOTAL to total,
+                        ),
+                    )
+                    progress.onProgress(done, total)
+                }
             }
             // Newer recordings it may not download here wait for Wi-Fi, after this.
             if (download.waitingRecordings() > 0 && !mayDownloadRecordings) {
@@ -247,8 +255,10 @@ class StoryDownloadWorker(context: Context, params: WorkerParameters) : Coroutin
             }
             Result.success()
         } catch (e: IOException) {
+            logStop(applicationContext, "a file failed: $e")
             Result.retry()
         } finally {
+            if (isStopped) logStop(applicationContext, "Android stopped it: ${stopName()}")
             progress.ended()
         }
     }
@@ -293,3 +303,39 @@ private fun connection(context: Context): Flow<Connection> = callbackFlow {
     manager.registerDefaultNetworkCallback(callback)
     awaitClose { manager.unregisterNetworkCallback(callback) }
 }.distinctUntilChanged()
+
+/** For the test build: why each download stopped. */
+fun stopLogFile(context: Context) = File(context.filesDir, "download-stops.txt")
+
+private fun logStop(context: Context, why: String) =
+    stopLogFile(context).appendText("${java.time.LocalTime.now().withNano(0)} $why (${limits(context)})\n")
+
+/** For the test build: there when updates should run in the foreground. */
+fun foregroundTestFile(context: Context) = File(context.filesDir, "update-in-foreground")
+
+/** For the test build: what Android says it limits the app to. */
+fun limits(context: Context): String {
+    val activity = context.getSystemService(android.app.ActivityManager::class.java)
+    val power = context.getSystemService(android.os.PowerManager::class.java)
+    val usage = context.getSystemService(android.app.usage.UsageStatsManager::class.java)
+    val state = android.app.ActivityManager.RunningAppProcessInfo().also { android.app.ActivityManager.getMyMemoryState(it) }
+    return "restricted ${activity.isBackgroundRestricted}, bucket ${usage.appStandbyBucket}, importance ${state.importance}, " +
+        "power saving ${power.isPowerSaveMode}, unrestricted ${power.isIgnoringBatteryOptimizations(context.packageName)}"
+}
+
+private fun CoroutineWorker.stopName(): String {
+    if (android.os.Build.VERSION.SDK_INT < 31) return "unknown"
+    val names = mapOf(
+        WorkInfo.STOP_REASON_CANCELLED_BY_APP to "replaced by the app, as when Use mobile data is switched",
+        WorkInfo.STOP_REASON_CONSTRAINT_CONNECTIVITY to "the connection was lost or changed",
+        WorkInfo.STOP_REASON_QUOTA to "background limit (quota)",
+        WorkInfo.STOP_REASON_TIMEOUT to "ran too long (timeout)",
+        WorkInfo.STOP_REASON_APP_STANDBY to "app standby",
+        WorkInfo.STOP_REASON_BACKGROUND_RESTRICTION to "background restriction",
+        WorkInfo.STOP_REASON_DEVICE_STATE to "device state, such as battery saver or heat",
+        WorkInfo.STOP_REASON_PREEMPT to "made way for something else (preempt)",
+        WorkInfo.STOP_REASON_SYSTEM_PROCESSING to "system processing",
+        WorkInfo.STOP_REASON_USER to "stopped by the user",
+    )
+    return "${names[stopReason] ?: "other"} [$stopReason]"
+}
