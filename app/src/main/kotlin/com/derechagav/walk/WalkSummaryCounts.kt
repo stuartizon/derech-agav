@@ -5,6 +5,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.derechagav.R
@@ -21,7 +22,7 @@ import com.derechagav.ui.theme.Walked
 fun WalkSummaryCounts(summary: WalkSummary, modifier: Modifier = Modifier) {
     Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = modifier.fillMaxWidth()) {
         WalkSummaryCount(walkedTime(summary.minutes), stringResource(R.string.walk_summary_walking), SeaMist, Sea, Modifier.weight(1f))
-        WalkSummaryCount("${summary.streets}", stringResource(R.string.walk_summary_streets), Walked, BougainvilleaDark, Modifier.weight(1f))
+        WalkSummaryCount("${summary.streets}", pluralStringResource(R.plurals.walk_summary_streets, summary.streets), Walked, BougainvilleaDark, Modifier.weight(1f))
     }
 }
 

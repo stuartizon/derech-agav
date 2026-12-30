@@ -3,11 +3,11 @@
     <string name="app_name">Derech Agav</string>
     <string name="app_name_hebrew" translatable="false">דרך אגב</string>
 
-    <string name="onboarding_title">Tel Aviv\'s streets are named after people. Meet them as you walk.</string>
+    <string name="onboarding_title">Discover the stories behind Tel Aviv\'s street names as you walk.</string>
     <string name="onboarding_body">Pop your headphones in and we\'ll tell you who each street is named after as you turn onto it.</string>
-    <string name="onboarding_feature_autoplay">Auto-play while you walk, or tap to listen</string>
+    <string name="onboarding_feature_autoplay">Auto-play while you walk</string>
     <string name="onboarding_feature_location">Your location never leaves your phone</string>
-    <string name="onboarding_feature_offline">Over 1,800 stories work offline once downloaded</string>
+    <string name="onboarding_feature_offline">Over 1,800 stories work offline</string>
     <string name="onboarding_get_started">Get started</string>
     <string name="onboarding_download">Get started downloads the stories, about 400 MB, on Wi-Fi. No account needed.</string>
     <string name="map_attribution">© OpenStreetMap contributors</string>
@@ -76,7 +76,11 @@
     <!-- The time a walk took, once it's an hour or more, short so it fits on one line: "2h 10m". -->
     <string name="walk_summary_hours">%1$dh %2$dm</string>
     <string name="walk_summary_walking">walking</string>
-    <string name="walk_summary_streets">streets total</string>
+    <!-- Under the number of streets, which is on a line of its own. -->
+    <plurals name="walk_summary_streets">
+        <item quantity="one">street walked</item>
+        <item quantity="other">streets walked</item>
+    </plurals>
     <string name="walk_summary_new_stories">New stories heard</string>
     <!-- Under the faces of more new stories than fit names: "Meir Dizengoff, Hayim Nahman Bialik and 28 others". -->
     <plurals name="walk_summary_others">
