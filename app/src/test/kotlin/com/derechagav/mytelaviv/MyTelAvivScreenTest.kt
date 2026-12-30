@@ -212,6 +212,26 @@ class MyTelAvivScreenTest {
     )
 
     @Test
+    fun `Back pressed twice quickly in a group leaves My Tel Aviv too`() {
+        var backs = 0
+        lateinit var dispatcher: OnBackPressedDispatcher
+        composeRule.setContent {
+            dispatcher = LocalOnBackPressedDispatcherOwner.current!!.onBackPressedDispatcher
+            DerechAgavTheme { MyTelAvivScreen(grouped, onBack = { backs++ }, onAbout = {}) }
+        }
+        composeRule.onNodeWithText("Zionists").performClick()
+        composeRule.waitForIdle()
+
+        composeRule.mainClock.autoAdvance = false
+        composeRule.runOnUiThread { dispatcher.onBackPressed() }
+        composeRule.mainClock.advanceTimeBy(100)
+        assertEquals(0, backs)
+        composeRule.runOnUiThread { dispatcher.onBackPressed() }
+
+        assertEquals(1, backs)
+    }
+
+    @Test
     fun `shows every group, with how many of its stories you've heard, in place of the stories`() {
         show(grouped)
 
