@@ -26,7 +26,7 @@ class OnboardingScreenTest {
     fun `shows the pitch and what the app does`() {
         composeRule.setContent { DerechAgavTheme { OnboardingScreen(onGetStarted = {}) } }
 
-        composeRule.onNodeWithText("Discover the stories behind Tel Aviv's street names, as you walk.")
+        composeRule.onNodeWithText("Discover the stories behind Tel Aviv's street names as you walk.")
             .performScrollTo()
             .assertIsDisplayed()
         composeRule.onNodeWithText("Auto-play while you walk, or tap to listen").performScrollTo().assertIsDisplayed()
