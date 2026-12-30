@@ -242,13 +242,14 @@ class MyTelAvivScreenTest {
     }
 
     @Test
-    fun `a group with no story heard says how to get some`() {
+    fun `a group with no story heard only says so`() {
         show(grouped)
 
         scrollTo("Places")
         composeRule.onNodeWithText("Places").performClick()
 
-        composeRule.onNodeWithText("Your stories collect here").assertIsDisplayed()
+        composeRule.onNodeWithText("No stories collected from this group yet").assertIsDisplayed()
+        composeRule.onAllNodesWithText("Your stories collect here").assertCountEquals(0)
     }
 
     @Test
