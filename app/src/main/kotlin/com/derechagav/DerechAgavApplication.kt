@@ -6,6 +6,7 @@ import com.derechagav.stories.Playback
 import com.derechagav.stories.RecordingPlayer
 import com.derechagav.stories.StoryDownloads
 import com.derechagav.stories.WorkStoryDownloads
+import com.derechagav.stories.checkStoriesAfterAppUpdate
 import com.derechagav.stories.loadStories
 import com.derechagav.streets.loadCityLimit
 import com.derechagav.streets.loadStreetShapes
@@ -19,6 +20,12 @@ import kotlinx.coroutines.SupervisorJob
 
 /** The app, which holds what lasts as long as its process, whether or not a screen is showing. */
 class DerechAgavApplication : Application() {
+
+    /** Checks the stories first, before anything can read them. */
+    override fun onCreate() {
+        super.onCreate()
+        checkStoriesAfterAppUpdate(this)
+    }
 
     private var currentWalk: Walk? = null
 

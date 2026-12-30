@@ -3,12 +3,19 @@ package com.derechagav.stories
 import androidx.compose.ui.graphics.Color
 import androidx.core.graphics.toColorInt
 import org.json.JSONArray
+import org.json.JSONException
 import org.json.JSONObject
 
 /** A group in the stories file, which lists its subgroups. Each story names its own subgroup. */
 internal class GroupJson(private val json: JSONObject) {
 
-    val color = Color(json.getString("color").toColorInt())
+    val color = json.getString("color").let {
+        try {
+            Color(it.toColorInt())
+        } catch (e: IllegalArgumentException) {
+            throw JSONException("$it isn't a color")
+        }
+    }
 
     /** The names of its subgroups by ID, in order. */
     val subgroups: Map<String, String> =

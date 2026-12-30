@@ -34,3 +34,5 @@ On 2026-12-16 the manifest went to format 2 at `app/manifest/v2.json` (from `app
 On 2026-12-18 the manifest went to format 3 at `app/manifest/v3.json`, and the stories file to format 3, when each story's `id` became a number ([0043](0043-give-each-story-a-permanent-number.md)). `app/manifest/v2.json` was left pointing to the last format 2 stories.
 
 On 2026-12-27 the manifest went to format 4 at `app/manifest/v4.json`, and the stories file to format 4, when each story's `picture` was renamed `image`, the word used everywhere else ([#670](https://github.com/stuartizon/derech-agav/issues/670)). `app/manifest/v3.json` was left pointing to the last format 3 stories.
+
+On 2026-12-30 the app started checking that it can read a stories file before using it ([#425](https://github.com/stuartizon/derech-agav/issues/425)), as the format version alone doesn't cover the stories already on a phone. After an app update, it deletes those the new version can't read and downloads the current ones, keeping the recordings and images. If newer stories turn out to be in a shape it can't read, it keeps those it has.

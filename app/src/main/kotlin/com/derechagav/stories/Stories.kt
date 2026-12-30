@@ -6,6 +6,7 @@ import androidx.compose.ui.graphics.Color
 import com.derechagav.streets.Street
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
+import org.json.JSONException
 import org.json.JSONObject
 import java.io.File
 import kotlin.math.roundToLong
@@ -65,7 +66,8 @@ class Stories(private val byStreetId: Map<Int, Story>, val groups: List<StoryGro
         /**
          * Reads the stories from the stories file, [json], whose recording is downloaded to
          * [recordingsDir], beside their images. A story whose recording isn't on the phone yet is
-         * left out, so its streets wait until it is. One whose image isn't is told without it.
+         * left out, so its streets wait until it is. One whose image isn't is told without it. It
+         * throws a [JSONException] if the file is in a shape it doesn't know.
          */
         fun fromJson(json: String, recordingsDir: File): Stories {
             val file = JSONObject(json)
@@ -78,7 +80,6 @@ class Stories(private val byStreetId: Map<Int, Story>, val groups: List<StoryGro
                 val story = stories.getJSONObject(i)
                 val recording = story.getJSONObject("recording")
                 val audio = File(recordingsDir, recordingFileName(recording))
-                if (!audio.exists()) continue
                 val subgroup = story.getString("subgroup")
                 val told = Story(
                     id = story.getInt("id"),
@@ -87,8 +88,10 @@ class Stories(private val byStreetId: Map<Int, Story>, val groups: List<StoryGro
                     text = story.getString("text"),
                     recording = Recording(uri = Uri.fromFile(audio).toString(), seconds = recording.getDouble("seconds").toFloat()),
                     image = story.optJSONObject("image")?.let { image(it.getString("key"), recordingsDir, it.optStringOrNull("caption")) },
-                    color = colors.getValue(subgroup),
+                    color = colors[subgroup] ?: throw JSONException("No group has the subgroup $subgroup"),
                 )
+                // Only now, so a story the app can't read is found before its recording downloads.
+                if (!audio.exists()) continue
                 bySubgroup.merge(subgroup, listOf(told), List<Story>::plus)
                 val streets = story.getJSONArray("streets")
                 for (j in 0 until streets.length()) byStreetId[streets.getInt(j)] = told
