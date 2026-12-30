@@ -218,10 +218,10 @@ class StoryCheckWorker(context: Context, params: WorkerParameters) : CoroutineWo
 }
 
 /**
- * Downloads the stories the manifest points to, saying how far it has got. The first download
- * runs in the foreground with a notification of its progress, so Android lets it run to the end
- * rather than stopping it every few minutes. Updates download quietly, with an ordinary
- * notification.
+ * Downloads the stories the manifest points to, saying how far it has got. It runs in the
+ * foreground with a notification of its progress, so Android lets it run to the end rather than
+ * stopping it every few minutes, or as soon as the user leaves the app. An update that starts
+ * with the app in the background can't, so it downloads quietly, with an ordinary notification.
  */
 class StoryDownloadWorker(context: Context, params: WorkerParameters) : CoroutineWorker(context, params) {
 

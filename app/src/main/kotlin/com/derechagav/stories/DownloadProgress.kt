@@ -6,11 +6,12 @@ import android.content.Context
 import android.os.SystemClock
 
 /**
- * Shows how a story download is getting on, in a notification. The [first] download's goes
- * [inForeground], with about how long is left. An update's is an ordinary quiet one, since
- * Android won't let work that starts in the background go into the foreground, and counts only
- * the update's new recordings and images, as [onProgress] gives them. An update with none shows
- * nothing. It changes at most once a second, and an update's goes when it has [ended].
+ * Shows how a story download is getting on, in a notification, and runs it [inForeground] with
+ * that notification, so it carries on when the user leaves the app. The [first] download's says
+ * about how long is left. An update's counts only its new recordings and images, as [onProgress]
+ * gives them, and is shown in the ordinary way too, since Android won't let work that starts in
+ * the background go into the foreground. An update with none shows nothing. It changes at most
+ * once a second, and an update's goes when it has [ended].
  */
 class DownloadProgress(
     private val context: Context,
@@ -32,7 +33,9 @@ class DownloadProgress(
             inForeground(storyDownloadNotification(context, done, total, minutes))
         } else if (total > 0) {
             shownAt = now
-            notifications().notify(STORY_DOWNLOAD_NOTIFICATION_ID, storyUpdateNotification(context, done, total))
+            val notification = storyUpdateNotification(context, done, total)
+            notifications().notify(STORY_DOWNLOAD_NOTIFICATION_ID, notification)
+            inForeground(notification)
         }
     }
 

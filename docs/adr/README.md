@@ -38,7 +38,7 @@ One file per decision, numbered in sequence. See [0001](0001-record-architecture
 | [0032](0032-download-every-recording-before-the-first-walk.md) | Download every recording before the first walk (list of recordings superseded by 0033) |
 | [0033](0033-keep-stories-in-their-own-file-found-by-street-id.md) | Keep the stories in their own file, found by street ID (committing and bundling it superseded by 0035, the story's ID by 0043) |
 | [0034](0034-point-the-app-to-the-current-stories-with-a-manifest.md) | Point the app to the current stories with a manifest on R2 (where pictures are, and that they're checked, superseded by 0042) |
-| [0035](0035-download-the-stories-from-the-manifest.md) | Download the stories from the manifest, not the app |
+| [0035](0035-download-the-stories-from-the-manifest.md) | Download the stories from the manifest, not the app (updates in the background superseded by 0054) |
 | [0036](0036-ask-for-notifications-with-a-banner-on-the-map.md) | Ask for notifications with a banner on the map |
 | [0037](0037-real-pictures-from-wikidata-and-commons.md) | Show real pictures from Wikidata and Wikimedia Commons (choosing and building superseded by 0042, no AI illustration by 0048, real pictures first by 0050) |
 | [0038](0038-list-open-source-licenses-with-the-aboutlibraries-plugin.md) | List the open-source licenses with the AboutLibraries Gradle plugin |
@@ -57,3 +57,4 @@ One file per decision, numbered in sequence. See [0001](0001-record-architecture
 | [0051](0051-keep-the-pictures-on-r2.md) | Keep the pictures on R2, and list them in the repo |
 | [0052](0052-put-the-story-groups-in-the-stories-file.md) | Put the story groups in the stories file |
 | [0053](0053-play-the-recordings-in-opus.md) | Play the recordings in Opus, and keep the MP3s |
+| [0054](0054-run-story-updates-in-the-foreground.md) | Run story updates in the foreground when Android allows it |
