@@ -107,7 +107,8 @@ def test_an_opus_is_much_smaller_than_its_mp3_and_sounds_the_same() -> None:
     assert opus.startswith(b"OggS")
     assert len(opus) < len(mp3) / 2
     sound, original = heard(opus), heard(mp3)
-    assert len(sound) == pytest.approx(len(original), abs=RATE * 0.05)
+    # The tone and the silences around it. An MP3 also pads itself, by up to a tenth of a second.
+    assert len(sound) / RATE == pytest.approx(0.5 + 1 + 0.5, abs=0.01)
     assert max(sound) == pytest.approx(max(original), rel=0.15)
 
 
