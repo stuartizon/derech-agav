@@ -228,7 +228,7 @@ class StoryDownloadWorker(context: Context, params: WorkerParameters) : Coroutin
     override suspend fun doWork(): Result = withContext(Dispatchers.IO) {
         val download = storyDownload(applicationContext)
         val first = !download.isComplete
-        val progress = DownloadProgress(applicationContext, first, inForeground = ::showProgress)
+        val progress = DownloadProgress(applicationContext, first, inForeground = ::showProgress, updateInForeground = foregroundTestFile(applicationContext).exists())
         val settings = (applicationContext as DerechAgavApplication).settings
         // An update looks for newer stories on any connection, but downloads their recordings
         // only where the first download would.
@@ -308,7 +308,20 @@ private fun connection(context: Context): Flow<Connection> = callbackFlow {
 fun stopLogFile(context: Context) = File(context.filesDir, "download-stops.txt")
 
 private fun logStop(context: Context, why: String) =
-    stopLogFile(context).appendText("${java.time.LocalTime.now().withNano(0)} $why\n")
+    stopLogFile(context).appendText("${java.time.LocalTime.now().withNano(0)} $why (${limits(context)})\n")
+
+/** For the test build: there when updates should run in the foreground. */
+fun foregroundTestFile(context: Context) = File(context.filesDir, "update-in-foreground")
+
+/** For the test build: what Android says it limits the app to. */
+fun limits(context: Context): String {
+    val activity = context.getSystemService(android.app.ActivityManager::class.java)
+    val power = context.getSystemService(android.os.PowerManager::class.java)
+    val usage = context.getSystemService(android.app.usage.UsageStatsManager::class.java)
+    val state = android.app.ActivityManager.RunningAppProcessInfo().also { android.app.ActivityManager.getMyMemoryState(it) }
+    return "restricted ${activity.isBackgroundRestricted}, bucket ${usage.appStandbyBucket}, importance ${state.importance}, " +
+        "power saving ${power.isPowerSaveMode}, unrestricted ${power.isIgnoringBatteryOptimizations(context.packageName)}"
+}
 
 private fun CoroutineWorker.stopName(): String {
     if (android.os.Build.VERSION.SDK_INT < 31) return "unknown"

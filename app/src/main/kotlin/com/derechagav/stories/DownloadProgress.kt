@@ -17,6 +17,7 @@ class DownloadProgress(
     private val first: Boolean,
     private val inForeground: (Notification) -> Unit,
     private val clock: () -> Long = SystemClock::elapsedRealtime,
+    private val updateInForeground: Boolean = false,
 ) {
     private val started = clock()
     private var doneAtStart: Int? = null
@@ -32,7 +33,8 @@ class DownloadProgress(
             inForeground(storyDownloadNotification(context, done, total, minutes))
         } else if (total > 0) {
             shownAt = now
-            notifications().notify(STORY_DOWNLOAD_NOTIFICATION_ID, storyUpdateNotification(context, done, total))
+            val notification = storyUpdateNotification(context, done, total)
+            if (updateInForeground) inForeground(notification) else notifications().notify(STORY_DOWNLOAD_NOTIFICATION_ID, notification)
         }
     }
 

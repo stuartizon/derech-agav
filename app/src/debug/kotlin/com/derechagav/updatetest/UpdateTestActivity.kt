@@ -25,6 +25,8 @@ import androidx.work.WorkManager
 import androidx.work.await
 import com.derechagav.MainActivity
 import com.derechagav.stories.WorkStoryDownloads
+import com.derechagav.stories.foregroundTestFile
+import com.derechagav.stories.limits
 import com.derechagav.stories.recordingsDir
 import com.derechagav.stories.stopLogFile
 import com.derechagav.stories.storiesFile
@@ -36,6 +38,7 @@ import kotlinx.coroutines.withContext
 /** A test build's screen: sets the stories back, so there's an update, and says why downloads stopped. */
 class UpdateTestActivity : ComponentActivity() {
     private var log by mutableStateOf("")
+    private var limits by mutableStateOf("")
     private var message by mutableStateOf("")
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -49,8 +52,11 @@ class UpdateTestActivity : ComponentActivity() {
                     ) {
                         Text("Story update test", style = MaterialTheme.typography.headlineSmall)
                         Text("Takes 500 stories off this phone, then opens the app, which downloads them again as an update.")
-                        Button(onClick = ::setBack) { Text("Set the stories back") }
+                        Button(onClick = { setBack(foreground = false) }) { Text("Set the stories back") }
+                        Button(onClick = { setBack(foreground = true) }) { Text("Set back, with a lasting notification") }
                         if (message.isNotEmpty()) Text(message)
+                        Text("What Android says now", style = MaterialTheme.typography.titleMedium)
+                        Text("Android ${android.os.Build.VERSION.SDK_INT}, $limits")
                         Text("Why downloads stopped", style = MaterialTheme.typography.titleMedium)
                         Text(log.ifEmpty { "Nothing yet" })
                     }
@@ -61,10 +67,11 @@ class UpdateTestActivity : ComponentActivity() {
 
     override fun onResume() {
         super.onResume()
+        limits = limits(this)
         log = stopLogFile(this).takeIf { it.exists() }?.readLines()?.takeLast(40)?.reversed()?.joinToString("\n").orEmpty()
     }
 
-    private fun setBack() {
+    private fun setBack(foreground: Boolean) {
         if (!storiesFile(this).exists()) {
             message = "The first download has to finish first."
             return
@@ -75,6 +82,8 @@ class UpdateTestActivity : ComponentActivity() {
             delay(1_000) // For a download that was running to end.
             withContext(Dispatchers.IO) {
                 stopLogFile(this@UpdateTestActivity).delete()
+                val flag = foregroundTestFile(this@UpdateTestActivity)
+                if (foreground) flag.writeText("") else flag.delete()
                 setStoriesBack(storiesFile(this@UpdateTestActivity), recordingsDir(this@UpdateTestActivity), 500)
             }
             message = ""
