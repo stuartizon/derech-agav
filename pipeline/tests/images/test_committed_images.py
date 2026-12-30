@@ -22,11 +22,13 @@ def test_each_image_is_for_a_story() -> None:
     assert set(images()) - stories == set()
 
 
-def test_each_image_has_the_hash_that_names_it_on_r2() -> None:
+def test_each_image_has_the_hashes_that_name_it_on_r2() -> None:
     wrong = [
         key
         for key, image in images().items()
+        # One with no smaller file shows its original.
         if not re.fullmatch("[0-9a-f]{64}", image.get("sha256", ""))
+        or not re.fullmatch("[0-9a-f]{64}", image.get("small_sha256", image["sha256"]))
     ]
 
     assert wrong == []
@@ -36,9 +38,9 @@ def test_each_photo_has_its_whole_credit_and_each_painted_image_at_most_a_captio
     wrong = [
         key
         for key, image in images().items()
-        if set(image) - {"caption"} != {"sha256"}
+        if set(image) - {"caption", "small_sha256"} != {"sha256"}
         and (
-            set(image) - {"caption"} != {"sha256", "source", "author", "licence"}
+            set(image) - {"caption", "small_sha256"} != {"sha256", "source", "author", "licence"}
             or not image["source"].startswith("https://")
             or not image["author"]
         )

@@ -1523,7 +1523,7 @@ class AppScreensTest {
         openAbout()
 
         composeRule.onNodeWithText("Waiting for Wi-Fi").performScrollTo().assertIsDisplayed()
-        composeRule.onNodeWithText("The stories are about 400 MB. Or turn on Use mobile data below.").performScrollTo().assertIsDisplayed()
+        composeRule.onNodeWithText("The stories are about 350 MB. Or turn on Use mobile data below.").performScrollTo().assertIsDisplayed()
     }
 
     private fun resetProgressRow() = composeRule.onNodeWithText("Reset progress").performScrollTo()
@@ -2068,7 +2068,7 @@ class AppScreensTest {
 
         composeRule.onNodeWithText("Use mobile data?").assertIsDisplayed()
         composeRule.onNodeWithText(
-            "The stories are a one-time download of about 400 MB. Or wait, and they download by themselves on Wi-Fi.",
+            "The stories are a one-time download of about 350 MB. Or wait, and they download by themselves on Wi-Fi.",
         ).assertIsDisplayed()
         assertEquals(0, downloads.mobileDataUses)
     }

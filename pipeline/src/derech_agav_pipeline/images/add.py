@@ -1,8 +1,8 @@
 """Add a photo as a story's image: cropped square, and listed with its credit.
 
-Each finished image is on R2, a WebP named by its SHA-256, and the images file gives that hash by
-the story's number, with where the image came from and whom to credit. The photo it was cropped
-from isn't kept.
+Each finished image is on R2 twice, as WebPs named by their SHA-256: the original, which is kept,
+and a smaller file, which the app shows. The images file gives both hashes by the story's number,
+with where the image came from and whom to credit. The photo it was cropped from isn't kept.
 """
 
 import hashlib
@@ -11,7 +11,12 @@ import re
 from collections.abc import Callable
 from pathlib import Path
 
-from .crop import square_image
+from .crop import square_image, to_webp
+
+# The original is only kept, to go back to or make another file from. The app downloads every
+# image, so its files are about half the size, and look the same on a phone.
+ORIGINAL_QUALITY = 82
+SMALL_QUALITY = 50
 
 
 class ImageError(Exception):
@@ -49,10 +54,11 @@ def add_image(
     upload: Callable[[str, bytes], None],
 ) -> Path:
     """Crop the photo as the story's image, in place of any it had, save a copy in `copies` to
-    look at, `upload` it under its SHA-256, such as a1b2.webp, and list the
-    SHA-256 and credit (`source`, `author` and `licence`) in the images file, with its `caption`, a
-    few words on what it shows, if given. A caption the old image had goes with it.
-    Returns the image's path. An image painted for the app has an empty credit.
+    look at, `upload` its original and the smaller file the app shows, each under its SHA-256,
+    such as a1b2.webp, and list both hashes and its credit (`source`, `author` and `licence`) in
+    the images file, with its `caption`, a few words on what it shows, if given. A caption the old
+    image had goes with it.
+    Returns the copy's path. An image painted for the app has an empty credit.
 
     It's cropped around the face, if it has one, unless a `part` is chosen (see square_image).
     """
@@ -68,15 +74,20 @@ def add_image(
     if part and not _inside(part):
         raise ImageError(f"The part isn't inside the photo: {part}")
     # A part is chosen to frame who or what the story is about, so no face is looked for.
-    webp = square_image(photo, faces=part is None, part=part)
+    image = square_image(photo, faces=part is None, part=part)
+    original, small = to_webp(image, ORIGINAL_QUALITY), to_webp(image, SMALL_QUALITY)
     copies.mkdir(parents=True, exist_ok=True)
     path = copies / f"{story}.webp"
-    path.write_bytes(webp)
+    path.write_bytes(small)
     # Before it's listed, so the list never has an image that isn't there.
-    sha256 = hashlib.sha256(webp).hexdigest()
-    upload(f"{sha256}.webp", webp)
+    hashes = {
+        name: hashlib.sha256(webp).hexdigest()
+        for name, webp in (("sha256", original), ("small_sha256", small))
+    }
+    upload(f"{hashes['sha256']}.webp", original)
+    upload(f"{hashes['small_sha256']}.webp", small)
     images = json.loads(images_path.read_text())["images"]
-    images[story] = {"sha256": sha256} | credit | ({"caption": caption} if caption else {})
+    images[story] = hashes | credit | ({"caption": caption} if caption else {})
     ordered = {key: images[key] for key in sorted(images, key=int)}
     images_path.write_text(json.dumps({"images": ordered}, ensure_ascii=False, indent=2) + "\n")
     return path

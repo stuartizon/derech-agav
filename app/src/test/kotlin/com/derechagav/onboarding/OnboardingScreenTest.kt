@@ -47,7 +47,7 @@ class OnboardingScreenTest {
         composeRule.setContent { DerechAgavTheme { OnboardingScreen(onGetStarted = {}) } }
 
         composeRule.onNodeWithText("Over 1,800 stories work offline").performScrollTo().assertIsDisplayed()
-        composeRule.onNodeWithText("Get started downloads the stories, about 400 MB, on Wi-Fi. No account needed.")
+        composeRule.onNodeWithText("Get started downloads the stories, about 350 MB, on Wi-Fi. No account needed.")
             .assertIsDisplayed()
     }
 

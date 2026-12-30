@@ -66,8 +66,8 @@ def _on_white(image: Image.Image) -> Image.Image:
 
 def square_image(
     data: bytes, faces: bool = True, part: tuple[float, float, float, float] | None = None
-) -> bytes:
-    """The image cropped square, around its face if `faces` and it has one, as a WebP.
+) -> Image.Image:
+    """The image cropped square, around its face if `faces` and it has one.
 
     With `part`, only that part of the image is used: its left, top, width and height, each as
     a fraction of the image's, such as (0, 0, 0.5, 1) for its left half.
@@ -87,6 +87,11 @@ def square_image(
     face = find_face(image) if faces else None
     box = square_around(image.width, image.height, face)
     square = image.crop((box.left, box.top, box.left + box.width, box.top + box.height))
+    return square.resize((SIZE, SIZE), Image.Resampling.LANCZOS)
+
+
+def to_webp(image: Image.Image, quality: int) -> bytes:
+    """The image as a WebP, at a quality from 0, the smallest file, to 100."""
     out = io.BytesIO()
-    square.resize((SIZE, SIZE), Image.Resampling.LANCZOS).save(out, "WEBP", quality=82, method=6)
+    image.save(out, "WEBP", quality=quality, method=6)
     return out.getvalue()
