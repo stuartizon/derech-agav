@@ -3,7 +3,7 @@
     <string name="app_name">Derech Agav</string>
     <string name="app_name_hebrew" translatable="false">דרך אגב</string>
 
-    <string name="onboarding_title">Tel Aviv\'s streets are named after people. Meet them as you walk.</string>
+    <string name="onboarding_title">Discover the stories behind Tel Aviv\'s street names, as you walk.</string>
     <string name="onboarding_body">Pop your headphones in and we\'ll tell you who each street is named after as you turn onto it.</string>
     <string name="onboarding_feature_autoplay">Auto-play while you walk, or tap to listen</string>
     <string name="onboarding_feature_location">Your location never leaves your phone</string>
