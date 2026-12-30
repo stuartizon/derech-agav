@@ -41,9 +41,9 @@ class DownloadProgressTest {
     fun `an update shows how many of its new recordings it has`() {
         val progress = progress(first = false)
 
-        progress.onProgress(1815, 1819)
+        progress.onProgress(0, 4)
         now += 2_000
-        progress.onProgress(1816, 1819)
+        progress.onProgress(1, 4)
 
         val notification = shown().single()
         assertEquals("Updating stories", notification.extras.getString(Notification.EXTRA_TITLE))
@@ -54,8 +54,15 @@ class DownloadProgressTest {
     }
 
     @Test
+    fun `an update that carries on after stopping shows the count it had reached`() {
+        progress(first = false).onProgress(3, 4)
+
+        assertEquals("3 of 4", shown().single().extras.getCharSequence(Notification.EXTRA_TEXT).toString())
+    }
+
+    @Test
     fun `an update with no new recordings shows nothing`() {
-        progress(first = false).onProgress(1819, 1819)
+        progress(first = false).onProgress(0, 0)
 
         assertTrue(shown().isEmpty())
     }
@@ -63,7 +70,7 @@ class DownloadProgressTest {
     @Test
     fun `an update's notification goes when it ends`() {
         val progress = progress(first = false)
-        progress.onProgress(1815, 1819)
+        progress.onProgress(0, 4)
         assertEquals(1, shown().size)
 
         progress.ended()

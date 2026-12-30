@@ -18,6 +18,9 @@ import java.io.File
 import java.io.IOException
 import java.io.InputStream
 import java.security.MessageDigest
+import java.util.concurrent.CountDownLatch
+import java.util.concurrent.atomic.AtomicBoolean
+import kotlin.concurrent.thread
 
 @RunWith(RobolectricTestRunner::class) // For org.json, which comes with Android.
 @Config(sdk = [34])
@@ -274,6 +277,33 @@ class StoryDownloadTest {
     }
 
     @Test
+    fun `waits for a download that's stopping to end, so they never write the same file`() {
+        val stopped = AtomicBoolean(false)
+        val started = CountDownLatch(1)
+        val mayEnd = CountDownLatch(1)
+        val stopping = StoryDownload(dir, storiesFile) { url ->
+            if (url == audio(dizengoff)) {
+                started.countDown()
+                mayEnd.await()
+            }
+            serve(url)
+        }
+        val first = thread { stopping.download(baseUrl, isStopped = stopped::get) }
+        started.await()
+        stopped.set(true)
+
+        val next = thread { download.download(baseUrl) }
+        while (next.state !in setOf(Thread.State.WAITING, Thread.State.TERMINATED)) Thread.sleep(1)
+        val fetchedMeanwhile = fetched.toList()
+        mayEnd.countDown()
+        first.join()
+        next.join()
+
+        assertEquals(emptyList<String>(), fetchedMeanwhile)
+        assertTrue(download.isComplete)
+    }
+
+    @Test
     fun `doesn't keep a recording whose hash is wrong`() {
         server[audio(lassalle)] = "Something else".toByteArray()
 
@@ -323,6 +353,28 @@ class StoryDownloadTest {
         download.download(baseUrl)
 
         assertEquals(0, download.waitingRecordings())
+    }
+
+    @Test
+    fun `an update counts only its own files, and carries on from the same count after stopping`() {
+        download.download(baseUrl)
+        val another = "Another new take".toByteArray()
+        publish(storiesFile(newTake, another, lassalle))
+        server[audio(newTake)] = newTake
+        val progress = mutableListOf<Pair<Int, Int>>()
+        try {
+            download.download(baseUrl) { done, total -> progress += done to total }
+            fail("The download should have failed")
+        } catch (expected: IOException) {
+        }
+        assertEquals(listOf(0 to 2, 1 to 2), progress)
+        assertEquals(1 to 2, download.updateProgress())
+
+        server[audio(another)] = another
+        progress.clear()
+        download.download(baseUrl) { done, total -> progress += done to total }
+
+        assertEquals(listOf(1 to 2, 2 to 2), progress)
     }
 
     @Test
