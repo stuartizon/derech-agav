@@ -99,13 +99,6 @@
       "sha256": "082a5a6c18c8549d0c1311a55f4262f7fe79026ee969c9876952719cf8e80d69",
       "small_sha256": "07a990bef2b23fe6312c27a6cd6f29dfe4e89a71d8daedcaf2cafe525cb072d5"
     },
-    "26": {
-      "sha256": "82861c5acce7671f51a375eedfd4b202a9b2797684d8a5fe3b7f17cd365d99c2",
-      "small_sha256": "d5f64e7219e488faad13e12892adb04ccc6d1dd799b374536b473feb7a2a9e23",
-      "source": "https://commons.wikimedia.org/wiki/File:Mayer_Ebner_portrait.jpg",
-      "author": "Unknown author",
-      "licence": "Public domain"
-    },
     "28": {
       "sha256": "d87ee61eb98fba3fd4984c74eff2c934b73b812a1437d430c65d8a5c4118cc27",
       "small_sha256": "02186b03df1c04168febfd1804235e1b133a54ce9afa40e3bf83bd08136661b9"
@@ -266,13 +259,6 @@
       "small_sha256": "231f0d47333fcb8ba59809b35e6e2bbd4cfc2e588d49a0e5c4aca937d853a8e9",
       "caption": "Setting out for Israel in January 1968"
     },
-    "66": {
-      "sha256": "e16d6a5fdd98564ab614d86ac4cd7e2422c459c40e16c1f841403303720e5343",
-      "small_sha256": "9d8037fb8d80de3f407bb030d70cc00835d739a842d8b3774d91cc4ef6db825e",
-      "source": "https://commons.wikimedia.org/wiki/File:Herzliya_Hebrew_Gymnasium,_Tel_Aviv.jpg",
-      "author": "American Colony (Jerusalem). Photo Dept., photographer.",
-      "licence": "Public domain"
-    },
     "67": {
       "sha256": "9c004443fc7e518bcfd6ea0d21fc07b0cb737f6ed6b2e2843084dd9d279345b9",
       "small_sha256": "9b3c299a2b7750a809165cb47232b6e414e0425024b4c5472c4a71ac893c00d7"
@@ -311,13 +297,6 @@
     "76": {
       "sha256": "8d8013d08005a056a8f4239db8472bdeb1498cdd1f796d4cdda57646a67ebe4a",
       "small_sha256": "1fdb4b17663e7adb657f61ad6bbf9ca26b1db38cee819ed1f62fe319e889db99"
-    },
-    "77": {
-      "sha256": "951de34e704a60a0c4d671c70efdec8820ae4daa12b51d2c2f8a1f9f5475698a",
-      "small_sha256": "254203d24587bb6fc25208e4b5b8d3381e03558414b5dd0ba7a7f7622b160fdc",
-      "source": "https://commons.wikimedia.org/wiki/File:Altneuland.png",
-      "author": "Theodor Herzl",
-      "licence": "Public domain"
     },
     "78": {
       "sha256": "71191cacbe7fae096e31c1f02e44c9e8cc3e1319a5130403b0ac12aef56dcc0f",
@@ -458,13 +437,6 @@
       "sha256": "4a9b2feecfc5cde775879c57f1b7816ef325330807e5609ab30971ff84113542",
       "small_sha256": "431c931f3eebcc7492466d2a94ed8c0fba0c6a2c2afd365bf5542609855d3824",
       "caption": "Rebuilding the walls of Jerusalem"
-    },
-    "110": {
-      "sha256": "6977ca053b59837b0548e5cd332ff1d15905364c3860ddaaf60fe714ba38b9d2",
-      "small_sha256": "5fa847afceb3c36158bab27ce1209ba0db7c2e010aef30701fd7d8b1b17d4819",
-      "source": "https://commons.wikimedia.org/wiki/File:108013_tel_aviv_-_the_great_synagogue_PikiWiki_Israel.jpg",
-      "author": "Unknown author",
-      "licence": "Public domain"
     },
     "111": {
       "sha256": "c9232b6af35b913de6bf27e21b1ed5eee1aba764defdddbaff2f194ac0f250fe",
@@ -766,13 +738,6 @@
       "small_sha256": "6d2fae83c354ea3fd2d8ee2e9690800f44d7a372388af7cabb79a807bcfd93bc",
       "caption": "Jacob rolls the stone off the well"
     },
-    "181": {
-      "sha256": "a0e6886d4593fe797f074704301ad395f77694fa212c18031127b32b0cede35b",
-      "small_sha256": "463d844b45b5d51075abd48db08154d9c55db486a14e02d99ac13c24bf430fcf",
-      "source": "https://commons.wikimedia.org/wiki/File:Aerial_photo_of_Beersheba.JPG",
-      "author": "Chumchum14",
-      "licence": "CC BY-SA 3.0"
-    },
     "182": {
       "sha256": "cdfc83e8adeddb93a55ccf466491d54cc69095a74c2df56ece4f79bac8188961",
       "small_sha256": "c364a041ad18dc0185292fe0859d76697849c8c678452ac7a502b1d2b9ab39c7",
@@ -871,13 +836,6 @@
       "sha256": "0b146f377c73c9be571499799e599fba57a20dcbd06691b5dd572d069f69a723",
       "small_sha256": "578d59604291ed455a279093540a8babdec4e4349319d55b335364cd97743609"
     },
-    "206": {
-      "sha256": "c02913c811a955faa96c5b8159ecd94e7e36ec3f31961df02a86dd36e5e78f86",
-      "small_sha256": "261f9a6f5da61504f95d873b997a4e14e23cd89d283476cc873008c8c0bfa4d4",
-      "source": "https://commons.wikimedia.org/wiki/File:Bialik_House.jpg",
-      "author": "Gellerj",
-      "licence": "CC BY-SA 3.0"
-    },
     "207": {
       "sha256": "53caeeb1d77ddd8ef8ebf78ce63b4af22eca420d6c41c173097031657131c831",
       "small_sha256": "16c528d5e32cae6f4a878c3f45abfe3e2bb917b5cf9a511a077eb7d34c537825",
@@ -949,13 +907,6 @@
       "sha256": "ef87144b0dbb2ed5d4b7720ae89ef1d1c906d73b2242917cafd4c32b67c47d99",
       "small_sha256": "552563b4c0b64259649c728c4366f2af587c058b96bb951306e5b2ab55e77648",
       "caption": "A donkey turns the old olive press"
-    },
-    "222": {
-      "sha256": "a999d6564e1e54c84673bef32a26453d3cd19af29f92dda8cba1995473bf8a5f",
-      "small_sha256": "467fef7ccc3d64ec1c614f48d7218e0bf9463e017eef2ce04126396e7a0ad9d1",
-      "source": "https://commons.wikimedia.org/wiki/File:Jewish_cemetery_in_Ternopil09.jpg",
-      "author": "RenataHanynets",
-      "licence": "CC BY-SA 4.0"
     },
     "223": {
       "sha256": "d043fe2cbf7f0f45d8f749229f5e998b13fafbcfcffecf0a4738ab85ac5151c4",
@@ -1078,30 +1029,9 @@
       "sha256": "2d0d3f5c62617f2da91a6c1b7331fa91b90406f2fe88dad66457c38233ee6c72",
       "small_sha256": "166d2e8d62a6a50e443f05ca74ae24a9907da64856596771ef45c189d216e10a"
     },
-    "252": {
-      "sha256": "e523c925195392d3f3492f7f7782f5f6ed3008525927b56dcdf45a3da7714d86",
-      "small_sha256": "de474e15e8b72a66114db619ec0a4cbfe75e0558bdb4254c08839d3991f37fbc",
-      "source": "https://commons.wikimedia.org/wiki/File:Ben_gurion0007.JPG",
-      "author": "Talmoryair",
-      "licence": "CC BY 3.0"
-    },
-    "253": {
-      "sha256": "5698325b2eaa2be84492edca8ea87619ae3d76092132b81d17fe48c499dba7ff",
-      "small_sha256": "2b961cc9b4d46668843da031259fd710d360189dff17fb15282a18ef7cb20e0d",
-      "source": "https://commons.wikimedia.org/wiki/File:Michael_Ben_Gal_V03_1414.jpg",
-      "author": "Unknown author",
-      "licence": "Public domain"
-    },
     "254": {
       "sha256": "d229dda11be9d7f5acec03f9cb5a5213a69e8e91c1513c28d13777b4a3ae022e",
       "small_sha256": "3b982470363575752d2bbca311fb133b243ff1ebc3e32a19f0688dc5bd37c27e"
-    },
-    "258": {
-      "sha256": "9db0927b63c636db00bdc98d9bf5d6535070c03fa8c0bc535c8b09e72c838da3",
-      "small_sha256": "d40b12829d01a06890d63938ba86099e02651958d510009f2f811756b6a461ad",
-      "source": "https://commons.wikimedia.org/wiki/File:Paul-Ben-Haim_0001.jpg",
-      "author": "National Library of Israel",
-      "licence": "CC BY-SA 3.0"
     },
     "260": {
       "sha256": "62ec94b0e9792d45f219611d44fe1797a0eaab20338dda76676b35e5914ded05",
@@ -1549,13 +1479,6 @@
       "small_sha256": "b8a621efc1045aef9eece0876a7c35c027b835f556565a1ab1035d05a0373847",
       "caption": "Milman, Tamir and Shamgar at the Gilgil camp"
     },
-    "374": {
-      "sha256": "8cbc24b178a3e7a2133993d89b1ddd0b26708a0c206ed9671970729265868545",
-      "small_sha256": "3bde20ecc8fc1cdd947bfe6401019b70c9cb54545fbf77d75499b4b10128f25c",
-      "source": "https://commons.wikimedia.org/wiki/File:%D7%9E%D7%A8%D7%93%D7%9B%D7%99_%D7%92%D7%95%D7%9C%D7%99%D7%A0%D7%A7%D7%99%D7%9F_1928_%D7%A9%D7%9E%D7%A2%D7%95%D7%9F_%D7%A7%D7%95%D7%A8%D7%91%D7%9E%D7%9F.jpg",
-      "author": "שמעון קורבמן",
-      "licence": "Public domain"
-    },
     "375": {
       "sha256": "b3a591bd8a8293bc8352563b53ce34b08bf49a85d835f7c0bf5b82d4ccfe63da",
       "small_sha256": "c289192079158cb4a0d875f5589922754e4bc05ad9a8d4c0cc885385a29fb4f5"
@@ -1648,13 +1571,6 @@
       "small_sha256": "25f0f442273d1aa73bdc10a4ae0d85ca0873eff29892d42ffb8c8ea4931bbd70",
       "caption": "Playing a gitit as children dance on the grapes"
     },
-    "398": {
-      "sha256": "2e2783cea952bbb5491a945d37aca7d53f74cffaeffb7e15e9205986126a2b84",
-      "small_sha256": "f552af36bc59f95e7f3dde4dd759e81d429efebb6921afb09ad5259ea870d5d3",
-      "source": "https://commons.wikimedia.org/wiki/File:%D7%94%D7%97%D7%96%D7%9F_%D7%9C%D7%99%D7%99%D7%91_%D7%92%D7%9C%D7%90%D7%A0%D7%A5_%D7%91%D7%A9%D7%A0%D7%95%D7%AA_%D7%94-30_%D7%A9%D7%9C_%D7%94%D7%9E%D7%90%D7%94_%D7%94-20.jpg",
-      "author": "דוד חובב חזנות",
-      "licence": "CC0"
-    },
     "399": {
       "sha256": "9403730c5a791ad6762358473988f8e853a094daacd4e7828e9d2bc884b7a0e9",
       "small_sha256": "2594d708bee87223860b381c2ed43ff4928540de291726f2b6c5f782aee4d259"
@@ -1704,13 +1620,6 @@
       "sha256": "6dac4006cb66a22afbb115d26d918f18742401c2315582c40c671276ab8e5e37",
       "small_sha256": "5f615046be8e085a099f2ea6578367c91922b8e8abb232b7af9bad6b24159fa8"
     },
-    "414": {
-      "sha256": "e6a8abf35f4b47286196bb2f396d63af759a4ce5c480281456adbc0c8c4a4d44",
-      "small_sha256": "a76565dad3164d88c5e573850beff2b105d1e82522145a8b9e404f1ea8648023",
-      "source": "https://commons.wikimedia.org/wiki/File:Ginaton.JPG",
-      "author": "My another account ( talk )",
-      "licence": "CC0"
-    },
     "415": {
       "sha256": "a7ffd7b399adcd88d3bc17f7301cd46bc88985e898ef636cb6d9daae7d27f38b",
       "small_sha256": "35a172dbef0b59c48c24b77b72553db12b7c72bb5052cc2743080fb0308b6ffd",
@@ -1725,13 +1634,6 @@
       "sha256": "e38d382639d029cb081f56317faeba56e02ca04bbdefbe0effab085e022b735e",
       "small_sha256": "c4f619dc1d54099bedf2fa86b7b3510c285626f111af860a5f9234f36ba5a817",
       "caption": "One person's path joins a whole people's"
-    },
-    "418": {
-      "sha256": "c8a8a20ac1e13de00dc9fc0de17477f0b3cb77b8fb063ccec51395dd7e408be1",
-      "small_sha256": "d7f4085633ea98f8169b354d7493183c0ed4f7be3c52b68abf219de8b1ce46a2",
-      "source": "https://commons.wikimedia.org/wiki/File:PikiWiki_Israel_8311_nymphea_in_meir_garden_tel-aviv.jpg",
-      "author": "ד\"ר אבישי טייכר",
-      "licence": "CC BY 2.5"
     },
     "419": {
       "sha256": "a67ffd6c49485931cc6d83923a7bb1edd4be5aba4b099104ffc9dccc915065ae",
@@ -1861,13 +1763,6 @@
     "453": {
       "sha256": "fc3a878ffa7d170f6363d7f471629fc360a1dc885a1be5ee2add0a9192358581",
       "small_sha256": "d62f6b4740f36ffef2dc1b85ba53a645d2bb4aa8b068a8c05bfb228a69f2868f"
-    },
-    "454": {
-      "sha256": "e6b4d3644b9473b8b49c1bfcfb82fb61cee052a35b337802799ddbfecf4bcf67",
-      "small_sha256": "becebd4a6ff81f35126fcc1a67dd66ea820ed2eb924e9449765671086a83c239",
-      "source": "https://commons.wikimedia.org/wiki/File:Israel_ind_mus.JPG",
-      "author": "Amit A.",
-      "licence": "Public domain"
     },
     "455": {
       "sha256": "d8926a1d1b22ae59d76e8dac71c43327b4cca78056d8e82f85e6c9385c189f0d",
@@ -2425,13 +2320,6 @@
       "sha256": "36627c9374ba3cd2974c164da2fb30000cfbb183e4950e15362a4f905bd20665",
       "small_sha256": "3ddb179ddb2e1071b5474a4924e6bf2eb063f8d16d5b42d80a2e52489e1bd6b8"
     },
-    "596": {
-      "sha256": "7fcfc2fdf1621b358fbe790e13cfad07c1ffa11c89854053361007423a8102d1",
-      "small_sha256": "6aa1fb86d9356fe7bd690dfedcd5d562ead2f8a5a628411a3a0835abd4d502b5",
-      "source": "https://commons.wikimedia.org/wiki/File:New_National_Library_of_Israel_Complex_4_(cropped2).jpg",
-      "author": "Chezki Mozes",
-      "licence": "CC BY-SA 4.0"
-    },
     "597": {
       "sha256": "d21a24fe68eabe2b1a58f9b592b6899631dfa3bd2a462307b6a8cde373840b73",
       "small_sha256": "402868d6f8da9d73e9a9610725f707f4620dc63646f57f09d0f5b4d403b52401",
@@ -2710,13 +2598,6 @@
       "sha256": "5629f52e43f466bb1fd2a97516410b6546ad8181c198d1fbba834a8fc8a21e38",
       "small_sha256": "27338dc6ee1bd3fa8a7d80faec4ca6cefd41b72e8fed5ebceb4b53731b12dea8"
     },
-    "664": {
-      "sha256": "e52ebce2d19ae0d4157433b6d3a65c6a55901175bf688172fd7b91cf6242dbe0",
-      "small_sha256": "2dc370f94717a140e2f1c5eba0c3e8930a84ab9524ed519aa51553739f102700",
-      "source": "https://commons.wikimedia.org/wiki/File:TheJewishNationalInstitutionsHouseJerusalemMay062023_02.jpg",
-      "author": "Hagai Agmon-Snir حچاي اچمون-سنير חגי אגמון-שניר",
-      "licence": "CC BY-SA 4.0"
-    },
     "665": {
       "sha256": "a45250214c0ff11071559bf34004e124c6fb6428d73af3e2e79e678cbb722baa",
       "small_sha256": "4abc0e05fa2bdf554279efd88ecd0e24619d51d7b71d0effbce0920509b4c688",
@@ -2873,13 +2754,6 @@
       "sha256": "97729dd91a982ce196e0c394d81bd4052726ebc17e36fff9be90f4fc786f37bf",
       "small_sha256": "3ec6edfd1badbae6826dc3e1a5631c834e00b9d4f90abea4b58f231bc1e6a1ba"
     },
-    "702": {
-      "sha256": "6a0aa6e1bacc1c9bac301a81f8fc5e56a5f42afa5197932f2af335b58d64dff2",
-      "small_sha256": "8a6cbaea38fe1f637e1bed7909d3a1690c8bcd4590aab28c49f2f5880818b296",
-      "source": "https://commons.wikimedia.org/wiki/File:Kishon.jpg",
-      "author": "ru:User:Seidalex",
-      "licence": "Public domain"
-    },
     "703": {
       "sha256": "84a535ef98a20bae062e5d9fb16dd5e7fda27ca265e6a893263f0fbafa281f3b",
       "small_sha256": "aa635f5cb67429ee18c2d2033d392b7b2d928415d1441f8935ab0a79cbaaec15",
@@ -2927,13 +2801,6 @@
       "sha256": "e420e5b6853a26d262a11497670c718efe711420291eaeeb37479c8ec5560b39",
       "small_sha256": "7dcca161643190f02538a00d7b647390c1468884c1bdf548ae41217229c5f232",
       "caption": "Guarding the road to Jerusalem in 1948"
-    },
-    "716": {
-      "sha256": "1ba1d9fa330e9bf76340c797e1d2d2a48590d79bd63672cda977d9767dd426f5",
-      "small_sha256": "2552980a101437ed233d1e2245e079d4656a8c818a8cc88e815b142653888ed6",
-      "source": "https://commons.wikimedia.org/wiki/File:Postcard_portrait_of_Asher_ben_Jehiel_by_Meir_Kunstadt,_early_1900s.jpg",
-      "author": "Meir Kunstadt",
-      "licence": "Public domain"
     },
     "718": {
       "sha256": "2957d4cb36acc7cef4e640899498070d4f033b1b99b397336021a3b8aa864870",
@@ -3242,13 +3109,6 @@
     "792": {
       "sha256": "ff72ebfd87d31553dadb6bb8238d5d31c92c674caf6d132e8b5f9157c02ee735",
       "small_sha256": "588c3e0d3afaf7ae38891ed4bfcb3cb38f7bd91492f06d627494b94b40195f3a"
-    },
-    "793": {
-      "sha256": "062c4bb59dbc001e3881e22d101480c42bf5527d868f9853dec027a6c261a5aa",
-      "small_sha256": "62e62dd7503a71af0934e291e8f82adb9c563663124eef9aee5cb5c3ae0e539b",
-      "source": "https://commons.wikimedia.org/wiki/File:PikiWiki_Israel_29186_Events_in_Israel.jpg",
-      "author": "scanned by Ilan Shchori, Historian of the history of Israel and Tel Aviv",
-      "licence": "Public domain"
     },
     "794": {
       "sha256": "90f048fa87782b00fe736b2c46da5b4bab1ff46ea16d4b000ea10c6a77cc38e6",
@@ -3892,13 +3752,6 @@
       "small_sha256": "e8ede15dce679d357291aef41d3da344c8c55e78dfbc561356f6eaf09b1b955a",
       "caption": "Deciding if a pot of couscous is kosher"
     },
-    "949": {
-      "sha256": "dacf074bf01b3f5ca7c17aea57407f53298d324858d36724d32f1c1e3a5359ac",
-      "small_sha256": "72838b3645e6eb20fa809832ac66dc60057e97fe3a96701f2d2e867bc60e44ae",
-      "source": "https://commons.wikimedia.org/wiki/File:Tiger_Hill_(ship)_1939.jpg",
-      "author": "Unknown author",
-      "licence": "Public domain"
-    },
     "950": {
       "sha256": "31d8c1da8a0fbb083f4f90855de33d42c567e6dd64534116f43008b9e2d0ef7d",
       "small_sha256": "77ad5bed33d443a774a7e1033270974981b633a8896d8d11d5978dc663159ea2",
@@ -4379,13 +4232,6 @@
       "sha256": "a28a6ad7ede92c12506f6652d9a2ec8644864181f0b74d52e9823bca4a49fb18",
       "small_sha256": "9be498308e24dc5e5e42e9b352414b1ad8fe9229755c61291446ce5c5a0dcb4a"
     },
-    "1068": {
-      "sha256": "c786057b6a0a371e557e83fdefd40d8b6248b31e36ea7c613843f9b319de1ba3",
-      "small_sha256": "0e28366c9d1757f2cd915ee6e457be217c8ab12d1dd1268d598f5b4e410fb2b4",
-      "source": "https://commons.wikimedia.org/wiki/File:%D7%99%D7%A2%D7%A7%D7%91_%D7%9B%D7%94%D7%9F_(%D7%9E%D7%A9%D7%95%D7%A8%D7%A8).jpg",
-      "author": "Zoltan Kluger, 1946",
-      "licence": "Public domain"
-    },
     "1070": {
       "sha256": "ad3fffa72a7b92a7727578b8f748b3d2ca2e03ae598791d89cc3c6dc7c04c01c",
       "small_sha256": "ef7843cf5e78876b988e24f4a40acc676e5a586165ff351fe0bf92fc120940a9"
@@ -4579,13 +4425,6 @@
       "sha256": "cb1fa0b8e077cf625e23c835ba8f66948eaeffd1252e962461f9c35e77e6cfb9",
       "small_sha256": "05f19c30b405f77e6e22b02748dc084e7d6c4d80c6ae0f65e3c6e0f4caa0b987"
     },
-    "1123": {
-      "sha256": "236c806c44da1c07e29468315030091167146d5e56edfd265aab36b80eddd4bb",
-      "small_sha256": "f27705dec9c68daa22dbbfaf732b3dd1c64bce9242badc02a5507c2680855338",
-      "source": "https://commons.wikimedia.org/wiki/File:London_Skyline_(125508655).jpeg",
-      "author": "Ilya Grigorik",
-      "licence": "CC BY-SA 3.0"
-    },
     "1124": {
       "sha256": "5318c5107c709ba367b60bfc440798c0b794bf5a639a18fd3d68d06314bf217d",
       "small_sha256": "ebb426cfe1be4d7fd26ad1456d68a9002f27e977c7cbcf919f4c36b74ff518c0"
@@ -4662,13 +4501,6 @@
       "sha256": "7f8f00b69258472cade1b35e4180f8d282800295de6dd335ed1f354218dc6e08",
       "small_sha256": "a58030790905d270e4e08bda6951732507e876ac611e9f008581a1254314de58",
       "caption": "Pushing away the wine, as his mother taught him"
-    },
-    "1144": {
-      "sha256": "3b261488aec69680afc31370c26bef709f8e9c038145651943aa369ace8746be",
-      "small_sha256": "71806bc2cd1592acc265fb23b876833768173b8ae9d9f3ac203f6d7c9baafa11",
-      "source": "https://commons.wikimedia.org/wiki/File:Kolnoa_Eden.JPG",
-      "author": "דוד שי",
-      "licence": "CC BY 3.0"
     },
     "1145": {
       "sha256": "0860941bad4460b5c085bf7a0e05b9e6677031bd59057ef2b317b32feb5af3b1",
@@ -4792,13 +4624,6 @@
     "1176": {
       "sha256": "3086a44dee3f856f89fab0853fd7d69f2a4ed353ef5070fb2fc7507077d40ed7",
       "small_sha256": "336698236228b61458c4eeb31eea3d8d436db7d54f7cc7c12b4fdd44b0e9467f"
-    },
-    "1177": {
-      "sha256": "4eef97339d22718633024f60358f56ecaefb755b3c49d4538b724fb33af40e09",
-      "small_sha256": "8854b33b91682de8e023bbd79626b529be69ee709e34a96a304fabced8ad7fec",
-      "source": "https://commons.wikimedia.org/wiki/File:Tel_Aviv_Magen-david-Sq_panorama.jpg",
-      "author": "Unknown",
-      "licence": "Public domain"
     },
     "1178": {
       "sha256": "79b24f335e5e77fd5689b9c5711fe90a11b46e63fda2972547cbfd26c2029b24",
@@ -5009,13 +4834,6 @@
       "sha256": "29232fbad5d59f8da8a9c458fcb4bdb8205f263b49f664e9b27dbb932918d6c6",
       "small_sha256": "bccb8e5a5974377af27962dcfa46c21fca99519fb222773a5a9bd030bbc51c61"
     },
-    "1231": {
-      "sha256": "7c3b174392e4508ae4e374ecd2b6027c7749916e02c0a9eaa031d5fd54222250",
-      "small_sha256": "9c09ac032c883eac8fe15a711ae4e8cbb824c0d4f54724d2be459fb97608494d",
-      "source": "https://commons.wikimedia.org/wiki/File:Solomon_Mikhoels_(1938).jpg",
-      "author": "Mosfilm",
-      "licence": "Public domain"
-    },
     "1232": {
       "sha256": "7fefb287284f37ca8c46bc57ecc1b0d8064e1233c52c290991c55797d1667848",
       "small_sha256": "f9d698b457147d4eebd06bb6e322008dff7db266a5ef91acd04a4a5c72b4dcfd",
@@ -5028,13 +4846,6 @@
     "1235": {
       "sha256": "b8ac8f118f19ac3e3a4cb8272d7c46a6f87f04bed9881ac8b460acad13bdf38e",
       "small_sha256": "70c73762a8df99b6a18c19f26b0d06788aa8c08c6f7c5d862e2a50f15b880d58"
-    },
-    "1236": {
-      "sha256": "b3c53aa9886c20dfdc8c65423a1398f62421ed6133ac46c449357333daaf63d2",
-      "small_sha256": "17c72dd92078ba861c1ec7085e0830b9914a7ab2eb37a59a6dd03f44f43d3689",
-      "source": "https://commons.wikimedia.org/wiki/File:Milano,_Duomo_with_Milan_Cathedral_and_Galleria_Vittorio_Emanuele_II,_2016.jpg",
-      "author": "Steffen Schmitz",
-      "licence": "CC BY-SA 4.0"
     },
     "1237": {
       "sha256": "eef9648cc9d7ace362d0ce9fa1532c4d8b291849d5a5ff3b1ec43dc78c62d0e5",
@@ -5121,13 +4932,6 @@
       "sha256": "c7096a6c9f90cf23030d8833ded3346b9197d2927aa729f900d61bdd810aff66",
       "small_sha256": "89f63e7f1dcc0b0851fa744d188d89881f3914312bf0d8b133ea61f1117e1508"
     },
-    "1259": {
-      "sha256": "d4465a1128a1e76a9ecb024ed27fd79a3d7339c124b84ab2b463d91b15be1def",
-      "small_sha256": "7f824b4b253707a9091b800a7e257e00abbbff9ed34f96e8ca2b476d94a0cb27",
-      "source": "https://commons.wikimedia.org/wiki/File:Aristides_de_Sousa_Mendes,_1940.jpg",
-      "author": "Unknown photographer",
-      "licence": "Public domain"
-    },
     "1260": {
       "sha256": "271ee4b7ffd498720764f88e2bb43e4082aaa0e7b8ed703df2768924a44f423a",
       "small_sha256": "e08070048bf43afd3a37f11803a248626d1431ea92b59daf4f9defef4cf27828"
@@ -5198,13 +5002,6 @@
       "sha256": "d791cdf393611819d4d92c5d68693682bdd07c7a9579dc3252d3afaa81269457",
       "small_sha256": "7dbbe8e2e997b4e7da2ef51017df2d19cad3b81583324078b7f8ac3a236dd331",
       "caption": "Jacob crossing the Jabbok at night"
-    },
-    "1278": {
-      "sha256": "964ed4c27adcfbb5e2fe176d0e339a8c8fa1db37d54b927fb21cd19389cc9bb6",
-      "small_sha256": "4468c1412a81121dabb73d760a31a6cf6c933e23528651cd4d1f76d91e50f209",
-      "source": "https://commons.wikimedia.org/wiki/File:A_VIEW_OF_KIBBUTZ_MAOZ_HAIM_IN_THE_BEIT_SHEAN_VALLEY._%D7%9E%D7%A8%D7%90%D7%94_%D7%9B%D7%9C%D7%9C%D7%99_%D7%A9%D7%9C_%D7%A7%D7%99%D7%91%D7%95%D7%A5_%D7%9E%D7%A2%D7%95%D7%96_%D7%97%D7%99%D7%99%D7%9D_%D7%91%D7%A2%D7%9E%D7%A7_%D7%91%D7%99%D7%AA_%D7%A9%D7%90%D7%9F.D827-107.jpg",
-      "author": "Zoltan Kluger",
-      "licence": "Public domain"
     },
     "1279": {
       "sha256": "ef2a37fd8d0b920a1c24b1c5aaa7cf67d3babe97cabae40308617aa230ca50d5",
@@ -5698,13 +5495,6 @@
       "sha256": "1edad74bdad5b71369e07d085df3786cf13c1c18c69ac32d9615cde9a5db786d",
       "small_sha256": "10d8406d9ff513f52d57f9822508e265c441db52031ed4ef9e529dd7bebfd035"
     },
-    "1412": {
-      "sha256": "c4861e067a6761e64d1491134147bae94dbcc2734f336887d6751ce9dceb55cc",
-      "small_sha256": "59e1df53ec24bb7ad21b90e7f77015a3683e4965a697e216aabd9e553bdb97a6",
-      "source": "https://commons.wikimedia.org/wiki/File:The_Ship_Struma.jpg",
-      "author": "Unknown author",
-      "licence": "Public domain"
-    },
     "1413": {
       "sha256": "d5fc93920872b233661ca8523e62de3b0a8b76873b1e722428bcaa687e77aaf5",
       "small_sha256": "ba123f10b25b01de78b1952cd5e02b09df2adde86268f750ed7e732359e65c30",
@@ -6004,13 +5794,6 @@
       "sha256": "7530760d8720d0d93b681a396f8a877e361a0b80eebfdd746c514dab27978b27",
       "small_sha256": "e47883a5e8a0b4231cd90a84681922464395d676974f1916c4433320bb3fddd6"
     },
-    "1486": {
-      "sha256": "8f84dcdc36edd58cad069eb8f095162407d89513e65c34d10bdc518e220f4431",
-      "small_sha256": "763acdd52e2c69f007033eb54f26c4257ece5657707a7ea0f3ab6b9e8b7e3d96",
-      "source": "https://commons.wikimedia.org/wiki/File:Kibbutz_Amir_entrance.jpg",
-      "author": "Tzafrir",
-      "licence": "CC BY-SA 3.0"
-    },
     "1487": {
       "sha256": "58f8bb9458c8bd13ca7453255b806bbdfdfe985784ccfa964370c48f8823c1f0",
       "small_sha256": "8f2aa631827e73e4c0d6516940fd159cd1724b92768984311ce172af381e9cb9"
@@ -6091,13 +5874,6 @@
       "small_sha256": "e42b97c9d7ac5a5cdd47b97a786197517d6d8f0a017dac7eebbf6883c6f05665",
       "caption": "Street number 84, in Hebrew letters"
     },
-    "1506": {
-      "sha256": "17b1ea83489f80ea164ec474067402e69abe031a6e1ed97b0360dfb77379d9e8",
-      "small_sha256": "3ec7ca9d470af31d12f17725d6e96db6f8080af671c0e89eefb37e6a4588c14b",
-      "source": "https://commons.wikimedia.org/wiki/File:Pduyim.jpg",
-      "author": "Orrling",
-      "licence": "CC BY-SA 3.0"
-    },
     "1507": {
       "sha256": "e356fa1e3bafed3788714406e11fb7cb2a9fc05cf5376657fdb16ef662541482",
       "small_sha256": "befe507e9e50d7baa28bd82148fa344861097c7d9a038343ceebdfb709c71bcf"
@@ -6105,13 +5881,6 @@
     "1508": {
       "sha256": "447c8be665702387aa7e7e66ea9558266208badf0f73d92783297595b8882a55",
       "small_sha256": "7650a11614435b0920ce17c6b7b3c94736edc65202b0293ffd5e83c9764b61f0"
-    },
-    "1509": {
-      "sha256": "ad438401f3c1d55017bea7bf7edba0d3a76c276cd083a87c16afab83e2c800ab",
-      "small_sha256": "77d56f6cf03a288101c002dc1b46344b1e85e9c7ca297de1bdad54b85181f035",
-      "source": "https://commons.wikimedia.org/wiki/File:Emil_Feuerstein._Leksikon_toldot_ha-enoshut.jpeg",
-      "author": "Unknown author",
-      "licence": "Public domain"
     },
     "1510": {
       "sha256": "979e028f53575b2fd029380ac7c570bdd360ebcfbc4849a123dc6bc4386e3d97",
@@ -6470,13 +6239,6 @@
       "sha256": "24eb7de9d58d571a2f2089ebeaddc815df539e3ce2356bc296c77075e1408384",
       "small_sha256": "28202263835160f7ba44df48e9aaefd667b8ba8a61e172bea00a9ccca4286792"
     },
-    "1599": {
-      "sha256": "142f673ab88f8b0254ef52094cd07d9b263febf91816094835c518c89f11f031",
-      "small_sha256": "e3fc50d26c7507cde70f216f12d480a55a1cf5a4c4eb244fd98b82583dac3312",
-      "source": "https://commons.wikimedia.org/wiki/File:The_Daughters_of_Zelophehad.jpg",
-      "author": "illustrator for The Bible and Its Story Taught by One Thousand Picture Lessons",
-      "licence": "Public domain"
-    },
     "1600": {
       "sha256": "17ef135e5e24fec8b92dafda951a70d83a15028282eecf3d1be4693321de2ac5",
       "small_sha256": "d7df20975f0ff99db704cc1201991d69e6952cbc6600c7642adc8cd2d87c28e1",
@@ -6766,13 +6528,6 @@
     "1664": {
       "sha256": "97bb81070f5674b79248ac292b834e6a0eb0818e0d7d15b82a08202277b76047",
       "small_sha256": "636be7fee0b56bef08e7d3a92aac0439a231dcd86b261195435b2c2c6b05c32f"
-    },
-    "1665": {
-      "sha256": "5a4a2f0e921eff72e02ba8d392ca812949bb906b261f26cf066092851dd124d4",
-      "small_sha256": "4d90e801b19dc1d2be6444e60b13fc836bb9e9610c4467ec58e46bace8c76945",
-      "source": "https://commons.wikimedia.org/wiki/File:%D7%A7%D7%99%D7%A1%D7%A8%D7%99%D7%94_%D7%94%D7%A2%D7%AA%D7%99%D7%A7%D7%94.jpg",
-      "author": "Idomeir",
-      "licence": "CC BY-SA 4.0"
     },
     "1666": {
       "sha256": "93034126163e64ae39923d7d76df8b36e560a345fb56360e6eaca48ac6b9fee6",
@@ -7474,13 +7229,6 @@
       "sha256": "bfc1e128015a3d1901ecff26a7e55b527873d8cd878721735e33db0de825b2c4",
       "small_sha256": "09ded5e4d97627a6186634f01ee7b5f028dfc3f42c4e0f86c84b2caf07f9be28"
     },
-    "1849": {
-      "sha256": "f8eaa334d5b41d3a2503eff73f6c7aa66f73c465395086bd87ad18966d87140f",
-      "small_sha256": "0a03fc1e5884122df0a9e0c1c1aa057e9af6cfe908cd9abfe3bf81d26d5def78",
-      "source": "https://commons.wikimedia.org/wiki/File:Mordechai-Haim_Stern_1965-11-19.jpg",
-      "author": "Photography department - Government Press Office",
-      "licence": "Public domain"
-    },
     "1850": {
       "sha256": "107c487a65a94220f14630cb54579fd8de86f7a99ca0592b33c0a813aadf71e9",
       "small_sha256": "c18f41d4e2a2d2a51fcb27ab0446e8b4b9c35528b5dbeccf8cbe01b19bbebeed",
@@ -7972,13 +7720,6 @@
       "sha256": "37e92226943d14480adf085eb17c5622fb95fc5038e6a42f929fb43b31fa1e5c",
       "small_sha256": "f506ad729f48ac0563f0ccb678b6cf027b452bf3228fb1821e6466014997e0af"
     },
-    "1967": {
-      "sha256": "47c35106106eadf977bfaf155a6b4800b4224b6b603192e2456a35aec9b0769d",
-      "small_sha256": "93c34d4aee06bc81e45f585beada82a6b7fb70587da1155a293d3dcc04b29224",
-      "source": "https://commons.wikimedia.org/wiki/File:Yehuda_Avramovitz.jpeg",
-      "author": "Fritz Cohen",
-      "licence": "Public domain"
-    },
     "1971": {
       "sha256": "ffc618215d46bd97c896c267818cbb31e2c46665db62e86e4f681c6f799fc017",
       "small_sha256": "41a7d223c232c26be02b1175ba7e3c20e184ed2fc25d9bda431f301b4372f79f"
@@ -7995,41 +7736,13 @@
       "sha256": "eea26ae84a676d738f8359c0bc0280f98b9ed59ff04d9b43b6a93eaa5969f8dc",
       "small_sha256": "4a0b655094c0180f2e11d8596da320ba0d192e2b2eddd9e599984c4cc3643fd3"
     },
-    "1976": {
-      "sha256": "c78f2afc80879ce2a27e6188bd1535822309ebf441baec414ab1b28f9fedc642",
-      "small_sha256": "3a17aec8217edbb92c287d6d016eb360fd014b285ce647d478030cba27e5952e",
-      "source": "https://commons.wikimedia.org/wiki/File:Avivauriportrait.jpg",
-      "author": "סטנלי בטקין",
-      "licence": "CC BY-SA 3.0"
-    },
-    "1977": {
-      "sha256": "6b6cdb11b8e0ce793dac3bf7dc016e0d98f41b29c3a6dd532fa7ee43e167ce35",
-      "small_sha256": "b03bb3ae10a48d05aa923ca53fd2f29e71b77dec86c8cd6e51dacf5a922cb8da",
-      "source": "https://commons.wikimedia.org/wiki/File:Atat%C3%BCrk_Kemal.jpg",
-      "author": "Unknown author",
-      "licence": "Public domain"
-    },
     "1978": {
       "sha256": "36d1fcc25f5d49cc85d6478e78a830eddbe7d5e32eb0690d10c2e92bb01eb779",
       "small_sha256": "8d71aba38bf3f9989fb65745ac64eb90fa7c1fc7cdd8824665b461475b287928"
     },
-    "1979": {
-      "sha256": "6b6953be09c815b4b20cf464851da2b03f90fcfbcfb93132b4cbee9e111e8326",
-      "small_sha256": "1a38b13c2d5e33b2ecbd81da8066b2fc5351577f11fd216589b86fc715f11ab9",
-      "source": "https://commons.wikimedia.org/wiki/File:Elhanani002.jpg",
-      "author": "Talmoryair",
-      "licence": "Public domain"
-    },
     "1980": {
       "sha256": "5130ed6f98ef52a7e8b70cb318b7b4cd2fccc28e3aee3518f0e5dbf1af16e0be",
       "small_sha256": "83db110fe2d5b7efd6263a8d749a27960d2c5b0e1a77e76326fb28e064d82b44"
-    },
-    "1981": {
-      "sha256": "293e4bf935c1c345fa9514831d112e82eec082d93e2090a595ef640974f3c437",
-      "small_sha256": "9fdd1d1478a548bd7ed44de10e93a44fcea700f783196621a4f0bc43cf74fe53",
-      "source": "https://commons.wikimedia.org/wiki/File:Miryam_eliash_02.jpg",
-      "author": "נדב דוד",
-      "licence": "CC BY-SA 4.0"
     },
     "1982": {
       "sha256": "b63d5ec8388aa29a62b16752148318ff145e05cbdac693dc43f6b010bed5e802",
@@ -8059,13 +7772,6 @@
       "sha256": "b48a6ebf641f2cc1455f7198801c7f4285a4eb717129490c12089944ad77cb93",
       "small_sha256": "8d00a098d7595dd2ceb7152513854f4b2cef9e89db313176a9b1d816bb30a79c"
     },
-    "1989": {
-      "sha256": "daa773b89a6d91795e0a93ea4c3363979843b2668f57be99aed032f58db2b91a",
-      "small_sha256": "d738a768171762ad0ee55c58af2ed9aa04a8738c209285145998dbe09aa239b1",
-      "source": "https://commons.wikimedia.org/wiki/File:Niels_Bohr.jpg",
-      "author": "The American Institute of Physics credits the photo [1] to AB Lagrelius & Westphal , which is the Swedish company used by the Nobel Foundation for most photos of its book series Les Prix Nobel .",
-      "licence": "Public domain"
-    },
     "1991": {
       "sha256": "0463b778059e53cffc5b105e7be1c72690c452868f43c7b9fd9c712a9c803dea",
       "small_sha256": "b986310864876b836ab651d104af09ebb8bd00ec2f14bc6e63263fd052404336"
@@ -8078,23 +7784,9 @@
       "sha256": "67e626a08cf9dc9dfe663241ce791445bfd12012c1a304579e4d34c801e27a6b",
       "small_sha256": "9e78c2a2e1c5aba26e2f2c14ebe19dc2a063f99ceeca2f2a1ccd309a683bd690"
     },
-    "1994": {
-      "sha256": "46b4d3c2b512b2dd8125bf930e877c7286d1949aaffd3d2b881237e04a297a47",
-      "small_sha256": "bce1aaa8e47f4649d8369cbc9d269a2cde81d93bbbb1041ca366b81d15c75866",
-      "source": "https://commons.wikimedia.org/wiki/File:THE_GERMAN_ZIONIST_LEADER_BLUMENFELD_SPEAKING_DURING_THE_DINNER_FOR_THE_FRIENDS_OF_THE_HEBREW_UNIVERSITY_IN_TEL_AVIV._%D7%90%D7%A8%D7%95%D7%97%D7%AA_%D7%A2%D7%A8%D7%91_%D7%9C%D7%9B%D7%91%D7%95%D7%93_%D7%99%D7%93%D7%99%D7%93%D7%99_%D7%94%D7%90%D7%95%D7%A0%D7%99%D7%91%D7%A8%D7%A1%D7%99%D7%98.jpg",
-      "author": "Zoltan Kluger",
-      "licence": "Public domain"
-    },
     "1995": {
       "sha256": "042c466fbc0078ef8153249a7a9727dda758afc80223bb7741ad7297676159d5",
       "small_sha256": "4b91bb7636bcc3c8d05222d642540701ee8387c877ebc0256295218c6a76c3ac"
-    },
-    "1996": {
-      "sha256": "15aa4b09511ba01b1ca92d87f93f3db30bd65357f219009b9f5bb85f483fb803",
-      "small_sha256": "c3e62538b90fb60a15a6239f864f14e111eb835eecf8a60de6f831e2b5af56a5",
-      "source": "https://commons.wikimedia.org/wiki/File:Aluf_Haim_Ben-David.jpg",
-      "author": "Unknown author",
-      "licence": "Public domain"
     },
     "1997": {
       "sha256": "17d4f2db4f829adf7652f42b8edacd941c6060366cbf099bf44634fe3b413f11",
@@ -8116,20 +7808,6 @@
       "sha256": "14c8147420a5b492afd835b32628615982edc28b645e13507e91ed59035c0e78",
       "small_sha256": "d3bd4fa8bb639332581148cbba9a83580d90e086f191815dc05a497ca8ee1172"
     },
-    "2002": {
-      "sha256": "9aad3d014e979bc63b63880d42396890ce963d7f53be703225fd3a15fcbfc178",
-      "small_sha256": "ca74135bda541f9f6a53b163e9866b623e338f7dc4df2519f50d29a7c55372aa",
-      "source": "https://commons.wikimedia.org/wiki/File:Yohai_Ben_Nun,_Arieh_Atzmoni,_Emil_Brig.jpg",
-      "author": "David Eldan",
-      "licence": "Public domain"
-    },
-    "2003": {
-      "sha256": "7b8a39597a6264e3d9f5c362d3d14b2e2aa5166feb77ad6db58630fc908bc70e",
-      "small_sha256": "1559fcd6db5fe6318db9add8ff775fc172106efc3ec3f53d5c1a3cda31208677",
-      "source": "https://commons.wikimedia.org/wiki/File:IsaiahBerlin1983.jpg",
-      "author": "Rob C. Croes (ANEFO)",
-      "licence": "CC0"
-    },
     "2004": {
       "sha256": "8b95a1b0b1a8c6e06f3807bea8347b9959a8c24e097668e0424443664ee8c5a6",
       "small_sha256": "51690a4a56a56d448ec750569b0f730e4ae4ae564c7013452f7e618eaf6d42a2"
@@ -8137,13 +7815,6 @@
     "2005": {
       "sha256": "7107bd98028e26deb829ade1674595b787c4383bb2c43172ec03a47aa3b8a116",
       "small_sha256": "8abe2fa080245a4336ce344efea7bc6bf8429dc32f2af0b769e7ef2d2938cda2"
-    },
-    "2006": {
-      "sha256": "a92bee257d529741e74a312fc810955a1760d24c4bd2c55a33338786bae4bba4",
-      "small_sha256": "d08df1be35e667762bbdd4db50629cafde33216a1ad6fe8989ef45e8cbed01df",
-      "source": "https://commons.wikimedia.org/wiki/File:Uri_Gordon.jpg",
-      "author": "Avi1111 dr. avishai teicher",
-      "licence": "CC BY-SA 4.0"
     },
     "2008": {
       "sha256": "d83a168ae9428c5aa323e4a39d1783c219a21af2bcb3f2b0e86d087660b8ea96",
@@ -8193,30 +7864,9 @@
       "sha256": "fc0ea8bf54b2e5ec9f9437cbe28876b76da6dcb9622b3189cac6b3e4044b927c",
       "small_sha256": "e12415b59a955efc7eca4a42e50c1210b6f3dfaed1806a6f70a8e843b284c773"
     },
-    "2021": {
-      "sha256": "bf768450e9cd06cf9d787c01c1f2189afe37547832c8d6798c15ba271e605d1e",
-      "small_sha256": "250b40a7075885bdc9fe3f14237db0ddf45c0200a29837222a79cda03f3f5c60",
-      "source": "https://commons.wikimedia.org/wiki/File:ALUF_MORDECHAI_HOD.jpg",
-      "author": "Ilan Bruner (אילן ברונר)",
-      "licence": "Public domain"
-    },
-    "2023": {
-      "sha256": "f0cde920e2dd48c5ce3c5e2167025c7a951a2a5fbb7c1bff1b98784ee60fdbfa",
-      "small_sha256": "0000b19ec0c5c44f7b3c960fe97ad41456f9e14b825bf407d2072fe660871675",
-      "source": "https://commons.wikimedia.org/wiki/File:Fromental_Halevy_by_Etienne_Carjat-crop.jpg",
-      "author": "Etienne Carjat",
-      "licence": "Public domain"
-    },
     "2024": {
       "sha256": "433c8ea9eef8e265eccfc5110ff849b898f18cc7dceea194003cc5a956153d3c",
       "small_sha256": "bf46cd2d04a10753ba3396d23391db4f813862dd26a51e0a7d0f2fc919c46890"
-    },
-    "2025": {
-      "sha256": "ae09507fbdd0eda756d575b77f7c109bd477c6327cf15fb30ae81bfc35cf1e82",
-      "small_sha256": "36a4b04dce6b3ce9406ac424545de390ac5c8dc50899879cd1b862495f75374e",
-      "source": "https://commons.wikimedia.org/wiki/File:Joseph_Hertz_(FL12337872).jpg",
-      "author": "Rotary Photographic Co Ltd (active 1897-1916)",
-      "licence": "Public domain"
     },
     "2027": {
       "sha256": "cf8faa370575692e3fc46c4d242ac7ee95d43571d4cd6bf8376b737cab9fc8c8",
@@ -8225,13 +7875,6 @@
     "2028": {
       "sha256": "7bd46b7e69825215275a90588f0665be52119141d76c8d68b4b7e7aa0145fc33",
       "small_sha256": "09278f904526f7546d6e8b8d443e532cd52006c8b9d2f3da76703168d7dd1850"
-    },
-    "2029": {
-      "sha256": "1456bc8c3a76471a20d3518624df99e966ba520b811adfa736ab11d6ee22e7aa",
-      "small_sha256": "28fe43f99281b4152d316b9a828dca0e7e3528237119dc8c021b6a9804ead824",
-      "source": "https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_146-2005-0119,_Kurt_Weill.jpg",
-      "author": "Unknown",
-      "licence": "CC BY-SA 3.0 de"
     },
     "2030": {
       "sha256": "cd6c98d11d5810b38fc93fbdbb197dd7df0ce325711e912b2a27ffd1f2320256",
@@ -8265,13 +7908,6 @@
       "sha256": "d4de2251b5d4162f5b78faf68df0c364813a76731173dcbf2184bd182c5229e3",
       "small_sha256": "383213cec115d664daffa5c4e12f288b96baad399cbacae84924b150baabeb20"
     },
-    "2040": {
-      "sha256": "2463eea0fdd3bdee601271bc1248ec44d500ace32e8d0a74667ad91e7d1cfd00",
-      "small_sha256": "a16276ce6a6a682fd03df0259dde07f326c8e3260725ed5c0944b0698aeb1d9b",
-      "source": "https://commons.wikimedia.org/wiki/File:%D7%A8%D7%91%D7%99_%D7%A9%D7%9E%D7%A2%D7%95%D7%9F_%D7%97%D7%9B%D7%9D.jpg",
-      "author": "Unknown author",
-      "licence": "Public domain"
-    },
     "2041": {
       "sha256": "2153ab8f60b13b9785870547250653a9bbc27e11017df2c4abe7dba0f7c3853f",
       "small_sha256": "722535395c63c10eba83b5fc342a1700696d5370ca34a672995ee28da4084aa2"
@@ -8283,13 +7919,6 @@
     "2044": {
       "sha256": "605fc79c35e1247eceee10f5eb9485868270054e9f2d34823ca3c1e33da42040",
       "small_sha256": "48d301d78f1d0ab7428754ce0eedbb7ef6001a9a116ca43cac346fbaad7e7dc3"
-    },
-    "2045": {
-      "sha256": "3ef31ff7705162abbf6dcd97c5c2b4ec9c084e1509ed8bbc42596fcab1a20fc1",
-      "small_sha256": "106c94947c4e5bcbca0dfa660a7ecd61be0e90980f830d824daa8dbf936e40c7",
-      "source": "https://commons.wikimedia.org/wiki/File:Moshe_Tov.jpg",
-      "author": "Unknown author",
-      "licence": "Public domain"
     },
     "2046": {
       "sha256": "2d283099e7d925fdd3b4e78a74bbbd590d9634d2ec8ec2b4e76ff7b6bf46232e",
@@ -8337,13 +7966,6 @@
       "sha256": "d3b066688eb7dca236aec28cfd0158f701b5caa235fd303d03f6c8d2e4ed3e4e",
       "small_sha256": "cf62b65ccf130f8bac91790ce9b25d8960b4e60abe4eaeee58a161f63316696b"
     },
-    "2058": {
-      "sha256": "3c21f4d05a4634cc2022ce2fede20abb23ab1eb14a99c4ccd09b5a263d8d3d55",
-      "small_sha256": "220cf4b906035094a20e14e357f4fc164a6eda258c2f6493bbb9f4211f89b195",
-      "source": "https://commons.wikimedia.org/wiki/File:Sara_Levi-Tanai_(990044343010205171)_(cropped).jpg",
-      "author": "Israel Press and Photo Agency (I.P.P.A.) photographer",
-      "licence": "CC BY 4.0"
-    },
     "2059": {
       "sha256": "b14f42fb8bb61c47f148ef196e4ef4e69324f1fcf36e67a15fc7a550d5c026d9",
       "small_sha256": "934fba25f2b4e7231279598606c9440c10acaef7ae0dffee6f12d047777f83be"
@@ -8384,13 +8006,6 @@
     "2070": {
       "sha256": "aa4d3ea9099cf1a8a6a526ba9d7a250deebc10540a4e11d96385ff3032ee01e5",
       "small_sha256": "982cc40f816d441534d5a217bb2478979e567d97cf5916a1b96af57167a05d97"
-    },
-    "2072": {
-      "sha256": "cbfff9fce69599cdb67362b32e08fb6d8e1158c7714c6362d9933512b1b0a363",
-      "small_sha256": "6f13b5510fbf3d8ef5170fe79c46d493044f75908d797d339c1ecae403581af1",
-      "source": "https://commons.wikimedia.org/wiki/File:Anitta_M%C3%BCller-Cohen.jpg",
-      "author": "The Shvadron collection of the National Library of Israel",
-      "licence": "Public domain"
     },
     "2073": {
       "sha256": "f72a59f0bf5f67729c0b0924b0a641e6faba8a79bc783ebd5958088e9ad1ae35",
@@ -8433,23 +8048,9 @@
       "sha256": "b66a0d446cb1b4af8b8f8710f61f123001c1550b657d217cc1c44640390043d8",
       "small_sha256": "a909b114f9fcb631ca4531ce7c4a71818ade4204eecb663af11b50abd9bf03ae"
     },
-    "2086": {
-      "sha256": "bb4d66359ee6efd48a09e2f8faca71ed89d7e19283ab33a029451126dc5ab621",
-      "small_sha256": "d4544661ae558e9f6662b9634eaabdd5d675b3ab5fb1dad492b52c30b4357e54",
-      "source": "https://commons.wikimedia.org/wiki/File:%D7%99%D7%A8%D7%95%D7%A9%D7%9C%D7%99%D7%9D_%D7%A1%D7%92%D7%9C.jpg",
-      "author": "יוסף ליאור",
-      "licence": "CC BY-SA 4.0"
-    },
     "2087": {
       "sha256": "b015694a2cb0763da0d261edbd96d0c2636be5084020a10012a0990e8f319dc2",
       "small_sha256": "7697cb8843086dc08e6c38d5bcb1c43329708352891c80be21ce60089c858782"
-    },
-    "2088": {
-      "sha256": "be06def171c953e9f21d8e907984aa2ea68b7f8d811df4f41ec4185cbaaa7fb6",
-      "small_sha256": "71614a3ba340710e7696e29aa259c0dcc3a161a4e62ad8e8def30146c635d76d",
-      "source": "https://commons.wikimedia.org/wiki/File:RIAN_archive_25981_Academician_Sakharov.jpg",
-      "author": "Vladimir Fedorenko / Владимир Федоренко",
-      "licence": "CC BY-SA 3.0"
     },
     "2089": {
       "sha256": "c8d92b0cabb5854593dd6dcc4028c6defc6d9c122500d856429f0bd5c5c0f91f",
@@ -8471,20 +8072,6 @@
     "2094": {
       "sha256": "9e61a31650d6da5eb4c08847b49ccb54659ce27d1ab0b08e03ebe4aa919820f7",
       "small_sha256": "11d221f08060240bbffba38cb302dc15d8e316578a2857eea1a130e633458c6d"
-    },
-    "2095": {
-      "sha256": "3495a9cbe965aec73440d93c9bc8b97d44e47d98c189258a9244b6ef4f3df2c6",
-      "small_sha256": "b0097b2bbe7cb38b47ce723c3bff8f9c6374e248536b405a138d8b08d537610f",
-      "source": "https://commons.wikimedia.org/wiki/File:Adam006.jpg",
-      "author": "Ezer family",
-      "licence": "CC BY-SA 3.0"
-    },
-    "2096": {
-      "sha256": "cbe0718ba8b5414a6689dbc91652153b1024becd2e4ff388899f1640dfd71948",
-      "small_sha256": "bcb9689504479c68ed756f6b0fb23f0264f1f2e2e4b2771e7723f10b61d03028",
-      "source": "https://commons.wikimedia.org/wiki/File:Saadia_Amiel_(997009326862005171).jpg",
-      "author": "Boris Carmi",
-      "licence": "CC BY 4.0"
     },
     "2097": {
       "sha256": "b6414db5d3fd7a9dc1461f9bd4f339197677871e7c588c5a84c30bb88b7adcbe",
@@ -8546,13 +8133,6 @@
       "sha256": "ae8d6b2ee353a88074a5a184cd2aa49384c92b1170fb6629ba6dbaf956e17499",
       "small_sha256": "4d625fc87e1528e7a3679ecea04f7969cf1ff2295be19f390c45460b9f7e5ddf"
     },
-    "2115": {
-      "sha256": "ffb7147a147802965d291c27008889d892d2b58456fd805d63e332cc30a68c52",
-      "small_sha256": "0dc78b853e36ab9ce931143a044a9c023fa6c64fc2cb558eb8319b69a8caccb8",
-      "source": "https://commons.wikimedia.org/wiki/File:Habima_Bust.jpg",
-      "author": "Talmoryair",
-      "licence": "Public domain"
-    },
     "2116": {
       "sha256": "a29ad536b421ae78089cdd80724e82ef53eca7e68c73d127bff16bf74046b2da",
       "small_sha256": "e30689769149ddc825dfe419d7e27d8a3c050bcec11a6dbd0e89dde30e7cd3e0"
@@ -8609,13 +8189,6 @@
     "2132": {
       "sha256": "27d1e8813c8f0bfd58bf123dcb147d1b2882c9c04fca864ae1c2dd6fe21db3fc",
       "small_sha256": "3b529651bd6b86db334cf0e0fd5d8b2ae84e321d20cd97a3141c3ba543cfe2d6"
-    },
-    "2134": {
-      "sha256": "899fad94a1b3345c09c7054c6eb4327ae06c6f7b7ffc91eb304f2d7dc9728bb3",
-      "small_sha256": "bd6ca44091142f07f310b45b4ae8d9566d404e8a5bde9e2928b57b6d66ea8f37",
-      "source": "https://commons.wikimedia.org/wiki/File:PikiWiki_Israel_10_8890191dc2b5bb4f2597fac6e05622d2.JPG",
-      "author": "לא נמסר",
-      "licence": "Public domain"
     }
   }
 }

@@ -352,7 +352,7 @@ Each story shows an image of who or what it's about, painted with Gemini ([ADR 0
 - `small_sha256`: the SHA-256 of the smaller file, on R2 in the same place, which is the one the app shows. It's the same 768 pixels square, compressed more, so it's about half the size ([ADR 0056](../docs/adr/0056-show-smaller-images-and-keep-the-originals.md)). If one looks wrong, take this line out, and the app gets the original again.
 - `caption`, only if something in the image needs explaining: a few words on it, such as `Pelted with etrogs in the Temple at Sukkot`, which the app shows under it. A plain portrait has none. It says what's happening, not who it is, in at most 50 characters, to fit on one line, with no full stop. Give it to `add-image` with `--caption`.
 
-Some stories that no street tells, so the app doesn't have them, still list a photo from Wikimedia Commons, with its `source`, `author` and `licence`. The app shows no credit under an image, so paint one for a story like that before a street tells it.
+A few stories that no street tells, so the app doesn't have them, list an image too, ready for if a street ever tells them.
 
 A story with no image is left out. To add one, or change the one a story has, save the image into `out/`, which git ignores, and crop it:
 
