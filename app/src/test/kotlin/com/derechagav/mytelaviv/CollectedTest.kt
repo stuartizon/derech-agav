@@ -2,6 +2,7 @@ package com.derechagav.mytelaviv
 
 import androidx.compose.ui.graphics.Color
 import com.derechagav.stories.Stories
+import com.derechagav.stories.Story
 import com.derechagav.stories.StoryGroup
 import com.derechagav.stories.StoryImage
 import com.derechagav.stories.StorySubgroup
@@ -60,8 +61,26 @@ class CollectedTest {
         val group = collected.groups.single()
         assertEquals(2, group.heard)
         assertEquals(3, group.all)
-        // Thinkers has no story heard yet, so it stays a surprise.
-        assertEquals(listOf(CollectedSubgroup("Leaders", heard = listOf(dizengoff, herzl), all = 2)), group.subgroups)
+        val leaders = CollectedSubgroup("Leaders", heard = listOf(dizengoff, herzl), all = 2)
+        val thinkers = CollectedSubgroup("Thinkers", heard = emptyList(), all = 1)
+        assertEquals(listOf(leaders, thinkers), group.subgroups)
+    }
+
+    @Test
+    fun `subgroups with a story heard come before the rest, each in the group's own order`() {
+        val group = StoryGroup(
+            "Zionists", Color.Blue, StoryImage("file:///herzl.webp"),
+            listOf(
+                StorySubgroup("Thinkers", emptyList()), StorySubgroup("Leaders", listOf(herzl)),
+                StorySubgroup("Banks", emptyList()), StorySubgroup("Founders", listOf(dizengoff)),
+            ),
+        )
+
+        fun order(vararg heard: Story) = CollectedGroup.of(group, heard.toList()).subgroups.map { it.name }
+
+        assertEquals(listOf("Leaders", "Founders", "Thinkers", "Banks"), order(dizengoff, herzl))
+        assertEquals(listOf("Founders", "Thinkers", "Leaders", "Banks"), order(dizengoff))
+        assertEquals(listOf("Thinkers", "Leaders", "Banks", "Founders"), order())
     }
 
     @Test
@@ -72,7 +91,7 @@ class CollectedTest {
 
         val collected = Collected.of(walked = listOf(404), stories = stories)
 
-        assertEquals(listOf(CollectedGroup("Places", Color.Red, view, all = 2, subgroups = emptyList())), collected.groups)
+        assertEquals(listOf(CollectedGroup("Places", Color.Red, view, all = 2, listOf(CollectedSubgroup("Cities", heard = emptyList(), all = 2)))), collected.groups)
     }
 
     private fun street(id: Int, vararg neighborhoods: String) =

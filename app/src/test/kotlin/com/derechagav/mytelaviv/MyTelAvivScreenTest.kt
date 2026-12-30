@@ -207,7 +207,7 @@ class MyTelAvivScreenTest {
         stories = listOf(herzl),
         groups = listOf(
             CollectedGroup("Zionists", Color.Blue, StoryImage("file:///herzl.webp"), all = 286, listOf(CollectedSubgroup("Herzl's circle", listOf(herzl), all = 11))),
-            CollectedGroup("Places", Color.Red, StoryImage("file:///jaffa.webp"), all = 201, subgroups = emptyList()),
+            CollectedGroup("Places", Color.Red, StoryImage("file:///jaffa.webp"), all = 201, listOf(CollectedSubgroup("Kibbutzim", emptyList(), all = 43))),
         ),
     )
 
@@ -242,13 +242,14 @@ class MyTelAvivScreenTest {
     }
 
     @Test
-    fun `a group with no story heard only says so`() {
+    fun `a group with no story heard shows its subgroups`() {
         show(grouped)
 
         scrollTo("Places")
         composeRule.onNodeWithText("Places").performClick()
 
-        composeRule.onNodeWithText("No stories collected from this group yet").assertIsDisplayed()
+        composeRule.onNodeWithText("Kibbutzim").assertIsDisplayed()
+        composeRule.onNodeWithText("0 of 43").assertIsDisplayed()
         composeRule.onAllNodesWithText("Your stories collect here").assertCountEquals(0)
     }
 
