@@ -456,15 +456,19 @@ class WalkTest {
     }
 
     @Test
-    fun `waits for a story that's playing before timing out`() {
+    fun `the 20 minutes only start once a story stops playing`() {
         runBlocking { walk.start() }
         fixes.take(60).forEach(walk::onFix)
         now += 25 * MINUTE
 
         assertFalse(walk.endIfTimedOut())
-        assertEquals(MINUTE, walk.millisUntilTimeout())
+        assertEquals(20 * MINUTE, walk.millisUntilTimeout())
 
         walk.playback.pause()
+        now += 19 * MINUTE
+        assertFalse(walk.endIfTimedOut())
+
+        now += MINUTE
         assertTrue(walk.endIfTimedOut())
     }
 

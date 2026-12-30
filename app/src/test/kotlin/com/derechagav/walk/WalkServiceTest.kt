@@ -473,7 +473,7 @@ class WalkServiceTest {
     }
 
     @Test
-    fun `the walk checks again later while a story is playing, then ends`() {
+    fun `the walk goes on while a story is playing, and ends 20 minutes after it stops`() {
         startWalk()
         walkAlong(alongNordau)
 
@@ -482,6 +482,9 @@ class WalkServiceTest {
 
         walk.playback.pause()
         stayStill(minutes = 2)
+        assertTrue(walk.inProgress)
+
+        stayStill(minutes = 19)
         assertFalse(walk.inProgress)
         assertNotNull(walkTimedOutNotification())
     }
