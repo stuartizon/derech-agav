@@ -46,9 +46,9 @@ import java.time.ZoneId
  * Each street whose story starts is saved in [walked], in [scope], so it stays colored in once
  * the app closes, unless you [resetProgress].
  *
- * A walk times out, when asked to [endIfTimedOut], once you've stayed in one place for
- * [Stillness.TIMEOUT_MILLIS] and not used the app or heard a story for as long either, so one
- * you've forgotten doesn't run the battery down.
+ * A walk times out, when asked to [endIfTimedOut], after
+ * [Stillness.TIMEOUT_MILLIS] without moving or hearing a story, so one you've forgotten doesn't
+ * run the battery down.
  *
  * Ending a walk after its first story sums it up in [summary], until it's dismissed or the next
  * walk starts. It's kept only while the app runs, so a summary never turns up later.
@@ -147,16 +147,8 @@ class Walk(
     /** How long you've stayed in one place on this walk. */
     private var stillness = Stillness(clock())
 
-    /** When you last used the app, or its controls on the lock screen or earbuds. */
-    private var lastInteractionAt = 0L
-
     /** When a story last stopped playing. */
     private var lastPlayedAt = 0L
-
-    /** Notes that you've just used the app, so the walk doesn't time out soon after. */
-    fun onUserInteraction() {
-        lastInteractionAt = clock()
-    }
 
     /** The IDs of the streets walked before the app opened, once [loadWalked] has read them. */
     private var walkedBefore: Set<Int> by mutableStateOf(emptySet())
@@ -298,8 +290,8 @@ class Walk(
     fun end() = end(timedOut = false)
 
     /**
-     * Ends the walk if you've stayed in one place, without using the app or hearing a story, for
-     * long enough, and says whether it did.
+     * Ends the walk if you've gone long enough without moving or hearing a story, and says whether
+     * it did.
      */
     fun endIfTimedOut(): Boolean {
         if (!inProgress || millisUntilTimeout() > 0) return false
@@ -308,13 +300,13 @@ class Walk(
     }
 
     /**
-     * How long, in milliseconds, until the walk times out, if you don't move, use the app or hear
-     * a story meanwhile. While a story is playing, that's always the whole time.
+     * How long, in milliseconds, until the walk times out, if you don't move or hear a story
+     * meanwhile. While a story is playing, that's always the whole time.
      */
     fun millisUntilTimeout(): Long {
         val now = clock()
         val playing = playback.nowPlaying?.playing == true
-        val lastActiveAt = if (playing) now else maxOf(stillness.since, lastInteractionAt, lastPlayedAt)
+        val lastActiveAt = if (playing) now else maxOf(stillness.since, lastPlayedAt)
         return (lastActiveAt + timeoutMillis - now).coerceAtLeast(0)
     }
 

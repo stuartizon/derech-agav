@@ -50,8 +50,7 @@ class StorySessionTest {
     }
 
     private val playback = Playback(narrator)
-    private var interactions = 0
-    private val session = StorySession(RuntimeEnvironment.getApplication(), playback, onUserInteraction = { interactions++ })
+    private val session = StorySession(RuntimeEnvironment.getApplication(), playback)
 
     @After
     fun tearDown() = session.release()
@@ -62,27 +61,6 @@ class StorySessionTest {
     private fun playDizengoff() {
         playback.onStreet(dizengoff, "Dizengoff Street")
         idle()
-    }
-
-    @Test
-    fun `reports lock screen and earbud buttons as user interactions, but not for a story starting by itself`() {
-        playDizengoff()
-        assertEquals(0, interactions)
-
-        press(KeyEvent.KEYCODE_HEADSETHOOK)
-        assertEquals(1, interactions)
-
-        for (button in listOf<() -> Unit>(
-            { session.callback.onPlay() },
-            { session.callback.onPause() },
-            { session.callback.onSkipToNext() },
-            { session.callback.onSkipToPrevious() },
-            { session.callback.onSeekTo(1_000) },
-        )) {
-            val before = interactions
-            button()
-            assertTrue(interactions > before)
-        }
     }
 
     /** A long story for a street walked onto after Dizengoff. */

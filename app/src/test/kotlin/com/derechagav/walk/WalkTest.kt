@@ -473,10 +473,11 @@ class WalkTest {
     }
 
     @Test
-    fun `using the app starts the 20 minutes again, though you haven't moved`() {
+    fun `playing a story on starts the 20 minutes again, though you haven't moved`() {
         walkAndPause()
         now += 15 * MINUTE
-        walk.onUserInteraction()
+        walk.playback.playPause()
+        walk.playback.pause()
         now += 15 * MINUTE
 
         assertFalse(walk.endIfTimedOut())
