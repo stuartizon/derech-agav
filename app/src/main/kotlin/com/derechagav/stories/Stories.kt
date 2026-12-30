@@ -57,17 +57,20 @@ class Stories(private val byStreetId: Map<Int, Story>, val groups: List<StoryGro
 
     companion object {
         /**
-         * Reads the stories from the downloaded [storiesFile] whose recording is downloaded to
-         * [recordingsDir], with their images, or none until it has downloaded.
+         * Reads the stories from the downloaded [storiesFile], as [fromJson] does, or none until
+         * it has downloaded.
          */
         fun read(storiesFile: File, recordingsDir: File): Stories =
             if (storiesFile.exists()) fromJson(storiesFile.readText(), recordingsDir) else Stories(emptyMap())
 
         /**
-         * Reads the stories from the stories file, [json], whose recording is downloaded to
-         * [recordingsDir], beside their images. A story whose recording isn't on the phone yet is
-         * left out, so its streets wait until it is. One whose image isn't is told without it. It
-         * throws a [JSONException] if the file is in a shape it doesn't know.
+         * Reads the stories from [json], the text of the stories file. Their recordings and images
+         * are separate files, in [recordingsDir].
+         *
+         * A story is left out if its recording or its image hasn't downloaded yet. The few stories
+         * that have no image are told without one.
+         *
+         * @throws JSONException if the file isn't laid out as this version of the app expects
          */
         fun fromJson(json: String, recordingsDir: File): Stories {
             val file = JSONObject(json)
@@ -80,6 +83,7 @@ class Stories(private val byStreetId: Map<Int, Story>, val groups: List<StoryGro
                 val story = stories.getJSONObject(i)
                 val recording = story.getJSONObject("recording")
                 val audio = File(recordingsDir, recordingFileName(recording))
+                val image = story.optJSONObject("image")
                 val subgroup = story.getString("subgroup")
                 val told = Story(
                     id = story.getInt("id"),
@@ -87,21 +91,16 @@ class Stories(private val byStreetId: Map<Int, Story>, val groups: List<StoryGro
                     sortName = story.getString("sort_name"),
                     text = story.getString("text"),
                     recording = Recording(uri = Uri.fromFile(audio).toString(), seconds = recording.getDouble("seconds").toFloat()),
-                    image = story.optJSONObject("image")?.let { image(it.getString("key"), recordingsDir, it.optStringOrNull("caption")) },
+                    image = image?.let { StoryImage(imageUri(it.getString("key"), recordingsDir), it.optStringOrNull("caption")) },
                     color = colors[subgroup] ?: throw JSONException("No group has the subgroup $subgroup"),
                 )
-                // Only now, so a story the app can't read is found before its recording downloads.
-                if (!audio.exists()) continue
+                // Only now, so a story the app can't read is found before its files download.
+                if (!audio.exists() || image != null && !imageFile(image.getString("key"), recordingsDir).exists()) continue
                 bySubgroup.merge(subgroup, listOf(told), List<Story>::plus)
                 val streets = story.getJSONArray("streets")
                 for (j in 0 until streets.length()) byStreetId[streets.getInt(j)] = told
             }
             return Stories(byStreetId, groups.map { it.of(StoryImage(imageUri(it.image, recordingsDir)), bySubgroup) })
-        }
-
-        /** The image with this [key], if it's downloaded to [dir]. */
-        private fun image(key: String, dir: File, caption: String? = null): StoryImage? {
-            return if (imageFile(key, dir).exists()) StoryImage(imageUri(key, dir), caption) else null
         }
 
         private fun imageFile(key: String, dir: File) = File(dir, "$key.webp")
@@ -115,8 +114,8 @@ class Stories(private val byStreetId: Map<Int, Story>, val groups: List<StoryGro
 }
 
 /**
- * Reads the downloaded stories, those whose recording has downloaded, in the background, first
- * switching to newer ones if they've downloaded. Call it only between walks.
+ * Reads the downloaded stories, those whose recording and image have downloaded, in the
+ * background, first switching to newer ones if they've downloaded. Call it only between walks.
  */
 suspend fun loadStories(context: Context): Stories = withContext(Dispatchers.IO) {
     storyDownload(context).switchToNewer()
