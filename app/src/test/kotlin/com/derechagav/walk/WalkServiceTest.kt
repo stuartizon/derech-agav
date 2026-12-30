@@ -3,6 +3,7 @@ package com.derechagav.walk
 import android.Manifest.permission.ACCESS_FINE_LOCATION
 import android.content.ComponentName
 import android.content.Context
+import android.app.AlarmManager
 import android.app.Notification
 import android.app.NotificationManager
 import android.content.Intent
@@ -88,6 +89,7 @@ class WalkServiceTest {
         ),
         pastWalks = PastWalks(File.createTempFile("past-walks", ".json").also { it.delete() }, CoroutineScope(Dispatchers.IO + storeJob)),
         scope = CoroutineScope(Dispatchers.IO + Job()),
+        clock = SystemClock::elapsedRealtime,
         loadCityLimit = { TestWalks.cityAroundFirstWalk },
     )
 
@@ -411,6 +413,121 @@ class WalkServiceTest {
         shadowOf(Looper.getMainLooper()).idle()
 
         assertNull(outsideNotification())
+    }
+
+    /** The notification that says the walk timed out, if it's showing. */
+    private fun walkTimedOutNotification(): Notification? =
+        shadowOf(app.getSystemService(NotificationManager::class.java)).allNotifications
+            .singleOrNull { shadowOf(it).contentTitle == "Your walk ended" }
+
+    /** Lets [minutes] pass with the phone in one place, and any alarm set for then go off. */
+    private fun stayStill(minutes: Long) {
+        shadowOf(Looper.getMainLooper()).idleFor(Duration.ofMinutes(minutes))
+        val alarms = shadowOf(app.getSystemService(AlarmManager::class.java))
+        val due = alarms.scheduledAlarms.filter { it.triggerAtMs <= SystemClock.elapsedRealtime() }.map { it.operation!! }
+        for (operation in due) {
+            app.getSystemService(AlarmManager::class.java).cancel(operation)
+            service.withIntent(shadowOf(operation).savedIntent).startCommand(0, 3)
+        }
+        shadowOf(Looper.getMainLooper()).idle()
+    }
+
+    @Test
+    fun `after 20 minutes in one place, the walk ends and a notification says so`() {
+        startWalk()
+        walkAlong(alongNordau)
+        walk.playback.pause()
+
+        stayStill(minutes = 21)
+
+        assertFalse(walk.inProgress)
+        assertTrue(shadowOf(service.get()).isStoppedBySelf)
+        assertTrue(shadowOf(locationManager).getLocationUpdateListeners(GPS_PROVIDER).isEmpty())
+        assertEquals("You hadn't moved for 20 minutes", shadowOf(walkTimedOutNotification()).contentText)
+        assertEquals(
+            MainActivity::class.java.name,
+            shadowOf(walkTimedOutNotification()!!.contentIntent).savedIntent.component?.className,
+        )
+    }
+
+    @Test
+    fun `the walk ended notification buzzes, since the phone is likely in a pocket`() {
+        startWalk()
+        walkAlong(alongNordau)
+        walk.playback.pause()
+
+        stayStill(minutes = 21)
+
+        val channel = app.getSystemService(NotificationManager::class.java)
+            .getNotificationChannel(walkTimedOutNotification()!!.channelId)
+        assertEquals(NotificationManager.IMPORTANCE_DEFAULT, channel.importance)
+    }
+
+    @Test
+    fun `after 20 minutes in one place with no story heard, the walk ends silently`() {
+        startWalk()
+
+        stayStill(minutes = 21)
+
+        assertFalse(walk.inProgress)
+        assertNull(walkTimedOutNotification())
+    }
+
+    @Test
+    fun `the walk goes on while a story is playing, and ends 20 minutes after it stops`() {
+        startWalk()
+        walkAlong(alongNordau)
+
+        stayStill(minutes = 21)
+        assertTrue(walk.inProgress)
+
+        walk.playback.pause()
+        stayStill(minutes = 2)
+        assertTrue(walk.inProgress)
+
+        stayStill(minutes = 19)
+        assertFalse(walk.inProgress)
+        assertNotNull(walkTimedOutNotification())
+    }
+
+    @Test
+    fun `the walk goes on if you've moved by the time it checks`() {
+        startWalk()
+        walkAlong(alongNordau)
+        walk.playback.pause()
+        shadowOf(Looper.getMainLooper()).idleFor(Duration.ofMinutes(15))
+        walkAlong(TestWalks.firstWalk().drop(200).take(1))
+
+        stayStill(minutes = 6)
+        assertTrue(walk.inProgress)
+
+        stayStill(minutes = 15)
+        assertFalse(walk.inProgress)
+    }
+
+    @Test
+    fun `ending the walk yourself leaves no alarm and says nothing`() {
+        startWalk()
+        walkAlong(alongNordau)
+
+        service.withIntent(WalkService.endIntent(app)).startCommand(0, 2)
+        shadowOf(Looper.getMainLooper()).idle()
+
+        assertTrue(shadowOf(app.getSystemService(AlarmManager::class.java)).scheduledAlarms.isEmpty())
+        assertNull(walkTimedOutNotification())
+    }
+
+    @Test
+    fun `starting another walk takes the walk ended notification away`() {
+        startWalk()
+        walkAlong(alongNordau)
+        walk.playback.pause()
+        stayStill(minutes = 21)
+
+        service.withIntent(WalkService.startIntent(app)).startCommand(0, 4)
+        shadowOf(Looper.getMainLooper()).idle()
+
+        assertNull(walkTimedOutNotification())
     }
 
     @Test

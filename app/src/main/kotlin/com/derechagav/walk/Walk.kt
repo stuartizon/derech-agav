@@ -48,6 +48,10 @@ import java.time.ZoneId
  * Each street whose story starts is saved in [walked], in [scope], so it stays colored in once
  * the app closes, unless you [resetProgress].
  *
+ * A walk times out, when asked to [endIfTimedOut], after
+ * [Stillness.TIMEOUT_MILLIS] without moving or hearing a story, so one you've forgotten doesn't
+ * run the battery down.
+ *
  * Ending a walk after its first story sums it up in [summary], until it's dismissed or the next
  * walk starts. It's kept only while the app runs, so a summary never turns up later. The walk
  * itself is saved in [pastWalks].
@@ -64,6 +68,7 @@ class Walk(
 ) {
     init {
         playback.onStart = ::saveWalked
+        playback.onStop = { lastPlayedAt = clock() }
     }
 
     /** Whether a walk is in progress. */
@@ -142,6 +147,12 @@ class Walk(
     private var detector: StreetDetector? = null
     private var street: Street? = null
 
+    /** How long you've stayed in one place on this walk. */
+    private var stillness = Stillness(clock())
+
+    /** When a story last stopped playing. */
+    private var lastPlayedAt = 0L
+
     /** The IDs of the streets walked before the app opened, once [loadWalked] has read them. */
     private var walkedBefore: Set<Int> by mutableStateOf(emptySet())
 
@@ -213,6 +224,7 @@ class Walk(
         walkedBeforeWalk = visitedStreets
         streetsOnWalk = emptySet()
         startedBefore = playback.started.size
+        stillness = Stillness(clock())
         inProgress = true
         finding = true
         val streets = streets()
@@ -223,6 +235,7 @@ class Walk(
 
     /** Takes the phone's next GPS fix, and plays the story of a street once you're on it. */
     fun onFix(fix: Fix) {
+        stillness.onFix(fix, clock())
         val detector = detector ?: return
         if (isOutside(fix)) {
             choices = emptyList()
@@ -283,8 +296,31 @@ class Walk(
      * Ends the walk, stopping the story and emptying the player, as the walk is over, and sums it
      * up and saves it if any story started on it.
      */
-    fun end() {
-        if (inProgress && storiesHeard > 0) summary = summarize().also(::save)
+    fun end() = end(timedOut = false)
+
+    /**
+     * Ends the walk if you've gone long enough without moving or hearing a story, and says whether
+     * it did.
+     */
+    fun endIfTimedOut(): Boolean {
+        if (!inProgress || millisUntilTimeout() > 0) return false
+        end(timedOut = true)
+        return true
+    }
+
+    /**
+     * How long, in milliseconds, until the walk times out, if you don't move or hear a story
+     * meanwhile. While a story is playing, that's always the whole time.
+     */
+    fun millisUntilTimeout(): Long {
+        val now = clock()
+        val playing = playback.nowPlaying?.playing == true
+        val lastActiveAt = if (playing) now else maxOf(stillness.since, lastPlayedAt)
+        return (lastActiveAt + Stillness.TIMEOUT_MILLIS - now).coerceAtLeast(0)
+    }
+
+    private fun end(timedOut: Boolean) {
+        if (inProgress && storiesHeard > 0) summary = summarize(timedOut).also(::save)
         inProgress = false
         detector = null
         street = null
@@ -318,17 +354,17 @@ class Walk(
     }
 
     /**
-     * Sums up this walk: its time, how many streets it found you on, and the stories met for the
-     * first time. A story is new only if none of its streets was walked before,
+     * Sums up this walk, which may have [timedOut]: its time, how many streets it found you on, and
+     * the stories met for the first time. A story is new only if none of its streets was walked before,
      * so walking a second street named after someone already met doesn't count as meeting them again.
      */
-    private fun summarize(): WalkSummary {
+    private fun summarize(timedOut: Boolean): WalkSummary {
         val heard = playback.started.drop(startedBefore)
         val heardStreets = heard.mapNotNull { it.streetId }.toSet()
         val newStreets = heardStreets.filter { it !in walkedBeforeWalk }.toSet()
         val newStories = heard.filter { it.streetId in newStreets }.map { it.story }.distinctBy { it.id }
             .filter { story -> stories?.streetsOf(story).orEmpty().none { it in walkedBeforeWalk } }
-        return WalkSummary(minutes(), streetsWalked().size, newStories)
+        return WalkSummary(minutes(), streetsWalked().size, newStories, timedOut)
     }
 }
 
