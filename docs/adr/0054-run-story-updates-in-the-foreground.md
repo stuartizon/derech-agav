@@ -12,8 +12,8 @@ But an update can be large: moving the recordings to Opus ([0053](0053-play-the-
 
 ## Decision
 
-- **Every download asks to run in the foreground**, updates too, with the "Updating stories" notification they already had.
-- **An update that can't, downloads quietly as before.** Android refuses when the app is in the background, as when the daily check finds the update. The update asks again as it goes, so it goes into the foreground if the user opens the app meanwhile.
+- **Every download runs in the foreground when the app is open**, updates too, with the "Updating stories" notification they already had. Once in the foreground, it stays there when the user leaves.
+- **A download that starts in the background runs quietly**, as when the daily check finds an update, and goes into the foreground if the user opens the app meanwhile. It doesn't ask before then: Android would refuse, and WorkManager would then treat the download as in the foreground anyway and ignore Android's requests to stop it.
 
 ## Consequences
 

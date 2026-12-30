@@ -15,8 +15,8 @@
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_LOCATION" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK" />
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
-    <!-- The first story download runs in the foreground, with a notification of its progress, so
-         Android doesn't stop a big download partway. -->
+    <!-- Story downloads run in the foreground, with a notification of their progress, so
+         Android doesn't stop them partway. -->
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_DATA_SYNC" />
     <!-- To play on the stories' recordings with the screen off. -->
     <uses-permission android:name="android.permission.WAKE_LOCK" />
@@ -47,7 +47,7 @@
             android:exported="false"
             android:foregroundServiceType="location|mediaPlayback" />
 
-        <!-- WorkManager's own service, which runs the first story download in the foreground. -->
+        <!-- WorkManager's own service, which runs story downloads in the foreground. -->
         <service
             android:name="androidx.work.impl.foreground.SystemForegroundService"
             android:foregroundServiceType="dataSync"
