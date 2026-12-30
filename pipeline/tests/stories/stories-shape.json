@@ -1,0 +1,38 @@
+{
+  "format": 5,
+  "groups": [
+    {
+      "id": "str",
+      "name": "str",
+      "color": "str",
+      "image": "str",
+      "subgroups": [
+        {
+          "id": "str",
+          "name": "str"
+        }
+      ]
+    }
+  ],
+  "stories": [
+    {
+      "id": "number",
+      "name": "str",
+      "sort_name": "str",
+      "subgroup": "str",
+      "text": "str",
+      "recording": {
+        "sha256": "str",
+        "extension": "str",
+        "seconds": "number"
+      },
+      "image?": {
+        "key": "str",
+        "caption?": "str"
+      },
+      "streets": [
+        "number"
+      ]
+    }
+  ]
+}
