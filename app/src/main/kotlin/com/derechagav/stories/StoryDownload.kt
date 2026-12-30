@@ -1,5 +1,8 @@
 package com.derechagav.stories
 
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.runBlocking
 import org.json.JSONObject
 import java.io.File
 import java.io.IOException
@@ -60,9 +63,10 @@ private val downloading = ReentrantLock()
 
 /**
  * Downloads the stories: the stories file that a small manifest points to, and every recording
- * it lists, into [dir], each named by its SHA-256, getting each file's bytes from [fetch]. Every
- * recording downloads, not only those near the user, and nothing is sent but the files' addresses,
- * so downloading says nothing about where anyone is or what they've heard.
+ * it lists, into [dir], each named by its SHA-256, getting each file's bytes from [fetch], up to
+ * [atOnce] together, since most of the time a small file takes is spent waiting for it to start.
+ * Every recording downloads, not only those near the user, and nothing is sent but the files'
+ * addresses, so downloading says nothing about where anyone is or what they've heard.
  *
  * The first stories file goes to [storiesFile] once every file it lists is there, so the
  * download [isComplete] from then on. Newer stories, once all their files are there too, wait
@@ -71,6 +75,7 @@ private val downloading = ReentrantLock()
 class StoryDownload(
     private val dir: File,
     private val storiesFile: File,
+    private val atOnce: Int = 8,
     private val fetch: (url: String) -> InputStream,
 ) {
 
@@ -197,11 +202,17 @@ class StoryDownload(
         val new = newIn(files)
         var done = new.count { it !in missing }
         onProgress(done, new.size)
-        for (file in missing) {
-            if (isStopped() || !downloadOne("$baseUrl/${file.path}", file.sha256, fileFor(file), isStopped)) return
-            if (file in new) done++
-            onProgress(done, new.size)
+        // The first to fail stops those that haven't started, and this waits for the rest to end.
+        runBlocking(Dispatchers.IO.limitedParallelism(atOnce)) {
+            for (file in missing) launch {
+                if (isStopped() || !downloadOne("$baseUrl/${file.path}", file.sha256, fileFor(file), isStopped)) return@launch
+                synchronized(new) {
+                    if (file in new) done++
+                    onProgress(done, new.size)
+                }
+            }
         }
+        if (isStopped()) return
         // Switching meanwhile to stories that were waiting deletes what those don't use, which these
         // may, so the next try downloads that again.
         if (files.any { !fileFor(it).exists() }) throw IOException("Some of the stories' files have gone")
