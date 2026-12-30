@@ -5,14 +5,11 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -21,15 +18,11 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.clearAndSetSemantics
-import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
-import com.derechagav.R
 import com.derechagav.stories.StoryDownloadStatus
 import com.derechagav.stories.StoryUpdate
 import com.derechagav.ui.StatusBarCover
-import com.derechagav.ui.theme.InkSubtle
 import com.derechagav.ui.theme.Sand
 
 /**
@@ -84,13 +77,7 @@ fun AboutScreen(
                     onSourceCode = { context.openWebPage(AboutLinks.SOURCE_CODE) },
                     onLicenses = { showLicenses = true },
                 )
-                Text(
-                    text = stringResource(R.string.about_made_in),
-                    style = MaterialTheme.typography.bodySmall,
-                    color = InkSubtle,
-                    textAlign = TextAlign.Center,
-                    modifier = Modifier.fillMaxWidth(),
-                )
+                MadeInTelAviv()
             }
         }
     }
