@@ -30,8 +30,10 @@ val Walked = Color(0xFFF8BBD7)
 val WalkedBar = Color(0xFFF2A3C7)
 
 val Sunshine = Color(0xFFF5C242)
-val Leaf = Color(0xFF1F7A3E)
-val LeafMist = Color(0xFFDFF1E4)
+
+/** The same green as the Nature and everyday life stories, so the app has only one dark green. */
+val Leaf = Color(0xFF4F7A3A)
+val LeafMist = Color(0xFFDDECD0)
 
 /** The thin gold line on the cards in My Tel Aviv, as if light catches it in two places. */
 val GoldLine = Brush.linearGradient(
