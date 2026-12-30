@@ -13,6 +13,7 @@ import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.Text
 import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
@@ -20,19 +21,22 @@ import androidx.compose.ui.unit.dp
 import com.derechagav.R
 import com.derechagav.ui.theme.Ink
 import com.derechagav.ui.theme.InkMuted
+import kotlinx.coroutines.launch
 
 /**
  * Sums up a walk as it ends, in a Material bottom sheet over the map: the time it took, the
  * streets walked and the faces of the new stories met, or that there were none. If the walk timed
- * out, it says why. My Tel Aviv
- * [onMyTelAviv]s, and Done, or swiping the sheet away, [onDone]s.
+ * out, it says why. My Tel Aviv [onMyTelAviv]s, and Done, or swiping the sheet away, slides it
+ * down and then [onDone]s.
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun WalkSummarySheet(summary: WalkSummary, onMyTelAviv: () -> Unit, onDone: () -> Unit) {
+    val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
+    val scope = rememberCoroutineScope()
     ModalBottomSheet(
         onDismissRequest = onDone,
-        sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true),
+        sheetState = sheetState,
         containerColor = Color.White,
     ) {
         Column(
@@ -61,7 +65,15 @@ fun WalkSummarySheet(summary: WalkSummary, onMyTelAviv: () -> Unit, onDone: () -
                 FilledTonalButton(onClick = onMyTelAviv, modifier = Modifier.weight(1f).heightIn(min = 56.dp)) {
                     Text(stringResource(R.string.my_tel_aviv))
                 }
-                Button(onClick = onDone, modifier = Modifier.weight(1f).heightIn(min = 56.dp)) {
+                Button(
+                    onClick = {
+                        scope.launch {
+                            sheetState.hide()
+                            onDone()
+                        }
+                    },
+                    modifier = Modifier.weight(1f).heightIn(min = 56.dp),
+                ) {
                     Text(stringResource(R.string.walk_summary_done))
                 }
             }
