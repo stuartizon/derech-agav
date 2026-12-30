@@ -17,6 +17,7 @@ import pytest
 from derech_agav_pipeline.recordings.burst import RATE, cut_burst
 from derech_agav_pipeline.recordings.record import (
     BatchFailed,
+    Encode,
     GeminiBatch,
     record_stories,
     samples,
@@ -86,22 +87,23 @@ def heard(mp3: bytes) -> array:
     return array("h", decoded)
 
 
-def test_an_mp3_starts_and_ends_with_half_a_second_of_silence() -> None:
-    sound = heard(to_mp3(tone()))
+@pytest.mark.parametrize("encode", [to_mp3, to_opus])
+def test_a_recording_starts_and_ends_with_half_a_second_of_silence(encode: Encode) -> None:
+    sound = heard(encode(tone()))
     loud = [i for i, x in enumerate(sound) if abs(x) > 1000]
     assert loud[0] / RATE == pytest.approx(0.5, abs=0.07)
     assert (len(sound) - loud[-1]) / RATE == pytest.approx(0.5, abs=0.07)
 
 
-def test_an_mp3_fades_in_so_a_take_that_starts_loud_does_not_burst_in() -> None:
-    sound = heard(to_mp3(tone()))
+@pytest.mark.parametrize("encode", [to_mp3, to_opus])
+def test_a_recording_fades_in_so_a_take_that_starts_loud_does_not_burst_in(encode: Encode) -> None:
+    sound = heard(encode(tone()))
     start = next(i for i, x in enumerate(sound) if abs(x) > 100)
     assert max(abs(x) for x in sound[start : start + RATE // 200]) < 4000
 
 
 def test_an_opus_is_much_smaller_than_its_mp3_and_sounds_the_same() -> None:
-    mp3 = to_mp3(tone())
-    opus = to_opus(mp3)
+    mp3, opus = to_mp3(tone()), to_opus(tone())
     assert opus.startswith(b"OggS")
     assert len(opus) < len(mp3) / 2
     sound, original = heard(opus), heard(mp3)
@@ -109,10 +111,9 @@ def test_an_opus_is_much_smaller_than_its_mp3_and_sounds_the_same() -> None:
     assert max(sound) == pytest.approx(max(original), rel=0.15)
 
 
-def test_an_opus_of_the_same_mp3_is_always_the_same_file() -> None:
+def test_an_opus_of_the_same_take_is_always_the_same_file() -> None:
     # It's named by its hash, so making it again mustn't give the app a new one to download.
-    mp3 = to_mp3(tone())
-    assert to_opus(mp3) == to_opus(mp3)
+    assert to_opus(tone()) == to_opus(tone())
 
 
 RACHEL = {
@@ -154,8 +155,8 @@ def fake_mp3(samples: array) -> bytes:
     return samples.tobytes()
 
 
-def fake_opus(mp3: bytes) -> bytes:
-    return b"opus" + mp3
+def fake_opus(samples: array) -> bytes:
+    return b"opus" + samples.tobytes()
 
 
 def no_problems(shown: str, spoken: str, mp3: bytes, seconds: float) -> list[dict]:
@@ -184,7 +185,7 @@ def record(
         names,
         again,
         encode=fake_mp3,
-        compress=fake_opus,
+        encode_opus=fake_opus,
         batch_size=batch_size,
         check=check,
         now=lambda: NOW,
@@ -204,8 +205,8 @@ def test_records_the_spoken_text_and_lists_the_recording(tmp_path: Path) -> None
     # Where it is follows from its hash, so the stories file adds the address when published.
     assert "url" not in listed["1570"]
     assert listed["1570"]["sha256"] == sha256
-    # The app plays the Opus made from the MP3, which is kept as the original.
-    opus = fake_opus(mp3)
+    # The app plays the Opus, made from the take like the MP3, which is kept as the original.
+    opus = fake_opus(sound(2000, 49))
     opus_sha256 = hashlib.sha256(opus).hexdigest()
     assert (tmp_path / "out" / f"{opus_sha256}.ogg").read_bytes() == opus
     assert listed["1570"]["opus_sha256"] == opus_sha256
