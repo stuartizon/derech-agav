@@ -47,27 +47,41 @@ class StoryDownloadStatusTest {
         assertEquals(Offline, storyDownloadStatus(complete = false, running = false, percent = 40, connection = None))
     }
 
+    private fun update(done: Int, total: Int, complete: Boolean = true, connection: Connection = WiFi, usesMobileData: Boolean = false) =
+        storyUpdate(complete, done, total, connection, usesMobileData)
+
     @Test
-    fun `once the stories are on the phone, a download with new recordings is an update`() {
-        assertEquals(StoryUpdate(done = 1, total = 4), storyUpdate(complete = true, running = true, done = 1, total = 4))
+    fun `once the stories are on the phone, new files to download are an update`() {
+        assertEquals(StoryUpdate(done = 1, total = 4), update(done = 1, total = 4))
     }
 
     @Test
-    fun `checking the manifest, with nothing new to download, isn't an update`() {
-        assertEquals(null, storyUpdate(complete = true, running = true, done = 0, total = 0))
+    fun `with nothing new to download, there's no update`() {
+        assertEquals(null, update(done = 0, total = 0))
     }
 
     @Test
-    fun `the first download isn't an update, nor is one that isn't running`() {
-        assertEquals(null, storyUpdate(complete = false, running = true, done = 1, total = 4))
-        assertEquals(null, storyUpdate(complete = true, running = false, done = 1, total = 4))
+    fun `the first download isn't an update`() {
+        assertEquals(null, update(done = 1, total = 4, complete = false))
     }
 
     @Test
-    fun `newer recordings found but not downloading are an update waiting for Wi-Fi`() {
+    fun `on mobile data an update waits for Wi-Fi, saying how many files are left`() {
         assertEquals(
-            StoryUpdate(done = 0, total = 4, waitingForWiFi = true),
-            storyUpdate(complete = true, running = false, done = 0, total = 0, waiting = 4),
+            StoryUpdate(done = 0, total = 3, waitingForWiFi = true),
+            update(done = 1, total = 4, connection = MobileData),
         )
+    }
+
+    @Test
+    fun `with Use mobile data on, an update never waits for Wi-Fi`() {
+        for (connection in Connection.entries) {
+            assertEquals(StoryUpdate(done = 1, total = 4), update(done = 1, total = 4, connection = connection, usesMobileData = true))
+        }
+    }
+
+    @Test
+    fun `an update with every file isn't waiting for Wi-Fi`() {
+        assertEquals(null, update(done = 4, total = 4, connection = MobileData))
     }
 }
