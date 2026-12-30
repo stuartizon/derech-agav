@@ -65,7 +65,7 @@ class WalkService : Service(), LocationListener {
             ACTION_START -> start()
             ACTION_END -> end()
             ACTION_PLAY_PAUSE -> {
-                walk.onUsed()
+                walk.onUserInteraction()
                 walk.playback.playPause()
             }
             ACTION_END_IF_STILL -> endIfStill()
@@ -81,7 +81,7 @@ class WalkService : Service(), LocationListener {
             return
         }
         cancelWalkEnded(this)
-        val session = StorySession(this, walk.playback, onChange = ::updateNotification, onUsed = walk::onUsed)
+        val session = StorySession(this, walk.playback, onChange = ::updateNotification, onUserInteraction = walk::onUserInteraction)
         this.session = session
         ContextCompat.registerReceiver(
             this,

@@ -472,7 +472,7 @@ class WalkTest {
     fun `using the app starts the 20 minutes again, though you haven't moved`() {
         walkAndPause()
         now += 15 * MINUTE
-        walk.onUsed()
+        walk.onUserInteraction()
         now += 15 * MINUTE
 
         assertFalse(walk.endIfStill())

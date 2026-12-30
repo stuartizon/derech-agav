@@ -147,11 +147,11 @@ class Walk(
     private var stillness = Stillness(clock())
 
     /** When you last used the app, or its controls on the lock screen or earbuds. */
-    private var usedAt = 0L
+    private var lastInteractionAt = 0L
 
     /** Notes that you've just used the app, so the walk doesn't end by itself soon after. */
-    fun onUsed() {
-        usedAt = clock()
+    fun onUserInteraction() {
+        lastInteractionAt = clock()
     }
 
     /** The IDs of the streets walked before the app opened, once [loadWalked] has read them. */
@@ -310,7 +310,7 @@ class Walk(
      * a time.
      */
     fun millisUntilStill(): Long {
-        val left = maxOf(stillness.since, usedAt) + stillLimitMillis - clock()
+        val left = maxOf(stillness.since, lastInteractionAt) + stillLimitMillis - clock()
         val playing = playback.nowPlaying?.playing == true
         return left.coerceAtLeast(if (playing) PLAYING_RECHECK_MILLIS else 0)
     }

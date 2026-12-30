@@ -50,8 +50,8 @@ class StorySessionTest {
     }
 
     private val playback = Playback(narrator)
-    private var used = 0
-    private val session = StorySession(RuntimeEnvironment.getApplication(), playback, onUsed = { used++ })
+    private var interactions = 0
+    private val session = StorySession(RuntimeEnvironment.getApplication(), playback, onUserInteraction = { interactions++ })
 
     @After
     fun tearDown() = session.release()
@@ -65,12 +65,12 @@ class StorySessionTest {
     }
 
     @Test
-    fun `says it's been used for lock screen and earbud buttons, but not for a story starting by itself`() {
+    fun `reports lock screen and earbud buttons as user interactions, but not for a story starting by itself`() {
         playDizengoff()
-        assertEquals(0, used)
+        assertEquals(0, interactions)
 
         press(KeyEvent.KEYCODE_HEADSETHOOK)
-        assertEquals(1, used)
+        assertEquals(1, interactions)
 
         for (button in listOf<() -> Unit>(
             { session.callback.onPlay() },
@@ -79,9 +79,9 @@ class StorySessionTest {
             { session.callback.onSkipToPrevious() },
             { session.callback.onSeekTo(1_000) },
         )) {
-            val before = used
+            val before = interactions
             button()
-            assertTrue(used > before)
+            assertTrue(interactions > before)
         }
     }
 
