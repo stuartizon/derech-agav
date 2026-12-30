@@ -4,14 +4,14 @@ package com.derechagav.stories
 data class StoryUpdate(val done: Int, val total: Int, val waitingForWiFi: Boolean = false)
 
 /**
- * The update downloading, if any: a download that's [running] once the stories are [complete] on
- * the phone, with new recordings and images to download, [done] of [total]. Checking the manifest, with
- * nothing new to download, isn't one. Not running, newer stories whose [waiting] recordings and images
- * haven't downloaded are an update waiting for Wi-Fi.
+ * The update downloading, if any: newer stories, once the stories are [complete] on the phone,
+ * with new recordings and images, [done] of [total] of them here. Checking the manifest, with
+ * nothing new to download, isn't one. Where they may not download, off Wi-Fi unless the app
+ * [usesMobileData], those left wait for Wi-Fi. Otherwise it's still downloading between tries.
  */
-fun storyUpdate(complete: Boolean, running: Boolean, done: Int, total: Int, waiting: Int = 0): StoryUpdate? = when {
-    !complete -> null
-    running -> if (total > 0) StoryUpdate(done, total) else null
-    waiting > 0 -> StoryUpdate(done = 0, total = waiting, waitingForWiFi = true)
+fun storyUpdate(complete: Boolean, done: Int, total: Int, connection: Connection, usesMobileData: Boolean): StoryUpdate? = when {
+    !complete || total == 0 -> null
+    usesMobileData || connection == Connection.WiFi -> StoryUpdate(done, total)
+    done < total -> StoryUpdate(done = 0, total = total - done, waitingForWiFi = true)
     else -> null
 }
