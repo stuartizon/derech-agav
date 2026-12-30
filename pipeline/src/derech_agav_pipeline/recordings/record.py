@@ -42,7 +42,6 @@ PAD_SECONDS = 0.5
 # Says each of the texts, in order, giving a take of each, or None for one that failed.
 Speak = Callable[[list[str]], list[bytes | None]]
 Encode = Callable[[array], bytes]
-Compress = Callable[[bytes], bytes]
 
 API = "https://generativelanguage.googleapis.com/v1beta"
 # How long to wait for a batch: Gemini allows a batch up to a day, though one usually takes
@@ -153,7 +152,24 @@ def samples(audio: bytes) -> array:
 
 
 def to_mp3(samples: array) -> bytes:
-    """An MP3 of the samples, with short silences around them.
+    """An MP3 of the samples, the original to keep, with short silences around them."""
+    return _encoded(samples, ["-b:a", "64k", "-f", "mp3"])
+
+
+def to_opus(samples: array) -> bytes:
+    """An Opus of the samples, about a third of the MP3's size, for the app to play.
+
+    The same samples give the same bytes, with the same ffmpeg.
+    """
+    return _encoded(
+        samples,
+        ["-c:a", "libopus", "-b:a", "24k", "-f", "ogg"]
+        + ["-fflags", "+bitexact", "-flags:a", "+bitexact"],
+    )
+
+
+def _encoded(samples: array, options: list[str]) -> bytes:
+    """The samples in the format these ffmpeg options give, with short silences around them.
 
     It fades in over the first 20 ms, as a take can start mid-word, at full volume, and out over
     the last 30 ms.
@@ -167,23 +183,8 @@ def to_mp3(samples: array) -> bytes:
             f"adelay=delays={LEAD_SECONDS * 1000:.0f}:all=1,"
             f"afade=t=out:st={fade_from:.3f}:d=0.03,apad=pad_dur={PAD_SECONDS}",
         ]
-        + ["-b:a", "64k", "-f", "mp3", "-"],
+        + [*options, "-"],
         input=samples.tobytes(),
-        capture_output=True,
-        check=True,
-    ).stdout
-
-
-def to_opus(mp3: bytes) -> bytes:
-    """The same recording in Opus at 24 kbit/s, about a third of the size, for the app to play.
-
-    The same MP3 gives the same bytes, with the same ffmpeg.
-    """
-    return subprocess.run(
-        ["ffmpeg", "-v", "error", "-f", "mp3", "-i", "-", "-map_metadata", "-1"]
-        + ["-fflags", "+bitexact", "-flags:a", "+bitexact"]
-        + ["-c:a", "libopus", "-b:a", "24k", "-f", "ogg", "-"],
-        input=mp3,
         capture_output=True,
         check=True,
     ).stdout
@@ -202,7 +203,7 @@ def record_stories(
     names: list[str],
     again: bool = False,
     encode: Encode = to_mp3,
-    compress: Compress = to_opus,
+    encode_opus: Encode = to_opus,
     batch_size: int = 25,
     check: Check = lambda shown, spoken, mp3, seconds: [],
     retakes: int = RETAKES,
@@ -255,7 +256,7 @@ def record_stories(
         nonlocal recordings
         sha256 = hashlib.sha256(mp3).hexdigest()
         (out_dir / f"{sha256}.mp3").write_bytes(mp3)
-        opus = compress(mp3)
+        opus = encode_opus(take)
         opus_sha256 = hashlib.sha256(opus).hexdigest()
         (out_dir / f"{opus_sha256}.ogg").write_bytes(opus)
         recordings[story] = {

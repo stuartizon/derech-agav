@@ -6,12 +6,12 @@ Date: 2026-12-29
 
 The app downloads every recording and image before the first walk ([0032](0032-download-every-recording-before-the-first-walk.md)). At the end of December 2026 that was about 870 MB, 726 MB of it recordings: 25 hours of speech as 64 kbit/s mono MP3. That's a lot to ask of someone who wants to go for a walk ([#328](https://github.com/stuartizon/derech-agav/issues/328)).
 
-The MP3s are the only copies of the takes. Gemini's own audio wasn't kept, and recording them again costs money.
+The MP3s are the only copies of the takes we have. Gemini's own audio wasn't kept, and recording them again costs money.
 
 ## Decision
 
 - **The app plays Opus at 24 kbit/s**, mono, in an Ogg file. That makes the recordings about 270 MB. Android has played it since version 5, and ExoPlayer plays it as it is.
-- **Each Opus is made from the story's MP3**, for the recordings we have and for new ones, so there's one way of making them.
+- **A new take's Opus and MP3 are both made straight from Gemini's audio**, so neither is compressed twice. The 1,859 recordings we already had got their Opus from their MP3, the only copy there was.
 - **Every MP3 stays on R2, as the original.** `recordings.json` lists each story's `sha256`, the MP3's, and its `opus_sha256`.
 - **The stories file gives each recording's file `extension`**, `ogg` or `mp3`. Taking a story's `opus_sha256` out of `recordings.json` sends it back to its MP3 without a new app, in case an Opus sounds wrong.
 - The manifest and the stories file go to format 5, because an app that reads format 4 always looks for an MP3.
