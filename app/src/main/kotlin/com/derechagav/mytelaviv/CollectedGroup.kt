@@ -7,7 +7,7 @@ import com.derechagav.stories.StoryImage
 
 /**
  * What you've collected of a group of stories: its [name], [color] and [image], how many stories
- * there are to collect in it, [all], and the [subgroups] you've heard a story of.
+ * there are to collect in it, [all], and its [subgroups], those you've heard a story of first.
  */
 data class CollectedGroup(
     val name: String,
@@ -29,10 +29,10 @@ data class CollectedGroup(
             color = group.color,
             image = group.image,
             all = group.subgroups.sumOf { it.stories.size },
-            subgroups = group.subgroups.mapNotNull { subgroup ->
+            subgroups = group.subgroups.map { subgroup ->
                 val ids = subgroup.stories.mapTo(mutableSetOf()) { it.id }
-                CollectedSubgroup(subgroup.name, heard.filter { it.id in ids }, ids.size).takeIf { it.heard.isNotEmpty() }
-            },
+                CollectedSubgroup(subgroup.name, heard.filter { it.id in ids }, ids.size)
+            }.sortedBy { it.heard.isEmpty() }, // Otherwise keeps the group's own order.
         )
     }
 }

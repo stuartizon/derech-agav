@@ -24,8 +24,8 @@ import com.derechagav.ui.ScreenTitle
 import com.derechagav.ui.theme.Sand
 
 /**
- * A [group] of stories, opened from My Tel Aviv: each subgroup you've heard a story of. How
- * many you've heard in the whole group is on its band there. The back arrow and Android's Back
+ * A [group] of stories, opened from My Tel Aviv: all its subgroups, those you've heard a story of
+ * first. How many you've heard in the whole group is on its band there. The back arrow and Android's Back
  * go to [onBack], and tapping a card to [onOpenCard].
  */
 @Composable
@@ -46,7 +46,6 @@ fun GroupScreen(group: CollectedGroup, onBack: () -> Unit, modifier: Modifier = 
                 verticalArrangement = Arrangement.spacedBy(28.dp),
                 contentPadding = PaddingValues(top = 8.dp, bottom = 32.dp + navigationBar),
             ) {
-                if (group.subgroups.isEmpty()) item { NoStoriesInGroup() }
                 items(group.subgroups, key = { it.name }) { SubgroupRow(it, group.color, onOpenCard = onOpenCard) }
             }
         }
