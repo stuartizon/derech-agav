@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- What Android 12 and later back up, and copy to a new phone: only the walked streets, past walks
+     and settings, all in this folder. Naming it leaves out the rest, such as the stories, which
+     download again. Android backs up nothing for an app with more than 25 MB. -->
+<data-extraction-rules>
+    <cloud-backup>
+        <include domain="file" path="datastore/" />
+    </cloud-backup>
+    <device-transfer>
+        <include domain="file" path="datastore/" />
+    </device-transfer>
+</data-extraction-rules>
