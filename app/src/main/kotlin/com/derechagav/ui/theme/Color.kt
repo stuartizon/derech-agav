@@ -30,8 +30,8 @@ val Walked = Color(0xFFF8BBD7)
 val WalkedBar = Color(0xFFF2A3C7)
 
 val Sunshine = Color(0xFFF5C242)
-val SunshineDark = Color(0xFF8A6410)
-val SunshineMist = Color(0xFFFFF1C7)
+val Leaf = Color(0xFF1F7A3E)
+val LeafMist = Color(0xFFDFF1E4)
 
 /** The thin gold line on the cards in My Tel Aviv, as if light catches it in two places. */
 val GoldLine = Brush.linearGradient(
