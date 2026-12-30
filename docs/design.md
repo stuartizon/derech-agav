@@ -15,9 +15,9 @@ How the app looks and sounds. The colours and type are in code in `app/src/main/
 | Colour | Hex | Use |
 | --- | --- | --- |
 | Sand | `#F7EEDC` | Screen background |
-| Sea blue | `#1F4E86` | Banners, the My location icon, the My Tel Aviv button, onboarding's location icon, and the number for a walk's time. The same blue as the Zionists' [story cards](#story-cards), so there's only one dark blue |
-| Pale sea | `#CDE3F5` | Behind a walk's time and onboarding's location icon, both in sea blue, and the initials of a missing image, in ink. Also the person on the My Tel Aviv button and the small print on banners |
-| Bougainvillea pink | `#E0408A` | The main action, progress bars, the location dot, the city limit |
+| Sea blue | `#1F4E86` | Banners, the My location icon, the My Tel Aviv button, onboarding's headphones icon, and the number for a walk's time. The same blue as the Zionists' [story cards](#story-cards), so there's only one dark blue |
+| Pale sea | `#CDE3F5` | Behind a walk's time and onboarding's headphones icon, both in sea blue, and the initials of a missing image, in ink. Also the person on the My Tel Aviv button and the small print on banners |
+| Bougainvillea pink | `#E0408A` | The main action, progress bars, the location dot, the city limit. Onboarding's location icon is a darker shade, to match the dot |
 | Sunshine | `#F5C242` | Accent |
 | Leaf green | `#1F7A3E` | Onboarding's download icon, on a pale green, `#DFF1E4`, as yellow is hard to see on sand |
 | Ink | `#1E2A3A` | Text |
