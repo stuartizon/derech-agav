@@ -37,7 +37,9 @@ import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performImeAction
 import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.test.performTextInput
 import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.test.getBoundsInRoot
 import androidx.compose.ui.test.getUnclippedBoundsInRoot
@@ -51,6 +53,7 @@ import androidx.compose.ui.test.swipeLeft
 import androidx.compose.ui.test.swipeRight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.width
+import androidx.core.view.WindowCompat
 import androidx.lifecycle.Lifecycle
 import com.derechagav.map.CentreOnMe
 import android.Manifest.permission.POST_NOTIFICATIONS
@@ -195,6 +198,9 @@ class AppScreensTest {
         loadCityLimit = { centralTelAviv },
     )
 
+    /** Plays stories opened from their cards, away from a walk. */
+    private val replays = Playback(standInNarrator)
+
     /** The story download, a stand-in that's already done unless a test says otherwise. */
     private val downloads = StandInDownloads(StoryDownloadStatus.Done)
 
@@ -207,6 +213,7 @@ class AppScreensTest {
                 map = standInMap,
                 walk = { walk },
                 downloads = { downloads },
+                replays = { replays },
             )
         }
         composeRule.onNodeWithText("Get started").performClick()
@@ -653,6 +660,41 @@ class AppScreensTest {
         assertTrue("full player top is $top", top > 50.dp)
     }
 
+    private val statusBar get() = WindowCompat.getInsetsController(activity.window, activity.window.decorView)
+
+    @Test
+    fun `the status bar's icons are white only while the colored full player is behind them`() {
+        activity.runOnUiThread { statusBar.isAppearanceLightStatusBars = true }
+        startWalk()
+        assertTrue("dark on sand, before the first story", statusBar.isAppearanceLightStatusBars)
+
+        hearDizengoff()
+        assertFalse("white on the full player's color", statusBar.isAppearanceLightStatusBars)
+
+        composeRule.onNodeWithContentDescription("Minimize").performClick()
+        composeRule.waitForIdle()
+        assertTrue("dark on the map", statusBar.isAppearanceLightStatusBars)
+    }
+
+    @Test
+    fun `the status bar's icons are dark on About opened over the full player`() {
+        activity.runOnUiThread { statusBar.isAppearanceLightStatusBars = true }
+        var askedToOpenAbout by mutableStateOf(false)
+        composeRule.setContent {
+            AppScreens(map = standInMap, walk = { walk }, downloads = { downloads }, openAbout = askedToOpenAbout)
+        }
+        composeRule.onNodeWithText("Get started").performClick()
+        composeRule.waitForIdle()
+        runBlocking { walk.start() }
+        composeRule.waitForIdle()
+        hearDizengoff()
+
+        askedToOpenAbout = true
+        composeRule.waitForIdle()
+
+        assertTrue(statusBar.isAppearanceLightStatusBars)
+    }
+
     @Test
     fun `pause in the full player pauses the story`() {
         openFullPlayer()
@@ -1070,11 +1112,18 @@ class AppScreensTest {
         composeRule.waitForIdle()
     }
 
+    /** Opens the group in My Tel Aviv that Dizengoff's card is in. */
+    private fun openDizengoffsGroup() {
+        openMyTelAvivWithDizengoff()
+        composeRule.onNodeWithText("Zionists").performClick()
+        composeRule.waitForIdle()
+    }
+
     @Test
     fun `newer stories that have downloaded show in My Tel Aviv once the app opens, without a walk`() {
         phoneStories = newerStories
 
-        openMyTelAvivWithDizengoff()
+        openDizengoffsGroup()
 
         composeRule.onNodeWithText("Mayor Dizengoff").assertIsDisplayed()
     }
@@ -1091,7 +1140,7 @@ class AppScreensTest {
 
     @Test
     fun `newer stories that finish downloading while the app is open show in My Tel Aviv`() {
-        openMyTelAvivWithDizengoff()
+        openDizengoffsGroup()
         composeRule.onNodeWithText("Meir Dizengoff").assertIsDisplayed()
 
         phoneStories = newerStories
@@ -1103,7 +1152,7 @@ class AppScreensTest {
 
     @Test
     fun `newer stories that downloaded while the app was away show in My Tel Aviv on coming back`() {
-        openMyTelAvivWithDizengoff()
+        openDizengoffsGroup()
 
         phoneStories = newerStories
         leaveAndComeBack()
@@ -1131,13 +1180,170 @@ class AppScreensTest {
 
     @Test
     fun `during the walk that switches to newer stories, My Tel Aviv shows them too`() {
-        openMyTelAvivWithDizengoff()
+        openDizengoffsGroup()
         phoneStories = newerStories
 
         runBlocking { walk.start() }
         composeRule.waitForIdle()
 
         composeRule.onNodeWithText("Mayor Dizengoff").assertIsDisplayed()
+    }
+
+    /** Opens Dizengoff's card in My Tel Aviv. */
+    private fun openDizengoffsCard() {
+        composeRule.onNodeWithText("Meir Dizengoff").performClick()
+        composeRule.waitForIdle()
+    }
+
+    @Test
+    fun `tapping a card in My Tel Aviv opens its story, without the street, and Back closes it`() {
+        openDizengoffsGroup()
+        composeRule.onAllNodesWithText("The first mayor.").assertCountEquals(0)
+
+        openDizengoffsCard()
+
+        composeRule.onNodeWithText("The first mayor.").assertIsDisplayed()
+        composeRule.onAllNodesWithText("Dizengoff").assertCountEquals(0)
+
+        activity.onBackPressedDispatcher.onBackPressed()
+        composeRule.waitForIdle()
+
+        composeRule.onAllNodesWithText("The first mayor.").assertCountEquals(0)
+        composeRule.onNodeWithText("Founders").assertIsDisplayed()
+    }
+
+    @Test
+    fun `an opened card closes with its arrow, or by pulling it down`() {
+        openDizengoffsGroup()
+        openDizengoffsCard()
+
+        composeRule.onNodeWithContentDescription("Close").performClick()
+        composeRule.waitForIdle()
+        composeRule.onAllNodesWithText("The first mayor.").assertCountEquals(0)
+
+        openDizengoffsCard()
+        composeRule.onNodeWithTag("story page").performTouchInput { swipeDown() }
+        composeRule.waitForIdle()
+        composeRule.onAllNodesWithText("The first mayor.").assertCountEquals(0)
+    }
+
+    @Test
+    fun `a card grows from its own place as it opens`() {
+        openDizengoffsGroup()
+        val card = composeRule.onNodeWithText("Meir Dizengoff").getBoundsInRoot()
+        composeRule.mainClock.autoAdvance = false
+
+        composeRule.onNodeWithText("Meir Dizengoff").performClick()
+        composeRule.mainClock.advanceTimeByFrame()
+        composeRule.mainClock.advanceTimeByFrame()
+        val starting = composeRule.onNodeWithTag("story page image").getBoundsInRoot()
+        assertEquals(card.left.value, starting.left.value, 12f)
+        assertEquals(card.top.value, starting.top.value, 40f)
+        assertEquals(card.width.value, starting.width.value, 20f)
+
+        composeRule.mainClock.advanceTimeBy(2_000)
+        val screen = composeRule.onNodeWithTag("story page").getUnclippedBoundsInRoot()
+        val open = composeRule.onNodeWithTag("story page image").getUnclippedBoundsInRoot()
+        assertEquals((screen.width - 56.dp).value, open.width.value, 1f)
+    }
+
+    /** How many milliseconds Dizengoff's story takes to appear or go, once [started]. */
+    private fun millisUntil(shown: Boolean, started: () -> Unit): Long {
+        composeRule.mainClock.autoAdvance = false
+        started()
+        val from = composeRule.mainClock.currentTime
+        composeRule.mainClock.advanceTimeUntil(5_000) {
+            val page = composeRule.onAllNodesWithTag("story page").fetchSemanticsNodes().singleOrNull()
+            val image = composeRule.onAllNodesWithTag("story page image").fetchSemanticsNodes().singleOrNull()
+            if (shown) page != null && image != null && image.boundsInRoot.width >= page.size.width - with(composeRule.density) { 57.dp.toPx() } else page == null
+        }
+        val took = composeRule.mainClock.currentTime - from
+        composeRule.mainClock.autoAdvance = true
+        composeRule.waitForIdle()
+        return took
+    }
+
+    @Test
+    fun `a card closes as fast as it opens, whether by its arrow, Back or pulling it down`() {
+        openDizengoffsGroup()
+        val open = { composeRule.onNodeWithText("Meir Dizengoff").performClick(); Unit }
+
+        val opening = millisUntil(shown = true, open)
+        val byArrow = millisUntil(shown = false) { composeRule.onNodeWithContentDescription("Close").performClick() }
+        openDizengoffsCard()
+        val byBack = millisUntil(shown = false) { composeRule.runOnUiThread { activity.onBackPressedDispatcher.onBackPressed() } }
+        openDizengoffsCard()
+        // Slowly, so letting go adds no speed of its own.
+        composeRule.onNodeWithTag("story page").performTouchInput {
+            down(topCenter)
+            repeat(10) { moveBy(Offset(0f, height * 0.04f), delayMillis = 100) }
+            advanceEventTime(500)
+        }
+        val byPulling = millisUntil(shown = false) { composeRule.onNodeWithTag("story page").performTouchInput { up() } }
+
+        assertEquals("arrow", opening.toFloat(), byArrow.toFloat(), 100f)
+        assertEquals("Back", opening.toFloat(), byBack.toFloat(), 100f)
+        assertEquals("pulling", opening.toFloat(), byPulling.toFloat(), 100f)
+    }
+
+    @Test
+    fun `an opened card plays its story only once asked, and stops as it closes`() {
+        openDizengoffsGroup()
+        openDizengoffsCard()
+        assertEquals(emptyList<String>(), spoken)
+
+        composeRule.onNodeWithText("Play story").performClick()
+        composeRule.waitForIdle()
+
+        assertEquals(listOf("The first mayor."), spoken)
+        composeRule.onNodeWithContentDescription("Pause").assertIsDisplayed()
+        composeRule.onAllNodesWithText("Play story").assertCountEquals(0)
+
+        composeRule.onNodeWithContentDescription("Close").performClick()
+        composeRule.waitForIdle()
+        assertNull(replays.nowPlaying)
+
+        openDizengoffsCard()
+        composeRule.onNodeWithText("Play story").assertIsDisplayed()
+    }
+
+    @Test
+    fun `playing a card's story doesn't start a walk, count the street again or put a player on the map`() {
+        openDizengoffsGroup()
+        openDizengoffsCard()
+
+        composeRule.onNodeWithText("Play story").performClick()
+        composeRule.waitForIdle()
+
+        assertFalse(walk.inProgress)
+        assertNull(walk.playback.nowPlaying)
+        assertEquals(0, walk.storiesHeard)
+        assertEquals(setOf(404), walk.visitedStreets)
+    }
+
+    @Test
+    fun `a card's story pauses when you leave the app, and waits for you`() {
+        openDizengoffsGroup()
+        openDizengoffsCard()
+        composeRule.onNodeWithText("Play story").performClick()
+        composeRule.waitForIdle()
+
+        leaveAndComeBack()
+
+        composeRule.onNodeWithContentDescription("Play").assertIsDisplayed()
+        assertFalse(replays.nowPlaying!!.playing)
+    }
+
+    @Test
+    fun `during a walk, a card opens to read, with nothing to play it`() {
+        openDizengoffsGroup()
+        runBlocking { walk.start() }
+        composeRule.waitForIdle()
+
+        openDizengoffsCard()
+
+        composeRule.onNodeWithText("The first mayor.").assertIsDisplayed()
+        composeRule.onAllNodesWithText("Play story").assertCountEquals(0)
     }
 
     @Test
@@ -1260,6 +1466,41 @@ class AppScreensTest {
         composeRule.onNodeWithTag("map").assertIsDisplayed()
     }
 
+    /** Presses Back, and again while the first press's animation is still running. */
+    private fun pressBackTwiceQuickly() {
+        composeRule.mainClock.autoAdvance = false
+        composeRule.runOnUiThread { activity.onBackPressedDispatcher.onBackPressed() }
+        composeRule.mainClock.advanceTimeBy(100)
+        composeRule.runOnUiThread { activity.onBackPressedDispatcher.onBackPressed() }
+        composeRule.mainClock.autoAdvance = true
+        composeRule.waitForIdle()
+    }
+
+    @Test
+    fun `Back pressed twice quickly in About goes past My Tel Aviv to the map`() {
+        openAbout()
+        composeRule.onNodeWithText("Made by Stuart").assertIsDisplayed()
+
+        pressBackTwiceQuickly()
+
+        composeRule.onAllNodesWithText("Made by Stuart").assertCountEquals(0)
+        composeRule.onAllNodesWithText("My Tel Aviv").assertCountEquals(0)
+        composeRule.onNodeWithTag("map").assertIsDisplayed()
+    }
+
+    @Test
+    fun `Back pressed twice quickly in a story opened from a search goes past My Tel Aviv to the map`() {
+        openMyTelAvivWithDizengoff()
+        composeRule.onNodeWithText("Search your stories").performTextInput("meir")
+        composeRule.onNodeWithText("meir").performImeAction()
+        openDizengoffsCard()
+
+        pressBackTwiceQuickly()
+
+        composeRule.onAllNodesWithText("My Tel Aviv").assertCountEquals(0)
+        composeRule.onNodeWithTag("map").assertIsDisplayed()
+    }
+
     private fun openAbout() {
         openMap()
         composeRule.onNodeWithContentDescription("My Tel Aviv").performClick()
@@ -1303,11 +1544,11 @@ class AppScreensTest {
         openAbout()
 
         composeRule.onNodeWithText("1,819 stories on your phone").performScrollTo().assertIsDisplayed()
-        composeRule.onNodeWithText("Walks don't use mobile data. New recordings and pictures download by themselves.").performScrollTo().assertIsDisplayed()
+        composeRule.onNodeWithText("Walks don't use mobile data. New recordings and images download by themselves.").performScrollTo().assertIsDisplayed()
     }
 
     @Test
-    fun `About shows an update's new recordings and pictures as they download`() {
+    fun `About shows an update's new recordings and images as they download`() {
         downloads.update.value = StoryUpdate(done = 3, total = 4)
         openAbout()
 
@@ -1328,7 +1569,7 @@ class AppScreensTest {
         openAbout()
 
         composeRule.onNodeWithText("Waiting for Wi-Fi").performScrollTo().assertIsDisplayed()
-        composeRule.onNodeWithText("The stories are about 800 MB. Or turn on Use mobile data below.").performScrollTo().assertIsDisplayed()
+        composeRule.onNodeWithText("The stories are about 350 MB. Or turn on Use mobile data below.").performScrollTo().assertIsDisplayed()
     }
 
     private fun resetProgressRow() = composeRule.onNodeWithText("Reset progress").performScrollTo()
@@ -1512,16 +1753,6 @@ class AppScreensTest {
     }
 
     @Test
-    fun `the walk's header shows the minutes walked`() {
-        startWalk()
-
-        hearDizengoff()
-
-        composeRule.onNodeWithText("0 min").assertIsDisplayed()
-        composeRule.onNodeWithText("Meir Dizengoff").assertIsDisplayed()
-    }
-
-    @Test
     fun `during a walk, the map has no Start a walk or End walk button`() {
         shadowOf(app).grantPermissions(ACCESS_FINE_LOCATION, ACCESS_COARSE_LOCATION)
         startWalk()
@@ -1548,12 +1779,14 @@ class AppScreensTest {
     }
 
     @Test
-    fun `once the first story starts, the full player says the walk is in progress and can be minimized`() {
+    fun `once the first story starts, the full player can be minimized and has no words above the picture`() {
         startWalk()
 
         hearDizengoff()
 
-        composeRule.onNodeWithText("WALK IN PROGRESS").assertIsDisplayed()
+        composeRule.onAllNodesWithText("STARTING YOUR WALK").assertCountEquals(0)
+        composeRule.onAllNodesWithText("WALK IN PROGRESS").assertCountEquals(0)
+        composeRule.onAllNodesWithText("0 min").assertCountEquals(0)
         composeRule.onNodeWithText("End walk").assertIsDisplayed()
         composeRule.onNodeWithContentDescription("Minimize").assertIsDisplayed()
     }
@@ -1896,7 +2129,7 @@ class AppScreensTest {
 
         composeRule.onNodeWithText("Use mobile data?").assertIsDisplayed()
         composeRule.onNodeWithText(
-            "The stories are a one-time download of about 800 MB. Or wait, and they download by themselves on Wi-Fi.",
+            "The stories are a one-time download of about 350 MB. Or wait, and they download by themselves on Wi-Fi.",
         ).assertIsDisplayed()
         assertEquals(0, downloads.mobileDataUses)
     }

@@ -91,7 +91,8 @@ def translate_guide(
     in the file are kept while their Hebrew entry is still in the guide unchanged, and new ones
     are added. With names, a translation whose Hebrew has changed is also kept, out of date,
     unless it's named, so a run only for some stories loses none of the others: it says which
-    it kept, for a run without names to translate again. Pointers to other entries have no
+    it kept, for a run without names to translate again. An entry translated again keeps the
+    `subgroup` its story was put in by hand. Pointers to other entries have no
     text, so they're left out.
     """
     guide = json.loads(guide_path.read_text())["entries"]
@@ -118,7 +119,7 @@ def translate_guide(
     for entry in hebrew:
         key = input_hash(entry)
         if key not in done and (names is None or entry["name"] in names):
-            done[key] = {"input_hash": key, **translate(entry)}
+            done[key] = {**_subgroup(by_id.get(entry["id"])), "input_hash": key, **translate(entry)}
             # Write after each entry, so a failed run keeps what it has paid for.
             _write(out_path, english + [_story(entry, done[key])])
         if key in done:
@@ -135,6 +136,11 @@ def _story(entry: dict, translation: dict) -> dict:
     """A translation, with the ID and heading of the entry it translates first."""
     rest = {k: v for k, v in translation.items() if k not in ("id", "he_name", "letter")}
     return {"id": entry["id"], "he_name": entry["name"], **rest}
+
+
+def _subgroup(previous: dict | None) -> dict:
+    """The subgroup in an entry's [previous] translation, or nothing if it had none."""
+    return {"subgroup": previous["subgroup"]} if previous and "subgroup" in previous else {}
 
 
 def input_hash(entry: dict) -> str:

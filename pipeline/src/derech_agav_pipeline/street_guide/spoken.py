@@ -9,7 +9,7 @@ every story and reviewed in one place. The text shown in the app keeps the Engli
 
 import json
 import re
-from collections.abc import Iterable, Mapping
+from collections.abc import Mapping
 from functools import cache
 from pathlib import Path
 
@@ -68,11 +68,6 @@ def is_respelt(spelling: str) -> bool:
         re.fullmatch(r"[A-Za-z\u00e1\u00e9\u00ed\u00f3\u00fa' -]+", spelling) is not None
         and re.search(r"[\u00e1\u00e9\u00ed\u00f3\u00fa]", spelling) is not None
     )
-
-
-def names_in(text: str, names: Iterable[str]) -> list[str]:
-    """The names that the text says, as whole words."""
-    return sorted(name for name in names if _pattern((name,)).search(text))
 
 
 # Hebrew letters, with their vowel points and dagesh, the geresh and gershayim of names such

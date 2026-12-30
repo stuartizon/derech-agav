@@ -32,7 +32,9 @@ import com.derechagav.map.TelAvivMap
 import com.derechagav.mytelaviv.Collected
 import com.derechagav.mytelaviv.MyTelAvivScreen
 import com.derechagav.onboarding.OnboardingScreen
+import com.derechagav.stories.Playback
 import com.derechagav.stories.PlayerControls
+import com.derechagav.stories.rememberReplays
 import com.derechagav.stories.StoryDownloadStatus
 import com.derechagav.stories.StoryDownloads
 import com.derechagav.stories.rememberStoryDownloads
@@ -44,7 +46,7 @@ import com.derechagav.walk.WalkService
 import com.derechagav.walk.WalkSummarySheet
 import com.derechagav.walk.cancelWalkEnded
 import com.derechagav.walk.rememberStartWalk
-import com.derechagav.walk.rememberWalkProgress
+import com.derechagav.walk.progress
 import com.derechagav.walk.rememberWalk
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
@@ -57,8 +59,9 @@ import kotlinx.coroutines.launch
  * [walk] is the walk, which plays the stories, so tests can swap in stand-ins for each.
  *
  * Start a walk on the map starts the walk service and opens the full player, and during a walk
- * each street's story plays as you walk onto it, with the phone locked too. Stories play only on
- * a walk. A street's story starting colors it in on the map, and it stays colored in after the
+ * each street's story plays as you walk onto it, with the phone locked too. Away from a walk, a
+ * story you've heard plays again only from its card in My Tel Aviv, through [replays], which
+ * doesn't count as walking its street. A street's story starting colors it in on the map, and it stays colored in after the
  * app closes, unless progress is reset in About, which ends any walk first.
  *
  * My Tel Aviv, opened from the map, and About, opened from My Tel Aviv, each cover the screen
@@ -85,6 +88,7 @@ fun AppScreens(
         },
     walk: @Composable () -> Walk = { rememberWalk() },
     downloads: @Composable () -> StoryDownloads = { rememberStoryDownloads() },
+    replays: @Composable () -> Playback = { rememberReplays() },
     openAbout: Boolean = false,
     onAboutOpened: () -> Unit = {},
 ) {
@@ -158,7 +162,7 @@ fun AppScreens(
                         onSeek = playback::seekTo,
                     )
                 },
-                walk = rememberWalkProgress(theWalk),
+                walk = theWalk.progress,
                 onStartWalk = startWalk,
                 onEndWalk = { WalkService.end(context) },
                 onChooseStreet = theWalk::choose,
@@ -167,6 +171,7 @@ fun AppScreens(
                 storyDownload = storyDownloads.status.collectAsState().value,
                 onUseMobileData = storyDownloads::useMobileData,
                 notifications = notifications,
+                covered = covered,
             )
             theWalk.summary?.let { summary ->
                 // Seeing the summary says all the notification does, if the walk ended by itself.
@@ -197,6 +202,7 @@ fun AppScreens(
                         showAbout = true
                     },
                     modifier = if (showAbout) Modifier.clearAndSetSemantics {} else Modifier,
+                    replays = replays().takeUnless { theWalk.inProgress },
                 )
             }
             AnimatedVisibility(
@@ -211,7 +217,8 @@ fun AppScreens(
                     value = if (download == StoryDownloadStatus.Done) storyDownloads.storyCount() else null
                 }
                 AboutScreen(
-                    onBack = { showAbout = false },
+                    // Still called while it slides out, when a quick second Back is for My Tel Aviv.
+                    onBack = { if (showAbout) showAbout = false else showMyTelAviv = false },
                     useMobileData = storyDownloads.usesMobileData.collectAsState().value,
                     onUseMobileDataChange = storyDownloads::setUseMobileData,
                     download = download,

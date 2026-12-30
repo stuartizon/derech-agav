@@ -38,9 +38,9 @@ One file per decision, numbered in sequence. See [0001](0001-record-architecture
 | [0032](0032-download-every-recording-before-the-first-walk.md) | Download every recording before the first walk (list of recordings superseded by 0033) |
 | [0033](0033-keep-stories-in-their-own-file-found-by-street-id.md) | Keep the stories in their own file, found by street ID (committing and bundling it superseded by 0035, the story's ID by 0043) |
 | [0034](0034-point-the-app-to-the-current-stories-with-a-manifest.md) | Point the app to the current stories with a manifest on R2 (where pictures are, and that they're checked, superseded by 0042) |
-| [0035](0035-download-the-stories-from-the-manifest.md) | Download the stories from the manifest, not the app |
+| [0035](0035-download-the-stories-from-the-manifest.md) | Download the stories from the manifest, not the app (updates in the background superseded by 0054) |
 | [0036](0036-ask-for-notifications-with-a-banner-on-the-map.md) | Ask for notifications with a banner on the map |
-| [0037](0037-real-pictures-from-wikidata-and-commons.md) | Show real pictures from Wikidata and Wikimedia Commons (choosing and building superseded by 0042, no AI illustration by 0048) |
+| [0037](0037-real-pictures-from-wikidata-and-commons.md) | Show real pictures from Wikidata and Wikimedia Commons (choosing and building superseded by 0042, no AI illustration by 0048, real pictures first by 0050) |
 | [0038](0038-list-open-source-licenses-with-the-aboutlibraries-plugin.md) | List the open-source licenses with the AboutLibraries Gradle plugin |
 | [0039](0039-download-pinned-files-with-gradle-download-task.md) | Download the pinned map files with gradle-download-task (pins superseded by 0041) |
 | [0040](0040-serve-r2-files-from-files-derechagav-com.md) | Serve the R2 files from files.derechagav.com |
@@ -50,6 +50,13 @@ One file per decision, numbered in sequence. See [0001](0001-record-architecture
 | [0044](0044-split-same-named-streets-far-apart-into-places.md) | Split same-named streets far apart into places, each with its own ID |
 | [0045](0045-review-the-stories-on-a-site-on-r2.md) | Review the stories on a small site on R2 |
 | [0046](0046-load-story-pictures-with-coil.md) | Load story pictures with Coil |
-| [0047](0047-keep-the-finished-pictures-in-the-repo.md) | Keep the finished pictures in the repo |
-| [0048](0048-make-portraits-with-gemini-where-there-is-no-picture.md) | Make portraits with Gemini where there's no good picture |
+| [0047](0047-keep-the-finished-pictures-in-the-repo.md) | Keep the finished pictures in the repo (superseded by 0051) |
+| [0048](0048-make-portraits-with-gemini-where-there-is-no-picture.md) | Make portraits with Gemini where there's no good picture (superseded by 0050) |
 | [0049](0049-take-neighborhoods-from-openstreetmap.md) | Take neighborhoods from OpenStreetMap, chosen and named by hand |
+| [0050](0050-paint-every-storys-picture-with-gemini.md) | Paint every story's picture with Gemini, in one style |
+| [0051](0051-keep-the-pictures-on-r2.md) | Keep the pictures on R2, and list them in the repo |
+| [0052](0052-put-the-story-groups-in-the-stories-file.md) | Put the story groups in the stories file |
+| [0053](0053-play-the-recordings-in-opus.md) | Play the recordings in Opus, and keep the MP3s |
+| [0054](0054-run-story-updates-in-the-foreground.md) | Run story updates in the foreground when Android allows it |
+| [0055](0055-fetch-files-with-okhttp-several-at-once.md) | Fetch files with OkHttp, several at once |
+| [0056](0056-show-smaller-images-and-keep-the-originals.md) | Show smaller images, and keep the originals |

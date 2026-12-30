@@ -1,4 +1,4 @@
-"""Crop a picture square, around the face when it has one, for the app's players."""
+"""Crop an image square, around the face when it has one, for the app's players."""
 
 import io
 from typing import NamedTuple
@@ -16,7 +16,7 @@ SIZE = 768
 _ROOM = 2.8
 _ABOVE = 0.4
 
-# Of a tall picture with no face, a portrait or a standing figure, the top: the head is there.
+# Of a tall image with no face, a portrait or a standing figure, the top: the head is there.
 _TOP = 0.15
 
 
@@ -28,7 +28,7 @@ class Box(NamedTuple):
 
 
 def square_around(width: int, height: int, face: Box | None) -> Box:
-    """The square to crop from a picture this big, framing the face if it has one."""
+    """The square to crop from an image this big, framing the face if it has one."""
     if face is None:
         side = min(width, height)
         return Box((width - side) // 2, int((height - side) * _TOP), side, side)
@@ -42,11 +42,11 @@ def _within(start: int, side: int, length: int) -> int:
     return max(0, min(start, length - side))
 
 
-def find_face(picture: Image.Image) -> Box | None:
-    """The biggest face in the picture, or None if it finds none."""
-    grey = np.asarray(picture.convert("L"))
+def find_face(image: Image.Image) -> Box | None:
+    """The biggest face in the image, or None if it finds none."""
+    grey = np.asarray(image.convert("L"))
     detector = cv2.CascadeClassifier(cv2.data.haarcascades + "haarcascade_frontalface_default.xml")
-    # Smaller "faces" are usually a pattern in the background, or someone else in the picture.
+    # Smaller "faces" are usually a pattern in the background, or someone else in the image.
     smallest = max(24, min(grey.shape) // 8)
     faces = detector.detectMultiScale(
         grey, scaleFactor=1.1, minNeighbors=6, minSize=(smallest, smallest)
@@ -57,36 +57,41 @@ def find_face(picture: Image.Image) -> Box | None:
     return Box(int(left), int(top), int(width), int(height))
 
 
-def _on_white(picture: Image.Image) -> Image.Image:
-    """The picture in RGB, with any see-through part white, as on its Commons page, not black."""
-    rgba = picture.convert("RGBA")
+def _on_white(image: Image.Image) -> Image.Image:
+    """The image in RGB, with any see-through part white, not black."""
+    rgba = image.convert("RGBA")
     white = Image.new("RGBA", rgba.size, "white")
     return Image.alpha_composite(white, rgba).convert("RGB")
 
 
-def square_picture(
+def square_image(
     data: bytes, faces: bool = True, part: tuple[float, float, float, float] | None = None
-) -> bytes:
-    """The picture cropped square, around its face if `faces` and it has one, as a WebP.
+) -> Image.Image:
+    """The image cropped square, around its face if `faces` and it has one.
 
-    With `part`, only that part of the picture is used: its left, top, width and height, each as
-    a fraction of the picture's, such as (0, 0, 0.5, 1) for its left half.
+    With `part`, only that part of the image is used: its left, top, width and height, each as
+    a fraction of the image's, such as (0, 0, 0.5, 1) for its left half.
     """
     with Image.open(io.BytesIO(data)) as opened:
-        picture = _on_white(ImageOps.exif_transpose(opened))
+        image = _on_white(ImageOps.exif_transpose(opened))
     if part:
         left, top, width, height = part
-        picture = picture.crop(
+        image = image.crop(
             (
-                round(left * picture.width),
-                round(top * picture.height),
-                round((left + width) * picture.width),
-                round((top + height) * picture.height),
+                round(left * image.width),
+                round(top * image.height),
+                round((left + width) * image.width),
+                round((top + height) * image.height),
             )
         )
-    face = find_face(picture) if faces else None
-    box = square_around(picture.width, picture.height, face)
-    square = picture.crop((box.left, box.top, box.left + box.width, box.top + box.height))
+    face = find_face(image) if faces else None
+    box = square_around(image.width, image.height, face)
+    square = image.crop((box.left, box.top, box.left + box.width, box.top + box.height))
+    return square.resize((SIZE, SIZE), Image.Resampling.LANCZOS)
+
+
+def to_webp(image: Image.Image, quality: int) -> bytes:
+    """The image as a WebP, at a quality from 0, the smallest file, to 100."""
     out = io.BytesIO()
-    square.resize((SIZE, SIZE), Image.Resampling.LANCZOS).save(out, "WEBP", quality=82, method=6)
+    image.save(out, "WEBP", quality=quality, method=6)
     return out.getvalue()

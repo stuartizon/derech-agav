@@ -17,17 +17,17 @@ import com.derechagav.ui.theme.SeaMist
 
 /**
  * My Tel Aviv: a round avatar, as other apps show your account, which opens the My Tel Aviv
- * screen. There's no sign-in, so it's always the same generic person, in light sea, with a white
- * ring and a soft shadow to lift it off the map. It's drawn at 40 dp, and takes taps across
- * Material's 48 dp.
+ * screen. There's no sign-in, so it's always the same generic person, in pale sea on sea blue,
+ * with a white ring and a soft shadow to lift it off the map. It's drawn at 40 dp, and takes
+ * taps across Material's 48 dp.
  */
 @Composable
 fun MyTelAvivButton(onClick: () -> Unit, modifier: Modifier = Modifier) {
     Surface(
         onClick = onClick,
         shape = CircleShape,
-        color = SeaMist,
-        contentColor = Sea,
+        color = Sea,
+        contentColor = SeaMist,
         border = BorderStroke(2.dp, Color.White),
         shadowElevation = 3.dp,
         modifier = modifier.size(40.dp),

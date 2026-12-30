@@ -1,5 +1,6 @@
 package com.derechagav.stories
 
+import android.app.ActivityManager
 import android.app.Notification
 import android.content.Context
 import android.content.pm.ServiceInfo
@@ -38,8 +39,6 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import java.io.File
 import java.io.IOException
-import java.io.InputStream
-import java.net.URL
 import java.util.concurrent.TimeUnit
 
 /** The story download: how it's getting on, and a way to start it. */
@@ -49,7 +48,7 @@ interface StoryDownloads {
     /** Whether the download has ever been started, as Get started does, or null until that's known. */
     val started: StateFlow<Boolean?>
 
-    /** Starts downloading the recordings and pictures the phone doesn't have yet, unless it already is. */
+    /** Starts downloading the recordings and images the phone doesn't have yet, unless it already is. */
     fun start()
 
     /** Downloads now on any connection, mobile data too, and later downloads too from now on. */
@@ -83,22 +82,17 @@ fun rememberStoryDownloads(): StoryDownloads =
  */
 const val FILES_URL = "https://files.derechagav.com"
 
-/** Where the stories' recordings and pictures are downloaded to, in the app's own files. */
+/** Where the stories' recordings and images are downloaded to, in the app's own files. */
 fun recordingsDir(context: Context) = File(context.filesDir, "recordings")
 
-/** Where the stories file is, once every story's recording and picture has downloaded. */
+/** Where the stories file is, once every story's recording and image has downloaded. */
 fun storiesFile(context: Context) = File(context.filesDir, "stories.json")
 
 /** The download of the stories into the app's own files, from their addresses on the internet. */
-fun storyDownload(context: Context) = StoryDownload(recordingsDir(context), storiesFile(context), ::open)
-
-private fun open(url: String): InputStream = URL(url).openConnection().apply {
-    connectTimeout = 30_000
-    readTimeout = 30_000
-}.getInputStream()
+fun storyDownload(context: Context) = StoryDownload(recordingsDir(context), storiesFile(context), fetch = ::fetchFile)
 
 /**
- * Downloads the stories' recordings and pictures in the background with Android's WorkManager, so it carries
+ * Downloads the stories' recordings and images in the background with Android's WorkManager, so it carries
  * on when the app closes and picks up after an interruption. Unless the [settings] say to use
  * mobile data, it downloads recordings only on Wi-Fi (or any connection that isn't metered) and
  * waits for one otherwise. Once the stories are on the phone, it looks for newer ones on any
@@ -132,8 +126,11 @@ class WorkStoryDownloads(
 
     // Takes the place of any download already waiting or running, under the new rule.
     override fun setUseMobileData(use: Boolean) {
-        enqueue(if (use) NetworkType.CONNECTED else NetworkType.UNMETERED, ExistingWorkPolicy.REPLACE)
-        scope.launch { settings.setUseMobileData(use) }
+        scope.launch {
+            // Saved first, since the new download reads it when it starts.
+            settings.setUseMobileData(use)
+            enqueue(if (use) NetworkType.CONNECTED else NetworkType.UNMETERED, ExistingWorkPolicy.REPLACE)
+        }
     }
 
     private fun enqueue(network: NetworkType, policy: ExistingWorkPolicy) = enqueueStoryDownload(context, network, policy)
@@ -154,15 +151,17 @@ class WorkStoryDownloads(
         )
 
     override val update: StateFlow<StoryUpdate?> =
-        work.getWorkInfosForUniqueWorkFlow(WORK_NAME).map { infos ->
-            val info = infos.current()
-            storyUpdate(
-                complete = download.isComplete,
-                running = info?.state == WorkInfo.State.RUNNING,
-                done = info?.progress?.getInt(NEW_DONE, 0) ?: 0,
-                total = info?.progress?.getInt(NEW_TOTAL, 0) ?: 0,
-                waiting = download.waitingRecordings(),
-            )
+        combine(
+            work.getWorkInfosForUniqueWorkFlow(WORK_NAME),
+            connection(context),
+            settings.mobileData,
+        ) { infos, connection, usesMobileData ->
+            // Between tries, and before a try says, how far it got is worked out from the files.
+            val reported = infos.current()?.takeIf { it.state == WorkInfo.State.RUNNING }?.progress
+                ?.let { it.getInt(DONE, 0) to it.getInt(TOTAL, 0) }
+                ?.takeIf { (_, total) -> total > 0 }
+            val (done, total) = reported ?: download.updateProgress()
+            storyUpdate(download.isComplete, done, total, connection, usesMobileData)
         }.stateIn(scope, SharingStarted.Eagerly, null)
 
     override val newerReady: StateFlow<Boolean> =
@@ -176,9 +175,9 @@ class WorkStoryDownloads(
         const val CHECK_NAME = "story-check"
         const val PERCENT = "percent"
 
-        /** How many of the files this download didn't start with it has, of how many. */
-        const val NEW_DONE = "new_done"
-        const val NEW_TOTAL = "new_total"
+        /** How many files it has, of how many, counting only the new ones in an update. */
+        const val DONE = "done"
+        const val TOTAL = "total"
     }
 }
 
@@ -213,33 +212,36 @@ class StoryCheckWorker(context: Context, params: WorkerParameters) : CoroutineWo
 }
 
 /**
- * Downloads the stories the manifest points to, saying how far it has got. The first download
- * runs in the foreground with a notification of its progress, so Android lets it run to the end
- * rather than stopping it every few minutes. Updates download quietly, with an ordinary
- * notification.
+ * Downloads the stories the manifest points to, saying how far it has got. It runs in the
+ * foreground with a notification of its progress, so Android lets it run to the end rather than
+ * stopping it every few minutes, or as soon as the user leaves the app. One that starts with the
+ * app in the background can't until the app is opened, so until then it downloads quietly.
  */
 class StoryDownloadWorker(context: Context, params: WorkerParameters) : CoroutineWorker(context, params) {
 
     override suspend fun doWork(): Result = withContext(Dispatchers.IO) {
         val download = storyDownload(applicationContext)
         val first = !download.isComplete
-        val progress = DownloadProgress(applicationContext, first, inForeground = ::showProgress)
+        val progress = DownloadProgress(applicationContext, first, ::appIsOpen, inForeground = ::showProgress)
         val settings = (applicationContext as DerechAgavApplication).settings
         // An update looks for newer stories on any connection, but downloads their recordings
         // only where the first download would.
         val mayDownloadRecordings = first || settings.useMobileData() || currentConnection(applicationContext) == Connection.WiFi
         var doneAtStart: Int? = null
+        var downloaded = 0
         try {
-            download.download(FILES_URL, isStopped = { isStopped }, mayDownloadRecordings = { mayDownloadRecordings }) { done, total ->
-                val before = doneAtStart ?: done.also { doneAtStart = it }
-                setProgressAsync(
-                    workDataOf(
-                        WorkStoryDownloads.PERCENT to percentOf(done, total),
-                        WorkStoryDownloads.NEW_DONE to done - before,
-                        WorkStoryDownloads.NEW_TOTAL to total - before,
-                    ),
-                )
-                progress.onProgress(done, total)
+            retryingWhileItGetsFurther(filesSoFar = { downloaded }) {
+                download.download(FILES_URL, isStopped = { isStopped }, mayDownloadRecordings = { mayDownloadRecordings }) { done, total ->
+                    downloaded = done - (doneAtStart ?: done.also { doneAtStart = it })
+                    setProgressAsync(
+                        workDataOf(
+                            WorkStoryDownloads.PERCENT to percentOf(done, total),
+                            WorkStoryDownloads.DONE to done,
+                            WorkStoryDownloads.TOTAL to total,
+                        ),
+                    )
+                    progress.onProgress(done, total)
+                }
             }
             // Newer recordings it may not download here wait for Wi-Fi, after this.
             if (download.waitingRecordings() > 0 && !mayDownloadRecordings) {
@@ -254,16 +256,19 @@ class StoryDownloadWorker(context: Context, params: WorkerParameters) : Coroutin
     }
 }
 
-/**
- * Shows the download's progress, running it in the foreground. If Android won't allow that, such
- * as when the download starts with the app in the background, it carries on without.
- */
+/** Shows the download's progress, running it in the foreground. */
 private fun CoroutineWorker.showProgress(notification: Notification) {
     try {
         setForegroundAsync(ForegroundInfo(STORY_DOWNLOAD_NOTIFICATION_ID, notification, ServiceInfo.FOREGROUND_SERVICE_TYPE_DATA_SYNC))
     } catch (e: IllegalStateException) {
         // The download doesn't need the notification to work.
     }
+}
+
+/** Whether the app is on the screen. */
+private fun appIsOpen(): Boolean {
+    val state = ActivityManager.RunningAppProcessInfo().also(ActivityManager::getMyMemoryState)
+    return state.importance <= ActivityManager.RunningAppProcessInfo.IMPORTANCE_FOREGROUND
 }
 
 private fun connectionOf(capabilities: NetworkCapabilities?): Connection = when {

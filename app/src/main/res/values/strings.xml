@@ -3,13 +3,13 @@
     <string name="app_name">Derech Agav</string>
     <string name="app_name_hebrew" translatable="false">דרך אגב</string>
 
-    <string name="onboarding_title">Tel Aviv\'s streets are named after people. Meet them as you walk.</string>
+    <string name="onboarding_title">Discover the stories behind Tel Aviv\'s street names as you walk.</string>
     <string name="onboarding_body">Pop your headphones in and we\'ll tell you who each street is named after as you turn onto it.</string>
-    <string name="onboarding_feature_autoplay">Auto-play while you walk, or tap to listen</string>
+    <string name="onboarding_feature_autoplay">Auto-play while you walk</string>
     <string name="onboarding_feature_location">Your location never leaves your phone</string>
-    <string name="onboarding_feature_offline">Over 1,800 stories work offline once downloaded</string>
+    <string name="onboarding_feature_offline">Over 1,800 stories work offline</string>
     <string name="onboarding_get_started">Get started</string>
-    <string name="onboarding_download">Get started downloads the stories, about 800 MB, on Wi-Fi. No account needed.</string>
+    <string name="onboarding_download">Get started downloads the stories, about 350 MB, on Wi-Fi. No account needed.</string>
     <string name="map_attribution">© OpenStreetMap contributors</string>
     <string name="location_banner_title">Allow precise location</string>
     <string name="location_banner_body">Show where you are on the map</string>
@@ -32,7 +32,6 @@
     <string name="player_pause">Pause</string>
     <string name="player_open">Open the player</string>
     <string name="player_minimize">Minimize</string>
-    <string name="player_on_street">On %1$s</string>
     <string name="player_previous">Previous</string>
     <string name="player_next">Next</string>
     <string name="walk_start">Start a walk</string>
@@ -50,16 +49,15 @@
     </plurals>
     <string name="story_download_use_mobile_data">Use mobile data</string>
     <string name="story_download_mobile_data_title">Use mobile data?</string>
-    <string name="story_download_mobile_data_body">The stories are a one-time download of about 800 MB. Or wait, and they download by themselves on Wi-Fi.</string>
+    <string name="story_download_mobile_data_body">The stories are a one-time download of about 350 MB. Or wait, and they download by themselves on Wi-Fi.</string>
     <string name="story_download_wait">Wait</string>
     <string name="story_download_now">Download now</string>
     <string name="walk_end">End walk</string>
     <string name="walk_channel">Walks</string>
-    <string name="walk_in_progress">Walk in progress</string>
     <string name="walk_starting">Starting your walk</string>
     <string name="walk_cancel">Cancel</string>
     <string name="walk_starting_notification_text">Stories start as soon as we know your street</string>
-    <!-- The minutes walked, under "Walk in progress": "12 min". -->
+    <!-- The time walked, in the summary of a walk under an hour: "12 min". -->
     <string name="walk_minutes">%d min</string>
     <string name="walk_first_story_title">Your first story is on its way</string>
     <string name="walk_first_story_body">It starts as you walk onto a street with a story. Lock your phone and keep walking, and the stories play on.</string>
@@ -79,12 +77,15 @@
     <string name="walk_ended_body">You hadn\'t moved for 20 minutes, so we ended the walk to save your battery.</string>
     <string name="walk_ended_notification_text">You hadn\'t moved for 20 minutes</string>
     <string name="walk_ended_channel">Walk ended by itself</string>
-    <string name="walk_summary_nothing_new">No new streets this time.</string>
+    <string name="walk_summary_no_new_stories">No new stories this time.</string>
     <!-- The time a walk took, once it's an hour or more, short so it fits on one line: "2h 10m". -->
     <string name="walk_summary_hours">%1$dh %2$dm</string>
     <string name="walk_summary_walking">walking</string>
-    <string name="walk_summary_streets">streets total</string>
-    <string name="walk_summary_colored_in">colored in</string>
+    <!-- Under the number of streets, which is on a line of its own. -->
+    <plurals name="walk_summary_streets">
+        <item quantity="one">street walked</item>
+        <item quantity="other">streets walked</item>
+    </plurals>
     <string name="walk_summary_new_stories">New stories heard</string>
     <!-- Under the faces of more new stories than fit names: "Meir Dizengoff, Hayim Nahman Bialik and 28 others". -->
     <plurals name="walk_summary_others">
@@ -94,11 +95,11 @@
     <string name="walk_summary_done">Done</string>
     <string name="back">Back</string>
     <string name="my_tel_aviv">My Tel Aviv</string>
-    <string name="my_tel_aviv_stories_heard">stories heard</string>
-    <string name="my_tel_aviv_streets_colored_in">streets colored in</string>
-    <string name="my_tel_aviv_of_all">of %1$,d</string>
+    <string name="story_page_play">Play story</string>
+    <string name="story_page_close">Close</string>
     <string name="my_tel_aviv_stories">Stories</string>
     <string name="my_tel_aviv_neighborhoods">Neighborhoods</string>
+    <string name="my_tel_aviv_count_of">%1$d of %2$d</string>
     <string name="my_tel_aviv_streets_of">%1$d of %2$d streets</string>
     <string name="my_tel_aviv_no_stories_title">Your stories collect here</string>
     <string name="my_tel_aviv_search">Search your stories</string>
@@ -109,8 +110,7 @@
     <!-- The app's version and build number: "Version 0.1.0 (build 1)". -->
     <string name="about_version">Version %1$s (build %2$d)</string>
     <string name="about_made_by">Made by Stuart</string>
-    <string name="about_free">Derech Agav is free, with no ads. If you enjoy it, you can help keep it going.</string>
-    <string name="about_support">Support the app</string>
+    <string name="about_free">Derech Agav is free, with no ads.</string>
     <string name="about_feedback">Send feedback</string>
     <string name="about_feedback_address" translatable="false">feedback@derechagav.com</string>
     <string name="about_feedback_subject">Derech Agav feedback</string>
@@ -124,7 +124,7 @@
         <item quantity="other">%1$s stories on your phone</item>
     </plurals>
     <string name="about_stories_on_phone_count_unknown">Stories on your phone</string>
-    <string name="about_stories_on_phone_body">Walks don\'t use mobile data. New recordings and pictures download by themselves.</string>
+    <string name="about_stories_on_phone_body">Walks don\'t use mobile data. New recordings and images download by themselves.</string>
     <string name="about_stories_updating">Updating, %1$d of %2$d new files</string>
     <plurals name="about_stories_update_waiting">
         <item quantity="one">%1$d new file waiting for Wi-Fi</item>
@@ -132,8 +132,8 @@
     </plurals>
     <string name="about_stories_update_waiting_body">They download by themselves on Wi-Fi, or turn on Use mobile data below.</string>
     <string name="about_stories_updating_body">The new ones play from your next walk.</string>
-    <string name="about_stories_downloading_body">About 800 MB in all. Walks start once they\'re all here.</string>
-    <string name="about_stories_waiting_body">The stories are about 800 MB. Or turn on Use mobile data below.</string>
+    <string name="about_stories_downloading_body">About 350 MB in all. Walks start once they\'re all here.</string>
+    <string name="about_stories_waiting_body">The stories are about 350 MB. Or turn on Use mobile data below.</string>
     <string name="about_stories_offline_body">They download by themselves once you\'re online.</string>
     <string name="about_permissions">Permissions</string>
     <string name="about_permissions_body">Location and notifications, in your phone\'s settings</string>
@@ -144,8 +144,8 @@
     <string name="about_credit_stories_body">Translated and adapted from the street guide of the Tel Aviv-Yafo Municipality, with thanks to the municipality.</string>
     <string name="about_credit_narration">Narration</string>
     <string name="about_credit_narration_body">Read by an AI voice, made with Google Gemini text to speech.</string>
-    <string name="about_credit_portraits">Pictures</string>
-    <string name="about_credit_portraits_body">From Wikimedia Commons, most in the public domain. Others show their author and licence under the picture. A few are artist\'s impressions, made with Google Gemini.</string>
+    <string name="about_credit_portraits">Images</string>
+    <string name="about_credit_portraits_body">Artist\'s impressions, made with Google Gemini.</string>
     <string name="about_privacy">Privacy</string>
     <string name="about_privacy_body">Your location and the streets you\'ve walked stay on your phone.</string>
     <string name="about_reset_progress">Reset progress</string>

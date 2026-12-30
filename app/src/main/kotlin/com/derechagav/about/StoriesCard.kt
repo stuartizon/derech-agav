@@ -27,16 +27,13 @@ import androidx.compose.ui.unit.sp
 import com.derechagav.R
 import com.derechagav.stories.StoryDownloadStatus
 import com.derechagav.stories.StoryUpdate
+import com.derechagav.ui.theme.Bougainvillea
+import com.derechagav.ui.theme.BougainvilleaDark
+import com.derechagav.ui.theme.BougainvilleaMist
 import com.derechagav.ui.theme.BrandFontFamily
 import com.derechagav.ui.theme.Ink
 import com.derechagav.ui.theme.InkMuted
-import com.derechagav.ui.theme.Leaf
-import com.derechagav.ui.theme.LeafMist
 import com.derechagav.ui.theme.SandTonal
-import com.derechagav.ui.theme.Sea
-import com.derechagav.ui.theme.SeaMist
-import com.derechagav.ui.theme.SunshineDark
-import com.derechagav.ui.theme.SunshineMist
 import java.text.NumberFormat
 import java.util.Locale
 
@@ -56,13 +53,13 @@ fun StoriesCard(
     AboutCard(title = stringResource(R.string.about_stories), modifier = modifier) {
         when {
             download is StoryDownloadStatus.Downloading -> StoriesStatus(
-                icon = R.drawable.ic_download, tint = Sea, mist = SeaMist,
+                icon = R.drawable.ic_download, tint = BougainvilleaDark, mist = BougainvilleaMist,
                 title = stringResource(R.string.story_download_downloading, download.percent),
                 body = stringResource(R.string.about_stories_downloading_body),
                 progress = download.percent / 100f,
             )
             download == StoryDownloadStatus.WaitingForWiFi -> StoriesStatus(
-                icon = R.drawable.ic_wifi, tint = SunshineDark, mist = SunshineMist,
+                icon = R.drawable.ic_wifi, tint = Ink, mist = SandTonal,
                 title = stringResource(R.string.story_download_waiting_for_wifi),
                 body = stringResource(R.string.about_stories_waiting_body),
             )
@@ -72,18 +69,18 @@ fun StoriesCard(
                 body = stringResource(R.string.about_stories_offline_body),
             )
             update != null && update.waitingForWiFi -> StoriesStatus(
-                icon = R.drawable.ic_wifi, tint = SunshineDark, mist = SunshineMist,
+                icon = R.drawable.ic_wifi, tint = Ink, mist = SandTonal,
                 title = pluralStringResource(R.plurals.about_stories_update_waiting, update.total, update.total),
                 body = stringResource(R.string.about_stories_update_waiting_body),
             )
             update != null -> StoriesStatus(
-                icon = R.drawable.ic_download, tint = Sea, mist = SeaMist,
+                icon = R.drawable.ic_download, tint = BougainvilleaDark, mist = BougainvilleaMist,
                 title = stringResource(R.string.about_stories_updating, update.done, update.total),
                 body = stringResource(R.string.about_stories_updating_body),
                 progress = update.done.toFloat() / update.total,
             )
             else -> StoriesStatus(
-                icon = R.drawable.ic_check, tint = Leaf, mist = LeafMist,
+                icon = R.drawable.ic_check, tint = BougainvilleaDark, mist = BougainvilleaMist,
                 title = if (count == null) {
                     stringResource(R.string.about_stories_on_phone_count_unknown)
                 } else {
@@ -117,7 +114,7 @@ private fun StoriesStatus(icon: Int, tint: Color, mist: Color, title: String, bo
         if (progress != null) {
             LinearProgressIndicator(
                 progress = { progress },
-                color = Sea,
+                color = Bougainvillea,
                 trackColor = SandTonal,
                 strokeCap = StrokeCap.Round,
                 gapSize = 0.dp,

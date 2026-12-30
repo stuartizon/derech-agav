@@ -11,7 +11,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.painter.ColorPainter
 import androidx.compose.ui.layout.ContentScale
@@ -19,18 +18,19 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.TextUnit
 import coil3.compose.AsyncImage
 import com.derechagav.ui.theme.BrandFontFamily
-import com.derechagav.ui.theme.SeaLight
+import com.derechagav.ui.theme.Ink
+import com.derechagav.ui.theme.SeaMist
 
 /**
- * The picture of who or what the [story] is about, filling the [shape], or, if it has none or it
- * can't be read, its initials on light sea, [fontSize] high.
+ * The image of who or what the [story] is about, filling the [shape], or, if it has none or it
+ * can't be read, its initials on pale sea, [fontSize] high.
  *
- * Pictures are read in the background, at the size they're shown, so they don't hold up
- * scrolling. Until one is ready its shape is plain light sea.
+ * Images are read in the background, at the size they're shown, so they don't hold up
+ * scrolling. Until one is ready its shape is plain pale sea.
  */
 @Composable
 fun Portrait(story: Story, shape: Shape, fontSize: TextUnit, modifier: Modifier = Modifier) {
-    val uri = story.picture?.uri
+    val uri = story.image?.uri
     var unreadable by remember(uri) { mutableStateOf(false) }
     if (uri == null || unreadable) {
         PortraitPlaceholder(story.name, shape, fontSize, modifier)
@@ -46,24 +46,24 @@ fun Portrait(story: Story, shape: Shape, fontSize: TextUnit, modifier: Modifier 
     }
 }
 
-private val loading = ColorPainter(SeaLight)
+private val loading = ColorPainter(SeaMist)
 
 /**
- * Stands in for the [person]'s portrait when there's no picture: their initials on light sea,
+ * Stands in for the [person]'s portrait when there's no image: their initials on pale sea,
  * filling the [shape].
  */
 @Composable
 private fun PortraitPlaceholder(person: String, shape: Shape, fontSize: TextUnit, modifier: Modifier = Modifier) {
     Box(
         contentAlignment = Alignment.Center,
-        modifier = modifier.background(SeaLight, shape),
+        modifier = modifier.background(SeaMist, shape),
     ) {
         Text(
             text = initials(person),
             fontFamily = BrandFontFamily,
             fontWeight = FontWeight.ExtraBold,
             fontSize = fontSize,
-            color = Color.White,
+            color = Ink,
         )
     }
 }

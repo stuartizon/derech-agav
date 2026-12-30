@@ -25,7 +25,7 @@ h2 { font-size: 1.15rem; margin: 0; }
 .mark { background: #E0408A; color: white; border-radius: 999px; padding: 0 0.6rem;
   font-size: 0.8rem; margin-left: 0.5rem; vertical-align: middle; }
 audio { width: 100%; margin: 0.5rem 0; }
-summary { cursor: pointer; color: #1D5FA8; }
+summary { cursor: pointer; color: #1F4E86; }
 .spoken { font-size: 1.05rem; }
 .when { color: #5b6573; font-size: 0.9rem; margin: 0.25rem 0 0; }
 .problems { color: #B3261E; margin: 0.25rem 0; padding-left: 1.25rem; }
@@ -81,6 +81,13 @@ def review_page(
 """
 
 
+def _file(recording: dict) -> str:
+    """The recording's file on R2 that the app plays: its Opus, or its MP3 if it has none."""
+    if "opus_sha256" in recording:
+        return f"{recording['opus_sha256']}.ogg"
+    return f"{recording['sha256']}.mp3"
+
+
 def _article(entry: dict, pointed: Mapping[str, str | None], recording: dict, mark: str) -> str:
     minutes, seconds = divmod(round(recording["seconds"]), 60)
     badge = f'<span class="mark">{mark}</span>' if mark else ""
@@ -99,7 +106,7 @@ def _article(entry: dict, pointed: Mapping[str, str | None], recording: dict, ma
 {escape(entry["he_name"])}</span>{badge}</h2>
 {when}
 {listed}
-<audio controls preload="none" src="/app/audio/{escape(recording["sha256"])}.mp3"></audio>
+<audio controls preload="none" src="/app/audio/{escape(_file(recording))}"></audio>
 <details><summary>Text, {minutes}:{seconds:02d}</summary>
 <p class="text">{escape(opened_text(entry))}</p>
 <p><strong>Spoken</strong></p>

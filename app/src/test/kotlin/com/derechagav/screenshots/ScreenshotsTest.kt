@@ -9,6 +9,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onRoot
 import androidx.test.core.app.ApplicationProvider
@@ -23,6 +24,8 @@ import com.derechagav.R
 import com.derechagav.about.AboutScreen
 import com.derechagav.about.LicensesScreen
 import com.derechagav.mytelaviv.Collected
+import com.derechagav.mytelaviv.CollectedGroup
+import com.derechagav.mytelaviv.CollectedSubgroup
 import com.derechagav.mytelaviv.MyTelAvivScreen
 import com.derechagav.mytelaviv.Neighborhood
 import com.derechagav.location.LocationPermission
@@ -32,9 +35,13 @@ import com.derechagav.map.MapScreen
 import com.derechagav.notifications.NotificationsPermission
 import com.derechagav.onboarding.OnboardingScreen
 import com.derechagav.stories.FullPlayer
+import com.derechagav.stories.Narrator
 import com.derechagav.stories.NowPlaying
+import com.derechagav.stories.Playback
 import com.derechagav.stories.PlayerControls
+import com.derechagav.stories.Story
 import com.derechagav.stories.StoryDownloadStatus
+import com.derechagav.stories.StoryImage
 import com.derechagav.stories.StoryUpdate
 import com.derechagav.stories.WalkStory
 import com.derechagav.ui.theme.DerechAgavTheme
@@ -43,7 +50,7 @@ import com.derechagav.ui.theme.SeaMist
 import com.derechagav.streets.Street
 import com.derechagav.walk.StreetChoice
 import com.derechagav.walk.WalkProgress
-import com.derechagav.stories.dizengoffPicture
+import com.derechagav.stories.dizengoffImage
 import com.derechagav.stories.recordedStory
 import com.github.takahirom.roborazzi.ExperimentalRoborazziApi
 import com.github.takahirom.roborazzi.RobolectricDeviceQualifiers
@@ -52,7 +59,7 @@ import com.github.takahirom.roborazzi.captureRoboImage
 import com.github.takahirom.roborazzi.roborazziSystemPropertyOutputDirectory
 import com.derechagav.walk.WalkSummary
 import com.derechagav.walk.WalkSummarySheet
-import com.derechagav.stories.testPicture
+import com.derechagav.stories.testImage
 import kotlinx.coroutines.Dispatchers
 import org.junit.After
 import org.junit.Before
@@ -77,9 +84,9 @@ class ScreenshotsTest {
     @get:Rule
     val composeRule = createComposeRule()
 
-    // Reads pictures at once instead of in the background, so they're in the screenshots.
+    // Reads images at once instead of in the background, so they're in the screenshots.
     @Before
-    fun readPicturesAtOnce() {
+    fun readImagesAtOnce() {
         SingletonImageLoader.setUnsafe(
             ImageLoader.Builder(RuntimeEnvironment.getApplication())
                 .coroutineContext(Dispatchers.Unconfined)
@@ -232,12 +239,12 @@ class ScreenshotsTest {
                     location = LocationPermission(granted = true) {},
                     outside = true,
                     nowPlaying = NowPlaying(
-                        story = recordedStory(id = 456, name = "Meir Dizengoff", text = "The first mayor.").copy(picture = dizengoffPicture()),
+                        story = recordedStory(id = 456, name = "Meir Dizengoff", text = "The first mayor.").copy(image = dizengoffImage(), color = Color(0xFF1F4E86)),
                         street = "Dizengoff",
                         playing = true,
                         progress = 0.7f,
                     ),
-                    walk = WalkProgress(minutes = 18, storiesHeard = 5),
+                    walk = WalkProgress(storiesHeard = 5),
                 )
             }
         }
@@ -252,12 +259,12 @@ class ScreenshotsTest {
                     map = standInMap,
                     location = LocationPermission(granted = true) {},
                     nowPlaying = NowPlaying(
-                        story = recordedStory(id = 456, name = "Meir Dizengoff", text = "The first mayor.").copy(picture = dizengoffPicture()),
+                        story = recordedStory(id = 456, name = "Meir Dizengoff", text = "The first mayor.").copy(image = dizengoffImage(), color = Color(0xFF1F4E86)),
                         street = "Dizengoff",
                         playing = true,
                         progress = 0.45f,
                     ),
-                    walk = WalkProgress(minutes = 12, storiesHeard = 5),
+                    walk = WalkProgress(storiesHeard = 5),
                 )
             }
         }
@@ -272,12 +279,12 @@ class ScreenshotsTest {
                     map = standInMap,
                     location = LocationPermission(granted = true) {},
                     nowPlaying = NowPlaying(
-                        story = recordedStory(id = 456, name = "Meir Dizengoff", text = "The first mayor.").copy(picture = dizengoffPicture()),
+                        story = recordedStory(id = 456, name = "Meir Dizengoff", text = "The first mayor.").copy(image = dizengoffImage(), color = Color(0xFF1F4E86)),
                         street = "Dizengoff",
                         playing = true,
                         progress = 0.45f,
                     ),
-                    walk = WalkProgress(minutes = 12, storiesHeard = 5),
+                    walk = WalkProgress(storiesHeard = 5),
                 )
             }
         }
@@ -293,13 +300,13 @@ class ScreenshotsTest {
                     map = standInMap,
                     location = LocationPermission(granted = true) {},
                     nowPlaying = NowPlaying(
-                        story = recordedStory(id = 456, name = "Meir Dizengoff", text = "The first mayor."),
+                        story = recordedStory(id = 456, name = "Meir Dizengoff", text = "The first mayor.").copy(color = Color(0xFF1F4E86)),
                         street = "Dizengoff",
                         playing = false,
                         progress = 1f,
                         finished = true,
                     ),
-                    walk = WalkProgress(minutes = 12, storiesHeard = 5),
+                    walk = WalkProgress(storiesHeard = 5),
                 )
             }
         }
@@ -308,8 +315,8 @@ class ScreenshotsTest {
 
     @Test
     fun `full player playing a story`() {
-        val dizengoff = recordedStory(id = 456, name = "Meir Dizengoff", text = DIZENGOFF_STORY).copy(picture = dizengoffPicture())
-        val lassalle = recordedStory(id = 1148, name = "Ferdinand Lassalle", text = "A German socialist.")
+        val dizengoff = recordedStory(id = 456, name = "Meir Dizengoff", text = DIZENGOFF_STORY).copy(image = dizengoffImage(), color = Color(0xFF1F4E86))
+        val lassalle = recordedStory(id = 1148, name = "Ferdinand Lassalle", text = "A German socialist.").copy(color = Color(0xFF566673))
         composeRule.setContent {
             DerechAgavTheme {
                 FullPlayer(
@@ -333,15 +340,18 @@ class ScreenshotsTest {
     }
 
     @Test
-    fun `full player crediting a picture whose licence asks for it`() {
+    fun `full player saying what an image shows`() {
         composeRule.setContent {
             DerechAgavTheme {
                 FullPlayer(
                     nowPlaying = NowPlaying(
-                        // A stand-in credit, as Dizengoff's picture is in the public domain and needs none.
-                        story = recordedStory(id = 456, name = "Meir Dizengoff", text = DIZENGOFF_STORY)
-                            .copy(picture = dizengoffPicture().let { it.copy(credit = it.credit.copy(author = "Photographer's name", licence = "CC BY-SA 4.0")) }),
-                        street = "Dizengoff",
+                        story = recordedStory(id = 111, name = "Alexander Jannaeus", text = "High priest and king of Judea (103–76 BCE).").copy(
+                            image = testImage("alexander-jannaeus").copy(
+                                caption = "Pelted with etrogs in the Temple at Sukkot",
+                            ),
+                            color = Color(0xFF5B3A7E),
+                        ),
+                        street = "Alexander Yanai",
                         playing = true,
                         progress = 0.45f,
                     ),
@@ -350,7 +360,7 @@ class ScreenshotsTest {
                 )
             }
         }
-        capture("full-player-picture-credit")
+        capture("full-player-image-caption")
     }
 
     @Test
@@ -359,7 +369,7 @@ class ScreenshotsTest {
             DerechAgavTheme {
                 FullPlayer(
                     nowPlaying = NowPlaying(
-                        story = recordedStory(id = 81, name = "Dr. Micha Josef Berdyczewski", text = "A Hebrew writer, critic and thinker."),
+                        story = recordedStory(id = 81, name = "Dr. Micha Josef Berdyczewski", text = "A Hebrew writer, critic and thinker.").copy(color = Color(0xFF1F7F80)),
                         street = "Berdyczewski",
                         playing = true,
                         progress = 0.45f,
@@ -378,14 +388,14 @@ class ScreenshotsTest {
             DerechAgavTheme {
                 FullPlayer(
                     nowPlaying = NowPlaying(
-                        story = recordedStory(id = 456, name = "Meir Dizengoff", text = DIZENGOFF_STORY).copy(picture = dizengoffPicture()),
+                        story = recordedStory(id = 456, name = "Meir Dizengoff", text = DIZENGOFF_STORY).copy(image = dizengoffImage(), color = Color(0xFF1F4E86)),
                         street = "Dizengoff",
                         playing = true,
                         progress = 0.18f,
                     ),
                     controls = PlayerControls(),
                     onMinimize = {},
-                    walk = WalkProgress(minutes = 12, storiesHeard = 5),
+                    walk = WalkProgress(storiesHeard = 5),
                 )
             }
         }
@@ -398,14 +408,14 @@ class ScreenshotsTest {
             DerechAgavTheme {
                 FullPlayer(
                     nowPlaying = NowPlaying(
-                        story = recordedStory(id = 456, name = "Meir Dizengoff", text = DIZENGOFF_STORY),
+                        story = recordedStory(id = 456, name = "Meir Dizengoff", text = DIZENGOFF_STORY).copy(color = Color(0xFF1F4E86)),
                         street = "Dizengoff",
                         playing = true,
                         progress = 0.18f,
                     ),
                     controls = PlayerControls(),
                     onMinimize = {},
-                    walk = WalkProgress(minutes = 12, storiesHeard = 5),
+                    walk = WalkProgress(storiesHeard = 5),
                 )
             }
         }
@@ -421,7 +431,7 @@ class ScreenshotsTest {
                     nowPlaying = null,
                     controls = PlayerControls(),
                     onMinimize = {},
-                    walk = WalkProgress(minutes = 0, storiesHeard = 0),
+                    walk = WalkProgress(storiesHeard = 0),
                 )
             }
         }
@@ -436,7 +446,7 @@ class ScreenshotsTest {
                     nowPlaying = null,
                     controls = PlayerControls(),
                     onMinimize = {},
-                    walk = WalkProgress(minutes = 0, storiesHeard = 0, finding = true),
+                    walk = WalkProgress(storiesHeard = 0, finding = true),
                 )
             }
         }
@@ -451,7 +461,7 @@ class ScreenshotsTest {
                     nowPlaying = null,
                     controls = PlayerControls(),
                     onMinimize = {},
-                    walk = WalkProgress(minutes = 0, storiesHeard = 0, offStreet = true),
+                    walk = WalkProgress(storiesHeard = 0, offStreet = true),
                 )
             }
         }
@@ -467,7 +477,6 @@ class ScreenshotsTest {
                     controls = PlayerControls(),
                     onMinimize = {},
                     walk = WalkProgress(
-                        minutes = 0,
                         storiesHeard = 0,
                         choices = listOf(
                             choice(456, "דיזנגוף", "Dizengoff", "Meir Dizengoff"),
@@ -496,34 +505,98 @@ class ScreenshotsTest {
     /** Draws a drawable at 432 px, four times the launcher icon's 108 dp layer, mask and all. */
     @Test
     fun `my tel aviv`() {
-        // In the order of their sort names: Ahad Ha'am, Allenby, Alterman, Av, Ben Gurion...
-        val stories = listOf(
-            "Ahad Ha'am" to "ahad-haam", "Edmund Allenby" to "allenby", "Nathan Alterman" to "alterman",
-            "Av" to null, "David Ben Gurion" to "ben-gurion", "Eliezer Ben Yehuda" to "ben-yehuda",
-            "Hayim Nahman Bialik" to "bialik", "Meir Dizengoff" to "dizengoff", "Zina Dizengoff" to null,
-            "Dr. Theodor Herzl" to "herzl", "Ibn Ezra (HaRa'ava)" to null, "Dr. Max Nordau" to null,
-        ).mapIndexed { i, (name, picture) ->
-            recordedStory(id = i, name = name, text = "A story.").copy(picture = picture?.let(::testPicture))
-        }
-        showMyTelAviv(Collected(stories = stories, streets = 52, allStories = 1851, allStreets = 1930))
+        showMyTelAviv(collected)
         capture("my-tel-aviv")
+    }
+
+    @Test
+    fun `my tel aviv, a group of stories`() {
+        showMyTelAviv(collected)
+        composeRule.onNodeWithText("Zionists and founders").performClick()
+        capture("my-tel-aviv-group")
+    }
+
+    @Test
+    fun `my tel aviv, a group with no stories heard`() {
+        showMyTelAviv(collected)
+        composeRule.onNodeWithText("Sages and rabbis").performClick()
+        capture("my-tel-aviv-group-no-stories")
     }
 
     @Test
     fun `my tel aviv, searching the stories heard`() {
         val stories = listOf(
-            "Meir Dizengoff" to "dizengoff", "Dr. Theodor Herzl" to "herzl", "Zina Dizengoff" to null,
-        ).mapIndexed { i, (name, picture) ->
-            recordedStory(id = i, name = name, text = "A story.").copy(picture = picture?.let(::testPicture))
-        }
-        showMyTelAviv(Collected(stories = stories, streets = 4, allStories = 1851, allStreets = 1930))
+            card("Meir Dizengoff", "dizengoff", 0xFF1F4E86), card("Dr. Theodor Herzl", "herzl", 0xFF1F4E86),
+            card("Zina Dizengoff", "zina-dizengoff", 0xFF1F4E86),
+        )
+        showMyTelAviv(Collected(stories = stories))
         composeRule.onNodeWithText("Search your stories").performTextInput("dizen")
         capture("my-tel-aviv-searching")
     }
 
+    private val collected by lazy {
+        val ahadHaam = card("Ahad Ha'am", "ahad-haam", 0xFF1F7F80)
+        val allenby = card("Edmund Allenby", "allenby", 0xFF566673)
+        val alterman = card("Nathan Alterman", "alterman", 0xFF1F7F80)
+        val av = card("Av", "av", 0xFF4F7A3A)
+        val benGurion = card("David Ben Gurion", "ben-gurion", 0xFF1F4E86)
+        val benYehuda = card("Eliezer Ben Yehuda", "ben-yehuda", 0xFF566673)
+        val bialik = card("Hayim Nahman Bialik", "bialik", 0xFF1F7F80)
+        val meirDizengoff = card("Meir Dizengoff", "dizengoff", 0xFF1F4E86)
+        val zinaDizengoff = card("Zina Dizengoff", "zina-dizengoff", 0xFF1F4E86)
+        val herzl = card("Dr. Theodor Herzl", "herzl", 0xFF1F4E86)
+        val weiss = card("Akiva Arieh Weiss", "weiss", 0xFF1F4E86)
+
+        fun group(name: String, color: Long, image: StoryImage, all: Int, vararg subgroups: CollectedSubgroup) =
+            CollectedGroup(name, Color(color), image, all, subgroups.toList())
+        Collected(
+            stories = listOf(ahadHaam, allenby, alterman, av, benGurion, benYehuda, bialik, meirDizengoff, zinaDizengoff, herzl, weiss),
+            groups = listOf(
+                group(
+                    "Zionists and founders", 0xFF1F4E86, testImage("group-zionists"), 286,
+                    CollectedSubgroup("Herzl's circle", listOf(herzl), 11),
+                    CollectedSubgroup("Tel Aviv's founders", listOf(meirDizengoff, zinaDizengoff, weiss), 45),
+                    CollectedSubgroup("Presidents and prime ministers", listOf(benGurion), 13),
+                    CollectedSubgroup("Zionists around the world", emptyList(), 35),
+                    CollectedSubgroup("Lovers of Zion and forerunners", emptyList(), 14),
+                ),
+                group(
+                    "Sages and rabbis", 0xFF701A2E, testImage("group-sages"), 226,
+                    CollectedSubgroup("Sages of the Mishnah", emptyList(), 39),
+                    CollectedSubgroup("Sages of the Talmud", emptyList(), 14),
+                    CollectedSubgroup("Sages of the Middle Ages", emptyList(), 31),
+                    CollectedSubgroup("Later Torah scholars", emptyList(), 42),
+                    CollectedSubgroup("Chief rabbis and city rabbis", emptyList(), 20),
+                    CollectedSubgroup("Hasidic masters", emptyList(), 16),
+                    CollectedSubgroup("Kabbalists", emptyList(), 14),
+                    CollectedSubgroup("Talmud and Kabbalah books", emptyList(), 17),
+                    CollectedSubgroup("Rabbis' books", emptyList(), 33),
+                ),
+                group("Nature and everyday life", 0xFF4F7A3A, testImage("group-nature"), 240, CollectedSubgroup("Hebrew months", listOf(av), 12)),
+                group(
+                    "Scientists and thinkers", 0xFF566673, testImage("group-thinkers"), 248,
+                    CollectedSubgroup("British figures", listOf(allenby), 17),
+                    CollectedSubgroup("Linguists", listOf(benYehuda), 9),
+                ),
+                group("Places", 0xFF8E5230, testImage("group-places"), 201),
+                group("The Bible and its land", 0xFF5B3A7E, testImage("group-bible"), 195),
+                group(
+                    "Artists and writers", 0xFF1F7F80, testImage("group-artists"), 297,
+                    CollectedSubgroup("Hebrew poets", listOf(alterman, bialik), 34),
+                    CollectedSubgroup("Storytellers and essayists", listOf(ahadHaam), 38),
+                ),
+                group("War and remembrance", 0xFF2E3138, testImage("group-war"), 163),
+            ),
+        )
+    }
+
+    /** A story heard, named [name], with a test [image] and the [color] of its group. */
+    private fun card(name: String, image: String, color: Long) =
+        recordedStory(id = name.hashCode(), name = name, text = "A story.").copy(image = testImage(image), color = Color(color))
+
     @Test
     fun `my tel aviv before the first walk`() {
-        showMyTelAviv(Collected(stories = emptyList(), streets = 0, allStories = 1851, allStreets = 1930))
+        showMyTelAviv(Collected(stories = emptyList()))
         capture("my-tel-aviv-before-the-first-walk")
     }
 
@@ -535,15 +608,59 @@ class ScreenshotsTest {
             Neighborhood("Old North", 20, 197), Neighborhood("Florentin", 3, 30), Neighborhood("Ajami", 0, 41),
             Neighborhood("Bavli", 0, 14), Neighborhood("Bitzaron", 0, 17),
         )
-        showMyTelAviv(
-            Collected(stories = stories, streets = 52, allStories = 1851, allStreets = 1930, neighborhoods = neighborhoods),
-        )
+        showMyTelAviv(Collected(stories = stories, neighborhoods = neighborhoods))
         composeRule.onNodeWithText("Neighborhoods").performClick()
         capture("my-tel-aviv-neighborhoods")
     }
 
-    private fun showMyTelAviv(collected: Collected) {
-        composeRule.setContent { DerechAgavTheme { MyTelAvivScreen(collected, onBack = {}, onAbout = {}) } }
+    private fun showMyTelAviv(collected: Collected, replays: Playback? = null) {
+        composeRule.setContent { DerechAgavTheme { MyTelAvivScreen(collected, onBack = {}, onAbout = {}, replays = replays) } }
+    }
+
+    private val jannaeus by lazy {
+        val image = testImage("alexander-jannaeus").copy(caption = "Pelted with etrogs in the Temple at Sukkot")
+        val text = "High priest and king of Judea (103–76 BCE). The first Jew to mint coins bearing the title of king. One of " +
+            "the sons of John Hyrcanus, he ruled after the death of his brother Aristobulus. He is also known by his Hebrew " +
+            "name, Jonathan. He considerably expanded the borders of the Hasmonean kingdom, almost to the size of King " +
+            "David's kingdom. All his life he struggled against the Pharisees, the religious sages, but on his deathbed he " +
+            "advised his wife, Salome Alexandra, to make peace with them."
+        recordedStory(id = 111, name = "Alexander Jannaeus", text = text, seconds = 42.34f).copy(image = image, color = Color(0xFF5B3A7E))
+    }
+
+    /** Opens a story from its card, with [replays] to play it, or null as during a walk. */
+    private fun openStoryPage(replays: Playback?) {
+        showMyTelAviv(Collected(listOf(jannaeus)), replays)
+        composeRule.onNodeWithText("Search your stories").performTextInput("alex")
+        composeRule.onNodeWithText("Alexander Jannaeus").performClick()
+        composeRule.waitForIdle()
+    }
+
+    /** Plays nothing, so a story stays where it's put. */
+    private val silentNarrator = object : Narrator {
+        override fun speak(story: Story, fromMillis: Long, onPosition: (Long) -> Unit, onPaused: () -> Unit, onDone: () -> Unit) = Unit
+
+        override fun stop() = Unit
+    }
+
+    @Test
+    fun `a story opened from its card`() {
+        openStoryPage(Playback(silentNarrator))
+        capture("story-page")
+    }
+
+    @Test
+    fun `a story opened from its card, playing`() {
+        val replays = Playback(silentNarrator)
+        openStoryPage(replays)
+        composeRule.onNodeWithText("Play story").performClick()
+        composeRule.runOnIdle { replays.seekTo(0.35f) }
+        capture("story-page-playing")
+    }
+
+    @Test
+    fun `a story opened from its card during a walk`() {
+        openStoryPage(replays = null)
+        capture("story-page-walk")
     }
 
     @Test
@@ -642,43 +759,43 @@ class ScreenshotsTest {
 
     @Test
     fun `summing up a walk with many new stories`() {
-        val pictured = listOf(
-            "Meir Dizengoff" to null, "Hayim Nahman Bialik" to "bialik", "Theodor Herzl" to "herzl",
+        val illustrated = listOf(
+            "Meir Dizengoff" to "dizengoff", "Hayim Nahman Bialik" to "bialik", "Theodor Herzl" to "herzl",
             "Ahad Ha'am" to "ahad-haam", "Edmund Allenby" to "allenby", "David Ben Gurion" to "ben-gurion",
             "Eliezer Ben Yehuda" to "ben-yehuda", "Nathan Alterman" to "alterman",
-        ).mapIndexed { i, (name, picture) ->
-            recordedStory(id = i, name = name, text = "A story.").copy(picture = picture?.let(::testPicture) ?: dizengoffPicture())
+        ).mapIndexed { i, (name, image) ->
+            recordedStory(id = i, name = name, text = "A story.").copy(image = testImage(image))
         }
         val others = (1..22).map { recordedStory(id = 100 + it, name = "Person $it", text = "A story.") }
-        showWalkSummary(WalkSummary(minutes = 130, streets = 41, newStreets = 30, newStories = others.take(3) + pictured + others.drop(3)))
+        showWalkSummary(WalkSummary(minutes = 130, streets = 41, newStories = others.take(3) + illustrated + others.drop(3)))
         captureScreen("walk-summary")
     }
 
     @Test
     fun `summing up a walk with a few new stories`() {
         val stories = listOf(
-            recordedStory(id = 1, name = "Meir Dizengoff", text = "A story.").copy(picture = dizengoffPicture()),
+            recordedStory(id = 1, name = "Meir Dizengoff", text = "A story.").copy(image = dizengoffImage()),
             recordedStory(id = 2, name = "Moses ibn Ezra", text = "A story."),
-            recordedStory(id = 3, name = "Ahad Ha'am", text = "A story.").copy(picture = testPicture("ahad-haam")),
+            recordedStory(id = 3, name = "Ahad Ha'am", text = "A story.").copy(image = testImage("ahad-haam")),
         )
-        showWalkSummary(WalkSummary(minutes = 25, streets = 5, newStreets = 3, newStories = stories))
+        showWalkSummary(WalkSummary(minutes = 25, streets = 5, newStories = stories))
         captureScreen("walk-summary-few")
     }
 
     @Test
-    fun `summing up a walk with nothing new`() {
-        showWalkSummary(WalkSummary(minutes = 40, streets = 6, newStreets = 0, newStories = emptyList()))
+    fun `summing up a walk with no new stories`() {
+        showWalkSummary(WalkSummary(minutes = 40, streets = 6, newStories = emptyList()))
         captureScreen("walk-summary-nothing-new")
     }
 
     @Test
     fun `summing up a walk that ended by itself`() {
         val stories = listOf(
-            recordedStory(id = 1, name = "Meir Dizengoff", text = "A story.").copy(picture = dizengoffPicture()),
+            recordedStory(id = 1, name = "Meir Dizengoff", text = "A story.").copy(image = dizengoffImage()),
             recordedStory(id = 2, name = "Moses ibn Ezra", text = "A story."),
-            recordedStory(id = 3, name = "Ahad Ha'am", text = "A story.").copy(picture = testPicture("ahad-haam")),
+            recordedStory(id = 3, name = "Ahad Ha'am", text = "A story.").copy(image = testImage("ahad-haam")),
         )
-        showWalkSummary(WalkSummary(minutes = 48, streets = 5, newStreets = 3, newStories = stories, endedByItself = true))
+        showWalkSummary(WalkSummary(minutes = 48, streets = 5, newStories = stories, endedByItself = true))
         captureScreen("walk-summary-ended-by-itself")
     }
 

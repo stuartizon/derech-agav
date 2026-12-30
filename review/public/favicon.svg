@@ -1,0 +1,13 @@
+<!-- The app's icon (app/src/main/res/drawable/ic_launcher_foreground.xml), cropped closer to the dalet so it reads in a browser tab. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="28 28 52 52">
+  <clipPath id="tile"><rect x="28" y="28" width="52" height="52" rx="11" /></clipPath>
+  <g clip-path="url(#tile)" fill="none">
+    <path fill="#EEDDB8" d="M28 28h52v52H28z" />
+    <!-- side streets -->
+    <path stroke="#FFF" stroke-width="4.5" d="M40 39.5L31 -20M36 39.5L18 130M-20 22.25L130 104.75M72 39.5L92 -20" />
+    <!-- Frishman and Dizengoff -->
+    <path stroke="#FFF" stroke-width="7.5" d="M-20 39.5H130M65 39.5V130" />
+    <!-- the walk -->
+    <path stroke="#E0408A" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round" d="M36 39.5H72M65 39.5V69" />
+  </g>
+</svg>

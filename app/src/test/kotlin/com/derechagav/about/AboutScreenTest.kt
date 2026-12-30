@@ -52,14 +52,20 @@ class AboutScreenTest {
     }
 
     @Test
-    fun `opens with the beach picture from onboarding`() {
-        composeRule.onNodeWithTag("about picture").assertIsDisplayed()
+    fun `opens with the beach image from onboarding`() {
+        composeRule.onNodeWithTag("about image").assertIsDisplayed()
     }
 
     @Test
     fun `Made by Stuart goes straight to the app being free, with no bio before it`() {
         composeRule.onNodeWithText("Living in Tel Aviv", substring = true).assertDoesNotExist()
         composeRule.onNodeWithText("Derech Agav is free, with no ads.", substring = true).performScrollTo().assertIsDisplayed()
+    }
+
+    @Test
+    fun `doesn't ask for support while there's no way to give it`() {
+        composeRule.onNodeWithText("Support the app").assertDoesNotExist()
+        composeRule.onNodeWithText("help keep it going", substring = true).assertDoesNotExist()
     }
 
     @Test
@@ -115,9 +121,14 @@ class AboutScreenTest {
 
     @Test
     fun `credits the street guide, the narration and the portraits`() {
-        listOf("Street stories", "Narration", "Pictures").forEach {
+        listOf("Street stories", "Narration", "Images").forEach {
             composeRule.onNodeWithText(it).performScrollTo().assertIsDisplayed()
         }
+    }
+
+    @Test
+    fun `says the images are made with Gemini`() {
+        composeRule.onNodeWithText("Artist's impressions, made with Google Gemini.").performScrollTo().assertIsDisplayed()
     }
 
     @Test

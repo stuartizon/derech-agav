@@ -2,6 +2,7 @@ package com.derechagav.stories
 
 import android.content.Context
 import android.net.Uri
+import androidx.compose.ui.graphics.Color
 import com.derechagav.streets.Street
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
@@ -12,16 +13,18 @@ import kotlin.math.roundToLong
 /**
  * The story of who or what a street is named after, from the street guide: its [id], the
  * entry's permanent number, the English [name] of who or what
- * it's about, its English [text], its [recording], its [picture], if it has one, and the name
- * it's sorted by in My Tel Aviv, [sortName], such as "Dizengoff, Meir".
+ * it's about, its English [text], its [recording], its [image], if it has one, the name
+ * it's sorted by in My Tel Aviv, [sortName], such as "Dizengoff, Meir", and the [color] of its
+ * group there.
  */
 data class Story(
     val id: Int,
     val name: String,
     val text: String,
     val recording: Recording,
-    val picture: Picture? = null,
-    val sortName: String = name,
+    val image: StoryImage? = null,
+    val sortName: String,
+    val color: Color,
 )
 
 /** A story's recording: the [uri] of its file, downloaded to the phone, and how long it is. */
@@ -30,14 +33,17 @@ data class Recording(val uri: String, val seconds: Float) {
     val millis: Long get() = (seconds * 1000).roundToLong()
 }
 
-/** A picture of who or what a story is about: the [uri] of its file, downloaded to the phone, and its [credit]. */
-data class Picture(val uri: String, val credit: Credit)
+/**
+ * An image of who or what a story is about: the [uri] of its file, downloaded to the phone, and
+ * its [caption], a few words on what it shows, if it has one.
+ */
+data class StoryImage(val uri: String, val caption: String? = null)
 
-/** Who a picture is by, if that's known, and its [licence]. */
-data class Credit(val author: String?, val licence: String)
-
-/** The stories, by the permanent IDs of the streets that tell them. */
-class Stories(private val byStreetId: Map<Int, Story>) {
+/**
+ * The stories, by the permanent IDs of the streets that tell them, and the [groups] My Tel Aviv
+ * shows them in, in order.
+ */
+class Stories(private val byStreetId: Map<Int, Story>, val groups: List<StoryGroup> = emptyList()) {
 
     /** The story for this [street], or null if it has none. */
     fun forStreet(street: Street): Story? = street.id?.let(::forStreetId)
@@ -45,65 +51,59 @@ class Stories(private val byStreetId: Map<Int, Story>) {
     /** The story for the street with this permanent [id], or null if it has none. */
     fun forStreetId(id: Int): Story? = byStreetId[id]
 
-    /** How many stories there are. */
-    val storyCount: Int get() = byStreetId.values.distinctBy { it.id }.size
-
-    /** How many streets have a story. */
-    val streetCount: Int get() = byStreetId.size
-
     /** The IDs of the streets that tell this [story]. */
     fun streetsOf(story: Story): Set<Int> = byStreetId.filterValues { it.id == story.id }.keys
 
     companion object {
         /**
          * Reads the stories from the downloaded [storiesFile] whose recording is downloaded to
-         * [recordingsDir], with their pictures, or none until it has downloaded.
+         * [recordingsDir], with their images, or none until it has downloaded.
          */
         fun read(storiesFile: File, recordingsDir: File): Stories =
             if (storiesFile.exists()) fromJson(storiesFile.readText(), recordingsDir) else Stories(emptyMap())
 
         /**
          * Reads the stories from the stories file, [json], whose recording is downloaded to
-         * [recordingsDir], beside their pictures. A story whose recording isn't on the phone yet is
-         * left out, so its streets wait until it is. One whose picture isn't is told without it.
+         * [recordingsDir], beside their images. A story whose recording isn't on the phone yet is
+         * left out, so its streets wait until it is. One whose image isn't is told without it.
          */
         fun fromJson(json: String, recordingsDir: File): Stories {
-            val stories = JSONObject(json).getJSONArray("stories")
+            val file = JSONObject(json)
+            val groups = file.getJSONArray("groups").objects().map(::GroupJson)
+            val colors = groups.flatMap { group -> group.subgroups.keys.map { it to group.color } }.toMap()
+            val stories = file.getJSONArray("stories")
             val byStreetId = mutableMapOf<Int, Story>()
+            val bySubgroup = mutableMapOf<String, List<Story>>()
             for (i in 0 until stories.length()) {
                 val story = stories.getJSONObject(i)
                 val recording = story.getJSONObject("recording")
-                val file = File(recordingsDir, "${recording.getString("sha256")}.mp3")
-                if (!file.exists()) continue
-                val name = story.getString("name")
+                val audio = File(recordingsDir, recordingFileName(recording))
+                if (!audio.exists()) continue
+                val subgroup = story.getString("subgroup")
                 val told = Story(
                     id = story.getInt("id"),
-                    name = name,
-                    // Older stories files have no sort name.
-                    sortName = story.optString("sort_name").ifEmpty { name },
+                    name = story.getString("name"),
+                    sortName = story.getString("sort_name"),
                     text = story.getString("text"),
-                    recording = Recording(uri = Uri.fromFile(file).toString(), seconds = recording.getDouble("seconds").toFloat()),
-                    picture = story.optJSONObject("picture")?.let { picture(it, recordingsDir) },
+                    recording = Recording(uri = Uri.fromFile(audio).toString(), seconds = recording.getDouble("seconds").toFloat()),
+                    image = story.optJSONObject("image")?.let { image(it.getString("key"), recordingsDir, it.optStringOrNull("caption")) },
+                    color = colors.getValue(subgroup),
                 )
+                bySubgroup.merge(subgroup, listOf(told), List<Story>::plus)
                 val streets = story.getJSONArray("streets")
                 for (j in 0 until streets.length()) byStreetId[streets.getInt(j)] = told
             }
-            return Stories(byStreetId)
+            return Stories(byStreetId, groups.map { it.of(StoryImage(imageUri(it.image, recordingsDir)), bySubgroup) })
         }
 
-        /** The [picture] a story lists, if it's downloaded to [dir]. */
-        private fun picture(picture: JSONObject, dir: File): Picture? {
-            val file = File(dir, "${picture.getString("key")}.webp")
-            if (!file.exists()) return null
-            val credit = picture.getJSONObject("credit")
-            return Picture(
-                uri = Uri.fromFile(file).toString(),
-                credit = Credit(
-                    author = credit.optStringOrNull("author"),
-                    licence = credit.getString("licence"),
-                ),
-            )
+        /** The image with this [key], if it's downloaded to [dir]. */
+        private fun image(key: String, dir: File, caption: String? = null): StoryImage? {
+            return if (imageFile(key, dir).exists()) StoryImage(imageUri(key, dir), caption) else null
         }
+
+        private fun imageFile(key: String, dir: File) = File(dir, "$key.webp")
+
+        private fun imageUri(key: String, dir: File) = Uri.fromFile(imageFile(key, dir)).toString()
 
         /** The string at [key], or null if it's missing, null or empty. */
         private fun JSONObject.optStringOrNull(key: String): String? =

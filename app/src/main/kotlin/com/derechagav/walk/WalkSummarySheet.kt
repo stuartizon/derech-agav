@@ -3,7 +3,6 @@ package com.derechagav.walk
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Button
@@ -24,8 +23,8 @@ import com.derechagav.ui.theme.InkMuted
 
 /**
  * Sums up a walk as it ends, in a Material bottom sheet over the map: the time it took, the
- * streets walked and the new ones colored in, and the faces of the new stories met. If the walk
- * ended by itself, it says why. My Tel Aviv
+ * streets walked and the faces of the new stories met, or that there were none. If the walk ended
+ * by itself, it says why. My Tel Aviv
  * [onMyTelAviv]s, and Done, or swiping the sheet away, [onDone]s.
  */
 @OptIn(ExperimentalMaterial3Api::class)
@@ -47,19 +46,17 @@ fun WalkSummarySheet(summary: WalkSummary, onMyTelAviv: () -> Unit, onDone: () -
                     color = Ink,
                 )
                 Text(
-                    text = stringResource(
-                        when {
-                            summary.endedByItself -> R.string.walk_ended_body
-                            summary.newStreets > 0 -> R.string.walk_summary_body
-                            else -> R.string.walk_summary_nothing_new
-                        },
-                    ),
+                    text = stringResource(if (summary.endedByItself) R.string.walk_ended_body else R.string.walk_summary_body),
                     style = MaterialTheme.typography.bodyMedium,
                     color = InkMuted,
                 )
             }
             WalkSummaryCounts(summary)
-            if (summary.newStories.isNotEmpty()) NewStories(summary.faces)
+            if (summary.newStories.isNotEmpty()) {
+                NewStories(summary.faces)
+            } else {
+                Text(stringResource(R.string.walk_summary_no_new_stories), style = MaterialTheme.typography.bodyMedium, color = InkMuted)
+            }
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.padding(top = 4.dp)) {
                 FilledTonalButton(onClick = onMyTelAviv, modifier = Modifier.weight(1f).heightIn(min = 56.dp)) {
                     Text(stringResource(R.string.my_tel_aviv))

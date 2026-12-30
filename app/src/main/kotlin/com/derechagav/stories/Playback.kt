@@ -59,6 +59,9 @@ data class NowPlaying(
     /** How far into the story's recording it is, in whole seconds. */
     val elapsedSeconds: Int get() = (elapsedMillis / 1000).toInt()
 
+    /** How many whole seconds in the finger that's [held] on the bar is, from 0 to 1, or the story if there's none. */
+    fun secondsAt(held: Float?): Int = held?.let { (it * story.recording.seconds).toInt() } ?: elapsedSeconds
+
     /**
      * Whether a Previous button starts this story again, rather than going back a story, as in
      * music apps: more than 3 seconds in, or on the walk's first story.

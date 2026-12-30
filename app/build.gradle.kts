@@ -77,9 +77,9 @@ val filesUrl = "https://files.derechagav.com"
 val mapAssets = layout.buildDirectory.dir("generated/map-assets")
 android.sourceSets.getByName("main").assets.directories.add(mapAssets.get().asFile.path)
 
-val manifestFile = layout.buildDirectory.file("manifest/v3.json").get().asFile
+val manifestFile = layout.buildDirectory.file("manifest/v5.json").get().asFile
 val downloadManifest = tasks.register<Download>("downloadManifest") {
-    src("$filesUrl/app/manifest/v3.json")
+    src("$filesUrl/app/manifest/v5.json")
     dest(manifestFile)
     // The manifest changes, so every build fetches it again.
     outputs.upToDateWhen { false }
@@ -188,12 +188,14 @@ dependencies {
     implementation(libs.maplibre.android)
     implementation(libs.androidx.media3.exoplayer)
     implementation(libs.coil.compose)
+    implementation(libs.okhttp)
     debugImplementation(libs.androidx.compose.ui.tooling)
     debugImplementation(libs.androidx.compose.ui.test.manifest)
 
     testImplementation(libs.junit)
     testImplementation(libs.robolectric)
     testImplementation(libs.androidx.work.testing)
+    testImplementation(libs.okhttp.mockwebserver)
     testImplementation(libs.roborazzi)
     testImplementation(libs.roborazzi.compose)
     testImplementation(platform(libs.androidx.compose.bom))

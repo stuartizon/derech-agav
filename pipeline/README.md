@@ -11,7 +11,7 @@ The pipeline works from four outside sources:
 | [OpenStreetMap](https://www.openstreetmap.org), from the [Geofabrik extract for Israel](https://download.geofabrik.de/asia/israel-and-palestine.html) | The offline map, and the street shapes the app works out your street from | The **Refresh OpenStreetMap data** workflow, monthly or by hand | Cloudflare R2, as it's too large to commit. `data/raw/osm.properties` pins the extract every build uses |
 | The Tel Aviv-Yafo Municipality's [street guide](https://he.wikisource.org/wiki/מדריך_רחובות_תל_אביב_יפו), on Hebrew Wikisource, and its [PDF of the streets named since 2005](https://www.tel-aviv.gov.il/Visitors/KnowTelAviv/Pages/streets.aspx) | The text the stories start from, one entry per street namesake | `./go fetch-street-guide`, by hand on your own computer, since the municipality's site turns away cloud machines | `data/raw/street-guide.json`, parsed |
 | The national [street register](https://data.gov.il/he/datasets/population_authority/israel-streets-synom), on data.gov.il | Official street codes, which become the permanent street IDs | `./go fetch-street-register`, by hand on your own computer, since data.gov.il turns away some cloud machines | `data/raw/street-register.json` |
-| Mostly [Wikimedia Commons](https://commons.wikimedia.org), and a few [made with Gemini](../docs/gemini-portraits.md) | A picture of who or what each story is about, with its credit | Chosen by hand or by asking Claude, and cropped with `./go add-image` | `data/images/`, one finished picture for each story, with their credits in `data/lookup/images.json` |
+| [Google Gemini](../docs/gemini-portraits.md) | An image of who or what each story is about, with, for some, a caption | Painted by asking Claude, looked at, and cropped with `./go add-image` | Cloudflare R2, each story's finished image and a smaller file of it, listed in `data/lookup/images.json` |
 
 `data/raw/` holds only copies of outside data, written by the fetch commands and the refresh workflow, or a pin to one. Don't edit them by hand; fetch them again.
 
@@ -19,17 +19,16 @@ The pipeline works from four outside sources:
 
 - `word-pointing.json`: the Hebrew names the stories are recorded with, in pointed Hebrew (see [Pointed names](#pointed-names)).
 - `street-index.json`: one row for each street, with its permanent ID (see [Street IDs](#street-ids)), the ID of the guide entry that tells its story (see [Matching it to the streets](#matching-it-to-the-streets)), and its English name (see [English names](#english-names)). The refresh workflow drafts rows for new streets, for a person to check (see [Checking new streets](#checking-new-streets)), but every other change is made by hand.
-- `images.json`: where each story's picture came from, and whom to credit (see [The images](#the-images)).
+- `images.json`: each story's image, by the SHA-256s of its original and its smaller file on R2, and what it shows, if that needs explaining (see [The images](#the-images)).
 - `sort-names.json`: the names My Tel Aviv sorts the stories by, for the few stories the rules get wrong (see [Sort names](#sort-names)).
+- `story-groups.json`: the names, colors and subgroups of the groups My Tel Aviv shows the stories in (see [Story groups](#story-groups)).
 
 `data/processed/` holds what our code makes from the sources, with fixes made by hand that later runs keep:
 
 - `street-guide.en.json`: the guide's English translation (see [Translating it](#translating-it)).
-- `recordings.json`: the stories recorded so far, by story ID, each with its MP3's SHA-256 on R2 (see [Recording the stories](#recording-the-stories)).
+- `recordings.json`: the stories recorded so far, by story ID, each with the SHA-256s on R2 of its original MP3 and of the Opus the app plays (see [Recording the stories](#recording-the-stories)).
 
-`data/images/` holds each story's finished picture, by the story's ID (see [The images](#the-images)).
-
-The map, the street shapes and the stories file aren't committed. CI builds the map and street shapes from the pinned extract and uploads them to Cloudflare R2, and the manifest points the app to them (see [The map](#the-map)). CI builds the stories file from the translation, the recordings, the images and the street index, and publishes it to R2, where the app downloads it (see [The stories file](#the-stories-file)).
+The map, the street shapes and the stories file aren't committed. CI builds the map and street shapes from the pinned extract and uploads them to Cloudflare R2, and the manifest points the app to them (see [The map](#the-map)). CI builds the stories file from the translation, the recordings, the images, the street index and the story groups, and publishes it to R2, where the app downloads it (see [The stories file](#the-stories-file)).
 
 ## How the steps fit together
 
@@ -39,7 +38,7 @@ Steps are grey, and each is a `./go` command, apart from uploading to R2. Arrows
 
 This runs in CI on a merge to `main`. The map and street shapes are built when the map or street shapes code, `data/lookup/street-index.json` or the pin change. It builds from the pinned extract, so the same commit always gives the same map and street shapes, and both come from the same OpenStreetMap data. `build-street-shapes` only reads `data/lookup/street-index.json`, and gives each street the ID in its row. A street with no row fails the build. `build-map` reads it too, to label each street with its English name. Since the extract is pinned, new streets only come with a refresh, which adds their rows (see below), or a change to which streets the build takes.
 
-Then the manifest is written when the stories, the map or its style change: CI uploads the pictures not on R2 yet, `build-stories` builds the stories file, and once `build-manifest` has checked that every recording it lists is on R2, CI uploads it and the style, and then the manifest that points to them and to the map (see [Publishing the stories and the map](#publishing-the-stories-and-the-map)).
+Then the manifest is written when the stories, the map or its style change: `build-stories` builds the stories file, and once `build-manifest` has checked that every recording and image it lists is on R2, CI uploads it and the style, and then the manifest that points to them and to the map (see [Publishing the stories and the map](#publishing-the-stories-and-the-map)).
 
 ```mermaid
 ---
@@ -52,7 +51,6 @@ config:
 flowchart TD
     buildMap["build-map"]
     buildShapes["build-street-shapes"]
-    uploadImages["Upload to R2"]
     buildStories["build-stories"]
     buildManifest["build-manifest"]
 
@@ -61,32 +59,32 @@ flowchart TD
     neighborhoods("data/lookup/neighborhoods.json")
     english("data/processed/street-guide.en.json")
     recordings("data/processed/recordings.json")
-    images("data/images/<br>and data/lookup/images.json")
+    images("data/lookup/images.json")
     guide("data/raw/street-guide.json")
     sortNames("data/lookup/sort-names.json")
+    storyGroups("data/lookup/story-groups.json")
     style("src/.../map/style.json")
     tiles("app/map/&lt;sha256&gt;.pmtiles")
     shapes("app/street-shapes/&lt;sha256&gt;.geojson")
-    audio("app/audio/&lt;sha256&gt;.mp3")
-    pictures("app/images/&lt;sha256&gt;.webp")
+    audio("app/audio/&lt;sha256&gt;.ogg")
+    images("app/images/&lt;sha256&gt;.webp")
     stories("app/stories/&lt;sha256&gt;.json")
-    manifest("app/manifest/v3.json")
+    manifest("app/manifest/v5.json")
 
     r2osm --> buildMap & buildShapes
     streetIndex --> buildMap & buildShapes
     neighborhoods --> buildShapes
     buildMap --> tiles
     buildShapes --> shapes
-    images --> uploadImages --> pictures
-    english & guide & recordings & streetIndex & sortNames & images --> buildStories --> stories
-    stories & audio & style & tiles & shapes --> buildManifest --> manifest
+    english & guide & recordings & streetIndex & sortNames & storyGroups & images --> buildStories --> stories
+    stories & audio & images & style & tiles & shapes --> buildManifest --> manifest
 
     classDef step fill:#E8E8E8,stroke:#6B6B6B,color:#1E2A3A
     classDef r2 fill:#F8BBD7,stroke:#E0408A,color:#1E2A3A
-    classDef repo fill:#7FB8E6,stroke:#1D5FA8,color:#1E2A3A
-    class buildMap,buildShapes,uploadImages,buildStories,buildManifest step
-    class r2osm,tiles,shapes,audio,pictures,stories,manifest r2
-    class streetIndex,neighborhoods,english,guide,sortNames,recordings,images,style repo
+    classDef repo fill:#7FB8E6,stroke:#1F4E86,color:#1E2A3A
+    class buildMap,buildShapes,buildStories,buildManifest step
+    class r2osm,tiles,shapes,audio,images,stories,manifest r2
+    class streetIndex,neighborhoods,english,guide,sortNames,storyGroups,recordings,images,style repo
 ```
 
 ### Refreshing the OpenStreetMap data
@@ -112,7 +110,7 @@ flowchart TD
 
     classDef step fill:#E8E8E8,stroke:#6B6B6B,color:#1E2A3A
     classDef r2 fill:#F8BBD7,stroke:#E0408A,color:#1E2A3A
-    classDef repo fill:#7FB8E6,stroke:#1D5FA8,color:#1E2A3A
+    classDef repo fill:#7FB8E6,stroke:#1F4E86,color:#1E2A3A
     class keep,buildMap,buildIndex step
     class r2osm r2
     class register,guide,streetIndex repo
@@ -143,7 +141,7 @@ flowchart TD
 
     classDef step fill:#E8E8E8,stroke:#6B6B6B,color:#1E2A3A
     classDef r2 fill:#F8BBD7,stroke:#E0408A,color:#1E2A3A
-    classDef repo fill:#7FB8E6,stroke:#1D5FA8,color:#1E2A3A
+    classDef repo fill:#7FB8E6,stroke:#1F4E86,color:#1E2A3A
     class fetchRegister,fetchGuide,translate step
     class register,guide,english,index repo
 ```
@@ -163,7 +161,7 @@ The app bundles the map, street shapes and style that the manifest names when it
 | `fetch-street-register` | By hand, on your own computer | data.gov.il turns away some cloud machines. The register changes only when streets are named |
 | `translate-street-guide` | By hand | Each run costs money, and the translation is reviewed in a pull request |
 | `record-stories` | By hand, from the **Record stories** workflow in the Actions tab | Each recording costs money, and is listened to before it ships |
-| `add-image` | By hand, or by Claude when asked | Someone has to choose the photo and look at the crop, and the picture is reviewed in its pull request |
+| `add-image` | By hand, or by Claude when asked | Someone has to choose the image and look at the crop. It uploads the image to R2, and the list is reviewed in a pull request |
 | `build-stories`, `build-manifest` | In CI's **publish-manifest** job, after publish-map, on a merge to `main` that changes the translation, the recordings, the images, the street index, the map, the style or their code, or when started by hand from the Actions tab on `main` | The app downloads the stories and the map, so they're published from `main` only, after review, and reach installed apps without a new release |
 
 They're all in one Python project because they share code, and the street shapes build uses the register and the guide.
@@ -260,6 +258,7 @@ Each row of `data/lookup/street-index.json` has the street's English name in `na
 - A street is just its name, as people say it: Dizengoff, not Dizengoff Street.
 - Other kinds of street say what they are, in English, after the name: Rothschild Boulevard (שדרות), Habima Square (כיכר), Namir Road (דרך), Antebi Alley (סמטת), Reading Path (שביל, משעול), Wauchope Bridge, Carlebach Tunnel, Ayalon Promenade (טיילת) and Cinematheque Plaza (רחבת).
 - People are given name first. OpenStreetMap's spelling stays unless it misspells how a well-known person wrote their own name: Shimon Avidan, Oskar Schindler, Yigal Allon, Elisabeth Bergner, Schnitzler. A Russian -ov stays -ov (Sokolov, not Sokolow), and a famous street keeps its usual spelling (Shenkin, Levinsky).
+- A person's initials in the Hebrew name are written out: Shmuel Yosef Agnon for ש"י עגנון, not S.Y. Agnon.
 - Titles in the Hebrew name are kept, in English: Dr., Prof., Rabbi (for הרב and רבי), Judge and General. Talmudic sages keep Rav, Rabban and Rabbenu.
 - Everything else stays in Hebrew, written as OpenStreetMap mostly writes it, with ה as Ha joined to the next word: HaYarkon, HaHagana Road, Shaul HaMelech, Haggai HaNavi, Binyamin MiTudela. English is used only where people already know the English name: King George, Jaffa, Tiberias, Plato, Aristotle. The story can explain a Hebrew name. Where א or ע splits a doubled vowel, an apostrophe goes between them (Ya'akov, Ze'ev, Be'er Sheva, HaMa'apilim), so English readers don't read one long vowel; other vowel pairs run together (Noam). The sound in "shy" is written ai (Shai), and the sound in "way" is written ei (Hei, Meitav), as are construct endings (Chachmei, Chasidei). Zion and Israel in a Hebrew phrase are Tzion and Yisrael (Chovevei Tzion, Am Yisrael Chai), but a city, a school or a person keeps its own spelling (Rishon LeZion, Mikve Israel, Israel Galili). צ is written Tz (HaChalutzim), and both כ and ח are written Ch (HaMelech, Chaim), unless a name has a set English spelling (Bar Kokhba, Smuts, Noah, Hebron, Yitzhak), is the usual English name of a place in Israel (Hadera, Tel Hai, Nahal Oz), is Arabic (Naguib Mahfouz), or is how a well-known person wrote their own name (Hannah Szenes, Nahum Gutman).
 - A numbered street has no English name, since its number is the same in English.
@@ -305,9 +304,9 @@ export ANTHROPIC_API_KEY=...
 
 To run it without your own computer, start the **Translate street guide** workflow from the Actions tab on your branch. It uses the `ANTHROPIC_API_KEY` repository secret and commits the result back to the branch, even if the run fails partway.
 
-Each English entry has the `id` and Hebrew heading (`he_name`) of the entry it translates, its English `name` and `text`, and an `input_hash` of the Hebrew, the prompt and the model. A run skips entries whose hash is already in the file, so after a parser fix or a Wikisource edit it only translates the entries that changed, and it drops translations of entries that are gone. A run for only some stories keeps the others' translations even when their Hebrew has changed, and lists them as kept out of date, so a run without names translates them again. Changing the prompt or the model in `src/derech_agav_pipeline/street_guide/translate.py` changes every hash, so the next run translates everything again. Pointers to other entries have no text and aren't translated.
+Each English entry has the `id` and Hebrew heading (`he_name`) of the entry it translates, its English `name` and `text`, and an `input_hash` of the Hebrew, the prompt and the model. A run skips entries whose hash is already in the file, so after a parser fix or a Wikisource edit it only translates the entries that changed, and it drops translations of entries that are gone. A run for only some stories keeps the others' translations even when their Hebrew has changed, and lists them as kept out of date, so a run without names translates them again. Each entry the app plays also has the `subgroup` its story is in, put there by hand (see [Story groups](#story-groups)), which an entry translated again keeps. Changing the prompt or the model in `src/derech_agav_pipeline/street_guide/translate.py` changes every hash, so the next run translates everything again. Pointers to other entries have no text and aren't translated.
 
-The same run then respells names in the English to follow the streets' English names in the [street index](#english-names), so the story of the street called Aviasaf isn't about "Abiasaph". For each entry it tells Claude the English names of the streets named after it, and of the other streets whose Hebrew name, official name in the register, or namesake's surname appears in the Hebrew text. Claude answers with only the names to respell, such as "Abiasaph" to "Aviasaf", and the code makes those changes to every whole word in the entry's `name` and `text`. Only people's names are respelled, and only their spelling: places, groups and words such as "Haganah" and "Beersheba" stay as the translation has them, and so do other forms of a name, such as "King Saul" and "Avicenna", even though their streets are HaHagana, Be'er Sheva, Shaul HaMelech and Ibn Sina. It asks about eight entries at once, prints every change as it makes it, to check in the pull request, and saves after each entry, so a stopped run carries on where it left off. Each respelled entry has a `spellings_hash` of the street names it followed, the respelling prompt and the model, so a run only respells again the entries whose streets have been renamed, or that were translated again. The prompt is in `src/derech_agav_pipeline/street_guide/respell.py`. Last, without Claude, each story's title takes its street's spelling where they're the same words spelled another way, such as Zikhron Ya'akov for the street Zichron Ya'akov, and so does the text wherever it has the title. A respelled title of more than one word changes in every other story too, so the stories that mention Hovevei Zion say Chovevei Tzion, like its street. A one-word name, such as Joel, can be someone else, so it doesn't spread, unless it's a Hebrew name starting with Ha (HaTechiya). A translated title (Hyssop for the street Ezov), another form of a person's name (Max Bodenheimer for Dr. Bodenheimer), or a word the street gives Ha to (Shofar for HaShofar) stays.
+The same run then respells names in the English to follow the streets' English names in the [street index](#english-names), so the story of the street called Aviasaf isn't about "Abiasaph". For each entry it tells Claude the English names of the streets named after it, and of the other streets whose Hebrew name, official name in the register, or namesake's surname appears in the Hebrew text. Claude answers with only the names to respell, such as "Abiasaph" to "Aviasaf", and the code makes those changes to every whole word in the entry's `name` and `text`. Only people's names are respelled, and only their spelling: places, groups and words such as "Haganah" and "Beersheba" stay as the translation has them, and so do other forms of a name, such as "King Saul" and "Avicenna", even though their streets are HaHagana, Be'er Sheva, Shaul HaMelech and Ibn Sina. It asks about eight entries at once, prints every change as it makes it, to check in the pull request, and saves after each entry, so a stopped run carries on where it left off. Each respelled entry has a `spellings_hash` of the street names it followed, the respelling prompt and the model, so a run only respells again the entries whose streets have been renamed, or that were translated again. The prompt is in `src/derech_agav_pipeline/street_guide/respell.py`. Last, without Claude, each story's title takes its street's spelling where they're the same words spelled another way, such as Zikhron Ya'akov for the street Zichron Ya'akov, and so does the text wherever it has the title. A respelled title of more than one word changes in every other story too, so the stories that mention Hovevei Zion say Chovevei Tzion, like its street. A one-word name, such as Joel, can be someone else, so it doesn't spread, unless it's a Hebrew name starting with Ha (HaTechiya). A translated title (Hyssop for the street Ezov), another form of a person's name (Max Bodenheimer for Dr. Bodenheimer), or a word the street gives Ha to (Shofar for HaShofar) stays. No title starts with initials, which `./go test` checks, so write the first name by hand if a translation brings them back, and bring its `opening_hash` in step if the opening still fits, so it isn't written and recorded again.
 
 Then the run writes the sentence or two each story opens with, which say which street you're on and who or what it's named after, and reads on into the story: "Ezov is Hebrew for hyssop, a strongly scented plant." The app shows and says it in place of the start of the text, which often begins with a fragment such as "Poet, writer and translator." For each story told on a street, Claude gets its English title and text, the English names of all its streets, and one of a few shapes to begin with ("Bialik Street is named for...", "Bialik Street remembers..."), picked from the story's name, since stories written one at a time otherwise all begin alike, and answers with an `opening` and `replaces`, the exact start of the text the opening takes the place of, or nothing. A story told on more than one street, such as Shabazi and Shabazi Alley, names them all, so one recording works on any of them. Claude takes in a fragment or short sentence, keeping its words, in the first sentence or as a second one ("He was a poet, writer and translator."), and otherwise just names the street and who or what it's named for, and leads into the text as it is. An opening is left out, and printed, if the text doesn't start with what it replaces, if it ends a sentence where the text goes on with the same one, if it replaces nothing and says five words in a row that the text right after it says again, or three of the facts its first sentence gives (words other than the story's title, its streets and words like "named" and "Hebrew"), so "Balfour Street is named for Lord Balfour, Prime Minister of Britain from 1902 to 1905" can't come before "Prime Minister of Britain (1902–1905)...", if it drops any word that matters from what it replaces (small words like "and" and "the" aside), so the story never loses a fact, if it doesn't name each street (give or take a kind of street, so "Nordau Boulevard and its alley" will do), if it's longer than 40 words, or if it has an em dash or interpunct. The opening sits beside the text rather than in it, so translating or respelling the text again doesn't lose it, and each has an `opening_hash` of the story's English and its streets, so a run only writes again the openings whose story or streets have changed, or that no longer pass the checks. A new prompt or model doesn't write every opening again, since that costs money: to have a run write some again, delete their `opening_hash`. The prompt is in `src/derech_agav_pipeline/street_guide/opening.py`.
 
@@ -324,7 +323,8 @@ What goes on the list:
 - Names the text puts after "the" are pointed without the Hebrew article הַ, so "the Haganah" is not said "the HaHaganah": Haganah, Histadrut, Technion, the Netziv.
 - Write ג׳, ז׳ and צ׳ with the geresh mark (׳) right after the letter, before its vowel, as in סֶג׳ֶרָה: with an apostrophe the voice said Sejera as "Segera".
 - Write a שׂ that starts a word before a shva, as in Sde and Sderot, with ס instead (סְדֵה דֹּב): the voice read שְׂדֵה as "Sh'de". Likewise a name the voice says wrongly in English, such as Spinoza ("Spinotza"), gets pointed Hebrew that sounds as it should (סְפִּינוֹזָה).
-- A name the voice stresses wrongly whatever its pointing is respelt in Latin letters with an acute accent on the stressed vowel, as Arlosoroff is "Arlózorov": a meteg or an English spelling didn't move the stress reliably.
+- Mark a ב said as b with a dagesh, even where the grammar leaves it out, as in Bar Kokhba (כּוֹכְבָּא): without it the voice said "Kochva".
+- A name the voice stresses wrongly whatever its pointing is respelt in Latin letters with an acute accent on the stressed vowel, as Arlosoroff is "Arlózorov": a meteg or an English spelling didn't move the stress reliably. So is a name that sounds better respelt than in Hebrew letters, as Zangwill is "Zángvil".
 - A name set to `null`, such as Allenby or Theodor, is said in English. Listing it records that it was decided. A longer English phrase set to `null` keeps the names inside it English too, as "Port Said" does for the Hebrew name Said.
 - The name alone, not its possessive: "Alterman", not "Alterman's".
 - One spelling per name in the text, where it's one person or place: Achuzat Bayit, not Ahuzat Bayit as well. Different people keep their own spellings, such as Mordechai Rabinovich and Yehoshua Rabinowitz.
@@ -334,7 +334,9 @@ To add or fix names, edit the list by hand, or ask Claude to read the stories yo
 
 ### Recording the stories
 
-The stories are recorded with Gemini's text to speech, model `gemini-3.8-flash-tts`, voice Sadaltager, with the style in `src/derech_agav_pipeline/recordings/record.py` ([ADR 0024](../docs/adr/0024-narrate-with-gemini-tts-names-in-pointed-hebrew.md)). `./go record-stories NAME...` records the named stories, by English or Hebrew name or story ID (two stories can share a name, but not an ID), from their spoken text (see [Pointed names](#pointed-names)). Gemini ends every take with a fifth of a second or so of loud noise, sometimes straight after the last word, so the step cuts it, by loudness, and any silence before it, then fades in over 20 ms, since a take can start mid-word at full volume, and out over 30 ms and adds half a second of silence before and after, so a story doesn't launch straight in or stop dead. Gemini sends a WAV file, so the step reads its samples, not its header, which would play as a click. It asks for the takes through Gemini's [Batch API](https://ai.google.dev/gemini-api/docs/batch-api), 25 stories to a batch (`--batch-size` changes that), sending every batch at once and waiting for them together, with each batch's re-takes sent as soon as its checks are done: a batch costs half as much as asking for each take on its own and isn't held to the limit of about 100 requests a day. A batch usually comes back in a few minutes, but Gemini allows it up to a day, so the step waits up to 5 hours for each and then gives up. It says when it sends each batch, and every five minutes while it waits, how far the batch has got ("running, 12 of 25 done"), so the run's log shows it's still going. A story whose take fails is printed and left out, to record again later. Each take is then checked, in `src/derech_agav_pipeline/recordings/check.py`: Gemini (`gemini-3.8-flash`) listens to it beside its text, as the app shows it and as it was recorded, with its names in pointed Hebrew, and lists any name or word said differently from how it's written ("el Parchi" for HaParchi), left out or said twice, and a take far slower or quicker than the voice's usual 13 or so characters a second is flagged too, as a take that says its text twice is. A flagged story is taken again, up to four more times (`--retakes` changes that), and the take with the fewest problems is kept. One still flagged keeps its `problems` in `data/processed/recordings.json`, each with what was `written` and what was `heard`. It says each story as it's recorded, with any problems, and each one it takes again. It writes each recording as a 64 kbit/s mono MP3 named by its SHA-256 into `out/recordings/`, and lists it in `data/processed/recordings.json`, by the story's ID, with its SHA-256, which says where it is on R2 (`app/audio/<sha256>.mp3`), length in seconds, `recording_hash` and `recorded_at`, when it was recorded, in UTC.
+The stories are recorded with Gemini's text to speech, model `gemini-3.8-flash-tts`, voice Sadaltager, with the style in `src/derech_agav_pipeline/recordings/record.py` ([ADR 0024](../docs/adr/0024-narrate-with-gemini-tts-names-in-pointed-hebrew.md)). `./go record-stories NAME...` records the named stories, by English or Hebrew name or story ID (two stories can share a name, but not an ID), from their spoken text (see [Pointed names](#pointed-names)). Gemini ends every take with a fifth of a second or so of loud noise, sometimes straight after the last word, so the step cuts it, by loudness, and any silence before it, then fades in over 20 ms, since a take can start mid-word at full volume, and out over 30 ms and adds half a second of silence before and after, so a story doesn't launch straight in or stop dead. Gemini sends a WAV file, so the step reads its samples, not its header, which would play as a click. It asks for the takes through Gemini's [Batch API](https://ai.google.dev/gemini-api/docs/batch-api), 25 stories to a batch (`--batch-size` changes that), sending every batch at once and waiting for them together, with each batch's re-takes sent as soon as its checks are done: a batch costs half as much as asking for each take on its own and isn't held to the limit of about 100 requests a day. A batch usually comes back in a few minutes, but Gemini allows it up to a day, so the step waits up to 5 hours for each and then gives up. It says when it sends each batch, and every five minutes while it waits, how far the batch has got ("running, 12 of 25 done"), so the run's log shows it's still going. A story whose take fails is printed and left out, to record again later. Each take is then checked, in `src/derech_agav_pipeline/recordings/check.py`: Gemini (`gemini-3.8-flash`) listens to it beside its text, as the app shows it and as it was recorded, with its names in pointed Hebrew, and lists any name or word said differently from how it's written ("el Parchi" for HaParchi), left out or said twice, and a take far slower or quicker than the voice's usual 13 or so characters a second is flagged too, as a take that says its text twice is. A flagged story is taken again, up to four more times (`--retakes` changes that), and the take with the fewest problems is kept. One still flagged keeps its `problems` in `data/processed/recordings.json`, each with what was `written` and what was `heard`. It says each story as it's recorded, with any problems, and each one it takes again. It writes each recording into `out/recordings/` twice, each file named by its SHA-256: a 64 kbit/s mono MP3, which is the original, and a 24 kbit/s Opus, about a third of the size, which is what the app downloads and plays. (The recordings made before 30 December 2026 have an Opus made from their MP3, as Gemini's own audio wasn't kept.) It lists it in `data/processed/recordings.json`, by the story's ID, with the MP3's `sha256` and the Opus's `opus_sha256`, which say where they are on R2 (`app/audio/<sha256>.mp3` and `app/audio/<opus_sha256>.ogg`), length in seconds, `recording_hash` and `recorded_at`, when it was recorded, in UTC.
+
+Gemini's own audio isn't kept, so the MP3s are the best copies there are: never delete an MP3 that `recordings.json` lists. A story whose entry has no `opus_sha256` plays its MP3, so if an Opus sounds wrong in the app, take that field out of its entry: once that merges, phones download the MP3 instead, with no new app.
 
 `recording_hash` is a hash of the spoken text, the model, the voice and the style, so a story is only recorded again when one of those changes. Takes differ from run to run, so `--again` records the named stories again anyway, for a better take.
 
@@ -344,26 +346,34 @@ To listen to them, open the link in the run's summary: a web page on R2, `review
 
 ### The images
 
-Each story shows a real picture of who or what it's about, where there's one we can use ([ADR 0037](../docs/adr/0037-real-pictures-from-wikidata-and-commons.md), [ADR 0047](../docs/adr/0047-keep-the-finished-pictures-in-the-repo.md)). The finished pictures are in the repo, as `data/images/<id>.webp`, by the story's ID. `data/lookup/images.json` gives each one's credit, by the same ID, with only:
+Each story shows an image of who or what it's about, painted with Gemini ([ADR 0050](../docs/adr/0050-paint-every-storys-picture-with-gemini.md), [ADR 0051](../docs/adr/0051-keep-the-pictures-on-r2.md)). [Gemini images](../docs/gemini-portraits.md) has the style, its prompt and how to make one. The finished images are on R2, like the recordings, as `app/images/<sha256>.webp`. `data/lookup/images.json` lists them by the story's ID, with only:
 
-- `source`: a link to where the photo came from, usually its page on Commons.
-- `author`: who made it.
-- `licence`: its licence, as Commons names it, such as `Public domain` or `CC BY-SA 4.0`.
+- `sha256`: the original's SHA-256, which is its name on R2. To look at one, open `https://files.derechagav.com/app/images/<sha256>.webp`.
+- `small_sha256`: the SHA-256 of the smaller file, on R2 in the same place, which is the one the app shows. It's the same 768 pixels square, compressed more, so it's about half the size ([ADR 0056](../docs/adr/0056-show-smaller-images-and-keep-the-originals.md)). If one looks wrong, take this line out, and the app gets the original again.
+- `caption`, only if something in the image needs explaining: a few words on it, such as `Pelted with etrogs in the Temple at Sukkot`, which the app shows under it. A plain portrait has none. It says what's happening, not who it is, in at most 50 characters, to fit on one line, with no full stop. Give it to `add-image` with `--caption`.
 
-A story with no picture is left out. To add one, or change the one a story has, download the photo into `out/`, which git ignores, and crop it:
+A few stories that no street tells, so the app doesn't have them, list an image too, ready for if a street ever tells them.
+
+A story with no image is left out. To add one, or change the one a story has, save the image into `out/`, which git ignores, and crop it:
 
 ```sh
-./go add-image 1138 out/liessin.jpg --author "Unknown author" --licence "Public domain" \
-    --source https://commons.wikimedia.org/wiki/File:Abraham_Liessin_1897.jpg
+./go add-image 1138 out/liessin.png --part 0.03 0.03 0.94 0.94
 ```
 
-It crops the photo square around the face, with room for the whole head and the top of the shoulders, when OpenCV finds one, or else to the top of a tall photo, where a portrait's head is, or the middle of a wide one. It saves it at 768 by 768 pixels, about as wide as the full player shows it on a large phone, and lists its credit. Look at the result. If the crop is wrong, or OpenCV sees a face in something that isn't a person, run it again with `--part` and the left, top, width and height to use, each as a fraction of the photo's: `--part 0.5 0 0.5 1` is the right half of a photo of both sides of a coin, and `--part 0 0 1 1` the whole photo. With a part, no face is looked for.
+It crops the image to the `--part` given: the left, top, width and height to use, each as a fraction of the image's. The one above cuts off the pale border Gemini tends to paint, and `--part 0 0 1 1` is the whole image. It makes it 768 by 768 pixels, a little less than the full player shows it at on most phones, makes the original and the smaller file from it, uploads both to R2, each under its hash, and lists the hashes. Look at the copy it saves, which is the smaller file, as `out/images/<id>.webp`, and run it again with another part if the crop is wrong. Without a part, it crops square around the face, when OpenCV finds one, or else to the top of a tall image or the middle of a wide one.
 
-A few people from before photography have no good real picture, and have a portrait made with Gemini instead. [Gemini portraits](../docs/gemini-portraits.md) has the style, its prompt and how to add one. Its `author` is `Artist's impression` and its `licence` is `made with Gemini`, which the app shows under the picture. It has no `source`.
+The tests in `tests/images/test_committed_images.py` check the list: that each image has its hashes, is for a story, and lists nothing else but a caption that fits on one line.
 
-The licence has to let the app show the photo, cropped, with a credit: public domain, CC0, CC BY or CC BY-SA. Not GFDL, GPL, or licences that forbid changes or commercial use. `add-image` refuses any other, except `made with Gemini`, and the tests in `tests/images/test_committed_images.py` check the committed files the same way: that each picture has a credit and is for a story, and each credit has a picture.
+Uploading needs a Cloudflare API token with the **Workers R2 Storage: Edit** permission, in `CLOUDFLARE_API_TOKEN`. In Claude's cloud sessions the token is a network secret for `api.cloudflare.com`, which the session can use but not read, so there `CLOUDFLARE_API_TOKEN` can be anything.
 
-Commit the picture and `images.json`. The picture is checked in the pull request, and goes live when it merges. CI uploads each new one to R2 as `app/images/<sha256>.webp`, so a story's new picture has a new name and apps download it.
+Commit `images.json` on a branch and open a pull request. The image goes live when it merges. Nobody sees it before that, since only the list points to it. A story's new image has a new hash, so apps download it.
+
+If you try again, the image you didn't want can be deleted from R2, both its files, as long as their hashes were never on `main`. One whose were may still be on its way to someone's phone, and is worth keeping, as putting back its entry in `images.json` puts the image back:
+
+```sh
+curl -X DELETE -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" \
+    https://api.cloudflare.com/client/v4/accounts/<account>/r2/buckets/derech-agav/objects/app/images/<sha256>.webp
+```
 
 ### Matching it to the streets
 
@@ -380,16 +390,17 @@ Most streets with no entry are numbered streets, bridges, parks and squares. Mos
 
 ## The stories file
 
-`./go build-stories` writes `out/stories.json`, everything the app needs about the stories it plays ([ADR 0033](../docs/adr/0033-keep-stories-in-their-own-file-found-by-street-id.md)). It has a `format` number, for the file's shape, and a `stories` list, sorted by ID, each with:
+`./go build-stories` writes `out/stories.json`, everything the app needs about the stories it plays ([ADR 0033](../docs/adr/0033-keep-stories-in-their-own-file-found-by-street-id.md)). It has a `format` number, for the file's shape, the `groups` My Tel Aviv shows the stories in (see [Story groups](#story-groups)), and a `stories` list, sorted by ID, each with:
 
-- `id`: the guide entry's permanent number, which identifies the story (see [The street guide](#the-street-guide)). It isn't shown: the app uses it to play each story once per walk, to list the walk's stories and as the lock screen's media ID. It's a number of our own rather than the English name or the Hebrew heading because the English names aren't unique (two stories are both "Righteous Among the Nations") and change when names are respelled (Judah Leib became Yehuda Leib), and a few headings head two entries and can change when the guide is fixed. The street index's `story` points to it too. It isn't a street ID: one story can belong to several streets, like Nordau Boulevard and Nordau Alley.
+- `id`: the guide entry's permanent number, which identifies the story (see [The street guide](#the-street-guide)). It isn't shown: the app uses it to play each story once per walk, to list the walk's stories and as the lock screen's media ID. It's a number of our own rather than the English name or the Hebrew heading because the English names aren't unique (two stories are both "Beersheba") and change when names are respelled (Judah Leib became Yehuda Leib), and a few headings head two entries and can change when the guide is fixed. The street index's `story` points to it too. It isn't a street ID: one story can belong to several streets, like Nordau Boulevard and Nordau Alley.
 - `name`: the English name of who or what it's about, from the translation.
 - `sort_name`: the name My Tel Aviv sorts it by, such as "Dizengoff, Meir" (see [Sort names](#sort-names)).
+- `subgroup`: the ID of the subgroup My Tel Aviv shows it in (see [Story groups](#story-groups)).
 - `text`: the English text, starting with its opening in place of the words it replaces (see [Translating it](#translating-it)).
-- `recording`: the recording's `sha256` and length in `seconds`, from `data/processed/recordings.json`.
-- `picture`, if it has one: its `key`, the SHA-256 of the picture's file, and its `credit` (`author` and `licence`), from `data/images/` and `data/lookup/images.json`. A story without one has no `picture`.
+- `recording`: the `sha256` and `extension` of the file the app plays, `ogg` or, for a story with no Opus, `mp3`, and its length in `seconds`, from `data/processed/recordings.json`.
+- `image`, if it has one: its `key`, the SHA-256 of the smaller file, or of the original if it has none, and its `caption`, if it has one, from `data/lookup/images.json`. A story without one has no `image`.
 
-The file gives no addresses. The app finds each recording at `app/audio/<sha256>.mp3` and each image at `app/images/<key>.webp`, under the one address built into it, `https://files.derechagav.com`. It checks each recording against its SHA-256. Images aren't checked: HTTPS is enough for a picture.
+The file gives no addresses. The app finds each recording at `app/audio/<sha256>.<extension>` and each image at `app/images/<key>.webp`, under the one address built into it, `https://files.derechagav.com`. It checks each recording against its SHA-256. Images aren't checked: HTTPS is enough for an image.
 - `streets`: the permanent IDs of the streets whose row in the street index names this entry.
 
 Only stories with a recording and at least one street go in. The app finds the story for the street you're on by its ID, so the street shapes don't say which story a street has. The code is in `src/derech_agav_pipeline/stories/`.
@@ -407,20 +418,25 @@ My Tel Aviv lists the stories you've heard in alphabetical order, the way you'd 
 
 The rules can't tell everything: some people in the guide have no dates and no comma, a surname can be two words (Lloyd George), and some people are known by their given name (Leonardo da Vinci). `data/lookup/sort-names.json` gives these by hand, by story ID, with the story's English `name`, to tell people which it is, and its `sort_name`. To change how a story is sorted, add or edit its entry. A run of `./go test` checks each entry is for a story, by ID and English name, and that each still differs from what the rules give, so the list only holds what the rules get wrong.
 
+### Story groups
+
+My Tel Aviv shows the stories in groups, such as Places, split into subgroups, such as Kibbutzim. `data/lookup/story-groups.json` lists the groups, in the order the app shows them. Each has an `id`, its `name`, the `color` of its cards, dark enough for white text, the SHA-256 of its `image`, which is on R2 like the stories' images, but only once, as there are too few to make smaller, and its `subgroups`, each with an `id` and a `name`. Each story's entry in `data/processed/street-guide.en.json` names its `subgroup` by ID. All of it is kept by hand.
+
+Each group has a picture painted for it (see [Gemini images](../docs/gemini-portraits.md#the-story-groups)). To move a story, change its `subgroup`. To rename a group or subgroup, change only its `name`, so its stories still find it by its ID. A new story needs a `subgroup`: `./go test` fails if a story the app plays has none, or one that isn't listed. `build-stories` puts the groups and each story's subgroup in the stories file, so they can change without a new app ([ADR 0052](../docs/adr/0052-put-the-story-groups-in-the-stories-file.md)).
+
 ### Publishing the stories and the map
 
 On a merge to `main` that changes the stories, the map or its style, the Pipeline workflow's **publish-manifest** job, which runs after publish-map, publishes them to R2 for apps to download without a new release ([ADR 0034](../docs/adr/0034-point-the-app-to-the-current-stories-with-a-manifest.md), [ADR 0041](../docs/adr/0041-point-the-manifest-to-the-map.md)). It's the only job that writes the manifest, so publishing one can't undo the other:
 
-1. CI uploads the stories' pictures that aren't on R2 yet (see [The images](#the-images)).
-2. `build-stories` builds the stories file. It comes out the same for the same stories, so building it when only the map changed leaves it as it is.
-3. `build-manifest` checks that every recording the stories file lists is on R2 under `app/audio/`, where Record stories uploads them, and fails if one isn't. Then it writes the manifest, with the map publish-map just built, or else the map the manifest on R2 names now, and the map style, `src/derech_agav_pipeline/map/style.json`.
-4. CI uploads the stories file under its SHA-256, `app/stories/<sha256>.json`, and the style, `app/style/<sha256>.json`, which never change, then the manifest, `app/manifest/v3.json`, last.
+1. `build-stories` builds the stories file. It comes out the same for the same stories, so building it when only the map changed leaves it as it is.
+2. `build-manifest` checks that every recording and image the stories file lists, the groups' included, is on R2, under `app/audio/`, where Record stories uploads them, and `app/images/`, where `add-image` does, and fails if one isn't. Then it writes the manifest, with the map publish-map just built, or else the map the manifest on R2 names now, and the map style, `src/derech_agav_pipeline/map/style.json`.
+3. CI uploads the stories file under its SHA-256, `app/stories/<sha256>.json`, and the style, `app/style/<sha256>.json`, which never change, then the manifest, `app/manifest/v5.json`, last.
 
 The manifest is the only file on R2 that changes, and the only one with a version in its name. Every other file is named by its SHA-256, so a new version is a new file. The manifest is small, cached for five minutes, and says which stories file and which map are current:
 
 ```json
 {
-  "format": 2,
+  "format": 5,
   "stories": {"sha256": "<sha256>"},
   "map": {
     "tiles": {"sha256": "<sha256>"},
@@ -434,4 +450,4 @@ Each is at a path made from its hash: `app/stories/<sha256>.json`, `app/map/<sha
 
 The app finds the manifest and every file under one address, `https://files.derechagav.com`. It's our own domain, so the files can move elsewhere by pointing it there, without a new app.
 
-`format` and the `v3` in its address are the manifest's format version, not the stories' version: fixing a story keeps them at 3. They cover everything the manifest points to, the map included, and only go up for a change an installed app can't read, such as renaming a field it uses or a layer of the map; then CI writes both the old and new manifest while older apps are still installed. (Going from 1 to 2, when the addresses left the stories file, only debug builds were out, so the old `app/v1/manifest.json` was left as it was: older builds keep the stories they have and get no more updates. The same went for 2 to 3, when story IDs became numbers.) A new field an older app can ignore doesn't count. Running the Pipeline workflow by hand from the Actions tab, on `main`, builds the map again and publishes it and the stories whether or not they changed.
+`format` and the `v5` in its address are the manifest's format version, not the stories' version: fixing a story keeps them at 5. They cover everything the manifest points to, the map included, and only go up for a change an installed app can't read, such as renaming a field it uses or a layer of the map; then CI writes both the old and new manifest while older apps are still installed. (Going from 1 to 2, when the addresses left the stories file, only debug builds were out, so the old `app/v1/manifest.json` was left as it was: older builds keep the stories they have and get no more updates. The same went for 2 to 3, when story IDs became numbers, 3 to 4, when a story's `picture` became its `image`, and 4 to 5, when a recording got its `extension`.) A new field an older app can ignore doesn't count. Running the Pipeline workflow by hand from the Actions tab, on `main`, builds the map again and publishes it and the stories whether or not they changed.

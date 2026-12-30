@@ -1,14 +1,13 @@
 """Tests for building the stories file the app reads."""
 
-import hashlib
 import json
 from pathlib import Path
 
-from derech_agav_pipeline.stories.build import build_stories, picture_keys, write_stories
+from derech_agav_pipeline.stories.build import build_stories, write_stories
 
 
-def english(id: int, he_name: str, name: str, text: str, **opening: str) -> dict:
-    return {"id": id, "he_name": he_name, "name": name, "text": text, **opening}
+def english(id: int, he_name: str, name: str, text: str, **rest: str) -> dict:
+    return {"id": id, "he_name": he_name, "name": name, "text": text, **rest}
 
 
 def recording(sha256: str, seconds: float) -> dict:
@@ -31,8 +30,15 @@ BIALIK = english(
     "Poet and translator. Born in Ukraine.",
     opening="Bialik Street is named for Hayim Nahman Bialik, poet and translator.",
     replaces="Poet and translator.",
+    subgroup="hebrew-poets",
 )
-SHABAZI = english(1801, "שבזי, שלום", "Shalom Shabazi", "Poet of Yemenite Jewry.")
+SHABAZI = english(
+    1801,
+    "שבזי, שלום",
+    "Shalom Shabazi",
+    "Poet of Yemenite Jewry.",
+    subgroup="poets-of-long-ago",
+)
 UNRECORDED = english(6, "אבוקה", "Avuka", "An agricultural farm.")
 NO_STREET = english(410, "הבימה", "Habima", "A theater.")
 
@@ -53,23 +59,32 @@ HEBREW = {
     ]
 }
 SORT_NAMES = {"sort_names": {"1801": {"name": "Shalom Shabazi", "sort_name": "Shabazi"}}}
+GROUPS = {
+    "groups": [
+        {
+            "id": "artists-and-writers",
+            "name": "Artists and writers",
+            "color": "#1F7F80",
+            "image": "f00d",
+            "subgroups": [
+                {"id": "hebrew-poets", "name": "Hebrew poets"},
+                {"id": "poets-of-long-ago", "name": "Poets of long ago"},
+            ],
+        },
+    ]
+}
 RECORDINGS = {
     "recordings": {
-        "240": recording("b1", 40.5),
+        "240": recording("b1", 40.5) | {"opus_sha256": "o1"},
         "1801": recording("s1", 30.25),
         "410": recording("h1", 20.0),
     }
 }
 IMAGES = {
     "images": {
-        "240": {
-            "source": "https://commons.wikimedia.org/wiki/File:Bialik.jpg",
-            "author": "Avraham Soskin",
-            "licence": "Public domain",
-        },
+        "240": {"sha256": "p1", "small_sha256": "q1"},
     }
 }
-PICTURE_KEYS = {"240": "p1"}
 ROWS = [
     row("ביאליק", 300, 240),
     row("שבזי", 900, 1801),
@@ -81,47 +96,76 @@ ROWS = [
 ]
 
 
-def test_gives_each_story_its_text_recording_picture_and_street_ids() -> None:
-    stories = build_stories(GUIDE, HEBREW, RECORDINGS, IMAGES, PICTURE_KEYS, ROWS, SORT_NAMES)
+def test_gives_each_story_its_text_recording_image_and_street_ids() -> None:
+    stories = build_stories(GUIDE, HEBREW, RECORDINGS, IMAGES, ROWS, SORT_NAMES, GROUPS)
 
-    assert stories["format"] == 3
+    assert stories["format"] == 5
     bialik = next(s for s in stories["stories"] if s["id"] == 240)
     assert bialik == {
         "id": 240,
         "name": "Hayim Nahman Bialik",
         "sort_name": "Bialik, Hayim Nahman",
+        "subgroup": "hebrew-poets",
         "text": "Bialik Street is named for Hayim Nahman Bialik, poet and translator. "
         "Born in Ukraine.",
         # Only hashes: the app finds the files from the manifest's base address.
-        "recording": {"sha256": "b1", "seconds": 40.5},
-        # Only what the app shows, not where the picture came from.
-        "picture": {
-            "key": "p1",
-            "credit": {"author": "Avraham Soskin", "licence": "Public domain"},
-        },
+        "recording": {"sha256": "o1", "extension": "ogg", "seconds": 40.5},
+        "image": {"key": "q1"},
         "streets": [300],
     }
 
 
+def test_plays_the_original_mp3_of_a_story_with_no_opus() -> None:
+    stories = build_stories(GUIDE, HEBREW, RECORDINGS, IMAGES, ROWS, SORT_NAMES, GROUPS)
+
+    shabazi = next(s for s in stories["stories"] if s["id"] == 1801)
+    assert shabazi["recording"] == {"sha256": "s1", "extension": "mp3", "seconds": 30.25}
+
+
+def test_gives_an_image_its_caption_where_it_has_one() -> None:
+    captioned = {"images": {"240": {**IMAGES["images"]["240"], "caption": "At his desk"}}}
+
+    stories = build_stories(GUIDE, HEBREW, RECORDINGS, captioned, ROWS, SORT_NAMES, GROUPS)
+
+    bialik = next(s for s in stories["stories"] if s["id"] == 240)
+    assert bialik["image"] == {"key": "q1", "caption": "At his desk"}
+
+
+def test_shows_the_original_of_an_image_with_no_smaller_file() -> None:
+    original = {"images": {"240": {"sha256": "p1", "caption": "At his desk"}}}
+
+    stories = build_stories(GUIDE, HEBREW, RECORDINGS, original, ROWS, SORT_NAMES, GROUPS)
+
+    bialik = next(s for s in stories["stories"] if s["id"] == 240)
+    assert bialik["image"] == {"key": "p1", "caption": "At his desk"}
+
+
 def test_lists_each_street_id_once_in_order() -> None:
-    stories = build_stories(GUIDE, HEBREW, RECORDINGS, IMAGES, PICTURE_KEYS, ROWS, SORT_NAMES)
+    stories = build_stories(GUIDE, HEBREW, RECORDINGS, IMAGES, ROWS, SORT_NAMES, GROUPS)
 
     shabazi = next(s for s in stories["stories"] if s["id"] == 1801)
     assert shabazi["streets"] == [900, 901]
     assert shabazi["text"] == "Poet of Yemenite Jewry."
-    # A story with no picture has none in the file, and the app shows its initials.
-    assert "picture" not in shabazi
+    # A story with no image has none in the file, and the app shows its initials.
+    assert "image" not in shabazi
 
 
 def test_sorts_a_story_by_its_hand_written_sort_name_where_it_has_one() -> None:
-    stories = build_stories(GUIDE, HEBREW, RECORDINGS, IMAGES, PICTURE_KEYS, ROWS, SORT_NAMES)
+    stories = build_stories(GUIDE, HEBREW, RECORDINGS, IMAGES, ROWS, SORT_NAMES, GROUPS)
 
     shabazi = next(s for s in stories["stories"] if s["id"] == 1801)
     assert shabazi["sort_name"] == "Shabazi"
 
 
+def test_gives_the_groups_and_each_story_its_subgroup() -> None:
+    stories = build_stories(GUIDE, HEBREW, RECORDINGS, IMAGES, ROWS, SORT_NAMES, GROUPS)
+
+    assert stories["groups"] == GROUPS["groups"]
+    assert [s["subgroup"] for s in stories["stories"]] == ["hebrew-poets", "poets-of-long-ago"]
+
+
 def test_leaves_out_stories_with_no_recording_or_no_street() -> None:
-    stories = build_stories(GUIDE, HEBREW, RECORDINGS, IMAGES, PICTURE_KEYS, ROWS, SORT_NAMES)
+    stories = build_stories(GUIDE, HEBREW, RECORDINGS, IMAGES, ROWS, SORT_NAMES, GROUPS)
 
     # Sorted by ID, so the file only changes when the stories do.
     assert [s["id"] for s in stories["stories"]] == [240, 1801]
@@ -133,34 +177,17 @@ def test_writes_the_same_bytes_for_the_same_stories(tmp_path: Path) -> None:
     guide.write_text(json.dumps(GUIDE))
     he.write_text(json.dumps(HEBREW))
     sort_names.write_text(json.dumps(SORT_NAMES))
+    groups = tmp_path / "groups.json"
+    groups.write_text(json.dumps(GROUPS))
     recordings.write_text(json.dumps(RECORDINGS))
     images.write_text(json.dumps(IMAGES))
-    pictures = tmp_path / "images"
-    pictures.mkdir()
-    (pictures / "240.webp").write_bytes(b"Bialik")
     index.write_text(json.dumps({"streets": ROWS}))
     first, second = tmp_path / "1.json", tmp_path / "2.json"
 
-    write_stories(guide, he, recordings, images, pictures, index, sort_names, first)
-    write_stories(guide, he, recordings, images, pictures, index, sort_names, second)
+    write_stories(guide, he, recordings, images, index, sort_names, groups, first)
+    write_stories(guide, he, recordings, images, index, sort_names, groups, second)
 
     assert first.read_bytes() == second.read_bytes()
     assert json.loads(first.read_text()) == build_stories(
-        GUIDE,
-        HEBREW,
-        RECORDINGS,
-        IMAGES,
-        picture_keys(IMAGES, pictures),
-        ROWS,
-        SORT_NAMES,
+        GUIDE, HEBREW, RECORDINGS, IMAGES, ROWS, SORT_NAMES, GROUPS
     )
-
-
-def test_names_each_picture_by_its_bytes_so_a_new_picture_has_a_new_name(tmp_path: Path) -> None:
-    (tmp_path / "240.webp").write_bytes(b"Bialik")
-    before = picture_keys(IMAGES, tmp_path)
-    (tmp_path / "240.webp").write_bytes(b"Bialik in 1920")
-
-    # The name it's uploaded to R2 under.
-    assert before == {"240": hashlib.sha256(b"Bialik").hexdigest()}
-    assert picture_keys(IMAGES, tmp_path) != before

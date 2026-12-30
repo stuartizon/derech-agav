@@ -9,7 +9,7 @@ import com.derechagav.R
 import com.derechagav.ui.theme.SandTonal
 
 /**
- * Where the app's map, stories, voice and portraits come from. The font is under Licenses, with
+ * Where the app's map, stories, voice and images come from. The font is under Licenses, with
  * the code the app is built from. The map's credit links to
  * OpenStreetMap's copyright page through [onMapCopyright]: the credit on the map fades after a
  * few seconds, which OpenStreetMap allows only if the full credit and licence are here.

@@ -1,11 +1,10 @@
 package com.derechagav.walk
 
-import com.derechagav.stories.Credit
 import com.derechagav.stories.Narrator
-import com.derechagav.stories.Picture
 import com.derechagav.stories.Playback
 import com.derechagav.stories.Stories
 import com.derechagav.stories.Story
+import com.derechagav.stories.StoryImage
 import com.derechagav.streets.Fix
 import com.derechagav.streets.LatLon
 import com.derechagav.streets.Street
@@ -335,7 +334,7 @@ class WalkTest {
     }
 
     @Test
-    fun `ending a walk sums it up, with the minutes since the first story, streets walked, new streets and new stories`() {
+    fun `ending a walk sums it up, with the minutes since the first story, streets walked and new stories`() {
         runBlocking { walk.start() }
         fixes.take(60).forEach(walk::onFix)
         walk.playback.play(stories.forStreet(street(510))!!, "Ben Yehuda", 510)
@@ -346,7 +345,6 @@ class WalkTest {
         val summary = walk.summary!!
         assertEquals(25, summary.minutes)
         assertEquals(2, summary.streets)
-        assertEquals(2, summary.newStreets)
         assertEquals(listOf("Max Nordau", "Eliezer Ben-Yehuda"), summary.newStories.map { it.name })
     }
 
@@ -359,12 +357,11 @@ class WalkTest {
 
         val summary = walk.summary!!
         assertEquals(5, summary.streets)
-        assertEquals(1, summary.newStreets)
         assertEquals(listOf("Max Nordau"), summary.newStories.map { it.name })
     }
 
     @Test
-    fun `a street walked on an earlier walk counts as walked, but not as new`() {
+    fun `a street walked on an earlier walk counts as walked, but adds no new story`() {
         runBlocking { walk.start() }
         fixes.take(60).forEach(walk::onFix)
         walk.end()
@@ -376,12 +373,11 @@ class WalkTest {
 
         val summary = walk.summary!!
         assertEquals(1, summary.streets)
-        assertEquals(0, summary.newStreets)
         assertEquals(emptyList<Story>(), summary.newStories)
     }
 
     @Test
-    fun `a new street whose story has another street walked before colors in, but adds no new story`() {
+    fun `a new street whose story has another street walked before counts as walked, but adds no new story`() {
         runBlocking { WalkedStreets(walkedFile, CoroutineScope(Dispatchers.IO + storeJob)).add(430, LocalDate.of(2026, 12, 1)) }
         closeApp()
         val walk = newWalk()
@@ -392,7 +388,7 @@ class WalkTest {
         walk.end()
 
         val summary = walk.summary!!
-        assertEquals(1, summary.newStreets)
+        assertEquals(1, summary.streets)
         assertEquals(emptyList<Story>(), summary.newStories)
     }
 
@@ -550,15 +546,14 @@ class WalkTest {
     }
 
     @Test
-    fun `the summary's faces put the stories with pictures first`() {
-        val credit = Credit(author = null, licence = "Public domain")
-        val noPicture = recordedStory(id = 1, name = "Moses ibn Ezra", text = "A poet.")
-        val dizengoff = recordedStory(id = 2, name = "Meir Dizengoff", text = "The first mayor.").copy(picture = Picture("file:///2.webp", credit))
-        val bialik = recordedStory(id = 3, name = "Hayim Nahman Bialik", text = "A poet.").copy(picture = Picture("file:///3.webp", credit))
+    fun `the summary's faces put the stories with images first`() {
+        val noImage = recordedStory(id = 1, name = "Moses ibn Ezra", text = "A poet.")
+        val dizengoff = recordedStory(id = 2, name = "Meir Dizengoff", text = "The first mayor.").copy(image = StoryImage("file:///2.webp"))
+        val bialik = recordedStory(id = 3, name = "Hayim Nahman Bialik", text = "A poet.").copy(image = StoryImage("file:///3.webp"))
 
-        val summary = WalkSummary(minutes = 30, streets = 3, newStreets = 3, newStories = listOf(noPicture, dizengoff, bialik))
+        val summary = WalkSummary(minutes = 30, streets = 3, newStories = listOf(noImage, dizengoff, bialik))
 
-        assertEquals(listOf(dizengoff, bialik, noPicture), summary.faces)
+        assertEquals(listOf(dizengoff, bialik, noImage), summary.faces)
     }
 
     /** The street of the first walk with this [id]. */

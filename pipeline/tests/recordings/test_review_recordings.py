@@ -79,6 +79,14 @@ class Page(HTMLParser):
             self.stories[-1][self._field] += data
 
 
+def test_plays_the_opus_the_app_plays_where_there_is_one() -> None:
+    made = {"1570": recording("aaa") | {"opus_sha256": "ooo"}}
+
+    [rachel] = Page(review_page([RACHEL], POINTED, made, {})).stories
+
+    assert rachel["audio"] == "/app/audio/ooo.ogg"
+
+
 def test_lists_every_recorded_story_with_its_audio_and_both_texts() -> None:
     page = Page(
         review_page(

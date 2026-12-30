@@ -7,7 +7,7 @@ from pathlib import Path
 
 from .build import write_stories
 from .edited import write_edited_dates
-from .manifest import map_entry, missing_recordings, write_manifest
+from .manifest import map_entry, missing_files, write_manifest
 
 
 def stories_main() -> None:
@@ -15,10 +15,10 @@ def stories_main() -> None:
     parser.add_argument("guide", type=Path, help="the street guide in English")
     parser.add_argument("hebrew", type=Path, help="the street guide in Hebrew, for who is a person")
     parser.add_argument("recordings", type=Path, help="the stories' recordings")
-    parser.add_argument("images", type=Path, help="the credits of the stories' pictures")
-    parser.add_argument("pictures", type=Path, help="the folder of the stories' pictures")
+    parser.add_argument("images", type=Path, help="the list of the stories' images")
     parser.add_argument("streets", type=Path, help="the street index, street-index.json")
     parser.add_argument("sort_names", type=Path, help="the sort names written by hand")
+    parser.add_argument("groups", type=Path, help="the groups My Tel Aviv shows the stories in")
     parser.add_argument("out", type=Path, help="JSON file to write")
     args = parser.parse_args()
     stories = write_stories(
@@ -26,9 +26,9 @@ def stories_main() -> None:
         args.hebrew,
         args.recordings,
         args.images,
-        args.pictures,
         args.streets,
         args.sort_names,
+        args.groups,
         args.out,
     )
     size = args.out.stat().st_size / 1e6
@@ -41,7 +41,7 @@ def manifest_main() -> None:
     )
     parser.add_argument("stories", type=Path, help="the stories file")
     parser.add_argument(
-        "on_r2", type=Path, help="the names of the recording files on R2, one to a line"
+        "on_r2", type=Path, help="the names of the recordings and images on R2, one to a line"
     )
     parser.add_argument("style", type=Path, help="the map style")
     parser.add_argument(
@@ -52,11 +52,11 @@ def manifest_main() -> None:
     parser.add_argument("--street-shapes", help="the SHA-256 of street shapes just published")
     args = parser.parse_args()
     on_r2 = set(args.on_r2.read_text().split())
-    missing = missing_recordings(args.stories, lambda name: name in on_r2)
+    missing = missing_files(args.stories, lambda name: name in on_r2)
     if missing:
         raise SystemExit(
-            f"{len(missing)} recordings aren't on R2, so the app couldn't download them: "
-            + ", ".join(missing)
+            f"{len(missing)} recordings and images aren't on R2, so the app couldn't download "
+            "them: " + ", ".join(missing)
         )
     current = json.loads(args.current.read_text()) if args.current.exists() else None
     map = map_entry(args.style, args.tiles, args.street_shapes, current)
@@ -72,6 +72,7 @@ def edited_main() -> None:
     )
     parser.add_argument("stories", type=Path, help="the stories file about to be published")
     parser.add_argument("recordings", type=Path, help="the stories' recordings")
+    parser.add_argument("images", type=Path, help="the stories' images")
     parser.add_argument(
         "before", type=Path, help="the stories file published until now, if there is one"
     )
@@ -80,7 +81,13 @@ def edited_main() -> None:
     args = parser.parse_args()
     now = datetime.now(UTC).strftime("%Y-%m-%dT%H:%M:%SZ")
     dates = write_edited_dates(
-        args.stories, args.recordings, args.before, args.dates_before, now, args.out
+        args.stories,
+        args.recordings,
+        args.images,
+        args.before,
+        args.dates_before,
+        now,
+        args.out,
     )
     changed = sum(1 for date in dates.values() if date == now)
     print(f"Wrote {args.out}: {len(dates)} stories with a date, {changed} changed now")

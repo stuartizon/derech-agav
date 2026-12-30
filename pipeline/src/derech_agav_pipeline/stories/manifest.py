@@ -3,7 +3,7 @@
 Every other file the app downloads is stored under its own SHA-256 and never changes, so the
 manifest is the only file that does. The app checks it now and then, and new stories or a new map
 reach it when the manifest points to them. Its address has the manifest's format number in it,
-`app/manifest/v3.json`, so an app only ever reads a format it understands.
+`app/manifest/v5.json`, so an app only ever reads a format it understands.
 
 Its `stories` entry gives the stories file's SHA-256, which says where it is
 (`app/stories/<sha256>.json`) and lets the app check what it downloads. Its `map` entry does the
@@ -18,7 +18,7 @@ import json
 from collections.abc import Callable
 from pathlib import Path
 
-FORMAT = 3
+FORMAT = 5
 
 
 def map_entry(
@@ -51,8 +51,16 @@ def write_manifest(stories_path: Path, out: Path, map: dict | None = None) -> di
     return manifest
 
 
-def missing_recordings(stories_path: Path, exists: Callable[[str], bool]) -> list[str]:
-    """The file names of the stories' recordings that [exists] says aren't on R2, in order."""
-    stories = json.loads(stories_path.read_text())["stories"]
-    names = [f"{s['recording']['sha256']}.mp3" for s in stories]
+def missing_files(stories_path: Path, exists: Callable[[str], bool]) -> list[str]:
+    """The file names of the stories' recordings and images that [exists] says aren't on R2, in
+    order of story, then those of the groups' images."""
+    file = json.loads(stories_path.read_text())
+    names = [
+        name
+        for s in file["stories"]
+        for name in (
+            f"{s['recording']['sha256']}.{s['recording']['extension']}",
+            *([f"{s['image']['key']}.webp"] if "image" in s else []),
+        )
+    ] + [f"{group['image']}.webp" for group in file.get("groups", [])]
     return [name for name in names if not exists(name)]

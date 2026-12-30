@@ -1,6 +1,7 @@
 package com.derechagav.stories
 
 import android.net.Uri
+import androidx.compose.ui.graphics.Color
 import com.derechagav.streets.Street
 import java.io.File
 import org.junit.Assert.assertEquals
@@ -18,22 +19,22 @@ import org.robolectric.annotation.Config
 class StoriesTest {
 
     private val json = """
-        {"format": 3, "stories": [
-          {"id": 456, "name": "Meir Dizengoff", "sort_name": "Dizengoff, Meir", "text": "The first mayor of Tel Aviv.",
-           "recording": {"url": "https://audio.example/app/audio/abc.mp3", "sha256": "abc", "seconds": 101.5},
-           "picture": {"key": "fed",
-                       "credit": {"author": "Unknown author", "licence": "Public domain", "licence_url": null,
-                                  "source": "https://commons.wikimedia.org/wiki/File:Meir_Dizengoff.jpg"}},
+        {"format": 5, "groups": [
+          {"id": "artists", "name": "Artists and writers", "color": "#1F7F80", "image": "bed", "subgroups": [{"id": "hebrew-poets", "name": "Hebrew poets"}]},
+          {"id": "zionists", "name": "Zionists, founders and leaders", "color": "#1F4E86", "image": "fed", "subgroups": [
+            {"id": "herzls-circle", "name": "Herzl's circle"}, {"id": "mayors", "name": "Mayors"}, {"id": "thinkers", "name": "Thinkers"}
+          ]}
+        ], "stories": [
+          {"id": 456, "name": "Meir Dizengoff", "sort_name": "Dizengoff, Meir", "subgroup": "mayors", "text": "The first mayor of Tel Aviv.",
+           "recording": {"sha256": "abc", "extension": "ogg", "seconds": 101.5},
+           "image": {"key": "fed"},
            "streets": [404, 405]},
-          {"id": 1148, "name": "Ferdinand Lassalle", "text": "A German socialist.",
-           "recording": {"url": "https://audio.example/app/audio/def.mp3", "sha256": "def", "seconds": 30},
+          {"id": 1148, "name": "Ferdinand Lassalle", "sort_name": "Lassalle, Ferdinand", "subgroup": "thinkers", "text": "A German socialist.",
+           "recording": {"sha256": "def", "extension": "ogg", "seconds": 30},
            "streets": [538]},
-          {"id": 740, "name": "Theodor Herzl", "text": "The father of Zionism.",
-           "recording": {"url": "https://audio.example/app/audio/ghi.mp3", "sha256": "ghi", "seconds": 60},
-           "picture": {"key": "cba",
-                       "credit": {"author": "Ephraim Moses Lilien", "licence": "CC BY-SA 4.0",
-                                  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
-                                  "source": "https://commons.wikimedia.org/wiki/File:Herzl.jpg"}},
+          {"id": 740, "name": "Theodor Herzl", "sort_name": "Herzl, Theodor", "subgroup": "herzls-circle", "text": "The father of Zionism.",
+           "recording": {"sha256": "ghi", "seconds": 60},
+           "image": {"key": "cba"},
            "streets": [100]}
         ]}
     """.trimIndent()
@@ -42,18 +43,18 @@ class StoriesTest {
     val folder = TemporaryFolder()
 
     /**
-     * Where the recordings and pictures download to, with Dizengoff's recording and picture and
-     * Herzl's recording, but not his picture yet.
+     * Where the recordings and images download to, with Dizengoff's recording and image and
+     * Herzl's recording, but not his image yet.
      */
     private val recordingsDir: File by lazy {
         folder.newFolder("recordings").also { dir ->
-            listOf("abc.mp3", "fed.webp", "ghi.mp3").forEach { File(dir, it).writeText("file") }
+            listOf("abc.ogg", "fed.webp", "ghi.mp3").forEach { File(dir, it).writeText("file") }
         }
     }
 
     private val stories by lazy { Stories.fromJson(json, recordingsDir) }
 
-    private val dizengoffRecording by lazy { Recording(Uri.fromFile(File(recordingsDir, "abc.mp3")).toString(), 101.5f) }
+    private val dizengoffRecording by lazy { Recording(Uri.fromFile(File(recordingsDir, "abc.ogg")).toString(), 101.5f) }
 
     /** A street from the street shapes, with its permanent [id]. */
     private fun street(name: String, id: Int?) = Street(name = name, nameEn = null, lines = emptyList(), id = id)
@@ -69,40 +70,65 @@ class StoriesTest {
                 sortName = "Dizengoff, Meir",
                 text = "The first mayor of Tel Aviv.",
                 recording = dizengoffRecording,
-                picture = Picture(
-                    uri = Uri.fromFile(File(recordingsDir, "fed.webp")).toString(),
-                    credit = Credit(
-                        author = "Unknown author",
-                        licence = "Public domain",
-                    ),
-                ),
+                image = StoryImage(uri = Uri.fromFile(File(recordingsDir, "fed.webp")).toString()),
+                color = Color(0xFF1F4E86),
             ),
             stories.forStreet(dizengoff),
         )
     }
 
     @Test
-    fun `a story with no picture has none`() {
-        val file = File(folder.root, "stories.json").apply { writeText(json) }
-        File(recordingsDir, "def.mp3").writeText("file")
+    fun `an image has the caption the stories file gives it, if any`() {
+        val captioned = json.replace(""""key": "fed"""", """"key": "fed", "caption": "At the town hall"""")
 
-        assertNull(Stories.read(file, recordingsDir).forStreet(street("לסל", 538))!!.picture)
+        assertEquals("At the town hall", Stories.fromJson(captioned, recordingsDir).forStreet(dizengoff)!!.image!!.caption)
+        assertNull(stories.forStreet(dizengoff)!!.image!!.caption)
     }
 
     @Test
-    fun `a story from an older stories file, with no sort name, is sorted by its name`() {
+    fun `a story with no image has none`() {
         val file = File(folder.root, "stories.json").apply { writeText(json) }
-        File(recordingsDir, "def.mp3").writeText("file")
+        File(recordingsDir, "def.ogg").writeText("file")
 
-        assertEquals("Ferdinand Lassalle", Stories.read(file, recordingsDir).forStreet(street("לסל", 538))!!.sortName)
+        assertNull(Stories.read(file, recordingsDir).forStreet(street("לסל", 538))!!.image)
     }
 
     @Test
-    fun `a story whose picture hasn't downloaded yet is told without it`() {
+    fun `a story has the color of its group`() {
+        assertEquals(Color(0xFF1F4E86), stories.forStreet(dizengoff)!!.color)
+        assertEquals(Color(0xFF1F4E86), stories.forStreetId(100)!!.color)
+    }
+
+    @Test
+    fun `groups come in order, with the stories downloaded in each subgroup`() {
+        val herzl = stories.forStreetId(100)!!
+
+        // Lassalle's recording isn't there, and no story here is of a Hebrew poet, so those subgroups are empty.
+        assertEquals(
+            listOf(
+                StoryGroup(
+                    "Artists and writers", Color(0xFF1F7F80), image = StoryImage(Uri.fromFile(File(recordingsDir, "bed.webp")).toString()),
+                    listOf(StorySubgroup("Hebrew poets", emptyList())),
+                ),
+                StoryGroup(
+                    "Zionists, founders and leaders", Color(0xFF1F4E86), image = stories.forStreet(dizengoff)!!.image!!,
+                    listOf(
+                        StorySubgroup("Herzl's circle", listOf(herzl)),
+                        StorySubgroup("Mayors", listOf(stories.forStreet(dizengoff)!!)),
+                        StorySubgroup("Thinkers", emptyList()),
+                    ),
+                ),
+            ),
+            stories.groups,
+        )
+    }
+
+    @Test
+    fun `a story whose image hasn't downloaded yet is told without it`() {
         val herzl = stories.forStreet(street("הרצל", 100))!!
 
         assertEquals("Theodor Herzl", herzl.name)
-        assertNull(herzl.picture)
+        assertNull(herzl.image)
     }
 
     @Test

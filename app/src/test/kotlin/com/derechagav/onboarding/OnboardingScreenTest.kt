@@ -26,10 +26,10 @@ class OnboardingScreenTest {
     fun `shows the pitch and what the app does`() {
         composeRule.setContent { DerechAgavTheme { OnboardingScreen(onGetStarted = {}) } }
 
-        composeRule.onNodeWithText("Tel Aviv's streets are named after people. Meet them as you walk.")
+        composeRule.onNodeWithText("Discover the stories behind Tel Aviv's street names as you walk.")
             .performScrollTo()
             .assertIsDisplayed()
-        composeRule.onNodeWithText("Auto-play while you walk, or tap to listen").performScrollTo().assertIsDisplayed()
+        composeRule.onNodeWithText("Auto-play while you walk").performScrollTo().assertIsDisplayed()
         composeRule.onNodeWithText("Your location never leaves your phone").performScrollTo().assertIsDisplayed()
     }
 
@@ -46,8 +46,8 @@ class OnboardingScreenTest {
     fun `says the stories download before tapping get started`() {
         composeRule.setContent { DerechAgavTheme { OnboardingScreen(onGetStarted = {}) } }
 
-        composeRule.onNodeWithText("Over 1,800 stories work offline once downloaded").performScrollTo().assertIsDisplayed()
-        composeRule.onNodeWithText("Get started downloads the stories, about 800 MB, on Wi-Fi. No account needed.")
+        composeRule.onNodeWithText("Over 1,800 stories work offline").performScrollTo().assertIsDisplayed()
+        composeRule.onNodeWithText("Get started downloads the stories, about 350 MB, on Wi-Fi. No account needed.")
             .assertIsDisplayed()
     }
 
@@ -57,7 +57,7 @@ class OnboardingScreenTest {
         composeRule.setContent { DerechAgavTheme { OnboardingScreen(onGetStarted = {}) } }
 
         composeRule.onNodeWithText("Derech Agav").assertIsDisplayed()
-        composeRule.onNodeWithText("Over 1,800 stories work offline once downloaded").assertIsDisplayed()
+        composeRule.onNodeWithText("Over 1,800 stories work offline").assertIsDisplayed()
         composeRule.onNodeWithText("Get started").assertIsDisplayed()
         composeRule.onNodeWithText("No account needed.", substring = true).assertIsDisplayed()
     }

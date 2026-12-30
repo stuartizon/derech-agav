@@ -14,10 +14,10 @@ import com.derechagav.ui.theme.Ink
 import com.derechagav.ui.theme.Sea
 
 /**
- * My location: a white Material floating action button with Android's usual crosshair, which
- * moves the map to where you are. While the app can't find you, as before location is allowed or
- * while it's turned off,
- * it isn't [enabled]: the crosshair is crossed out and greyed, and tapping it does nothing.
+ * My location: a white Material floating action button with Android's usual crosshair, in blue,
+ * which moves the map to where you are. While the app can't find you, as before location is
+ * allowed or while it's turned off, it isn't [enabled]: the crosshair is crossed out and greyed,
+ * and tapping it does nothing.
  */
 @Composable
 fun MyLocationButton(onClick: () -> Unit, modifier: Modifier = Modifier, enabled: Boolean = true) {

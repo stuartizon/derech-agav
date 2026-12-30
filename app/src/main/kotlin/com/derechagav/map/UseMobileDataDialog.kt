@@ -8,7 +8,7 @@ import androidx.compose.ui.res.stringResource
 import com.derechagav.R
 
 /**
- * Asks "Use mobile data?" before downloading the stories, about 800 MB, without Wi-Fi: Wait
+ * Asks "Use mobile data?" before downloading the stories, about 350 MB, without Wi-Fi: Wait
  * [onWait]s for Wi-Fi, and Download now [onDownload]s. A Material dialog with text buttons, short
  * enough to sit side by side on narrow phones.
  */

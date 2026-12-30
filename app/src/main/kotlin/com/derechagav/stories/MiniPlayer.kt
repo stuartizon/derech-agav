@@ -22,15 +22,14 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.derechagav.R
 import com.derechagav.ui.theme.BrandFontFamily
-import com.derechagav.ui.theme.Sea
-import com.derechagav.ui.theme.SeaMist
 
 /**
  * A slim player floating over the map, as in a music app: the person's portrait, their name and
  * the street, a play/pause button and a thin progress line underneath. Once the story has
  * finished, the button plays it again. During a walk there's a stop button too, which goes to
  * [onStop], inside play/pause so that one stays in the corner. Tapping anywhere else opens the
- * full player.
+ * full player. It's in the color of the story's group, or sea blue if its stories file has no
+ * groups.
  */
 @Composable
 fun MiniPlayer(
@@ -41,7 +40,7 @@ fun MiniPlayer(
     onStop: (() -> Unit)? = null,
 ) {
     Surface(
-        color = Sea,
+        color = nowPlaying.story.color,
         contentColor = Color.White,
         shape = RoundedCornerShape(14.dp),
         shadowElevation = 6.dp,
@@ -75,7 +74,7 @@ fun MiniPlayer(
                         fontFamily = BrandFontFamily,
                         fontSize = 13.sp,
                         lineHeight = 17.sp,
-                        color = SeaMist,
+                        color = Color.White,
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,
                     )

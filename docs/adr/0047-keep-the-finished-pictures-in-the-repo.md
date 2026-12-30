@@ -4,6 +4,8 @@ Date: 2026-12-22
 
 Supersedes [0042](0042-choose-images-by-hand-and-build-them-in-ci.md), and in part [0037](0037-real-pictures-from-wikidata-and-commons.md) (finding pictures with Claude in a workflow).
 
+Superseded by [0051](0051-keep-the-pictures-on-r2.md).
+
 ## Context
 
 The repo listed which Commons file each story's picture came from, and sometimes which part of it to use, and CI downloaded, cropped and credited the pictures when it published the stories. Nobody saw a crop until it was built, so bad ones, such as a head cut off at the hair, went live. Fixing one meant working out fractions of a photo that wasn't there to look at, and changing the crop rule cropped every picture again. Publishing also depended on Commons answering.

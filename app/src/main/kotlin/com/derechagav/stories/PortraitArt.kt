@@ -4,21 +4,21 @@ import android.content.Context
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
 import android.graphics.Canvas
-import android.graphics.Color
 import android.graphics.Paint
 import android.net.Uri
 import androidx.compose.ui.graphics.toArgb
 import androidx.core.content.res.ResourcesCompat
 import com.derechagav.R
-import com.derechagav.ui.theme.SeaLight
+import com.derechagav.ui.theme.Ink
+import com.derechagav.ui.theme.SeaMist
 
 /**
  * The [story]'s portrait for the lock screen and the notification, [size] pixels square: its
- * picture, or, as in the app, its initials on light sea if it has none.
+ * image, or, as in the app, its initials on pale sea if it has none.
  */
 fun portraitArt(context: Context, story: Story, size: Int = 512): Bitmap {
-    story.picture?.let { picture ->
-        BitmapFactory.decodeFile(Uri.parse(picture.uri).path)?.let { return Bitmap.createScaledBitmap(it, size, size, true) }
+    story.image?.let { image ->
+        BitmapFactory.decodeFile(Uri.parse(image.uri).path)?.let { return Bitmap.createScaledBitmap(it, size, size, true) }
     }
     return initialsArt(context, story.name, size)
 }
@@ -26,9 +26,9 @@ fun portraitArt(context: Context, story: Story, size: Int = 512): Bitmap {
 private fun initialsArt(context: Context, person: String, size: Int): Bitmap {
     val bitmap = Bitmap.createBitmap(size, size, Bitmap.Config.ARGB_8888)
     val canvas = Canvas(bitmap)
-    canvas.drawColor(SeaLight.toArgb())
+    canvas.drawColor(SeaMist.toArgb())
     val paint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-        color = Color.WHITE
+        color = Ink.toArgb()
         textAlign = Paint.Align.CENTER
         textSize = size * 0.4f
         typeface = ResourcesCompat.getFont(context, R.font.rubik_extrabold)
