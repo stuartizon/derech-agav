@@ -72,6 +72,7 @@ def edited_main() -> None:
     )
     parser.add_argument("stories", type=Path, help="the stories file about to be published")
     parser.add_argument("recordings", type=Path, help="the stories' recordings")
+    parser.add_argument("images", type=Path, help="the stories' images")
     parser.add_argument(
         "before", type=Path, help="the stories file published until now, if there is one"
     )
@@ -80,7 +81,13 @@ def edited_main() -> None:
     args = parser.parse_args()
     now = datetime.now(UTC).strftime("%Y-%m-%dT%H:%M:%SZ")
     dates = write_edited_dates(
-        args.stories, args.recordings, args.before, args.dates_before, now, args.out
+        args.stories,
+        args.recordings,
+        args.images,
+        args.before,
+        args.dates_before,
+        now,
+        args.out,
     )
     changed = sum(1 for date in dates.values() if date == now)
     print(f"Wrote {args.out}: {len(dates)} stories with a date, {changed} changed now")

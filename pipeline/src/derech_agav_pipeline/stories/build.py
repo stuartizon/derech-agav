@@ -118,10 +118,11 @@ def _recording(recording: dict) -> dict:
 
 def _image(image: dict) -> dict:
     """The image's key, and its caption and credit, if it has them, which is all the app needs.
-    The key is its name on R2, its SHA-256, so a story's new image has a new one, and the app
+    The key is the name on R2, the SHA-256, of its smaller file, or of its original if it has none,
+    so a story can go back to its original. A story's new image has a new one, and the app
     downloads it."""
     return {
-        "key": image["sha256"],
+        "key": image.get("small_sha256", image["sha256"]),
         **({"caption": image["caption"]} if "caption" in image else {}),
         **(
             {"credit": {"author": image["author"], "licence": image["licence"]}}

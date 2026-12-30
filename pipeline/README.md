@@ -11,7 +11,7 @@ The pipeline works from four outside sources:
 | [OpenStreetMap](https://www.openstreetmap.org), from the [Geofabrik extract for Israel](https://download.geofabrik.de/asia/israel-and-palestine.html) | The offline map, and the street shapes the app works out your street from | The **Refresh OpenStreetMap data** workflow, monthly or by hand | Cloudflare R2, as it's too large to commit. `data/raw/osm.properties` pins the extract every build uses |
 | The Tel Aviv-Yafo Municipality's [street guide](https://he.wikisource.org/wiki/מדריך_רחובות_תל_אביב_יפו), on Hebrew Wikisource, and its [PDF of the streets named since 2005](https://www.tel-aviv.gov.il/Visitors/KnowTelAviv/Pages/streets.aspx) | The text the stories start from, one entry per street namesake | `./go fetch-street-guide`, by hand on your own computer, since the municipality's site turns away cloud machines | `data/raw/street-guide.json`, parsed |
 | The national [street register](https://data.gov.il/he/datasets/population_authority/israel-streets-synom), on data.gov.il | Official street codes, which become the permanent street IDs | `./go fetch-street-register`, by hand on your own computer, since data.gov.il turns away some cloud machines | `data/raw/street-register.json` |
-| [Google Gemini](../docs/gemini-portraits.md) | An image of who or what each story is about, with, for some, a caption | Painted by asking Claude, looked at, and cropped with `./go add-image` | Cloudflare R2, one finished image for each story, listed in `data/lookup/images.json` |
+| [Google Gemini](../docs/gemini-portraits.md) | An image of who or what each story is about, with, for some, a caption | Painted by asking Claude, looked at, and cropped with `./go add-image` | Cloudflare R2, each story's finished image and a smaller file of it, listed in `data/lookup/images.json` |
 
 `data/raw/` holds only copies of outside data, written by the fetch commands and the refresh workflow, or a pin to one. Don't edit them by hand; fetch them again.
 
@@ -19,7 +19,7 @@ The pipeline works from four outside sources:
 
 - `word-pointing.json`: the Hebrew names the stories are recorded with, in pointed Hebrew (see [Pointed names](#pointed-names)).
 - `street-index.json`: one row for each street, with its permanent ID (see [Street IDs](#street-ids)), the ID of the guide entry that tells its story (see [Matching it to the streets](#matching-it-to-the-streets)), and its English name (see [English names](#english-names)). The refresh workflow drafts rows for new streets, for a person to check (see [Checking new streets](#checking-new-streets)), but every other change is made by hand.
-- `images.json`: each story's image, by its SHA-256 on R2, and what it shows, if that needs explaining (see [The images](#the-images)).
+- `images.json`: each story's image, by the SHA-256s of its original and its smaller file on R2, and what it shows, if that needs explaining (see [The images](#the-images)).
 - `sort-names.json`: the names My Tel Aviv sorts the stories by, for the few stories the rules get wrong (see [Sort names](#sort-names)).
 - `story-groups.json`: the names, colors and subgroups of the groups My Tel Aviv shows the stories in (see [Story groups](#story-groups)).
 
@@ -348,7 +348,8 @@ To listen to them, open the link in the run's summary: a web page on R2, `review
 
 Each story shows an image of who or what it's about, painted with Gemini ([ADR 0050](../docs/adr/0050-paint-every-storys-picture-with-gemini.md), [ADR 0051](../docs/adr/0051-keep-the-pictures-on-r2.md)). [Gemini images](../docs/gemini-portraits.md) has the style, its prompt and how to make one. The finished images are on R2, like the recordings, as `app/images/<sha256>.webp`. `data/lookup/images.json` lists them by the story's ID, with only:
 
-- `sha256`: the image's SHA-256, which is its name on R2. To look at one, open `https://files.derechagav.com/app/images/<sha256>.webp`.
+- `sha256`: the original's SHA-256, which is its name on R2. To look at one, open `https://files.derechagav.com/app/images/<sha256>.webp`.
+- `small_sha256`: the SHA-256 of the smaller file, on R2 in the same place, which is the one the app shows. It's the same 768 pixels square, compressed more, so it's about half the size ([ADR 0056](../docs/adr/0056-show-smaller-images-and-keep-the-originals.md)). If one looks wrong, take this line out, and the app gets the original again.
 - `caption`, only if something in the image needs explaining: a few words on it, such as `Pelted with etrogs in the Temple at Sukkot`, which the app shows under it. A plain portrait has none. It says what's happening, not who it is, in at most 50 characters, to fit on one line, with no full stop. Give it to `add-image` with `--caption`.
 
 Some stories that no street tells, so the app doesn't have them, still list a photo from Wikimedia Commons, with its `source`, `author` and `licence`. The app shows no credit under an image, so paint one for a story like that before a street tells it.
@@ -359,15 +360,15 @@ A story with no image is left out. To add one, or change the one a story has, sa
 ./go add-image 1138 out/liessin.png --part 0.03 0.03 0.94 0.94
 ```
 
-It crops the image to the `--part` given: the left, top, width and height to use, each as a fraction of the image's. The one above cuts off the pale border Gemini tends to paint, and `--part 0 0 1 1` is the whole image. It makes it 768 by 768 pixels, a little less than the full player shows it at on most phones, uploads it to R2 under its hash, and lists its hash. Look at the copy it saves as `out/images/<id>.webp`, and run it again with another part if the crop is wrong. Without a part, it crops square around the face, when OpenCV finds one, or else to the top of a tall image or the middle of a wide one.
+It crops the image to the `--part` given: the left, top, width and height to use, each as a fraction of the image's. The one above cuts off the pale border Gemini tends to paint, and `--part 0 0 1 1` is the whole image. It makes it 768 by 768 pixels, a little less than the full player shows it at on most phones, makes the original and the smaller file from it, uploads both to R2, each under its hash, and lists the hashes. Look at the copy it saves, which is the smaller file, as `out/images/<id>.webp`, and run it again with another part if the crop is wrong. Without a part, it crops square around the face, when OpenCV finds one, or else to the top of a tall image or the middle of a wide one.
 
-The tests in `tests/images/test_committed_images.py` check the list: that each image has a hash and is for a story, and that a photo's credit is whole.
+The tests in `tests/images/test_committed_images.py` check the list: that each image has its hashes and is for a story, and that a photo's credit is whole.
 
 Uploading needs a Cloudflare API token with the **Workers R2 Storage: Edit** permission, in `CLOUDFLARE_API_TOKEN`. In Claude's cloud sessions the token is a network secret for `api.cloudflare.com`, which the session can use but not read, so there `CLOUDFLARE_API_TOKEN` can be anything.
 
 Commit `images.json` on a branch and open a pull request. The image goes live when it merges. Nobody sees it before that, since only the list points to it. A story's new image has a new hash, so apps download it.
 
-If you try again, the image you didn't want can be deleted from R2, as long as its hash was never on `main`. One that was may still be on its way to someone's phone, and is worth keeping, as putting back its entry in `images.json` puts the image back:
+If you try again, the image you didn't want can be deleted from R2, both its files, as long as their hashes were never on `main`. One whose were may still be on its way to someone's phone, and is worth keeping, as putting back its entry in `images.json` puts the image back:
 
 ```sh
 curl -X DELETE -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" \
@@ -397,7 +398,7 @@ Most streets with no entry are numbered streets, bridges, parks and squares. Mos
 - `subgroup`: the ID of the subgroup My Tel Aviv shows it in (see [Story groups](#story-groups)).
 - `text`: the English text, starting with its opening in place of the words it replaces (see [Translating it](#translating-it)).
 - `recording`: the `sha256` and `extension` of the file the app plays, `ogg` or, for a story with no Opus, `mp3`, and its length in `seconds`, from `data/processed/recordings.json`.
-- `image`, if it has one: its `key`, the SHA-256 of the image's file, its `credit` (`author` and `licence`), if it's a photo, and its `caption`, if it has one, from `data/lookup/images.json`. A story without one has no `image`.
+- `image`, if it has one: its `key`, the SHA-256 of the smaller file, or of the original if it has none, its `credit` (`author` and `licence`), if it's a photo, and its `caption`, if it has one, from `data/lookup/images.json`. A story without one has no `image`.
 
 The file gives no addresses. The app finds each recording at `app/audio/<sha256>.<extension>` and each image at `app/images/<key>.webp`, under the one address built into it, `https://files.derechagav.com`. It checks each recording against its SHA-256. Images aren't checked: HTTPS is enough for an image.
 - `streets`: the permanent IDs of the streets whose row in the street index names this entry.
@@ -419,7 +420,7 @@ The rules can't tell everything: some people in the guide have no dates and no c
 
 ### Story groups
 
-My Tel Aviv shows the stories in groups, such as Places, split into subgroups, such as Kibbutzim. `data/lookup/story-groups.json` lists the groups, in the order the app shows them. Each has an `id`, its `name`, the `color` of its cards, dark enough for white text, the SHA-256 of its `image`, which is on R2 like the stories' images, and its `subgroups`, each with an `id` and a `name`. Each story's entry in `data/processed/street-guide.en.json` names its `subgroup` by ID. All of it is kept by hand.
+My Tel Aviv shows the stories in groups, such as Places, split into subgroups, such as Kibbutzim. `data/lookup/story-groups.json` lists the groups, in the order the app shows them. Each has an `id`, its `name`, the `color` of its cards, dark enough for white text, the SHA-256 of its `image`, which is on R2 like the stories' images, but only once, as there are too few to make smaller, and its `subgroups`, each with an `id` and a `name`. Each story's entry in `data/processed/street-guide.en.json` names its `subgroup` by ID. All of it is kept by hand.
 
 Each group has a picture painted for it (see [Gemini images](../docs/gemini-portraits.md#the-story-groups)). To move a story, change its `subgroup`. To rename a group or subgroup, change only its `name`, so its stories still find it by its ID. A new story needs a `subgroup`: `./go test` fails if a story the app plays has none, or one that isn't listed. `build-stories` puts the groups and each story's subgroup in the stories file, so they can change without a new app ([ADR 0052](../docs/adr/0052-put-the-story-groups-in-the-stories-file.md)).
 
