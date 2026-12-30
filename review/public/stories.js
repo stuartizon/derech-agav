@@ -4,16 +4,16 @@
 // own site, from the same paths the app uses.
 
 /** The manifest the app reads, which names the published stories file. */
-export const MANIFEST = "/app/manifest/v4.json";
+export const MANIFEST = "/app/manifest/v5.json";
 
 /** The stories file the manifest names. */
 export function storiesUrl(manifest) {
   return `/app/stories/${manifest.stories.sha256}.json`;
 }
 
-/** The story's recording. */
+/** The file of the story's recording that the app plays. */
 export function recordingUrl(story) {
-  return `/app/audio/${story.recording.sha256}.mp3`;
+  return `/app/audio/${story.recording.sha256}.${story.recording.extension}`;
 }
 
 /** The story's image, or null if it has none. */

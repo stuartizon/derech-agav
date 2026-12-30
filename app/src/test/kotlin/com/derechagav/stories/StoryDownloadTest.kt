@@ -36,7 +36,7 @@ class StoryDownloadTest {
     /** Where the app's files are: the manifest, and every other file under its hash. */
     private val baseUrl = "https://files.example.com"
 
-    private val manifestUrl = "$baseUrl/app/manifest/v4.json"
+    private val manifestUrl = "$baseUrl/app/manifest/v5.json"
 
     private fun audio(bytes: ByteArray) = "$baseUrl/app/audio/${sha256(bytes)}.mp3"
 
@@ -53,7 +53,7 @@ class StoryDownloadTest {
                     .put("recording", JSONObject().put("sha256", sha256(bytes)).put("seconds", 10.0)),
             )
         }
-        return JSONObject().put("format", 4).put("stories", stories).toString().toByteArray()
+        return JSONObject().put("format", 5).put("stories", stories).toString().toByteArray()
     }
 
     private val stories = storiesFile(dizengoff, lassalle, herzl)
@@ -68,7 +68,7 @@ class StoryDownloadTest {
     /** Puts these [stories] on the stand-in server, hash-named, and points the manifest to them. */
     private fun publish(stories: ByteArray) {
         server["$baseUrl/app/stories/${sha256(stories)}.json"] = stories
-        server[manifestUrl] = JSONObject().put("format", 4)
+        server[manifestUrl] = JSONObject().put("format", 5)
             .put("stories", JSONObject().put("sha256", sha256(stories)))
             .toString().toByteArray()
     }
@@ -104,9 +104,9 @@ class StoryDownloadTest {
         download.download(baseUrl)
 
         assertArrayEquals(stories, storiesFile.readBytes())
-        assertArrayEquals(dizengoff, download.fileFor(sha256(dizengoff)).readBytes())
-        assertArrayEquals(lassalle, download.fileFor(sha256(lassalle)).readBytes())
-        assertArrayEquals(herzl, download.fileFor(sha256(herzl)).readBytes())
+        assertArrayEquals(dizengoff, File(dir, "${sha256(dizengoff)}.mp3").readBytes())
+        assertArrayEquals(lassalle, File(dir, "${sha256(lassalle)}.mp3").readBytes())
+        assertArrayEquals(herzl, File(dir, "${sha256(herzl)}.mp3").readBytes())
     }
 
     private val dizengoffImage = "Dizengoff's image".toByteArray()
@@ -209,7 +209,7 @@ class StoryDownloadTest {
 
     @Test
     fun `doesn't download a recording it already has`() {
-        download.fileFor(sha256(lassalle)).writeBytes(lassalle)
+        File(dir, "${sha256(lassalle)}.mp3").writeBytes(lassalle)
 
         download.download(baseUrl)
 
@@ -221,7 +221,7 @@ class StoryDownloadTest {
 
     @Test
     fun `says how far it has got, as recordings it has of how many, counting recordings it already has`() {
-        download.fileFor(sha256(dizengoff)).writeBytes(dizengoff)
+        File(dir, "${sha256(dizengoff)}.mp3").writeBytes(dizengoff)
         val progress = mutableListOf<Pair<Int, Int>>()
 
         download.download(baseUrl) { done, total -> progress += done to total }
@@ -236,7 +236,7 @@ class StoryDownloadTest {
         downloadExpectingFailure()
 
         assertFalse(download.isComplete)
-        assertTrue(download.fileFor(sha256(dizengoff)).exists())
+        assertTrue(File(dir, "${sha256(dizengoff)}.mp3").exists())
         assertTrue(dir.list()!!.none { it.endsWith(".part") })
 
         server[audio(lassalle)] = lassalle
@@ -279,7 +279,7 @@ class StoryDownloadTest {
 
         downloadExpectingFailure()
 
-        assertFalse(download.fileFor(sha256(lassalle)).exists())
+        assertFalse(File(dir, "${sha256(lassalle)}.mp3").exists())
         assertFalse(download.isComplete)
     }
 
@@ -374,6 +374,37 @@ class StoryDownloadTest {
     }
 
     @Test
+    fun `switching to stories in Opus deletes the MP3s they had`() {
+        download.download(baseUrl)
+        val opus = "Dizengoff's recording, smaller".toByteArray()
+        val json = JSONObject(String(storiesFile(opus)))
+        json.getJSONArray("stories").getJSONObject(0).getJSONObject("recording").put("extension", "ogg")
+        publish(json.toString().toByteArray())
+        server["$baseUrl/app/audio/${sha256(opus)}.ogg"] = opus
+        download.download(baseUrl)
+
+        download.switchToNewer()
+
+        assertEquals(setOf("${sha256(opus)}.ogg"), dir.list()!!.toSet())
+    }
+
+    @Test
+    fun `going back to an MP3 deletes the Opus`() {
+        val json = JSONObject(String(stories))
+        val opus = "Dizengoff's recording, smaller".toByteArray()
+        json.getJSONArray("stories").getJSONObject(0).getJSONObject("recording").put("sha256", sha256(opus)).put("extension", "ogg")
+        publish(json.toString().toByteArray())
+        server["$baseUrl/app/audio/${sha256(opus)}.ogg"] = opus
+        download.download(baseUrl)
+        publish(stories)
+        download.download(baseUrl)
+
+        download.switchToNewer()
+
+        assertEquals(listOf(dizengoff, lassalle, herzl).map { "${sha256(it)}.mp3" }.toSet(), dir.list()!!.toSet())
+    }
+
+    @Test
     fun `switching while still newer stories download never leaves them without a recording`() {
         download.download(baseUrl)
         publish(newer)
@@ -396,7 +427,7 @@ class StoryDownloadTest {
         download.switchToNewer()
 
         assertArrayEquals(newestStories, storiesFile.readBytes())
-        assertArrayEquals(dizengoff, download.fileFor(sha256(dizengoff)).readBytes())
+        assertArrayEquals(dizengoff, File(dir, "${sha256(dizengoff)}.mp3").readBytes())
     }
 
     @Test
@@ -439,9 +470,9 @@ class StoryDownloadTest {
     @Test
     fun `reads the recordings and images from the stories file, as paths under the manifest's base address`() {
         val json = """
-            {"format": 4, "stories": [
+            {"format": 5, "stories": [
               {"id": 456, "name": "Meir Dizengoff", "text": "T.", "streets": [404],
-               "recording": {"sha256": "abc", "seconds": 47.5},
+               "recording": {"sha256": "abc", "extension": "ogg", "seconds": 47.5},
                "image": {"key": "fed"}},
               {"id": 1148, "name": "Ferdinand Lassalle", "text": "T.", "streets": [538],
                "recording": {"sha256": "def", "seconds": 30.0}}
@@ -450,7 +481,7 @@ class StoryDownloadTest {
 
         assertEquals(
             listOf(
-                StoryFile("abc.mp3", "abc", "app/audio/abc.mp3"),
+                StoryFile("abc.ogg", "abc", "app/audio/abc.ogg"),
                 StoryFile("fed.webp", null, "app/images/fed.webp"),
                 StoryFile("def.mp3", "def", "app/audio/def.mp3"),
             ),
@@ -461,7 +492,7 @@ class StoryDownloadTest {
     @Test
     fun `reads the groups' images too, and one a story also has only once`() {
         val json = """
-            {"format": 4,
+            {"format": 5,
              "groups": [{"id": "zionists", "image": "fed"}, {"id": "places", "image": "bed"}],
              "stories": [{"id": 456, "recording": {"sha256": "abc", "seconds": 47.5}, "image": {"key": "fed"}}]}
         """.trimIndent()

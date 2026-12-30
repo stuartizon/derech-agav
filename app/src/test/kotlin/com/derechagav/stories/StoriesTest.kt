@@ -19,16 +19,16 @@ import org.robolectric.annotation.Config
 class StoriesTest {
 
     private val json = """
-        {"format": 4, "stories": [
+        {"format": 5, "stories": [
           {"id": 456, "name": "Meir Dizengoff", "sort_name": "Dizengoff, Meir", "text": "The first mayor of Tel Aviv.",
-           "recording": {"url": "https://audio.example/app/audio/abc.mp3", "sha256": "abc", "seconds": 101.5},
+           "recording": {"sha256": "abc", "extension": "ogg", "seconds": 101.5},
            "image": {"key": "fed"},
            "streets": [404, 405]},
           {"id": 1148, "name": "Ferdinand Lassalle", "text": "A German socialist.",
-           "recording": {"url": "https://audio.example/app/audio/def.mp3", "sha256": "def", "seconds": 30},
+           "recording": {"sha256": "def", "extension": "ogg", "seconds": 30},
            "streets": [538]},
           {"id": 740, "name": "Theodor Herzl", "text": "The father of Zionism.",
-           "recording": {"url": "https://audio.example/app/audio/ghi.mp3", "sha256": "ghi", "seconds": 60},
+           "recording": {"sha256": "ghi", "seconds": 60},
            "image": {"key": "cba"},
            "streets": [100]}
         ]}
@@ -43,13 +43,13 @@ class StoriesTest {
      */
     private val recordingsDir: File by lazy {
         folder.newFolder("recordings").also { dir ->
-            listOf("abc.mp3", "fed.webp", "ghi.mp3").forEach { File(dir, it).writeText("file") }
+            listOf("abc.ogg", "fed.webp", "ghi.mp3").forEach { File(dir, it).writeText("file") }
         }
     }
 
     private val stories by lazy { Stories.fromJson(json, recordingsDir) }
 
-    private val dizengoffRecording by lazy { Recording(Uri.fromFile(File(recordingsDir, "abc.mp3")).toString(), 101.5f) }
+    private val dizengoffRecording by lazy { Recording(Uri.fromFile(File(recordingsDir, "abc.ogg")).toString(), 101.5f) }
 
     /** A street from the street shapes, with its permanent [id]. */
     private fun street(name: String, id: Int?) = Street(name = name, nameEn = null, lines = emptyList(), id = id)
@@ -82,7 +82,7 @@ class StoriesTest {
     @Test
     fun `a story with no image has none`() {
         val file = File(folder.root, "stories.json").apply { writeText(json) }
-        File(recordingsDir, "def.mp3").writeText("file")
+        File(recordingsDir, "def.ogg").writeText("file")
 
         assertNull(Stories.read(file, recordingsDir).forStreet(street("לסל", 538))!!.image)
     }
@@ -90,7 +90,7 @@ class StoriesTest {
     @Test
     fun `a story from an older stories file, with no sort name, is sorted by its name`() {
         val file = File(folder.root, "stories.json").apply { writeText(json) }
-        File(recordingsDir, "def.mp3").writeText("file")
+        File(recordingsDir, "def.ogg").writeText("file")
 
         assertEquals("Ferdinand Lassalle", Stories.read(file, recordingsDir).forStreet(street("לסל", 538))!!.sortName)
     }

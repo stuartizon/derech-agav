@@ -23,9 +23,10 @@ data class StoryFile(val name: String, val sha256: String?, val path: String) {
             // Older stories files have no groups.
             val groupImages = file.optJSONArray("groups").orEmpty().map { image(it.getString("image")) }
             val files = file.getJSONArray("stories").orEmpty().flatMap { story ->
-                val sha256 = story.getJSONObject("recording").getString("sha256")
+                val recording = story.getJSONObject("recording")
+                val name = recordingFileName(recording)
                 listOfNotNull(
-                    StoryFile("$sha256.mp3", sha256, "app/audio/$sha256.mp3"),
+                    StoryFile(name, recording.getString("sha256"), "app/audio/$name"),
                     story.imageJson()?.getString("key")?.let(::image),
                 )
             }
@@ -38,11 +39,19 @@ data class StoryFile(val name: String, val sha256: String?, val path: String) {
 }
 
 /**
- * The manifest's path. Its v4 is the manifest's format version, which changes only when a change
+ * The name a [recording] in the stories file is kept under, on the internet and on the phone: its
+ * SHA-256 and extension. Stories files before format 5, as a phone may still have, give no
+ * extension, as every recording was an MP3.
+ */
+internal fun recordingFileName(recording: JSONObject): String =
+    "${recording.getString("sha256")}.${recording.optString("extension", "mp3")}"
+
+/**
+ * The manifest's path. Its v5 is the manifest's format version, which changes only when a change
  * would break apps that already read it. Every other file is named by its hash, so only the
  * manifest has a version.
  */
-const val MANIFEST = "app/manifest/v4.json"
+const val MANIFEST = "app/manifest/v5.json"
 
 /**
  * Downloads the stories: the stories file that a small manifest points to, and every recording
@@ -59,9 +68,6 @@ class StoryDownload(
     private val storiesFile: File,
     private val fetch: (url: String) -> InputStream,
 ) {
-
-    /** Where the recording with this [sha256] is, once it has downloaded. */
-    fun fileFor(sha256: String) = File(dir, "$sha256.mp3")
 
     private fun fileFor(file: StoryFile) = File(dir, file.name)
 
@@ -110,7 +116,7 @@ class StoryDownload(
     /** Deletes the recordings and images the stories don't use, such as old takes. */
     private fun deleteUnused() {
         val used = StoryFile.listFromJson(storiesFile.readText()).map { it.name }.toSet()
-        dir.listFiles { file -> file.extension in setOf("mp3", "webp") && file.name !in used }?.forEach { it.delete() }
+        dir.listFiles { file -> file.extension in setOf("mp3", "ogg", "webp") && file.name !in used }?.forEach { it.delete() }
         File(dir, ".complete").delete() // Left by an earlier version of the app.
     }
 

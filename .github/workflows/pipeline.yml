@@ -185,11 +185,8 @@ jobs:
             aws s3api list-objects-v2 --endpoint-url "$R2_ENDPOINT" --bucket derech-agav --prefix "$folder" \
                 --query 'Contents[].Key' --output text | tr '\t' '\n' | sed 's#.*/##'
           done > pipeline/out/files-on-r2.txt
-          # The first time in format 5, the map and stories published until now are in format 4's.
           aws s3 cp --endpoint-url "$R2_ENDPOINT" --no-progress s3://derech-agav/app/manifest/v5.json \
-              pipeline/out/current-manifest.json \
-              || aws s3 cp --endpoint-url "$R2_ENDPOINT" --no-progress s3://derech-agav/app/manifest/v4.json \
-                  pipeline/out/current-manifest.json || echo "There's no manifest on R2 yet."
+              pipeline/out/current-manifest.json || echo "There's no manifest on R2 yet."
           if [ -n "$TILES" ]; then
             pipeline/go build-manifest out/files-on-r2.txt --tiles "$TILES" --street-shapes "$STREET_SHAPES"
           else
