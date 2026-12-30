@@ -19,6 +19,7 @@ import java.io.IOException
 import java.io.InputStream
 import java.security.MessageDigest
 import java.util.concurrent.CountDownLatch
+import java.util.concurrent.TimeUnit
 import java.util.concurrent.atomic.AtomicBoolean
 import kotlin.concurrent.thread
 
@@ -92,7 +93,9 @@ class StoryDownloadTest {
 
     private val dir by lazy { folder.newFolder("recordings") }
     private val storiesFile by lazy { File(folder.root, "stories.json") }
-    private val download by lazy { StoryDownload(dir, storiesFile, fetch) }
+
+    /** One file at a time, so what it fetches comes in a known order. */
+    private val download by lazy { StoryDownload(dir, storiesFile, atOnce = 1, fetch) }
 
     private fun downloadExpectingFailure(download: StoryDownload = this.download) {
         try {
@@ -257,13 +260,13 @@ class StoryDownloadTest {
 
         downloadExpectingFailure()
 
-        assertEquals(33, StoryDownload(dir, storiesFile, fetch).percentDone())
+        assertEquals(33, StoryDownload(dir, storiesFile, atOnce = 1, fetch).percentDone())
     }
 
     @Test
     fun `stops when told to, before the next recording, so a stopped download doesn't run on beside its next try`() {
         var stopped = false
-        val stoppingDownload = StoryDownload(dir, storiesFile) { url ->
+        val stoppingDownload = StoryDownload(dir, storiesFile, atOnce = 1) { url ->
             fetched += url
             if (url.endsWith(".mp3")) stopped = true
             serve(url)
@@ -301,6 +304,49 @@ class StoryDownloadTest {
 
         assertEquals(emptyList<String>(), fetchedMeanwhile)
         assertTrue(download.isComplete)
+    }
+
+    @Test
+    fun `downloads several files at once`() {
+        // Each recording arrives only once all three have been asked for.
+        val asked = CountDownLatch(3)
+        val severalAtOnce = StoryDownload(dir, storiesFile, atOnce = 3) { url ->
+            if (url.endsWith(".mp3")) {
+                asked.countDown()
+                if (!asked.await(5, TimeUnit.SECONDS)) throw IOException("Asked for one at a time")
+            }
+            serve(url)
+        }
+        val progress = mutableListOf<Pair<Int, Int>>()
+
+        severalAtOnce.download(baseUrl) { done, total -> progress += done to total }
+
+        assertTrue(severalAtOnce.isComplete)
+        assertEquals(listOf(0 to 3, 1 to 3, 2 to 3, 3 to 3), progress)
+    }
+
+    @Test
+    fun `when one file fails, keeps the others that were on their way, and fails`() {
+        val dizengoffStarted = CountDownLatch(1)
+        val lassalleFailed = CountDownLatch(1)
+        val severalAtOnce = StoryDownload(dir, storiesFile, atOnce = 2) { url ->
+            if (url == audio(lassalle)) {
+                dizengoffStarted.await(5, TimeUnit.SECONDS)
+                lassalleFailed.countDown()
+                throw IOException("No connection")
+            }
+            if (url == audio(dizengoff)) {
+                dizengoffStarted.countDown()
+                lassalleFailed.await(5, TimeUnit.SECONDS)
+            }
+            serve(url)
+        }
+
+        downloadExpectingFailure(severalAtOnce)
+
+        assertArrayEquals(dizengoff, File(dir, "${sha256(dizengoff)}.mp3").readBytes())
+        assertFalse(severalAtOnce.isComplete)
+        assertTrue(dir.list()!!.none { it.endsWith(".part") })
     }
 
     @Test
@@ -467,7 +513,7 @@ class StoryDownloadTest {
         val newestStories = storiesFile(dizengoff, newest)
         publish(newestStories)
         server[audio(newest)] = newest
-        val switching = StoryDownload(dir, storiesFile) { url ->
+        val switching = StoryDownload(dir, storiesFile, atOnce = 1) { url ->
             if (url == audio(newest)) download.switchToNewer()
             serve(url)
         }

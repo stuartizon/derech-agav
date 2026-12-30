@@ -71,6 +71,7 @@ private val downloading = ReentrantLock()
 class StoryDownload(
     private val dir: File,
     private val storiesFile: File,
+    private val atOnce: Int = 8,
     private val fetch: (url: String) -> InputStream,
 ) {
 

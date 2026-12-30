@@ -91,7 +91,7 @@ fun recordingsDir(context: Context) = File(context.filesDir, "recordings")
 fun storiesFile(context: Context) = File(context.filesDir, "stories.json")
 
 /** The download of the stories into the app's own files, from their addresses on the internet. */
-fun storyDownload(context: Context) = StoryDownload(recordingsDir(context), storiesFile(context), ::open)
+fun storyDownload(context: Context) = StoryDownload(recordingsDir(context), storiesFile(context), fetch = ::open)
 
 private fun open(url: String): InputStream = URL(url).openConnection().apply {
     connectTimeout = 30_000
