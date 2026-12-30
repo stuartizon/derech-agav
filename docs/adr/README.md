@@ -58,3 +58,4 @@ One file per decision, numbered in sequence. See [0001](0001-record-architecture
 | [0052](0052-put-the-story-groups-in-the-stories-file.md) | Put the story groups in the stories file |
 | [0053](0053-play-the-recordings-in-opus.md) | Play the recordings in Opus, and keep the MP3s |
 | [0054](0054-run-story-updates-in-the-foreground.md) | Run story updates in the foreground when Android allows it |
+| [0055](0055-fetch-files-with-okhttp-several-at-once.md) | Fetch files with OkHttp, several at once |
