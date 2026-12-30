@@ -50,7 +50,13 @@ class DownloadProgressTest {
         assertEquals("1 of 4", notification.extras.getCharSequence(Notification.EXTRA_TEXT).toString())
         assertEquals(4, notification.extras.getInt(Notification.EXTRA_PROGRESS_MAX))
         assertEquals(1, notification.extras.getInt(Notification.EXTRA_PROGRESS))
-        assertTrue(inForeground.isEmpty())
+    }
+
+    @Test
+    fun `an update goes into the foreground too, so it carries on when you leave the app`() {
+        progress(first = false).onProgress(1, 4)
+
+        assertEquals("Updating stories", inForeground.single().extras.getString(Notification.EXTRA_TITLE))
     }
 
     @Test
@@ -65,6 +71,7 @@ class DownloadProgressTest {
         progress(first = false).onProgress(0, 0)
 
         assertTrue(shown().isEmpty())
+        assertTrue(inForeground.isEmpty())
     }
 
     @Test
