@@ -1455,6 +1455,39 @@ class AppScreensTest {
         composeRule.onNodeWithTag("map").assertIsDisplayed()
     }
 
+    /** Presses Back, and again while the first press's animation is still running. */
+    private fun pressBackTwiceQuickly() {
+        composeRule.mainClock.autoAdvance = false
+        composeRule.runOnUiThread { activity.onBackPressedDispatcher.onBackPressed() }
+        composeRule.mainClock.advanceTimeBy(100)
+        composeRule.runOnUiThread { activity.onBackPressedDispatcher.onBackPressed() }
+        composeRule.mainClock.autoAdvance = true
+        composeRule.waitForIdle()
+    }
+
+    @Test
+    fun `Back pressed twice quickly in About goes past My Tel Aviv to the map`() {
+        openAbout()
+        composeRule.onNodeWithText("Made by Stuart").assertIsDisplayed()
+
+        pressBackTwiceQuickly()
+
+        composeRule.onAllNodesWithText("Made by Stuart").assertCountEquals(0)
+        composeRule.onAllNodesWithText("My Tel Aviv").assertCountEquals(0)
+        composeRule.onNodeWithTag("map").assertIsDisplayed()
+    }
+
+    @Test
+    fun `Back pressed twice quickly in a story opened from its card goes past My Tel Aviv to the map`() {
+        openMyTelAvivWithDizengoff()
+        openDizengoffsCard()
+
+        pressBackTwiceQuickly()
+
+        composeRule.onAllNodesWithText("My Tel Aviv").assertCountEquals(0)
+        composeRule.onNodeWithTag("map").assertIsDisplayed()
+    }
+
     private fun openAbout() {
         openMap()
         composeRule.onNodeWithContentDescription("My Tel Aviv").performClick()
