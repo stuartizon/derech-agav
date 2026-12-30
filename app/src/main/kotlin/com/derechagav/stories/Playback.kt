@@ -111,6 +111,9 @@ class Playback(private val narrator: Narrator) {
     /** Called with each story, and its street, as it starts. */
     var onStart: (WalkStory) -> Unit = {}
 
+    /** Called when the audio stops, as the story pauses, or finishes with none to play after it. */
+    var onStop: () -> Unit = {}
+
     /** The walk's stories, in the order you first walked onto their streets. */
     private var walkStories: List<WalkStory> = emptyList()
     private val played = mutableSetOf<Int>()
@@ -160,10 +163,7 @@ class Playback(private val narrator: Narrator) {
     fun playPause() {
         val current = nowPlaying ?: return
         when {
-            current.playing -> {
-                narrator.stop()
-                nowPlaying = current.copy(playing = false)
-            }
+            current.playing -> pause()
             current.finished -> start(playingAt)
             else -> {
                 nowPlaying = current.copy(playing = true)
@@ -178,6 +178,7 @@ class Playback(private val narrator: Narrator) {
         if (!current.playing) return
         narrator.stop()
         nowPlaying = current.copy(playing = false)
+        onStop()
     }
 
     /** Stops the story and empties the player, forgetting the walk's list. */
@@ -247,6 +248,7 @@ class Playback(private val narrator: Narrator) {
         } else {
             position = nowPlaying?.story?.recording?.millis ?: 0
             nowPlaying = nowPlaying?.copy(playing = false, progress = 1f, finished = true)
+            onStop()
         }
     }
 }

@@ -401,6 +401,123 @@ class WalkTest {
         assertNull(walk.summary)
     }
 
+    /** Walks along Nordau, whose story starts, and pauses it, as it would otherwise play on. */
+    private fun walkAndPause() {
+        runBlocking { walk.start() }
+        fixes.take(60).forEach(walk::onFix)
+        walk.playback.pause()
+    }
+
+    @Test
+    fun `times out once you've stayed in one place for 20 minutes`() {
+        walkAndPause()
+
+        now += 19 * MINUTE
+        walk.onFix(fixes[59])
+        assertFalse(walk.endIfTimedOut())
+        assertTrue(walk.inProgress)
+
+        now += MINUTE
+        assertTrue(walk.endIfTimedOut())
+        assertFalse(walk.inProgress)
+        assertTrue(walk.summary!!.timedOut)
+    }
+
+    @Test
+    fun `moving more than 100 m starts the 20 minutes again`() {
+        walkAndPause()
+        now += 15 * MINUTE
+
+        walk.onFix(fixes[200])
+        now += 15 * MINUTE
+
+        assertFalse(walk.endIfTimedOut())
+        assertEquals(5 * MINUTE, walk.millisUntilTimeout())
+    }
+
+    @Test
+    fun `times out after 20 minutes without a usable fix`() {
+        walkAndPause()
+        now += 10 * MINUTE
+        walk.onFix(fixes[200].copy(accuracy = 80f))
+        now += 10 * MINUTE
+
+        assertTrue(walk.endIfTimedOut())
+    }
+
+    @Test
+    fun `moving outside the city still counts as moving`() {
+        walkAndPause()
+        now += 15 * MINUTE
+        walk.onFix(TestWalks.inRamatGan(seconds = 1).single())
+        now += 15 * MINUTE
+
+        assertFalse(walk.endIfTimedOut())
+    }
+
+    @Test
+    fun `the 20 minutes only start once a story stops playing`() {
+        runBlocking { walk.start() }
+        fixes.take(60).forEach(walk::onFix)
+        now += 25 * MINUTE
+
+        assertFalse(walk.endIfTimedOut())
+        assertEquals(20 * MINUTE, walk.millisUntilTimeout())
+
+        walk.playback.pause()
+        now += 19 * MINUTE
+        assertFalse(walk.endIfTimedOut())
+
+        now += MINUTE
+        assertTrue(walk.endIfTimedOut())
+    }
+
+    @Test
+    fun `playing a story on starts the 20 minutes again, though you haven't moved`() {
+        walkAndPause()
+        now += 15 * MINUTE
+        walk.playback.playPause()
+        walk.playback.pause()
+        now += 15 * MINUTE
+
+        assertFalse(walk.endIfTimedOut())
+        assertEquals(5 * MINUTE, walk.millisUntilTimeout())
+
+        now += 5 * MINUTE
+        assertTrue(walk.endIfTimedOut())
+    }
+
+    @Test
+    fun `a walk that timed out counts all its minutes, those standing still too`() {
+        walkAndPause()
+        now += 10 * MINUTE
+        walk.onFix(fixes[200])
+        now += 20 * MINUTE
+
+        walk.endIfTimedOut()
+
+        assertEquals(30, walk.summary!!.minutes)
+    }
+
+    @Test
+    fun `a walk that timed out before any story sums up nothing`() {
+        runBlocking { walk.start() }
+        now += 20 * MINUTE
+
+        assertTrue(walk.endIfTimedOut())
+
+        assertNull(walk.summary)
+    }
+
+    @Test
+    fun `ending a walk yourself doesn't say it timed out`() {
+        walkAndPause()
+
+        walk.end()
+
+        assertFalse(walk.summary!!.timedOut)
+    }
+
     @Test
     fun `the summary goes once dismissed`() {
         runBlocking { walk.start() }
@@ -706,5 +823,10 @@ class WalkTest {
 
         assertEquals(setOf(1137), walk.visitedStreets)
         assertEquals(setOf(1137), reopened.visitedStreets)
+    }
+
+    private companion object {
+        /** A minute, in milliseconds. */
+        const val MINUTE = 60_000L
     }
 }

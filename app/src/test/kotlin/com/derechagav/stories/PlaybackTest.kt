@@ -61,6 +61,24 @@ class PlaybackTest {
     }
 
     @Test
+    fun `says when the audio stops, whether paused or finished, but not between stories`() {
+        var stops = 0
+        playback.onStop = { stops++ }
+        playback.onStreet(lassalle, "Lassalle")
+
+        playback.playPause()
+        assertEquals(1, stops)
+
+        playback.playPause()
+        playback.onStreet(dizengoff, "Dizengoff")
+        narrator.finish()
+        assertEquals(1, stops)
+
+        narrator.finish()
+        assertEquals(2, stops)
+    }
+
+    @Test
     fun `pause stops the narrator, and play carries on from where it got to`() {
         playback.onStreet(lassalle, "Lassalle")
         narrator.reach(900)

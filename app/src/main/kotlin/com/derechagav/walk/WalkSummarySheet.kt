@@ -25,8 +25,9 @@ import kotlinx.coroutines.launch
 
 /**
  * Sums up a walk as it ends, in a Material bottom sheet over the map: the time it took, the
- * streets walked and the faces of the new stories met, or that there were none. My Tel Aviv
- * [onMyTelAviv]s, and Done, or swiping the sheet away, slides it down and then [onDone]s.
+ * streets walked and the faces of the new stories met, or that there were none. If the walk timed
+ * out, it says why. My Tel Aviv [onMyTelAviv]s, and Done, or swiping the sheet away, slides it
+ * down and then [onDone]s.
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -43,9 +44,13 @@ fun WalkSummarySheet(summary: WalkSummary, onMyTelAviv: () -> Unit, onDone: () -
             modifier = Modifier.padding(start = 20.dp, end = 20.dp, bottom = 20.dp),
         ) {
             Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                Text(stringResource(R.string.walk_summary_title), style = MaterialTheme.typography.headlineMedium, color = Ink)
                 Text(
-                    text = stringResource(R.string.walk_summary_body),
+                    text = stringResource(if (summary.timedOut) R.string.walk_timed_out_title else R.string.walk_summary_title),
+                    style = MaterialTheme.typography.headlineMedium,
+                    color = Ink,
+                )
+                Text(
+                    text = stringResource(if (summary.timedOut) R.string.walk_timed_out_body else R.string.walk_summary_body),
                     style = MaterialTheme.typography.bodyMedium,
                     color = InkMuted,
                 )

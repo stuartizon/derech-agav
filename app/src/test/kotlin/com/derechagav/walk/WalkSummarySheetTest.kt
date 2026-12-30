@@ -89,6 +89,16 @@ class WalkSummarySheetTest {
     }
 
     @Test
+    fun `a walk that timed out says why`() {
+        show(WalkSummary(minutes = 48, streets = 5, newStories = emptyList(), timedOut = true))
+
+        composeRule.onNodeWithText("Your walk ended").assertIsDisplayed()
+        composeRule.onNodeWithText("You hadn't moved for 20 minutes, so we ended the walk to save your battery.").assertIsDisplayed()
+        composeRule.onNodeWithText("48 min").assertIsDisplayed()
+        composeRule.onNodeWithText("Walk finished").assertDoesNotExist()
+    }
+
+    @Test
     fun `Done closes it`() {
         show(WalkSummary(minutes = 25, streets = 1, newStories = stories("Meir Dizengoff")))
 
