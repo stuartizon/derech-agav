@@ -3,11 +3,11 @@
 Each story is a street guide entry, with its permanent `id`, the entry's number, the English name
 of who or what it's about (`name`), the name My Tel Aviv sorts it by (`sort_name`), the ID of the
 subgroup My Tel Aviv shows it in (`subgroup`), its English text starting with its opening (`text`),
-its recording (`recording`: `sha256` and `seconds`), its image if it has one (`image`: its SHA-256
-in `key`, and its `credit` and `caption`, if it has them), and the permanent IDs of the streets
-that tell it (`streets`). The app finds the story for the street you're on by the street's ID.
-Recordings and images are on R2 under their SHA-256, so the file gives no addresses: the app makes
-them from the base address in the manifest.
+its recording (`recording`: its file's `sha256` and `extension`, and its `seconds`), its image if
+it has one (`image`: its SHA-256 in `key`, and its `credit` and `caption`, if it has them), and the
+permanent IDs of the streets that tell it (`streets`). The app finds the story for the
+street you're on by the street's ID. Recordings and images are on R2 under their SHA-256, so the
+file gives no addresses: the app makes them from the base address in the manifest.
 
 The file also has the `groups` My Tel Aviv shows the stories in, in order. Each has its `id`,
 its `name`, its `color`, the SHA-256 of its `image`, and its `subgroups`, each
@@ -22,7 +22,7 @@ from pathlib import Path
 
 from .sort_name import is_person, sort_name
 
-FORMAT = 4
+FORMAT = 5
 
 
 def build_stories(
@@ -52,10 +52,7 @@ def build_stories(
             or sort_name(entry["name"], person=entry["id"] in people),
             "subgroup": entry["subgroup"],
             "text": _opened_text(entry),
-            "recording": {
-                "sha256": recorded[key]["sha256"],
-                "seconds": recorded[key]["seconds"],
-            },
+            "recording": _recording(recorded[key]),
             **({"image": _image(listed[key])} if key in listed else {}),
             "streets": sorted(streets[entry["id"]]),
         }
@@ -106,6 +103,17 @@ def _opened_text(entry: dict) -> str:
         return text
     rest = text.removeprefix(entry.get("replaces", "")).lstrip()
     return f"{opening} {rest}" if rest else opening
+
+
+def _recording(recording: dict) -> dict:
+    """The file the app plays, and its length: the recording's Opus, or its original MP3 if it has
+    none. The file's extension says which, so a story can go back to its MP3 without a new app."""
+    opus = recording.get("opus_sha256")
+    return {
+        "sha256": opus or recording["sha256"],
+        "extension": "ogg" if opus else "mp3",
+        "seconds": recording["seconds"],
+    }
 
 
 def _image(image: dict) -> dict:

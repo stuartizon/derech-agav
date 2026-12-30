@@ -7,13 +7,13 @@ from pathlib import Path
 from derech_agav_pipeline.stories.manifest import map_entry, missing_files, write_manifest
 
 STORIES = {
-    "format": 4,
+    "format": 5,
     "stories": [
         {
             "id": "ביאליק, חיים נחמן",
             "name": "Hayim Nahman Bialik",
             "text": "Poet.",
-            "recording": {"sha256": "b1", "seconds": 4},
+            "recording": {"sha256": "b1", "extension": "ogg", "seconds": 4},
             "image": {"key": "p1", "credit": {"author": "Soskin", "licence": "CC0"}},
             "streets": [300],
         },
@@ -21,7 +21,7 @@ STORIES = {
             "id": "שבזי, שלום",
             "name": "Shalom Shabazi",
             "text": "Poet.",
-            "recording": {"sha256": "s1", "seconds": 3},
+            "recording": {"sha256": "s1", "extension": "mp3", "seconds": 3},
             "streets": [900],
         },
     ],
@@ -36,14 +36,14 @@ def test_points_to_the_stories_file_by_its_hash(tmp_path: Path) -> None:
 
     write_manifest(stories, out)
 
-    assert json.loads(out.read_text()) == {"format": 4, "stories": {"sha256": sha256}}
+    assert json.loads(out.read_text()) == {"format": 5, "stories": {"sha256": sha256}}
 
 
 def test_lists_the_recordings_and_images_r2_does_not_have(tmp_path: Path) -> None:
     stories = tmp_path / "stories.json"
     stories.write_text(json.dumps(STORIES))
 
-    missing = missing_files(stories, exists=lambda name: name == "b1.mp3")
+    missing = missing_files(stories, exists=lambda name: name == "b1.ogg")
 
     assert missing == ["p1.webp", "s1.mp3"]
 
@@ -77,7 +77,7 @@ def test_points_to_the_map_by_the_hashes_of_its_tiles_street_shapes_and_style(
 
 
 CURRENT = {
-    "format": 4,
+    "format": 5,
     "stories": {"sha256": "old"},
     "map": {
         "tiles": {"sha256": "t0"},
@@ -108,4 +108,4 @@ def test_has_no_map_until_one_has_been_built(tmp_path: Path) -> None:
     style.write_text('{"version": 8}')
 
     assert map_entry(style, tiles=None, street_shapes=None, current=None) is None
-    assert map_entry(style, tiles=None, street_shapes=None, current={"format": 4}) is None
+    assert map_entry(style, tiles=None, street_shapes=None, current={"format": 5}) is None

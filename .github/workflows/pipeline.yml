@@ -185,8 +185,11 @@ jobs:
             aws s3api list-objects-v2 --endpoint-url "$R2_ENDPOINT" --bucket derech-agav --prefix "$folder" \
                 --query 'Contents[].Key' --output text | tr '\t' '\n' | sed 's#.*/##'
           done > pipeline/out/files-on-r2.txt
-          aws s3 cp --endpoint-url "$R2_ENDPOINT" --no-progress s3://derech-agav/app/manifest/v4.json \
-              pipeline/out/current-manifest.json || echo "There's no manifest on R2 yet."
+          # The first time in format 5, the map and stories published until now are in format 4's.
+          aws s3 cp --endpoint-url "$R2_ENDPOINT" --no-progress s3://derech-agav/app/manifest/v5.json \
+              pipeline/out/current-manifest.json \
+              || aws s3 cp --endpoint-url "$R2_ENDPOINT" --no-progress s3://derech-agav/app/manifest/v4.json \
+                  pipeline/out/current-manifest.json || echo "There's no manifest on R2 yet."
           if [ -n "$TILES" ]; then
             pipeline/go build-manifest out/files-on-r2.txt --tiles "$TILES" --street-shapes "$STREET_SHAPES"
           else
@@ -202,7 +205,7 @@ jobs:
           stories_pin=$(.github/scripts/upload-to-r2 pipeline/out/stories.json app/stories json)
           style_pin=$(.github/scripts/upload-to-r2 pipeline/src/derech_agav_pipeline/map/style.json app/style json)
           aws s3 cp --endpoint-url "$R2_ENDPOINT" --no-progress --content-type application/json \
-              --cache-control "public, max-age=300" pipeline/out/manifest.json s3://derech-agav/app/manifest/v4.json
+              --cache-control "public, max-age=300" pipeline/out/manifest.json s3://derech-agav/app/manifest/v5.json
           {
             echo "Published $(jq '.stories | length' pipeline/out/stories.json) stories, and the map style:"
             echo
@@ -211,7 +214,7 @@ jobs:
             echo "$style_pin"
             echo '```'
             echo
-            echo "The manifest, $R2_PUBLIC_URL/app/manifest/v4.json, now says:"
+            echo "The manifest, $R2_PUBLIC_URL/app/manifest/v5.json, now says:"
             echo
             echo '```json'
             cat pipeline/out/manifest.json

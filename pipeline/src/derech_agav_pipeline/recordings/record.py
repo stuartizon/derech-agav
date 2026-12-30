@@ -152,7 +152,24 @@ def samples(audio: bytes) -> array:
 
 
 def to_mp3(samples: array) -> bytes:
-    """An MP3 of the samples, with short silences around them.
+    """An MP3 of the samples, the original to keep, with short silences around them."""
+    return _encoded(samples, ["-b:a", "64k", "-f", "mp3"])
+
+
+def to_opus(samples: array) -> bytes:
+    """An Opus of the samples, about a third of the MP3's size, for the app to play.
+
+    The same samples give the same bytes, with the same ffmpeg.
+    """
+    return _encoded(
+        samples,
+        ["-c:a", "libopus", "-b:a", "24k", "-f", "ogg"]
+        + ["-fflags", "+bitexact", "-flags:a", "+bitexact"],
+    )
+
+
+def _encoded(samples: array, options: list[str]) -> bytes:
+    """The samples in the format these ffmpeg options give, with short silences around them.
 
     It fades in over the first 20 ms, as a take can start mid-word, at full volume, and out over
     the last 30 ms.
@@ -166,7 +183,7 @@ def to_mp3(samples: array) -> bytes:
             f"adelay=delays={LEAD_SECONDS * 1000:.0f}:all=1,"
             f"afade=t=out:st={fade_from:.3f}:d=0.03,apad=pad_dur={PAD_SECONDS}",
         ]
-        + ["-b:a", "64k", "-f", "mp3", "-"],
+        + [*options, "-"],
         input=samples.tobytes(),
         capture_output=True,
         check=True,
@@ -186,6 +203,7 @@ def record_stories(
     names: list[str],
     again: bool = False,
     encode: Encode = to_mp3,
+    encode_opus: Encode = to_opus,
     batch_size: int = 25,
     check: Check = lambda shown, spoken, mp3, seconds: [],
     retakes: int = RETAKES,
@@ -193,13 +211,13 @@ def record_stories(
 ) -> list[str]:
     """Record the named stories, by English or Hebrew name or ID, that have changed, or all again.
 
-    Writes each MP3 into out_dir, named by its SHA-256, to be uploaded under app/audio/ on R2,
-    and lists it in the recordings file, with when it was recorded, saying each story
-    as it's done. It asks for the takes in batches of batch_size stories, all at once. Each take
-    is checked against its text, as shown and as recorded, and a story whose take has problems is
-    taken again, up to retakes more times. Of its takes, it keeps the one with the fewest
-    problems, and lists any it still has. Recordings are listed by the story's ID. Returns the
-    IDs of the stories recorded.
+    Writes each take into out_dir as an MP3, the original, and as the smaller Opus the app plays,
+    each named by its SHA-256, to be uploaded under app/audio/ on R2, and lists both in the
+    recordings file, with when it was recorded, saying each story as it's done. It asks for the
+    takes in batches of batch_size stories, all at once. Each take is checked against its text, as
+    shown and as recorded, and a story whose take has problems is taken again, up to retakes more
+    times. Of its takes, it keeps the one with the fewest problems, and lists any it still has.
+    Recordings are listed by the story's ID. Returns the IDs of the stories recorded.
     """
     entries = json.loads(en_path.read_text())["entries"]
     by_name = (
@@ -238,8 +256,12 @@ def record_stories(
         nonlocal recordings
         sha256 = hashlib.sha256(mp3).hexdigest()
         (out_dir / f"{sha256}.mp3").write_bytes(mp3)
+        opus = encode_opus(take)
+        opus_sha256 = hashlib.sha256(opus).hexdigest()
+        (out_dir / f"{opus_sha256}.ogg").write_bytes(opus)
         recordings[story] = {
             "sha256": sha256,
+            "opus_sha256": opus_sha256,
             "seconds": round(LEAD_SECONDS + len(take) / RATE + PAD_SECONDS, 2),
             "recording_hash": key,
             "recorded_at": now().strftime("%Y-%m-%dT%H:%M:%SZ"),
