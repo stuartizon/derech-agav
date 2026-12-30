@@ -16,6 +16,7 @@ import android.os.SystemClock
 class DownloadProgress(
     private val context: Context,
     private val first: Boolean,
+    private val appIsOpen: () -> Boolean,
     private val inForeground: (Notification) -> Unit,
     private val clock: () -> Long = SystemClock::elapsedRealtime,
 ) {

@@ -1,5 +1,6 @@
 package com.derechagav.stories
 
+import android.app.ActivityManager
 import android.app.Notification
 import android.content.Context
 import android.content.pm.ServiceInfo
@@ -228,7 +229,7 @@ class StoryDownloadWorker(context: Context, params: WorkerParameters) : Coroutin
     override suspend fun doWork(): Result = withContext(Dispatchers.IO) {
         val download = storyDownload(applicationContext)
         val first = !download.isComplete
-        val progress = DownloadProgress(applicationContext, first, inForeground = ::showProgress)
+        val progress = DownloadProgress(applicationContext, first, ::appIsOpen, inForeground = ::showProgress)
         val settings = (applicationContext as DerechAgavApplication).settings
         // An update looks for newer stories on any connection, but downloads their recordings
         // only where the first download would.
@@ -272,6 +273,12 @@ private fun CoroutineWorker.showProgress(notification: Notification) {
     } catch (e: IllegalStateException) {
         // The download doesn't need the notification to work.
     }
+}
+
+/** Whether the app is on the screen. */
+private fun appIsOpen(): Boolean {
+    val state = ActivityManager.RunningAppProcessInfo().also(ActivityManager::getMyMemoryState)
+    return state.importance <= ActivityManager.RunningAppProcessInfo.IMPORTANCE_FOREGROUND
 }
 
 private fun connectionOf(capabilities: NetworkCapabilities?): Connection = when {
