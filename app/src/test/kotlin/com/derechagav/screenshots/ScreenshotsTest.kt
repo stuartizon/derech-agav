@@ -23,6 +23,7 @@ import coil3.SingletonImageLoader
 import com.derechagav.R
 import com.derechagav.about.AboutScreen
 import com.derechagav.about.LicensesScreen
+import com.derechagav.about.pretendVersion
 import com.derechagav.mytelaviv.Collected
 import com.derechagav.mytelaviv.CollectedGroup
 import com.derechagav.mytelaviv.CollectedSubgroup
@@ -93,6 +94,9 @@ class ScreenshotsTest {
                 .build(),
         )
     }
+
+    @Before
+    fun setVersion() = pretendVersion("1.0", build = 12)
 
     @After
     fun forgetImageLoader() = SingletonImageLoader.reset()

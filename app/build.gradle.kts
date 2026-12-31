@@ -20,8 +20,9 @@ android {
         applicationId = "com.derechagav"
         minSdk = 29
         targetSdk = 36
+        // The version people see, raised by hand for each release. The build number is below.
+        versionName = "0.9"
         versionCode = 1
-        versionName = "0.1.0"
     }
 
     // A shared debug key, so each CI build installs over the last one.
@@ -36,6 +37,10 @@ android {
     }
 
     buildTypes {
+        debug {
+            // The commit, so a build on a phone can be traced to its code: "0.9-1f1bec0".
+            providers.environmentVariable("COMMIT").orNull?.let { versionNameSuffix = "-${it.take(7)}" }
+        }
         release {
             isMinifyEnabled = false
         }
@@ -164,6 +169,13 @@ aboutLibraries {
 }
 
 androidComponents {
+    // Google Play needs a higher build number for each upload, so CI gives its run number. Debug
+    // builds all stay at 1: Android refuses to install one over a build with a higher number,
+    // which would stop you going back from a pull request's build to an older one.
+    onVariants(selector().withBuildType("release")) { variant ->
+        val buildNumber = providers.environmentVariable("BUILD_NUMBER").map(String::toInt).orElse(1)
+        variant.outputs.forEach { it.versionCode.set(buildNumber) }
+    }
     onVariants { variant ->
         variant.sources.assets?.addGeneratedSourceDirectory(copyMapFont, CopyMapFont::assetsDir)
     }
