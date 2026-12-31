@@ -25,3 +25,7 @@ The Android app ([0003](0003-android-first-in-kotlin-and-compose.md)) needs an a
 - Location, foreground service and notification code can assume Android 10 or later.
 - Calls to APIs newer than Android 10 need a version check. Android lint's `NewApi` check flags any that are missing.
 - Lint warns that the target isn't the latest (`OldTargetApi`). That's expected while Play requires 36.
+
+## Amended
+
+On 2026-12-31 debug builds got an ID of their own, `com.derechagav.debug` ([#768](https://github.com/stuartizon/derech-agav/issues/768)). Google Play signs the app with another key than debug builds, so with one ID, neither could install over the other.

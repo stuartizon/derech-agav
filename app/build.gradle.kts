@@ -23,6 +23,7 @@ android {
         // The version people see, raised by hand for each release. The build number is below.
         versionName = "0.9"
         versionCode = 1
+        manifestPlaceholders["label"] = "@string/app_name"
     }
 
     // A shared debug key, so each CI build installs over the last one.
@@ -38,6 +39,11 @@ android {
 
     buildTypes {
         debug {
+            // An app of its own, so it can be on a phone beside the one from Google Play. That one
+            // is signed with another key, so neither could install over the other.
+            applicationIdSuffix = ".debug"
+            manifestPlaceholders["label"] = "Agav debug"
+
             // The commit, so a build on a phone can be traced to its code: "0.9-1f1bec0".
             providers.environmentVariable("COMMIT").orNull?.let { versionNameSuffix = "-${it.take(7)}" }
         }
