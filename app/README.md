@@ -30,3 +30,20 @@ When you change a screen, run `./gradlew recordRoborazziDebug` and commit the ne
 - **Version name:** two numbers, `versionName` in `build.gradle.kts`, raised by hand in a pull request. The beta is 0.9 and the first public release 1.0. After that, each release with something new for people raises the second number, and only a big change to the app raises the first. New stories and maps reach the app without a release, so they don't change it.
 - **Build number:** `versionCode`, which people see as "build" in About. Google Play needs a higher one for each upload, so a release build takes it from the `BUILD_NUMBER` environment variable. Debug builds are all build 1, because Android won't install one over another with a higher number, so you can move between pull requests' builds.
 - **Commit:** debug builds from CI show it after the version name, such as "Version 0.9-1f1bec0 (build 1)".
+
+## Releasing to Google Play
+
+1. In the Actions tab, run the **Release app** workflow on `main`. It runs the tests and builds a signed app bundle (`.aab`), which is what Google Play takes instead of an APK.
+2. Download the bundle from the run's page and unzip it.
+3. Upload it to a testing track or production in the [Play Console](https://play.google.com/console).
+
+Google Play signs the app that people install with a key it keeps. We sign what we upload with an upload key of our own, which is in the repository's `UPLOAD_KEYSTORE_BASE64` and `UPLOAD_KEYSTORE_PASSWORD` secrets. If it's ever lost, Google Play can switch to a new one.
+
+To make an upload key, with a JDK installed:
+
+```sh
+keytool -genkeypair -keystore upload.jks -alias upload -keyalg RSA -keysize 4096 -validity 10000 -dname "CN=Derech Agav"
+base64 -i upload.jks | tr -d '\n'
+```
+
+The first command asks for a password. The second prints the file as text, for the `UPLOAD_KEYSTORE_BASE64` secret. Keep the file and its password somewhere safe, such as a password manager, and never commit them.
