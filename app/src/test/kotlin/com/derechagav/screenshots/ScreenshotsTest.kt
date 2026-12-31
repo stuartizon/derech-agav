@@ -535,7 +535,7 @@ class ScreenshotsTest {
     }
 
     private val collected by lazy {
-        val ahadHaam = card("Ahad Ha'am", "ahad-haam", 0xFF1F7F80)
+        val ahadHaam = card("Ahad Ha'am", "ahad-haam", 0xFF1F4E86)
         val allenby = card("Edmund Allenby", "allenby", 0xFF566673)
         val alterman = card("Nathan Alterman", "alterman", 0xFF1F7F80)
         val av = card("Av", "av", 0xFF4F7A3A)
@@ -553,39 +553,42 @@ class ScreenshotsTest {
             stories = listOf(ahadHaam, allenby, alterman, av, benGurion, benYehuda, bialik, meirDizengoff, zinaDizengoff, herzl, weiss),
             groups = listOf(
                 group(
-                    "Zionists and founders", 0xFF1F4E86, testImage("group-zionists"), 286,
-                    CollectedSubgroup("Herzl's circle", listOf(herzl), 11),
-                    CollectedSubgroup("Tel Aviv's founders", listOf(meirDizengoff, zinaDizengoff, weiss), 45),
-                    CollectedSubgroup("Presidents and prime ministers", listOf(benGurion), 13),
-                    CollectedSubgroup("Zionists around the world", emptyList(), 35),
-                    CollectedSubgroup("Lovers of Zion and forerunners", emptyList(), 14),
+                    "Zionists and founders", 0xFF1F4E86, testImage("group-zionists"), 269,
+                    CollectedSubgroup("Herzl and his successors", listOf(herzl), 12),
+                    CollectedSubgroup("Zionist thinkers", listOf(ahadHaam), 13),
+                    CollectedSubgroup("Tel Aviv's founders", listOf(zinaDizengoff, weiss), 35),
+                    CollectedSubgroup("Mayors", listOf(meirDizengoff), 8),
+                    CollectedSubgroup("Presidents and prime ministers", listOf(benGurion), 7),
+                    CollectedSubgroup("Zionists around the world", emptyList(), 36),
+                    CollectedSubgroup("Chovevei Tzion", emptyList(), 14),
                 ),
                 group(
-                    "Sages and rabbis", 0xFF701A2E, testImage("group-sages"), 226,
-                    CollectedSubgroup("Sages of the Mishnah", emptyList(), 39),
+                    "Sages and rabbis", 0xFF701A2E, testImage("group-sages"), 221,
+                    CollectedSubgroup("Sages of the Mishnah", emptyList(), 40),
                     CollectedSubgroup("Sages of the Talmud", emptyList(), 14),
                     CollectedSubgroup("Sages of the Middle Ages", emptyList(), 31),
                     CollectedSubgroup("Later Torah scholars", emptyList(), 42),
                     CollectedSubgroup("Chief rabbis and city rabbis", emptyList(), 20),
-                    CollectedSubgroup("Hasidic masters", emptyList(), 16),
-                    CollectedSubgroup("Kabbalists", emptyList(), 14),
-                    CollectedSubgroup("Talmud and Kabbalah books", emptyList(), 17),
-                    CollectedSubgroup("Rabbis' books", emptyList(), 33),
+                    CollectedSubgroup("Hasidism", emptyList(), 23),
+                    CollectedSubgroup("Kabbalah", emptyList(), 19),
+                    CollectedSubgroup("Talmud and Midrash", emptyList(), 12),
+                    CollectedSubgroup("Books of Jewish law", emptyList(), 12),
+                    CollectedSubgroup("Ethics and philosophy", emptyList(), 8),
                 ),
-                group("Nature and everyday life", 0xFF4F7A3A, testImage("group-nature"), 240, CollectedSubgroup("Hebrew months", listOf(av), 12)),
+                group("Nature and everyday life", 0xFF4F7A3A, testImage("group-nature"), 243, CollectedSubgroup("Hebrew months", listOf(av), 12)),
                 group(
-                    "Scientists and thinkers", 0xFF566673, testImage("group-thinkers"), 248,
-                    CollectedSubgroup("British figures", listOf(allenby), 17),
-                    CollectedSubgroup("Linguists", listOf(benYehuda), 9),
+                    "Thinkers and world figures", 0xFF566673, testImage("group-thinkers"), 255,
+                    CollectedSubgroup("British figures", listOf(allenby), 16),
+                    CollectedSubgroup("Language and linguists", listOf(benYehuda), 10),
                 ),
-                group("Places", 0xFF8E5230, testImage("group-places"), 201),
-                group("The Bible and its land", 0xFF5B3A7E, testImage("group-bible"), 195),
+                group("Places", 0xFF8E5230, testImage("group-places"), 286),
+                group("People of the Bible", 0xFF5B3A7E, testImage("group-bible"), 112),
                 group(
-                    "Artists and writers", 0xFF1F7F80, testImage("group-artists"), 297,
-                    CollectedSubgroup("Hebrew poets", listOf(alterman, bialik), 34),
-                    CollectedSubgroup("Storytellers and essayists", listOf(ahadHaam), 38),
+                    "Artists and writers", 0xFF1F7F80, testImage("group-artists"), 298,
+                    CollectedSubgroup("Hebrew poets", listOf(alterman, bialik), 35),
+                    CollectedSubgroup("Storytellers and essayists", emptyList(), 44),
                 ),
-                group("War and remembrance", 0xFF2E3138, testImage("group-war"), 163),
+                group("War and remembrance", 0xFF2E3138, testImage("group-war"), 172),
             ),
         )
     }

@@ -28,9 +28,9 @@ class SubgroupRowTest {
 
     @Test
     fun `a long name fits on one line on a phone 360 dp wide, even beside a full count`() {
-        val name = "Lovers of Zion and forerunners"
-        val heard = List(14) { recordedStory(id = it, name = "Story $it", text = "A story.") }
-        composeRule.setContent { SubgroupRow(CollectedSubgroup(name, heard, all = 14), Color.Blue, Modifier.width(360.dp)) }
+        val name = "Presidents and prime ministers"
+        val heard = List(7) { recordedStory(id = it, name = "Story $it", text = "A story.") }
+        composeRule.setContent { SubgroupRow(CollectedSubgroup(name, heard, all = 7), Color.Blue, Modifier.width(360.dp)) }
 
         val layouts = mutableListOf<TextLayoutResult>()
         composeRule.onNodeWithText(name).performSemanticsAction(SemanticsActions.GetTextLayoutResult) { it(layouts) }

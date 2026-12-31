@@ -6,14 +6,14 @@
       "color": "#1F4E86",
       "image": "78afb561fa29c893fb1c6d73ba2a6de9e86b2f21f60603c6e1ec5d1866196c22",
       "subgroups": [
-        {"id": "herzls-circle", "name": "Herzl's circle"},
+        {"id": "herzls-circle", "name": "Herzl and his successors"},
         {"id": "world-zionists", "name": "Zionists around the world"},
-        {"id": "lovers-of-zion", "name": "Lovers of Zion and forerunners"},
-        {"id": "zionist-thinkers", "name": "Zionist thinkers and founders"},
+        {"id": "lovers-of-zion", "name": "Chovevei Tzion"},
+        {"id": "zionist-thinkers", "name": "Zionist thinkers"},
         {"id": "hopes-for-zion", "name": "Hopes for Zion"},
         {"id": "organizations", "name": "Societies and organizations"},
-        {"id": "immigrants", "name": "Ships and immigrants"},
-        {"id": "pioneers", "name": "Pioneers before Tel Aviv"},
+        {"id": "immigrants", "name": "Aliyah and immigrant ships"},
+        {"id": "pioneers", "name": "Early pioneers"},
         {"id": "founders", "name": "Tel Aviv's founders"},
         {"id": "mayors", "name": "Mayors"},
         {"id": "business", "name": "Business, banks and donors"},
@@ -33,10 +33,11 @@
         {"id": "medieval-sages", "name": "Sages of the Middle Ages"},
         {"id": "torah-scholars", "name": "Later Torah scholars"},
         {"id": "city-rabbis", "name": "Chief rabbis and city rabbis"},
-        {"id": "hasidic-masters", "name": "Hasidic masters"},
-        {"id": "kabbalists", "name": "Kabbalists"},
-        {"id": "talmud-and-kabbalah", "name": "Talmud and Kabbalah books"},
-        {"id": "rabbis-books", "name": "Rabbis' books"}
+        {"id": "hasidic-masters", "name": "Hasidism"},
+        {"id": "kabbalists", "name": "Kabbalah"},
+        {"id": "talmud", "name": "Talmud and Midrash"},
+        {"id": "law-books", "name": "Books of Jewish law"},
+        {"id": "ethics", "name": "Ethics and philosophy"}
       ]
     },
     {
@@ -47,7 +48,7 @@
       "subgroups": [
         {"id": "trees", "name": "Trees, fruit and grain"},
         {"id": "wildflowers", "name": "Wildflowers"},
-        {"id": "garden-flowers", "name": "Garden flowers and shrubs"},
+        {"id": "garden-flowers", "name": "Garden plants and shrubs"},
         {"id": "birds", "name": "Birds and sea creatures"},
         {"id": "sky", "name": "Sky and rain"},
         {"id": "light-and-wind", "name": "Light, water and wind"},
@@ -61,7 +62,7 @@
     },
     {
       "id": "thinkers",
-      "name": "Scientists and thinkers",
+      "name": "Thinkers and world figures",
       "color": "#566673",
       "image": "4f2761191e37cfe35663c935876999a8c358a91faf47bcaac4e4b902e1424713",
       "subgroups": [
@@ -70,15 +71,15 @@
         {"id": "newspapers", "name": "Newspapers and journals"},
         {"id": "doctors", "name": "Doctors"},
         {"id": "philosophers", "name": "Philosophers"},
-        {"id": "teachers", "name": "Teachers"},
-        {"id": "languages", "name": "Linguists"},
+        {"id": "teachers", "name": "Teachers and schools"},
+        {"id": "languages", "name": "Language and linguists"},
         {"id": "scientists", "name": "Scientists and inventors"},
         {"id": "travelers", "name": "Travelers"},
         {"id": "world-leaders", "name": "World leaders and friends"},
         {"id": "britons", "name": "British figures"},
-        {"id": "helpers", "name": "People who helped"},
+        {"id": "helpers", "name": "Community leaders"},
         {"id": "lawyers", "name": "Judges, lawyers and trials"},
-        {"id": "courtiers", "name": "Courtiers and false messiahs"}
+        {"id": "courtiers", "name": "Leaders in the Diaspora"}
       ]
     },
     {
@@ -91,26 +92,26 @@
         {"id": "farming-villages", "name": "First farming villages"},
         {"id": "kibbutzim", "name": "Kibbutzim"},
         {"id": "moshavim", "name": "Moshavim"},
-        {"id": "cities", "name": "Cities old and new"},
+        {"id": "cities", "name": "Cities"},
+        {"id": "bible-towns", "name": "Ancient towns"},
+        {"id": "mountains", "name": "Mountains and regions"},
+        {"id": "rivers", "name": "Rivers, seas and valleys"},
         {"id": "jewish-communities", "name": "Jewish communities"},
-        {"id": "world-cities", "name": "Cities and countries"}
+        {"id": "world-cities", "name": "Around the world"}
       ]
     },
     {
       "id": "bible",
-      "name": "The Bible and its land",
+      "name": "People of the Bible",
       "color": "#5B3A7E",
       "image": "598f31363b7ed703109ee82cca9e3701bb31d7a0599c81438af16b23faf29780",
       "subgroups": [
-        {"id": "tribes", "name": "Tribes and Bible stories"},
+        {"id": "tribes", "name": "People of the Torah"},
         {"id": "judges", "name": "Judges and heroes"},
         {"id": "kings", "name": "Kings and David's circle"},
         {"id": "prophets", "name": "Prophets"},
         {"id": "return-to-zion", "name": "Return to Zion"},
-        {"id": "hasmoneans", "name": "Hasmoneans and the revolts"},
-        {"id": "bible-towns", "name": "Towns of the Bible"},
-        {"id": "mountains", "name": "Mountains and regions"},
-        {"id": "rivers", "name": "Rivers, seas and valleys"}
+        {"id": "hasmoneans", "name": "Hasmoneans and the revolts"}
       ]
     },
     {
@@ -128,7 +129,7 @@
         {"id": "hebrew-poets", "name": "Hebrew poets"},
         {"id": "storytellers", "name": "Storytellers and essayists"},
         {"id": "yiddish-writers", "name": "Yiddish writers"},
-        {"id": "other-languages", "name": "In other languages"},
+        {"id": "other-languages", "name": "Jewish writers of Europe"},
         {"id": "enlightenment", "name": "Writers of the Enlightenment"},
         {"id": "early-poets", "name": "Poets of long ago"},
         {"id": "world-artists", "name": "World writers and artists"},
@@ -143,13 +144,14 @@
       "subgroups": [
         {"id": "remembrance", "name": "Remembrance"},
         {"id": "war-of-independence", "name": "War of Independence"},
-        {"id": "underground", "name": "Underground and army"},
+        {"id": "underground", "name": "Army and volunteers"},
         {"id": "generals", "name": "Generals and chiefs of staff"},
         {"id": "haganah", "name": "Haganah and early guards"},
         {"id": "irgun-and-lehi", "name": "Irgun and Lehi"},
         {"id": "olei-hagardom", "name": "Olei HaGardom"},
         {"id": "parachutists", "name": "Parachutists and spies"},
         {"id": "ghetto-fighters", "name": "Ghetto fighters and partisans"},
+        {"id": "holocaust", "name": "The Holocaust"},
         {"id": "dates-and-years", "name": "Dates and years"}
       ]
     }

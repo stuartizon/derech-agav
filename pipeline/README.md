@@ -422,6 +422,8 @@ The rules can't tell everything: some people in the guide have no dates and no c
 
 My Tel Aviv shows the stories in groups, such as Places, split into subgroups, such as Kibbutzim. `data/lookup/story-groups.json` lists the groups, in the order the app shows them. Each has an `id`, its `name`, the `color` of its cards, dark enough for white text, the SHA-256 of its `image`, which is on R2 like the stories' images, but only once, as there are too few to make smaller, and its `subgroups`, each with an `id` and a `name`. Each story's entry in `data/processed/street-guide.en.json` names its `subgroup` by ID. All of it is kept by hand.
 
+A story goes in the subgroup for what its namesake is mainly remembered for, as its text tells it. So someone who fought is in War and remembrance even if they were also a Zionist leader, and Ahad Ha'am, a writer, is with the Zionist thinkers. A place people still live in, such as Jerusalem, is in Cities, and one known for its ancient past is in Ancient towns, even if a kibbutz has its name today.
+
 Each group has a picture painted for it (see [Gemini images](../docs/gemini-portraits.md#the-story-groups)). To move a story, change its `subgroup`. To rename a group or subgroup, change only its `name`, so its stories still find it by its ID. A new story needs a `subgroup`: `./go test` fails if a story the app plays has none, or one that isn't listed. `build-stories` puts the groups and each story's subgroup in the stories file, so they can change without a new app ([ADR 0052](../docs/adr/0052-put-the-story-groups-in-the-stories-file.md)).
 
 ### Publishing the stories and the map
