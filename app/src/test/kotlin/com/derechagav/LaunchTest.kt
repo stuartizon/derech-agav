@@ -22,4 +22,12 @@ class LaunchTest {
 
         assertEquals(listOf(MainActivity::class.java.name), launchers)
     }
+
+    @Test
+    fun `a debug build is an app of its own, so it can be beside the one from Google Play`() {
+        val app = RuntimeEnvironment.getApplication()
+
+        assertEquals("com.derechagav.debug", app.packageName)
+        assertEquals("Agav debug", app.applicationInfo.loadLabel(app.packageManager))
+    }
 }
