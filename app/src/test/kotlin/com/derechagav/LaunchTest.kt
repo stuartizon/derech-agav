@@ -28,6 +28,6 @@ class LaunchTest {
         val app = RuntimeEnvironment.getApplication()
 
         assertEquals("com.derechagav.debug", app.packageName)
-        assertEquals("Derech Agav debug", app.applicationInfo.loadLabel(app.packageManager))
+        assertEquals("Derech Agav Debug", app.applicationInfo.loadLabel(app.packageManager))
     }
 }
