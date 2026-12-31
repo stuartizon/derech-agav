@@ -70,6 +70,7 @@ fun AboutScreen(
                     useMobileData = useMobileData,
                     onUseMobileDataChange = onUseMobileDataChange,
                     onPermissions = context::openAppSettings,
+                    onPrivacy = { context.openWebPage(AboutLinks.PRIVACY_POLICY) },
                     onResetProgress = { askToReset = true },
                 )
                 CreditsCard(onMapCopyright = { context.openWebPage(AboutLinks.MAP_COPYRIGHT) })

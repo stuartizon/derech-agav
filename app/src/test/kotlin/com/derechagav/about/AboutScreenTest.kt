@@ -117,6 +117,15 @@ class AboutScreenTest {
     }
 
     @Test
+    fun `Privacy opens the privacy policy`() {
+        composeRule.onNodeWithText("Privacy").performScrollTo().performClick()
+
+        val intent = startedIntent()
+        assertEquals(Intent.ACTION_VIEW, intent.action)
+        assertEquals("https://files.derechagav.com/privacy", intent.dataString)
+    }
+
+    @Test
     fun `credits OpenStreetMap, with a link to its copyright page`() {
         composeRule.onNodeWithText("Map data").performScrollTo().assertIsDisplayed()
 
