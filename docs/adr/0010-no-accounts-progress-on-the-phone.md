@@ -23,3 +23,7 @@ The app is free, with no ads and no paid tier. The only per-user data is progres
 - No backend for users, no personal data to protect, and a simple privacy policy.
 - Progress is lost if Android backup is off and the phone is replaced.
 - Funding, if ever needed, would come from donations or sponsorship, not the app.
+
+## Amended
+
+On 2026-12-31 the app got rules for what Android backs up ([#769](https://github.com/stuartizon/derech-agav/issues/769)): only the DataStore files, which hold the walked streets, past walks and settings. Android backs up at most 25 MB for each app, and the stories, which the app downloads again, are far over that.
