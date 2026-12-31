@@ -1,0 +1,43 @@
+name: Website
+
+# Uploads the app's web pages to R2, beside what the app downloads, when they change on main, or
+# when run by hand from the Actions tab on main. Needs the R2 secrets and variables the Pipeline
+# workflow uses.
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "website/**"
+      - ".github/workflows/website.yml"
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    name: Upload to R2
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    concurrency:
+      group: website-deploy
+      cancel-in-progress: false
+    permissions:
+      contents: read
+    env:
+      AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+      AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+      AWS_DEFAULT_REGION: auto
+      # R2 rejects the checksums newer AWS CLIs send by default.
+      AWS_REQUEST_CHECKSUM_CALCULATION: when_required
+      AWS_RESPONSE_CHECKSUM_VALIDATION: when_required
+      R2_ENDPOINT: https://${{ vars.R2_ACCOUNT_ID }}.r2.cloudflarestorage.com
+      R2_PUBLIC_URL: ${{ vars.R2_PUBLIC_URL }}
+    steps:
+      - uses: actions/checkout@v7
+
+      # Kept without .html, for a tidy address, so its type has to be given. Never cached, so a
+      # change shows on the next visit.
+      - name: Upload the privacy policy
+        run: |
+          aws s3 cp --endpoint-url "$R2_ENDPOINT" --no-progress --cache-control "no-cache" \
+            --content-type "text/html; charset=utf-8" website/privacy.html s3://derech-agav/privacy
+          echo "The privacy policy: $R2_PUBLIC_URL/privacy" >> "$GITHUB_STEP_SUMMARY"

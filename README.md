@@ -11,6 +11,7 @@ The stories start from the municipality's street guide, translated into English 
 | [`app/`](app/README.md) | Android app (Kotlin, Jetpack Compose): how to install, build and test it |
 | [`pipeline/`](pipeline/README.md) | Content pipeline (Python, run in Docker): the map, street shapes, stories, recordings and images |
 | [`review/`](review/README.md) | Review site (HTML and JavaScript): every published story on one page, to check images, recordings and text without the app |
+| `website/` | The [privacy policy](https://files.derechagav.com/privacy), a plain web page that Google Play and the app link to |
 | [`docs/product.md`](docs/product.md) | Product: audience, screens, gamification, what comes later |
 | [`docs/design.md`](docs/design.md) | Design: colours, type, buttons, images, copy |
 | [`docs/gemini-portraits.md`](docs/gemini-portraits.md) | Gemini images: the style, its prompt and how to make them |

@@ -20,3 +20,7 @@ The budget is very low. The app needs somewhere to serve content updates, the ma
 - Hosting stays close to free, even as downloads grow.
 - There's no server-side code, so nothing to run or patch.
 - Publishing content means uploading the pipeline's output to R2 and updating the manifest.
+
+## Amended
+
+2026-12-31: The privacy policy is on R2 too, at `files.derechagav.com/privacy`, not on Cloudflare Pages. It's one page, and R2 is already set up with the keys CI needs.
