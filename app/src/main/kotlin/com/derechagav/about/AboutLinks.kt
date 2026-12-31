@@ -34,7 +34,7 @@ private fun Context.startIfPossible(intent: Intent) {
     }
 }
 
-/** The app's version and build, as "Version 0.1.0 (build 1)". */
+/** The app's version and build, as "Version 1.0 (build 12)". */
 fun Context.versionText(): String {
     val info = packageManager.getPackageInfo(packageName, 0)
     return getString(R.string.about_version, info.versionName, info.longVersionCode.toInt())

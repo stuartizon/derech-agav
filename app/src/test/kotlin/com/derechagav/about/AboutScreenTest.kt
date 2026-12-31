@@ -41,6 +41,7 @@ class AboutScreenTest {
 
     @Before
     fun showAbout() {
+        pretendVersion("1.0", build = 12)
         composeRule.setContent { DerechAgavTheme { AboutScreen(onBack = { backs++ }, useMobileData = false, onUseMobileDataChange = {}) } }
     }
 
@@ -48,7 +49,7 @@ class AboutScreenTest {
 
     @Test
     fun `shows the app's version and build`() {
-        composeRule.onNodeWithText("Version 0.1.0 (build 1)").assertIsDisplayed()
+        composeRule.onNodeWithText("Version 1.0 (build 12)").assertIsDisplayed()
     }
 
     @Test
