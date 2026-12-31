@@ -40,7 +40,7 @@ private val BandHeight = 80.dp
 private val ImageSize = DpSize(120.dp, BandHeight)
 
 /** The room the text leaves for the image, so each name fits on one line on a phone 360 dp wide. */
-private val ImageRoom = 100.dp
+private val ImageRoom = 88.dp
 
 /**
  * How much white lightens the band behind the image, from its left side to its right. It starts and
