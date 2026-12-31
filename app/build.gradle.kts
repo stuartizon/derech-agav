@@ -42,7 +42,7 @@ android {
             // An app of its own, so it can be on a phone beside the one from Google Play. That one
             // is signed with another key, so neither could install over the other.
             applicationIdSuffix = ".debug"
-            manifestPlaceholders["label"] = "Agav debug"
+            manifestPlaceholders["label"] = "Derech Agav debug"
 
             // The commit, so a build on a phone can be traced to its code: "0.9-1f1bec0".
             providers.environmentVariable("COMMIT").orNull?.let { versionNameSuffix = "-${it.take(7)}" }
