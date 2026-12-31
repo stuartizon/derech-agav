@@ -34,8 +34,12 @@ private fun Context.startIfPossible(intent: Intent) {
     }
 }
 
-/** The app's version and build, as "Version 1.0 (build 12)". */
+/**
+ * The app's version and build, as "Version 1.0 (build 12)". A debug build has its commit in its version
+ * instead, as "Version 1.0-1f1bec0", and leaves out its build number, which is always 1.
+ */
 fun Context.versionText(): String {
     val info = packageManager.getPackageInfo(packageName, 0)
-    return getString(R.string.about_version, info.versionName, info.longVersionCode.toInt())
+    val name = info.versionName.orEmpty()
+    return if ('-' in name) getString(R.string.about_version_debug, name) else getString(R.string.about_version, name, info.longVersionCode.toInt())
 }

@@ -29,7 +29,7 @@ When you change a screen, run `./gradlew recordRoborazziDebug` and commit the ne
 
 - **Version name:** two numbers, `versionName` in `build.gradle.kts`, raised by hand in a pull request. The beta is 0.9 and the first public release 1.0. After that, each release with something new for people raises the second number, and only a big change to the app raises the first. New stories and maps reach the app without a release, so they don't change it.
 - **Build number:** `versionCode`, which people see as "build" in About. Google Play needs a higher one for each upload, so a release build takes it from the `BUILD_NUMBER` environment variable. Debug builds are all build 1, because Android won't install one over another with a higher number, so you can move between pull requests' builds.
-- **Commit:** debug builds from CI show it after the version name, such as "Version 0.9-1f1bec0 (build 1)".
+- **Commit:** debug builds from CI show it after the version name, such as "Version 0.9-1f1bec0", and leave out the build number.
 
 ## Releasing to Google Play
 
