@@ -35,6 +35,16 @@ android {
             keyAlias = "androiddebugkey"
             keyPassword = "android"
         }
+        // The upload key, which shows Google Play that a release comes from us. It's a secret, so
+        // only the release workflow has it. Without it, a release builds unsigned.
+        providers.environmentVariable("UPLOAD_KEYSTORE").orNull?.let { keystore ->
+            create("upload") {
+                storeFile = file(keystore)
+                storePassword = providers.environmentVariable("UPLOAD_KEYSTORE_PASSWORD").get()
+                keyAlias = "upload"
+                keyPassword = storePassword
+            }
+        }
     }
 
     buildTypes {
@@ -48,6 +58,7 @@ android {
             providers.environmentVariable("COMMIT").orNull?.let { versionNameSuffix = "-${it.take(7)}" }
         }
         release {
+            signingConfig = signingConfigs.findByName("upload")
             isMinifyEnabled = false
         }
     }
