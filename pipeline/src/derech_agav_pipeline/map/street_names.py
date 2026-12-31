@@ -5,8 +5,9 @@ wrong or missing, so before the tiles are built, every street in the street inde
 English name from its row instead, so the label on the map is the same name the players and the
 street picker show. A street is matched by its Hebrew name, as in the street shapes, so a street
 of the same name just over the city line gets the same English name. A row with no English
-name, such as a numbered street's, takes OpenStreetMap's away. Streets with no row, such as
-motorways, keep OpenStreetMap's.
+name, a numbered street's, takes both OpenStreetMap's English and Hebrew names away, as the map
+would label the street with its Hebrew name instead. Streets with no row, such as motorways, keep
+OpenStreetMap's.
 
 The ways of each street in the street shapes also get the street's ID, in a `street_id` tag,
 as the app colors in the streets you've walked by ID. Only those ways, so a street of the same
@@ -58,6 +59,8 @@ def name_streets(osm_path: Path, index_path: Path, out_path: Path) -> int:
             if names[name]:
                 tags["name:en"] = names[name]
                 named += 1
+            else:
+                del tags["name"]
             if way.id in street_ids:
                 tags["street_id"] = str(street_ids[way.id])
             writer.add_way(way.replace(tags=tags))

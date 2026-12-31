@@ -56,8 +56,7 @@
         {"id": "tools", "name": "Workshops and tools"},
         {"id": "good-words", "name": "Good words and wishes"},
         {"id": "hebrew-months", "name": "Hebrew months"},
-        {"id": "zodiac", "name": "Signs of the zodiac"},
-        {"id": "number-streets", "name": "Number streets"}
+        {"id": "zodiac", "name": "Signs of the zodiac"}
       ]
     },
     {

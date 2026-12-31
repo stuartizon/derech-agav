@@ -10569,7 +10569,6 @@
     {
       "id": 958,
       "he_name": "יא",
-      "subgroup": "number-streets",
       "input_hash": "9a54a68f7eb680c37b7b3b1b2f051af820f08f5d17c248aaf2c21ddfe22c8459",
       "name": "Yud Alef",
       "text": "In the system of counting with the letters of the Hebrew alphabet, 11.",
@@ -10593,7 +10592,6 @@
     {
       "id": 960,
       "he_name": "יב",
-      "subgroup": "number-streets",
       "input_hash": "2386d23b59aa99752c745a5234a1871a86e3cd7f7e0e4559ff20c06a78712622",
       "name": "Yud Bet",
       "text": "12, in the system of counting with the letters of the Hebrew alphabet.",
@@ -10629,7 +10627,6 @@
     {
       "id": 963,
       "he_name": "יג",
-      "subgroup": "number-streets",
       "input_hash": "dd7566f4fa688dc28a492db760562a786aa19514b83e6087f23b26f08656e4e0",
       "name": "Yud Gimel",
       "text": "In the system of counting with the letters of the Hebrew alphabet, 13.",
@@ -14553,7 +14550,6 @@
     {
       "id": 1328,
       "he_name": "נ\"ה",
-      "subgroup": "number-streets",
       "input_hash": "454755f9452ac0a05c833f2d32de79fd12f01791fee405a7d6048b3979ebda9f",
       "name": "Nun Hei",
       "text": "The number 55 in the Hebrew alphabetic numbering system.",
@@ -14685,7 +14681,6 @@
     {
       "id": 1342,
       "he_name": "נ\"ז",
-      "subgroup": "number-streets",
       "input_hash": "3e0efb7684b21c334802f22b060cbf35f5256c2e3fc8a1a684677ec6b1bf4e6f",
       "name": "Nun Zayin",
       "text": "57, in the Hebrew system of writing numbers with the letters of the alphabet.",
@@ -14697,7 +14692,6 @@
     {
       "id": 1343,
       "he_name": "נ\"ח",
-      "subgroup": "number-streets",
       "input_hash": "7a7edaaead982ec1b1f72953d3c5658ad6e3d81dc42480b6fb6bc23105642aa5",
       "name": "Nun Chet",
       "text": "In the system of counting with the letters of the Hebrew alphabet, 58.",
@@ -14889,7 +14883,6 @@
     {
       "id": 1360,
       "he_name": "נ\"ט",
-      "subgroup": "number-streets",
       "input_hash": "96578d68d140c4837bd2d9ec5d5b64595e52e88b4d92504f8432205d0766004b",
       "name": "Nun Tet",
       "text": "In the Hebrew alphabetic numbering system, 59.",
@@ -15293,7 +15286,6 @@
     {
       "id": 1400,
       "he_name": "ס\"ה",
-      "subgroup": "number-streets",
       "input_hash": "30be4661ad708ec13be23946634373b14511942b59cc628c9f4f1a065bdf0f12",
       "name": "Samech Hei",
       "text": "In the system of numbering based on the Hebrew alphabet, 65.",
@@ -16469,7 +16461,6 @@
     {
       "id": 1505,
       "he_name": "פ\"ד",
-      "subgroup": "number-streets",
       "input_hash": "9c8b56654b129a7422e0f486ff270ea6672bf6ef53c5b1d8e196134ccbef289a",
       "name": "Pe Dalet",
       "text": "In the Hebrew system of numbering, which is based on the letters of the alphabet: 84.",

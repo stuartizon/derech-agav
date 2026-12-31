@@ -38,7 +38,7 @@ Each colour has darker and lighter shades in `Color.kt`, such as a deeper sand f
 | Outside Tel Aviv-Yafo | Sand at 55% over everything, labels included |
 | City limit | Dashed pink `#E0408A` on a white halo |
 
-Street labels are plain white, and streets with only a municipal number have none. The pink dot is the only location marker.
+Street labels are plain white, and streets with only a number, in digits or Hebrew letters, have none. The pink dot is the only location marker.
 
 ## Type and icons
 
