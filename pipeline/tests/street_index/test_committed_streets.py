@@ -1,11 +1,16 @@
 """Checks on the committed street index, which is edited by hand."""
 
 import json
+import re
 from pathlib import Path
 
 from derech_agav_pipeline.street_index.ids import FIRST_OWN_ID
 
 PIPELINE = Path(__file__).parents[2]
+
+# A number in Hebrew letters: 1 to 9, 15 and 16, or tens and units, like נ"ה, 55. Names that only
+# look like one, such as נ"ס, Nahum Sokolov's initials, don't match.
+NUMBER_IN_LETTERS = re.compile("""[א-ט]'|ט"[וז]|[יכלמנסעפצ]"[א-ט]""")
 
 
 def rows() -> list[dict]:
@@ -53,12 +58,24 @@ def test_every_story_is_an_entry_with_text_in_the_guide() -> None:
     assert wrong == []
 
 
+def test_a_street_numbered_in_hebrew_letters_has_no_story_or_english_name() -> None:
+    wrong = [
+        row
+        for row in rows()
+        if NUMBER_IN_LETTERS.fullmatch(row["name_osm"]) and (row["story"] or row["name_en"])
+    ]
+
+    assert wrong == []
+
+
 def test_every_named_street_has_an_english_name() -> None:
-    # A numbered street, like 1019, is the same number in English.
+    # A numbered street, like 1019 or נ"ה, needs none.
     missing = [
         row["name_osm"]
         for row in rows()
-        if row["name_en"] is None and not row["name_osm"].isdigit()
+        if row["name_en"] is None
+        and not row["name_osm"].isdigit()
+        and not NUMBER_IN_LETTERS.fullmatch(row["name_osm"])
     ]
 
     assert missing == [], (

@@ -63,8 +63,9 @@ def test_a_street_openstreetmap_has_no_english_name_for_gets_ours(named: Path) -
     assert english_names(named)["ביאליק"] == {"Bialik"}
 
 
-def test_a_street_we_have_no_english_name_for_has_none(named: Path) -> None:
-    assert english_names(named)["נמיר"] == {None}
+def test_a_street_we_have_no_english_name_for_has_no_name_to_label_it_with(named: Path) -> None:
+    # The map labels a street with its Hebrew name if it has no English one.
+    assert "נמיר" not in english_names(named)
 
 
 def test_a_street_not_in_the_index_keeps_openstreetmaps_name(named: Path) -> None:
@@ -141,14 +142,14 @@ def test_a_street_named_with_hebrew_quote_marks_takes_the_name_of_its_row(tmp_pa
 
 
 def test_leaves_everything_else_as_it_was(fixture_extract: Path, named: Path) -> None:
-    def everything_but_english_names(path: Path) -> list[tuple[str, int, dict[str, str]]]:
+    def everything_but_names(path: Path) -> list[tuple[str, int, dict[str, str]]]:
         return [
             (
                 obj.type_str(),
                 obj.id,
-                {t.k: t.v for t in obj.tags if t.k not in ("name:en", "street_id")},
+                {t.k: t.v for t in obj.tags if t.k not in ("name", "name:en", "street_id")},
             )
             for obj in osmium.FileProcessor(str(path))
         ]
 
-    assert everything_but_english_names(named) == everything_but_english_names(fixture_extract)
+    assert everything_but_names(named) == everything_but_names(fixture_extract)

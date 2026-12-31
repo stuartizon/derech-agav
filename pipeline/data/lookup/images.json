@@ -3788,19 +3788,9 @@
       "small_sha256": "040d986adc2baf6abee9f240be17e2433dda09d9c8adfdc4c5f65705762f45ef",
       "caption": "The great poet was also a children's doctor"
     },
-    "958": {
-      "sha256": "0e0892bff276aa83af235e37b54fa44fedf1ae809b38b2678b86780226c9653b",
-      "small_sha256": "d09001e9cda7763b0affe961bbdad1f82d3a1fad8d41bd92a00e28979e3f1197",
-      "caption": "Street number 11, in Hebrew letters"
-    },
     "959": {
       "sha256": "967d55f3f63f451732d98b5e1645c121bcaef7cf91d889a04131864e54f05fa5",
       "small_sha256": "cf68f7c37bce5546dfcc41e409da2d9f71f635fa23cc27d45f84d52cdce7a7e9"
-    },
-    "960": {
-      "sha256": "7b09117cf0c39ee578ea621933d3d10bad63af26a1efb8cdda3cddae2e075512",
-      "small_sha256": "78ae79d8dead498f754b9d62f91d39f8e9c02e0bf9103558a9c29db1929850ac",
-      "caption": "Street number 12, in Hebrew letters"
     },
     "961": {
       "sha256": "164419603691f59d668a36a0bcdfc3185146bc79484f030c6ded880b8b9118f7",
@@ -3810,11 +3800,6 @@
       "sha256": "ee5398e26b6abd392f9240b9d8697401714f242ac87d571e1fc63d5fc6548fea",
       "small_sha256": "aaa7e8a316099399ecf1c7e72933c2d3c639531ea4f96dc1898a5ccb6d67ea87",
       "caption": "Smuggled out of Jerusalem to reach Yavne"
-    },
-    "963": {
-      "sha256": "97796beecd4c0d6c9eb12345aa93bb233c6f6217a5481524f84818c22514fdb8",
-      "small_sha256": "e03ca12bc1ca93a155deebfc4778fba35a38825a6627da1e3799699d9134b8eb",
-      "caption": "Street number 13, in Hebrew letters"
     },
     "965": {
       "sha256": "f21cf99d69eb897af332686359f56821872d8002ff7d8b09488ac32abef2f576",
@@ -5175,11 +5160,6 @@
       "small_sha256": "4545b65a955cbd63f5e557e306076977fcb6dc42e0716fe96afeaf6289efc164",
       "caption": "A spear's shadow falls on the wall of his tent"
     },
-    "1328": {
-      "sha256": "01e91e1eb39ea669e12f514a07fd7b7b9cf1739852e50a912863c73569c27d93",
-      "small_sha256": "1182f0fcdfc218fb0153336866f17bf83826eb3d631cf48f333b9a2bcf708aa7",
-      "caption": "Street number 55, in Hebrew letters"
-    },
     "1329": {
       "sha256": "53fe8e338de430b4bf433213b4541eb097632b6c1aaf11e273da6f49d11cf705",
       "small_sha256": "368103ceca0ab3abd61d9bb42dae16eba2b1e97566502cb7a90f07a3b7738428",
@@ -5226,16 +5206,6 @@
     "1341": {
       "sha256": "cc9a4ee4a512af825029b581f134e3c71f59d715d59cd6dcd32f29112952867d",
       "small_sha256": "c6662c41c8e44203988b9c4c864f7cc9d395e28e5e8f4a6438583be8aeed48be"
-    },
-    "1342": {
-      "sha256": "9a923a27e67da9ccfa09bac23422e9c2d85ffce8d50cceeacafbe5113cc9df28",
-      "small_sha256": "7ab43d83cd8e004c522bc671df0a7534dac0902a5fe25178091600c15f7f46f7",
-      "caption": "Street number 57, in Hebrew letters"
-    },
-    "1343": {
-      "sha256": "fe3824c34c188d1be90a87312f13207b80b4e2bc2d5958f323e88cad0a8552aa",
-      "small_sha256": "3acf37da657fce18da7eca9a90a5e59e4ddddfae91184b4f272d7fbdff45344f",
-      "caption": "Street number 58, in Hebrew letters"
     },
     "1344": {
       "sha256": "a0f338f6ce8e10296b167bbd650345035e559a3d4cb17fdbaeb262be46046252",
@@ -5306,11 +5276,6 @@
       "sha256": "423b2aa05c49c59d51f518d432514bbc55d73b818bac9c03a6b04fd8492b241e",
       "small_sha256": "ef133fa27c6415ceecf3dc371351e471f49f9b212088f75745d6fecb11fc0433",
       "caption": "First into the sea, before it parts, in legend"
-    },
-    "1360": {
-      "sha256": "2322de85b9039c968db7ae20f125e89d7dbc4d31681da56563b6ec3265e2847a",
-      "small_sha256": "d873e5377439f4a4f15c4b998c01a8089db3e5f9e7afbb66f340b7975bff4435",
-      "caption": "Street number 59, in Hebrew letters"
     },
     "1361": {
       "sha256": "bc180611cdb21e66aa0868450b39b688a166e7a9817d9bdc594a0ba32cdf71f2",
@@ -5444,11 +5409,6 @@
       "sha256": "e1a19d93d642ef243053cd23e461ed6eb0e4156658a4bd11e352f170c18a19f5",
       "small_sha256": "98d99290b67bc4a8cf4e7eac511ab51e94bbbcb48d2846913700dfb4e131eb63",
       "caption": "David Ben-Gurion plowing in Sejera"
-    },
-    "1400": {
-      "sha256": "0f904b81631e77397c9184dab9b51cfcd1d27416068a334a1c314857c8cda450",
-      "small_sha256": "b827be3e51fa7fa95cfaee92c87002b29e9064236de31706fc10e5780f53e8dc",
-      "caption": "Street number 65, in Hebrew letters"
     },
     "1401": {
       "sha256": "62bb962678b2260392c0f1e6193639ebd9eb86ac090c36305044b775a254b1f6",
@@ -5868,11 +5828,6 @@
       "sha256": "b9502da4c3c1859595c9cd3d357967b9e7c71ca3addcd098641e360500435cef",
       "small_sha256": "62f055b1a19cdb694ff0211497365bd6759560558339631156b1c58adbf936b7",
       "caption": "A corner of the field, left for the poor"
-    },
-    "1505": {
-      "sha256": "747afa8f84e7c20df370fef2e6f66fb795496394b0761adf4001fa4c33fbd8cf",
-      "small_sha256": "e42b97c9d7ac5a5cdd47b97a786197517d6d8f0a017dac7eebbf6883c6f05665",
-      "caption": "Street number 84, in Hebrew letters"
     },
     "1507": {
       "sha256": "e356fa1e3bafed3788714406e11fb7cb2a9fc05cf5376657fdb16ef662541482",
