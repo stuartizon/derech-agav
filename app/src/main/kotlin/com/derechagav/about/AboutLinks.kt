@@ -9,6 +9,7 @@ import com.derechagav.R
 
 /** Where About's links go. */
 object AboutLinks {
+    const val PRIVACY_POLICY = "https://files.derechagav.com/privacy"
     const val MAP_COPYRIGHT = "https://www.openstreetmap.org/copyright"
     const val SOURCE_CODE = "https://github.com/stuartizon/derech-agav"
 }
