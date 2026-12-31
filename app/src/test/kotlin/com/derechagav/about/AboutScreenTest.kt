@@ -53,6 +53,13 @@ class AboutScreenTest {
     }
 
     @Test
+    fun `a debug build shows its commit without a build number, so it fits beside the tower in the image`() {
+        pretendVersion("1.0-1f1bec0", build = 1)
+
+        assertEquals("Version 1.0-1f1bec0", activity.versionText())
+    }
+
+    @Test
     fun `opens with the beach image from onboarding`() {
         composeRule.onNodeWithTag("about image").assertIsDisplayed()
     }
