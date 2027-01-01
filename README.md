@@ -34,4 +34,4 @@ Copyright 2026–2027 Stuart Izon. Different parts of the project have different
 
 The English stories are translated and adapted from the Hebrew street guide. Anyone who reuses them should credit the municipality too.
 
-The Derech Agav name and icon aren't licensed for reuse. To use the stories, recordings or images commercially, write to feedback@derechagav.com.
+The Derech Agav name and icon aren't licensed for reuse. To use the stories, recordings or images commercially, write to license@derechagav.com.
