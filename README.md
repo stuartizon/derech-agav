@@ -18,3 +18,7 @@ The stories start from the municipality's street guide, translated into English 
 | [`docs/adr/`](docs/adr/README.md) | Architecture decision records: why things are built the way they are |
 
 See [CONTRIBUTING.md](CONTRIBUTING.md) for how we work, and the CI workflows.
+
+## License
+
+The code is under the [Apache License 2.0](LICENSE). The stories, recordings and images are under [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/), and data from elsewhere keeps its own terms. See [LICENSING.md](LICENSING.md) for what's under which, and how to give credit.
