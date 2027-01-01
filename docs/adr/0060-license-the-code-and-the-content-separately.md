@@ -14,7 +14,7 @@ The repo is public, but it had no license, so nobody had the right to reuse any 
 - **The Hebrew street guide, the street register and the Rubik font** keep their own terms.
 - **The Derech Agav name and icon** aren't licensed.
 
-The README lists what's under which terms.
+[LICENSING.md](../../LICENSING.md) lists what's under which terms.
 
 ## Alternatives considered
 
@@ -27,4 +27,4 @@ The README lists what's under which terms.
 - Versions already shared under these licenses stay under them, even if we change them later.
 - The content isn't open source, since its license rules out commercial use. Only the code is.
 - The recordings and images are made with AI, and how far copyright protects such work is unsettled, so their license may be hard to enforce.
-- New data from another source needs its terms checked and a row in the README.
+- New data from another source needs its terms checked and a row in LICENSING.md.
