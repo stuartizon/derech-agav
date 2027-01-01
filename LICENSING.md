@@ -1,6 +1,6 @@
 # Licensing
 
-Copyright 2026–2027 Stuart Izon. Different parts of the project have different terms:
+Different parts of the project have different terms:
 
 | What | Terms |
 | --- | --- |
