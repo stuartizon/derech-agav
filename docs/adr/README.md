@@ -63,3 +63,4 @@ One file per decision, numbered in sequence. See [0001](0001-record-architecture
 | [0057](0057-save-each-walk-on-the-phone.md) | Save each walk on the phone |
 | [0058](0058-tune-street-detection-from-beta-feedback.md) | Tune street detection from beta testers' feedback, without a walk recorder |
 | [0059](0059-build-releases-in-ci-with-an-upload-key.md) | Build releases in CI, signed with an upload key |
+| [0060](0060-license-the-code-and-the-content-separately.md) | License the code under Apache 2.0 and the content under CC BY-NC 4.0 |
